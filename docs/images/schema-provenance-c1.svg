@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440" role="img" aria-labelledby="titre description">
+  <title id="titre">Deux fichiers de même nom ne prouvent pas une même provenance</title>
+  <desc id="description">Exemple fictif. L'inventaire désigne archive A, champ, pose FITS. Une copie provenant de B et portant le même nom est refusée. Un ancien chemin relatif demande une table explicite. Aucun fichier original n'est ouvert.</desc>
+  <rect width="1120" height="440" fill="white"/>
+  <g font-family="Arial,sans-serif" fill="#152330">
+    <text x="560" y="42" text-anchor="middle" font-size="25" font-weight="bold">Même nom de fichier, origine différente</text>
+    <g stroke="#49667c" stroke-width="2">
+      <rect x="30" y="75" width="490" height="110" rx="8" fill="#eef4f8"/>
+      <rect x="600" y="75" width="490" height="110" rx="8" fill="#eef4f8"/>
+      <rect x="30" y="240" width="1060" height="100" rx="8" fill="#f5f7f8"/>
+    </g>
+    <g font-size="23" font-weight="bold">
+      <text x="55" y="110">Observation attendue</text><text x="625" y="110">Copie d'une autre origine</text>
+    </g>
+    <g font-size="22">
+      <text x="55" y="153">archive-A / champ / pose.fit</text>
+      <text x="625" y="153">archive-B / champ / pose.fit</text>
+    </g>
+    <text x="560" y="218" text-anchor="middle" font-size="23" font-weight="bold">REFUS : A et B ne sont pas le même identifiant</text>
+    <text x="55" y="277" font-size="22">Ancien inventaire : champ / pose.fit</text>
+    <text x="55" y="315" font-size="21">Une table explicite doit déclarer l'origine A. Le programme ne la devine pas.</text>
+    <text x="560" y="385" text-anchor="middle" font-size="20">Schéma entièrement fictif. Les empreintes des copies restent vérifiées séparément.</text>
+    <text x="560" y="416" text-anchor="middle" font-size="19">Un nom identique ou des octets identiques n'autorisent pas une autre provenance.</text>
+  </g>
+</svg>
