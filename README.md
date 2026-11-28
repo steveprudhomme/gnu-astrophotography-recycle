@@ -22,7 +22,10 @@ Le [journal des candidats](JOURNAL-CANDIDATS.md) conserve trois associations pla
 Le [tutoriel illustré depuis zéro](docs/REPRODUIRE-SATELLITES.md) permet de refaire l’étude sur les seize vraies poses autorisées.
 Le [manuscrit scientifique LaTeX/PDF](docs/article-satellites/README.md) contient photos, graphiques, résumés français et anglais, et références UQAM-APA.
 Aucune identité ou horloge n’est confirmée. La [revue et son exemple fictif](docs/REVUE-TRACES-CIBLEE.md) restent disponibles.
-La grande fouille reste en pause. La recette séparée dans `examples` ne livre pas le lot applicatif général en cours.
+**Projet remis en activité le 28 novembre 2026, à la demande du mainteneur.**
+La reprise commence par la revue du lot de fouille `0.17` resté inachevé.
+Le [plan de reprise](ROADMAP.md#reprise-du-28-novembre-2026) décrit les vérifications avant le prochain essai local.
+La version publique reste `0.16.0-alpha.1`. La recette séparée dans `examples` ne livre pas le moteur général en préparation.
 
 Le [contrôle Gaia des poses](docs/CONTRAT-GAIA-POSES.md) est livré dans le [commit `9bcf431`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/9bcf4318fc1fd1f5ffe2afe4ef72d7c364626f6e). Le lot applicatif 0.8 a passé **197 tests** ; ce résultat ne certifie ni l’horloge ni un budget d’erreur absolue complet.
 
