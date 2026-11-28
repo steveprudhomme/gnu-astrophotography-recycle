@@ -7,6 +7,11 @@ Le lot général 0.17 est remis en activité le 28 novembre 2026 et reste non li
 La reprise commence par une revue ; elle ne change pas la version applicative publique.
 Aucun ancien tag ou numéro publié n’est remplacé.
 
+R29-C1 publie un composant interne de provenance et son exemple fictif.
+Il ne change aucune commande ou contrat public déjà livré : `VERSION`, `pyproject.toml` et `gar.__version__` restent à `0.16.0-alpha.1` / `0.16.0a1`.
+Le branchement au pilote `0.17` est vérifié localement et fourni comme patch, avec son état de départ identifié.
+Cette publication préparatoire ne constitue pas la livraison du pilote général ; C5 conserve cette responsabilité.
+
 Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique est dans [VERSION](VERSION) : **0.16.0-alpha.1**. Elle ajoute la préparation d’un contrôle positif et une référence géocentrique conditionnelle, sans changer les moteurs. Elle ne crée pas de release et ne change pas les anciens résultats scientifiques.
 
 ## Ce que la version décrit

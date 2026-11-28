@@ -35,14 +35,15 @@ Les trois revues sont internes. Deux cas simples ont aussi été reproduits en m
 
 Complément à publier avant les corrections, dans cet ordre :
 
-- [ ] **R29-C1 — Provenance des copies, priorité initiale.** Dans `archive_survey.py`, refuser un rapprochement par suffixe lorsque l'identifiant complet est connu mais différent. Définir une correspondance explicite pour les inventaires anciens réellement relatifs. Ajouter des tests fictifs avec deux archives ayant les mêmes noms de pose ; vérifier que la mauvaise copie ne peut pas être comptée comme analysée.
+- [x] **R29-C1 — Provenance des copies, priorité initiale.** Règle autonome et branchement local vérifié ; aucun rapprochement par suffixe. Les anciens chemins relatifs demandent une correspondance exacte ou une table explicite. Les tests fictifs refusent la mauvaise copie. La reproduction publique de toute l'intégration reste C5, comme précisé ci-dessous.
 - [ ] **R29-C2 — Mémoire avant chargement.** Relier la taille des fenêtres à la capacité du processeur. Vérifier dimensions et budget cumulé avant le chargement des pixels. Tester un refus avant lecture pour une fenêtre trop longue ou une image surdimensionnée. La revue a constaté l'ordre des opérations ; aucun essai d'épuisement de mémoire n'a été lancé.
 - [ ] **R29-C3 — Galerie importée.** Tester les chemins relatifs et les empreintes contradictoires d'un même fichier sous deux identifiants. Valider les entrées avant la création des médias et vérifier chaque empreinte attendue. La revue est statique ; ces deux scénarios restent à reproduire par tests fictifs.
 - [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
 - [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-La prochaine étape est donc **R29-C1**, avant le prochain lot réel. Les données et résultats antérieurs restent conservés.
+R29-C1 est réalisée selon le bilan ci-dessous. La prochaine étape est **R29-C2**, avant le prochain lot réel.
+Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
 
@@ -66,6 +67,24 @@ Aucun tag ou release n'est créé pour ce correctif préparatoire. Aucun moteur,
 **Critère de fin.** Les tests refusent la mauvaise provenance et acceptent les correspondances déclarées sans ambiguïté.
 La règle commune et son exemple sont reproductibles publiquement ; son branchement local est vérifié et fourni comme patch.
 C2 à C5 et le prochain essai réel restent distincts. Aucune observation ou archive réelle n'est analysée pour C1.
+
+### Bilan R29-C1
+
+Plan **`8b166e8`** committé, publié et contrôlé avant les nouveaux tests et le code.
+Trois tests fictifs échouent d'abord avec l'ancienne règle, puis réussissent après correction.
+La revue interne relève aussi un chemin structuré pouvant remplacer sa racine ; quatre tests supplémentaires couvrent son refus.
+Le composant conserve un index préparé une fois par lot, au lieu de reparcourir tous les identifiants pour chaque ligne.
+
+Les **146 tests fictifs du lot local passent en 5,85 s** ; ils comprennent 26 tests du composant public.
+Les 26 tests publics passent aussi séparément dans la copie isolée ; l'exemple fonctionne avec Python en mode isolé.
+Un premier essai public avait omis de créer le dossier parent temporaire : 25 tests passaient et un montage de test échouait.
+Le rejeu après création de ce dossier passe entièrement, sans modifier le composant.
+
+Le patch est appliqué à des copies des deux fichiers de départ, dont les empreintes originales sont vérifiées.
+Les deux textes d'arrivée possèdent les empreintes canoniques attendues. Les fins de ligne du patch sont fixées à LF dans Git.
+Ce contrôle local n'est pas une reproduction publique de l'intégration : les fichiers complets de départ attendent C5.
+Le guide de fouille local signale l'effet sur les anciens inventaires relatifs et la CLI encore à intégrer.
+Reproduction du composant depuis commit propre et publication finale : à consigner après exécution.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|

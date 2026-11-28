@@ -2159,3 +2159,31 @@ Le [bilan de reprise et ses tâches](../ROADMAP.md#bilan-de-reprise-et-correctio
 Les scénarios non encore reproduits y sont distingués des deux exemples vérifiés en mémoire.
 Les tests applicatifs de reprise utilisent six fichiers `tests/test_archive_*.py` encore locaux.
 Ils ne sont pas fournis par la seule version publique `0.16.0-alpha.1` ; aucune commande publique manquante n'est présentée comme reproductible.
+
+## 43. Vérifier la provenance avant de choisir une copie
+
+Le [guide R29-C1](PROVENANCE-COPIES.md) explique la règle, les mots nouveaux et chaque résultat attendu.
+Un même nom de fichier peut apparaître dans deux archives.
+Le programme doit retrouver l'origine déclarée, puis vérifier l'empreinte de la copie.
+
+![Schéma fictif : une copie de l'archive B ne remplace pas l'observation attendue dans A ; les anciens chemins relatifs demandent une déclaration explicite](images/schema-provenance-c1.svg)
+
+**Lire sans image.** L'inventaire attend une pose de A. Le manifeste ne propose que la pose portant le même nom dans B.
+La règle conserve l'état indisponible. Elle ne choisit pas B parce que la fin du chemin ressemble à celle de A.
+Pour un ancien chemin relatif, une table explicite peut désigner A si la provenance est réellement connue.
+Le schéma est entièrement fictif. Il ne montre aucun fichier ou résultat d'observation privé.
+
+Depuis PowerShell à la racine du dépôt :
+
+```powershell
+python examples/check_archive_provenance.py
+```
+
+Lire les trois décisions : `unavailable`, `refused`, puis `matched`.
+Le code `0` signifie que les décisions fictives sont attendues. Aucune photo n'est ouverte.
+En cas de fichier d'exemple introuvable, vérifier le dossier courant et la version de la copie du dépôt.
+Le guide donne les autres erreurs et leurs actions utiles.
+
+Le composant de provenance est publié séparément. Son branchement au lot local `0.17` est testé et fourni comme patch.
+Les fichiers de départ de ce branchement restent locaux : sa reproduction publique complète attend C5.
+Les seuils de détection, les données historiques et les originaux restent inchangés.

@@ -1,0 +1,275 @@
+--- a/src/gar/archive_survey.py
++++ b/src/gar/archive_survey.py
+@@ -23,6 +23,7 @@
+ from .astrometry import local_path
+ from .contracts import parse_declared_time
+ from .workset import digest
++from .archive_provenance import SourceResolver, normalize_source, normalize_source_map, resolve_copy_source
+ 
+ 
+ SURVEY_VERSION = '1.0'
+@@ -68,17 +69,25 @@
+                 hdu_index=hdu, kind=item.get('kind', 'unknown'), metadata=item,
+                 historical_sha256=item.get('sha256'),
+                 inventory_status=item.get('status', 'unknown')))
++            if 'source_identifier' in item:
++                records[-1]['source_identifier'] = item['source_identifier']
+     elif isinstance(document, dict) and document.get('schema_version') == '1.0':
+         for file in document.get('files', []):
++            path = file.get('path')
++            normalize_source(path)
++            if PureWindowsPath(path).anchor:
++                raise ValueError('Le chemin du manifeste structuré doit être relatif à input_root.')
+             hdus = file.get('hdus') or [dict(hdu_index=None, kind='no_image_hdu', metadata={})]
+             for hdu in hdus:
+                 root = document.get('input_root', '')
+                 source = str(PureWindowsPath(root) / file['path']) if root else file['path']
+                 records.append(dict(record_id=f'R{len(records):07}', path=file['path'],
+-                    source_identifier=source, hdu_index=hdu.get('hdu_index'),
++                    hdu_index=hdu.get('hdu_index'),
+                     kind=hdu.get('kind', 'unknown'), metadata=hdu.get('metadata', {}),
+                     historical_sha256=file.get('sha256'),
+                     inventory_status=file.get('status', 'unknown')))
++                if root:
++                    records[-1]['source_identifier'] = source
+     else:
+         raise ValueError('Inventaire exploratoire ou manifeste 1.0 attendu.')
+     return records
+@@ -121,13 +130,9 @@
+     return index, watched, issues
+ 
+ 
+-def _find_copies(record, index):
+-    exact = _normal(record.get('source_identifier', record['path']))
+-    if exact in index:
+-        return index[exact]
+-    relative = _normal(record['path']).lstrip('/')
+-    return [copy for source, copies in index.items()
+-            if source == relative or source.endswith('/' + relative) for copy in copies]
++def _find_copies(record, index, source_map=None):
++    decision = resolve_copy_source(record, index, source_map)
++    return index.get(decision['source_identifier'], []) if decision['status'] == 'matched' else []
+ 
+ 
+ def _header_metadata(copy, hdu_index):
+@@ -149,14 +154,20 @@
+         return meta, [int(height), int(width)]
+ 
+ 
+-def _prepare_records(records, index):
++def _prepare_records(records, index, source_map=None):
+     frames, by_hash = [], {}
++    resolver = SourceResolver(index, source_map)
+     for row in records:
+         row.update(status='unavailable', reason='local_copy_unavailable', frame_ids=[])
+         if not _admissible(row):
+             row.update(status='unsupported', reason='not_an_individual_2d_candidate')
+             continue
+-        copies = _find_copies(row, index)
++        provenance = resolver.resolve(row)
++        row['copy_provenance'] = provenance
++        if provenance['status'] != 'matched':
++            row.update(status=provenance['status'], reason=provenance['reason'])
++            continue
++        copies = index[provenance['source_identifier']]
+         hashes = {copy['sha256'] for copy in copies}
+         if len(hashes) > 1:
+             row.update(status='refused', reason='ambiguous_local_copies')
+@@ -182,6 +193,7 @@
+             continue
+         frame_id = f"{copy['sha256']}:{row['hdu_index']}"
+         frame = dict(copy, frame_id=frame_id, hdu_index=row['hdu_index'],
++            copy_provenance=dict(provenance),
+             inventory_record_ids=[row['record_id']], inventory_path=row['path'],
+             dimensions=dimensions, declared_time=meta.get('DATE-OBS'),
+             pixel_mode='bayer' if meta.get('BAYERPAT') else 'mono',
+@@ -371,7 +383,7 @@
+ 
+ 
+ def run_archive_survey(inventory_path, workset_paths, output, base, *,
+-                       window_size=8, overlap=4, resume=False, detector=None):
++                       window_size=8, overlap=4, resume=False, detector=None, source_map=None):
+     """Survey every admissible verified local copy and account for every record.
+ 
+     ``detector(images, times_seconds, frame_ids, metadata=frames)`` consumes at
+@@ -393,10 +405,12 @@
+     records = _records(_read(ip))
+     index, watched, copy_issues = _copy_index(workset_paths, base)
+     watched[str(ip)] = digest(ip)
+-    frames = _prepare_records(records, index)
++    source_map = normalize_source_map(source_map)
++    frames = _prepare_records(records, index, source_map)
+     sessions = _sessions(frames)
+     windows = _windows(sessions, window_size, overlap)
+     parameters = dict(window_size=window_size, overlap=overlap,
++        source_map=source_map, copy_provenance_policy='exact-or-explicit-v1',
+         session_gap_seconds=SESSION_GAP_SECONDS, input_mode='local_verified_copies_only',
+         pixel_coordinate_origin='zero_based_native', clock_qualified=False,
+         deduplication='same_kind_session_two_shared_native_points_within_one_pixel; singletons_one_point')
+--- a/tests/test_archive_survey.py
++++ b/tests/test_archive_survey.py
+@@ -37,9 +37,9 @@
+         fits.writeto(path, image, header)
+         source = 'Z:\\unmounted\\archive\\session\\'+name
+         files.append(dict(source=source, local_copy='copies/'+name, sha256_copy=digest(path)))
+-        records.append(dict(path='session/'+name, group='session', hdu=0,
++        records.append(dict(path='session/'+name, source_identifier=source, group='session', hdu=0,
+             kind='individual_candidate', status='header_read', **dict(header)))
+-    records.append(dict(path='session/missing.fit', group='session', hdu=0,
++    records.append(dict(path='session/missing.fit', source_identifier='Z:/unmounted/archive/session/missing.fit', group='session', hdu=0,
+                         kind='individual_candidate', status='header_read'))
+     records.append(dict(path='session/stack.fit', group='session', hdu=0,
+                         kind='stacked', status='header_read'))
+@@ -361,3 +361,152 @@
+     result = run(ip, wp, tmp_path/'output', tmp_path, detector=invalid)
+     assert result['windows'][0]['status'] == 'refused'
+     assert result['summary']['candidate_count'] == 0
++
++
++def _structured_collision(ip, wp, *, same_bytes=False):
++    """The inventory declares A; verified copies only declare unrelated B."""
++    old = survey._read(ip)
++    entries = survey._read(wp)['files']
++    files = [dict(path='session/'+Path(entry['local_copy']).name, status='ok',
++                  sha256=entry['sha256_copy'] if same_bytes else None,
++                  hdus=[dict(hdu_index=0, kind='image_2d_candidate', metadata=old[i])])
++             for i, entry in enumerate(entries)]
++    _save(ip, dict(schema_version='1.0', input_root='Z:/archive-A', files=files))
++
++
++@pytest.mark.parametrize('same_bytes', [False, True])
++def test_c1_wrong_complete_provenance_is_not_analysed(tmp_path, same_bytes):
++    ip, wp = make_inputs(tmp_path, 3)
++    _structured_collision(ip, wp, same_bytes=same_bytes)
++    def must_not_analyse(*args, **kwargs):
++        pytest.fail('A copy of another declared origin must never reach analysis.')
++    result = run(ip, wp, tmp_path/'output', tmp_path, detector=must_not_analyse)
++    assert not result['frames']
++    assert result['summary']['analysed_unique_frames'] == 0
++    assert not result['summary']['archive_fully_analysed']
++    assert all(r['reason'] == 'complete_source_unavailable' for r in result['inventory_records'])
++
++
++def test_c1_legacy_without_explicit_mapping_is_not_guessed(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    rows = survey._read(ip)
++    for row in rows:
++        row.pop('source_identifier', None)
++    _save(ip, rows)
++    result = run(ip, wp, tmp_path/'output', tmp_path)
++    assert not result['frames']
++    assert result['inventory_records'][0]['reason'] == 'source_mapping_required'
++
++
++def _legacy_mapping(ip, wp):
++    rows = survey._read(ip)
++    for row in rows:
++        row.pop('source_identifier', None)
++    _save(ip, rows)
++    return {'session/'+Path(entry['local_copy']).name: entry['source']
++            for entry in survey._read(wp)['files']}
++
++
++def test_c1_explicit_legacy_mapping_is_recorded_and_copy_hash_still_checked(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    mapping = _legacy_mapping(ip, wp)
++    rows = survey._read(ip)
++    rows[0]['sha256'] = 'a'*64
++    _save(ip, rows)
++    result = run(ip, wp, tmp_path/'output', tmp_path, source_map=mapping)
++    assert result['inventory_records'][0]['reason'] == 'historical_hash_mismatch'
++    assert result['summary']['analysed_unique_frames'] == 2
++    assert all(f['copy_provenance']['match_kind'] == 'explicit_legacy_mapping' for f in result['frames'])
++    assert result['parameters']['source_map'] == survey.normalize_source_map(mapping)
++
++
++def test_c1_mapping_cannot_override_complete_source(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    _structured_collision(ip, wp)
++    mapping = {'session/'+Path(e['local_copy']).name:e['source'] for e in survey._read(wp)['files']}
++    result = run(ip, wp, tmp_path/'output', tmp_path, source_map=mapping)
++    assert not result['frames']
++    assert all(r['reason'] == 'source_mapping_conflicts_with_identifier' for r in result['inventory_records'])
++
++
++def test_c1_changed_mapping_refuses_resume_even_when_copy_bytes_are_identical(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    mapping = _legacy_mapping(ip, wp)
++    workset = survey._read(wp)
++    alternatives = {key:value.replace('archive', 'archive-other') for key,value in mapping.items()}
++    workset['files'] += [dict(e, source=e['source'].replace('archive', 'archive-other'))
++                         for e in list(workset['files'])]
++    _save(wp, workset)
++    output = tmp_path/'output'
++    first = run(ip, wp, output, tmp_path, source_map=mapping)
++    same = run(ip, wp, output, tmp_path, source_map=mapping, resume=True)
++    assert first['signature'] == same['signature']
++    with pytest.raises(ValueError, match='reprise refusée'):
++        run(ip, wp, output, tmp_path, source_map=alternatives, resume=True)
++
++
++def test_c1_same_name_two_origins_only_declared_origin_is_read(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    workset = survey._read(wp)
++    extras = []
++    for entry in list(workset['files']):
++        other = wp.parent/('other-'+Path(entry['local_copy']).name)
++        fits.writeto(other, np.zeros((32,40),dtype=np.int16)+777,
++                     fits.Header({'DATE-OBS':'2025-01-01T00:00:00','EXPTIME':10}))
++        extras.append(dict(source=entry['source'].replace('archive','archive-B'),
++                           local_copy=other.name, sha256_copy=digest(other)))
++    workset['files'] += extras
++    _save(wp, workset)
++    def only_expected_pixels(images, times, frame_ids, *, metadata):
++        assert all(im[0,1] != 777 for im in images)
++        return no_candidates(images, times, frame_ids, metadata=metadata)
++    result = run(ip, wp, tmp_path/'output', tmp_path, detector=only_expected_pixels)
++    assert result['summary']['analysed_unique_frames'] == 3
++    assert all(f['copy_provenance']['match_kind'] == 'exact_identifier' for f in result['frames'])
++
++
++def test_c1_exact_relative_identifiers_need_no_mapping(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    _legacy_mapping(ip, wp)
++    workset = survey._read(wp)
++    for entry in workset['files']:
++        entry['source'] = 'session/'+Path(entry['local_copy']).name
++    _save(wp, workset)
++    result = run(ip, wp, tmp_path/'output', tmp_path)
++    assert result['summary']['analysed_unique_frames'] == 3
++    assert all(f['copy_provenance']['match_kind'] == 'exact_relative_identifier' for f in result['frames'])
++
++
++def test_c1_structured_inventory_without_root_can_use_explicit_mapping(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    mapping = _legacy_mapping(ip, wp)
++    rows = survey._read(ip)
++    files = [dict(path=r['path'],status='ok', hdus=[dict(hdu_index=0,kind='image_2d_candidate',metadata=r)])
++             for r in rows[:3]]
++    _save(ip,dict(schema_version='1.0',files=files))
++    result = run(ip, wp, tmp_path/'output', tmp_path, source_map=mapping)
++    assert result['summary']['analysed_unique_frames'] == 3
++
++
++def test_c1_invalid_complete_identifier_does_not_turn_into_legacy(tmp_path):
++    ip, wp = make_inputs(tmp_path, 3)
++    rows=survey._read(ip)
++    rows[0]['source_identifier']=None
++    _save(ip, rows)
++    result=run(ip, wp, tmp_path/'output', tmp_path)
++    assert result['inventory_records'][0]['reason']=='invalid_source_identifier'
++    assert result['summary']['analysed_unique_frames']==2
++
++
++@pytest.mark.parametrize('path', ['Z:/archive-B/champ/pose.fit', 'Z:pose.fit', '/champ/pose.fit', '../archive-B/pose.fit'])
++def test_c1_structured_path_cannot_replace_its_inventory_root(tmp_path, path):
++    ip, wp = make_inputs(tmp_path, 1)
++    _save(ip,dict(schema_version='1.0',input_root='Z:/archive-A',files=[
++        dict(path=path,status='ok',hdus=[dict(hdu_index=0,kind='image_2d_candidate')])]))
++    def no_header(*args, **kwargs):
++        pytest.fail('Invalid inventory must be refused before any header is read.')
++    with pytest.MonkeyPatch.context() as guard:
++        guard.setattr(survey, '_header_metadata', no_header)
++        with pytest.raises(ValueError):
++            run(ip, wp, tmp_path/'output', tmp_path)
++    assert not (tmp_path/'output').exists()

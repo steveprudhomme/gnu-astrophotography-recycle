@@ -2,6 +2,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## R29-C1 — provenance des copies, 28 novembre 2026
+
+- Règle interne autonome : identifiant exact ou table explicite pour les anciens chemins relatifs. Aucun repli par fin de chemin, même en présence d'octets identiques.
+- Intégration locale au pilote inachevé : décision traçable par entrée, refus d'un chemin structuré remplaçant sa racine, table incluse dans la signature de reprise et contrôles d'empreintes conservés.
+- Composant, tests, exemple fictif et tutoriel illustré publiés. Patch et empreintes fournis pour examiner les deux fichiers locaux ; reproduction publique complète de ce branchement réservée à C5.
+- Version publique conservée à `0.16.0-alpha.1` ; aucune commande ou contrat public existant modifié, aucun tag ou release. Aucun seuil, moteur historique ou FITS réel changé.
+
 ## Reprise du projet — 28 novembre 2026
 
 - Pause levée à la demande du mainteneur. Reprise du lot 29 par la revue des composants locaux inachevés, avec les trois attributions déjà prévues.
