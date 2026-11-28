@@ -91,6 +91,29 @@ Parmi les 20 fichiers du travail inachevé, 17 sont intacts ; seuls le brancheme
 Les autres changements publics après cette reproduction concernent les Markdown et le réglage des fins de ligne du patch.
 La règle, l'exemple et leurs tests restent ceux du commit reproduit. Aucun tag, release ou qualification scientifique nouvelle.
 
+### Plan détaillé R29-C2 — contrôler avant de charger
+
+Mandat du 28 novembre 2026 : suivre la reprise, copies locales seulement et sans accès USB.
+Le plan est committé et publié avant les nouveaux tests et le code.
+Objectif : refuser une fenêtre trop longue, une géométrie incompatible ou un budget de chargement dépassé avant l'accès aux pixels.
+
+- [ ] **C2-01 — Préserver.** Enregistrer les empreintes du travail inachevé et les quatre fichiers complets de départ : `archive_survey.py`, `archive_processing.py` et leurs deux fichiers de tests. Publier depuis une copie Git isolée. Les autres composants, seuils et résultats restent intacts.
+- [ ] **C2-02 — Définir un contrôle autonome.** Ajouter `src/gar/archive_load_budget.py`, avec la seule bibliothèque standard, et `tests/test_archive_load_budget.py`. Entrées : nombre de poses, dimensions, format de stockage et capacités déclarées du processeur. Refuser les valeurs invalides. Le calcul ne lit aucun FITS et n'alloue aucun tableau d'image.
+- [ ] **C2-03 — Fixer les limites avant les essais.** Garder les capacités existantes du processeur : huit poses et 20 000 000 pixels natifs par pose ; géométrie paire d'au moins 64 pixels par côté pour les traitements natifs. Un processeur de test peut déclarer ses propres besoins de géométrie, jamais relever silencieusement les limites du processeur natif. Budget de chargement par défaut : **256 Mio**. Estimer huit octets décodés par pixel pour les entrées conservées, une copie transitoire de la plus grande pose et une réserve de **16 Mio**. Conserver estimation, budget et motif dans le bilan. Ce modèle ne borne pas toute la mémoire du processus, les bibliothèques ou le système.
+- [ ] **C2-04 — Prouver l'ordre.** Ajouter des tests fictifs qui échouent avec l'ancien code : neuf poses avec le processeur natif, dimensions invalides, pixels trop nombreux, budget cumulé dépassé. Utiliser des métadonnées et des sentinelles qui interdisent l'accès aux données ; ne pas créer de grande image ni épuiser la mémoire. Tester limites exactes, mise à l'échelle FITS et tailles de pixels courantes.
+- [ ] **C2-05 — Intégrer localement.** Lire et revalider tous les en-têtes d'une fenêtre avant la première lecture de pixels. Refuser les stockages compressés ou non pris en charge avant leur décodage. Lier les capacités aux quatre fonctions natives de traitement. Vérifier la configuration avant les lectures, déplacer la validation de géométrie avant conversion flottante et conserver un refus explicite par fenêtre lorsque nécessaire. Inclure le budget et les capacités dans la signature de reprise.
+- [ ] **C2-06 — Publier un exercice reproductible.** Ajouter `examples/check_archive_load_budget.py`, un schéma fictif et un guide illustré dès 10 ans. Définir octet, pixel, fenêtre, estimation et Mio avant emploi ; donner commandes, résultats, erreurs et limites. Suivre `docs/REDACTION-ACCESSIBLE.md` sans annoncer conformité complète ou compréhension enfant vérifiée. Actualiser README, TUTORIEL, CHANGELOG, VERSIONING et le guide local de fouille.
+- [ ] **C2-07 — Vérifier et publier.** Tests du composant, intégration fictive et non-régression locale, puis reproduction du composant depuis commit propre. Fournir un patch et les empreintes des quatre fichiers locaux. Vérifier le patch sur des copies des fichiers de départ, les licences, les liens, les versions et l'intégrité des autres travaux. Revue interne puis PR et contrôle de `main` distant/local.
+
+**Livraison et SemVer.** Même séparation que C1 : composant interne, tests, exemple et documentation publics ; branchement au pilote inachevé vérifié localement et fourni en patch.
+Les fichiers complets du pilote ne sont pas encore publiés : sa reproduction publique complète reste C5.
+La version publique reste `0.16.0-alpha.1` / `0.16.0a1`, sans changement d'une commande ou d'un contrat déjà livré.
+La cible locale `0.17.0-alpha.1` reste non livrée. Aucun tag, release, nouvelle analyse réelle ou requête astronomique.
+
+**Critère de fin.** Les tests prouvent le refus avant accès aux pixels, sans grande allocation.
+Les décisions sont traçables ; une estimation ne devient pas une mesure du pic mémoire ou une garantie contre tout manque de mémoire.
+R29-C3 à C5 et le prochain essai réel restent distincts.
+
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
 | 0 — Fondation | Identité, GPL, documentation, gouvernance, dépôt public | Base relue, titulaire identifié, première publication publique |
