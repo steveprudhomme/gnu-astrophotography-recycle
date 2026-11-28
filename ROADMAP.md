@@ -12,11 +12,11 @@ Objectif de cette première étape : retrouver un état de travail vérifié ava
 Un **commit** enregistre un état du projet. Le publier permet de vérifier cet état sur GitHub.
 Le plan est committé et publié avant toute correction applicative.
 
-- [ ] **R29-01 — Préserver le travail.** Relever les fichiers modifiés et leurs empreintes. Garder le code inachevé dans sa copie actuelle. Préparer la publication dans une copie Git distincte, depuis `main` vérifié.
-- [ ] **R29-02 — Publier la reprise.** Actualiser AGENTS, README, ROADMAP, CHANGELOG, VERSIONING et le tutoriel illustré. Conserver les anciens bilans datés. Vérifier le commit distant avant la revue parallèle.
-- [ ] **R29-03 — Relire les trois composants.** Agent moteur : `src/gar/archive_detection.py` et ses tests. Agent pipeline : `src/gar/archive_survey.py`, `src/gar/archive_processing.py` et leurs tests. Agent galerie : `src/gar/archive_gallery.py`, `src/gar/archive_privacy.py`, leurs tests et `examples/make_archive_demo.py`. Première mission en lecture seule : interfaces, limites, états partiels, reprise, traçabilité et confidentialité. Aucun agent ne modifie, committe ou publie de fichier.
-- [ ] **R29-04 — Vérifier le coordinateur.** Relire l'identification et la CLI. Exécuter les tests fictifs ciblés du lot inachevé dans un nouveau dossier local. Conserver les échecs et les limites ; un test réussi ne confirme pas une identité réelle.
-- [ ] **R29-05 — Choisir la prochaine action.** Consolider les constats. Inscrire toute correction nouvelle dans le plan et publier ce complément avant son code. Réconcilier ensuite le travail applicatif avec la base publique actuelle, sans écraser les études ciblées.
+- [x] **R29-01 — Préserver le travail.** Relever les fichiers modifiés et leurs empreintes. Garder le code inachevé dans sa copie actuelle. Préparer la publication dans une copie Git distincte, depuis `main` vérifié.
+- [x] **R29-02 — Publier la reprise.** Actualiser AGENTS, README, ROADMAP, CHANGELOG, VERSIONING et le tutoriel illustré. Conserver les anciens bilans datés. Vérifier le commit distant avant la revue parallèle.
+- [x] **R29-03 — Relire les trois composants.** Agent moteur : `src/gar/archive_detection.py` et ses tests. Agent pipeline : `src/gar/archive_survey.py`, `src/gar/archive_processing.py` et leurs tests. Agent galerie : `src/gar/archive_gallery.py`, `src/gar/archive_privacy.py`, leurs tests et `examples/make_archive_demo.py`. Première mission en lecture seule : interfaces, limites, états partiels, reprise, traçabilité et confidentialité. Aucun agent ne modifie, committe ou publie de fichier.
+- [x] **R29-04 — Vérifier le coordinateur.** Relire l'identification et la CLI. Exécuter les tests fictifs ciblés du lot inachevé dans un nouveau dossier local. Conserver les échecs et les limites ; un test réussi ne confirme pas une identité réelle.
+- [x] **R29-05 — Choisir la prochaine action.** Consolider les constats et publier le complément ci-dessous avant son code. La prochaine action est la sécurisation de la provenance des copies, suivie des autres corrections. La réconciliation applicative avec la base publique reste à faire, sans écraser les études ciblées.
 - [ ] **R29-06 — Préparer le premier lot réel.** Après corrections et vérifications adaptées : choisir une série depuis les manifestes locaux, vérifier les copies et mesurer l'espace disponible. Fixer le budget, les profils et les critères avant l'essai. Le traitement de toute l'archive suit seulement un pilote reproductible et son bilan de couverture.
 
 Critère de fin de la remise en activité : statut public cohérent, travail local préservé, trois revues et vérifications ciblées consignées, prochaine action explicite.
@@ -25,6 +25,24 @@ Les seuils et moteurs historiques restent gelés. Aucune nouvelle donnée privé
 La reprise documentaire ne change pas la version applicative et ne crée ni tag ni release.
 
 Le [tutoriel de reprise](docs/TUTORIEL.md#42-reprendre-le-projet-après-une-pause) explique ces étapes avec un schéma et des commandes de lecture.
+
+### Bilan de reprise et corrections à préparer
+
+Le plan **`4bcdce1`** a été publié et son commit distant vérifié avant les trois relectures.
+Les **106 tests fictifs ciblés passent en 6,48 s**. Le premier essai a rencontré un refus d'accès au dossier temporaire ; un nouveau dossier a permis le rejeu.
+Ce résultat porte sur le code local inachevé. Il n'est pas une validation de toute l'archive ou une livraison de `0.17`.
+Les trois revues sont internes. Deux cas simples ont aussi été reproduits en mémoire, sans image réelle : repli par suffixe et passage court.
+
+Complément à publier avant les corrections, dans cet ordre :
+
+- [ ] **R29-C1 — Provenance des copies, priorité initiale.** Dans `archive_survey.py`, refuser un rapprochement par suffixe lorsque l'identifiant complet est connu mais différent. Définir une correspondance explicite pour les inventaires anciens réellement relatifs. Ajouter des tests fictifs avec deux archives ayant les mêmes noms de pose ; vérifier que la mauvaise copie ne peut pas être comptée comme analysée.
+- [ ] **R29-C2 — Mémoire avant chargement.** Relier la taille des fenêtres à la capacité du processeur. Vérifier dimensions et budget cumulé avant le chargement des pixels. Tester un refus avant lecture pour une fenêtre trop longue ou une image surdimensionnée. La revue a constaté l'ordre des opérations ; aucun essai d'épuisement de mémoire n'a été lancé.
+- [ ] **R29-C3 — Galerie importée.** Tester les chemins relatifs et les empreintes contradictoires d'un même fichier sous deux identifiants. Valider les entrées avant la création des médias et vérifier chaque empreinte attendue. La revue est statique ; ces deux scénarios restent à reproduire par tests fictifs.
+- [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
+- [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
+
+Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
+La prochaine étape est donc **R29-C1**, avant le prochain lot réel. Les données et résultats antérieurs restent conservés.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|

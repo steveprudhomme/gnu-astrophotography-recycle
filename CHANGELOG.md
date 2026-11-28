@@ -7,6 +7,7 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Pause levée à la demande du mainteneur. Reprise du lot 29 par la revue des composants locaux inachevés, avec les trois attributions déjà prévues.
 - Plan de reprise publié avant correction : préservation des fichiers, revue moteur/pipeline/galerie, tests fictifs et critères avant le prochain lot réel.
 - Statut et tutoriel illustré actualisés. Version publique conservée à `0.16.0-alpha.1` ; aucun tag, release ou résultat scientifique supplémentaire annoncé.
+- Revue interne par trois agents et 106 tests fictifs ciblés réussis sur le travail local inachevé. Priorités inscrites avant correction : provenance des copies, budget avant chargement, robustesse de galerie et couverture temporelle du profil gelé.
 - Les points d'arrêt ci-dessous restent l'historique des travaux du 18 novembre, pas le statut actuel du projet.
 
 ## Étude ciblée — arrêt avant la grande fouille

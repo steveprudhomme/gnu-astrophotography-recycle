@@ -2136,3 +2136,26 @@ Les paramètres sont fixés avant ses résultats. Aucun original n'est modifié.
 **Petite vérification.** Peux-tu expliquer pourquoi « projet actif » ne signifie pas « toute l'archive déjà analysée » ?
 Réponse attendue : la reprise commence par les vérifications ; le bilan indiquera les images réellement traitées.
 Les règles de [rédaction accessible](REDACTION-ACCESSIBLE.md) s'appliquent à cette section, sans conformité complète ou essai avec un enfant revendiqué.
+
+### Ce que la première vérification a montré
+
+Les trois agents ont relu des parties distinctes. Le coordinateur a aussi relu l'identification et les commandes.
+Les **106 tests fictifs ciblés ont réussi en 6,48 secondes** sur le travail local inachevé.
+Le premier lancement avait échoué sur les droits du dossier temporaire. Le rejeu a utilisé un nouveau dossier local.
+Ces tests ne prouvent pas que toutes les situations sont couvertes.
+
+Un exemple simple montre pourquoi la provenance compte.
+Deux archives peuvent contenir chacune un fichier nommé `champ/pose.fit`.
+Le même nom ne prouve pas qu'il s'agit de la même observation.
+La revue a repéré un rapprochement trop permissif par fin de chemin.
+Le premier correctif devra refuser ce rapprochement lorsqu'un identifiant complet différent est déjà connu.
+
+Un autre exemple concerne la durée couverte.
+Le profil actuel cherche une paire de points éloignés d'au moins la moitié de la fenêtre.
+Un passage visible seulement au début peut donc être manqué, même sur trois poses.
+Cette limite doit rester visible ; le seuil de luminosité ne sera pas modifié pour masquer le manque.
+
+Le [bilan de reprise et ses tâches](../ROADMAP.md#bilan-de-reprise-et-corrections-à-préparer) conserve aussi les points sur la mémoire et la galerie.
+Les scénarios non encore reproduits y sont distingués des deux exemples vérifiés en mémoire.
+Les tests applicatifs de reprise utilisent six fichiers `tests/test_archive_*.py` encore locaux.
+Ils ne sont pas fournis par la seule version publique `0.16.0-alpha.1` ; aucune commande publique manquante n'est présentée comme reproductible.
