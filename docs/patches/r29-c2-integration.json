@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "scope": "C2 integration into the unpublished local lot 29",
+  "previous_integration": "r29-c1-integration.patch",
+  "canonical_encoding": "UTF-8; LF for patch and canonical hashes",
+  "files": [
+    {
+      "path": "src/gar/archive_survey.py",
+      "before_raw_sha256": "ba654d9d76ff547cda0b9fc917740f40a519ee7b97ccdb24692fadadae33b1c0",
+      "after_raw_sha256": "a85dc20b687e27e8f5fb1b62b8eb8c777a267496d1f1dda51bea468c16765c99",
+      "before_lf_sha256": "ba654d9d76ff547cda0b9fc917740f40a519ee7b97ccdb24692fadadae33b1c0",
+      "after_lf_sha256": "a85dc20b687e27e8f5fb1b62b8eb8c777a267496d1f1dda51bea468c16765c99"
+    },
+    {
+      "path": "src/gar/archive_processing.py",
+      "before_raw_sha256": "60f216fbad73dc344e4ddb54983f4a495ca34a1c8cfe9a9e22a9b56f2567b2ab",
+      "after_raw_sha256": "8e35996bb64d595e10df594ff1e2c823cfa42146daff111d0debc4e633f927a4",
+      "before_lf_sha256": "60f216fbad73dc344e4ddb54983f4a495ca34a1c8cfe9a9e22a9b56f2567b2ab",
+      "after_lf_sha256": "8e35996bb64d595e10df594ff1e2c823cfa42146daff111d0debc4e633f927a4"
+    },
+    {
+      "path": "tests/test_archive_survey.py",
+      "before_raw_sha256": "0ef7185021aab5f0d060e14b203684ea5c2b1cbd0535ee8238415bc38be12b3d",
+      "after_raw_sha256": "52d3b840d2aeff27cddd422fe8fcf997233c055e7bfc59de829da8b70d3a31a6",
+      "before_lf_sha256": "0ef7185021aab5f0d060e14b203684ea5c2b1cbd0535ee8238415bc38be12b3d",
+      "after_lf_sha256": "52d3b840d2aeff27cddd422fe8fcf997233c055e7bfc59de829da8b70d3a31a6"
+    },
+    {
+      "path": "tests/test_archive_processing.py",
+      "before_raw_sha256": "9e7d8a4015c2e232be52f4e16a0ee35eca3fbe84d3f2d0e87e9876f53938d1d5",
+      "after_raw_sha256": "bdc354820bd2e883549c9ec24c14f3ab0c2f19df7962b53e43687a9fb1c4411a",
+      "before_lf_sha256": "9e7d8a4015c2e232be52f4e16a0ee35eca3fbe84d3f2d0e87e9876f53938d1d5",
+      "after_lf_sha256": "bdc354820bd2e883549c9ec24c14f3ab0c2f19df7962b53e43687a9fb1c4411a"
+    }
+  ],
+  "patch_sha256": "628c2483314af43e1fccdb6a85f6d17a85912c1f2e74a95994f3cc88d0c725f5"
+}

@@ -2,6 +2,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## R29-C2 — vérifier avant le chargement, 28 novembre 2026
+
+- Composant interne autonome de contrôle des capacités, dimensions, format et budget cumulé. Estimation préventive des entrées décodées et d'une copie transitoire, avec 16 Mio de réserve et un budget par défaut de 256 Mio ; aucune garantie sur le pic mémoire du processus.
+- Branchement local : capacités vérifiées avant les lectures, tous les en-têtes vérifiés avant les pixels, géométrie contrôlée avant conversion flottante. Formats compressés, groupes aléatoires et types hors modèle refusés. Budget et capacités inclus dans la signature de reprise ; les refus gardent leur motif.
+- Tutoriel illustré dès 10 ans et exemple fictif sans tableau d'image. Patch de quatre fichiers avec empreintes de départ et d'arrivée ; la reproduction publique complète du pilote reste C5.
+- Version publique conservée à `0.16.0-alpha.1`, sans modification d'une commande ou d'un contrat public existant. Aucun tag, release, seuil historique changé ou nouvelle analyse réelle.
+
 ## R29-C1 — provenance des copies, 28 novembre 2026
 
 - Règle interne autonome : identifiant exact ou table explicite pour les anciens chemins relatifs. Aucun repli par fin de chemin, même en présence d'octets identiques.

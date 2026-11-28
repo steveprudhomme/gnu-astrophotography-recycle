@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="titre description">
+  <title id="titre">Vérifier la place prévue avant de charger les images</title>
+  <desc id="description">Schéma fictif. Lire les en-têtes locaux, vérifier la capacité et la géométrie, estimer la mémoire du chargement, puis accepter ou refuser. Le budget par défaut est de 256 Mio. Ce calcul ne mesure pas le pic mémoire du traitement complet.</desc>
+  <rect width="1120" height="470" fill="white"/>
+  <defs><marker id="fleche" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24495f"/></marker></defs>
+  <g font-family="Arial,sans-serif" fill="#152633" text-anchor="middle">
+    <text x="560" y="40" font-size="26" font-weight="bold">Contrôler avant de charger les pixels</text>
+    <g fill="#eef4f7" stroke="#4c6c80" stroke-width="2">
+      <rect x="20" y="75" width="320" height="130" rx="8"/>
+      <rect x="400" y="75" width="320" height="130" rx="8"/>
+      <rect x="780" y="75" width="320" height="130" rx="8"/>
+    </g>
+    <g font-size="23" font-weight="bold"><text x="180" y="111">1. Lire les étiquettes</text><text x="560" y="111">2. Vérifier</text><text x="940" y="111">3. Estimer</text></g>
+    <g font-size="20">
+      <text x="180" y="150">En-têtes des copies locales</text><text x="180" y="180">Aucun tableau de pixels</text>
+      <text x="560" y="150">Nombre, taille et format</text><text x="560" y="180">Capacités du processeur</text>
+      <text x="940" y="150">Entrées et copie transitoire</text><text x="940" y="180">Réserve de 16 Mio</text>
+    </g>
+    <text x="560" y="257" font-size="24" font-weight="bold">Budget par défaut : 256 Mio</text>
+    <text x="560" y="295" font-size="21">Accepté : charger ensuite. Refusé : conserver le motif sans charger.</text>
+    <text x="560" y="345" font-size="21">Exemple fictif : 8 poses de 1 080 × 1 920 pixels → environ 158,4 Mio prévus.</text>
+    <text x="560" y="399" font-size="20">Estimation du chargement, pas mesure du pic mémoire de toute l'application.</text>
+    <text x="560" y="433" font-size="19">Le système et les traitements suivants peuvent demander davantage de mémoire.</text>
+  </g>
+  <g stroke="#24495f" stroke-width="3" fill="none" marker-end="url(#fleche)"><path d="M345 140H390"/><path d="M725 140H770"/></g>
+</svg>

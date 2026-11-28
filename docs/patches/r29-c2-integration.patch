@@ -1,0 +1,370 @@
+--- a/src/gar/archive_survey.py
++++ b/src/gar/archive_survey.py
+@@ -24,6 +24,8 @@
+ from .contracts import parse_declared_time
+ from .workset import digest
+ from .archive_provenance import SourceResolver, normalize_source, normalize_source_map, resolve_copy_source
++from .archive_load_budget import (DEFAULT_MAXIMUM_LOAD_BYTES, assess_window_load,
++                                  normalize_capabilities, validate_budget)
+ 
+ 
+ SURVEY_VERSION = '1.0'
+@@ -135,23 +137,44 @@
+     return index.get(decision['source_identifier'], []) if decision['status'] == 'matched' else []
+ 
+ 
++def _plain_hdus(copy, *, decode=False):
++    # Reject gzip/zip and other wrappers before the FITS reader can decode them.
++    with Path(copy).open('rb') as stream:
++        if stream.read(8) != b'SIMPLE  ':
++            raise ValueError('FITS standard non compressé requis pour le budget préparé.')
++    return fits.open(copy, mode='readonly', memmap=False, lazy_load_hdus=True,
++                     do_not_scale_image_data=not decode)
++
++
++def _storage_descriptor(hdu):
++    # GroupsHDU inherits PrimaryHDU but its table-like storage is not this model.
++    if type(hdu) not in (fits.PrimaryHDU, fits.ImageHDU):
++        raise ValueError('HDU image standard non compressé requis pour le budget préparé.')
++    header = hdu.header
++    if header.get('PCOUNT', 0) != 0 or header.get('GCOUNT', 1) != 1:
++        raise ValueError('Paramètres de groupe incompatibles avec une image standard.')
++    shape = [header.get('NAXIS2'), header.get('NAXIS1')]
++    if header.get('NAXIS') != 2 or any(type(n) is not int or n <= 0 for n in shape):
++        raise ValueError('Dimensions natives 2D entières positives requises.')
++    scale, zero = header.get('BSCALE', 1), header.get('BZERO', 0)
++    if any(type(n) not in (int, float) or not math.isfinite(n) for n in (scale, zero)):
++        raise ValueError('Mise à l’échelle FITS finie requise.')
++    return dict(dimensions=shape, bitpix=header.get('BITPIX'), compressed=False,
++                bscale=scale, bzero=zero)
++
++
+ def _header_metadata(copy, hdu_index):
+-    with fits.open(copy, mode='readonly', memmap=False, lazy_load_hdus=False,
+-                   do_not_scale_image_data=True) as hdus:
++    with _plain_hdus(copy) as hdus:
+         hdu = hdus[hdu_index]
++        descriptor = _storage_descriptor(hdu)
+         header = hdu.header
+-        if header.get('NAXIS') != 2:
+-            raise ValueError('La copie ne contient pas une image native 2D.')
+         if header.get('STACKCNT', 1) not in (None, 1):
+             raise ValueError('Empilement déclaré : pas une pose individuelle.')
+-        width, height = header.get('NAXIS1'), header.get('NAXIS2')
+-        if not width or not height:
+-            raise ValueError('Dimensions natives manquantes.')
+         keys = ('DATE-OBS', 'OBJECT', 'INSTRUME', 'FILTER', 'BAYERPAT', 'EXPTIME',
+-                'EXPOSURE', 'EQMODE', 'TIMESYS', 'SITELAT', 'SITELONG')
++                'EXPOSURE', 'EQMODE', 'TIMESYS', 'SITELAT', 'SITELONG', 'BITPIX', 'BSCALE', 'BZERO')
+         meta = {key: header.get(key) for key in keys}
+         # Header metadata remain private in the local report.
+-        return meta, [int(height), int(width)]
++        return meta, descriptor['dimensions']
+ 
+ 
+ def _prepare_records(records, index, source_map=None):
+@@ -277,12 +300,34 @@
+                 callback_name=detector.__qualname__, callback_source=_identity(implementation))
+ 
+ 
+-def _load_images(frames):
++def _preflight_load(frames, capabilities=None, maximum_load_bytes=DEFAULT_MAXIMUM_LOAD_BYTES):
++    descriptors = []
++    for frame in frames:
++        meta, shape = _header_metadata(frame['local_copy'], frame['hdu_index'])
++        if shape != frame['dimensions']:
++            raise ValueError('Dimensions de copie différentes du plan de fenêtre.')
++        previous = frame.get('metadata', {})
++        for key in ('BITPIX', 'BSCALE', 'BZERO'):
++            if key in previous and meta.get(key) != previous[key]:
++                raise ValueError('Format de copie différent du plan de fenêtre.')
++        descriptors.append(dict(dimensions=shape, bitpix=meta['BITPIX'], compressed=False,
++                                bscale=meta['BSCALE'] if meta['BSCALE'] is not None else 1,
++                                bzero=meta['BZERO'] if meta['BZERO'] is not None else 0))
++    return assess_window_load(descriptors, capabilities=capabilities,
++                              maximum_load_bytes=maximum_load_bytes) | dict(descriptors=descriptors)
++
++
++def _load_images(frames, capabilities=None, maximum_load_bytes=DEFAULT_MAXIMUM_LOAD_BYTES):
++    decision = _preflight_load(frames, capabilities, maximum_load_bytes)
++    if decision['status'] != 'accepted':
++        raise ValueError('Chargement refusé : '+decision['reason'])
+     images = []
+-    for frame in frames:
+-        with fits.open(frame['local_copy'], mode='readonly', memmap=False,
+-                       lazy_load_hdus=False) as hdus:
+-            image = np.asarray(hdus[frame['hdu_index']].data)
++    for frame, expected in zip(frames, decision['descriptors']):
++        with _plain_hdus(frame['local_copy'], decode=True) as hdus:
++            hdu = hdus[frame['hdu_index']]
++            if _storage_descriptor(hdu) != expected:
++                raise ValueError('En-tête modifié après le contrôle de chargement.')
++            image = np.asarray(hdu.data)
+             if image.ndim != 2 or list(image.shape) != frame['dimensions']:
+                 raise ValueError('Dimensions de copie différentes du plan de fenêtre.')
+             images.append(image.copy())
+@@ -383,7 +428,8 @@
+ 
+ 
+ def run_archive_survey(inventory_path, workset_paths, output, base, *,
+-                       window_size=8, overlap=4, resume=False, detector=None, source_map=None):
++                       window_size=8, overlap=4, resume=False, detector=None, source_map=None,
++                       maximum_load_bytes=DEFAULT_MAXIMUM_LOAD_BYTES):
+     """Survey every admissible verified local copy and account for every record.
+ 
+     ``detector(images, times_seconds, frame_ids, metadata=frames)`` consumes at
+@@ -398,6 +444,10 @@
+     if detector is None:
+         from .archive_processing import process_window
+         detector = process_window
++    capabilities = normalize_capabilities(getattr(detector, 'archive_load_capabilities', None))
++    maximum_load_bytes = validate_budget(maximum_load_bytes)
++    if window_size > capabilities['maximum_frames']:
++        raise ValueError('Taille de fenêtre supérieure à la capacité déclarée du processeur.')
+     ip = local_path(inventory_path, base)
+     out = local_path(output, base)
+     if out.exists() and not resume:
+@@ -411,6 +461,8 @@
+     windows = _windows(sessions, window_size, overlap)
+     parameters = dict(window_size=window_size, overlap=overlap,
+         source_map=source_map, copy_provenance_policy='exact-or-explicit-v1',
++        maximum_load_bytes=maximum_load_bytes, load_capabilities=capabilities,
++        load_budget_policy='decoded-inputs-preflight-v1',
+         session_gap_seconds=SESSION_GAP_SECONDS, input_mode='local_verified_copies_only',
+         pixel_coordinate_origin='zero_based_native', clock_qualified=False,
+         deduplication='same_kind_session_two_shared_native_points_within_one_pixel; singletons_one_point')
+@@ -462,7 +514,10 @@
+                     for frame in window['frames']:
+                         if digest(Path(frame['local_copy'])) != frame['sha256']:
+                             raise ValueError('Une copie a changé avant son analyse.')
+-                    images = _load_images(window['frames'])
++                    record['load_preflight'] = _preflight_load(window['frames'], capabilities, maximum_load_bytes)
++                    if record['load_preflight']['status'] != 'accepted':
++                        raise ValueError('Chargement refusé : '+record['load_preflight']['reason'])
++                    images = _load_images(window['frames'], capabilities, maximum_load_bytes)
+                     try:
+                         data = detector(images, _times(window['frames']), frame_ids,
+                                         metadata=window['frames'])
+--- a/src/gar/archive_processing.py
++++ b/src/gar/archive_processing.py
+@@ -15,11 +15,12 @@
+ 
+ def intensity(image):
+     """2x2 intensity, not colour/photometric calibration. Invalid blocks stay masked."""
+-    a = np.asarray(image, dtype=float)
++    a = np.asarray(image)
+     if a.ndim != 2 or min(a.shape) < 64 or any(n % 2 for n in a.shape):
+         raise ValueError('Plan natif 2D pair, au moins 64 pixels par côté, requis.')
+     if a.size > PROCESSING_PARAMETERS['maximum_native_pixels']:
+         raise ValueError('Budget de pixels par pose dépassé.')
++    a = np.asarray(a, dtype=float)
+     blocks = a.reshape(a.shape[0]//2, 2, a.shape[1]//2, 2)
+     mask = (~np.isfinite(blocks) | (blocks >= 65000)).any(axis=(1, 3))
+     reduced = blocks.mean(axis=(1, 3))
+@@ -274,3 +275,12 @@
+ def process_window_exploratory_deep(images, times_seconds, frame_ids, *, metadata=None):
+     return process_window(images, times_seconds, frame_ids, metadata=metadata,
+         exploratory_registration=True, enable_shift_stack=True)
++
++
++# The loader reads these declarations before opening any pixel array.
++for _processor in (process_window, process_window_exploratory,
++                   process_window_deep, process_window_exploratory_deep):
++    _processor.archive_load_capabilities = dict(
++        maximum_frames=PROCESSING_PARAMETERS['window_max_frames'],
++        maximum_native_pixels=PROCESSING_PARAMETERS['maximum_native_pixels'],
++        minimum_axis=64, require_even=True, require_common_shape=True)
+--- a/tests/test_archive_survey.py
++++ b/tests/test_archive_survey.py
+@@ -510,3 +510,160 @@
+         with pytest.raises(ValueError):
+             run(ip, wp, tmp_path/'output', tmp_path)
+     assert not (tmp_path/'output').exists()
++
++
++def test_c2_native_capacity_is_checked_before_any_pixel_load(tmp_path, monkeypatch):
++    ip, wp = make_inputs(tmp_path, 9)
++    def forbidden(*args, **kwargs):
++        pytest.fail('Pixels reached before the native capacity check.')
++    monkeypatch.setattr(survey, '_load_images', forbidden)
++    with pytest.raises(ValueError, match='capacité'):
++        survey.run_archive_survey(ip, [wp], tmp_path/'output', tmp_path,
++                                  window_size=9, overlap=0)
++
++
++def _header_only_input(tmp_path, width, height):
++    ip, wp = make_inputs(tmp_path, 1)
++    workset = survey._read(wp)
++    copy = wp.parent/workset['files'][0]['local_copy']
++    header = fits.getheader(copy)
++    header['NAXIS1'], header['NAXIS2'] = width, height
++    # No pixel storage or large array is created for this malicious descriptor.
++    header.tofile(copy, overwrite=True)
++    workset['files'][0]['sha256_copy'] = digest(copy)
++    _save(wp, workset)
++    return ip, wp
++
++
++def test_c2_large_header_is_refused_before_pixel_load(tmp_path, monkeypatch):
++    ip, wp = _header_only_input(tmp_path, 600_000, 64)
++    monkeypatch.setattr(survey, '_load_images', lambda *a, **k: pytest.fail('Oversized pixels read'))
++    result = run(ip, wp, tmp_path/'output', tmp_path)
++    assert result['windows'][0]['status'] == 'refused'
++    assert result['windows'][0]['load_preflight']['reason'] == 'frame_pixel_limit'
++    assert result['summary']['analysed_unique_frames'] == 0
++
++
++def test_c2_native_odd_geometry_is_refused_before_pixel_load(tmp_path, monkeypatch):
++    ip, wp = _header_only_input(tmp_path, 65, 64)
++    monkeypatch.setattr(survey, '_load_images', lambda *a, **k: pytest.fail('Invalid geometry loaded'))
++    result = survey.run_archive_survey(ip, [wp], tmp_path/'output', tmp_path)
++    assert result['windows'][0]['load_preflight']['reason'] == 'processor_geometry'
++    assert result['summary']['analysed_unique_frames'] == 0
++
++
++def test_c2_combined_budget_refuses_before_loader_and_keeps_coverage_reason(tmp_path, monkeypatch):
++    ip, wp = make_inputs(tmp_path, 4)
++    monkeypatch.setattr(survey, '_load_images', lambda *a, **k: pytest.fail('Budget checked too late'))
++    result=run(ip,wp,tmp_path/'output',tmp_path,maximum_load_bytes=16*1024*1024)
++    assert result['windows'][0]['load_preflight']['reason']=='loading_budget_exceeded'
++    assert result['summary']['inventory_states']['refused']==4
++    assert result['summary']['analysed_unique_frames']==0
++    assert not result['summary']['archive_fully_analysed']
++    assert result['inputs_unchanged']
++
++
++def test_c2_lower_declared_callback_capacity_is_checked_without_reading_inputs(tmp_path):
++    def small_callback(*a,**k):pytest.fail('No processing allowed')
++    small_callback.archive_load_capabilities={'maximum_frames':2}
++    with pytest.raises(ValueError,match='capacité'):
++        survey.run_archive_survey(tmp_path/'missing-inventory',[],tmp_path/'out',tmp_path,
++                                  window_size=3,overlap=0,detector=small_callback)
++    assert not (tmp_path/'out').exists()
++
++
++def test_c2_budget_is_part_of_resume_signature(tmp_path):
++    ip,wp=make_inputs(tmp_path,4)
++    output=tmp_path/'output'
++    first=run(ip,wp,output,tmp_path)
++    again=run(ip,wp,output,tmp_path,resume=True)
++    assert first['signature']==again['signature']
++    with pytest.raises(ValueError,match='reprise refusée'):
++        run(ip,wp,output,tmp_path,resume=True,maximum_load_bytes=257*1024*1024)
++
++
++def test_c2_capabilities_are_part_of_resume_signature(tmp_path):
++    ip,wp=make_inputs(tmp_path,4)
++    output=tmp_path/'output'
++    def callback(images,times,frame_ids,*,metadata):
++        return no_candidates(images,times,frame_ids,metadata=metadata)
++    callback.archive_load_capabilities={'maximum_frames':8,'minimum_axis':1}
++    run(ip,wp,output,tmp_path,detector=callback)
++    callback.archive_load_capabilities={'maximum_frames':8,'minimum_axis':2}
++    with pytest.raises(ValueError,match='reprise refusée'):
++        run(ip,wp,output,tmp_path,detector=callback,resume=True)
++
++
++def test_c2_all_headers_are_validated_before_first_pixel_access(tmp_path, monkeypatch):
++    ip,wp=make_inputs(tmp_path,3)
++    index,_,_=survey._copy_index([wp],tmp_path)
++    frames=survey._prepare_records(survey._records(survey._read(ip)),index)
++    frames[-1]['dimensions']=[32,42]
++    def forbidden(*a,**k):pytest.fail('A pixel array was requested before all headers were checked')
++    monkeypatch.setattr(fits.PrimaryHDU,'data',property(forbidden))
++    with pytest.raises(ValueError,match='Dimensions'):
++        survey._load_images(frames)
++
++
++def test_c2_revalidation_rejects_changed_header_before_data(tmp_path, monkeypatch):
++    ip,wp=make_inputs(tmp_path,1)
++    index,_,_=survey._copy_index([wp],tmp_path)
++    frames=survey._prepare_records(survey._records(survey._read(ip)),index)
++    original=survey._storage_descriptor
++    calls=[]
++    def changed(hdu):
++        result=original(hdu);calls.append(1)
++        if len(calls)==2:result['dimensions']=[32,42]
++        return result
++    monkeypatch.setattr(survey,'_storage_descriptor',changed)
++    monkeypatch.setattr(fits.PrimaryHDU,'data',property(lambda *a:pytest.fail('Changed pixels requested')))
++    with pytest.raises(ValueError,match='En-tête modifié'):
++        survey._load_images(frames)
++
++
++def test_c2_scaled_pixels_stay_inside_the_preflight_type_allowance(tmp_path):
++    ip,wp=make_inputs(tmp_path,1)
++    workset=survey._read(wp)
++    copy=wp.parent/workset['files'][0]['local_copy']
++    with fits.open(copy,mode='update') as hdus:
++        hdus[0].header['BSCALE']=2
++        hdus[0].header['BZERO']=32768
++    workset['files'][0]['sha256_copy']=digest(copy);_save(wp,workset)
++    seen=[]
++    def callback(images,times,frame_ids,*,metadata):
++        seen.append(images[0].dtype.itemsize)
++        return no_candidates(images,times,frame_ids,metadata=metadata)
++    result=run(ip,wp,tmp_path/'out',tmp_path,detector=callback)
++    assert seen and seen[0]<=8
++    assert result['windows'][0]['load_preflight']['decoded_bytes']==32*40*8
++
++
++def test_c2_gzip_wrapper_is_refused_before_the_fits_reader(tmp_path,monkeypatch):
++    import gzip
++    ip,wp=make_inputs(tmp_path,1)
++    workset=survey._read(wp);copy=wp.parent/workset['files'][0]['local_copy']
++    copy.write_bytes(gzip.compress(copy.read_bytes()))
++    workset['files'][0]['sha256_copy']=digest(copy);_save(wp,workset)
++    monkeypatch.setattr(fits,'open',lambda *a,**k:pytest.fail('Compressed wrapper reached FITS reader'))
++    result=run(ip,wp,tmp_path/'out',tmp_path)
++    assert not result['frames']
++    assert result['inventory_records'][0]['reason']=='copy_not_usable'
++
++
++def test_c2_tiled_compression_is_refused_without_pixel_decode(tmp_path,monkeypatch):
++    copy=tmp_path/'compressed.fit'
++    fits.HDUList([fits.PrimaryHDU(),fits.CompImageHDU(np.zeros((64,64),dtype=np.int16))]).writeto(copy)
++    monkeypatch.setattr(fits.CompImageHDU,'data',property(lambda *a:pytest.fail('Compressed pixels decoded')))
++    with pytest.raises(ValueError,match='non compressé'):
++        survey._header_metadata(copy,1)
++
++
++def test_c2_random_groups_header_is_refused_without_any_data_access(tmp_path,monkeypatch):
++    copy=tmp_path/'groups.fit'
++    header=fits.Header([('SIMPLE',True),('BITPIX',16),('NAXIS',2),('NAXIS1',64),
++                        ('NAXIS2',64),('GROUPS',True),('PCOUNT',10),('GCOUNT',2**35)])
++    header.tofile(copy)
++    assert copy.stat().st_size==2880
++    monkeypatch.setattr(fits.GroupsHDU,'data',property(lambda *a:pytest.fail('Group data accessed')))
++    with pytest.raises(ValueError,match='standard'):
++        survey._header_metadata(copy,0)
+--- a/tests/test_archive_processing.py
++++ b/tests/test_archive_processing.py
+@@ -12,6 +12,28 @@
+     plane = intensity(image)
+     assert plane.shape == (32, 32) and np.isnan(plane[2, 2])
+     assert np.array_equal(image, original)
++
++
++@pytest.mark.parametrize('shape',[(63,64),(64,65),(4000,5002)])
++def test_c2_geometry_refuses_before_float_conversion(shape,monkeypatch):
++    import gar.archive_processing as processor
++    # A zero-stride view describes a large shape without a large allocation.
++    image=np.lib.stride_tricks.as_strided(np.zeros(1,dtype=np.int16),shape=shape,strides=(0,0))
++    original=np.asarray
++    def guarded(value,*args,**kwargs):
++        if kwargs.get('dtype') is float:pytest.fail('Float conversion before geometry refusal')
++        return original(value,*args,**kwargs)
++    monkeypatch.setattr(processor.np,'asarray',guarded)
++    with pytest.raises(ValueError):processor.intensity(image)
++
++
++def test_c2_all_native_callbacks_declare_existing_capacity():
++    import gar.archive_processing as processor
++    for name in ['process_window','process_window_exploratory','process_window_deep','process_window_exploratory_deep']:
++        caps=getattr(processor,name).archive_load_capabilities
++        assert caps['maximum_frames']==8
++        assert caps['maximum_native_pixels']==20_000_000
++        assert caps['minimum_axis']==64 and caps['require_even'] and caps['require_common_shape']
+ 
+ 
+ @pytest.mark.parametrize('shape', [(63, 64), (64, 65), (3, 64, 64)])

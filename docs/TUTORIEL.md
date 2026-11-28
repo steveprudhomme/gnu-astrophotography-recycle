@@ -2187,3 +2187,36 @@ Le guide donne les autres erreurs et leurs actions utiles.
 Le composant de provenance est publié séparément. Son branchement au lot local `0.17` est testé et fourni comme patch.
 Les fichiers de départ de ce branchement restent locaux : sa reproduction publique complète attend C5.
 Les seuils de détection, les données historiques et les originaux restent inchangés.
+
+## 44. Vérifier la place avant de charger les images
+
+Le [guide R29-C2](BUDGET-CHARGEMENT.md) explique le budget de chargement avec des mots définis et un exemple sans photo.
+La mémoire vive conserve les données pendant les calculs. Un Mio vaut 1 048 576 octets.
+Une fenêtre regroupe les poses traitées ensemble.
+
+![Schéma fictif : contrôler les en-têtes, les capacités et l'estimation avant de charger les pixels ; budget par défaut de 256 Mio](images/schema-budget-c2.svg)
+
+**Lire sans image.** Le programme lit les renseignements des copies locales.
+Il vérifie le nombre de poses, leur taille et leur format. Il estime ensuite la place prévue pour le chargement.
+Les pixels ne sont demandés qu'après acceptation. Un refus conserve son motif.
+Ce schéma explique une méthode ; il ne montre pas une mesure de mémoire ou une observation réelle.
+
+Depuis PowerShell à la racine du dépôt :
+
+```powershell
+python examples/check_archive_load_budget.py
+```
+
+Le résultat attendu comporte quatre décisions : `accepted`, puis trois fois `refused`.
+Le code `0` indique que les décisions fictives sont attendues. Aucun tableau de pixels n'est créé.
+Si le fichier est introuvable, vérifier le dossier courant et la version du dépôt.
+Le guide fournit les autres erreurs, leurs motifs et des actions utiles.
+
+Le budget par défaut est de 256 Mio. Le modèle prévoit huit octets par pixel décodé, une copie transitoire et une réserve de 16 Mio.
+C'est une estimation du chargement, pas une mesure ou une limite de toute la mémoire du processus.
+La recherche et le système peuvent demander davantage. La qualification des ressources du traitement complet reste distincte.
+Les capacités natives de huit poses et de 20 000 000 pixels par pose restent inchangées.
+
+Le composant et son exercice sont publics. Le branchement à quatre fichiers locaux est fourni comme patch, avec ses empreintes.
+Les fichiers complets de départ ne sont pas encore publics : la reproduction publique complète de ce branchement reste C5.
+Les originaux, seuils historiques et anciens rapports restent intacts. Aucun accès USB ou catalogue astronomique n'est utilisé pour C2.

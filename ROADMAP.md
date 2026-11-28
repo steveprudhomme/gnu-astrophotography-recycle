@@ -36,13 +36,13 @@ Les trois revues sont internes. Deux cas simples ont aussi été reproduits en m
 Complément à publier avant les corrections, dans cet ordre :
 
 - [x] **R29-C1 — Provenance des copies, priorité initiale.** Règle autonome et branchement local vérifié ; aucun rapprochement par suffixe. Les anciens chemins relatifs demandent une correspondance exacte ou une table explicite. Les tests fictifs refusent la mauvaise copie. La reproduction publique de toute l'intégration reste C5, comme précisé ci-dessous.
-- [ ] **R29-C2 — Mémoire avant chargement.** Relier la taille des fenêtres à la capacité du processeur. Vérifier dimensions et budget cumulé avant le chargement des pixels. Tester un refus avant lecture pour une fenêtre trop longue ou une image surdimensionnée. La revue a constaté l'ordre des opérations ; aucun essai d'épuisement de mémoire n'a été lancé.
+- [x] **R29-C2 — Mémoire avant chargement.** Capacités déclarées, dimensions, format et budget cumulé vérifiés avant accès aux pixels. Refus et paramètres conservés. Le composant et l'exercice sont publics ; le branchement au pilote est corrigé localement et fourni en patch. Le bilan ci-dessous distingue estimation et pic mémoire réel.
 - [ ] **R29-C3 — Galerie importée.** Tester les chemins relatifs et les empreintes contradictoires d'un même fichier sous deux identifiants. Valider les entrées avant la création des médias et vérifier chaque empreinte attendue. La revue est statique ; ces deux scénarios restent à reproduire par tests fictifs.
 - [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
 - [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 est réalisée selon le bilan ci-dessous. La prochaine étape est **R29-C2**, avant le prochain lot réel.
+R29-C1 et R29-C2 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C3**, avant le prochain lot réel.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
@@ -113,6 +113,30 @@ La cible locale `0.17.0-alpha.1` reste non livrée. Aucun tag, release, nouvelle
 **Critère de fin.** Les tests prouvent le refus avant accès aux pixels, sans grande allocation.
 Les décisions sont traçables ; une estimation ne devient pas une mesure du pic mémoire ou une garantie contre tout manque de mémoire.
 R29-C3 à C5 et le prochain essai réel restent distincts.
+
+### Bilan R29-C2
+
+Plan **`0222ad1`** publié et commit distant contrôlé avant les tests et le code.
+Trois tests de non-régression échouent sur l'ancien code : neuf poses natives, grand en-tête et géométrie impaire atteignaient le chargeur.
+Après correction, les refus précèdent les tableaux de pixels. Le budget et les capacités entrent dans la signature de reprise.
+Les limites natives de huit poses, 20 000 000 pixels et les seuils historiques restent inchangés.
+
+La revue interne relève le cas des groupes aléatoires FITS, dont le stockage diffère d'une image ordinaire.
+Un test sur un en-tête de 2 880 octets interdit l'accès à ses données ; le format est refusé.
+Aucune grande image ou expérience d'épuisement de mémoire n'est créée.
+Les trois avertissements de fichiers tronqués concernent uniquement les en-têtes fictifs incomplets préparés pour les tests négatifs.
+
+Les **204 tests fictifs locaux passent en 6,20 s**, dont 41 tests du composant C2.
+Les composants publics C1 et C2 passent aussi ensemble : **67 tests en 0,18 s** dans la copie isolée.
+Ces ensembles se recouvrent ; leurs effectifs ne s'additionnent pas comme des validations indépendantes.
+La règle n'annonce ni pic mémoire mesuré ni garantie contre tout manque de mémoire.
+
+Le patch de quatre fichiers est appliqué à leurs copies de départ ; les quatre textes finaux ont les empreintes canoniques attendues.
+Les deux états de départ concernés par C1 prolongent bien son patch précédent.
+Quinze des vingt fichiers du travail inachevé restent intacts ; seuls les quatre fichiers C2 et le guide local changent.
+Le schéma, les alternatives textuelles, les liens locaux, les avis GPL et les trois valeurs de version publique sont contrôlés.
+La reproduction publique complète du branchement reste C5 ; les fichiers complets de départ sont encore locaux.
+Reproduction du composant depuis commit propre et publication finale : à consigner après exécution.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
