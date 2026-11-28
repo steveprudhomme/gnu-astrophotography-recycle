@@ -2082,3 +2082,57 @@ Les contrôles portent sur le calcul, les fichiers et l'affichage. Aucun essai a
 La suite applicative générale n'est pas relancée pour cette clôture ; son exécution précédente reste interrompue et ne vaut pas succès.
 
 **Arrêt avant la grande analyse, comme demandé.** Le lot applicatif général reste en pause, sans nouvelle version publiée, tag ou release.
+
+## 42. Reprendre le projet après une pause
+
+**Mise à jour du 28 novembre 2026.** Le mainteneur remet le projet en activité.
+L'arrêt décrit dans la section précédente appartient désormais à l'historique.
+Nous reprenons d'abord la vérification du travail inachevé. La version publique reste `0.16.0-alpha.1`.
+
+### Comprendre la reprise
+
+Imagine un cahier laissé ouvert. Avant de poursuivre, on retrouve la page et on relit les notes.
+Pour le logiciel, on vérifie les fichiers, les règles et les essais déjà conservés.
+Une **empreinte** est un code calculé à partir d'un fichier. Elle aide à vérifier qu'il reste intact.
+Une **copie Git de travail** contient les fichiers d'une branche. Elle permet d'isoler une modification.
+
+![Schéma de reprise : conserver le travail, publier le plan, vérifier, puis choisir un essai local](images/schema-reprise-projet.svg)
+
+**Lire sans image.** On conserve les fichiers inachevés et leurs empreintes.
+On publie le plan. Trois relectures examinent le moteur, l'organisation des lots et la galerie.
+Les tests fictifs complètent ces relectures. Leur bilan sert à choisir la correction ou le prochain essai.
+Ce dessin explique l'ordre de travail. Ce n'est ni une capture d'écran ni une nouvelle observation.
+
+### Voir l'état de sa copie
+
+Ouvrir PowerShell dans le dossier du projet. Lire les trois commandes avant de les exécuter.
+Ces commandes ne lancent aucun traitement d'image.
+
+```powershell
+git status --short
+git diff --stat
+git log -1 --oneline
+```
+
+1. `git status --short` liste les fichiers modifiés. Une sortie vide signifie que cette copie n'a pas de changement local.
+2. `git diff --stat` résume les différences suivies. Les nouveaux fichiers non suivis n'y figurent pas encore.
+3. `git log -1 --oneline` montre le dernier commit de cette branche. Son identifiant sert à retrouver cet état.
+
+**Erreur possible :** « not a git repository » signifie que le terminal n'est pas dans le dépôt.
+Ouvrir le bon dossier et recommencer. Ne pas supprimer les fichiers affichés pour faire disparaître une différence.
+
+### Vérifier avant les vraies images
+
+Le [plan R29](../ROADMAP.md#reprise-du-28-novembre-2026) attribue trois relectures : moteur, pipeline et galerie.
+Le **pipeline** organise les étapes et conserve l'avancement d'un lot.
+Le coordinateur relit aussi l'identification et les commandes de l'application.
+Les premiers tests utilisent uniquement des images fictives. Les preuves réelles existantes restent conservées.
+
+Le résultat attendu est un bilan : ce qui fonctionne, ce qui échoue et ce qui reste inconnu.
+Si une correction est nécessaire, son plan est publié avant de modifier le programme.
+Avant un nouveau lot réel, on vérifie les copies, l'espace disponible et les règles de l'essai.
+Les paramètres sont fixés avant ses résultats. Aucun original n'est modifié.
+
+**Petite vérification.** Peux-tu expliquer pourquoi « projet actif » ne signifie pas « toute l'archive déjà analysée » ?
+Réponse attendue : la reprise commence par les vérifications ; le bilan indiquera les images réellement traitées.
+Les règles de [rédaction accessible](REDACTION-ACCESSIBLE.md) s'appliquent à cette section, sans conformité complète ou essai avec un enfant revendiqué.

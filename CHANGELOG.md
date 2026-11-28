@@ -2,6 +2,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## Reprise du projet — 28 novembre 2026
+
+- Pause levée à la demande du mainteneur. Reprise du lot 29 par la revue des composants locaux inachevés, avec les trois attributions déjà prévues.
+- Plan de reprise publié avant correction : préservation des fichiers, revue moteur/pipeline/galerie, tests fictifs et critères avant le prochain lot réel.
+- Statut et tutoriel illustré actualisés. Version publique conservée à `0.16.0-alpha.1` ; aucun tag, release ou résultat scientifique supplémentaire annoncé.
+- Les points d'arrêt ci-dessous restent l'historique des travaux du 18 novembre, pas le statut actuel du projet.
+
 ## Étude ciblée — arrêt avant la grande fouille
 
 Publication reproductible du 18 novembre 2026 : journal de trois associations plausibles, seize FITS intacts autorisés avec leurs en-têtes, et neuf figures décrites.

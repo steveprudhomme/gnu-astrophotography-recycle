@@ -2,6 +2,30 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## Reprise du 28 novembre 2026
+
+**État : actif, reprise du lot 29.** Le mainteneur a demandé de remettre le projet en activité.
+La pause est levée. Les points d'arrêt des bilans précédents restent conservés comme historique.
+La version publique reste `0.16.0-alpha.1` ; le travail local `0.17` est inachevé et non livré.
+
+Objectif de cette première étape : retrouver un état de travail vérifié avant le prochain essai de fouille.
+Un **commit** enregistre un état du projet. Le publier permet de vérifier cet état sur GitHub.
+Le plan est committé et publié avant toute correction applicative.
+
+- [ ] **R29-01 — Préserver le travail.** Relever les fichiers modifiés et leurs empreintes. Garder le code inachevé dans sa copie actuelle. Préparer la publication dans une copie Git distincte, depuis `main` vérifié.
+- [ ] **R29-02 — Publier la reprise.** Actualiser AGENTS, README, ROADMAP, CHANGELOG, VERSIONING et le tutoriel illustré. Conserver les anciens bilans datés. Vérifier le commit distant avant la revue parallèle.
+- [ ] **R29-03 — Relire les trois composants.** Agent moteur : `src/gar/archive_detection.py` et ses tests. Agent pipeline : `src/gar/archive_survey.py`, `src/gar/archive_processing.py` et leurs tests. Agent galerie : `src/gar/archive_gallery.py`, `src/gar/archive_privacy.py`, leurs tests et `examples/make_archive_demo.py`. Première mission en lecture seule : interfaces, limites, états partiels, reprise, traçabilité et confidentialité. Aucun agent ne modifie, committe ou publie de fichier.
+- [ ] **R29-04 — Vérifier le coordinateur.** Relire l'identification et la CLI. Exécuter les tests fictifs ciblés du lot inachevé dans un nouveau dossier local. Conserver les échecs et les limites ; un test réussi ne confirme pas une identité réelle.
+- [ ] **R29-05 — Choisir la prochaine action.** Consolider les constats. Inscrire toute correction nouvelle dans le plan et publier ce complément avant son code. Réconcilier ensuite le travail applicatif avec la base publique actuelle, sans écraser les études ciblées.
+- [ ] **R29-06 — Préparer le premier lot réel.** Après corrections et vérifications adaptées : choisir une série depuis les manifestes locaux, vérifier les copies et mesurer l'espace disponible. Fixer le budget, les profils et les critères avant l'essai. Le traitement de toute l'archive suit seulement un pilote reproductible et son bilan de couverture.
+
+Critère de fin de la remise en activité : statut public cohérent, travail local préservé, trois revues et vérifications ciblées consignées, prochaine action explicite.
+Cette première étape n'ajoute aucun candidat réel et ne reprend pas un traitement interrompu à l'aveugle.
+Les seuils et moteurs historiques restent gelés. Aucune nouvelle donnée privée n'est publiée.
+La reprise documentaire ne change pas la version applicative et ne crée ni tag ni release.
+
+Le [tutoriel de reprise](docs/TUTORIEL.md#42-reprendre-le-projet-après-une-pause) explique ces étapes avec un schéma et des commandes de lecture.
+
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
 | 0 — Fondation | Identité, GPL, documentation, gouvernance, dépôt public | Base relue, titulaire identifié, première publication publique |
@@ -81,6 +105,8 @@ Le [tutoriel](docs/TUTORIEL.md#37-planifier-la-fouille-et-le-tracking-des-archiv
 
 Plan du 18 novembre 2026. Mandat autonome du mainteneur avec trois agents.
 **État initial : à réaliser après publication de ce plan.** Ce lot met en œuvre les tâches TR, sans présumer leur validation scientifique.
+
+**État courant, 28 novembre 2026 : reprise par la revue décrite en tête de cette feuille de route.** Les travaux locaux ne constituent pas encore une livraison.
 
 L'inventaire local compte 20 678 fichiers, dont 20 317 poses candidates. Les copies existantes contiennent 63 poses distinctes et un empilement.
 L'archive représente environ 86,5 Go ; le disque local ne dispose initialement que d'environ 7 Go libres.
