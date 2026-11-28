@@ -8,6 +8,7 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Branchement local : capacités vérifiées avant les lectures, tous les en-têtes vérifiés avant les pixels, géométrie contrôlée avant conversion flottante. Formats compressés, groupes aléatoires et types hors modèle refusés. Budget et capacités inclus dans la signature de reprise ; les refus gardent leur motif.
 - Tutoriel illustré dès 10 ans et exemple fictif sans tableau d'image. Patch de quatre fichiers avec empreintes de départ et d'arrivée ; la reproduction publique complète du pilote reste C5.
 - Version publique conservée à `0.16.0-alpha.1`, sans modification d'une commande ou d'un contrat public existant. Aucun tag, release, seuil historique changé ou nouvelle analyse réelle.
+- Vérifications : trois échecs attendus avant correction, 204 tests fictifs locaux réussis, puis 67 tests publics C1/C2 et l'exemple isolé reproduits depuis `b5a1ba0`. Quinze autres fichiers du travail inachevé restent intacts. Les trois avertissements de fichiers tronqués concernent des en-têtes fictifs incomplets des tests négatifs.
 
 ## R29-C1 — provenance des copies, 28 novembre 2026
 
