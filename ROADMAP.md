@@ -44,6 +44,29 @@ Complément à publier avant les corrections, dans cet ordre :
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
 La prochaine étape est donc **R29-C1**, avant le prochain lot réel. Les données et résultats antérieurs restent conservés.
 
+### Plan détaillé R29-C1 — provenance des copies
+
+Mandat du 28 novembre 2026 : corriger C1, sur copies locales seulement et sans accès USB.
+Le plan est committé, publié et vérifié avant tout code ou test nouveau.
+Objectif : ne jamais compter la copie d'une autre observation après un rapprochement par fin de chemin.
+
+- [ ] **C1-01 — Préserver.** Garder les empreintes des 20 fichiers du lot inachevé. Isoler la publication dans une branche depuis `main` vérifié. Les changements attendus dans le travail local concernent seulement `archive_survey.py` et ses tests.
+- [ ] **C1-02 — Définir la règle.** Ajouter `src/gar/archive_provenance.py`, sans lecture de fichier ni réseau. Un identifiant complet connu impose une correspondance exacte. Un ancien chemin relatif exige soit un identifiant relatif exactement identique, soit une table explicite reliant ce chemin à un identifiant du manifeste des copies. Aucun repli par suffixe. Une table ne peut pas remplacer un identifiant complet déjà connu.
+- [ ] **C1-03 — Prouver le refus.** Ajouter `tests/test_archive_provenance.py` : deux archives et un même nom de pose, aucune empreinte historique, octets identiques dans deux origines, chemin relatif sans table, table contradictoire ou absente du manifeste, entrée invalide, cas exact accepté et convention Windows documentée. Vérifier les tests de non-régression sur l'ancienne règle avant la correction intégrée.
+- [ ] **C1-04 — Intégrer localement.** Relier `_find_copies` et `_prepare_records` à la règle commune. Accepter une table explicite par l'argument interne `source_map`. Garder motif, méthode et identifiant retenu dans le bilan privé. Inclure la table dans la signature de reprise ; une table changée refuse une ancienne reprise. Conserver les contrôles d'empreinte et l'état de chaque entrée refusée ou indisponible.
+- [ ] **C1-05 — Rendre la correction reviewable.** Publier la règle autonome, ses tests et un exemple fictif exécutable. Le moteur général reste inachevé jusqu'à C5. Fournir un patch d'intégration avec empreintes de départ et d'arrivée pour les deux fichiers locaux ; ces fichiers ne sont pas encore présents dans `main`. Le patch n'est pas une commande de traitement d'images.
+- [ ] **C1-06 — Documenter.** Ajouter un schéma fictif et un tutoriel dès 10 ans : provenance, copie, nom ambigu, résultat attendu, erreurs et limites. Actualiser README, CHANGELOG, VERSIONING, TUTORIEL et le guide local de fouille si nécessaire. Un exemple public doit fonctionner depuis une copie propre.
+- [ ] **C1-07 — Vérifier et publier.** Tests de provenance et d'intégration fictifs, non-régression du lot local, puis vérifications publiques adaptées depuis une copie propre. Contrôler le patch, les anciens fichiers, les licences, les liens et les données publiées. Revoir et intégrer par PR, vérifier `main` distant et local.
+
+**SemVer.** La version publique reste `0.16.0-alpha.1` (`0.16.0a1`).
+La règle publiée est un composant interne préparatoire : aucune commande ni contrat public `gar` existant ne change.
+Le lot local conserve sa cible `0.17.0-alpha.1`, encore non livrée ; C5 portera la nouvelle livraison cohérente.
+Aucun tag ou release n'est créé pour ce correctif préparatoire. Aucun moteur, seuil ou résultat historique n'est changé.
+
+**Critère de fin.** Les tests refusent la mauvaise provenance et acceptent les correspondances déclarées sans ambiguïté.
+La règle commune et son exemple sont reproductibles publiquement ; son branchement local est vérifié et fourni comme patch.
+C2 à C5 et le prochain essai réel restent distincts. Aucune observation ou archive réelle n'est analysée pour C1.
+
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
 | 0 — Fondation | Identité, GPL, documentation, gouvernance, dépôt public | Base relue, titulaire identifié, première publication publique |
