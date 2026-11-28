@@ -30,6 +30,9 @@ La version publique reste `0.16.0-alpha.1`. La recette séparée dans `examples`
 Le [guide illustré de provenance des copies](docs/PROVENANCE-COPIES.md) accompagne le correctif préparatoire R29-C1.
 Il explique pourquoi un même nom de fichier n'autorise pas une copie d'une autre archive, avec un exemple fictif exécutable.
 
+Le [guide illustré du budget de chargement](docs/BUDGET-CHARGEMENT.md) accompagne R29-C2.
+L'exemple fictif montre les contrôles avant accès aux pixels et distingue estimation du chargement et pic mémoire réel.
+
 Le [contrôle Gaia des poses](docs/CONTRAT-GAIA-POSES.md) est livré dans le [commit `9bcf431`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/9bcf4318fc1fd1f5ffe2afe4ef72d7c364626f6e). Le lot applicatif 0.8 a passé **197 tests** ; ce résultat ne certifie ni l’horloge ni un budget d’erreur absolue complet.
 
 L’Alpha 0.9 ajoute [la préparation des preuves temporelles](docs/CONTRAT-PREUVES-TEMPS.md) et un [protocole illustré de mesure future](docs/PROTOCOLE-QUALIFICATION-TEMPS.md). **223 tests** passent ; aucune mesure instrumentale ou qualification d’horloge n’est annoncée.

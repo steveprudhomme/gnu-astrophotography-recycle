@@ -36,13 +36,13 @@ Les trois revues sont internes. Deux cas simples ont aussi été reproduits en m
 Complément à publier avant les corrections, dans cet ordre :
 
 - [x] **R29-C1 — Provenance des copies, priorité initiale.** Règle autonome et branchement local vérifié ; aucun rapprochement par suffixe. Les anciens chemins relatifs demandent une correspondance exacte ou une table explicite. Les tests fictifs refusent la mauvaise copie. La reproduction publique de toute l'intégration reste C5, comme précisé ci-dessous.
-- [ ] **R29-C2 — Mémoire avant chargement.** Relier la taille des fenêtres à la capacité du processeur. Vérifier dimensions et budget cumulé avant le chargement des pixels. Tester un refus avant lecture pour une fenêtre trop longue ou une image surdimensionnée. La revue a constaté l'ordre des opérations ; aucun essai d'épuisement de mémoire n'a été lancé.
+- [x] **R29-C2 — Mémoire avant chargement.** Capacités déclarées, dimensions, format et budget cumulé vérifiés avant accès aux pixels. Refus et paramètres conservés. Le composant et l'exercice sont publics ; le branchement au pilote est corrigé localement et fourni en patch. Le bilan ci-dessous distingue estimation et pic mémoire réel.
 - [ ] **R29-C3 — Galerie importée.** Tester les chemins relatifs et les empreintes contradictoires d'un même fichier sous deux identifiants. Valider les entrées avant la création des médias et vérifier chaque empreinte attendue. La revue est statique ; ces deux scénarios restent à reproduire par tests fictifs.
 - [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
 - [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 est réalisée selon le bilan ci-dessous. La prochaine étape est **R29-C2**, avant le prochain lot réel.
+R29-C1 et R29-C2 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C3**, avant le prochain lot réel.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
@@ -90,6 +90,58 @@ Les contrôles couvrent le SVG, les liens locaux, les avis GPL, les versions et 
 Parmi les 20 fichiers du travail inachevé, 17 sont intacts ; seuls le branchement, ses tests et le guide local changent.
 Les autres changements publics après cette reproduction concernent les Markdown et le réglage des fins de ligne du patch.
 La règle, l'exemple et leurs tests restent ceux du commit reproduit. Aucun tag, release ou qualification scientifique nouvelle.
+
+### Plan détaillé R29-C2 — contrôler avant de charger
+
+Mandat du 28 novembre 2026 : suivre la reprise, copies locales seulement et sans accès USB.
+Le plan est committé et publié avant les nouveaux tests et le code.
+Objectif : refuser une fenêtre trop longue, une géométrie incompatible ou un budget de chargement dépassé avant l'accès aux pixels.
+
+- [x] **C2-01 — Préserver.** Enregistrer les empreintes du travail inachevé et les quatre fichiers complets de départ : `archive_survey.py`, `archive_processing.py` et leurs deux fichiers de tests. Publier depuis une copie Git isolée. Les autres composants, seuils et résultats restent intacts.
+- [x] **C2-02 — Définir un contrôle autonome.** Ajouter `src/gar/archive_load_budget.py`, avec la seule bibliothèque standard, et `tests/test_archive_load_budget.py`. Entrées : nombre de poses, dimensions, format de stockage et capacités déclarées du processeur. Refuser les valeurs invalides. Le calcul ne lit aucun FITS et n'alloue aucun tableau d'image.
+- [x] **C2-03 — Fixer les limites avant les essais.** Garder les capacités existantes du processeur : huit poses et 20 000 000 pixels natifs par pose ; géométrie paire d'au moins 64 pixels par côté pour les traitements natifs. Un processeur de test peut déclarer ses propres besoins de géométrie, jamais relever silencieusement les limites du processeur natif. Budget de chargement par défaut : **256 Mio**. Estimer huit octets décodés par pixel pour les entrées conservées, une copie transitoire de la plus grande pose et une réserve de **16 Mio**. Conserver estimation, budget et motif dans le bilan. Ce modèle ne borne pas toute la mémoire du processus, les bibliothèques ou le système.
+- [x] **C2-04 — Prouver l'ordre.** Ajouter des tests fictifs qui échouent avec l'ancien code : neuf poses avec le processeur natif, dimensions invalides, pixels trop nombreux, budget cumulé dépassé. Utiliser des métadonnées et des sentinelles qui interdisent l'accès aux données ; ne pas créer de grande image ni épuiser la mémoire. Tester limites exactes, mise à l'échelle FITS et tailles de pixels courantes.
+- [x] **C2-05 — Intégrer localement.** Lire et revalider tous les en-têtes d'une fenêtre avant la première lecture de pixels. Refuser les stockages compressés ou non pris en charge avant leur décodage. Lier les capacités aux quatre fonctions natives de traitement. Vérifier la configuration avant les lectures, déplacer la validation de géométrie avant conversion flottante et conserver un refus explicite par fenêtre lorsque nécessaire. Inclure le budget et les capacités dans la signature de reprise.
+- [x] **C2-06 — Publier un exercice reproductible.** Ajouter `examples/check_archive_load_budget.py`, un schéma fictif et un guide illustré dès 10 ans. Définir octet, pixel, fenêtre, estimation et Mio avant emploi ; donner commandes, résultats, erreurs et limites. Suivre `docs/REDACTION-ACCESSIBLE.md` sans annoncer conformité complète ou compréhension enfant vérifiée. Actualiser README, TUTORIEL, CHANGELOG, VERSIONING et le guide local de fouille.
+- [x] **C2-07 — Vérifier et publier.** Tests du composant, intégration fictive et non-régression locale, puis reproduction du composant depuis commit propre. Fournir un patch et les empreintes des quatre fichiers locaux. Vérifier le patch sur des copies des fichiers de départ, les licences, les liens, les versions et l'intégrité des autres travaux. Revue interne puis PR et contrôle de `main` distant/local.
+
+**Livraison et SemVer.** Même séparation que C1 : composant interne, tests, exemple et documentation publics ; branchement au pilote inachevé vérifié localement et fourni en patch.
+Les fichiers complets du pilote ne sont pas encore publiés : sa reproduction publique complète reste C5.
+La version publique reste `0.16.0-alpha.1` / `0.16.0a1`, sans changement d'une commande ou d'un contrat déjà livré.
+La cible locale `0.17.0-alpha.1` reste non livrée. Aucun tag, release, nouvelle analyse réelle ou requête astronomique.
+
+**Critère de fin.** Les tests prouvent le refus avant accès aux pixels, sans grande allocation.
+Les décisions sont traçables ; une estimation ne devient pas une mesure du pic mémoire ou une garantie contre tout manque de mémoire.
+R29-C3 à C5 et le prochain essai réel restent distincts.
+
+### Bilan R29-C2
+
+Plan **`0222ad1`** publié et commit distant contrôlé avant les tests et le code.
+Trois tests de non-régression échouent sur l'ancien code : neuf poses natives, grand en-tête et géométrie impaire atteignaient le chargeur.
+Après correction, les refus précèdent les tableaux de pixels. Le budget et les capacités entrent dans la signature de reprise.
+Les limites natives de huit poses, 20 000 000 pixels et les seuils historiques restent inchangés.
+
+La revue interne relève le cas des groupes aléatoires FITS, dont le stockage diffère d'une image ordinaire.
+Un test sur un en-tête de 2 880 octets interdit l'accès à ses données ; le format est refusé.
+Aucune grande image ou expérience d'épuisement de mémoire n'est créée.
+Les trois avertissements de fichiers tronqués concernent uniquement les en-têtes fictifs incomplets préparés pour les tests négatifs.
+
+Les **204 tests fictifs locaux passent en 6,20 s**, dont 41 tests du composant C2.
+Les composants publics C1 et C2 passent aussi ensemble : **67 tests en 0,18 s** dans la copie isolée.
+Ces ensembles se recouvrent ; leurs effectifs ne s'additionnent pas comme des validations indépendantes.
+La règle n'annonce ni pic mémoire mesuré ni garantie contre tout manque de mémoire.
+
+Le patch de quatre fichiers est appliqué à leurs copies de départ ; les quatre textes finaux ont les empreintes canoniques attendues.
+Les deux états de départ concernés par C1 prolongent bien son patch précédent.
+Quinze des vingt fichiers du travail inachevé restent intacts ; seuls les quatre fichiers C2 et le guide local changent.
+Le schéma, les alternatives textuelles, les liens locaux, les avis GPL et les trois valeurs de version publique sont contrôlés.
+La reproduction publique complète du branchement reste C5 ; les fichiers complets de départ sont encore locaux.
+Reproduction publique depuis le commit propre **`b5a1ba0`** : les 67 tests C1/C2 passent en 0,18 s.
+L'exemple C2 fonctionne en mode Python isolé et termine avec le code 0.
+Ses quatre décisions attendues sont reproduites, avec 166 076 416 octets estimés pour le cas accepté et 304 777 216 pour le refus cumulé.
+Les cas refusés avant estimation gardent une valeur inconnue, jamais une quantité nulle déduite.
+Le patch reste identique dans cette copie propre ; les derniers changements après reproduction concernent seulement les Markdown.
+Aucun tag, release, nouvelle donnée réelle ou qualification scientifique n'est annoncé.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|

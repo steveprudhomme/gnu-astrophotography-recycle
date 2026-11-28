@@ -12,6 +12,10 @@ Il ne change aucune commande ou contrat public déjà livré : `VERSION`, `pypro
 Le branchement au pilote `0.17` est vérifié localement et fourni comme patch, avec son état de départ identifié.
 Cette publication préparatoire ne constitue pas la livraison du pilote général ; C5 conserve cette responsabilité.
 
+R29-C2 suit cette même séparation : composant interne de budget, exemple et tests publics ; branchement au pilote inachevé fourni en patch.
+Le contrôle avant chargement ne change aucune commande ou contrat public déjà livré.
+La version publique reste `0.16.0-alpha.1` / `0.16.0a1` ; la cible locale `0.17` reste non livrée jusqu'à C5.
+
 Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique est dans [VERSION](VERSION) : **0.16.0-alpha.1**. Elle ajoute la préparation d’un contrôle positif et une référence géocentrique conditionnelle, sans changer les moteurs. Elle ne crée pas de release et ne change pas les anciens résultats scientifiques.
 
 ## Ce que la version décrit
