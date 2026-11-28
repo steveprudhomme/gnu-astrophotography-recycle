@@ -8,6 +8,7 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Intégration locale au pilote inachevé : décision traçable par entrée, refus d'un chemin structuré remplaçant sa racine, table incluse dans la signature de reprise et contrôles d'empreintes conservés.
 - Composant, tests, exemple fictif et tutoriel illustré publiés. Patch et empreintes fournis pour examiner les deux fichiers locaux ; reproduction publique complète de ce branchement réservée à C5.
 - Version publique conservée à `0.16.0-alpha.1` ; aucune commande ou contrat public existant modifié, aucun tag ou release. Aucun seuil, moteur historique ou FITS réel changé.
+- Vérifications : trois échecs attendus avant correction, 146 tests fictifs locaux réussis après correction, puis 26 tests publics et l'exemple isolé reproduits depuis `f2660a8`. Dix-sept autres fichiers du lot inachevé restent intacts ; la revue ne constitue pas une validation scientifique indépendante.
 
 ## Reprise du projet — 28 novembre 2026
 

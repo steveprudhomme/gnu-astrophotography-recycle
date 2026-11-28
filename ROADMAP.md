@@ -51,13 +51,13 @@ Mandat du 28 novembre 2026 : corriger C1, sur copies locales seulement et sans a
 Le plan est committé, publié et vérifié avant tout code ou test nouveau.
 Objectif : ne jamais compter la copie d'une autre observation après un rapprochement par fin de chemin.
 
-- [ ] **C1-01 — Préserver.** Garder les empreintes des 20 fichiers du lot inachevé. Isoler la publication dans une branche depuis `main` vérifié. Les changements attendus dans le travail local concernent seulement `archive_survey.py` et ses tests.
-- [ ] **C1-02 — Définir la règle.** Ajouter `src/gar/archive_provenance.py`, sans lecture de fichier ni réseau. Un identifiant complet connu impose une correspondance exacte. Un ancien chemin relatif exige soit un identifiant relatif exactement identique, soit une table explicite reliant ce chemin à un identifiant du manifeste des copies. Aucun repli par suffixe. Une table ne peut pas remplacer un identifiant complet déjà connu.
-- [ ] **C1-03 — Prouver le refus.** Ajouter `tests/test_archive_provenance.py` : deux archives et un même nom de pose, aucune empreinte historique, octets identiques dans deux origines, chemin relatif sans table, table contradictoire ou absente du manifeste, entrée invalide, cas exact accepté et convention Windows documentée. Vérifier les tests de non-régression sur l'ancienne règle avant la correction intégrée.
-- [ ] **C1-04 — Intégrer localement.** Relier `_find_copies` et `_prepare_records` à la règle commune. Accepter une table explicite par l'argument interne `source_map`. Garder motif, méthode et identifiant retenu dans le bilan privé. Inclure la table dans la signature de reprise ; une table changée refuse une ancienne reprise. Conserver les contrôles d'empreinte et l'état de chaque entrée refusée ou indisponible.
-- [ ] **C1-05 — Rendre la correction reviewable.** Publier la règle autonome, ses tests et un exemple fictif exécutable. Le moteur général reste inachevé jusqu'à C5. Fournir un patch d'intégration avec empreintes de départ et d'arrivée pour les deux fichiers locaux ; ces fichiers ne sont pas encore présents dans `main`. Le patch n'est pas une commande de traitement d'images.
-- [ ] **C1-06 — Documenter.** Ajouter un schéma fictif et un tutoriel dès 10 ans : provenance, copie, nom ambigu, résultat attendu, erreurs et limites. Actualiser README, CHANGELOG, VERSIONING, TUTORIEL et le guide local de fouille si nécessaire. Un exemple public doit fonctionner depuis une copie propre.
-- [ ] **C1-07 — Vérifier et publier.** Tests de provenance et d'intégration fictifs, non-régression du lot local, puis vérifications publiques adaptées depuis une copie propre. Contrôler le patch, les anciens fichiers, les licences, les liens et les données publiées. Revoir et intégrer par PR, vérifier `main` distant et local.
+- [x] **C1-01 — Préserver.** Garder les empreintes des 20 fichiers du lot inachevé. Isoler la publication dans une branche depuis `main` vérifié. Les changements attendus dans le travail local concernent seulement `archive_survey.py` et ses tests.
+- [x] **C1-02 — Définir la règle.** Ajouter `src/gar/archive_provenance.py`, sans lecture de fichier ni réseau. Un identifiant complet connu impose une correspondance exacte. Un ancien chemin relatif exige soit un identifiant relatif exactement identique, soit une table explicite reliant ce chemin à un identifiant du manifeste des copies. Aucun repli par suffixe. Une table ne peut pas remplacer un identifiant complet déjà connu.
+- [x] **C1-03 — Prouver le refus.** Ajouter `tests/test_archive_provenance.py` : deux archives et un même nom de pose, aucune empreinte historique, octets identiques dans deux origines, chemin relatif sans table, table contradictoire ou absente du manifeste, entrée invalide, cas exact accepté et convention Windows documentée. Vérifier les tests de non-régression sur l'ancienne règle avant la correction intégrée.
+- [x] **C1-04 — Intégrer localement.** Relier `_find_copies` et `_prepare_records` à la règle commune. Accepter une table explicite par l'argument interne `source_map`. Garder motif, méthode et identifiant retenu dans le bilan privé. Inclure la table dans la signature de reprise ; une table changée refuse une ancienne reprise. Conserver les contrôles d'empreinte et l'état de chaque entrée refusée ou indisponible.
+- [x] **C1-05 — Rendre la correction reviewable.** Publier la règle autonome, ses tests et un exemple fictif exécutable. Le moteur général reste inachevé jusqu'à C5. Fournir un patch d'intégration avec empreintes de départ et d'arrivée pour les deux fichiers locaux ; ces fichiers ne sont pas encore présents dans `main`. Le patch n'est pas une commande de traitement d'images.
+- [x] **C1-06 — Documenter.** Ajouter un schéma fictif et un tutoriel dès 10 ans : provenance, copie, nom ambigu, résultat attendu, erreurs et limites. Actualiser README, CHANGELOG, VERSIONING, TUTORIEL et le guide local de fouille si nécessaire. Un exemple public doit fonctionner depuis une copie propre.
+- [x] **C1-07 — Vérifier et publier.** Tests de provenance et d'intégration fictifs, non-régression du lot local, puis vérifications publiques adaptées depuis une copie propre. Contrôler le patch, les anciens fichiers, les licences, les liens et les données publiées. Revoir et intégrer par PR, vérifier `main` distant et local.
 
 **SemVer.** La version publique reste `0.16.0-alpha.1` (`0.16.0a1`).
 La règle publiée est un composant interne préparatoire : aucune commande ni contrat public `gar` existant ne change.
@@ -84,7 +84,12 @@ Le patch est appliqué à des copies des deux fichiers de départ, dont les empr
 Les deux textes d'arrivée possèdent les empreintes canoniques attendues. Les fins de ligne du patch sont fixées à LF dans Git.
 Ce contrôle local n'est pas une reproduction publique de l'intégration : les fichiers complets de départ attendent C5.
 Le guide de fouille local signale l'effet sur les anciens inventaires relatifs et la CLI encore à intégrer.
-Reproduction du composant depuis commit propre et publication finale : à consigner après exécution.
+Reproduction publique depuis le commit propre **`f2660a8`** : les 26 tests passent en 0,10 s.
+L'exemple isolé rend le code 0 et les trois décisions attendues, sans installation du pilote ou observation.
+Les contrôles couvrent le SVG, les liens locaux, les avis GPL, les versions et les empreintes du patch.
+Parmi les 20 fichiers du travail inachevé, 17 sont intacts ; seuls le branchement, ses tests et le guide local changent.
+Les autres changements publics après cette reproduction concernent les Markdown et le réglage des fins de ligne du patch.
+La règle, l'exemple et leurs tests restent ceux du commit reproduit. Aucun tag, release ou qualification scientifique nouvelle.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
