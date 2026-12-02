@@ -47,6 +47,28 @@ Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
 
+### Plan détaillé R29-C5 — intégrer avant le pilote
+
+Plan du 2 décembre 2026. Publier et vérifier ce commit avant le code et les nouveaux tests.
+Objectif : livrer les commandes expérimentales de fouille avec les protections C1 à C4.
+Les copies restent locales. Aucun accès USB, catalogue externe ou traitement réel pour cette intégration.
+
+- [ ] **C5-01 — Préserver et isoler.** Sauvegarder les 20 fichiers inachevés et leurs empreintes. Intégrer leurs copies dans une branche issue du `main` vérifié. Conserver les moteurs et résultats historiques.
+- [ ] **C5-02 — Terminer les commandes.** Exposer `--source-map` et `--maximum-load-mib`. Refuser les clés JSON répétées de la table de provenance. Valider les références locales avant analyse et conserver leur empreinte. Ancrer les nouvelles commandes dans `local/` du dossier courant, avec le registre explicite des racines privées supplémentaires.
+- [ ] **C5-03 — Borner la lecture des galeries.** Avant la sortie et les pixels, contrôler les en-têtes des médias représentés : image FITS ordinaire 2D et budget par pose. Relire le descripteur avant décodage. Les fiches différées ne lisent ni pixels, ni en-têtes, ni empreintes réelles. Conserver les déclarations et refus explicites.
+- [ ] **C5-04 — Relire et commenter en FR/EN.** Trois attributions distinctes : moteur (`archive_detection.py`), pipeline (`archive_survey.py`, `archive_processing.py`), galerie (`archive_gallery.py`, `archive_privacy.py`, exemple). Le coordinateur traite CLI, identification, contrats et intégration. Expliquer unités, choix, limites et invariants avec des commentaires utiles bilingues. Les agents ne changent ni seuils, ni branche, ni version, et ne committent pas. Comparer la structure du code pour les changements documentaires seuls.
+- [ ] **C5-05 — Définir le contrat et enseigner.** Publier `docs/CONTRAT-FOUILLE-ARCHIVES.md` et sa version anglaise. Expliquer commandes, reprise, budgets, états partiels et limites d'identification. Actualiser le guide de fouille, le tutoriel illustré, README, CHANGELOG et VERSIONING. Garder les preuves historiques C1–C4, en précisant que les fichiers complets sont désormais livrés après C5. Le chantier bilingue global reste suivi séparément.
+- [ ] **C5-06 — Vérifier sans observations.** Tests fictifs des commandes, refus avant chargement, reprise identique ou incompatible, puis suite adaptée complète. Exécuter la recette synthétique fixée sans retoucher les profils après résultats. Reproduire depuis un commit propre ; vérifier le paquet installé, les licences, liens, versions et absences de données privées nouvelles.
+- [ ] **C5-07 — Publier et réconcilier.** Cible SemVer `0.17.0-alpha.1`, équivalent Python `0.17.0a1`, nouvelle surface expérimentale additive. Publier les étapes vérifiées, revoir la PR, intégrer puis contrôler `main` distant et local. Préserver les 20 originaux avant synchronisation. Aucun tag ou release automatique. Revoir R29-06 ensuite.
+
+**Critère de fin.** Une copie propre reproduit les essais fictifs et les commandes publiées.
+Chaque entrée refusée ou partielle garde une raison. Une recherche terminée reste limitée aux hypothèses configurées.
+Le budget concerne le chargement estimé, pas le pic mémoire total.
+Les positions en pixels ne suffisent pas à identifier un objet céleste ; les références hors ligne ne qualifient pas l'horloge.
+Ce lot n'ajoute aucun candidat réel et ne garantit pas la récupération de tous les mobiles.
+
+### Plan détaillé R29-C1 — provenance des copies
+
 Mandat du 28 novembre 2026 : corriger C1, sur copies locales seulement et sans accès USB.
 Le plan est committé, publié et vérifié avant tout code ou test nouveau.
 Objectif : ne jamais compter la copie d'une autre observation après un rapprochement par fin de chemin.
