@@ -2,7 +2,7 @@
 
 [French source](../TUTORIEL.md).
 
-**Partial English translation.** This page covers the introduction and chapters 1–36 only, from source commit `f6053ce` (lines 1–1849). Later chapters remain in the French source. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied.
+**Translation status: complete draft of frozen chapters 1–56; final synchronization/review pending.** Source commit: `f6053ce`. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
 
 **Starting out, even at age 10? First open [Build the application, step by step (French)](../DEMARRER-DE-ZERO.md).** That guide is part of this tutorial. It includes images for each main task, explained terms, installation from scratch, commands to copy, expected results and troubleshooting for every available module. This file is the detailed development log. The contracts provide further detail.
 
@@ -1852,3 +1852,959 @@ Final overall suite: **728 passing tests in 341.74 seconds**, including 39 new s
 Tests are local; no automated GitHub check is configured in the repository.
 Integration preserves both prior plans and reproduction evidence.
 After integration, compare the `main` commit on GitHub, the remote reference and the local copy.
+
+## 37. Plan archive searches and tracking
+
+On 18 November 2026, the maintainer clarifies the goal: recover passages missed in the large FITS collection.
+**Tracking** links an object's positions between frames. A candidate is a proposal to check.
+The [roadmap's tracking section (French)](../../ROADMAP.md#tracking-des-objets-mobiles) preserves this direction, its 14 tasks and four milestones.
+Unchecked boxes indicate planned work. They do not describe a search already performed.
+
+![Conceptual diagram of planned work: copies, sessions, four searches, candidate review, references and summary](../images/schema-tracking-archives.svg)
+
+**Read without the image.** We start from local copies grouped into sessions.
+Planned searches concern moving points, diffuse comets, streaks and, later, faint objects.
+Candidates will have original views, measurements and GIFs when data allow a useful animation.
+They will be reviewed, then compared with available references. The summary will retain examined, rejected and uncertain domains.
+This drawing is a conceptual diagram made for documentation. It represents no real data or screenshot.
+
+### Understand the planned steps
+
+The first milestone targets a complete session containing a known object, with readable images and motion measured in pixels.
+Later milestones diversify series, extend validated searches to the archive, then evaluate deeper searches.
+The current profile's speed limits are software choices; they do not describe a physical telescope limit.
+
+Point, diffuse-source and streak searches do not necessarily share criteria.
+Future profiles will therefore have their own plans and checks. Historical engines and results remain preserved.
+The plan also distinguishes an image useful for locating objects from one sufficiently qualified for scientific measurement.
+
+A candidate without a match remains unidentified. Discovery will never be inferred from that absence alone.
+To measure missed objects, the plan includes known real cases and separate synthetic additions.
+**Coverage** will indicate which files, areas and motions were actually examined.
+A result without candidates will remain limited to that coverage and measured sensitivity.
+
+### Check this documentation update
+
+Read the tracking section and check identifiers TR-01 to TR-14 and milestones T1 to T4.
+Check links to references and this tutorial. The diagram has an accessible title and description.
+The change concerns the roadmap, diagram, documentary sources and change log.
+The version remains `0.16.0-alpha.1`. No scientific file or engine is modified; no external medium is consulted.
+Processing, new data queries and validations will be planned batch by batch before implementation.
+
+**Check performed.** All 14 tasks and four milestones are present in the expected order.
+Local links, target headings and the SVG file pass documentation checks.
+The diagram was also displayed in a local preview to check framing and readability.
+The `git diff --check` command reports no whitespace error.
+Code, versions and five already authorized real media remain identical.
+These checks concern documentation. They validate neither detection nor a child's understanding.
+
+## 38. Examine streaks in real series 3 and 4
+
+The maintainer requests this limited trial during the general search pause. That pause remains in force.
+The goal is to check whether streaks match known satellites, without naming them too quickly.
+An **orbit** describes a satellite's path. **Orbital elements** allow that path to be predicted.
+
+![Conceptual diagram: examine images, compare with references and preserve uncertainties](../images/schema-tracking-archives.svg)
+
+**Read without the image.** We examine original pixels, times and observed direction.
+We then compare streaks with calculated paths. Resemblance remains a hypothesis without sufficient checks.
+This diagram presents a method; it does not show an identified satellite in these series.
+
+### Check available information
+
+Both series contain 16 local frames. Their hashes agree with copy reports.
+Each exposure lasts 10 seconds. Times are distinct and site information is constant.
+The time scale is not explicitly declared. No complete sky model is recorded in these FITS files.
+The pixel-to-sky link must therefore be established and checked before precise comparison.
+Site coordinates remain private and are not transmitted.
+
+### Obtain historical orbits
+
+The maintainer authorizes SatChecker to receive only the observation date, without precise time.
+The private recipe calls `/tools/tles-at-epoch/`, with the Julian day at midnight and explicit pagination.
+A **Julian day** is a number representing a date in astronomy. Midnight avoids transmitting the observed time.
+The first request asks for a 100-row page. After it times out, a second asks for only one row.
+Both attempts time out without a usable response. Requests and errors stay in a local Git-ignored folder.
+Even if received, one page would not be a complete catalogue: pagination and element dates would need checking.
+
+### Examine other explanations
+
+A streak may come from a satellite, aircraft, meteor or sensor effect.
+Examine width, interruptions and intensity changes, then compare with neighbouring images and raw pixels.
+None of these clues alone gives a certain identity.
+A streak present in the raw FITS file cannot be attributed solely to display alignment.
+
+**Result: no satellite identified.** Unavailable downloads do not prove absence of satellites in photographs.
+These checks qualify neither the clock nor astrometry. No engine is modified, and no orbital calculation runs without a reference.
+See the [sources for this trial (French)](../SOURCES.md#identification-ciblée-des-traînées) for orbits and visual ambiguities.
+
+## 39. Try an adaptation of the method presented at AMOS
+
+This trial concerns only series 3 and 4. The general search remains paused.
+The [AMOS plan (French)](../../ROADMAP.md#essai-amos-adapté-aux-séries-3-et-4) is published before the private prototype.
+The study uses closely spaced images. Our exposures last 10 seconds, with nearly five minutes between selected frames.
+We therefore cannot assume that a passage continues in the next frame.
+
+![Conceptual diagram of the process: images, search, examination and references](../images/schema-tracking-archives.svg)
+
+**Read without the image.** We align stars, then calculate a median reference image.
+Subtracting this reference highlights changes. A **Hough** accumulator then searches for alignments of bright pixels.
+This calculation proposes lines; it does not recognize their origin. The drawing is conceptual, without an identification result.
+
+### Prepare, then check the prototype
+
+Already accepted rotation and translation models are reused without new fitting.
+Two-by-two-pixel blocks give mean intensity, masking invalid or saturated blocks.
+Interpolated images serve exploratory proposals. Final positions should be remeasured on native pixels.
+The median is calculated over eight aligned frames; subtracting it can also weaken some signals.
+
+Before the real trial, three synthetic checks run: horizontal streak, diagonal streak and fixed stars with noise.
+Both streaks are recovered. The fixed control proposes no line. This small check does not measure general performance.
+The threshold is fixed at five times difference-image noise, with integer angles from 0 to 179 degrees.
+A proposal requires at least 30 votes and a length of at least 24 reduced pixels.
+These parameters remain identical after examining real results. They are not presented as the AMOS authors' parameters.
+
+### Read the real result
+
+The large streak in frame 8 of series 3 is recovered. Seven line fits are retained.
+Several fits follow that same streak; they are not seven distinct objects.
+The fainter streak in frame 3 is not recovered. No line is proposed in series 4.
+These results show misses. A zero does not prove absence of streaks or satellites.
+
+The prototype also preserves each difference pixel's maximum and the corresponding frame index.
+These composites, differences and drawn lines stay private with numerical results. Input hashes remain unchanged.
+Drawn lines are calculated annotations on real images, not objects added to FITS files.
+
+**Identification is not performed.** Historical downloads remain unavailable and sky geometry needs checking.
+A future comparison would use SGP4 to predict trajectories and compare them with streaks during exposures.
+The prototype reuses part of the published steps. It reproduces neither the whole AMOS system nor its reported performance.
+
+## 40. Compare a streak locally with historical orbits
+
+This trial continues with series 3 and 4 only. The general search remains paused.
+The comparison plan and assumptions are committed and published before calculation.
+
+![Conceptual diagram: examine a proposal, compare with references, then preserve limits](../images/schema-tracking-archives.svg)
+
+**Read without the image.** A measured line is compared with passages calculated at the same time and from the same assumed place.
+The comparison gives ranked hypotheses. It does not automatically give a certain identity.
+This drawing is conceptual; real images and hypothesis names stay in private reports.
+
+### Download and count references
+
+An IPv4 HTTPS client succeeds where the first downloads timed out. Only the authorized date is sent.
+The 14 pages give 27 779 rows for 27 714 distinct satellite identifiers.
+Some identifiers have several element sets; exact repeats also exist. These differences are kept in the summary.
+Page counts agree with the announced total. This does not prove a complete catalogue of every possible satellite.
+
+### Connect the measured line to the sky
+
+Hashes show that series 3's first frame matches a frame already registered to a local sky reference.
+Transforming frame 8 to that first frame allows this link to be reused without a new Gaia download.
+The large streak measurement uses native pixels; 554 bright pixels support fitting after residual checks.
+The streak reaches the field edge. Its visible length must not simply be divided by ten seconds to obtain speed.
+The absolute error budget and clock remain unqualified.
+
+### Calculate passages without sending the location
+
+SGP4 2.27 is installed in a dedicated private folder, without changing the paused application's dependencies.
+A published reference vector is reproduced. A round-trip direction-conversion check also passes.
+These technical checks do not prove correctness of real times, location or orbits.
+Transformations follow TEME, ITRS, then topocentric direction as described by Astropy.
+**Topocentric** means viewed from the observing location here. Location coordinates stay on the computer.
+Automatic downloads of Earth-related tables are disabled during calculation; already supplied tables are used.
+
+Elements more than seven days from observation are excluded: 539 rows, leaving 27 240 sets.
+Propagation errors are preserved. Element sets are not counted as that many distinct satellites.
+The first screen covers 16 frames. For the large streak, 25 sets pass to the fine grid and nine remain in geometric ranking.
+This first screen within ten degrees of the field is not an identification of other streaks in the series.
+
+### Preserve the result's conditional nature
+
+One hypothesis stands out for the large streak but remains unconfirmed.
+DATE-OBS is interpreted as UTC for this trial. The window runs from ten seconds before to twenty seconds after, in 0.1-second steps.
+Altitude is not supplied. Two separate calculations at 0 and 500 metres show its effect on the predicted passage.
+These heights test sensitivity; neither is fitted to make the trajectory match the photograph.
+The private figure overlays the measured native line and both predictions. Drawn trajectories are not added to FITS files.
+Other faint streaks still need measuring before an equally precise comparison.
+
+Private reports preserve the catalogue, named hypotheses, errors, transformations and figure.
+The [orbital sources (French)](../SOURCES.md#calcul-orbital-local) describe tools used. No historical engine or earlier result is modified.
+
+## 41. Finish targeted review before the general search
+
+The maintainer requests completion of series 3 and 4, then a stop before restarting the whole archive.
+The plan and stopping point are published before work. Historical engines remain intact.
+The [step-by-step guide (French)](../REVUE-TRACES-CIBLEE.md) explains the method, new terms and how to read the summary.
+
+### Targeted examination result
+
+All 16 frames are examined. Four streaks are selected visually before the new orbital comparison.
+Three give a plausible match. A fourth is too faint for a convincing association.
+Names, times, coordinates and real views stay in the maintainer's private folder.
+The other twelve frames have no clear additional streak in this review; their absence is not proved.
+
+The line-integration supplement recovers both synthetic controls, including a faint line.
+The noise-only image proposes no line. Yet real backgrounds produce 935 proposals, often linked to edges or stellar residuals.
+The score is not a probability. This small check therefore does not validate Seestar performance.
+Proposals and misses remain preserved. Parameters are not tuned after examination to improve results artificially.
+
+### Check measurements and hypotheses
+
+All four measurements use native pixels. A synthetic measurement case recovers endpoints within one native pixel.
+Held-out stars check the geometric link between series. The complete absolute budget remains open.
+Map height is converted locally with the documented HT2 grid; the round trip is checked.
+Exact telescope height and precise horizontal reference frame remain unknown.
+Orbital predictions are drawn without fitting them to the observed streak.
+
+Compatible time intervals are calculated for start, middle and end conventions.
+Two passages serve the first calculation, then a third distinct passage checks consistency.
+That check has already been examined and shares catalogue and geometry. It is neither independent nor blind.
+The UTC and exposure-start assumption remains compatible. This does not qualify the clock or justify modifying FITS files.
+
+### Reproduce the reasoning with a fictional example
+
+![Three entirely fictional intervals and their conditional intersection, without real Seestar data](../images/exemple-intervalles-fictifs.svg)
+
+**Read without the image.** A accepts −5 to +3 seconds; B accepts −6 to +1.
+Their intersection is −5 to +1. C accepts −4 to +2; all three leave −4 to +1.
+These numbers are invented to explain calculation. They are not values from the maintainer's observations.
+
+From PowerShell at the project root:
+
+```powershell
+.\.venv\Scripts\python.exe examples/trace_time_intervals.py local/mon-exemple-intervalles-01.svg
+```
+
+The program creates the SVG and prints intervals, intersection and `clock_qualified: false`.
+An existing file causes an error asking for a new name. No observation or external query is used.
+The example works with Python's standard library alone. It runs no survey engine.
+
+### Close the targeted work
+
+The private gallery gathers 16 views and four cards, with measurements, orbital hypotheses, limits and provenance.
+Hashes of all 16 FITS files remain identical. The public figure is entirely synthetic; new real views are not published.
+Checks cover calculation, files and display. No trial with a child or complete accessibility audit is claimed.
+The general application suite is not rerun for this closure. Its previous execution remains interrupted and is not a success.
+
+**Stop before the large analysis, as requested.** The general application batch remains paused, without a new published version, tag or release.
+
+## 42. Resume the project after a pause
+
+**Update of 28 November 2026.** The maintainer reactivates the project.
+The stop described in the previous section now belongs to history.
+We first resume checks on unfinished work. The public version remains `0.16.0-alpha.1`.
+
+### Understand resuming
+
+Imagine a notebook left open. Before continuing, find the page and reread notes.
+For software, check files, rules and already preserved trials.
+A **hash** is a code calculated from a file. It helps check that the file stays intact.
+A **Git working copy** contains a branch's files. It allows a change to be isolated.
+
+![Resume diagram: preserve work, publish the plan, check, then choose a local trial](../images/schema-reprise-projet.svg)
+
+**Read without the image.** Preserve unfinished files and their hashes.
+Publish the plan. Three reviews examine the engine, batch organization and gallery.
+Synthetic tests complement those reviews. Their summary guides the correction or next trial.
+This drawing explains work order. It is neither a screenshot nor a new observation.
+
+### See the state of your copy
+
+Open PowerShell in the project folder. Read the three commands before executing them.
+These commands run no image processing.
+
+```powershell
+git status --short
+git diff --stat
+git log -1 --oneline
+```
+
+1. `git status --short` lists modified files. Empty output means this copy has no local change.
+2. `git diff --stat` summarizes tracked differences. New untracked files are not yet included.
+3. `git log -1 --oneline` shows this branch's last commit. Its identifier locates that state.
+
+**Possible error:** “not a git repository” means the terminal is not in the repository.
+Open the correct folder and try again. Do not delete displayed files to make a difference disappear.
+
+### Check before real images
+
+The [R29 plan (French)](../../ROADMAP.md#reprise-du-28-novembre-2026) assigns three reviews: engine, pipeline and gallery.
+The **pipeline** organizes steps and keeps a batch's progress.
+The coordinator also reviews identification and application commands.
+Initial tests use only synthetic images. Existing real evidence remains preserved.
+
+The expected result is a summary: what works, what fails and what remains unknown.
+If correction is needed, its plan is published before changing the program.
+Before a new real batch, check copies, free space and trial rules.
+Parameters are fixed before results. No original is modified.
+
+**Small check.** Can you explain why “active project” does not mean “the whole archive already analysed”?
+Expected answer: resuming starts with checks; the summary will identify images actually processed.
+The [accessible-writing rules (French)](../REDACTION-ACCESSIBLE.md) apply here, without a claim of full compliance or a child trial.
+
+### What the first check showed
+
+Three agents reviewed distinct parts. The coordinator also reviewed identification and commands.
+The **106 targeted synthetic tests passed in 6.48 seconds** on unfinished local work.
+The first run failed on temporary-folder permissions. The rerun used a new local folder.
+These tests do not prove that every situation is covered.
+
+A simple example shows why provenance matters.
+Two archives can each contain a file named `champ/pose.fit`.
+The same name does not prove the same observation.
+Review found an overly permissive match by path ending.
+The first correction must refuse that match when a different complete identifier is already known.
+
+Another example concerns covered duration.
+The current profile searches for a point pair separated by at least half the window.
+A passage visible only at the start can therefore be missed, even on three frames.
+This limit must remain visible; the brightness threshold will not change to hide the miss.
+
+The [resume summary and tasks (French)](../../ROADMAP.md#bilan-de-reprise-et-corrections-à-préparer) also preserve memory and gallery points.
+Scenarios not yet reproduced are distinguished from the two examples checked in memory.
+Resume application tests use six still-local `tests/test_archive_*.py` files.
+They are not supplied by public version `0.16.0-alpha.1` alone. No missing public command is presented as reproducible.
+
+## 43. Check provenance before choosing a copy
+
+The [R29-C1 guide (French)](../PROVENANCE-COPIES.md) explains the rule, new terms and each expected result.
+The same file name can occur in two archives.
+The program must find declared provenance, then check the copy's hash.
+
+![Fictional diagram: a copy from archive B does not replace the observation expected from A; old relative paths require an explicit declaration](../images/schema-provenance-c1.svg)
+
+**Read without the image.** The inventory expects a frame from A. The manifest offers only the same-named frame from B.
+The rule keeps the unavailable state. It does not choose B because its path ending resembles A's.
+For an old relative path, an explicit table can designate A if provenance is actually known.
+The diagram is entirely fictional. It shows no private file or observation result.
+
+From PowerShell at the repository root:
+
+```powershell
+python examples/check_archive_provenance.py
+```
+
+Read the three decisions: `unavailable`, `refused`, then `matched`.
+Code `0` means the fictional decisions are expected. No photograph is opened.
+If the example file cannot be found, check the current folder and repository-copy version.
+The guide gives other errors and useful actions.
+
+The provenance component is published separately. Its connection to local batch `0.17` is tested and supplied as a patch.
+That connection's starting files remain local: full public reproduction awaits C5.
+Detection thresholds, historical data and originals remain unchanged.
+
+## 44. Check space before loading images
+
+The [R29-C2 guide (French)](../BUDGET-CHARGEMENT.md) explains the loading budget with defined terms and a photo-free example.
+RAM holds data during calculations. One MiB is 1 048 576 bytes.
+A window groups frames processed together.
+
+![Fictional diagram: check headers, capacities and the estimate before loading pixels; default budget 256 MiB](../images/schema-budget-c2.svg)
+
+**Read without the image.** The program reads information from local copies.
+It checks frame count, size and format. It then estimates space planned for loading.
+Pixels are requested only after acceptance. A rejection retains its reason.
+This diagram explains a method; it shows neither a memory measurement nor a real observation.
+
+From PowerShell at the repository root:
+
+```powershell
+python examples/check_archive_load_budget.py
+```
+
+The expected result has four decisions: `accepted`, then `refused` three times.
+Code `0` indicates that fictional decisions are expected. No pixel array is created.
+If the file cannot be found, check the current folder and repository version.
+The guide provides other errors, their reasons and useful actions.
+
+The default budget is 256 MiB. The model allows eight bytes per decoded pixel, one transient copy and a 16 MiB reserve.
+This estimates loading, not a measurement or limit of all process memory.
+Searching and the system can need more. Resource qualification for full processing remains separate.
+Native capacities of eight frames and 20 000 000 pixels per frame remain unchanged.
+
+The component and exercise are public. Connection to four local files is supplied as a patch, with hashes.
+Complete starting files are not public yet: full public reproduction of this connection remains C5.
+Originals, historical thresholds and older reports remain intact. C2 uses no USB access or astronomical catalogue.
+
+## 45. Check consistency before drawing the gallery
+
+The [R29-C3 guide (French)](../GALERIE-COHERENTE.md) defines new terms and explains expected results.
+Two identifiers pointing to the same copy cannot declare different hashes.
+A card link uses the already validated absolute path, even if the input used a relative path.
+
+![Fictional diagram: consistent hashes for the same copy; contradictions are rejected before media creation](../images/schema-galerie-c3.svg)
+
+**Read without the image.** Two identical declarations remain consistent. Different declarations for the same copy cause rejection.
+A deferred card does not check the file's actual content.
+This drawing is a fictional diagram, not a screenshot or observation.
+
+From PowerShell at the repository root:
+
+```powershell
+python examples/check_gallery_integrity.py
+```
+
+Expected values are `accepted`, `refused` and `not_verified`, with return code `0`.
+If the example cannot be found, check the current folder and repository version.
+The guide explains other errors and useful actions. The example opens no observation file.
+The component is public; full reproduction of its connection to the local pilot remains C5.
+
+## 46. See what short passages can miss
+
+The guide exists in [French](../PASSAGES-COURTS.md) and [English](PASSAGES-COURTS.md), with the same example and limits.
+A seed pair is a pair of positions used to propose motion.
+In a 100-second window, the frozen profile requires a pair covering at least 50 seconds.
+
+![Bilingual fictional diagram: presence only at 0, 10 and 20 seconds, too short for a 50-second seed pair](../images/schema-passages-courts.svg)
+
+**Read without the image.** Three positions over 20 seconds give no sufficiently long pair.
+A `search_complete=True` result can therefore accompany this miss.
+The new diagnostic explains the searched domain; it does not promise searches for every moving object.
+The drawing illustrates fictional times, without a photograph or reconstructed screenshot.
+
+From PowerShell at the repository root:
+
+```powershell
+python examples/check_short_passage_coverage.py
+```
+
+The first case prints `[]` for permitted pairs; the second prints `[[0, 2]]`, with code `0`.
+These indices designate the first and third frames. The example does not search for positions.
+If the file cannot be found, check the current folder and repository version.
+The guide gives invalid inputs, useful actions and reproduction limits.
+Component comments are FR/EN; general bilingual coverage is tracked separately.
+
+## 47. Combine protections and try the synthetic survey
+
+This step corresponds to R29-C5. Complete application files now combine C1 to C4.
+Older patches remain evidence of preparatory stages. They need not be applied to this version.
+The initial C5 delivery is `0.17.0-alpha.1`, written `0.17.0a1` by Python.
+This edition also tracks `0.17.0-alpha.2` / `0.17.0a2`, preserving calculations and improving the registry and explanations.
+A prerelease allows checks on software that is still experimental.
+
+![Bilingual fictional diagram: local copies, checks before pixels, searches with resume and gallery; rejections remain preserved](../images/schema-integration-c5.svg)
+
+**Read without the image.** Manifests name copies. Checks verify provenance, hashes, headers and budget.
+Searching records each window. The gallery keeps cards, including those whose images are deferred.
+The budget estimates loading; it does not measure all memory used.
+A candidate still needs examination. The diagram is neither an observation nor a screenshot.
+
+### Prepare tools
+
+First complete [installation](../../INSTALL.en.md). Open PowerShell in the project folder.
+A beginner can ask an adult for help with this preparation.
+These commands access neither observations nor USB:
+
+```powershell
+$projectRoot = (Get-Location).Path
+$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+& $python -m gar --version
+& $python -m gar archive-survey --help
+```
+
+**Expected result in this edition.** The version is `0.17.0a2`. Help includes `--source-map` and `--maximum-load-mib`.
+If the command is unknown, check the installed version and finish installation from this project copy.
+If Python cannot be found, check the current folder; do not search on the observation medium.
+
+### Create and analyse invented images
+
+A **recipe** fixes synthetic images before the trial. A **seed** allows them to be made again.
+Answers are kept separately: searching does not receive them.
+Choose a new folder. The program refuses to overwrite an earlier experiment.
+
+```powershell
+$demoRoot = Join-Path $projectRoot 'local\atelier-c5-01'
+& $python .\examples\make_archive_demo.py $demoRoot --run --gallery-limit 3
+$LASTEXITCODE
+```
+
+**Expected result.** `development` and `reserved` each contain twenty synthetic frames, manifests, analysis and a gallery.
+`demonstration-summary.json` keeps observed counts. The script ends with code `0` if execution finishes.
+Also read analysis states: this script code does not guarantee every frame is usable.
+Rejections and negative results belong in the summary. Do not change thresholds to obtain a desired count.
+
+```powershell
+$summary = Get-Content -LiteralPath (Join-Path $demoRoot 'demonstration-summary.json') -Raw | ConvertFrom-Json
+$summary.development.summary
+Invoke-Item -LiteralPath (Join-Path $demoRoot 'development\gallery\index.html')
+```
+
+**Small check.** Find the analysed-frame count and deferred media.
+Open a card. Compare its positions with the still sheet before opening the GIF.
+GIF playback helps read motion; it does not represent real sky speed.
+
+### Resume without repeating windows
+
+A **resume** reuses results whose hashes agree.
+It requires the same copies, parameters and Python sources:
+
+```powershell
+$development = Join-Path $demoRoot 'development'
+& $python -m gar archive-survey (Join-Path $development 'inventory.json') --workset (Join-Path $development 'workset.json') --output (Join-Path $development 'analysis') --resume
+$LASTEXITCODE
+```
+
+**Expected result.** Completed windows are reread and checked; code is `0` or `2` depending on retained coverage.
+If parameters or code differ, resume is refused. Keep the older folder and choose new output.
+Never edit a hash in `checkpoint.json` to bypass rejection.
+To compare another profile, choose another output and its options before analysis.
+
+The [complete guide](FOUILLE-ARCHIVES.md) explains each file and deferred media.
+The contract exists in [French](../CONTRAT-FOUILLE-ARCHIVES.md) and [English](CONTRAT-FOUILLE-ARCHIVES.md).
+FR/EN comments also explain units, checks, steps and limits in new modules.
+Their structure comparison rules out calculation changes in files reviewed only for teaching.
+Translation of the whole repository remains separate work. No child trial or complete audit is claimed.
+
+### English companion: reproduce the fictional exercise
+
+First complete [installation](../../INSTALL.en.md). Open PowerShell in the project folder.
+The commands above use local fictional images and never access USB devices.
+`--version` should display `0.17.0a2` in this edition; the original C5 delivery was `0.17.0a1`.
+Help should list `--source-map` and `--maximum-load-mib`.
+If Python or the command cannot be found, check installation and the current folder.
+
+Run the generator with `--run --gallery-limit 3` in a new `local/atelier-c5-01` folder.
+Each split contains twenty fictional frames, manifests, analysis and a gallery.
+The recipe and random seeds are fixed; the search never receives the separate answer file.
+The script's exit code `0` means execution finished; inspect the survey state separately for partial coverage.
+Read `demonstration-summary.json`. Find analysed-frame and deferred-media counts, then open a review card and its static sheet.
+GIF playback is artificial and does not represent actual celestial speed.
+
+The resume command above reuses verified windows only with identical copies, parameters and Python sources.
+Its code is `0` or `2` according to retained coverage. On rejection, preserve the output and choose a new folder.
+Never edit checkpoint hashes to bypass a refusal. Choose any different profile before a separate run.
+The [English contract](CONTRAT-FOUILLE-ARCHIVES.md) defines inputs, budgets, exit codes and scientific limits.
+The bilingual diagram shows local copies, checks before pixels, window search with checkpoints and a gallery retaining refusals.
+Loading estimates are not process-wide memory guarantees. Candidates remain proposals, not confirmed discoveries.
+
+## 48. Check a small batch before searching for objects
+
+The preparation guide exists in [French](../PREPARER-PILOTE-LOCAL.md) and [English](PREPARER-PILOTE-LOCAL.md).
+It gives every command to repeat this step with invented images.
+A pilot is a limited trial before larger processing.
+
+![Bilingual fictional diagram: four windows cover eighteen frames, with a final overlap of six frames](../images/schema-preparation-pilote.svg)
+
+**Read without the image.** For eighteen frames, windows cover 1–8, 5–12, 9–16 and 11–18.
+Usual overlap is four frames. The final window shares six frames to cover the end.
+The rule remains that of the existing engine. This drawing is not an observation or screenshot.
+
+From PowerShell in the main project folder:
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python .\examples\prepare_archive_pilot.py --help
+```
+
+**Expected result.** Help describes `selection`, `--output` and `--local-root`. No FITS file is opened.
+If the file cannot be found, check the current folder and repository update.
+Then follow the guide's six steps: create the synthetic exercise, freeze choices, prepare and read rejections.
+
+Preparation checks only inputs, headers and resources.
+Hashing streams bytes without decoding a pixel array.
+A manifest entry is chosen by exact index; no similar name replaces it.
+Unknown or insufficient memory prevents passage. Reserves cannot guarantee future peak memory.
+The summary preserves header errors and copies that have become unreadable.
+A ready result still needs a separate plan before running the real search.
+This step produces no candidate and qualifies no clock.
+
+### English companion: check a small input set
+
+The [complete English guide](PREPARER-PILOTE-LOCAL.md) explains every command using fictional images.
+Run the help command above from the main project folder; it lists `selection`, `--output` and `--local-root` without opening FITS files.
+If the script cannot be found, check the current folder and repository version.
+Follow the six guide sections to create fictional inputs, freeze choices, prepare and inspect refusals.
+
+The diagram shows fictional windows 1–8, 5–12, 9–16 and 11–18.
+Usual overlap is four frames; the final six-frame overlap covers the tail under the existing rule.
+Preparation verifies exact manifest entries, hashes, headers and available resources without decoding pixel arrays.
+Missing or insufficient memory prevents passage; reserves cannot guarantee future peak memory.
+Header errors and unreadable copies retain explicit refusals. Readiness requires a separate pilot plan before searching real images.
+No candidate or clock qualification is produced here.
+
+## 49. Read a partial result carefully
+
+The new guide exists in [French](../LIRE-BILAN-PILOTE.md) and [English](LIRE-BILAN-PILOTE.md).
+It proposes an exercise without FITS: write a small fictional summary, then find its states and limits.
+A state is a label describing what the program did for an input.
+
+![Bilingual fictional diagram: eight counted inputs, three analysed, three partial, one missing copy and one out-of-domain stack](../images/schema-lecture-bilan.svg)
+
+**Read without the image.** A, B and C form a session of three analysed frames.
+D, E and F form another three-frame session whose registration is rejected; only streaks are examined.
+G has no copy. H is an excluded stack. All eight inputs are counted, but analysis remains incomplete.
+This drawing is fictional. No candidate is fabricated to illustrate success.
+
+The guide gives PowerShell commands and the expected result: state counts sum to eight, complete analysis is `False`.
+If the file does not exist, first create the guide's small example in a new `local/` folder.
+Do not try importing this abbreviated excerpt into the gallery: it is only for learning to read counts.
+
+A program can finish its run while a profile could not operate.
+Rejected registration can prevent moving-point and diffuse-source searches without preventing streak searches.
+A disabled profile remains unevaluated, even if an older diagnostic branch mentions it as unavailable.
+Zero candidates therefore do not demonstrate absence of moving objects.
+
+The first operational trial keeps results and any new media in private folders.
+It does not complete T1's milestone of a complete known session.
+Resource reserves are monitored with method and limits. The small Python launcher's memory does not measure computation memory.
+The next diagnostic must explain rejections without changing thresholds to obtain a desired result.
+
+### English companion: read partial results carefully
+
+The [English guide](LIRE-BILAN-PILOTE.md) provides a PowerShell exercise without FITS files.
+Its fictional summary has eight records: three analysed, three partial, one missing copy and one unsupported stack.
+Two distinct three-frame sessions respect the minimum required for temporal searches.
+The state counts sum to eight, while `archive_fully_analysed` remains `False`.
+If the file is missing, create the guide's example in a new `local/` folder first.
+The abbreviated excerpt is a reading exercise and cannot be imported into the gallery.
+
+A finished run can contain unavailable profiles. Failed registration can prevent point and diffuse searches while streak searches finish.
+A disabled profile remains unevaluated even if an existing refusal diagnostic mentions it as unavailable.
+Zero candidates therefore cannot establish no moving object. No candidate or GIF is invented to illustrate success.
+The limited operational pilot does not complete T1's full-session milestone.
+Real results remain private; monitoring records its method and limitations, including the difference between launcher and computation memory.
+
+## 50. Track translation and code explanations
+
+The work guide exists in [French](../BILINGUISME.md) and [English](BILINGUISME.md).
+It defines a shared glossary and explains how to keep the same facts in both languages.
+An inventory lists materials to review. Its presence does not mean translations are finished.
+
+![Bilingual fictional diagram: inventory, context review, translation or comments, then verification of facts and limits](../images/schema-bilinguisme.svg)
+
+**Read without the image.** The inventory creates a work list. Review precedes translation or comments.
+Verification checks words, commands, units, results and limits.
+An English file's presence does not prove it still matches French.
+This diagram is an explanatory drawing, not a screenshot.
+
+From PowerShell in the project folder:
+
+```powershell
+$projectRoot = (Get-Location).Path
+$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+$output = Join-Path $projectRoot 'local\inventaire-tutoriel-01.json'
+& $python .\examples\audit_bilingual_inventory.py --root $projectRoot --output $output
+```
+
+**Expected result.** A JSON file appears and counts are printed.
+The number depends on the commit; it is not a quality score.
+If output already exists, choose a new name. If Git or Python is missing, finish installation.
+The guide explains reading the JSON and possible errors.
+
+The script does not execute inventoried sources. It does not read FITS or binary-media contents.
+An `FR:` or `EN:` marker helps locate an explanation; it does not guarantee a complete translation.
+For future comments, compare instructions recognized by Python before and after.
+Keep older hashes too: even a comment sentence changes a survey resume signature.
+Older evidence is not rewritten. Work advances through published, verified batches.
+
+### English companion: track translation and code explanations
+
+The [English guide](BILINGUISME.md) defines shared terminology and the bilingual workflow.
+Run the command above from the project folder with Python and Git installed.
+It writes a new JSON inventory and prints counts tied to a commit, without executing sources or reading FITS/binary media.
+If output already exists, choose a new name; if tools are missing, complete installation.
+
+The diagram shows inventory, context review, translation or comments, then verification.
+An English file or an `EN:` marker cannot prove translation quality or equivalence.
+Future comments-only work compares Python instructions while preserving historical hashes and results.
+A comment edit still changes survey resume signatures. Earlier evidence must remain intact.
+
+## 51. Read explained code and preserve frozen engines
+
+The review guide exists in [French](../REVUE-CODE-BILINGUE.md) and [English](REVUE-CODE-BILINGUE.md).
+It explains comments, docstrings, Python structure and hashes before presenting checks.
+A docstring is text associated with a module or function; some tools can display it.
+
+![Bilingual fictional diagram: preserve sources, add explanations and compare instructions; hashes can change](../images/schema-revue-code-bilingue.svg)
+
+**Read without the image.** Instructions can remain equal after explanations are added, but hashes change.
+The version and registry correction are declared changes, checked separately.
+This diagram is fictional; it represents no astronomical measurement.
+
+The batch adds explanations across inventory, timing, WCS, search and report families.
+Four historical sources also have hashes frozen in their recipes.
+They remain exact. Their [bilingual reading copies](code-bilingue/README.md) can be read without execution or import.
+Historical hashes are not replaced to make tests pass.
+
+The guide also proposes an observation-free exercise for the private registry.
+Version `0.17.0a2` refuses a fictional registry of the wrong type with a controlled message and code `1`.
+The exercise creates a new folder under `local/` and does not modify the project's real registry.
+If the version is older, finish updating before the exercise.
+
+Guide tables give commands, expected results and error solutions.
+Older resume can be refused with new hashes. Preserve its code and evidence, or choose new output.
+Examples and tests remain a separate review area. The complete interface is not yet translated.
+
+### English companion: read explanations and preserve frozen engines
+
+The [English review guide](REVUE-CODE-BILINGUE.md) defines comments, docstrings, Python structure and hashes.
+The fictional diagram shows preserved sources, added explanations and instruction comparison; hashes may still change.
+The version and registry fix are intentional changes checked separately from comments.
+
+Four historical runtime modules remain byte-identical because recipes freeze their hashes.
+Their [bilingual reading copies](code-bilingue/README.md) must be read without execution or import.
+Reference hashes are never replaced merely to make tests pass.
+
+The guide's observation-free exercise creates a separate fictional registry under `local/`.
+Version `0.17.0a2` rejects its wrong JSON type with a controlled message and exit code `1`.
+Update first if an older version appears. The project's real registry remains unchanged.
+Preserve exact earlier code and evidence for old checkpoints, or choose a new output folder.
+Examples, tests and a fully translated interface remain separate work.
+
+**Chapter 51 verification (translated from French).** Reproduction from `67ad1d1`: 1 079 passing tests. The three guide blocks work with the installed package in a new folder, without observations. Four warnings concern deliberately incomplete synthetic files.
+
+**Chapter 51 verification.** Clean reproduction at `67ad1d1`: 1,079 tests pass. The three guide blocks work with the installed package in a new folder, without observations. The four warnings concern deliberately incomplete fictional files.
+
+## 52. Choose the language of entry pages
+
+**What you will learn.** Move from French to English, then return to the same guide.
+A browser is enough. No observation or scientific command is needed.
+The detailed guide exists in [French](../LIRE-EN-DEUX-LANGUES.md) and [English](LIRE-EN-DEUX-LANGUES.md).
+
+![Bilingual explanatory diagram: two languages lead to the same commands and limits; pages still in French remain labelled](../images/schema-choix-langue.svg)
+
+**Read without the image.** Selecting a language changes explanations. Commands, files and limits remain the same.
+The diagram is an explanatory drawing, without a screenshot or real photograph.
+
+1. Open [README.md (French)](../../README.md), the overview page.
+2. Choose “English version” near the beginning.
+3. Check that the opened page is called `README.en.md`.
+4. Choose “Version française” to return.
+
+**Expected result.** Both pages describe the same project. No file needs renaming.
+If the link is missing, check the repository version. Keep older folders useful for reproduction.
+The six translated entry pages cover overview, installation, contribution, governance, versions and licence notices.
+The rest of the project is translated in batches. Software messages may still be French.
+
+Open both installation pages side by side. Find a command and compare its exact text.
+Do not translate options or file names. Explain the surrounding instructions in your own words.
+Official licence text remains in COPYING; translated explanations do not replace it.
+A plausible match remains a hypothesis in both languages.
+This activity claims no child trial, scientific qualification or complete compliance.
+
+### English companion: choose a language
+
+The walkthrough is available in [English](LIRE-EN-DEUX-LANGUES.md).
+Open the French overview, select “English version”, then use “Version française” to return.
+Expected result: the page changes between `README.md` and `README.en.md`; no file needs renaming.
+The diagram shows two languages leading to the same commands and limits. It is an explanatory drawing without observation data.
+
+Six complete entry pages cover overview, installation, contributing, governance, versioning and licence notices.
+Other guides and software messages may still be French. A missing language link can indicate an older repository copy.
+Preserve exact earlier code and results when reproducing earlier experiments.
+Compare a command in the two installation pages. Copy it exactly, then explain the surrounding instructions in your own words.
+Official COPYING remains authoritative; translated explanations do not replace it.
+A plausible match stays a hypothesis in both languages. This activity claims no child test, scientific qualification or complete accessibility conformity.
+
+**Chapter 52 verification (translated from French).** From `999225e`, six pairs preserve their 21 code blocks and link/anchor targets. Cross-reviews are internal. No earlier scientific trial is rerun for this documentation batch.
+
+**Chapter 52 verification.** At clean commit `999225e`, the six pairs preserve their 21 code blocks and valid local links/anchors. Cross-reviews are internal. Earlier scientific experiments are not replayed for this documentation batch.
+
+## 53. Understand a preserved registration rejection
+
+**What you will learn.** Read checks on an already recorded model, without repeating image analysis.
+A registration model describes how to place one image in another's coordinate system.
+The guide exists in [French](../DIAGNOSTIC-RECALAGE-ARCHIVES.md) and [English](DIAGNOSTIC-RECALAGE-ARCHIVES.md).
+It proposes a small entirely invented report, without FITS or a USB drive.
+
+![Bilingual explanatory diagram: six checks on the preserved model; one failed gate is enough for rejection, missing evidence stays unknown](../images/schema-portes-recalage.svg)
+
+**Read without the image.** Already recorded numbers are compared with six fixed criteria.
+A failed gate explains a numerical rejection. Missing information prevents that gate from being checked.
+These findings do not automatically give the problem's physical cause.
+The drawing and exercise are fictional; they represent no new observation.
+
+Fitting stars calculate the model. Held-out check stars verify it.
+Their count and distribution are distinct: ten nearby stars can leave much of the field unchecked.
+A residual measures the difference between compared positions. Here, its unit is the native pixel.
+The reference image's model is identity: it is already in its own coordinate system.
+That identity does not measure absolute sky accuracy.
+
+1. Create the small invented example described in the guide.
+2. Run the diagnostic on its JSON reports, without opening an image.
+3. Read each gate and the preserved verdict.
+4. Compare the exercise's expected result and unknowns.
+
+**Expected result.** The new summary explains recorded decisions. It replaces no older report.
+A discrepancy between numbers and verdict remains flagged. It is not silently corrected.
+One rejected model can block a whole window, even if other models in that window pass checks.
+A window is a group of frames examined together; it is not necessarily a whole session.
+The diagnostic creates no candidate and does not measure moving-object sensitivity.
+If the output folder exists, choose a new name. Preserve older results.
+
+### English companion: understand a stored registration refusal
+
+The [English guide](DIAGNOSTIC-RECALAGE-ARCHIVES.md) uses invented JSON reports, without FITS or external devices.
+Registration places an image in a reference image’s coordinates.
+Training stars fit the model; held-out check stars evaluate it. Their count and spatial coverage are separate checks.
+Residuals compare positions in native pixels. Reference identity is not an absolute sky-accuracy measurement.
+
+The diagram shows six checks on stored metrics. A failed check explains a numerical refusal; missing evidence stays unknown.
+Create the fictional example, run the report-only diagnostic, then compare gates and the stored verdict.
+Expected result: a new report explains earlier decisions without replacing them or recomputing image measurements.
+A contradiction remains visible. One refused model can block a whole window even when other models pass.
+A window is a group of frames, not necessarily a complete session.
+The diagram is explanatory and the exercise is fictional. No new candidate, moving-object sensitivity or physical cause is established.
+Choose a new output name when a folder already exists. Keep earlier results.
+
+**Chapter 53 verification (translated from French).** From `13260e5`, 109 synthetic tests pass. Four exact FR/EN blocks create the stated example and give code0. Application runtime sources remain unchanged. Dependencies were already prepared locally; their download is not repeated.
+
+**Chapter 53 verification.** At clean commit `13260e5`, 109 synthetic tests pass. The four exact FR/EN blocks create the stated example and return exit0. Application runtime sources remain unchanged. Dependencies were already prepared locally; their download is not repeated.
+
+## 54. Distinguish an unrequested search from a rejection
+
+**What you will learn.** Read search states without overstating their scope.
+The complete guide exists in [French](../PROFILS-NON-DEMANDES.md) and [English](PROFILS-NON-DEMANDES.md).
+It creates three small synthetic arrays, without opening FITS files or observation media.
+The intended prerelease is `0.17.0-alpha.3`, displayed as `0.17.0a3` by Python.
+
+![Bilingual fictional diagram: same arrays without times; the disabled profile is unrequested, the enabled profile remains unavailable](../images/schema-profils-demandes.svg)
+
+**Read without the image.** Two calls use identical arrays, without declared times.
+The first leaves collective search disabled. The second requests it.
+Their states become `not_requested` and `unavailable`, respectively.
+Point and diffuse profiles remain unavailable; streak searching can finish.
+These states prove neither presence nor absence of real objects. The drawing is a diagram, without a screenshot or observation.
+
+A **profile** is a search with its rules. `shift_stack` shifts and adds images along a fixed list of motions.
+A **prerequisite** is information or a step needed to continue.
+In this exercise, times are missing: between-frame searches cannot proceed.
+Streaks are searched in each image and follow their own conditions.
+
+1. Create a new folder with the guide's first block.
+2. Copy its small synthetic program with the second block.
+3. Execute the third block and check code `0`.
+4. Read both JSON files with the final block.
+
+**Expected result.** Both windows remain `partial`, with zero candidates in this example.
+The `shift_stack` profile is `not_requested` in `disabled.json` and `unavailable` in `enabled.json`.
+The exercise's zero means its checks pass; it does not accept unavailable searches.
+The program performs a small streak search on invented arrays, without registration or deep searching.
+This exercise does not replace separate tests of rejected-registration branches.
+
+The correction changes the state announced in early rejections. Calculations, thresholds, models and older candidates remain preserved.
+Older outputs are not rewritten. Resume or hash comparisons can require a trial's exact older code.
+If the folder exists, choose a new name. If the version differs, check the intended version before proceeding.
+No new sensitivity result on a real object or child trial is claimed.
+
+### English companion: unrequested and unavailable profiles
+
+The [English guide](PROFILS-NON-DEMANDES.md) uses three computed arrays without FITS or observation devices.
+It targets `0.17.0a3`. Two calls use the same fictional arrays without declared times.
+The disabled collective profile stays `not_requested`; explicitly requesting it makes it `unavailable` because times are missing.
+Point and diffuse profiles remain unavailable. Streak processing can finish under its separate rules.
+The diagram is explanatory and contains no observation or screenshot.
+
+Follow the four blocks to create a fresh folder, save the program, run it and read both JSON files.
+Expected result: both windows stay `partial` with zero candidates in this example; the exercise returns exit0.
+That exit code checks the fictional example, without accepting unavailable searches or measuring sensitivity.
+The program does run a small streak search on generated arrays, without registration or deep search.
+Separate tests cover registration refusals. Existing calculations, thresholds, models, candidates and historical reports are preserved.
+A changed hash or checkpoint can require exact earlier code. Use a new folder if the output exists and check the intended version first.
+No new real-object result or child-user test is claimed.
+
+**Chapter 54 verification (translated from French).** From `6e47b4c`, 152 targeted tests and the guide's four exact blocks pass. The full suite on the same frozen sources has 1 213 passing tests; four warnings concern deliberately incomplete synthetic FITS files in rejection tests. The offline installed package reproduces both expected states. No new real trial.
+
+**Chapter 54 verification.** At clean commit `6e47b4c`, 152 targeted tests and the four exact guide blocks pass. The full suite on the same frozen sources has 1,213 passing tests; four warnings concern incomplete fictional FITS rejection fixtures. The offline installed package reproduces both expected states. No new real-data trial.
+
+## 55. Read recipes with French and English comments
+
+**What you will learn.** Follow recipe steps with explanations in both languages.
+A recipe is a program connecting several actions.
+The [copy mapping table](code-bilingue/README.md) links eight preserved recipes to reading copies.
+The detailed guide is in [French](../REVUE-CODE-BILINGUE.md#8-lire-huit-recettes-sans-les-changer) and [English](REVUE-CODE-BILINGUE.md#8-read-eight-recipes-without-changing-them).
+
+![Bilingual fictional diagram: original stays exact, its copy explains steps, and a test compares instructions without executing the copy](../images/schema-recettes-commentees.svg)
+
+**Read without the image.** The original retains its role in the application or older recipe.
+The copy contains useful FR/EN explanations, with identical instructions.
+A test compares parsed text without importing the copy. This is an explanatory drawing, without observations.
+
+Open original and copy side by side. Start with the module's purpose, then read a function.
+A function groups instructions under a name. Its comments explain units, checks, rejections and limits.
+In `reproduce_series34.py`, find the branch calling `prepare` when the phase is `prepare`.
+This activity is reading only; no FITS or download is needed.
+
+Do not execute, import or replace originals with explained copies.
+Run only original recipes under their documented instructions and authorizations.
+The guide gives a test command: twelve pairs must pass, preserving hashes and instructions.
+A difference must be explained. Keep the message without changing the reference hash.
+
+The batch preserves application and recipe sources. The version remains `0.17.0-alpha.3`.
+Other examples and tests remain to be reviewed and commented in batches.
+Code comparison validates neither satellite identity, scientific method nor a child's understanding.
+
+### English companion: read bilingual recipe explanations
+
+The [English reading guide](REVUE-CODE-BILINGUE.md#8-read-eight-recipes-without-changing-them) links eight preserved recipes to annotated copies.
+A recipe links several steps. Open original and reading copy side by side, then read the module purpose and one function.
+Find the branch calling `prepare` when the selected phase is `prepare` in `reproduce_series34.py`.
+This is a reading task without FITS or downloads. The diagram shows preserved originals, explained copies and a text-only instruction comparison.
+
+Do not run, import or substitute the reading copies. Use original recipes within their documented instructions and authorisations.
+The guide's test should pass twelve pairs by checking hashes and parsed instructions. Keep any failure message without replacing reference hashes.
+Runtime sources stay intact and the application remains `0.17.0-alpha.3`.
+Other examples and tests remain future review batches. Code comparison does not establish satellite identity, scientific validity or child comprehension.
+
+**Chapter 55 verification (translated from French).** From `3572036`, twelve pairs pass. The guide's new exact command works with a new interpreter and pytest already available locally. All 72 link targets exist; 155 original sources stay intact and no copy is executed or imported.
+
+**Chapter 55 verification.** At clean commit `3572036`, all twelve pairs pass. The new exact guide command works with a new interpreter and locally prepared pytest. All 72 link targets exist; the 155 original sources remain intact and no reading copy is executed or imported.
+
+## 56. See which samples influence a calculation
+
+**What you will learn.** Distinguish points selected to rank a hypothesis from points used in other calculations.
+The guide exists in [French](../ECHANTILLONS-ORBITAUX.md) and [English](ECHANTILLONS-ORBITAUX.md).
+It uses eleven arrays fixed before results, without images, catalogues or real orbits.
+
+![Bilingual fictional diagram: points bracket entry and exit, while two neighbours influence direction at the central point](../images/schema-echantillons-orbitaux.svg)
+
+**Read without the image.** Nine invented points carry indices 0 to 8.
+Points 1 to 7 lie within the segment. Points 0 and 8 can bracket its entry or exit.
+At point 4, direction depends on neighbours 3 and 5 in this example.
+A point excluded from ranking can therefore still contribute elsewhere. The drawing is explanatory, without observations.
+
+A **sample** here combines an invented time and position.
+A **mask** selects some samples using yes/no values.
+Declared code, finite values, horizon and segment membership remain distinct conditions.
+Being outside the segment is not automatically a numerical error.
+
+1. Prepare the output variable with the guide's first block.
+2. Run the small diagnostic with the second block.
+3. Read cases, comparisons and contributions with the third block.
+
+**Expected result.** Eleven cases are written into a new local folder.
+A perturbed point can change a time bound; a perturbed neighbour can change direction.
+Another perturbed point changes neither result. All three findings remain preserved.
+Non-finite values are flagged and represented by `null` in JSON, with their locations.
+Finite numerical results do not prove all calculation conditions are satisfied.
+
+The diagnostic reruns an isolated interval function, with the same instructions as the original.
+It runs neither an orbital recipe, SGP4 propagator nor image registration.
+It selects no corrected mask and changes none of the three historical matches.
+The guide cites primary NumPy technical documentation in UQAM-APA style.
+Effects on real data remain unknown. This exercise validates no real object, clock or scientific result.
+
+If output exists, choose a new name and keep previous evidence.
+Historical sources and version `0.17.0-alpha.3` remain preserved.
+
+### English companion: trace sample influence
+
+The [English guide](ECHANTILLONS-ORBITAUX.md) uses eleven fixed invented cases without images, catalogues or real orbits.
+Nine samples carry indices 0 through 8. Samples outside the segment can bracket entry or exit; neighbours 3 and 5 influence direction at sample 4 in this example.
+The diagram shows these separate roles without observation data.
+
+Follow three blocks to select a fresh output, run the mathematical diagnostic and read its report.
+Expected result: eleven cases. A perturbed sample changes a time bound, a perturbed neighbour changes direction, and another perturbation changes neither.
+All outcomes are retained. Nonfinite values are explicitly recorded and written as JSON null with their locations.
+Finite numerical output does not establish that all calculation conditions hold.
+
+Declared error, finite coordinates, horizon and segment membership remain separate conditions. Exclusion from ranking does not mean unusable for every purpose.
+The isolated interval function retains the original instructions; no orbital recipe, SGP4 propagation or image registration runs.
+No replacement mask, historical match, qualified clock or real scientific result is selected or confirmed.
+The guide cites primary NumPy documentation in UQAM-APA style. Real-data impact remains unknown.
+Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
+
+**Chapter 56 verification (translated from French).** From `112cea4`, 51 tests pass, including 39 new ones. Three exact blocks create 11 cases and two files identical to the first run. All 155 original sources remain intact; no astronomical input or orbital recipe is executed.
+
+**Chapter 56 verification.** At clean commit `112cea4`, 51 tests pass, including 39 new tests. The three exact blocks create 11 cases and two files identical to the first run. All 155 original sources stay intact; no astronomical input or orbital recipe is executed.
