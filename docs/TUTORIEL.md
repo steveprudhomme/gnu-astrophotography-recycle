@@ -2697,3 +2697,7 @@ The program does run a small streak search on generated arrays, without registra
 Separate tests cover registration refusals. Existing calculations, thresholds, models, candidates and historical reports are preserved.
 A changed hash or checkpoint can require exact earlier code. Use a new folder if the output exists and check the intended version first.
 No new real-object result or child-user test is claimed.
+
+**Vérification du chapitre 54.** Depuis `6e47b4c`, 152 tests ciblés et les quatre blocs exacts du guide passent. La suite complète sur les mêmes sources gelées compte 1 213 tests réussis ; quatre avertissements concernent des FITS fictifs incomplets de tests de refus. Le paquet installé hors ligne reproduit les deux états attendus. Aucun nouvel essai réel.
+
+**Chapter 54 verification.** At clean commit `6e47b4c`, 152 targeted tests and the four exact guide blocks pass. The full suite on the same frozen sources has 1,213 passing tests; four warnings concern incomplete fictional FITS rejection fixtures. The offline installed package reproduces both expected states. No new real-data trial.

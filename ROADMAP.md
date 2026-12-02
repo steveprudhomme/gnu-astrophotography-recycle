@@ -112,14 +112,36 @@ Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux tests et le co
 Défaut : sans `--shift-stack`, les refus précoces de temps ou de recalage étiquettent encore ce profil `unavailable`.
 Résultat attendu : `not_requested` dans ces branches ; une activation explicite conserve le refus `unavailable` et sa raison.
 
-- [ ] **RD2-01 — Préserver.** Coordinateur : sauvegarde/empreintes des 35 sources, des rapports T1-P et D1, et de la version de départ `647d9e9`. Aucun rapport existant réécrit. Copies locales seulement, aucun USB, pixel réel, catalogue ou nouveau candidat.
-- [ ] **RD2-02 — Vérifier le défaut avant correction.** Agent vérification : nouveau `tests/test_archive_profile_status.py`, cas fictifs sans temps, moins de trois poses, refus/erreur de recalage, activé/désactivé et parcours normal. Les nouveaux cas attendus doivent échouer sur la version de départ. Conserver états des autres profils, candidats, modèles et code de fenêtre. Pas de modification des anciens tests pour accepter une régression.
-- [ ] **RD2-03 — Corriger seulement la restitution.** Agent moteur : `src/gar/archive_processing.py` exclusivement. Limiter le changement aux diagnostics de profils dans les deux sorties précoces ; `shift_stack` non activé devient `not_requested`, avec la même raison que le parcours normal. L’activation explicite conserve les erreurs. Commentaires FR/EN utiles. Aucune formule, détection, association, seuil, modèle, masque, interpolation ou critère modifié. Attendre les preuves rouges avant de coder.
-- [ ] **RD2-04 — Expliquer sans observation.** Agent pédagogie : `docs/PROFILS-NON-DEMANDES.md`, miroir anglais et `docs/images/schema-profils-demandes.svg`. Distinguer non demandé, indisponible, partiel et terminé. Exemple fictif sans FITS, commandes exactes, résultats et erreurs, illustration bilingue décrite sans image. Coordonner le contrat avec les deux autres agents.
-- [ ] **RD2-05 — Intégrer et vérifier.** Coordinateur : comparaison avant/après sur cas fictifs en ne retirant que le diagnostic shift_stack attendu ; tests ciblés puis suite complète stabilisée. Reproduction propre du code et de l’exercice. Adapter contrat/guide de fouille FR/EN, tutoriel chapitre 54, notices courantes README/INSTALL/GOVERNANCE FR/EN et Markdown concernés. Les preuves et inventaires datés restent inchangés.
+- [x] **RD2-01 — Préserver.** Coordinateur : sauvegarde/empreintes des 35 sources, des rapports T1-P et D1, et de la version de départ `647d9e9`. Aucun rapport existant réécrit. Copies locales seulement, aucun USB, pixel réel, catalogue ou nouveau candidat.
+- [x] **RD2-02 — Vérifier le défaut avant correction.** Agent vérification : nouveau `tests/test_archive_profile_status.py`, cas fictifs sans temps, moins de trois poses, refus/erreur de recalage, activé/désactivé et parcours normal. Les nouveaux cas attendus doivent échouer sur la version de départ. Conserver états des autres profils, candidats, modèles et code de fenêtre. Pas de modification des anciens tests pour accepter une régression.
+- [x] **RD2-03 — Corriger seulement la restitution.** Agent moteur : `src/gar/archive_processing.py` exclusivement. Limiter le changement aux diagnostics de profils dans les deux sorties précoces ; `shift_stack` non activé devient `not_requested`, avec la même raison que le parcours normal. L’activation explicite conserve les erreurs. Commentaires FR/EN utiles. Aucune formule, détection, association, seuil, modèle, masque, interpolation ou critère modifié. Attendre les preuves rouges avant de coder.
+- [x] **RD2-04 — Expliquer sans observation.** Agent pédagogie : `docs/PROFILS-NON-DEMANDES.md`, miroir anglais et `docs/images/schema-profils-demandes.svg`. Distinguer non demandé, indisponible, partiel et terminé. Exemple fictif sans FITS, commandes exactes, résultats et erreurs, illustration bilingue décrite sans image. Coordonner le contrat avec les deux autres agents.
+- [x] **RD2-05 — Intégrer et vérifier.** Coordinateur : comparaison avant/après sur cas fictifs en ne retirant que le diagnostic shift_stack attendu ; tests ciblés puis suite complète stabilisée. Reproduction propre du code et de l’exercice. Adapter contrat/guide de fouille FR/EN, tutoriel chapitre 54, notices courantes README/INSTALL/GOVERNANCE FR/EN et Markdown concernés. Les preuves et inventaires datés restent inchangés.
 - [ ] **RD2-06 — Versionner et publier.** Nouvelle préversion compatible `0.17.0-alpha.3` / `0.17.0a3`, valeurs canoniques et CHANGELOG/VERSIONING FR/EN cohérents. Sources modifiées : anciennes signatures et diagnostics D1 historiques peuvent refuser la correspondance ; conserver le code exact de leurs essais, ne pas changer les empreintes. Publier les étapes, revue/PR, intégration et vérification GitHub/distant/local. Aucun tag/release automatique. Vérifier le quota au point sûr.
 
 Critère de fin : rouge avant correctif, vert après ; seul le diagnostic désactivé change dans les comparaisons, anciennes preuves intactes et guide reproduit. Aucun succès de recherche supplémentaire annoncé.
+
+### Bilan R29-D2 — profil désactivé restitué comme non demandé
+
+Plan préalable `1535efb`, correction publiée au commit `6e47b4c`.
+Avant correction : **14 échecs attendus et 29 réussites**. Après : les **43 mêmes tests passent**, fichier de tests identique.
+Le changement ajoute seulement deux blocs de restitution et leurs commentaires FR/EN. Après retrait exact de ces blocs, toutes les autres instructions Python du processeur sont identiques.
+Vingt-huit comparaisons fictives avant/après conservent tous les champs hors du seul diagnostic désactivé attendu ; les profils explicitement activés gardent leurs erreurs.
+
+Suite complète stabilisée : **1 213 tests réussis en 358,55 s**, avec quatre avertissements de FITS fictifs volontairement tronqués.
+Reproduction depuis la copie propre `6e47b4c` : **152 tests ciblés réussis en 5,60 s**, quatre blocs exacts FR/EN du guide exécutés et schéma fictif rendu/inspecté.
+Les deux appels inventés restent partiels avec zéro candidat ; le profil désactivé est non demandé et le profil activé conserve son refus temporel.
+Les dépendances étaient déjà préparées localement ; aucun téléchargement scientifique ou essai réel n’est rejoué.
+
+Paquet `0.17.0a3` construit et installé hors ligne : version/métadonnées concordantes, états activé/désactivé vérifiés. Ses 35 sources sont identiques à la copie propre et au code testé.
+Les 21 blocs des six pages d’entrée restent identiques entre leurs langues ; 30 cibles des nouveaux guides/contrats sont présentes.
+Les seuls changements runtime sont la version et les deux blocs du processeur. Les quatre moteurs gelés et les autres sources restent exacts ; anciens rapports T1-P/D1 préservés.
+Guides, contrats, notices courantes FR/EN, CHANGELOG, VERSIONING et tutoriel chapitre54 actualisés ; preuves et inventaires historiques conservés.
+
+Trois attributions et revue croisée internes ; aucune validation indépendante, sensibilité réelle ou compréhension enfant revendiquée.
+Aucun accès USB, pixel réel, nouvelle requête astronomique, recalage réel ou candidat. La correction clarifie la couverture ; elle n’améliore pas le détecteur.
+Version publique `0.17.0-alpha.3`, Python `0.17.0a3`. Les signatures changent ; préserver les anciens commits/rapports pour leurs reprises et diagnostics historiques.
+La revue, la PR et la comparaison distante/locale terminent RD2-06 ; aucun tag ou release automatique.
 
 ### Plan R29-D1 — diagnostiquer les refus conservés, sans nouveau recalage
 
@@ -184,7 +206,7 @@ Version `0.17.0-alpha.1` conservée ; aucune modification de seuil ou code appli
 
 **Suite.** T1 n'est pas terminé : ni séance source complète couverte, ni déplacement naturel récupéré et validé.
 - [x] **R29-D1 — Expliquer les refus de recalage.** Préparer un diagnostic limité sur les copies et preuves existantes, avec les critères figés ; distinguer défaut logiciel, manque de contrôles et données insuffisantes. Publier un plan avant ce travail.
-- [ ] **R29-D2 — Clarifier les profils désactivés.** Préparer un correctif de restitution distinct pour ne pas présenter un profil non demandé comme une recherche essayée. Préserver les anciens rapports ; aucun changement de calcul implicite.
+- [x] **R29-D2 — Clarifier les profils désactivés.** Préparer un correctif de restitution distinct pour ne pas présenter un profil non demandé comme une recherche essayée. Préserver les anciens rapports ; aucun changement de calcul implicite.
 Les inventaires BI-01 et RC-BI-01 peuvent avancer sans nouvelle analyse réelle, pour organiser traduction et revue du code demandées par le mainteneur.
 
 ### Bilan R29-06
