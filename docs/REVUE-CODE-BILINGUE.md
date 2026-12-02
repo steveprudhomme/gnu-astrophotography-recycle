@@ -99,7 +99,7 @@ $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
 & $python -m gar --version
 ```
 
-**Résultat attendu.** `0.17.0a2`. Si une autre version apparaît, terminer sa mise à jour avant cet exercice.
+**Résultat attendu.** `0.17.0a2` ou `0.17.0a3` pour cet exercice. La correction du registre est conservée dans les deux préversions. Si une version plus ancienne apparaît, terminer sa mise à jour.
 Le programme n'ouvre aucune observation pour afficher la version.
 
 Créer un nouveau dossier d'exercice. Son petit registre fictif ne remplace pas celui du projet :

@@ -2,9 +2,11 @@
 
 [Version française](../CONTRAT-FOUILLE-ARCHIVES.md).
 
-Contract introduced in `0.17.0-alpha.1` (`0.17.0a1`), applicable to `0.17.0-alpha.2` (`0.17.0a2`).
+Contract introduced in `0.17.0-alpha.1` (`0.17.0a1`), applicable to `0.17.0-alpha.3` (`0.17.0a3`).
 The two C5 commands remain unchanged; the second prerelease improves private-registry error handling.
 Results remain exploratory. This delivery confirms no new real object.
+
+R29-D2 clarifies disabled profiles in early refusals. Without `--shift-stack`, this profile stays `not_requested`; with explicit activation, an unmet prerequisite keeps it `unavailable` with its reason. Calculations and historical reports stay unchanged. See the [profile-status guide](PROFILS-NON-DEMANDES.md).
 
 ## Understand the workflow
 

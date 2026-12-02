@@ -33,7 +33,7 @@ Le diagnostic WCS 0.4 conserve la même distinction : cohérence numérique d’
 9. Publier les versions avec code source correspondant, avis tiers et journal des changements. Réviser la liste des personnes habilitées à chaque arrivée ou départ.
 
 **État courant au 2 décembre 2026.** Le dépôt est public depuis le 15 novembre.
-La version de développement est [0.17.0-alpha.2](VERSION), sans création de tag ou de release.
+La version de développement est [0.17.0-alpha.3](VERSION), sans création de tag ou de release.
 Le [journal](CHANGELOG.md) résume les changements. La [feuille de route](ROADMAP.md) conserve les plans et les preuves historiques.
 
 Le lot 23 utilise trois agents, avec coordination et revue internes. Le plan est publié avant le code.

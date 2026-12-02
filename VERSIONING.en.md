@@ -1,8 +1,11 @@
 # Project versioning
 
+**Prerelease `0.17.0-alpha.3`, Python equivalent `0.17.0a3`.**
+R29-D2 corrects the state reported for a disabled shift-and-stack profile in early refusals. Calculations and thresholds stay unchanged. Changed sources and version require a fresh output or the exact earlier code for old checkpoints. Historical diagnostics also retain their source hashes. No tag or release is created.
+
 [Version française](VERSIONING.md).
 
-**Prerelease `0.17.0-alpha.2`, Python equivalent `0.17.0a2`.**
+**RC-F1 / RC-BI-02 delivery: `0.17.0-alpha.2`, Python equivalent `0.17.0a2`.**
 RC-F1 fixes private-registry validation; RC-BI-02 adds FR/EN explanations without changing calculations.
 The `0.17.0` target stays the same; the prerelease number increases.
 Earlier values and tags are not replaced.
@@ -50,7 +53,7 @@ Profiles and associations remain frozen.
 The new preparatory field is not yet a delivered public `gar` contract; public version `0.16.0-alpha.1` is preserved until C5.
 
 Since November 17, 2026, the project follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
-The canonical public version is in [VERSION](VERSION): **0.17.0-alpha.2**.
+The canonical public version is in [VERSION](VERSION): **0.17.0-alpha.3**.
 The `0.17` target adds experimental local archive searching.
 Its second prerelease fixes the registry and extends explanations without changing historical calculations.
 
@@ -78,7 +81,7 @@ The project keeps two equivalent spellings because Python tools follow [PEP 440]
 
 | Public version and future tag | Python package |
 |---|---|
-| `0.17.0-alpha.2` / `v0.17.0-alpha.2` | `0.17.0a2` |
+| `0.17.0-alpha.3` / `v0.17.0-alpha.3` | `0.17.0a3` |
 | `1.2.3-beta.2` / `v1.2.3-beta.2` | `1.2.3b2` |
 | `1.2.3-rc.1` / `v1.2.3-rc.1` | `1.2.3rc1` |
 | `1.2.3` / `v1.2.3` | `1.2.3` |

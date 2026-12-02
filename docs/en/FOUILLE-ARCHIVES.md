@@ -2,7 +2,7 @@
 
 [Version française](../FOUILLE-ARCHIVES.md)
 
-**Workshop introduced in R29-C5 (`0.17.0-alpha.1`), retained in `0.17.0-alpha.2`.**
+**Workshop introduced in R29-C5 (`0.17.0-alpha.1`), retained in `0.17.0-alpha.3`.**
 The [French contract](../CONTRAT-FOUILLE-ARCHIVES.md) and its [English version](CONTRAT-FOUILLE-ARCHIVES.md) describe the guarantees and limits.
 R29-C1 now requires an exact source match or an explicit mapping table for older relative paths.
 Older workshops without this information may be refused. Do not restore matching by the end of a path.
