@@ -2701,3 +2701,42 @@ No new real-object result or child-user test is claimed.
 **Vérification du chapitre 54.** Depuis `6e47b4c`, 152 tests ciblés et les quatre blocs exacts du guide passent. La suite complète sur les mêmes sources gelées compte 1 213 tests réussis ; quatre avertissements concernent des FITS fictifs incomplets de tests de refus. Le paquet installé hors ligne reproduit les deux états attendus. Aucun nouvel essai réel.
 
 **Chapter 54 verification.** At clean commit `6e47b4c`, 152 targeted tests and the four exact guide blocks pass. The full suite on the same frozen sources has 1,213 passing tests; four warnings concern incomplete fictional FITS rejection fixtures. The offline installed package reproduces both expected states. No new real-data trial.
+
+## 55. Lire les recettes avec des commentaires français et anglais
+
+**Ce que vous allez apprendre.** Suivre les étapes d’une recette, avec des explications dans les deux langues.
+Une recette est un programme qui enchaîne plusieurs actions.
+Le [tableau des copies](code-bilingue/README.md) relie huit recettes conservées à leurs copies de lecture.
+Le parcours détaillé figure dans le guide [français](REVUE-CODE-BILINGUE.md#8-lire-huit-recettes-sans-les-changer) et [anglais](en/REVUE-CODE-BILINGUE.md#8-read-eight-recipes-without-changing-them).
+
+![Schéma fictif bilingue : l’original reste exact, sa copie explique les étapes et un test compare les instructions sans exécuter la copie](images/schema-recettes-commentees.svg)
+
+**Lire sans image.** L’original conserve son rôle dans l’application ou l’ancienne recette.
+La copie contient des explications utiles FR/EN, avec les mêmes instructions.
+Un test compare les textes analysés sans importer la copie. Ce dessin est explicatif, sans observation.
+
+Ouvrir original et copie côte à côte. Commencer par le rôle du module, puis lire une fonction.
+Une fonction rassemble des instructions sous un nom. Ses commentaires expliquent les unités, contrôles, refus et limites.
+Dans `reproduce_series34.py`, retrouver la branche qui appelle `prepare` lorsque la phase vaut `prepare`.
+Cette activité se fait par lecture ; aucun FITS ou téléchargement n’est nécessaire.
+
+Ne pas exécuter, importer ou remplacer les originaux par leurs copies expliquées.
+Lancer seulement les recettes originales dans leurs consignes et autorisations documentées.
+Le guide donne une commande de test : douze paires doivent passer, avec leurs empreintes et instructions conservées.
+Une différence doit être expliquée ; conserver le message sans changer l’empreinte de référence.
+
+Le lot conserve les sources de l’application et des recettes. La version reste `0.17.0-alpha.3`.
+Les autres exemples et tests restent à relire et commenter par lots.
+La comparaison du code ne valide ni une identité de satellite, ni une méthode scientifique, ni la compréhension d’un enfant.
+
+### English companion: read bilingual recipe explanations
+
+The [English reading guide](en/REVUE-CODE-BILINGUE.md#8-read-eight-recipes-without-changing-them) links eight preserved recipes to annotated copies.
+A recipe links several steps. Open original and reading copy side by side, then read the module purpose and one function.
+Find the branch calling `prepare` when the selected phase is `prepare` in `reproduce_series34.py`.
+This is a reading task without FITS or downloads. The diagram shows preserved originals, explained copies and a text-only instruction comparison.
+
+Do not run, import or substitute the reading copies. Use original recipes within their documented instructions and authorisations.
+The guide's test should pass twelve pairs by checking hashes and parsed instructions. Keep any failure message without replacing reference hashes.
+Runtime sources stay intact and the application remains `0.17.0-alpha.3`.
+Other examples and tests remain future review batches. Code comparison does not establish satellite identity, scientific validity or child comprehension.

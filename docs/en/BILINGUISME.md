@@ -161,3 +161,12 @@ The application stays at `0.17.0-alpha.2` / `0.17.0a2`. Current-version notices 
 The earlier inventories keep their original commit and counts. They are snapshots, not a live translation certificate.
 ROADMAP, CHANGELOG, AGENTS, the candidate journal and remaining guides still need complete English mirrors.
 Command blocks remain identical, including French comments inside them. The surrounding English text explains their meaning.
+
+## Eight recipe reading copies
+
+The second code-reading batch adds eight recipe copies under `docs/code-bilingue/examples/`.
+The [correspondence table](code-bilingue/README.md) lists their preserved originals and roles.
+French and English explanations cover provenance, units, checks, refusals and scientific limits.
+The sources used by the application, recipes and tests remain intact. The index now checks twelve pairs, including the earlier four engines.
+This does not complete review of all examples or tests. The application stays at `0.17.0-alpha.3`.
+A separate possible orbital-sample issue is queued in ROADMAP; no historical calculation or result is changed by these explanations.
