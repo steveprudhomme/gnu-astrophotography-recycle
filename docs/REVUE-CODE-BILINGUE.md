@@ -201,3 +201,10 @@ Quatre tableaux fictifs restent fixés. Bruit, statut d’optimisation, coordonn
 Les cas nul et `NaN` ont ici des coordonnées finies, mais des signaux non finis refusés par l’écriture historique stricte.
 Le retour contrôlé fini avec `success=False` ne lance pas Powell ; il ne démontre pas un échec réel de cet optimiseur.
 Les vingt copies précédentes restent intactes. Les nouvelles explications et tests sont aussi FR/EN ; aucune recette historique ou mesure réelle modifiée.
+
+## Contrôler les poses publiques avec la même fonction
+
+Le [parcours L2](CONTROLE-MESURES-PUBLIEES.md) explique le contrôle des quatre lignes déjà choisies dans les copies publiques autorisées.
+Leurs points sont conservés, y compris hors cadre. Les tests restent fictifs et les nouvelles valeurs réelles restent locales.
+La lecture Astropy, la fabrique L1 et la fonction historique sont contrôlées ; aucun moteur ou seuil n’est modifié.
+Une réussite d’optimisation ne confirme ni objet, identité, horloge ou qualité scientifique.

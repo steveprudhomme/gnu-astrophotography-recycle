@@ -1,5 +1,8 @@
 # Project versioning
 
+The RC-F3/R29-L2 check adds an experimental example for only the fixed public frames. It observes the historical function without modifying it.
+The `gar` surface, its contracts and `0.17.0-alpha.3` / `0.17.0a3` remain unchanged; new reports stay local. No tag or release.
+
 The RC-F3/R29-L1 diagnostic is a new standalone experimental example. It changes no `gar` command or format guarantee in public contracts.
 Version `0.17.0-alpha.3` / `0.17.0a3` is retained; its experimental report separately uses schema `1.0`. No tag or release.
 

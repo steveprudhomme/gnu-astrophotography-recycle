@@ -201,3 +201,10 @@ Four synthetic arrays stay fixed. Noise, optimizer status, coordinates, signals 
 Here the zero and `NaN` cases have finite coordinates but non-finite signals refused by historical strict writing.
 The finite controlled return with `success=False` does not run Powell; it does not demonstrate an actual optimizer failure.
 The twenty earlier copies remain intact. New explanations and tests are also FR/EN; no historical recipe or real measurement changed.
+
+## Check public frames with the same function
+
+The [L2 pathway](CONTROLE-MESURES-PUBLIEES.md) explains checking the four previously chosen lines in authorised public copies.
+Their points are preserved, including outside the frame. Tests stay synthetic and new real values stay local.
+Astropy reading, the L1 factory and the historical function are checked; no engine or threshold is modified.
+Successful optimisation confirms neither object, identity, clock nor scientific quality.

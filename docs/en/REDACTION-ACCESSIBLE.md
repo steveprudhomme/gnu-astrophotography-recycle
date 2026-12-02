@@ -11,6 +11,12 @@ A French summary and an English abstract must preserve the same results and limi
 This rule concerns new project documents and revised sections. It starts on **17 November 2026**.
 The main learning path is for beginners aged 10 and over. Technical details remain available after the simple explanations.
 
+**Bibliographic clarification, 2 December 2026.** For a webpage, record its latest update date when one is shown.
+Use that date in the reference. Without a named individual author, identify the organisation responsible for the content.
+Retain a retrieval date when the page changes regularly and is not archived.
+Checked source: [UQAM-APA, rules by resource type, webpage](https://style-apa.uqam.ca/regles-par-type-ressource/), consulted 2 December 2026.
+A manual date and an executed library version remain distinct information.
+
 ## Prepare an explanation
 
 1. Name what the person will learn.

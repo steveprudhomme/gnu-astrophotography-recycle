@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+Le contrôle RC-F3/R29-L2 ajoute un exemple expérimental pour les seules poses publiques fixées. Il observe la fonction historique sans la modifier.
+La surface `gar`, ses contrats et `0.17.0-alpha.3` / `0.17.0a3` restent inchangés ; les nouveaux rapports restent locaux. Aucun tag ou release.
+
 Le diagnostic RC-F3/R29-L1 est un nouvel exemple expérimental autonome. Il ne change aucune commande `gar` ou garantie de format des contrats publics.
 La version `0.17.0-alpha.3` / `0.17.0a3` est conservée ; son rapport expérimental porte séparément le schéma `1.0`. Aucun tag ou release.
 

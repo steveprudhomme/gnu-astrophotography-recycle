@@ -2,6 +2,8 @@
 
 [Version française / French version](README.md).
 
+The [bounded check of public measurements](docs/en/CONTROLE-MESURES-PUBLIEES.md) revisits the four previously selected lines through read-only access and local reports. Method and limits are bilingual; new real results stay private.
+
 The [measurement robustness diagnostic](docs/en/ROBUSTESSE-MESURE-LIGNE.md) observes four entirely synthetic arrays with the historical calculation intact. It separates finite coordinates, signals, status and JSON writing; no defect in real observations is established.
 
 The [beginner missions](docs/en/DEMARRER-DE-ZERO.md) and [plausible-passage reproduction](docs/en/REPRODUIRE-SATELLITES.md) are now available in both languages. [Code reading copies](docs/en/code-bilingue/README.md) add FR/EN explanations alongside preserved originals.

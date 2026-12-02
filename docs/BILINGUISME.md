@@ -206,3 +206,10 @@ Les autres guides, l’interface, les modèles GitHub et les inscriptions graphi
 La revue RC-F3 ajoute un [guide de mesure isolée](ROBUSTESSE-MESURE-LIGNE.md), son miroir et un schéma bilingue.
 Le programme de diagnostic et ses tests contiennent des explications FR/EN. Le chapitre 59 du tutoriel présente quatre cas fictifs et leurs limites.
 Les vingt anciennes copies de lecture et leurs originaux restent conservés. Cette étape ne termine pas les autres traductions.
+
+## Un contrôle local expliqué dans les deux langues
+
+Le [guide des quatre mesures publiques](CONTROLE-MESURES-PUBLIEES.md) et son miroir décrivent la méthode et ses limites.
+Le nouveau programme et ses tests sont commentés en FR/EN. Les tests utilisent exclusivement des fichiers fictifs.
+Le chapitre 60 reprend une figure historique autorisée avec descriptions françaises et anglaises. Aucun nouveau média réel n’est publié.
+Les autres guides et l’interface restent à traduire selon les tâches ouvertes de ROADMAP.
