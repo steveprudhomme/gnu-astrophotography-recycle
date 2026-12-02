@@ -1,7 +1,7 @@
 # Roadmap
 
 [French source](ROADMAP.md). Source commit: `f6053ce96cfc45ba123f31c8d8d0bdcc0ab3b149`.
-**PARTIAL translation in progress.** This English version covers only the introduction and the “Resuming work on 28 November 2026” section (source lines 1–417). The following sections are not yet translated here.
+**PARTIAL translation in progress.** This English version covers source lines 1–822, from the introduction through “Targeted trial — streaks in series 3 and 4”. The following sections are not yet translated here.
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
@@ -417,4 +417,409 @@ The new diagnostic does not measure real-world sensitivity or validate any natur
 No new profile, windowing or threshold change is introduced. Possible improvements will need their own plan and comparison.
 Public version `0.16.0-alpha.1` / `0.16.0a1` retained; local target `0.17` still undelivered until C5.
 Local copies only, no USB, external catalogue, tag or release.
+
+## Bilingual project in French and English
+
+### Plan BI-02, batch B — translate the main pathways and rules
+
+Plan dated 2 December 2026. Publish and verify before the new mirrors.
+Goal: make complete documents accessible in English, preserving all their commands, dated evidence and limits.
+Translation does not rerun old analyses or declare the entire application or its figures already bilingual.
+
+- [ ] **BIB-01 — Freeze the sources.** Coordinator: French source and hashes at the published plan's commit, six explicit pairs. No changes to Python sources, parameters, results or data. Application `0.17.0-alpha.3` retained; no FITS/USB, catalogue or astronomical query.
+- [ ] **BIB-02A — Translate ROADMAP in full.** Plan agent, branch `codex/bilingue-roadmap`, local folder `bilingue-roadmap-worktree`: `ROADMAP.en.md` only, from the frozen source. Every section, task, dated state, number, identifier and caveat, without summary or deletion. French links labelled when a mirror is unavailable. Progress by complete sections; unfinished parts remain clearly marked on their branch.
+- [ ] **BIB-02B — Translate the tutorial in full.** Pathway agent, branch `codex/bilingue-tutoriel`, folder `bilingue-tutoriel-worktree`: `docs/en/TUTORIEL.md` only. Every chapter and subsection, strictly identical commands, alternative text and descriptions in English. Keep original media and historical English companions, without presenting them as a new test of old exercises. Preserve historical versions and criteria; explain their dated scope.
+- [ ] **BIB-02C — Translate four rules and journal pages.** Rules agent, branch `codex/bilingue-parcours`, folder `bilingue-parcours-worktree`: `AGENTS.en.md`, `CHANGELOG.en.md`, `JOURNAL-CANDIDATS.en.md`, `docs/en/REDACTION-ACCESSIBLE.md`. Complete text, faithful rights/assignments and bibliographies. The AGENTS mirror is informational; AGENTS.md and the maintainer's instructions remain the operational rules, without new authorization. Writing references retain their consultation dates and 2027–2028 distinctions.
+- [ ] **BIB-03 — Preserve exact elements.** Each translator preserves code blocks, filenames, commands, keys, statuses, units, numbers and proper names. Glossary vocabulary, simple sentences, nearby definitions, same results and uncertainties. Do not translate command strings or official bibliographic titles. No old exercise or download executed. No commit, branch change or publication by agents.
+- [ ] **BIB-04 — Verify and link complete groups.** Coordinator: checks of sections, tasks, numbers/code, links/anchors, images and licences; internal cross-review. Add reciprocal language links only with the complete mirror, adjust links in English pages and BILINGUISME tracking. Tutorial chapter 57 in FR, then EN mirror, with the existing language-choice diagram and descriptions. Long-document translators' frozen sources remain available despite intermediate publications.
+- [ ] **BIB-05 — Publish verified progress.** Commits/push of concrete steps and separate PRs for completed groups, GitHub/remote/local verification. Long mirrors may be saved by section, but are not claimed complete or merged as such before full checking. Static reproduction from a clean commit; existing dated inventories intact. Separate new scope inventory if useful, without equivalence certification. No tag/release.
+
+Isolated assignment: the three agents do not change French sources or one another's work. The coordinator manages branches, integration and report additions.
+Completion criterion: six faithful complete mirrors, navigation/language and scope verified; original commands/images intact, no claim of child testing or full compliance.
+Quota is checked at resume points; stop at the first safe point with 75 % available or less. An unfinished document keeps its progress clearly marked; no false completeness.
+
+### Plan RC-F2 / R29-O1 — trace samples, without correcting orbits
+
+Plan dated 2 December 2026. Publish and verify before new diagnostic files or tests.
+Goal: check on invented arrays whether samples excluded from ranking still influence the derivative or time boundaries. This is not a new orbital model or correction of the three matches.
+
+- [x] **O1-01 — Freeze.** Coordinator: original satellite-recipe sources and application sources at `ec4dfa7`, hashes preserved. No reading FITS, TLE, catalogue, real-data report, USB, astronomical query or SGP4 propagation. Only NumPy 2.4 technical interp/gradient documentation consulted, without transmitting observation data.
+- [x] **O1-02 — Trace the isolated historical calculation.** Engine agent: new `examples/diagnose_orbit_samples.py`. Reproduce only the `compatible_intervals` function in a separate diagnostic space, with AST equality to the original code except its docstring; do not import the orbital recipe or launch its phases. Reproduce ranking comparisons, np.gradient and interpolation only on the arrays below. Separate declared error, finiteness, visibility and segment membership. Indicate samples/weights influencing direction and crossings, documented preconditions, observed historical outputs and non-finite values. No “corrected” version chosen or applied.
+- [x] **O1-03 — Fixtures fixed before results.** Nine relative times `[-4,-3,-2,-1,0,1,2,3,4]`s; synthetic segment from (0,0) to (1,0) local degree; x fractions `[-.25,.05,.2,.35,.5,.65,.8,.95,1.25]`, y `[-.004,-.003,-.002,-.001,0,.001,.002,.003,.004]` degree, declared altitude 10°, duration 10 s, declared codes 0. Eleven cases: baseline; code 1 at point 0 before/after x0=-1; code 1 at point 3 before/after y3=-.1; code 1 at point 2 before/after(x2,y2)=(.21,-.2); altitude0=-5; y3=NaN; x2=NaN; x2=x3. These data are invented, not physical SGP4 outputs. Preserve cases without influence and unknown outputs; no tuning to produce an effect.
+- [x] **O1-04 — Verify without astronomy.** Verification agent: `tests/test_orbit_sample_diagnostic.py`. Independent mathematical answers for simple cases, AST fidelity, separate bounds and masks, contributions/weights, perturbations that change or preserve results, NaN/duplicates and safe JSON output. Sentinels without FITS/catalogue/propagator/network; new private files and original inputs intact. Points outside the segment may be needed to bracket entry into it: do not confuse them with a propagation error.
+- [x] **O1-05 — Teach the scope.** Teaching agent: `docs/ECHANTILLONS-ORBITAUX.md`, English mirror and `docs/images/schema-echantillons-orbitaux.svg`. Explain sample, selection, interpolation and derivative neighbourhood for ages 10 and up; same commands, invented results, limits, errors and descriptions in both languages. Primary NumPy sources cited in UQAM-APA style with consultation date, without excessive quotation. A sample excluded from ranking is not automatically unusable for every calculation.
+- [x] **O1-06 — Reproduce and publish.** Coordinator: invented diagnostics only, suitable tests, unchanged originals, clean reproduction and cross-review; tutorial chapter 56, CHANGELOG/MD/ROADMAP. Publish steps, PR, then GitHub/remote/local check. Application `0.17.0-alpha.3` retained, separate experimental recipe without changing the gar interface. No real-data reinterpretation, replacement method, confirmed identity or clock; no tag/release. Check quota at the safe point.
+
+Completion criterion: role of samples and possible influences reproduced and explained in the eleven cases, with explicit limits; all historical material remains intact. Real-world impact remains unknown without a later authorized assignment and its plan.
+
+### RC-F2 / R29-O1 report — numerical influence on invented arrays
+
+Prior plan `4c464b0`, clean reproduction `112cea4`. Eleven cases fixed before calculation.
+The isolated interval function preserves the original AST except the docstring. Hashes of orbit.py and pipeline.py are recorded without importing their recipes.
+Error/finiteness/horizon/segment masks, ranking and derivative/interpolation supports remain separate. No corrected mask or replacement calculation chosen.
+
+**51 tests passed from the clean copy in 0,65 s**, including 39 new mathematical tests and 12 checks of commented copies.
+Independent rational and geometric expectations agree: baseline entry −19/6 s, exit 19/6 s; perturbed point 0 → entry −64/21 s; perturbed neighbour 3 → direction approximately 18,606664°; perturbed point 2 outside the supports → no observed effect.
+NaN/duplicates retain false preconditions despite finite numerical intervals. A non-finite neighbour can make direction non-finite; JSON writes null with affected locations.
+A point outside the segment can legitimately bracket a crossing: exclusion from ranking and general unusability remain distinct.
+
+The three identical FR/EN PowerShell blocks are executed from the clean copy with a new interpreter and prepared local dependencies.
+Both JSON/CSV outputs are byte-for-byte identical to the first run, code 0 and 11 cases.
+Twelve link targets present; synthetic diagram rendered/inspected, units and figures reviewed. Primary NumPy 2.4 references in UQAM-APA style, without long quotations.
+The 155 original sources remain preserved. Additional Python guards report zero attempted orbital/Astropy/SGP4 imports, FITS/TLE/real-data report reads or connections. No historical source changed.
+
+Three assignments and internal cross-reviews; English ambiguity “endpoint” corrected to “sample”.
+FR/EN guides, tutorial chapter 56, navigation and CHANGELOG updated. Application `0.17.0-alpha.3` retained.
+This diagnostic describes a synthetic calculation, not an established error in observations. **The impact on the three real-data matches remains unknown.** No validated identity, clock or real-world sensitivity, no propagation or large survey.
+Integration through PR nº 31; GitHub, remote reference and local copies agree at `cd583de`. Any real-data audit requires a separate assignment and plan; no automatic tag or release.
+
+### Plan RC-BI-02, batch 2 — explain eight recipes without changing their sources
+
+Plan dated 2 December 2026. Publish and verify before annotated copies.
+Goal: help readers understand preparation, pilot and satellite reproduction while preserving historical recipe hashes.
+
+- [x] **RC2-01 — Preserve originals.** Coordinator: eight sources at commit `db874af`, before/after hashes, reading copies under `docs/code-bilingue/examples/`. Files in `examples/` and `src/gar/` are not changed. No analysis, real data, FITS, USB or astronomical query.
+- [x] **RC2-02 — Review and annotate with three agents.** Engine agent: `run_seestar_pilot.py`, `make_archive_demo.py`. Pipeline agent: `prepare_archive_pilot.py`, `prepare_seestar_series.py`, `copy_survey_worksets.py`. Gallery agent: `reproduce_series34.py`, `satellite_recipe/orbit.py`, `satellite_recipe/pipeline.py`. All paths identify copies under `docs/code-bilingue/examples/`; their originals remain in `examples/`. Add reading notices, docstrings and useful FR/EN comments: role, units, steps, refusals, provenance and limits. No instruction, constant, import, displayed string or parameter changed. No execution/import of copies, commit, branch change or publication by agents.
+- [x] **RC2-03 — Check the copies.** Coordinator: extend `docs/code-bilingue/annotation-index.json` with the eight mappings, sources/hashes and read-only status. Existing test `tests/test_bilingual_annotations.py` automatically checks each pair: exact origins, LF files, GPL notices and equal AST except docstrings. Compare all executed sources with the batch's starting state; keep unknowns and possible defects as separate tasks, without implicit correction.
+- [x] **RC2-04 — Teach the pathway.** Update copies' FR/EN README files, FR/EN review guide, tutorial chapter 55 and BILINGUISME tracking. Bilingual synthetic diagram `schema-recettes-commentees.svg`, with descriptions. Explain why a copy is read but not run, how to find the original and compare a function. No invented screenshot or child comprehension claimed.
+- [x] **RC2-05 — Publish evidence.** Suitable checks of annotations and relevant recipes, without rerunning old real-data trials. Reproduce checks from a clean commit, cross-review comments, links/licences/privacy. CHANGELOG and ROADMAP updated, application `0.17.0-alpha.3` retained. Publish steps, PR, merge and remote/local check; no tag or release. Other examples/tests remain a future batch, without claiming the entire review completed. Check quota at the safe point.
+
+Separate point found during review: **RC-F2 — Diagnose samples in orbital intervals.** In the preserved satellite recipe, ranked deviations use `valid`, while the derivative and time interpolation use the whole series. Prepare a separate synthetic diagnostic of invalid/out-of-domain samples and their neighbours, without changing the historical calculation or reinterpreting the three matches. No real-world impact established. Publish its plan and criteria before any experiment; do not confuse a numerical calculation mask with geometric segment selection.
+
+Completion criterion: eight recipes reviewed with faithful bilingual explanations, twelve source/copy pairs checked in total and all executed sources exact. AST evidence qualifies neither scientific methods nor public comprehension.
+
+### RC-BI-02 report, batch 2 — eight recipes explained
+
+Prior plan `6fc3f74`, reproduction from clean commit `3572036`.
+The eight reading copies contain 47 FR/EN docstrings, compared with 16 in their originals. Comment count does not prove comprehension.
+The 155 original application, recipe and test sources remain exact relative to the starting commit; the main copy also retains its initial hashes.
+A line-ending difference in an old test between Git copies was isolated, without changing that test: comparisons use each copy's correct state.
+
+The index keeps the initial four engines and adds eight recipes, with their own source commit.
+**Twelve pair checks pass from the clean copy in 0,32 s**: hashes, LF, GPL and Python instructions after removing docstrings.
+The guide's exact new command is executed with a fresh interpreter and prepared local dependencies: 12 tests pass in 0,12 s.
+The guides' four FR/EN blocks remain identical; 72 link targets present, synthetic diagram rendered and inspected. No annotated copy is imported or executed.
+The scientific suite already passed on the same original sources is not rerun for these documentation annotations.
+
+Three assignments and internal cross-reviews: provenance/synthetic status, units/time/orbits and teaching pathway.
+An overly strong sentence about the scientific validity of references is corrected to describe structural and hash checks.
+An ambiguity about “this copy's code” becomes explicitly the original recipe's path.
+Point RC-F2 is recorded separately: orbital derivative and interpolation use a broader series than ranking. No effect on real-data results is established and no calculation is changed.
+
+Reading guide and README FR/EN, BILINGUISME, tutorial chapter 55 and CHANGELOG updated.
+Other examples/tests remain open; no exhaustive review or certified child comprehension.
+Application `0.17.0-alpha.3` retained, without new real data, FITS/USB access, astronomical query or old trial rerun.
+Integration through PR nº 30; GitHub, remote reference and local copies agree at `ec4dfa7`. No automatic tag or release.
+
+### Plan BI-02, batch A — translate the six entry pages
+
+Plan dated 2 December 2026. Publish and verify this plan before writing English mirrors.
+Goal: provide complete home, installation, contribution, governance, versioning and licence pages in English.
+This batch does not yet translate all of ROADMAP, CHANGELOG, the scientific journal or AGENTS instructions.
+
+- [x] **BIA-01 — Freeze scope.** French sources at commit `433505a`; local hashes and list of six pairs. Preserve dated historical states. Project instructions remain in AGENTS.md; their future translation creates no new authority.
+- [x] **BIA-02 — Translate with three agents.** Welcome agent: `README.en.md`; installation agent: `INSTALL.en.md`; rules agent: `CONTRIBUTING.en.md`, `GOVERNANCE.en.md`, `VERSIONING.en.md`, `LICENSE-NOTICE.en.md`. Read complete sources, writing guide and glossary. Preserve commands, names, identifiers, numbers, caveats, licences and official titles. Do not translate command strings. Links to existing mirrors, French labelled otherwise. No commit, branch change or publication by agents.
+- [x] **BIA-03 — Link and explain.** Coordinator: add the six reciprocal language links to sources, create `docs/LIRE-EN-DEUX-LANGUES.md` and English mirror, synthetic bilingual diagram and tutorial chapter 52. Define mirror, link and copy; show language choice without renaming files or touching data. Describe expected result and a link still in French.
+- [x] **BIA-04 — Verify.** Compare command blocks and identifiers in the six pairs, review all their sections, local links and images. Keep official notices and third-party rights exact; no new normative research, compliance promise or child validation. No Python change, scientific test, astronomical query, FITS or USB. Already executed tests do not become translation validation. Reproduce checks from a clean copy.
+- [x] **BIA-05 — Publish the report.** Update BILINGUISME FR/EN, CHANGELOG and ROADMAP with limits and the list of mirrors. Keep the existing dated inventory unchanged. Application version `0.17.0-alpha.2` retained for this documentation batch. Review, PR, merge and GitHub/remote/local comparison; no tag or release. Check quota at the end and continue only above the agreed stopping point.
+
+**Clarification before editorial correction.** INSTALL and GOVERNANCE still present `0.16.0-alpha.1` as the current version. The coordinator will correct only these current notices to `0.17.0-alpha.2` / `0.17.0a2`, and clarify preservation of old recipe code in INSTALL. Historical states remain dated and unchanged. Mirrors will apply the same corrections. No application instruction or dependency changed.
+
+CONTRIBUTING's current sentence also clarifies that mirrors are added in batches; it no longer presents documentation as French only. Translation review distinguishes a selected series from an entire session.
+
+Completion criterion: six complete linked mirrors, commands preserved, text and rights reviewed, diagram described without an image and checks reproduced. Help still in French in the application remains explicitly noted.
+
+### BI-02 report, batch A
+
+Prior plans `c7facde` and `c7a1f0f` published before writing/corrections. Six complete mirrors: README, INSTALL, CONTRIBUTING, GOVERNANCE, VERSIONING and LICENSE-NOTICE.
+Six reciprocal links added. FR/EN navigation guide, inspected synthetic bilingual diagram and tutorial chapter 52.
+Current-version notices corrected; 28 November finding rephrased in the past tense to preserve its historical scope.
+Contribution instructions indicate translation by batches. Reviews correct three series/session confusions, the unit for reduced cells and wording about tests on synthetic data.
+
+Reproduction from clean copy `999225e`: 21 identical code blocks between pairs (8 welcome, 12 installation, 1 GPL notice), local links and anchors checked without defects, application/test/example/version sources unchanged.
+Paragraphs, results and caveats reviewed by the translator, then in internal cross-review; no external English-language review or child comprehension evaluated.
+Old analysis commands are not rerun for this translation. The home page's five images are shared with English descriptions, without new real-data media.
+Official references and COPYING remain intact; dated inventories are not rewritten.
+Application version `0.17.0-alpha.2` retained. Other MD files, interfaces and scientific materials remain in BI-02 through BI-05.
+Integration through PR nº 27; GitHub, remote reference and local copies agree at `14df3d6`. No automatic tag or release.
+
+### Plan RC-F1 / RC-BI-02, batch 1 — correct, then explain the code
+
+Plan dated 2 December 2026, after inventory integration through PR nº 25.
+Publish and verify before new tests, corrections and comments.
+Goal: handle the malformed register separately, then add useful FR/EN explanations to existing modules.
+Historical calculations, profiles, thresholds, models, recipes and results remain preserved.
+
+- [x] **RC1-01 — Preserve.** Copy the 35 `src/gar/` sources and their hashes into an ignored local folder. Preserve earlier evidence. No real FITS, USB or catalogue access. Old resume signatures will not be rewritten.
+- [x] **RC1-02 — Correct RC-F1.** Coordinator: `archive_privacy.py`, `tests/test_archive_privacy.py` and targeted CLI tests. Validate JSON object, root list and non-empty strings before use; accept UTF-8 with or without BOM. Reject invalid values cleanly. Preserve authorized-destination rules and existing relative resolution, without automatic changes to the private register.
+- [x] **RC1-03 — Comment with three agents.** Engine agent: `registration.py`, `astrometry.py`, `gaia_frames.py`, `moving.py`, `slow_moving.py`, `nearby_moving.py`. Pipeline agent: `inventory.py`, `workset.py`, `contracts.py`, `sessions.py`, `timing.py`, `wcs_audit.py`, `time_evidence.py`. Gallery agent: the nine existing `*_reports.py`/`reports.py` files and `archive_gallery.py`. Each changes only comments/docstrings in assigned files; no instruction, displayed string, constant, branch, version, commit or publication. The coordinator handles `cli.py`, `__init__.py`, `__main__.py` and provenance, budget and gallery-declaration helpers. The five recent modules already explained in FR/EN need no mechanical additions.
+- [x] **RC1-04 — Prove preservation.** Compare before/after ASTs, removing only docstrings, for every commented file. RC-F1 and versions are separate intentional changes; keep their evidence separate. Report units, values and strings remain identical. Review explanation quality: role, steps, assumptions, errors and limits; do not comment on every line by repetition.
+- [x] **RC1-05 — Verify and teach.** Failing synthetic tests before RC-F1, then suitable checks and full suite after files stabilize. No source editing during resume tests. Guide `docs/REVUE-CODE-BILINGUE.md` and English mirror, synthetic diagram, tutorial and relevant Markdown. Reproduction from a clean commit; no child comprehension test or full compliance claimed.
+- [x] **RC1-06 — Version and publish.** New prerelease of the existing target: `0.17.0-alpha.2`, equivalent `0.17.0a2`, in the three canonical values. Compatible correction and bilingual explanations, without a new engine or threshold change. New hashes and version reject old resumes: preserve their code and results, or create a new output. Review, PR, merge and remote/local verification. No automatic tag or release.
+
+**Detailed gallery assignments.** `reports.py`, `session_reports.py`, `timing_reports.py`, `wcs_reports.py`, `time_evidence_reports.py`, `registration_reports.py`, `gaia_frames_reports.py`, `astrometry_reports.py`, `moving_reports.py`, `archive_gallery.py`.
+**Coordinator's helpers.** `archive_provenance.py`, `archive_load_budget.py`, `archive_gallery_integrity.py`; `archive_privacy.py` contains only RC-F1 and its useful explanations.
+**Completion criterion.** Configuration errors handled, explanations revised in assigned files, ASTs preserved for comments only, suitable tests passed, consistent sources and versions. Work on examples/tests and translation of all MD files remain separate. Check quota between steps and stop at the first safe point with 75 % remaining or less.
+
+**Addendum after verification, published before adaptation.** The full suite preserves its initial failure: 810 tests pass, 60 fail and 205 setups fail. Historical recipes check the bytes of `registration.py`, `moving.py`, `moving_reports.py` and `slow_moving.py`, not only their instructions. Their hashes will not be replaced to make tests pass. Keep commented versions in `docs/code-bilingue/`, with an FR/EN reading guide and matching hashes; restore exactly the four executed sources from backup. Explained copies are not imported by the application. Check copies' ASTs and originals' bytes, then rerun the suite. The coordinator preserves the first attempt's evidence and old results. This exception documents frozen engines; it does not claim every executed file has bilingual comments.
+
+The coordinator will add `tests/test_bilingual_annotations.py` before delivery: check hashes and instruction equality of the four copies, without importing them. Reading-only Python sources also follow repository LF line endings. This check prevents a teaching copy from drifting from frozen engines.
+
+### RC-F1 / RC-BI-02 report, batch 1
+
+Prior plans published `38a0990`, `0edea2c` and `3ccd853`; code reproduced from `67ad1d1`.
+Register fix separated in `f89b289`: sixteen targeted tests fail before correction; 36 register and CLI tests pass afterward.
+The review of 35 modules retains 24 comment-only changes, one register fix, one version change with comments and nine unchanged sources.
+Executed sources' docstrings increase from 111 to 188 and their comments from 280 to 429; these counts do not prove teaching quality.
+The four reading copies contain 27 docstrings and 44 comments, without replacing their frozen originals.
+Python instructions remain equal except declared intentional changes. The four historical sources remain byte-for-byte identical.
+The [detailed evidence](docs/i18n/review-code-lot1.json) keeps hashes and scope; it does not demonstrate complete observable equivalence of docstrings.
+
+After restoring frozen engines: 1 075 tests pass in the working folder.
+From clean copy `67ad1d1`, **1 079 tests pass in 349,85 s**, including four new checks of annotated copies.
+The four warnings concern truncated synthetic FITS in refusal tests.
+Offline package `0.17.0a2` contains the 35 expected sources, identical to those checked; reading copies stay outside the executed package.
+The guides' three identical FR/EN PowerShell blocks are executed with the installed package in a new exercise: expected version, handled JSON refusal, code 1 and no gallery created.
+A first package read fails on local permissions of the restricted process; the exercise resumed with the creating process's rights succeeds.
+
+Three internal reviews: engines/hashes, register/provenance/resources and FR/EN guide/links. No blocking issue found; no independent scientific validation or child comprehension trial claimed.
+Tutorial chapter 51, synthetic diagram and FR/EN guides updated. No USB access, new observation, astronomical query, changed threshold or real-data result published.
+RC-BI-02 remains open for examples/tests; BI-02 for translation of existing pages.
+Publication and integration through PR nº 26, GitHub/remote/local `main` verified at `433505a`. No automatic tag or release.
+
+### Plan BI-01 / RC-BI-01 — inventory before translating and commenting
+
+Plan dated 2 December 2026. Publish and verify before new scripts and inventory files.
+Goal: know the actual scope and organize verifiable batches of translation and useful FR/EN comments.
+This step does not claim to translate the entire repository or complete its code review.
+
+- [x] **BIR-01 — List the materials.** Use only Git-tracked files and local public sources. List Markdown, Python, diagrams, manuscript and other text materials; distinguish binary media and machine files. No FITS decoded, private archive read, USB or astronomical query.
+- [x] **BIR-02 — Fix the convention.** Keep all existing French paths. English targets: `README.en.md` and other root `*.en.md` files, `docs/en/` mirroring docs, neighbouring `README.en.md` for examples. Preserve official legal texts, identifiers, JSON keys, commands, units and values. A translation must keep results and caveats, with reciprocal links.
+- [x] **BIR-03 — Establish the glossary.** Guide `docs/BILINGUISME.md` and English mirror, with FR/EN terms and scientific meanings. Distinguish frame/exposure, registration/stack, proposal/identification and declared/qualified time. The ages-10-and-up goal and writing references remain applied without claimed certification.
+- [x] **BIR-04 — Review with three agents.** Engine agent: review engine and registration families, assigned file `docs/i18n/review-core.json`. Pipeline agent: inventory, provenance, CLI and associated tests, `docs/i18n/review-pipeline.json`. Gallery agent: documents, diagrams, captions and materials, `docs/i18n/review-documents.json`. Each writes only its own inventory, without changing code, translations or results; no commit/branch/publication by an agent. The coordinator retains generation, glossary, integration and publication.
+- [x] **BIR-05 — Produce a reproducible inventory.** Coordinator: `examples/audit_bilingual_inventory.py`, `tests/test_bilingual_inventory.py` and `docs/i18n/inventory.json`. Dated inventory linked to a commit, relative paths only. Count docstrings/comments and FR/EN markers through static analysis, without executing sources. An FR/EN marker does not demonstrate a complete or correct translation. Absences remain planned work, not false success.
+- [x] **BIR-06 — Verify and publish.** Check scope, names, links, glossary parity, non-execution and licences. Add illustrated tutorial, report and next batches to ROADMAP. Reproduce the inventory from a clean commit, then merge through a PR. No application or SemVer change in this preparatory inventory; `0.17.0-alpha.1` retained. Plan actual comments and their structural comparisons before the next batch.
+
+**Completion criterion.** Every selected public item has a category and an explicit decision; remaining tasks are not presented as completed.
+ROADMAP remains the task tracker. The inventory is a record of identified materials, not a second management system or linguistic certification.
+Old reports and scientific sources remain preserved. Resource reserves and quota are checked between steps.
+
+Findings to address in separate batches, without correcting them during this inventory:
+- [x] **RC-F1 — Malformed private register.** Validate JSON and root-list types before reading them in `private_root`, with a controlled message and synthetic tests. No expansion of authorized destinations.
+- [ ] **BI-G1 — Harmonize existing terms.** In particular, review *exposure* used for “frame” in older English guides, according to context. The glossary distinguishes `frame` and `exposure` without changing commands, data or results.
+
+### BI-01 / RC-BI-01 report — first inventory and glossary
+
+Plan `8584e0e` published and verified before the inventory and new tool.
+The manual inventory preserves its initial snapshot: 73 Markdown files, six pairs present and 61 French documents without a mirror.
+Three agents provide targeted reviews, with files and limits: engine, pipeline and documents/materials.
+The automatic inventory from **`e7de058`** contains **404 selected items**, including **75 Markdown files**, **151 Python files** and **33 SVGs**.
+It includes new guides and tools; its seven existing pairs are not seven certified translations.
+The 61 missing mirrors remain to be produced. Code messages and help still need detailing before localization.
+BI-01 therefore remains partly open; RC-BI-01 maps modules, examples, tests and priorities, without declaring all their review completed.
+
+The glossary contains 28 FR/EN pairs and their scientific distinctions. Existing paths and the Seestar exception are preserved.
+The guide and its English mirror describe limits: markers and file presence prove neither quality nor equivalence.
+The official legal source remains intact. Data and binary media are not read by the inventory; their captions will be handled separately.
+The inventory ignores private folders, including a force-tracked file. Links and junctions are rejected before reading.
+The tool does not execute sources, traverse the archive or certify that the working copy is clean.
+
+From clean commit **`e7de058`**, the **21 synthetic tests pass in 2,11 s**.
+Both inventories produced from that same commit are byte-for-byte identical.
+The guide's exact commands also work with a fresh Python without dependencies or downloads.
+Glossary, two FR/EN PowerShell blocks, diagram, licences and links checked; application sources remain unchanged.
+Version `0.17.0-alpha.1` retained, without tag or release. No USB, private data or astronomical query.
+
+Next steps are the isolated RC-F1 correction, then FR/EN comments by batch and translation of entry pages.
+Calculations, thresholds and old results remain frozen. Future comment changes will have new hashes and may reject old resumes.
+
+Maintainer's request of 2 December 2026: add work to make the whole project bilingual, including all Markdown, documentation and tutorial.
+This cross-cutting work complements the restart. Adding it does not declare translations already completed.
+
+- [ ] **BI-01 — Inventory and organize.** List all documents, messages, help, galleries, captions, alternative text and distributed resources. Define an FR/EN glossary and stable folder structure, with reciprocal language links. Preserve existing French links; plan `README.en.md` and mirrored English documentation in `docs/en/`.
+- [ ] **BI-02 — Translate Markdown.** Cover README, ROADMAP, installation, contribution, governance, security, versioning, changelog, contracts and guides. Distinguish current states and dated history. Explain legal texts in both languages while preserving their official reference version.
+- [ ] **BI-03 — Translate the complete pathway.** Provide tutorial and start-from-zero guide in FR/EN, with the same steps, commands, expected results, errors and limits. Apply project writing standards and the teaching goal for ages 10 and up in both versions, without invented certification or user trial.
+- [ ] **BI-04 — Localize the application.** Plan language choice for help, error messages, readable reports, galleries, buttons and labels. Preserve technical identifiers, commands, FITS keywords and machine-format keys; document their meaning in both languages. Fix the contract and SemVer version before any public change.
+- [ ] **BI-05 — Adapt images and publications.** Produce FR/EN captions, descriptions and text alternatives. Adapt diagrams from their sources and keep values identical. Screenshots remain authentic; a French screenshot may receive an English description. Plan articles, abstracts, examples and community content, with equivalent results and scientific caveats.
+- [ ] **BI-06 — Maintain parity.** Link language versions and track their last synchronization. Check links, commands and equivalence of numbers, units, statuses and limits. Plan checks for missing translation and human language review when available, without presenting it as already done.
+
+Rollout will be planned and published in batches, with illustrated documentation and suitable checks.
+Translation preparation can follow C5; it must not hide corrections or scientific preparation still needed.
+
+## Code review and bilingual teaching comments
+
+Additional maintainer request of 2 December 2026: review the code and comment on it as much as possible in French and English.
+
+- [x] **RC-BI-01 — Map the review.** List modules, examples and tests; prioritize provenance, copy access, resources, resume, detection, identification and gallery. Keep a list of reviewed files, added comments, discovered defects and checks.
+- [ ] **RC-BI-02 — Explain modules and functions.** Add detailed FR/EN docstrings and comments: goal, inputs/outputs, units, coordinate systems, assumptions, difficult steps, errors, invariants and scientific limits. Examples and tests also explain what they prove and do not prove.
+- [ ] **RC-BI-03 — Preserve behaviour.** Separate annotations and functional corrections. A discovered correction receives its plan and regression tests before integration. Preserve historical results and recipes; identify every source-hash change and its effect on resume. Keep a readable record of frozen states.
+- [ ] **RC-BI-04 — Verify and publish.** Check FR/EN comment equivalence, glossary names, GPL notices and suitable tests. Publish progress in stages, with clear status. An agent review remains internal and does not constitute independent scientific validation.
+
+Immediate application to C4: expand comments in the new standalone diagnostic and document the scope of its local insertion in FR/EN.
+This annotation changes no association, position, threshold or score. Extension to all files remains the work tracked above.
+
+### R29-C4 report
+
+Initial plan **`7205057`** published and verified before tests and code; new bilingual work planned in **`4f5d68f`** before corresponding annotations.
+Two failing tests document the missing diagnostic in point-source and diffuse-source profiles. The short passage remains missed after adding the diagnostic.
+The exact 50 s boundary remains inclusive, with or without a shift in time origin.
+Eight comparisons with the preserved engine produce identical candidates, scores, hypothesis counts and prior diagnostics; profiles are equal.
+Internal review finds no blocking defect within this scope.
+The **255 local synthetic tests pass in 6,81 s**, including 24 tests of the standalone diagnostic.
+The three truncated-header warnings are from preserved C2 negative tests.
+The FR/EN guide uses the same example, numbers and limits; the new component's diagram and comments are bilingual.
+Local integration is supplied as a patch, applied to copies of both preserved files and checked by hashes.
+Reproduction from clean commit **`a9223ec`**: **106 public C1 through C4 tests passed in 0,33 s**, isolated example with code 0.
+Public/local counts overlap. Seventeen other unfinished-work files remain intact.
+FR/EN links, diagram, licences and versions are checked. The last changes after reproduction concern Markdown only.
+
+| Phase | Work | Deliverables and completion criterion |
+|---|---|---|
+| 0 — Foundation | Identity, GPL, documentation, governance, public repository | Reviewed baseline, copyright holder identified, first public publication |
+| 1 — Local inventory | Read-only recursive traversal, HDUs, metadata, hashes, session grouping | CSV/JSON and anomaly report; no file silently lost; originals unchanged |
+| 2 — Pilot qualification | Time, geometry, WCS, Bayer, calibrations, alignment and diagnostics | Reproducible report on a session of 30 to more than 60 min; evidence and fitness decisions per use |
+| 3 — Moving objects | [Archive survey and tracking](#tracking-moving-objects), complementary searches and identification | Documented coverage; recovery and false alerts measured; gallery of human-reviewed candidates |
+| 4 — Photometry | Comparisons, check star, native measurements, uncertainties | Reproducible instrumental curves; calibration and limits documented |
+| 5 — Bridges | AAVSO Extended/WebObs, MPC ADES, ALCDEF | Local exports checked against identified specifications; no automatic submission |
+| 6 — Distribution | Portable Windows package, full audit, usability | Offline trial on a fresh standard account, licences and corresponding source supplied |
+
+## Tracking moving objects
+
+Direction of 18 November 2026, at the maintainer's request. **Status: planning.**
+The goal is to survey the large FITS collection to recover unnoticed passages.
+It includes asteroids, comets and artificial satellites detectable in these images.
+Here, **tracking** means linking an object's positions across frames.
+A **frame** is an image taken during an exposure. A **candidate** is a proposal to check.
+
+The survey will need to use all eligible frames from sessions, beyond the eight-image samples already studied.
+It will search for known objects and keep unexplained signals. An unidentified signal will not be declared new.
+The current experimental profile's limits do not define the Seestar's physical capabilities.
+
+![Conceptual diagram of the planned survey: copies, sessions, complementary searches, candidate review, references and report](docs/images/schema-tracking-archives.svg)
+
+**Read without the image.** Copies are grouped into sessions and evaluated according to possible use.
+Several searches propose candidates. Their images and motions are reviewed, then compared with available references.
+The report states what was examined, found, refused or left uncertain.
+This diagram represents planned work. It is not a screenshot or detection result.
+
+### Complementary searches to plan
+
+**Cadence** describes intervals between frames. Searches will need to account for actual cadence and durations.
+An **image difference** compares aligned images to highlight changes.
+
+| Signal | Planned search | Point requiring care |
+|---|---|---|
+| Moving point, notably an asteroid | Detect points after stellar alignment and link their positions between frames. | Cover several speeds; distinguish motion, noise and sensor defects. |
+| Moving diffuse condensation, notably a comet | Also search for extended shapes and track their apparent central reference point. | A diffuse source does not necessarily meet a star detector's criteria. |
+| Streak in a frame | Detect segments, examine their structure and neighbouring images. | An isolated streak may remain a candidate; satellite, aircraft and artefact must be distinguished. |
+| Object too faint in each frame | Shift and add images according to several assumed motions, a method called *shift-and-stack*. | Later extension: measure cost, false alerts and missed objects before wider use. |
+
+These methods are approaches to evaluate on Seestar data, without guaranteed performance transferable from another instrument.
+The [tracking references (French)](docs/SOURCES.md#fouille-des-archives-et-tracking) describe existing methods, not an installation or integration already completed.
+
+### Tasks and completion criteria
+
+- [ ] **TR-01 — Account for the whole archive.** Start from existing local manifests and distinguish individual frames, stacks, other images and duplicates. Produce a state per file: analyzed, partly usable, to prepare or refused, with its reason. No file should silently disappear from the report.
+- [ ] **TR-02 — Protect data.** Reuse verified copies and copy only explicitly selected paths from manifests, if necessary. Keep storage devices read only, without unauthorized traversal or writing. Preserve hashes, provenance and historical unknowns; analyze only local copies.
+- [ ] **TR-03 — Evaluate each series' possible use.** Separate exploratory detection, relative measurement, identification and qualified scientific measurement. An uncertain time may limit identification without automatically excluding all pixel examination. Quantify site-metadata differences and their effect according to use. Document every new rule without changing historical headers, criteria or decisions.
+- [ ] **TR-04 — Prepare comparable images.** Check dimensions, Bayer pattern, saturation, mask, background and star shapes. Align stars with held-out checks and preserve transformations. Evaluate image differences, checking that the reference does not remove slow objects. Keep original pixels and coordinates for measurements; reserve resampled images for display when the contract requires it.
+- [ ] **TR-05 — Define point-source and comet profiles.** Fix speed, shape and temporal-support domains suited to the families sought. Preserve the old engine and current brightness threshold for planned comparisons. Each additional profile will need its own separate plan, criteria and tests. No tuning after examining the held-out set to make a failure disappear.
+- [ ] **TR-06 — Examine complete sessions.** Use time windows suited to available frames, with documented overlap when needed. Reconcile used frames, intervals and field areas actually examined. Handle duplicate candidates between windows or profiles without counting them as distinct objects. Keep short passages and unassociated cases as uncertain when they remain plausible.
+- [ ] **TR-07 — Add streak search.** Detect segments in individual frames, measure orientation and length, then examine neighbouring images. Keep a card per streak and reasons for rejection or doubt. Do not impose the same temporal conditions on these streaks as on slow moving objects. Evaluate satellites, aircraft, cosmic rays and image defects separately.
+- [ ] **TR-08 — Evaluate faint objects.** Test shifting and adding on a motion grid before possible integration. Measure recovery, false alerts, memory use and computation time. Explicitly limit the tried domain; do not promise recovery at every noise level. This extension follows validation of the first survey pilot.
+- [ ] **TR-09 — Produce a local candidate gallery.** Supply original thumbnails, views aligned for display and GIFs when several frames show the passage. Add a static and textual equivalent to animations. Include positions, declared times, measured motion, uncertainties or limits, profile used, reasons for interest or doubt and links to original local files.
+- [ ] **TR-10 — Compare candidates with references.** Plan small-body searches by field and date, then compare several positions and motions. For satellites, use orbital elements close to the image dates and a suitable propagation model. Check time, observing position, geometry and catalogue limits. Cache responses locally. Every external query must respect its specific authorization; batch 28 authorization does not cover new fields, sites or dates.
+- [ ] **TR-11 — Review proposals and preserve statuses.** Distinguish probable artefact, candidate to review, plausible match, supported identification and unidentified. Check sensor defects, star residuals, clouds, saturation and other possible causes. An internal score does not become a reliability probability without calibration. No unmatched candidate will automatically be declared false or new; no automatic announcement or submission.
+- [ ] **TR-12 — Measure coverage and misses.** Use known real objects and separate artificial additions on authorized copies or derivatives. Separate development data and held-out validation; freeze criteria before that validation. Report recovery, misses, unavailability and false alerts by speed, intensity, shape and background conditions. Intensity relative to noise will not be called calibrated magnitude. Synthetic results will not replace a natural positive control.
+- [ ] **TR-13 — Move to batch processing.** Plan bounded memory, verified intermediate results, saved progress and resume after a stop. Reuse compatible calculations and cached references. Measure cost on a representative batch before choosing computation parallelism or hardware acceleration. Do not state a duration for the entire archive without these measurements. No catalogue or candidate will be silently truncated to meet a computation limit.
+- [ ] **TR-14 — Deliver the survey report.** Reconcile every file with its state and every profile with its examined domain. Supply the gallery, references, parameters and versions needed for reproduction. Present uncovered domains and reasons for exclusions. A result without candidates will concern that measured domain; it will not prove the absence of every moving object in the archive.
+
+### Rollout milestones
+
+| Milestone | Expected deliverable | Condition for proceeding |
+|---|---|---|
+| T1 — One known complete session | Examine the session containing a known comet, produce readable views and measure motion in pixels. Then evaluate the suitable automatic profile. | Show measurable real motion, preserve checks and document recovery or failure. No success is presumed. |
+| T2 — Several distinct series | Test varied fields, cadences and conditions, with moving points and streaks if cases are available. | Reproducible results, separate held-out data and measured costs; no opportunistic tuning on these results. |
+| T3 — First archive survey | Progressively deploy validated searches, with resume and a browsable gallery. | Every file and search domain has an explicit state; candidates are reviewed and unknowns preserved. |
+| T4 — Deeper search | Extend domains or faint-object search after separate evaluation. | Publish measured gains and losses, costs and new limits, without erasing earlier reports. |
+
+The first intended deliverable is therefore a **complete session with gallery and measured motion**, then gradual wider use.
+These milestones have no promised date. They are not already delivered features.
+Each implementation batch will have a plan committed and published before its code, with SemVer and Markdown updated.
+The [tutorial (French)](docs/TUTORIEL.md#37-planifier-la-fouille-et-le-tracking-des-archives) preserves an illustrated explanation of this direction.
+
+## Batch 29 — automatic survey and exploratory results
+
+Plan dated 18 November 2026. Maintainer's autonomous assignment with three agents.
+**Initial status: to be carried out after publication of this plan.** This batch implements TR tasks, without presuming their scientific validation.
+
+**Current status, 28 November 2026: restart through the review described at the top of this roadmap.** Local work is not yet a delivery.
+
+The local inventory counts 20 678 files, including 20 317 candidate frames. Existing copies contain 63 distinct frames and one stack.
+The archive represents approximately 86,5 Go; the local disk initially has only approximately 7 Go free.
+Processing must therefore state its actual coverage and limit its workspace. No general copying without a measured budget.
+
+| Step | Work and completion criterion | Responsible party and files |
+|---|---|---|
+| A29-01 | Accept both local inventory formats; give every file a state, including those without a copy. Keep provenance, hashes, duplicates and reasons. | Pipeline agent: `src/gar/archive_survey.py`, `tests/test_archive_survey.py` |
+| A29-02 | Group for exploratory detection without treating declared times as a qualified clock. Traverse overlapping windows, their last frame and short series. | Pipeline agent, same files |
+| A29-03 | Add a distinct engine: points, diffuse sources, segments and shifted addition on an explicit grid. Fix parameters before held-out trials. | Engine agent: `src/gar/archive_detection.py`, `tests/test_archive_detection.py` |
+| A29-04 | Align with held-out check stars; preserve models, masks, common area and native coordinates. Document refused or partial searches. | Coordinator: `src/gar/archive_processing.py`, `tests/test_archive_processing.py` |
+| A29-05 | Produce a local gallery: static views, useful GIFs, measurements, declared times, reasons, files and status. No identification from the folder name alone. | Gallery agent: `src/gar/archive_gallery.py`, `tests/test_archive_gallery.py`, `examples/make_archive_demo.py` |
+| A29-06 | Save after each window, check resumed results and reject incompatible resume. Deduplicate occurrences without confusing profiles and objects. | Pipeline agent; coordinator's review |
+| A29-07 | Compare with local references, then, according to received authorization, JPL: only dates/times and celestial coordinates, geocentric calculation, no terrestrial location or FITS transmitted. Preserve identification limits and possible absence of historical satellite orbital elements. | Coordinator: `src/gar/archive_identification.py`, associated tests and private recipes |
+| A29-08 | Measure recovery and false alerts on separate synthetic examples, then search for passages in all eligible real-data copies. Record costs, limits and refusals; no tuning to erase a held-out failure. | Three agents, then coordinator's integrated review |
+| A29-09 | If additional copies are necessary and accessible, select their paths from existing manifests. Read-only originals, before/after hashes, local analysis; explicit memory/disk budget. | Coordinator only; no recursive exploration of the storage device |
+| A29-10 | Deliver a documented command, exhaustive state report, private real-data gallery, public synthetic demonstration and illustrated tutorial. Perform suitable checks and publish through a PR. | Coordinator: CLI, contracts, README, INSTALL, tutorial, sources, validation, changelog and versions |
+
+**Planned parameters.** Old engine, old thresholds, recipes and results remain intact. The new point-source profile keeps the 5σ threshold.
+The diffuse-source profile uses 5 times the noise after smoothing; this different statistic does not promise the same sensitivity or false-alert rate.
+Exploratory associations allow at least three frames, motion of at least 1,5 reduced pixels and speeds from 0,0001 to 0,15 reduced pixels per declared second.
+Computation caps cause a partial state or explicit refusal, never a falsely complete result without candidates.
+Shifted addition remains bounded by a stated grid and measured budget; it does not cover every possible motion.
+
+**Intended delivery.** Additive experimental feature: `0.17.0-alpha.1`, Python equivalent `0.17.0a1`.
+Formats will have a separate contract; no old report will be rewritten. No tag or release will be created automatically.
+New real-data media and service responses remain private in `local/`; only synthetic illustrations are public.
+The coordinator publishes this plan before code, then assigns distinct files to agents and checks integration.
+
+**Storage extension authorized on 18 November.** The maintainer also proposes D:, with approximately 24 Go free measured.
+A dedicated private working folder may receive copies and reports there. Keep a 3 Go reserve and measure cost before wider use.
+Files already present on D: must neither be moved nor deleted. Processing stays on verified copies.
+
+**Substep added before its code — separate exploratory registration.** The first development trial on comet copies preserves a strict refusal: too few check stars.
+Add a separate option, disabled by default, with at least three fitting associations and one check association, maximum check residual of 1,5 native pixels.
+This weak check validates neither the whole surface nor absolute astrometry. Domains remain partial and candidates require review.
+Preserve the strict result, its criteria and brightness parameters. Check this new mode on synthetic data before the next real-data trial.
+
+**Substep for wider processing on limited disk space.** Process inventoried groups one after another in the new dedicated D: folder.
+Copy only their manifested paths, verify hashes, analyze locally and preserve reports, headers and gallery.
+After success and verification, only temporary copies created by this processing may be removed, with their list and hashes preserved.
+An interrupted group keeps its copies for resume. Delete no original, earlier copy or other disk file.
+The final report distinguishes retained copy, removed temporary copy, refused file and unavailable file; reproduction sometimes requires a new copy.
+
+**Visual generation and deep search.** The first frozen benchmarks produce many proposals, especially through shifted addition.
+Preserve all search results. First generate an explicit number of visual cards and mark the others as media to produce, without hiding their measurements.
+Allow local generation for a selected candidate. Shifted addition is a separate option, disabled in the first current survey, according to TR-08.
+Its already produced trials remain preserved with unmatched alerts; no threshold change to make them disappear.
+Also check private-output confinement, per-frame statistics and refused state when no search succeeds.
+
+## Targeted trial — streaks in series 3 and 4
+
+Plan dated 18 November 2026, requested during the pause in the general survey. At that date, this pause remained in effect.
+
+- [ ] Record streaks in local copies of both series, with their frames and hashes.
+- [ ] Check declared times, site information and the link between pixels and sky. Do not qualify them by default.
+- [ ] Download available historical orbits from SatChecker. Explicit authorization: only the observation date, without precise time, location, field or image.
+- [ ] Check coverage and orbital-element dates; compare positions, orientations and durations locally if references allow it.
+- [ ] Also examine aircraft, meteor and sensor-effect hypotheses. An unmatched streak remains unidentified.
+- [ ] Keep measurements, responses and real-data illustrations private; document method and limits in the tutorial.
+
+Local orbital calculation may use SGP4. No identification result is presumed, no historical engine is changed.
+Absence of historical orbits or sufficient timing information may prevent comparison.
+
+First check: the 16 copies are verified by hashes; each frame has an exposure of 10 seconds and site information is constant.
+Times remain declared without an explicit time scale; no complete celestial transformation is present in these FITS.
+Both historical SatChecker queries, including one minimal query, time out without a usable reference.
+At that stage, no satellite had been identified. Reports remained local; the general survey remained paused.
 
