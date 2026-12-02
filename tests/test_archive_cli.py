@@ -3,11 +3,26 @@
 """FR : Contrats fictifs des nouvelles commandes. EN: Synthetic CLI contracts."""
 import json
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
 from gar.cli import main
 from gar.workset import digest
+
+
+def test_demo_uses_its_checkout_even_with_another_package_on_import_path(tmp_path):
+    fake = tmp_path/'other-package'
+    (fake/'gar').mkdir(parents=True)
+    (fake/'gar/__init__.py').write_text("raise RuntimeError('Wrong checkout imported')")
+    script = Path(__file__).resolve().parents[1]/'examples/make_archive_demo.py'
+    code = (f'import sys,runpy;sys.path.insert(0,{str(fake)!r});'
+            f'sys.argv=[{str(script)!r},"--help"];'
+            f'runpy.run_path({str(script)!r},run_name="__main__")')
+    result = subprocess.run([sys.executable, '-I', '-c', code], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert '--gallery-limit' in result.stdout
 
 
 @pytest.fixture

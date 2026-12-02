@@ -17,6 +17,12 @@ import argparse
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
+import sys
+
+# FR : Employer le code de cette copie, même avec un Python partagé.
+# EN: Use this checkout's sources even with a shared editable environment.
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'src'))
 
 from astropy.io import fits
 import numpy as np
@@ -25,7 +31,6 @@ from gar.astrometry import local_path
 from gar.workset import digest
 
 
-ROOT = Path(__file__).resolve().parents[1]
 # FR : Garder cette recette et ses graines fixes après examen des résultats.
 # Les vitesses ci-dessous sont des pixels natifs par seconde fictive.
 # EN: Keep this recipe and its seeds fixed after inspecting results.
