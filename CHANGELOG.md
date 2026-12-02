@@ -4,7 +4,7 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.1 — intégration expérimentale C5, 2 décembre 2026
 
-Complément BI-01 / RC-BI-01 : inventaire statique des supports publics suivis par Git, trois revues ciblées et glossaire FR/EN. Guide et tutoriel illustrés ; présence de miroir et marqueurs linguistiques distincts d'une équivalence vérifiée. Aucune source applicative, donnée scientifique, version ou ancien rapport modifié. Traductions et commentaires futurs restent organisés par lots.
+Complément BI-01 / RC-BI-01 : inventaire statique des supports publics suivis par Git, trois revues ciblées et glossaire FR/EN. Guide et tutoriel illustrés ; présence de miroir et marqueurs linguistiques distincts d'une équivalence vérifiée. Aucune source applicative, donnée scientifique, version ou ancien rapport modifié. Traductions et commentaires futurs restent organisés par lots. Reproduction depuis `e7de058` : 21 tests fictifs, inventaires identiques et commandes du guide exécutées avec un Python neuf. Le relevé recense 404 supports ; il ne certifie pas les langues.
 
 Complément T1-P : essai opérationnel borné sur copies locales, avec résultats réels privés, contrôles d'intégrité et ressources surveillées. Recalage refusé pour les profils temporels : aucune récupération naturelle validée. Guide de lecture complet FR/EN, exercice et schéma fictifs, tutoriel actualisé. Aucun code applicatif, seuil ou version changé ; T1 complet reste ouvert.
 
