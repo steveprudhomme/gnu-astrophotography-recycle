@@ -176,6 +176,6 @@ Un point possible sur les échantillons orbitaux est consigné séparément dans
 Les règles de travail, le journal des changements, le journal des candidats et le guide de rédaction ont maintenant leurs miroirs anglais complets.
 Ils conservent mandats, droits, observations déclarées, incertitudes et résultats historiques. Le miroir AGENTS reste une traduction informative de la source opérationnelle.
 Le [parcours de langue, chapitre 57 du tutoriel](TUTORIEL.md#57-lire-les-règles-et-les-journaux-dans-les-deux-langues) donne les paires et les vérifications proposées.
-Le grand tutoriel possède maintenant son miroir anglais complet : 57 chapitres, commandes et figures conservées. Le plan complet reste en cours sur une branche séparée.
+Le grand tutoriel possède son miroir anglais complet : 57 chapitres, commandes et figures conservées. La feuille de route complète possède aussi son miroir anglais, avec les tâches et bilans datés.
 Les figures existantes sont préservées ; alternatives et descriptions anglaises accompagnent le texte traduit. L’adaptation des inscriptions graphiques et de l’interface reste distincte.
 Lorsqu’une page en miroir change, vérifier ses deux langues. Les inventaires datés gardent leurs commits et comptes d’origine.

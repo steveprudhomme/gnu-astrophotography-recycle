@@ -34,7 +34,7 @@ It names its observed commit. Do not mix its counts with the older manual snapsh
 The tool does not certify a clean Git working tree; hashes describe the public text read and paths come from the index.
 The targeted [core](../i18n/review-core.json), [pipeline](../i18n/review-pipeline.json) and [document](../i18n/review-documents.json) reviews state their scope and limits.
 These internal reviews are neither scientific validation nor exhaustive audits.
-Task tracking remains in [ROADMAP](../../ROADMAP.md#projet-bilingue-français-et-anglais).
+Task tracking remains in [ROADMAP](../../ROADMAP.en.md#bilingual-project-in-french-and-english).
 
 ## 2. Keep paths stable
 
@@ -176,6 +176,6 @@ A separate possible orbital-sample issue is queued in ROADMAP; no historical cal
 Working rules, the changelog, the candidate journal and the writing guide now have complete English mirrors.
 They preserve mandates, rights, declared observations, uncertainty and historical results. AGENTS remains an informative translation of the operational source.
 The [language walkthrough, chapter 57](TUTORIEL.md#57-read-project-rules-and-journals-in-both-languages) lists the pairs and checks to make.
-The long tutorial now has a complete English mirror: 57 chapters, with commands and figures preserved. The full roadmap remains in progress on a separate branch.
+The long tutorial has a complete English mirror: 57 chapters, with commands and figures preserved. The complete roadmap also has its English mirror, including tasks and dated reports.
 Existing figures are preserved; English alternatives and descriptions accompany translated prose. Graphic relabelling and interface translation remain separate work.
 When a mirrored page changes, check both languages. The original dated inventories retain their commits and counts.
