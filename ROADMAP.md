@@ -191,6 +191,33 @@ Aucun nouveau profil, changement de fenêtrage ou de seuil n'est introduit. Les 
 Version publique `0.16.0-alpha.1` / `0.16.0a1` conservée ; cible locale `0.17` encore non livrée jusqu'à C5.
 Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
+## Projet bilingue français–anglais
+
+Demande du mainteneur du 2 décembre 2026 : ajouter le chantier de rendre tout le projet bilingue, y compris tous les Markdown, la documentation et le tutoriel.
+Ce chantier transversal complète la reprise. Son ajout ne déclare pas les traductions déjà réalisées.
+
+- [ ] **BI-01 — Inventorier et organiser.** Recenser tous les documents, messages, aides, galeries, légendes, textes de remplacement et ressources distribuées. Définir un glossaire FR/EN et une arborescence stable, avec liens réciproques de langue. Conserver les liens français existants ; prévoir `README.en.md` et une documentation anglaise en miroir dans `docs/en/`.
+- [ ] **BI-02 — Traduire les Markdown.** Couvrir README, ROADMAP, installation, contribution, gouvernance, sécurité, versions, journal des changements, contrats et guides. Distinguer les états courants et les historiques datés. Expliquer les textes légaux dans les deux langues tout en conservant leur version officielle de référence.
+- [ ] **BI-03 — Traduire le parcours complet.** Fournir tutoriel et démarrage depuis zéro en FR/EN, avec mêmes étapes, commandes, résultats attendus, erreurs et limites. Appliquer les normes de rédaction du projet et l'objectif pédagogique dès 10 ans dans les deux versions, sans certification ou essai utilisateur inventé.
+- [ ] **BI-04 — Localiser l'application.** Prévoir le choix de langue pour aides, messages d'erreur, rapports lisibles, galeries, boutons et libellés. Conserver identifiants techniques, commandes, mots-clés FITS et clés des formats machine ; documenter leur sens dans les deux langues. Fixer le contrat et la version SemVer avant toute modification publique.
+- [ ] **BI-05 — Adapter les images et publications.** Produire légendes, descriptions et alternatives textuelles FR/EN. Adapter les schémas depuis leurs sources et garder les valeurs identiques. Les captures restent authentiques ; une capture française peut recevoir une description anglaise. Prévoir les articles, résumés, exemples et contenus communautaires, avec résultats et réserves scientifiques équivalents.
+- [ ] **BI-06 — Maintenir la parité.** Relier les versions linguistiques et suivre la dernière synchronisation. Vérifier les liens, les commandes et l'équivalence des nombres, unités, statuts et limites. Prévoir des contrôles de traduction manquante et une revue humaine linguistique lorsque disponible, sans la présenter comme déjà faite.
+
+Le déploiement sera planifié et publié par lots, avec documentation illustrée et vérifications adaptées.
+La préparation des traductions peut suivre C5 ; elle ne doit pas masquer les corrections ou la préparation scientifique encore nécessaires.
+
+## Revue du code et commentaires pédagogiques bilingues
+
+Demande complémentaire du mainteneur du 2 décembre 2026 : réviser le code et le commenter le plus possible en français et en anglais.
+
+- [ ] **RC-BI-01 — Cartographier la revue.** Recenser modules, exemples et tests ; prioriser provenance, accès aux copies, ressources, reprises, détection, identification et galerie. Garder une liste de fichiers relus, commentaires ajoutés, défauts trouvés et vérifications.
+- [ ] **RC-BI-02 — Expliquer les modules et fonctions.** Ajouter des docstrings et commentaires FR/EN détaillés : objectif, entrées/sorties, unités, repères, hypothèses, étapes difficiles, erreurs, invariants et limites scientifiques. Les exemples et les tests expliquent aussi ce qu'ils prouvent et ce qu'ils ne prouvent pas.
+- [ ] **RC-BI-03 — Préserver le comportement.** Séparer annotations et corrections fonctionnelles. Une correction découverte reçoit son plan et ses tests de non-régression avant intégration. Préserver les résultats et les recettes historiques ; identifier tout changement d'empreinte de source et l'effet sur la reprise. Conserver une trace lisible des états gelés.
+- [ ] **RC-BI-04 — Vérifier et publier.** Contrôler l'équivalence des commentaires FR/EN, les noms du glossaire, les avis GPL et les tests adaptés. Publier les avancées par étapes, avec statut clair. Une revue par agent reste interne et ne constitue pas une validation scientifique indépendante.
+
+Application immédiate sur C4 : enrichir les commentaires du nouveau diagnostic autonome et documenter en FR/EN la portée de son insertion locale.
+Cette annotation ne modifie aucune association, position, seuil ou score. La généralisation à tous les fichiers reste le chantier suivi ci-dessus.
+
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
 | 0 — Fondation | Identité, GPL, documentation, gouvernance, dépôt public | Base relue, titulaire identifié, première publication publique |
