@@ -2414,3 +2414,45 @@ Preparation verifies exact manifest entries, hashes, headers and available resou
 Missing or insufficient memory prevents passage; reserves cannot guarantee future peak memory.
 Header errors and unreadable copies retain explicit refusals. Readiness requires a separate pilot plan before searching real images.
 No candidate or clock qualification is produced here.
+
+## 49. Lire un résultat partiel avec prudence
+
+Le nouveau guide existe en [français](LIRE-BILAN-PILOTE.md) et en [anglais](en/LIRE-BILAN-PILOTE.md).
+Il propose un exercice sans FITS : écrire un petit bilan fictif, puis retrouver ses états et ses limites.
+Un état est une étiquette qui décrit ce que le programme a fait pour une entrée.
+
+![Schéma fictif bilingue : huit entrées comptées, dont trois analysées, trois partielles, une copie absente et un empilement hors domaine](images/schema-lecture-bilan.svg)
+
+**Lire sans image.** A, B et C forment une séance de trois poses analysées.
+D, E et F forment une autre séance de trois poses dont le recalage est refusé ; seules les traînées sont examinées.
+G n'a pas de copie. H est un empilement exclu. Les huit entrées sont comptées, mais l'analyse reste incomplète.
+Ce dessin est fictif. Aucun candidat n'est fabriqué pour illustrer un succès.
+
+Le guide donne les commandes PowerShell et le résultat attendu : somme des états égale à huit, analyse complète égale à `False`.
+Si le fichier n'existe pas, créer d'abord le petit exemple du guide dans un nouveau dossier `local/`.
+Ne pas essayer d'importer cet extrait abrégé dans la galerie : il sert uniquement à apprendre à lire les comptes.
+
+Un programme peut terminer son parcours alors qu'un profil n'a pas pu fonctionner.
+Le recalage refusé peut empêcher les points mobiles et les formes diffuses sans empêcher la recherche de traînées.
+Un profil désactivé reste non évalué, même si une ancienne branche de diagnostic le mentionne comme indisponible.
+Zéro candidat ne démontre donc pas l'absence d'objet mobile.
+
+Le premier essai opérationnel conserve ses résultats et nouveaux médias éventuels dans les dossiers privés.
+Il ne termine pas le jalon T1 d'une séance complète connue.
+Les réserves de ressources sont surveillées, avec méthode et limites ; la mémoire du petit lanceur Python ne mesure pas celle du calcul.
+Le prochain diagnostic doit expliquer les refus, sans changer les seuils pour obtenir un résultat souhaité.
+
+### English companion: read partial results carefully
+
+The [English guide](en/LIRE-BILAN-PILOTE.md) provides a PowerShell exercise without FITS files.
+Its fictional summary has eight records: three analysed, three partial, one missing copy and one unsupported stack.
+Two distinct three-frame sessions respect the minimum required for temporal searches.
+The state counts sum to eight, while `archive_fully_analysed` remains `False`.
+If the file is missing, create the guide's example in a new `local/` folder first.
+The abbreviated excerpt is a reading exercise and cannot be imported into the gallery.
+
+A finished run can contain unavailable profiles. Failed registration can prevent point and diffuse searches while streak searches finish.
+A disabled profile remains unevaluated even if an existing refusal diagnostic mentions it as unavailable.
+Zero candidates therefore cannot establish no moving object. No candidate or GIF is invented to illustrate success.
+The limited operational pilot does not complete T1's full-session milestone.
+Real results remain private; monitoring records its method and limitations, including the difference between launcher and computation memory.

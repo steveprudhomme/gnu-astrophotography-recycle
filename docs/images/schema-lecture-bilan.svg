@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<title id="title">Lire un bilan / Read a report</title><desc id="desc">Exemple fictif : huit entrées comptées. A à C analysées, D à F partielles, G copie absente, H empilement exclu. Zéro candidat ne prouve pas l'absence de mobile. Fictional example: eight accounted records. A to C analysed, D to F partial, G copy unavailable, H unsupported stack. Zero candidates cannot establish no moving object.</desc>
+<rect width="1100" height="560" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#16324f">
+<text x="35" y="44" font-size="27" font-weight="bold">Terminé ≠ tout recherché / Finished ≠ everything searched</text>
+<text x="35" y="80" font-size="19">EXEMPLE FICTIF / FICTIONAL EXAMPLE — aucune observation / no observation</text>
+<g fill="#eef4f8" stroke="#355c7d" stroke-width="2"><rect x="35" y="115" width="1030" height="65" rx="8"/><rect x="35" y="195" width="1030" height="65" rx="8"/><rect x="35" y="275" width="1030" height="65" rx="8"/><rect x="35" y="355" width="1030" height="65" rx="8"/></g>
+<g font-size="22" font-weight="bold"><text x="55" y="155">A–C : analysées / analysed</text><text x="55" y="235">D–F : partielles / partial</text><text x="55" y="315">G : indisponible / unavailable</text><text x="55" y="395">H : hors domaine / unsupported</text></g>
+<g font-size="20"><text x="480" y="155">Profils configurés terminés / Configured searches finished</text><text x="480" y="235">Traînées seules / Streaks only</text><text x="480" y="315">Copie absente / Missing copy</text><text x="480" y="395">Empilement / Stack</text></g>
+<text x="35" y="475" font-size="23" font-weight="bold">8 entrées comptées / 8 records accounted for</text>
+<text x="35" y="520" font-size="21">0 candidat ≠ absence de mobile / 0 candidates ≠ no moving object</text>
+</g></svg>

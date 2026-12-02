@@ -42,7 +42,7 @@ Complément à publier avant les corrections, dans cet ordre :
 - [x] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 à R29-C5 sont réalisées selon leurs bilans. R29-06 prépare le premier lot local ; la prochaine étape est **T1**, son essai borné avec un plan distinct.
+R29-C1 à R29-C5 sont réalisées selon leurs bilans. R29-06 et l’essai local **T1-P** sont réalisés. Le résultat reste partiel ; **T1 complet reste ouvert**. Le diagnostic des refus et les chantiers bilingues suivent leurs plans distincts.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C5 — intégrer avant le pilote
@@ -87,6 +87,53 @@ Politique fixée avant tests : fenêtres de huit poses avec quatre poses de reco
 Les heures restent déclarées et les mesures célestes non qualifiées. Aucun candidat n'est créé pendant cette préparation.
 La mémoire disponible est une photographie du système ; le modèle de chargement ne mesure pas le pic total du futur traitement.
 Le quota est vérifié entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
+
+### Plan T1-P — essai opérationnel du lot local préparé
+
+Plan du 2 décembre 2026. Publier et vérifier avant le nouveau lanceur privé et l'analyse.
+R29-06 passe ses contrôles. Le lot local retenu ne représente pas toutes les poses de son groupe dans l'inventaire historique.
+Cet essai **T1-P** prépare T1 ; il ne suffit pas à terminer le jalon « séance complète connue ».
+Une cible déclarée dans un en-tête ne confirme pas sa récupération par le détecteur.
+
+- [x] **T1P-01 — Revalider.** Conserver sélection et préparation existantes ; vérifier de nouveau leurs empreintes, les copies et les sources applicatives. Mesurer les ressources avant le départ. Aucun nouveau fichier d'observation, accès USB ou requête astronomique.
+- [x] **T1P-02 — Figer l'essai.** Nouvelle sortie privée, commande `archive-survey`, profil normal, fenêtre huit, recouvrement courant quatre, budget 256 Mio. Sans recalage faible, recherche collective ou références externes. Conserver chaque état et refus ; ne modifier aucun seuil après résultat. Ne pas reprendre les anciennes grandes analyses.
+- [x] **T1P-03 — Surveiller.** Lanceur privé du coordinateur sous `local/` ignoré, sans modifier l'application. Mesurer temps, mémoire du processus et espace disponible. Arrêt préventif après dix minutes, mémoire résidente observée au-delà de 4 Gio, moins de 1 Gio physique disponible ou moins de 3 Gio libres sur la destination. Mesures échantillonnées, sans garantie d'une limite système stricte. Garder les points de reprise et le motif d'un arrêt.
+- [x] **T1P-04 — Lire les résultats.** Examiner la couverture par pose et profil, hypothèses bornées, refus et coûts. Produire une galerie privée avec trois médias au maximum et toutes les fiches. Garder tous les candidats non confirmés ; aucun compte de propositions n'est une récupération naturelle ou un taux de fausses alertes. Les coordonnées en pixels seules restent non identifiables.
+- [x] **T1P-05 — Relire et expliquer.** Trois agents en lecture seule : moteur pour limites/diagnostics, pipeline pour intégrité/ressources, galerie pour le guide fictif. Le coordinateur garde résultats et images réels privés, publie une explication illustrée FR/EN de la lecture d'un bilan et actualise les MD. Fichiers publics : `docs/LIRE-BILAN-PILOTE.md`, miroir anglais, schéma fictif, TUTORIEL, README, ROADMAP et CHANGELOG. Aucun nouveau code applicatif ou changement SemVer.
+- [x] **T1P-06 — Bilan et publication.** Vérifier les empreintes après essai et les nouveaux fichiers publiables, puis intégrer par PR. Décider les suites selon les refus et la couverture ; T1, T2 et la grande fouille restent distincts. Le travail bilingue et la revue du code continuent dans leurs tâches dédiées.
+
+**Critère de fin T1-P.** Exécution terminée ou arrêt explicitement motivé, chaque entrée comptée, coûts et limites conservés, galerie si le rapport le permet, intégrité recontrôlée. Aucun succès de détection ou identité présumé. Les ressources et le quota sont revérifiés entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
+
+**Complément de mesure, avant correction.** Le premier suivi mémoire observait le petit lanceur Windows du Python virtuel, qui crée un autre processus interpréteur. Sa valeur ne mesure pas la mémoire de l'analyse. Conserver cet essai et ses métriques brutes avec cette limite. Le coordinateur fera déclarer son PID à l'interpréteur avant le calcul, ouvrira le suivi sur ce PID puis autorisera le départ. Rejouer les mêmes entrées et paramètres dans une sortie neuve ; vérifier l'équivalence des résultats. Aucune correction applicative ou adaptation de seuil.
+
+### Bilan T1-P — essai limité, couverture partielle
+
+Plans `e2b0b80` et `8350db5` publiés avant le lanceur et sa correction de mesure.
+Le nouvel essai utilise seulement les copies préparées, avec le processeur normal et les paramètres figés.
+Le parcours se termine avec le code `2` : chargements acceptés, mais recalage refusé pour les profils ponctuel et diffus.
+La recherche de traînées termine dans son domaine limité. Aucune récupération naturelle n'est validée.
+La galerie privée conserve ce bilan sans inventer de candidat, planche ou GIF.
+La recherche collective est désactivée, **non évaluée** ; sa mention indisponible dans certaines branches de refus reste une ambiguïté de présentation.
+Les nombres, images, dates, coordonnées, identifiants et rapports d'observation restent dans les preuves privées.
+
+Le premier suivi mémoire mesurait le lanceur Windows, pas l'interpréteur de calcul ; cette valeur n'est pas retenue comme pic applicatif.
+Le rejeu dans une nouvelle sortie attend le PID de l'interpréteur puis l'accord du moniteur avant le calcul.
+Les bilans et listes de candidats reproduisent exactement le premier essai. Les empreintes d'entrée et sources sont recontrôlées.
+Les métriques corrigées, la méthode et les limites d'échantillonnage restent conservées localement.
+Les gardes Python sont des contrôles additionnels ; le confinement applicatif reste nécessaire, sans promesse de pare-feu système exhaustif.
+Aucun arrêt de ressource n'est nécessaire lors du rejeu ; aucun USB ou catalogue externe n'est utilisé.
+
+Trois revues internes : portée moteur, intégrité/mesure et pédagogie.
+La revue pédagogique corrige un exemple incompatible avec le minimum de trois poses : il comporte maintenant deux séances fictives de trois poses.
+Le registre fictif compte huit entrées : trois analysées, trois partielles, une indisponible, une hors domaine.
+Les trois blocs PowerShell FR/EN sont identiques ; les deux blocs fictifs sont exécutés dans un dossier neuf et donnent les valeurs attendues.
+Le schéma est inspecté, les liens contrôlés et les sources applicatives restent inchangées.
+Version `0.17.0-alpha.1` conservée ; aucune modification de seuil ou code applicatif, aucun tag ou release.
+
+**Suite.** T1 n'est pas terminé : ni séance source complète couverte, ni déplacement naturel récupéré et validé.
+- [ ] **R29-D1 — Expliquer les refus de recalage.** Préparer un diagnostic limité sur les copies et preuves existantes, avec les critères figés ; distinguer défaut logiciel, manque de contrôles et données insuffisantes. Publier un plan avant ce travail.
+- [ ] **R29-D2 — Clarifier les profils désactivés.** Préparer un correctif de restitution distinct pour ne pas présenter un profil non demandé comme une recherche essayée. Préserver les anciens rapports ; aucun changement de calcul implicite.
+Les inventaires BI-01 et RC-BI-01 peuvent avancer sans nouvelle analyse réelle, pour organiser traduction et revue du code demandées par le mainteneur.
 
 ### Bilan R29-06
 
