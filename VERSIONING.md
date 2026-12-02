@@ -16,6 +16,9 @@ R29-C2 suit cette même séparation : composant interne de budget, exemple et te
 Le contrôle avant chargement ne change aucune commande ou contrat public déjà livré.
 La version publique reste `0.16.0-alpha.1` / `0.16.0a1` ; la cible locale `0.17` reste non livrée jusqu'à C5.
 
+R29-C3 publie de la même manière un registre interne de cohérence et son exemple fictif.
+Son branchement à la galerie inachevée reste local, avec patch ; aucune commande ou contrat public existant ne change.
+
 Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique est dans [VERSION](VERSION) : **0.16.0-alpha.1**. Elle ajoute la préparation d’un contrôle positif et une référence géocentrique conditionnelle, sans changer les moteurs. Elle ne crée pas de release et ne change pas les anciens résultats scientifiques.
 
 ## Ce que la version décrit

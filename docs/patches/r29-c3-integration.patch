@@ -1,0 +1,116 @@
+--- a/src/gar/archive_gallery.py
++++ b/src/gar/archive_gallery.py
+@@ -14,6 +14,7 @@
+ 
+ from .astrometry import local_path
+ from .workset import digest
++from .archive_gallery_integrity import CopyHashDeclarations
+ 
+ 
+ def _text(value):
+@@ -121,6 +122,7 @@
+         ranked = ranked[:media_limit]
+     rendered_ids = {str(c['candidate_id']) for c in ranked}
+     watched, paths_by_id = {}, {}
++    declarations=CopyHashDeclarations()
+     for candidate in candidates:
+         points = candidate.get('points', [])
+         if not points:
+@@ -137,11 +139,11 @@
+             path = paths_by_id[frame_id]
+             if path == output or output in path.parents:
+                 raise ValueError('Une copie ne doit pas être contenue dans la sortie.')
+-            if str(candidate['candidate_id']) in rendered_ids and path not in watched:
+-                actual = digest(path)
+-                if actual != frame['sha256']:
+-                    raise ValueError('Empreinte de copie incorrecte avant le dessin.')
+-                watched[path] = actual
++            declarations.declare(path,frame['sha256'])
++            if str(candidate['candidate_id']) in rendered_ids:
++                if path not in watched:watched[path]=digest(path)
++                declarations.verify(path,watched[path])
++    uris_by_id={frame_id:path.as_uri() for frame_id,path in paths_by_id.items()}
+     output.mkdir(parents=True, exist_ok=False)
+     synthetic = result.get('input_kind') in ('synthetic_demo', 'synthetic')
+     origin = 'IMAGES FICTIVES' if synthetic else 'IMAGES RÉELLES — GALERIE PRIVÉE'
+@@ -238,7 +240,7 @@
+         local_md += table + ['', '## Retrouver les copies', '']
+         for frame_id in frame_ids:
+             frame = by_id[frame_id]
+-            local_md.append(f"- Pose {_text(frame_id)} : [{_text(Path(frame['local_copy']).name)}](<{Path(frame['local_copy']).as_uri()}>), SHA-256 `{frame['sha256']}`.")
++            local_md.append(f"- Pose {_text(frame_id)} : [{_text(paths_by_id[frame_id].name)}](<{uris_by_id[frame_id]}>), SHA-256 `{frame['sha256']}`.")
+         identity = candidate.get('identification', {'status': 'not_identified'})
+         local_md += ['', '## Identification proposée', '', '```json',
+                      json.dumps(identity, ensure_ascii=False, indent=2, allow_nan=False), '```', '']
+@@ -281,6 +283,8 @@
+               'synthetic_only': synthetic, 'real_outputs_private': not synthetic,
+               'resampling_display_only': True, 'native_measures_recomputed': False,
+               'hash_validation_scope': 'represented_media_copies_only_deferred_copies_not_opened',
++              'hash_declaration_validation_scope':'all_referenced_copy_declarations',
++              'declared_referenced_copy_count':len(declarations),
+               'verified_copy_count': len(watched),
+               'input_hashes_unchanged': True, 'candidates': entries,
+               'figures_sha256': {p.name: digest(p) for p in media}}
+--- a/tests/test_archive_gallery.py
++++ b/tests/test_archive_gallery.py
+@@ -182,3 +182,60 @@
+     assert all_media['rendered_candidate_count'] == 2 and not all_media['deferred_candidate_count']
+     with pytest.raises(ValueError, match='inconnu'):
+         write_archive_gallery(result, base/'unknown', base, candidate_ids=['missing'])
++
++
++def test_c3_relative_paths_use_checked_absolute_uri(scene,monkeypatch):
++    base,result=scene
++    monkeypatch.chdir(base.parent)
++    for frame in result['frames']:
++        frame['local_copy']=str(Path(frame['local_copy']).relative_to(base.parent))
++    report=write_archive_gallery(result,base/'relative',base)
++    assert report['input_hashes_unchanged']
++    text=(base/'relative'/report['candidates'][0]['report']).read_text(encoding='utf-8')
++    for frame in result['frames']:
++        assert (base.parent/frame['local_copy']).as_uri() in text
++
++
++@pytest.mark.parametrize('media_limit',[0,None])
++def test_c3_shared_copy_conflicting_hash_refused_before_output(scene,media_limit):
++    base,result=scene
++    alias=dict(result['frames'][0],frame_id='alias',sha256='0'*64)
++    result['frames'].append(alias)
++    alternative=deepcopy(result['candidates'][0]);alternative['candidate_id']='C2'
++    alternative['points']=[dict(alternative['points'][0],frame_id='alias')]
++    result['candidates'].append(alternative)
++    with pytest.raises(ValueError,match='Empreinte'):
++        write_archive_gallery(result,base/'conflict',base,media_limit=media_limit)
++    assert not (base/'conflict').exists()
++
++
++def test_c3_consistent_alias_is_allowed_and_counts_one_declared_copy(scene):
++    base,result=scene
++    result['frames'].append(dict(result['frames'][0],frame_id='alias'))
++    second=deepcopy(result['candidates'][0]);second['candidate_id']='C2'
++    second['points']=[dict(second['points'][0],frame_id='alias')]
++    result['candidates'].append(second)
++    report=write_archive_gallery(result,base/'consistent',base)
++    assert report['verified_copy_count']==4 and report['declared_referenced_copy_count']==4
++    assert report['rendered_candidate_count']==2
++
++
++def test_c3_conflicting_deferred_alias_does_not_read_hashes_or_create_output(scene,monkeypatch):
++    base,result=scene
++    alias=dict(result['frames'][0],frame_id='alias',sha256='0'*64)
++    result['frames'].append(alias)
++    second=deepcopy(result['candidates'][0]);second['candidate_id']='C2'
++    second['points']=[dict(second['points'][0],frame_id='alias')]
++    result['candidates'].append(second)
++    monkeypatch.setattr('gar.archive_gallery.digest',lambda *a:pytest.fail('Deferred file hash read'))
++    monkeypatch.setattr('gar.archive_gallery.fits.open',lambda *a,**k:pytest.fail('Deferred pixels read'))
++    with pytest.raises(ValueError,match='contradictoires'):
++        write_archive_gallery(result,base/'deferred-conflict',base,media_limit=0)
++    assert not (base/'deferred-conflict').exists()
++
++
++def test_c3_invalid_declared_hash_refuses_before_output_even_without_media(scene):
++    base,result=scene;result['frames'][0]['sha256']='unknown'
++    with pytest.raises(ValueError,match='Empreinte'):
++        write_archive_gallery(result,base/'invalid-hash',base,media_limit=0)
++    assert not (base/'invalid-hash').exists()

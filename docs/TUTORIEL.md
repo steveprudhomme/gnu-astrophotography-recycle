@@ -2220,3 +2220,26 @@ Les capacités natives de huit poses et de 20 000 000 pixels par pose restent in
 Le composant et son exercice sont publics. Le branchement à quatre fichiers locaux est fourni comme patch, avec ses empreintes.
 Les fichiers complets de départ ne sont pas encore publics : la reproduction publique complète de ce branchement reste C5.
 Les originaux, seuils historiques et anciens rapports restent intacts. Aucun accès USB ou catalogue astronomique n'est utilisé pour C2.
+
+## 45. Vérifier la cohérence avant de dessiner la galerie
+
+Le [guide R29-C3](GALERIE-COHERENTE.md) définit les mots nouveaux et explique les résultats attendus.
+Deux identifiants visant une même copie ne peuvent pas annoncer des empreintes différentes.
+Un lien de fiche utilise le chemin absolu déjà validé, même si l'entrée avait un chemin relatif.
+
+![Schéma fictif : des empreintes cohérentes pour une même copie ; les contradictions sont refusées avant création des médias](images/schema-galerie-c3.svg)
+
+**Lire sans image.** Deux déclarations identiques restent cohérentes. Deux déclarations différentes pour la même copie provoquent un refus.
+Une fiche différée ne vérifie pas le contenu réel du fichier.
+Ce dessin est un schéma fictif, pas une capture d'écran ou une observation.
+
+Depuis PowerShell à la racine du dépôt :
+
+```powershell
+python examples/check_gallery_integrity.py
+```
+
+Les valeurs attendues sont `accepted`, `refused` et `not_verified`, avec un code de retour `0`.
+Si l'exemple est introuvable, vérifier le dossier courant et la version du dépôt.
+Le guide explique les autres erreurs et les actions utiles. Aucun fichier d'observation n'est ouvert par l'exemple.
+Le composant est public ; la reproduction complète de son branchement au pilote local reste C5.

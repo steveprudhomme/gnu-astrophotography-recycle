@@ -2,6 +2,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## R29-C3 — cohérence de la galerie, 2 décembre 2026
+
+- Registre interne de déclarations SHA-256 : forme et contradictions vérifiées pour toutes les copies référencées, même avec médias différés. Contenu réel vérifié seulement pour les copies représentées.
+- Branchement local : lien préparé depuis le chemin absolu déjà validé ; seconde empreinte attendue contrôlée malgré le cache. Les deux défauts sont refusés ou corrigés avant création de la sortie.
+- Exemple fictif, tutoriel illustré et patch de deux fichiers avec empreintes. Version publique `0.16.0-alpha.1` conservée ; livraison complète du pilote prévue en C5. Aucun tag, release ou nouvelle analyse réelle.
+
 ## R29-C2 — vérifier avant le chargement, 28 novembre 2026
 
 - Composant interne autonome de contrôle des capacités, dimensions, format et budget cumulé. Estimation préventive des entrées décodées et d'une copie transitoire, avec 16 Mio de réserve et un budget par défaut de 256 Mio ; aucune garantie sur le pic mémoire du processus.

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "scope": "r29-c3 integration into the unpublished local lot 29",
+  "canonical_encoding": "UTF-8; LF for patch and canonical hashes",
+  "files": [
+    {
+      "path": "src/gar/archive_gallery.py",
+      "before_raw_sha256": "283cff37b2d6cd1cccd1d53f83ad18d91026da128d1f40892198fd1073f6e03e",
+      "after_raw_sha256": "29515e4ec5eb93663d7a0b72fde6ef82bc53f17e12bf7c5b78e13a001fc7e014",
+      "before_lf_sha256": "283cff37b2d6cd1cccd1d53f83ad18d91026da128d1f40892198fd1073f6e03e",
+      "after_lf_sha256": "29515e4ec5eb93663d7a0b72fde6ef82bc53f17e12bf7c5b78e13a001fc7e014"
+    },
+    {
+      "path": "tests/test_archive_gallery.py",
+      "before_raw_sha256": "bae423b080dc534e8cd9cd8ce7ca5559aa5360aa1b4ac680f6efa414e391e401",
+      "after_raw_sha256": "071330bb30eb4a4f673a3d6e1394c3dcceeed9ffaacf409e4dec6b78d55e921e",
+      "before_lf_sha256": "bae423b080dc534e8cd9cd8ce7ca5559aa5360aa1b4ac680f6efa414e391e401",
+      "after_lf_sha256": "071330bb30eb4a4f673a3d6e1394c3dcceeed9ffaacf409e4dec6b78d55e921e"
+    }
+  ],
+  "patch_sha256": "0b3a59f5cce057fe2557b38c05d57dd99b2a8ce6c621321ccc96c3bb6c661e4e"
+}

@@ -37,12 +37,12 @@ Complément à publier avant les corrections, dans cet ordre :
 
 - [x] **R29-C1 — Provenance des copies, priorité initiale.** Règle autonome et branchement local vérifié ; aucun rapprochement par suffixe. Les anciens chemins relatifs demandent une correspondance exacte ou une table explicite. Les tests fictifs refusent la mauvaise copie. La reproduction publique de toute l'intégration reste C5, comme précisé ci-dessous.
 - [x] **R29-C2 — Mémoire avant chargement.** Capacités déclarées, dimensions, format et budget cumulé vérifiés avant accès aux pixels. Refus et paramètres conservés. Le composant et l'exercice sont publics ; le branchement au pilote est corrigé localement et fourni en patch. Le bilan ci-dessous distingue estimation et pic mémoire réel.
-- [ ] **R29-C3 — Galerie importée.** Tester les chemins relatifs et les empreintes contradictoires d'un même fichier sous deux identifiants. Valider les entrées avant la création des médias et vérifier chaque empreinte attendue. La revue est statique ; ces deux scénarios restent à reproduire par tests fictifs.
+- [x] **R29-C3 — Galerie importée.** Chemins relatifs corrigés par réutilisation du chemin absolu validé. Toutes les empreintes déclarées sont contrôlées avant sortie ; une copie partagée ne masque plus une contradiction. Médias différés explicitement non vérifiés. Composant public et branchement local testé, fourni en patch jusqu'à C5.
 - [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
 - [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 et R29-C2 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C3**, avant le prochain lot réel.
+R29-C1 à R29-C3 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C4**, avant le prochain lot réel.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
@@ -159,6 +159,18 @@ Les copies restent locales ; aucun accès USB, catalogue ou analyse réelle.
 La version publique reste `0.16.0-alpha.1` / `0.16.0a1` : composant interne préparatoire, aucune commande ou contrat déjà livré changé.
 Le lot local `0.17` reste non livré jusqu'à C5. Aucun seuil, moteur ou résultat historique modifié, tag ou release.
 Critère de fin : les deux défauts sont reproduits puis corrigés, les déclarations contradictoires sont refusées avant sortie et les médias différés restent explicitement non vérifiés.
+
+### Bilan R29-C3
+
+Plan **`69b1ef9`** publié et vérifié avant les nouveaux tests et le code.
+Trois tests rouges montrent l'échec d'un chemin relatif et les contradictions ignorées avec ou sans médias.
+Après correction, les **225 tests fictifs locaux passent en 7,53 s**, dont 15 tests du registre autonome.
+Les trois avertissements de fichiers tronqués viennent des en-têtes fictifs négatifs de C2, conservés.
+La revue interne ne relève aucun défaut supplémentaire dans le périmètre C3 ; elle ne constitue pas une validation indépendante.
+Les déclarations de toutes les copies référencées sont cohérentes avant création de la sortie ; seuls les contenus représentés sont vérifiés.
+Les liens des fiches utilisent le chemin absolu déjà confiné, avec la même convention du dossier courant pour les entrées relatives.
+Le patch de deux fichiers est appliqué aux copies préservées de départ ; ses textes d'arrivée sont contrôlés par empreinte.
+Reproduction depuis commit propre et vérification finale de publication : à consigner après exécution.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
