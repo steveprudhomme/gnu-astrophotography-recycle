@@ -417,6 +417,39 @@ Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
 ## Projet bilingue français et anglais
 
+### Plan BI-02, lot B — traduire les grands parcours et les règles
+
+Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux miroirs.
+But : rendre accessibles en anglais les documents complets, en conservant toutes leurs commandes, preuves datées et limites.
+La traduction ne rejoue pas les anciennes analyses et ne déclare pas toute l’application ou ses figures déjà bilingues.
+
+- [x] **BIB-01 — Figer les sources.** Coordinateur : source française et empreintes au commit du plan publié, six paires explicites. Aucun changement des sources Python, paramètres, résultats ou données. Application `0.17.0-alpha.3` conservée ; aucun FITS/USB, catalogue ou requête astronomique.
+- [ ] **BIB-02A — Traduire ROADMAP entièrement.** Agent plan, branche `codex/bilingue-roadmap`, dossier local `bilingue-roadmap-worktree` : `ROADMAP.en.md` seulement, depuis la source figée. Toutes sections, tâches, états datés, nombres, identifiants et réserves, sans résumé ou suppression. Liens français signalés si le miroir n’est pas disponible. Progression par sections complètes ; les parties encore incomplètes restent clairement signalées sur leur branche.
+- [ ] **BIB-02B — Traduire le tutoriel entièrement.** Agent parcours, branche `codex/bilingue-tutoriel`, dossier `bilingue-tutoriel-worktree` : `docs/en/TUTORIEL.md` seulement. Tous chapitres et sous-sections, commandes strictement identiques, textes de remplacement et descriptions en anglais. Conserver les médias originaux et les compagnons anglais historiques, sans les présenter comme un nouveau test des anciens exercices. Préserver versions et critères historiques ; expliquer leur portée datée.
+- [x] **BIB-02C — Traduire quatre pages de règles et journal.** Agent règles, branche `codex/bilingue-parcours`, dossier `bilingue-parcours-worktree` : `AGENTS.en.md`, `CHANGELOG.en.md`, `JOURNAL-CANDIDATS.en.md`, `docs/en/REDACTION-ACCESSIBLE.md`. Texte complet, droits/mandats et bibliographies fidèles. Le miroir AGENTS est informatif ; AGENTS.md et les instructions du mainteneur restent les règles opérationnelles, sans nouvelle autorisation. Les références de rédaction conservent leurs dates de consultation et distinctions 2027–2028.
+- [ ] **BIB-03 — Préserver les éléments exacts.** Chaque traducteur conserve blocs de code, noms de fichiers, commandes, clés, statuts, unités, nombres et noms propres. Vocabulaire du glossaire, phrases simples, définitions proches, mêmes résultats et incertitudes. Ne pas traduire les chaînes des commandes ou titres bibliographiques officiels. Aucun ancien exercice ou téléchargement exécuté. Aucun commit, changement de branche ou publication par les agents.
+- [ ] **BIB-04 — Vérifier et relier par groupes complets.** Coordinateur : contrôles des sections, tâches, nombres/code, liens/ancres, images et licences ; revue croisée interne. Ajouter les liens de langue réciproques seulement avec le miroir complet, ajuster les liens des pages anglaises et le suivi BILINGUISME. Chapitre 57 du tutoriel FR puis miroir EN, avec schéma de choix de langue existant et descriptions. Les sources figées des longs traducteurs restent disponibles malgré les publications intermédiaires.
+- [ ] **BIB-05 — Publier les avancées vérifiées.** Commits/push des étapes concrètes et PR séparées pour groupes terminés, vérification GitHub/distant/local. Les grands miroirs peuvent être sauvegardés par sections, mais ne sont pas annoncés complets ou intégrés comme tels avant contrôle total. Reproduction statique depuis commit propre ; inventaires datés existants intacts. Nouveau relevé de portée distinct si utile, sans certification d’équivalence. Aucun tag/release.
+
+Attribution isolée : les trois agents ne modifient pas les sources françaises ou le travail des autres. Le coordinateur gère les branches, intégrations et compléments de bilan.
+Critère de fin : six miroirs complets fidèles, navigation/langue et portée vérifiées ; commandes/images originales intactes, aucune prétention d’essai enfant ou de conformité complète.
+Le quota est vérifié aux points de reprise ; arrêt au premier point sûr à 75 % disponibles ou moins. Un document inachevé conserve sa progression clairement indiquée ; aucune fausse complétude.
+
+### Bilan BI-02 B, groupe C — quatre miroirs complets
+
+Plan préalable `f6053ce`. Les quatre pages de règles/journaux sont traduites entièrement : AGENTS, CHANGELOG, JOURNAL-CANDIDATS et REDACTION-ACCESSIBLE.
+Les mandats/droits, identifiants, nombres, statuts scientifiques, dates de consultation et distinction des programmes 2027–2028 restent conservés.
+Le miroir AGENTS est informatif ; ses longues phrases sont simplifiées sans changer les conditions.
+La revue croisée clarifie deux cas fictifs distincts du contrôle positif : référence à 250 secondes d’arc/h et cas sans référence. Aucun résultat historique changé.
+Les trois correspondances restent plausibles/non confirmées, S04-01 reste non identifié sans association plausible.
+
+Contrôles statiques : sections et code en ligne présents, nombres équivalents, UTF-8/LF, liens locaux valides, références/figures originales conservées.
+Les 21 blocs des six pages d’entrée restent identiques entre langues. Les 157 sources Python originales sont intactes. Aucun exercice scientifique rejoué, FITS ouvert, accès USB ou requête astronomique.
+Liens de langue réciproques ajoutés, liens de lecture anglais actualisés, suivi BILINGUISME et tutoriel chapitre 57 illustré.
+Les références normatives restent celles de la source datée ; aucune nouvelle certification, vérification normative ou compréhension enfant annoncée.
+Le plan et le tutoriel complets continuent sur leurs branches, avec checkpoints signalés partiels ; ce groupe ne prétend pas terminer tout BI-02.
+Reproduction statique depuis le commit propre `66fdef2` : quatre paires contrôlées, mêmes blocs et valeurs, liens présents et 157 sources Python conservées. Publication par PR après revue interne. Application `0.17.0-alpha.3` conservée, aucun tag/release.
+
 ### Plan RC-F2 / R29-O1 — tracer les échantillons, sans corriger les orbites
 
 Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux fichiers de diagnostic ou tests.
@@ -427,7 +460,7 @@ But : vérifier sur tableaux inventés si les échantillons exclus du classement
 - [x] **O1-03 — Jeux fixés avant résultat.** Neuf temps relatifs `[-4,-3,-2,-1,0,1,2,3,4]`s ; segment fictif de (0,0) à (1,0) degré local ; fractions x `[-.25,.05,.2,.35,.5,.65,.8,.95,1.25]`, y `[-.004,-.003,-.002,-.001,0,.001,.002,.003,.004]` degré, altitude déclarée 10°, durée 10 s, codes déclarés 0. Onze cas : base ; code 1 au point 0 avant/après x0=-1 ; code 1 au point 3 avant/après y3=-.1 ; code 1 au point 2 avant/après(x2,y2)=(.21,-.2) ; altitude0=-5 ; y3=NaN ; x2=NaN ; x2=x3. Ces données sont inventées, pas des sorties physiques de SGP4. Conserver cas sans influence et sorties inconnues ; aucun réglage pour faire apparaître un effet.
 - [x] **O1-04 — Vérifier sans astronomie.** Agent vérification : `tests/test_orbit_sample_diagnostic.py`. Réponses mathématiques indépendantes pour cas simples, fidélité AST, bornes et masques séparés, contributions/poids, perturbations qui changent ou préservent les résultats, NaN/doublons et sortie JSON sûre. Sentinelles sans FITS/catalogue/propagateur/réseau ; fichiers privés neufs et entrées originales intactes. Les points hors du segment peuvent être nécessaires pour encadrer son entrée : ne pas les confondre avec une erreur de propagation.
 - [x] **O1-05 — Enseigner la portée.** Agent pédagogie : `docs/ECHANTILLONS-ORBITAUX.md`, miroir anglais et `docs/images/schema-echantillons-orbitaux.svg`. Expliquer échantillon, sélection, interpolation et voisinage de dérivée dès 10 ans ; mêmes commandes, résultats inventés, limites, erreurs et descriptions dans les deux langues. Sources primaires NumPy citées en UQAM-APA avec date de consultation, sans surcitation. Un échantillon exclu du classement n’est pas automatiquement inutilisable pour tout calcul.
-- [ ] **O1-06 — Reproduire et publier.** Coordinateur : diagnostics inventés seulement, tests adaptés, invariance des originaux, reproduction propre et revue croisée ; chapitre 56 du tutoriel, CHANGELOG/MD/ROADMAP. Publier les étapes, PR puis contrôle GitHub/distant/local. Application `0.17.0-alpha.3` conservée, recette expérimentale séparée sans changement de surface gar. Aucune réinterprétation réelle, méthode de remplacement, identité ou horloge confirmée ; aucun tag/release. Vérifier le quota au point sûr.
+- [x] **O1-06 — Reproduire et publier.** Coordinateur : diagnostics inventés seulement, tests adaptés, invariance des originaux, reproduction propre et revue croisée ; chapitre 56 du tutoriel, CHANGELOG/MD/ROADMAP. Publier les étapes, PR puis contrôle GitHub/distant/local. Application `0.17.0-alpha.3` conservée, recette expérimentale séparée sans changement de surface gar. Aucune réinterprétation réelle, méthode de remplacement, identité ou horloge confirmée ; aucun tag/release. Vérifier le quota au point sûr.
 
 Critère de fin : rôle des échantillons et éventuelles influences reproduits et expliqués sur les onze cas, avec limites explicites ; tout l’historique reste intact. Un impact réel reste inconnu sans une mission ultérieure autorisée et son plan.
 
@@ -450,7 +483,7 @@ Les 155 sources originales restent préservées. Les gardes Python additionnelle
 Trois attributions et revues croisées internes ; ambiguïté anglaise «endpoint» corrigée en «sample».
 Guides FR/EN, tutoriel chapitre 56, navigation et CHANGELOG actualisés. Application `0.17.0-alpha.3` conservée.
 Ce diagnostic décrit un calcul fictif, pas une erreur établie dans les observations. **L’impact sur les trois correspondances réelles reste inconnu.** Aucune identité, horloge ou sensibilité réelle validée, aucune propagation ou grande fouille.
-La revue, la PR et le contrôle distant/local terminent O1-06. Un audit réel éventuel demande une mission et un plan distincts ; aucun tag ou release automatique.
+Intégration par la PR nº 31 ; GitHub, référence distante et copies locales concordent à `cd583de`. Un audit réel éventuel demande une mission et un plan distincts ; aucun tag ou release automatique.
 
 ### Plan RC-BI-02, lot 2 — expliquer huit recettes sans changer leurs sources
 

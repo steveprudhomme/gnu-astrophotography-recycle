@@ -1,12 +1,16 @@
 # Journal des changements
 
+[English version](CHANGELOG.en.md).
+
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
-Complément RC-F2/R29-O1 : diagnostic isolé sur onze tableaux fictifs, contributions d’interpolation/dérivée et masques distincts. Les sources, calculs et correspondances historiques restent intacts ; aucun impact réel évalué. Guide FR/EN, schéma et tutoriel chapitre56, avec références techniques UQAM-APA. Aucun propagateur ou catalogue astronomique utilisé.
+BI-02 B, premier groupe : miroirs anglais complets des règles, changements, candidats et guide de rédaction. Liens de langue réciproques et tutoriel chapitre 57 ajoutés. Mandats, droits, nombres et limites scientifiques conservés ; traductions du plan/tutoriel complets poursuivies séparément. Aucun changement applicatif ou de version.
 
-Complément RC-BI-02, lot2 : huit recettes relues dans des copies commentées FR/EN. Douze paires source/copie au total, index des empreintes et instructions conservées. Les originaux et l’application restent intacts ; aucune recette ou observation relancée. Guides, schéma fictif et tutoriel chapitre55 actualisés. Un point de validité des échantillons orbitaux reste une tâche diagnostique distincte, sans impact réel établi.
+Complément RC-F2/R29-O1 : diagnostic isolé sur onze tableaux fictifs, contributions d’interpolation/dérivée et masques distincts. Les sources, calculs et correspondances historiques restent intacts ; aucun impact réel évalué. Guide FR/EN, schéma et tutoriel chapitre 56, avec références techniques UQAM-APA. Aucun propagateur ou catalogue astronomique utilisé.
+
+Complément RC-BI-02, lot 2 : huit recettes relues dans des copies commentées FR/EN. Douze paires source/copie au total, index des empreintes et instructions conservées. Les originaux et l’application restent intacts ; aucune recette ou observation relancée. Guides, schéma fictif et tutoriel chapitre 55 actualisés. Un point de validité des échantillons orbitaux reste une tâche diagnostique distincte, sans impact réel établi.
 
 - Sans activation de `--shift-stack`, les refus précoces de temps ou de recalage conservent `shift_stack: not_requested`. Avec activation explicite, l’indisponibilité et sa raison restent conservées.
 - Correction de restitution seulement : calculs, seuils, autres profils, candidats et modèles inchangés. Les anciens rapports ne sont pas réécrits ; les signatures de sources/version changent.
@@ -107,7 +111,7 @@ La grande fouille reste arrêtée. Le lot applicatif 0.17 en cours reste inachev
 - Préparation d'un contrôle positif : sélection déterministe de huit poses depuis l'inventaire exploratoire existant, copie vérifiée ou réutilisation locale, référence JPL minimale avec autorisation et bilan hors ligne. Aucun nouveau seuil ou moteur.
 - Copies intègres et contrat de configuration distingués. Préparation réelle bloquée par la configuration et une vitesse géocentrique hors du domaine conservé. Heures UTC supposées, astrométrie absolue et repère central non qualifiés ; aucun contrôle positif naturel validé ou nouvelle recherche lancé.
 - Référence brute conservée après un premier refus de format calendaire, puis relue hors ligne après prise en charge des formats documentés. Une seule requête JPL, limitée au nom fixé et huit dates, sans coordonnées du champ ou terrestres, image ou autre en-tête.
-- Exercice entièrement fictif à 250 secondes d'arc/h et référence absente ; trois PNG calculés et décrits, tutoriel dès 10 ans et règles de rédaction appliqués. 39 nouveaux tests fictifs passent en 5,81 s. Paquet `0.16.0a1`, sans tag/release.
+- Exercice entièrement fictif à 250 secondes d'arc/h, plus un cas distinct sans référence ; trois PNG calculés et décrits, tutoriel dès 10 ans et règles de rédaction appliqués. 39 nouveaux tests fictifs passent en 5,81 s. Paquet `0.16.0a1`, sans tag/release.
 - Suite complète : **728 tests réussis en 341,74 s**, dont 39 nouveaux tests fictifs.
 - Reproduction depuis `f189c22` propre : mêmes neuf codes attendus, sources/copies fictives identiques et huit copies réelles réutilisées, mêmes sélections et décisions de trois préparations, trois CSV et neuf PNG identiques. Cache JPL initial inchangé, 163 anciens fichiers et cinq médias CC0 préservés. Audit de 280 fichiers publics, licences, liens, neuf commandes et 107 anciens fichiers Python hors version.
 

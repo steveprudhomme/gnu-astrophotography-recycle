@@ -4,9 +4,9 @@
 
 **Give Seestar S50 archives a second scientific life.**
 
-**Development version: [0.17.0-alpha.3](VERSION)**. See the [SemVer rules](VERSIONING.en.md) and [changelog (French)](CHANGELOG.md). The Python package uses the equivalent number `0.17.0a3`. This update does not create a release.
+**Development version: [0.17.0-alpha.3](VERSION)**. See the [SemVer rules](VERSIONING.en.md) and [changelog](CHANGELOG.en.md). The Python package uses the equivalent number `0.17.0a3`. This update does not create a release.
 
-New pages and revised sections follow the [accessible writing guide (French)](docs/REDACTION-ACCESSIBLE.md). It gathers the references requested by the maintainer and the checks to perform. Full conformance and comprehension from age 10 still need to be assessed with readers.
+New pages and revised sections follow the [accessible writing guide](docs/en/REDACTION-ACCESSIBLE.md). It gathers the references requested by the maintainer and the checks to perform. Full conformance and comprehension from age 10 still need to be assessed with readers.
 
 [Public repository and project tracking](https://github.com/steveprudhomme/gnu-astrophotography-recycle).
 
@@ -20,7 +20,7 @@ Other archives remain private. The code retains GPL-3.0-or-later.
 
 **Getting started?** Follow [Build the application, step by step (French)](docs/DEMARRER-DE-ZERO.md), an illustrated learning path intended for ages 10 and up. It covers installation, obtaining all the code, rebuilding the application and reproducing each module on synthetic images. Commands, expected results and solutions to errors are explained.
 
-The [candidate journal (French)](JOURNAL-CANDIDATS.md) preserves three plausible matches with known satellites and one faint unidentified streak.
+The [candidate journal](JOURNAL-CANDIDATS.en.md) preserves three plausible matches with known satellites and one faint unidentified streak.
 The [illustrated tutorial from scratch (French)](docs/REPRODUIRE-SATELLITES.md) reproduces the study on the sixteen authorised real frames.
 The [LaTeX/PDF scientific manuscript (French)](docs/article-satellites/README.md) includes photographs, plots, French and English abstracts, and UQAM-APA references.
 No identity or clock is confirmed. The [review and its fictional example (French)](docs/REVUE-TRACES-CIBLEE.md) remain available.

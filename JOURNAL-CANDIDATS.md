@@ -1,5 +1,7 @@
 # Journal des passages candidats
 
+[English version](JOURNAL-CANDIDATS.en.md).
+
 Trois passages de satellites connus sont proposés. **Aucune identité n’est confirmée. Aucun nouveau satellite n’est découvert.**
 
 Le journal conserve des hypothèses, leurs preuves et leurs changements. Un résultat numérique isolé ne suffit pas à changer son statut.

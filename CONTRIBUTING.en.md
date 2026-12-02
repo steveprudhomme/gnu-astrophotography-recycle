@@ -4,7 +4,7 @@
 
 Documentation is mainly French; English mirrors are added in batches. Module, field and interface names are in English to support international contributions. Translations are welcome.
 
-For every new page and revised section, follow the [accessible writing guide (French)](docs/REDACTION-ACCESSIBLE.md).
+For every new page and revised section, follow the [accessible writing guide](docs/en/REDACTION-ACCESSIBLE.md).
 It provides references, practical rules and evidence to retain.
 Explain technical words when first used. Give one action per step and state the expected result.
 Add a text description for each figure.
@@ -21,7 +21,7 @@ Identify checks that are still missing: a writing guide does not prove full comp
 ## Version a delivery
 
 For upcoming deliveries, follow [SemVer and the project's procedure](VERSIONING.en.md).
-Describe effects on public commands and contracts, choose the appropriate version change and keep [CHANGELOG.md (French)](CHANGELOG.md) updated.
+Describe effects on public commands and contracts, choose the appropriate version change and keep [French CHANGELOG](CHANGELOG.md) and [English CHANGELOG](CHANGELOG.en.md) updated.
 Check that `VERSION` is equivalent to the package's Python version and the installed version.
 Never replace a published tag or release. Work-package numbers are not application versions.
 
@@ -46,7 +46,7 @@ Their scope is described in [VALIDATION-PILOTE.md (French)](docs/VALIDATION-PILO
 
 Before coding a new work package, detail its steps in `ROADMAP.md` and commit the plan.
 Document operations in [TUTORIEL.md (French)](docs/TUTORIEL.md), with explanatory images or actual results from synthetic data.
-Update other affected Markdown files. Persistent working rules are in [AGENTS.md (French)](AGENTS.md).
+Update other affected Markdown files. Persistent working rules are in [AGENTS.md (French)](AGENTS.md), with an [informative English mirror](AGENTS.en.md).
 
 Keep discussions respectful. Critique methods and results without personal attacks.
 The maintainer explains decisions and records technical disagreements.

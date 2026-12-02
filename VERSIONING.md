@@ -77,7 +77,7 @@ Les trois dernières lignes sont des exemples, pas des versions annoncées. `pyp
 
 ## Préparer une livraison
 
-1. Choisir le numéro à partir du changement de surface publique et compléter [CHANGELOG.md](CHANGELOG.md), d'abord sous « Non publié ».
+1. Choisir le numéro à partir du changement de surface publique et compléter [CHANGELOG.md](CHANGELOG.md) et son [miroir anglais](CHANGELOG.en.md), d'abord sous « Non publié ».
 2. Mettre en cohérence `VERSION`, `pyproject.toml` et `src/gar/__init__.py` ; réinstaller le paquet modifiable si nécessaire et vérifier leur équivalence avec `packaging.version.Version` et les métadonnées installées. Actualiser les documents concernés.
 3. Effectuer les tests adaptés, l'audit des fichiers publics et la revue des formats, licences et migrations ; noter le commit réellement vérifié et les limites scientifiques.
 4. Lorsqu'une livraison est explicitement demandée et prête, créer le tag `v` suivi de la version SemVer sur le commit vérifié et publier les notes correspondantes. Un tag ou une release publiée reste immuable : toute correction prend une nouvelle version. Ni envoi forcé ni remplacement des anciens artefacts.

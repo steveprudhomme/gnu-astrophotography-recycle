@@ -2802,3 +2802,61 @@ Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
 **Vérification du chapitre 56.** Depuis `112cea4`, 51 tests passent, dont 39 nouveaux. Les trois blocs exacts créent 11 cas et deux fichiers identiques à la première exécution. Les 155 sources originales restent intactes ; aucune entrée astronomique ou recette orbitale exécutée.
 
 **Chapter 56 verification.** At clean commit `112cea4`, 51 tests pass, including 39 new tests. The three exact blocks create 11 cases and two files identical to the first run. All 155 original sources stay intact; no astronomical input or orbital recipe is executed.
+
+## 57. Lire les règles et les journaux dans les deux langues
+
+**Ce que vous allez apprendre.** Retrouver les mêmes consignes, changements et hypothèses en français ou en anglais.
+Une traduction change les explications, pas les commandes ou les résultats d’un essai.
+Les pages d’entrée possèdent déjà leurs liens de langue. Ce groupe ajoute les règles et les journaux ci-dessous.
+Le plan complet et le grand tutoriel sont traduits séparément, par sections vérifiées ; leur progression reste indiquée.
+
+![Schéma explicatif bilingue : choisir une page française ou anglaise conduit aux mêmes commandes et aux mêmes limites](images/schema-choix-langue.svg)
+
+**Lire sans image.** Les liens permettent de choisir une langue et de revenir à la source française.
+Les noms de fichiers, paramètres, nombres et réserves scientifiques gardent leur sens.
+Le dessin est explicatif, sans observation ou capture.
+
+| Votre besoin | Français | English |
+|---|---|---|
+| Comprendre les règles de travail | [AGENTS.md](../AGENTS.md) | [AGENTS.en.md](../AGENTS.en.md) |
+| Lire les changements datés | [CHANGELOG.md](../CHANGELOG.md) | [CHANGELOG.en.md](../CHANGELOG.en.md) |
+| Examiner les hypothèses conservées | [JOURNAL-CANDIDATS.md](../JOURNAL-CANDIDATS.md) | [JOURNAL-CANDIDATS.en.md](../JOURNAL-CANDIDATS.en.md) |
+| Écrire une explication accessible | [Guide de rédaction](REDACTION-ACCESSIBLE.md) | [Writing guide](en/REDACTION-ACCESSIBLE.md) |
+
+1. Ouvrir un journal en français, puis choisir son lien anglais.
+2. Retrouver le même numéro de version ou le même identifiant de candidature.
+3. Comparer les résultats et leurs limites, sans exécuter une ancienne commande.
+4. Revenir au français par le lien de langue.
+
+**Résultat attendu.** La langue change ; un résultat inconnu ou une correspondance plausible garde ce statut.
+Une **version** nomme une livraison du logiciel. Un **commit** identifie un état enregistré du projet.
+Les anciens chapitres et journaux décrivent les essais de leurs versions et commits.
+Leur traduction ne signifie pas que tous les anciens parcours ont été rejoués avec la version courante.
+Pour refaire un essai historique, garder le code exact et les entrées documentées de cet essai.
+
+Le miroir d’AGENTS aide à lire les règles ; il ne crée aucune autorisation supplémentaire.
+Les instructions du mainteneur et la source opérationnelle restent applicables.
+Les références de rédaction conservent leurs dates de consultation et les versions scolaires distinguées dans la source.
+Aucune nouvelle vérification normative ou compréhension avec des enfants n’est annoncée par la traduction.
+
+Si un lien manque dans une ancienne copie, vérifier son commit et consulter le parcours courant publié.
+Conserver cette ancienne copie si elle sert à reproduire un essai.
+Les textes des commandes et certaines inscriptions dans les figures peuvent rester français ; leurs explications anglaises accompagnent le parcours.
+
+### English companion: read project rules and journals
+
+Four complete mirrors cover [working rules](../AGENTS.en.md), [dated changes](../CHANGELOG.en.md), [candidate records](../JOURNAL-CANDIDATS.en.md) and [accessible writing](en/REDACTION-ACCESSIBLE.md).
+The full roadmap and tutorial are translated separately in checked sections, with progress stated.
+The explanatory diagram shows language choices leading to the same commands and limits; it contains no observation or screenshot.
+
+Open a French journal, select its English link, then compare the same version or candidate identifier and its limitations.
+Expected result: the language changes while unknown results and plausible matches retain their status.
+Versions name software deliveries; commits identify recorded project states. Historical chapters retain their original evidence and code requirements.
+Translation does not mean every earlier workflow was rerun on the current application.
+Preserve exact code and documented inputs when reproducing an older trial.
+
+The English AGENTS mirror adds no authorisation. Maintainer instructions and the operational source continue to apply.
+Writing references retain their consultation dates and distinctions between school-programme versions.
+No new standards audit or child comprehension test is claimed.
+A missing link may indicate an older checkout. Preserve it when needed for earlier experiments and consult the published current path separately.
+Commands and text embedded in some figures may remain French; accompanying explanations are translated.
