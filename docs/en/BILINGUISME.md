@@ -232,3 +232,11 @@ Eight additional FR/EN annotated copies bring the index to 36 pairs. [Chapter 62
 Dated results and limits remain preserved, without new astronomical processing or private-archive publication.
 The six Markdown sources still without mirrors in this scope are SOURCES, DOSSIER-LANCEMENT, VALIDATION-PILOTE and three GitHub templates. Software messages, scripts, complete manuscript and figure labels remain to be examined separately.
 A present mirror path proves neither perfect translation, child comprehension nor wholly bilingual software.
+
+## Syntheses and GitHub templates
+
+A [snapshot after batch E](../i18n/inventory-after-e-2026-12-02.json) describes `1b97f11` before F: 532 items, 146 Markdown files, 76 sources including 70 with mirrors, 197 Python files including 36 reading copies. These are path/text counts, with no FITS or binary-media reading by the inventory; earlier reports remain preserved.
+Batch F adds the three remaining syntheses and three English GitHub templates. [Chapter 63](TUTORIEL.md#63-read-the-syntheses-and-choose-a-contribution-template) links these pairs, with a diagram and reading steps.
+Issue choices have distinct names; the English PR companion is copied manually, with the French default preserved. No issue is submitted to test this walkthrough.
+After this batch, all 76 Markdown sources have expected mirror paths. Their presence certifies neither perfect quality nor wholly bilingual software.
+Interface, scripts, complete manuscript, graphic labels and further code review remain open. All 36 reading copies and their originals remain preserved.

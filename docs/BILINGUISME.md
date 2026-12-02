@@ -232,3 +232,11 @@ Huit autres copies commentées FR/EN portent l’index à 36 paires. Le [chapitr
 Les résultats datés et réserves restent conservés, sans nouveau traitement astronomique ni publication d’archives privées.
 Les six Markdown encore sans miroir dans ce périmètre sont SOURCES, DOSSIER-LANCEMENT, VALIDATION-PILOTE et les trois modèles GitHub. Les messages du logiciel, scripts, manuscrit complet et inscriptions des figures restent à examiner séparément.
 Un chemin miroir présent ne prouve ni traduction parfaite, compréhension enfant ou bilinguisme intégral du logiciel.
+
+## Synthèses et modèles GitHub
+
+Un [instantané après le lot E](i18n/inventory-after-e-2026-12-02.json) décrit `1b97f11` avant F : 532 supports, 146 Markdown, 76 sources dont 70 avec miroir, 197 Python dont 36 copies de lecture. Ce sont des comptes de chemins et de textes, sans lecture des FITS ou médias binaires par l’inventaire ; les anciens relevés restent conservés.
+Le lot F ajoute les trois synthèses restantes et trois modèles GitHub en anglais. Le [chapitre 63](TUTORIEL.md#63-lire-les-synthèses-et-choisir-un-modèle-de-contribution) relie ces paires, avec un schéma et des étapes de lecture.
+Les choix de ticket ont des noms distincts ; le compagnon de PR anglais est à copier manuellement, le défaut français conservé. Aucun ticket n’est envoyé pour tester ce parcours.
+Après ce lot, les 76 sources Markdown ont un chemin miroir attendu. Cette présence ne certifie pas une qualité parfaite ou un logiciel intégralement bilingue.
+L’interface, scripts, manuscrit complet, inscriptions graphiques et suite de revue du code restent ouverts. Les 36 copies de lecture et leurs originaux demeurent conservés.

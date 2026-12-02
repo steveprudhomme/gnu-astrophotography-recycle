@@ -6,6 +6,8 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 ## 0.17.0-alpha.3 — disabled profiles explicitly not requested
 
+BI-02 F addition: the three remaining syntheses and three GitHub templates have English mirrors. Issue-choice metadata translated, fields and clauses preserved, manual English PR companion. Illustrated chapter 63, navigation and dated snapshot after E; all 36 code copies and all Python files remain intact. Other materials continue separately, version unchanged.
+
 BI-02 E addition: 27 mirrors for method, data and rights guides, eight additional FR/EN reading copies and index at 36 pairs. Chapter 62 illustrated with a preserved historical synthetic figure and diagram; navigation and a dated snapshot after D added. Historical criteria, values, results and rights preserved; no recipe or archive restarted. Other materials remain planned, version unchanged.
 
 BI-02 D addition: fourteen rule guides translated into English, eight synthetic workshops reviewed in FR/EN annotated copies, index at 28 pairs and illustrated chapter 61. Commands, values, criteria, originals and earlier copies preserved. Checks read code without executing copies; no astronomical calculation rerun. Version unchanged.

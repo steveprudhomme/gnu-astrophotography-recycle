@@ -1,5 +1,7 @@
 # Sources et statut des affirmations
 
+[English version](en/SOURCES.md).
+
 L’étude ciblée du 18 novembre 2026 possède une [bibliographie UQAM-APA vérifiée](SOURCES-SATELLITES.md).
 Elle couvre les méthodes, les références orbitales, la science citoyenne et les vocables des clubs.
 Les anciennes dates ci-dessous décrivent l’historique des autres modules.
