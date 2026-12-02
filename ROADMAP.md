@@ -85,6 +85,7 @@ Cette étape prépare les entrées ; elle ne lance pas encore la recherche réel
 
 **Limites.** Copies locales uniquement, sans USB, copie supplémentaire, requête astronomique ou nouvelle publication réelle.
 Fichiers du coordinateur : `examples/prepare_archive_pilot.py`, `tests/test_archive_pilot_preparation.py`, `docs/PREPARER-PILOTE-LOCAL.md`, sa version `docs/en/`, un schéma fictif, le tutoriel et les Markdown de statut. L'exemple est une recette expérimentale, sans nouvelle commande `gar` ou API stable. Les trois agents restent en lecture seule.
+Politique fixée avant tests : fenêtres de huit poses avec quatre poses de recouvrement ; processeur normal, sans recalage faible ni recherche collective. Garder 3 Gio libres après une provision de sortie de 512 Mio. Demander la mémoire disponible pour le chargement estimé et 1 Gio de réserve supplémentaire ; une mesure indisponible refuse le passage. Ce contrôle préventif ne borne pas la mémoire totale du futur essai. Toute empreinte lit les octets en flux ; aucun pixel n'est décodé dans cette préparation.
 Les heures restent déclarées et les mesures célestes non qualifiées. Aucun candidat n'est créé pendant cette préparation.
 La mémoire disponible est une photographie du système ; le modèle de chargement ne mesure pas le pic total du futur traitement.
 Le quota est vérifié entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
