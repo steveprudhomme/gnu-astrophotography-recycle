@@ -28,8 +28,8 @@ Version `0.17.0-alpha.1` / `0.17.0a1` is preserved; preparation parameters and e
 The targeted documentation publication of November 18, 2026 adds a journal, authorised data, a manuscript and an experimental recipe in `examples`.
 It preserves the `gar` public surface, its contracts and version `0.16.0-alpha.1`.
 The public dataset and journal schemas are separate from the application version.
-General work package 0.17 is reactivated on November 28, 2026 and remains undelivered.
-Resumption begins with review; it does not change the public application version.
+At the November 28, 2026 restart, general work package 0.17 had not yet been delivered.
+That restart began with review and did not yet change the public application version. The C5 delivery is described above.
 No previously published tag or number is replaced.
 
 R29-C1 publishes an internal provenance component and its fictional example.

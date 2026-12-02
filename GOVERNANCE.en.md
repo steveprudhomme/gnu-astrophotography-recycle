@@ -87,7 +87,7 @@ The final suite has 728 passing tests. The workflow is reproduced offline from c
 Analyses use verified local copies. Selected sources are read only to copy them.
 New real-observation details remain private.
 The five real media already authorised retain their CC0 licence and hashes.
-New public figures and all tests are fictional.
+New public figures and all tests use synthetic data.
 
 The [accessible writing rules (French)](docs/REDACTION-ACCESSIBLE.md) apply to new documents and revised sections.
 The tutorial explains operations with images and descriptions. No full WCAG audit or child-user test is claimed.

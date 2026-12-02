@@ -26,8 +26,8 @@ La version `0.17.0-alpha.1` / `0.17.0a1` est conservée ; les paramètres et pre
 La publication documentaire ciblée du 18 novembre 2026 ajoute un journal, des données autorisées, un manuscrit et une recette expérimentale dans `examples`.
 Elle conserve la surface `gar`, ses contrats et la version `0.16.0-alpha.1`.
 Les schémas du jeu public et du journal sont distincts de la version applicative.
-Le lot général 0.17 est remis en activité le 28 novembre 2026 et reste non livré.
-La reprise commence par une revue ; elle ne change pas la version applicative publique.
+Lors de la reprise du 28 novembre 2026, le lot général 0.17 n’était pas encore livré.
+Cette reprise commençait par une revue et ne changeait pas encore la version applicative publique. La livraison C5 est décrite plus haut.
 Aucun ancien tag ou numéro publié n’est remplacé.
 
 R29-C1 publie un composant interne de provenance et son exemple fictif.
