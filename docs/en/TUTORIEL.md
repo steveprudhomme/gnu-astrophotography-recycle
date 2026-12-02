@@ -3169,3 +3169,5 @@ Operating references consulted on 2 December 2026, without an issue-submission t
 
 - GitHub. (n.d.). *About issue and pull request templates*. Retrieved 2 December 2026, from the [official template guide](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates).
 - GitHub. (n.d.). *Creating a pull request template for your repository*. Retrieved 2 December 2026, from the [official creation guide](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository).
+
+**Chapter 63 verification.** From clean commit `aabe06b`, the exact block gives 36 tests passed in 0.48 s. All 13 document pairs, 1519 links/anchors, 197 Python files and 128 media are checked. Templates have four distinct choice names, with fields and checkboxes preserved. The inventory finds 76 Markdown sources with mirror paths; this certifies no wholly bilingual software. Prepared dependencies reused; no fresh installation qualified, astronomical recipe or issue-submission interface tested.
