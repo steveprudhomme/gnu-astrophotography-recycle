@@ -2,7 +2,7 @@
 
 [French source](../TUTORIEL.md).
 
-**Translation status: complete draft of frozen chapters 1–56; final synchronization/review pending.** Source commit: `f6053ce`. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
+**Translation scope: all 57 chapters.** Chapters 1–56 were translated from commit `f6053ce`; chapter 57 and current navigation were synchronized after PR #32. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
 
 **Starting out, even at age 10? First open [Build the application, step by step (French)](../DEMARRER-DE-ZERO.md).** That guide is part of this tutorial. It includes images for each main task, explained terms, installation from scratch, commands to copy, expected results and troubleshooting for every available module. This file is the detailed development log. The contracts provide further detail.
 
@@ -2808,3 +2808,61 @@ Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
 **Chapter 56 verification (translated from French).** From `112cea4`, 51 tests pass, including 39 new ones. Three exact blocks create 11 cases and two files identical to the first run. All 155 original sources remain intact; no astronomical input or orbital recipe is executed.
 
 **Chapter 56 verification.** At clean commit `112cea4`, 51 tests pass, including 39 new tests. The three exact blocks create 11 cases and two files identical to the first run. All 155 original sources stay intact; no astronomical input or orbital recipe is executed.
+
+## 57. Read project rules and journals in both languages
+
+**What you will learn.** Find the same instructions, changes and hypotheses in French or English.
+A translation changes explanations, not commands or trial results.
+The entry pages already have language links. This group adds the rules and journals below.
+The full tutorial now has a complete English mirror. The roadmap is translated separately in checked sections, with progress stated.
+
+![Bilingual explanatory diagram: choosing a French or English page leads to the same commands and limits](../images/schema-choix-langue.svg)
+
+**Read without the image.** Links let you choose a language and return to the French source.
+File names, parameters, numbers and scientific limitations keep their meaning.
+The drawing is explanatory; it contains no observation or screenshot.
+
+| Your need | Français | English |
+|---|---|---|
+| Understand working rules | [AGENTS.md](../../AGENTS.md) | [AGENTS.en.md](../../AGENTS.en.md) |
+| Read dated changes | [CHANGELOG.md](../../CHANGELOG.md) | [CHANGELOG.en.md](../../CHANGELOG.en.md) |
+| Examine recorded hypotheses | [JOURNAL-CANDIDATS.md](../../JOURNAL-CANDIDATS.md) | [JOURNAL-CANDIDATS.en.md](../../JOURNAL-CANDIDATS.en.md) |
+| Write an accessible explanation | [French writing guide](../REDACTION-ACCESSIBLE.md) | [Writing guide](REDACTION-ACCESSIBLE.md) |
+
+1. Open a French journal, then select its English link.
+2. Find the same version number or candidate identifier.
+3. Compare the results and their limits, without running an old command.
+4. Return to French with the language link.
+
+**Expected result.** The language changes; an unknown result or plausible match keeps that status.
+A **version** names a software delivery. A **commit** identifies a recorded project state.
+Older chapters and journals describe the trials of their versions and commits.
+Their translation does not mean every earlier workflow was rerun on the current version.
+To reproduce a historical trial, keep its exact code and documented inputs.
+
+The AGENTS mirror helps you read the rules; it adds no authorisation.
+Maintainer instructions and the operational source continue to apply.
+Writing references retain their consultation dates and the school-programme versions distinguished in the source.
+Translation does not establish a new standards audit or a comprehension test with children.
+
+If a link is missing from an older copy, check its commit and consult the current published workflow.
+Keep that older copy if it is needed to reproduce a trial.
+Commands and some text embedded in figures may remain French; their English explanations accompany the workflow.
+
+### English companion: read project rules and journals
+
+Four complete mirrors cover [working rules](../../AGENTS.en.md), [dated changes](../../CHANGELOG.en.md), [candidate records](../../JOURNAL-CANDIDATS.en.md) and [accessible writing](REDACTION-ACCESSIBLE.md).
+The full tutorial now has a complete English mirror. The roadmap is translated separately in checked sections, with progress stated.
+The explanatory diagram shows language choices leading to the same commands and limits; it contains no observation or screenshot.
+
+Open a French journal, select its English link, then compare the same version or candidate identifier and its limitations.
+Expected result: the language changes while unknown results and plausible matches retain their status.
+Versions name software deliveries; commits identify recorded project states. Historical chapters retain their original evidence and code requirements.
+Translation does not mean every earlier workflow was rerun on the current application.
+Preserve exact code and documented inputs when reproducing an older trial.
+
+The English AGENTS mirror adds no authorisation. Maintainer instructions and the operational source continue to apply.
+Writing references retain their consultation dates and distinctions between school-programme versions.
+No new standards audit or child comprehension test is claimed.
+A missing link may indicate an older checkout. Preserve it when needed for earlier experiments and consult the published current path separately.
+Commands and text embedded in some figures may remain French; accompanying explanations are translated.

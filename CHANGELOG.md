@@ -6,6 +6,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
+Complément BI-02 B, tutoriel : miroir anglais complet des 57 chapitres, avec textes de remplacement, descriptions, liens de langue et compagnons historiques conservés. Les 55 blocs de commandes restent identiques. La traduction ne rejoue pas les essais datés et ne qualifie pas leur compatibilité actuelle. Version inchangée.
+
 BI-02 B, premier groupe : miroirs anglais complets des règles, changements, candidats et guide de rédaction. Liens de langue réciproques et tutoriel chapitre 57 ajoutés. Mandats, droits, nombres et limites scientifiques conservés ; traductions du plan/tutoriel complets poursuivies séparément. Aucun changement applicatif ou de version.
 
 Complément RC-F2/R29-O1 : diagnostic isolé sur onze tableaux fictifs, contributions d’interpolation/dérivée et masques distincts. Les sources, calculs et correspondances historiques restent intacts ; aucun impact réel évalué. Guide FR/EN, schéma et tutoriel chapitre 56, avec références techniques UQAM-APA. Aucun propagateur ou catalogue astronomique utilisé.

@@ -94,4 +94,4 @@ The tutorial explains operations with images and descriptions. No full WCAG audi
 
 Times, the absolute error budget, photometry and performance on real moving objects still require qualification.
 Branch rules and continuous integration still need configuration.
-A local commit does not prove remote publication: also check the GitHub commit, following the [tutorial (French)](docs/TUTORIEL.md#14-mettre-à-jour-github-et-vérifier-la-publication).
+A local commit does not prove remote publication: also check the GitHub commit, following the [tutorial](docs/en/TUTORIEL.md#14-update-github-and-verify-publication).

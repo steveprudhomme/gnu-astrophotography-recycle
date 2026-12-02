@@ -175,7 +175,7 @@ A separate possible orbital-sample issue is queued in ROADMAP; no historical cal
 
 Working rules, the changelog, the candidate journal and the writing guide now have complete English mirrors.
 They preserve mandates, rights, declared observations, uncertainty and historical results. AGENTS remains an informative translation of the operational source.
-The [language walkthrough, chapter 57 in French](../TUTORIEL.md#57-lire-les-règles-et-les-journaux-dans-les-deux-langues) lists the pairs and checks to make.
-The full roadmap and long tutorial remain in progress on separate branches. They are not announced complete before their checks finish.
+The [language walkthrough, chapter 57](TUTORIEL.md#57-read-project-rules-and-journals-in-both-languages) lists the pairs and checks to make.
+The long tutorial now has a complete English mirror: 57 chapters, with commands and figures preserved. The full roadmap remains in progress on a separate branch.
 Existing figures are preserved; English alternatives and descriptions accompany translated prose. Graphic relabelling and interface translation remain separate work.
 When a mirrored page changes, check both languages. The original dated inventories retain their commits and counts.
