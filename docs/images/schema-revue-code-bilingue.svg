@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+<title id="title">Expliquer et vérifier / Explain and verify</title><desc id="desc">Schéma fictif : sources sauvegardées, commentaires FR/EN, comparaison des instructions. Les instructions peuvent rester égales tandis que les empreintes changent. Correction du registre et version vérifiées séparément. Fictional diagram: preserved sources, bilingual comments, instruction comparison. Equal instructions can have different file hashes. Registry fix and version are checked separately.</desc>
+<rect width="1100" height="470" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#16324f">
+<text x="35" y="45" font-size="27" font-weight="bold">Expliquer le code / Explain the code</text>
+<text x="35" y="82" font-size="19">SCHÉMA FICTIF / FICTIONAL DIAGRAM — aucun résultat astronomique / no astronomy result</text>
+<g fill="#eef4f8" stroke="#355c7d" stroke-width="2"><rect x="35" y="125" width="290" height="130" rx="10"/><rect x="405" y="125" width="290" height="130" rx="10"/><rect x="775" y="125" width="290" height="130" rx="10"/></g>
+<g font-size="22" text-anchor="middle" font-weight="bold"><text x="180" y="167">Sources conservées</text><text x="180" y="207">Preserved sources</text><text x="550" y="167">Commentaires FR/EN</text><text x="550" y="207">Bilingual comments</text><text x="920" y="167">Comparer les AST</text><text x="920" y="207">Compare ASTs</text></g>
+<g fill="none" stroke="#16324f" stroke-width="3"><path d="M330 190H395m-12-9 12 9-12 9M700 190H765m-12-9 12 9-12 9"/></g>
+<text x="35" y="312" font-size="22">Instructions égales / Equal instructions</text><text x="35" y="353" font-size="22">Empreintes différentes / Different hashes</text>
+<text x="35" y="398" font-size="20">Anciennes reprises à conserver / Preserve previous checkpoints and code.</text>
+<text x="35" y="439" font-size="18">Registre et version : changements distincts / Registry and version: separate changes.</text>
+</g></svg>

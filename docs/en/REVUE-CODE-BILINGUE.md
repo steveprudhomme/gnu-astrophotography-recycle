@@ -1,0 +1,151 @@
+# Add FR/EN explanations to code
+
+[Version française](../REVUE-CODE-BILINGUE.md).
+
+**Goal.** Understand the added explanations and checks protecting calculations.
+This stage uses public sources and fictional tests. It analyses no new observations.
+The [bilingual glossary](BILINGUISME.md) and [writing guide](../REDACTION-ACCESSIBLE.md) remain project references.
+The educational aim from age ten guides explanations; no school level or child-user test is certified.
+
+## 1. Distinguish text and instructions
+
+An **instruction** asks Python to perform an action, such as calculating a number.
+A **comment** starts with `#` and explains code.
+A **docstring** is text at the beginning of a module, class or function.
+Python and other tools can display it.
+
+```python
+def double(nombre):
+    """FR : Doubler un nombre. EN: Double a number."""
+    # FR : Conserver la multiplication originale.
+    # EN: Keep the original multiplication.
+    return 2 * nombre
+```
+
+**Read the example.** The calculation is `2 * nombre`. Both languages describe the same action.
+This fictional example is neither a new detector nor a scientific test.
+Useful explanations also describe units, assumptions and possible errors where relevant.
+
+![Bilingual fictional diagram: matching instructions after comparison, but a different hash and earlier checkpoints to preserve](../images/schema-revue-code-bilingue.svg)
+
+**Description without the image.** Sources are saved before work.
+After comments are added, instructions are compared and explanations reviewed.
+The file hash changes despite preserved instructions.
+The registry fix and version are checked separately as intentional changes.
+This drawing is neither a screenshot nor an observation.
+
+## 2. Preserve structural evidence
+
+An **AST** is the instruction tree recognised by Python's parser.
+It allows instruction comparison despite different comments or formatting.
+This work package removes only docstrings for comparison.
+It retains imports, conditions, calls, constants, displayed messages and operation order.
+
+| Change | Check |
+|---|---|
+| Comments and docstrings only | Equal ASTs after removing docstrings, followed by FR/EN review. |
+| Package version | Declared change in VERSION, pyproject.toml and gar.__version__. |
+| Registry validation | Failing tests before correction, passing afterward; checked separately. |
+
+Equal ASTs do not prove every observable behavior identical.
+`__doc__`, help built from docstrings and hashes can change.
+Tests and review supplement comparison. They cannot certify astronomical performance.
+The [structural work-package record](../i18n/review-code-lot1.json) lists files and hashes without observation data.
+
+## 3. Find explanations in the project
+
+| Family | What explanations clarify |
+|---|---|
+| Inventory and copies | Byte reads, headers, explicit selection, hashes and preserved originals. |
+| Times and WCS | Declarations, units, unknowns, numerical checks and no implied qualification. |
+| Registration and stars | Native coordinates, transformations, reserved stars, residuals and limits. |
+| Moving-object search | Detection, track hypotheses, speed domain, caps and frozen criteria. |
+| Reports and gallery | Retained measurements, display contrast, coordinates, escaping and deferred media. |
+| CLI and helpers | Command selection, rejected inputs, byte budgets and exact provenance. |
+
+Displayed strings remain unchanged in the comments-only work.
+Translating the whole interface and older tutorials remains separate.
+Examples and tests also need progressive explanations; this delivery does not declare all reviewed.
+
+### Four engines preserved byte for byte
+
+Some recipes check the bytes of `registration.py`, `moving.py`, `moving_reports.py` and `slow_moving.py`.
+The first suite rejected their new hashes despite identical instructions.
+Originals are therefore preserved exactly; recipe hashes are not replaced.
+Their [bilingual reading copies](code-bilingue/README.md) explain the code without being imported by the application.
+Do not execute these copies or overwrite originals with them. The index preserves correspondence evidence.
+Other assigned files receive explanations directly, with structural comparison.
+
+## 4. Understand the registry fix
+
+The **private registry** is JSON naming additional roots chosen by the maintainer.
+The previous version assumed this JSON was an object.
+A list such as `[]` or a `null` value could cause an uncontrolled Python exception.
+
+Prerelease `0.17.0-alpha.2` requires an object and a list of nonempty paths.
+It accepts UTF-8 with or without a **BOM**, an encoding marker at the beginning of some files.
+A list containing an invalid entry is rejected entirely.
+Existing destinations and relative-path resolution are preserved; no user registry is rewritten.
+Prefer explicit absolute paths to avoid interpretation relative to the current directory.
+
+## 5. Reproduce the error in an isolated exercise
+
+First follow [installation](../../INSTALL.md) for this prerelease.
+Open PowerShell in the project's main folder:
+
+```powershell
+$projectRoot = (Get-Location).Path
+$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+& $python -m gar --version
+```
+
+**Expected result.** `0.17.0a2`. If another version appears, complete the update before this exercise.
+Displaying the version opens no observation.
+
+Create a new exercise folder. Its small fictional registry does not replace the project's registry:
+
+```powershell
+$exercise = Join-Path $projectRoot 'local\atelier-registre-01'
+New-Item -ItemType Directory -Path (Join-Path $exercise 'local') -ErrorAction Stop
+$fakeRegistry = Join-Path $exercise 'local\private-workspaces.json'
+'[]' | Set-Content -LiteralPath $fakeRegistry -Encoding utf8
+$extra = Join-Path $exercise 'extra'
+```
+
+If the folder exists, choose `atelier-registre-02`. Preserve previous results.
+The empty list deliberately has the wrong type: the registry requires a JSON object.
+
+```powershell
+Push-Location -LiteralPath $exercise
+try {
+    & $python -m gar archive-gallery (Join-Path $extra 'survey.json') --output (Join-Path $extra 'gallery') --local-root $extra
+    $LASTEXITCODE
+} finally {
+    Pop-Location
+}
+```
+
+**Expected result.** A message says the registry must be a JSON object. Exit code is `1`.
+There is no uncontrolled Python traceback. Rejection happens before reading the nonexistent report.
+No FITS or observation file is required for this exercise.
+
+A correctly shaped object looks like:
+
+```json
+{"private_workspace_roots": ["D:/dossier-prive-dedie"]}
+```
+
+This format example creates no folder and grants no new permission.
+The exercise stops at the expected rejection; never replace the real registry merely to obtain success.
+
+## 6. Preserve earlier checkpoints
+
+`0.17.0-alpha.2` and `0.17.0a2` denote the same prerelease.
+Earlier `alpha.1` and its commits remain available in Git.
+Sources in `src/gar/` contribute to survey resume signatures.
+A changed comment can therefore reject resume despite preserved calculations.
+
+For earlier runs, preserve exact code, copies and results.
+For the new version, choose fresh output rather than editing a checkpoint.
+Never replace old report hashes.
+Historical calculations and criteria are preserved; this delivery announces no new moving-object recovery.

@@ -3,7 +3,17 @@
 # GNU Astrophotography Recycle: conservative groups from inventory metadata.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
-"""Group declared dates; never read FITS or assert an astronomical time scale."""
+"""FR : Regrouper les poses depuis un manifeste, sans relire les FITS.
+
+Une séance réunit des déclarations compatibles. Elle ne certifie ni l'horloge,
+ni une nuit d'observation, ni la présence d'un objet mobile. Les exclusions
+restent visibles et les métadonnées du rapport peuvent être privées.
+
+EN: Group declared dates; never read FITS or assert an astronomical time scale.
+A session groups compatible declarations. It certifies neither clock accuracy,
+an observing night nor a moving object. Exclusions remain visible, and report
+metadata may be private.
+"""
 from collections import Counter, defaultdict
 import hashlib
 import json
@@ -13,17 +23,27 @@ import re
 
 from .contracts import parse_declared_time
 
+# FR : Ces valeurs déclarées définissent les groupes, même lorsqu'elles manquent.
+# EN: These declared values define grouping keys, including missing values.
 CONFIG_KEYS = ('OBJECT', 'INSTRUME', 'FILTER', 'BAYERPAT', 'EQMODE', 'TIMESYS',
                'GAIN', 'BITPIX', 'BUNIT', 'BSCALE', 'BZERO', 'SITELAT', 'SITELONG')
 HASH_PATTERN = re.compile(r'[0-9a-f]{64}\Z')
 
 
 def _reject_constant(value):
+    """FR : Refuser NaN et Infinity dans le JSON. EN: Reject nonstandard numbers."""
     raise ValueError(f'Constante JSON non standard : {value}')
 
 
 def load_manifest(path):
-    """Validate the supported contract before creating output files."""
+    """FR : Lire le manifeste et vérifier son schéma avant de créer une sortie.
+
+    L'empreinte porte sur les octets lus. Une structure acceptée ne prouve pas
+    que les métadonnées décrivent correctement l'instrument ou les fichiers.
+    EN: Validate the supported contract before creating output files.
+    The hash covers the bytes read. Accepted structure does not establish that
+    metadata accurately describe the instrument or its files.
+    """
     data = path.read_bytes()
     try:
         document = json.loads(data, parse_constant=_reject_constant)
@@ -34,6 +54,14 @@ def load_manifest(path):
 
 
 def validate_manifest(document):
+    """FR : Contrôler types, identifiants et valeurs simples sans ouvrir les FITS.
+
+    L'identifiant d'une unité FITS combine l'empreinte et son indice HDU.
+    Cet indice commence à zéro. Une ambiguïté de structure lève ValueError.
+    EN: Check types, identifiers and primitive values without opening FITS files.
+    An HDU identifier combines the file hash and zero-based HDU index.
+    Structural ambiguity raises ValueError.
+    """
     if not isinstance(document, dict) or document.get('schema_version') != '1.0':
         raise ValueError('Schéma de manifeste non pris en charge (1.0 attendu).')
     if not isinstance(document.get('input_root'), str) or not Path(document['input_root']).is_absolute():
@@ -78,6 +106,12 @@ def validate_manifest(document):
 
 
 def check_session_output(manifest, output, document):
+    """FR : Garder une sortie nouvelle en dehors des archives déclarées.
+
+    Ce contrôle examine des chemins ; il ne lit aucun pixel ni en-tête FITS.
+    EN: Keep a new output outside the declared archive location.
+    This check examines paths but reads no FITS pixels or headers.
+    """
     manifest = manifest.resolve(strict=True)
     if output.is_symlink() or getattr(output, 'is_junction', lambda: False)():
         raise ValueError('La sortie ne peut pas être un lien ou une jonction.')
@@ -91,6 +125,11 @@ def check_session_output(manifest, output, document):
 
 
 def _exposure(value):
+    """FR : Garder une durée positive finie déclarée. EN: Keep a declared duration.
+
+    FR : Une valeur inconnue reste None ; elle ne contribue pas comme un zéro.
+    EN: An unknown value stays None rather than contributing a measured zero.
+    """
     try:
         return value if type(value) in (int, float) and math.isfinite(value) and value > 0 else None
     except OverflowError:
@@ -98,6 +137,14 @@ def _exposure(value):
 
 
 def group_sessions(document, gap_seconds=1800):
+    """FR : Regrouper par configuration, dossier, date déclarée et interruptions.
+
+    gap_seconds est en secondes. Seul un intervalle strictement supérieur coupe
+    la séance. Les heures sont interprétées sans conversion d'échelle de temps.
+    EN: Group by configuration, directory, declared date and temporal gaps.
+    gap_seconds uses seconds. Only a strictly larger gap splits a session.
+    Timestamp differences are computed without time-scale conversion.
+    """
     validate_manifest(document)
     if type(gap_seconds) not in (int, float) or not math.isfinite(gap_seconds) or gap_seconds <= 0:
         raise ValueError('Le seuil d’interruption doit être un nombre positif fini, en secondes.')
@@ -106,6 +153,10 @@ def group_sessions(document, gap_seconds=1800):
         if file['status'] != 'ok':
             file_events.append({'path': file['path'], 'reason': f"file_{file['status']}"})
         for hdu in file['hdus']:
+            # FR : Chaque unité est retenue ou exclue avec une raison explicite.
+            # Une unité répétée n'ajoute pas une nouvelle pose indépendante.
+            # EN: Every HDU is retained or excluded with an explicit reason.
+            # A repeated HDU does not add an independent exposure.
             ref = {'path': file['path'], 'hdu_index': hdu['hdu_index'], 'frame_id': hdu['frame_id']}
             reason = None
             dimensions = hdu['dimensions_fits_order']
@@ -128,7 +179,10 @@ def group_sessions(document, gap_seconds=1800):
             seen.add(hdu['frame_id'])
             meta = hdu['metadata']
             config = {key: meta.get(key) for key in CONFIG_KEYS}
-            # Always retain the parent directory: unknown identities cannot merge across folders.
+            # FR : Garder le dossier parent ; des identités inconnues dans deux
+            # dossiers ne suffisent pas à former une seule séance.
+            # EN: Always retain the parent directory: unknown identities cannot
+            # merge across folders.
             config['directory'] = str(PurePosixPath(file['path']).parent)
             config['dimensions_fits_order'] = dimensions
             config['declared_date'] = time.date().isoformat()
@@ -151,6 +205,8 @@ def group_sessions(document, gap_seconds=1800):
             exposures = [m['exptime_seconds_declared'] for m in members]
             known = [v for v in exposures if v is not None]
             missing = len(exposures) - len(known)
+            # FR : Une date civile n'est pas nécessairement une nuit astronomique.
+            # EN: A calendar date does not necessarily describe an observing night.
             flags = ['time_semantics_unverified', 'declared_calendar_date_not_observing_night']
             if config['TIMESYS'] is None:
                 flags.append('missing_timesys')
@@ -170,6 +226,8 @@ def group_sessions(document, gap_seconds=1800):
                              'last_time_raw': members[-1]['date_obs_raw'],
                              'timestamp_span_seconds': (chunk[-1][0] - chunk[0][0]).total_seconds(),
                              'largest_gap_seconds': max(gaps, default=0),
+                             # FR : Séparer somme connue et total entièrement déclaré.
+                             # EN: Separate the known sum from a fully declared total.
                              'known_exposure_sum_seconds': sum(known) if known else None,
                              'total_exposure_seconds_declared': sum(known) if not missing else None,
                              'unknown_exposure_count': missing, 'duplicate_timestamp_count': duplicate_times,
@@ -182,6 +240,8 @@ def group_sessions(document, gap_seconds=1800):
                'exclusion_reasons': dict(Counter(e['reason'] for e in excluded)),
                'file_incidents': len(file_events),
                'inventory_traversal_incidents': len(document.get('traversal_incidents', []))}
+    # FR : Vérifier la comptabilité des unités, pas leur validité scientifique.
+    # EN: Check HDU accounting, not scientific validity.
     assert summary['input_hdus'] == summary['grouped_hdus'] + summary['excluded_hdus']
     return {'session_schema_version': '1.0',
             'parameters': {'gap_seconds': gap_seconds, 'split_declared_date': True,

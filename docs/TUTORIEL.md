@@ -2273,7 +2273,8 @@ Les commentaires du composant sont FR/EN ; la généralisation bilingue est un c
 
 Cette étape correspond à R29-C5. Les fichiers applicatifs complets réunissent maintenant C1 à C4.
 Les anciens patchs restent les preuves des étapes préparatoires. Il n'est pas nécessaire de les appliquer à cette version.
-La nouvelle version est `0.17.0-alpha.1`, écrite `0.17.0a1` par Python.
+La livraison C5 initiale est `0.17.0-alpha.1`, écrite `0.17.0a1` par Python.
+Cette édition suit aussi `0.17.0-alpha.2` / `0.17.0a2`, qui conserve les calculs et améliore le registre et les explications.
 Une préversion permet de vérifier un logiciel encore expérimental.
 
 ![Schéma fictif bilingue : copies locales, contrôles avant pixels, recherche avec reprise et galerie ; les refus restent conservés](images/schema-integration-c5.svg)
@@ -2296,7 +2297,7 @@ $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
 & $python -m gar archive-survey --help
 ```
 
-**Résultat attendu.** La version est `0.17.0a1`. L'aide présente notamment `--source-map` et `--maximum-load-mib`.
+**Résultat attendu dans cette édition.** La version est `0.17.0a2`. L'aide présente notamment `--source-map` et `--maximum-load-mib`.
 Si la commande est inconnue, vérifier la version installée et terminer l'installation depuis cette copie du projet.
 Si Python est introuvable, vérifier le dossier courant ; ne pas chercher sur le support des observations.
 
@@ -2353,7 +2354,8 @@ La traduction de tout le dépôt reste un chantier distinct ; aucun essai avec u
 
 First complete [installation](../INSTALL.md). Open PowerShell in the project folder.
 The commands above use local fictional images and never access USB devices.
-`--version` should display `0.17.0a1`. Help should list `--source-map` and `--maximum-load-mib`.
+`--version` should display `0.17.0a2` in this edition; the original C5 delivery was `0.17.0a1`.
+Help should list `--source-map` and `--maximum-load-mib`.
 If Python or the command cannot be found, check installation and the current folder.
 
 Run the generator with `--run --gallery-limit 3` in a new `local/atelier-c5-01` folder.
@@ -2501,3 +2503,45 @@ The diagram shows inventory, context review, translation or comments, then verif
 An English file or an `EN:` marker cannot prove translation quality or equivalence.
 Future comments-only work compares Python instructions while preserving historical hashes and results.
 A comment edit still changes survey resume signatures. Earlier evidence must remain intact.
+
+## 51. Lire le code expliqué et conserver les moteurs gelés
+
+Le guide de révision existe en [français](REVUE-CODE-BILINGUE.md) et en [anglais](en/REVUE-CODE-BILINGUE.md).
+Il explique commentaire, docstring, structure Python et empreinte avant de présenter les vérifications.
+Une docstring est un texte associé à un module ou une fonction ; certains outils peuvent l'afficher.
+
+![Schéma fictif bilingue : sauvegarder les sources, ajouter les explications et comparer les instructions ; les empreintes peuvent changer](images/schema-revue-code-bilingue.svg)
+
+**Lire sans image.** Les instructions peuvent rester égales après ajout des explications, mais les empreintes changent.
+La version et le correctif du registre sont des changements déclarés, vérifiés séparément.
+Ce schéma est fictif ; il ne représente pas une mesure astronomique.
+
+Le lot ajoute des explications dans les familles d'inventaire, de temps, de WCS, de recherche et de rapports.
+Quatre sources historiques ont aussi des empreintes gelées dans leurs recettes.
+Elles restent exactes. Leurs [copies de lecture bilingues](code-bilingue/README.md) se consultent sans être exécutées ou importées.
+Les empreintes historiques ne sont pas remplacées pour rendre les tests verts.
+
+Le guide propose aussi un exercice sans observation pour le registre privé.
+La version `0.17.0a2` refuse un registre fictif de mauvais type avec un message maîtrisé et le code `1`.
+L'exercice crée un nouveau dossier sous `local/` et ne modifie pas le registre réel du projet.
+Si la version est plus ancienne, terminer sa mise à jour avant l'exercice.
+
+Les tableaux du guide donnent commandes, résultats attendus et solutions aux erreurs.
+Une ancienne reprise peut être refusée avec les nouvelles empreintes : conserver son code et ses preuves, ou choisir une sortie neuve.
+Les exemples et tests restent un volet de révision distinct. L'interface complète n'est pas encore traduite.
+
+### English companion: read explanations and preserve frozen engines
+
+The [English review guide](en/REVUE-CODE-BILINGUE.md) defines comments, docstrings, Python structure and hashes.
+The fictional diagram shows preserved sources, added explanations and instruction comparison; hashes may still change.
+The version and registry fix are intentional changes checked separately from comments.
+
+Four historical runtime modules remain byte-identical because recipes freeze their hashes.
+Their [bilingual reading copies](en/code-bilingue/README.md) must be read without execution or import.
+Reference hashes are never replaced merely to make tests pass.
+
+The guide's observation-free exercise creates a separate fictional registry under `local/`.
+Version `0.17.0a2` rejects its wrong JSON type with a controlled message and exit code `1`.
+Update first if an older version appears. The project's real registry remains unchanged.
+Preserve exact earlier code and evidence for old checkpoints, or choose a new output folder.
+Examples, tests and a fully translated interface remain separate work.

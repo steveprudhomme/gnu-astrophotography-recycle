@@ -2,7 +2,8 @@
 
 [English version](en/CONTRAT-FOUILLE-ARCHIVES.md).
 
-Version applicative : `0.17.0-alpha.1` (`0.17.0a1`). Cette préversion ajoute deux commandes.
+Contrat introduit par `0.17.0-alpha.1` (`0.17.0a1`), applicable à `0.17.0-alpha.2` (`0.17.0a2`).
+Les deux commandes ajoutées par C5 restent les mêmes ; la deuxième préversion contrôle mieux les erreurs du registre privé.
 Leurs résultats restent exploratoires. Aucun objet réel nouveau n'est confirmé par cette livraison.
 
 ## Comprendre le parcours
@@ -35,6 +36,9 @@ Une racine extérieure demande une entrée exacte dans `local/private-workspaces
 ```
 
 Cet exemple n'autorise aucun nouveau disque ou traitement. Le mainteneur doit avoir choisi cette destination.
+Le registre doit être un objet JSON et `private_workspace_roots` une liste de chemins non vides.
+UTF-8 avec ou sans BOM est accepté. Une entrée invalide fait refuser toute la liste ; aucun registre n'est modifié automatiquement.
+La résolution relative existante est conservée ; préférer des chemins absolus explicites.
 Le registre local ne constitue pas une protection du système d'exploitation.
 Ne jamais utiliser une racine de disque, un dossier public ou un support source comme destination.
 

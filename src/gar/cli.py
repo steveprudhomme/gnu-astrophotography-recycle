@@ -3,6 +3,17 @@
 # GNU Astrophotography Recycle: command-line orchestration and provenance.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
+"""FR : Relier les arguments aux opérations et conserver leur provenance.
+
+Les commandes lisent soit un inventaire, soit des copies explicites. Seule la
+commande d'inventaire parcourt le dossier source demandé. Un code zéro décrit
+le contrat de la commande ; il ne certifie pas une découverte ou l'horloge.
+
+EN: Dispatch command arguments and retain operational provenance.
+Commands consume manifests or explicit copies. Only inventory traverses the
+requested source folder. Exit zero describes a command contract, not a
+discovery, qualified instrument clock or complete scientific validation.
+"""
 import argparse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,6 +52,14 @@ def _positive_integer(text):
 
 
 def source_commit():
+    """FR : Relever Git si les sources appartiennent à un dépôt accessible.
+
+    Deux lectures bornées à cinq secondes donnent commit et état modifié.
+    Une installation sans Git ou hors dépôt conserve des valeurs inconnues.
+    EN: Read optional Git revision and dirty state with bounded subprocesses.
+    Installed packages outside a checkout may report unknown provenance here;
+    this metadata lookup performs no astronomical query.
+    """
     try:
         result = subprocess.run(["git", "rev-parse", "HEAD"],
                                 cwd=Path(__file__).resolve().parents[2],
@@ -54,12 +73,22 @@ def source_commit():
 
 
 def main(argv=None):
+    """FR : Valider les arguments, appeler le module, puis rendre son état.
+
+    Les messages restent ceux des contrats existants. Les horodatages de
+    création du rapport viennent de l'ordinateur, sans qualifier DATE-OBS.
+    EN: Parse arguments, dispatch a module and return its documented status.
+    Report-creation timestamps describe this computer's run, not qualification
+    of image acquisition times. argparse may itself exit for help or bad input.
+    """
     parser = argparse.ArgumentParser(description="Inventaire, diagnostics et contrôles FITS locaux en lecture seule.")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
     command = sub.add_parser("inventory", help="Hacher et relever les en-têtes FITS.")
     command.add_argument("source", type=Path, help="Dossier des archives originales.")
     command.add_argument("--output", required=True, type=Path, help="Nouveau dossier de rapports, hors des archives.")
+    # FR : Les nouvelles commandes utilisent local/ du dossier courant.
+    # EN: Archive commands anchor local/ to the current working directory.
     archive = sub.add_parser('archive-survey', help='Fouiller les copies locales et rendre compte de chaque fichier inventorié.')
     archive.add_argument('inventory', type=Path)
     archive.add_argument('--workset', type=Path, nargs='+', required=True, help='Manifestes des copies vérifiées.')
@@ -121,6 +150,8 @@ def main(argv=None):
     moving.add_argument('--truth', type=Path, required=True)
     moving.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
+    # FR : Les imports de traitement sont différés jusqu'à la commande choisie.
+    # EN: Processing imports are deferred until their command is selected.
     if args.command == 'archive-gallery':
         from .archive_privacy import private_root
         from .astrometry import local_path
@@ -154,6 +185,8 @@ def main(argv=None):
             references = json.loads(reference_path.read_text(encoding='utf-8-sig')) if reference_path else []
             validate_references(references)
             detector = None
+            # FR : Choisir un processeur figé avant toute recherche, sans réglage après résultat.
+            # EN: Select a frozen processor before search; never tune from its result.
             if args.shift_stack and args.exploratory_registration:
                 from .archive_processing import process_window_exploratory_deep
                 detector = process_window_exploratory_deep
@@ -169,6 +202,8 @@ def main(argv=None):
             if reference_path and digest(reference_path) != reference_hash:
                 raise ValueError('Le fichier de références a changé pendant la fouille.')
             assess_identifications(result, references)
+            # FR : Cette empreinte concerne la comparaison ultérieure, pas une preuve d'identité.
+            # EN: This hash records later reference comparison, not identification evidence by itself.
             result['identification_summary']['reference_file_sha256'] = reference_hash
             (args.output/'survey.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
             if args.gallery:
@@ -195,6 +230,8 @@ def main(argv=None):
         except (ValueError, OSError) as exc:
             print(f'Erreur : {exc}',file=sys.stderr); return 1
     if args.command == 'time-evidence':
+        # FR : Préparer un dossier de preuves n'effectue aucune mesure d'horloge.
+        # EN: Preparing an evidence folder performs no instrument-clock measurement.
         from .time_evidence import run_time_evidence
         try:
             result = run_time_evidence(args.workset, args.output, Path(__file__).resolve().parents[2]/'local')
@@ -266,6 +303,8 @@ def main(argv=None):
             return 0 if result['metrics']['empirical_criteria_passed'] else 2
         except (ValueError,OSError) as exc:
             print(f'Erreur : {exc}',file=sys.stderr);return 1
+    # FR : Le dernier cas est inventory ; le parseur impose une commande connue.
+    # EN: The remaining command is inventory; argparse already restricts choices.
     try:
         root, output = check_paths(args.source, args.output)
         started = datetime.now(timezone.utc).isoformat()
@@ -292,6 +331,13 @@ def main(argv=None):
 
 
 def run_sessions(args):
+    """FR : Grouper depuis un manifeste existant, sans revisiter les archives.
+
+    Les incidents et heures inconnues rendent le bilan partiel (code 2).
+    EN: Group an existing manifest without traversing source archives again.
+    Incidents, excluded records and unknown exposure/time information retain
+    a partial status rather than silently becoming successful measurements.
+    """
     try:
         manifest, digest = load_manifest(args.manifest)
         output = check_session_output(args.manifest, args.output, manifest)
@@ -315,6 +361,12 @@ def run_sessions(args):
 
 
 def run_timing(args):
+    """FR : Examiner les heures déclarées et garder la qualification absente.
+
+    EN: Audit declared times while explicitly withholding clock qualification.
+    The intentional exit code 2 survives even a syntactically consistent header.
+    FR : Le code 2 reste intentionnel même avec un en-tête cohérent.
+    """
     try:
         manifest, digest = load_manifest(args.manifest)
         output = check_session_output(args.manifest, args.output, manifest)
@@ -332,11 +384,19 @@ def run_timing(args):
     summary = document['summary']
     print(f"{summary['candidate_hdus']} HDU candidates, {summary['cadence_hdus']} retenues pour cadence, 0 heure scientifiquement qualifiée.")
     print(f"Rapports locaux : {output}")
-    # This version never turns header consistency into clock certification.
+    # FR : Un en-tête cohérent ne certifie jamais l'horloge dans cette version.
+    # EN: Header consistency never becomes clock certification in this version.
     return 2
 
 
 def run_wcs(args):
+    """FR : Examiner la déclaration WCS, sans en valider la précision céleste.
+
+    EN: Audit declared WCS metadata without certifying celestial accuracy.
+    Finite, numerically conditioned matrices remain distinct from measured
+    residuals and an absolute astrometric error budget.
+    FR : Des matrices finies restent distinctes des résidus mesurés et du budget d'erreur absolue.
+    """
     try:
         manifest,digest=load_manifest(args.manifest)
         output=check_session_output(args.manifest,args.output,manifest)
@@ -356,6 +416,14 @@ def run_wcs(args):
 
 
 def run_workset(args):
+    """FR : Copier uniquement une sélection explicite et signer son descriptif.
+
+    Le protocole vérifie les originaux sans les modifier. La CLI complète le
+    bilan avec la version, l'environnement et l'empreinte du JSON de sélection.
+    EN: Copy only an explicit selection and record selection provenance.
+    The copying protocol checks originals without modifying them; this wrapper
+    adds version, environment and the exact selection-JSON byte hash.
+    """
     try:
         data=args.selection.read_bytes();selection=json.loads(data)
         report=prepare_workset(selection,args.output,Path(__file__).resolve().parents[2]/'local')

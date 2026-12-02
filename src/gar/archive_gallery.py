@@ -1,7 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
 # GNU GPL version 3 or later; WITHOUT ANY WARRANTY. See COPYING.
-"""Offline review gallery. Resampling and intensity stretching are display only."""
+"""FR : Fabriquer une galerie locale de revue à partir de copies vérifiées.
+Interpolation, contraste et cercles servent à l'affichage, pas à de nouvelles
+mesures natives. Les fiches gardent propositions, provenance et inconnues.
+
+EN: Build a local review gallery from checked copies.
+Interpolation, contrast and circles are display tools, not new native-pixel
+measurements. Reports retain proposals, provenance and unknowns."""
 import json
 import math
 from html import escape
@@ -20,12 +26,13 @@ from .archive_survey import _plain_hdus, _storage_descriptor
 
 
 def _gallery_preflight(path, hdu_index, budget):
-    """FR : Vérifier une pose avant ses pixels, sans allouer son image.
+    """FR : Vérifier une pose par son en-tête avant de décoder ses pixels.
+    Les poses sont dessinées successivement : le budget porte sur un chargement.
+    Les panneaux conservés sont exclus de cette estimation, qui n'est pas un pic RAM.
 
-    EN: Check one frame before pixels, without allocating its image array.
-    Frames are rendered sequentially; the loading budget is per frame here.
-    Display panels retained by the gallery are outside this loading estimate.
-    """
+    EN: Check one frame's header before decoding pixels.
+    Frames are drawn sequentially, so this budget concerns one loading step.
+    Retained panels are excluded; this estimate is not a process peak-RAM cap."""
     if type(hdu_index) is not int or hdu_index < 0:
         raise ValueError('Indice HDU entier positif ou nul requis.')
     try:
@@ -40,6 +47,13 @@ def _gallery_preflight(path, hdu_index, budget):
 
 
 def _text(value):
+    """FR : Protéger des libellés pour leur lecture dans le Markdown produit.
+    Aplatir les retours à la ligne, échapper HTML et certains délimiteurs Markdown.
+    Ce traitement n'est pas un assainissement universel de tous les contextes Web.
+
+    EN: Protect labels for reading in the generated Markdown.
+    Flatten line breaks and escape HTML and selected Markdown delimiters.
+    This is not universal sanitisation for every web context."""
     text = escape(str(value).replace('\r', ' ').replace('\n', ' '), quote=False)
     for char in ('\\', '[', ']', '`', '*', '_', '|'):
         text = text.replace(char, '\\'+char)
@@ -47,7 +61,13 @@ def _text(value):
 
 
 def _plane(data):
-    """Keep native pixel geometry, averaging RGB channels only for display."""
+    """FR : Garder la géométrie native ; moyenner les canaux RGB pour l'affichage seul.
+    Ce helper accepte aussi RGB, mais le contrôle du parcours galerie n'admet
+    actuellement que les FITS ordinaires 2D non compressés.
+
+    EN: Keep native geometry; average RGB channels for display only.
+    This helper also accepts RGB, while the gallery's preflight currently admits
+    only ordinary uncompressed 2D FITS images."""
     a = np.asarray(data)
     if a.ndim == 3 and a.shape[0] == 3:
         return np.asarray(a, dtype=np.float32).mean(axis=0)
@@ -59,6 +79,13 @@ def _plane(data):
 
 
 def _bounds(points, aligned=False):
+    """FR : Fixer un cadrage carré commun à partir de toutes les positions.
+    Ne pas recentrer chaque pose sur le candidat : ce déplacement resterait caché.
+    Les marges sont des pixels du repère choisi, natif ou aligné.
+
+    EN: Fix one common square crop using all positions.
+    Do not recenter each frame on the candidate, which would hide its motion.
+    Margins use pixels of the chosen native or aligned reference system."""
     keys = ('aligned_x', 'aligned_y') if aligned else ('x', 'y')
     a = np.asarray([[p[k] for k in keys] for p in points], dtype=float)
     low, high = a.min(axis=0)-24, a.max(axis=0)+24
@@ -68,6 +95,15 @@ def _bounds(points, aligned=False):
 
 
 def _sample(plane, bounds, model=None, size=208):
+    """FR : Rééchantillonner une vignette d'affichage, sans réécrire la copie FITS.
+    R et t vont du natif vers la référence. Pour lire les pixels source, appliquer
+    l'inverse rigide : avec des vecteurs lignes, source = (référence - t) @ R.
+    Les zones hors image deviennent inconnues, pas des mesures de ciel noir.
+
+    EN: Resample a display crop without rewriting the FITS copy.
+    R and t map native coordinates to the reference. Sample source pixels through
+    the inverse rigid map: for row vectors, source = (reference - t) @ R.
+    Out-of-image regions become unknown, not measured black sky."""
     low, span = bounds
     axis = np.linspace(0, span, size, endpoint=False)+span/(2*size)
     xx, yy = np.meshgrid(axis+low[0], axis+low[1])
@@ -86,6 +122,11 @@ def _sample(plane, bounds, model=None, size=208):
 
 
 def _gray(sample, contrast):
+    """FR : Convertir l'intensité en gris lisible avec les bornes d'affichage reçues.
+    L'étirement asinh et l'écrêtage changent la vue, pas les flux FITS d'origine.
+
+    EN: Convert intensity to readable grey using supplied display limits.
+    Asinh stretching and clipping change the view, not the original FITS fluxes."""
     low, high = contrast
     scaled = np.arcsinh(np.maximum(np.nan_to_num(sample, nan=low)-low, 0)
                         /max((high-low)/8, 1e-6))/np.arcsinh(8)
@@ -93,6 +134,11 @@ def _gray(sample, contrast):
 
 
 def _mark(image, points, bounds, aligned=False):
+    """FR : Entourer les positions proposées dans le repère du cadrage.
+    Le rayon des cercles est en pixels de dessin ; ce n'est pas une incertitude.
+
+    EN: Circle proposed positions in the crop's coordinate system.
+    Circle radius is in drawing pixels; it is not an uncertainty estimate."""
     low, span = bounds
     draw = ImageDraw.Draw(image)
     keys = ('aligned_x', 'aligned_y') if aligned else ('x', 'y')
@@ -102,6 +148,11 @@ def _mark(image, points, bounds, aligned=False):
 
 
 def _panel(native, aligned, ordinal, time):
+    """FR : Juxtaposer les vues native et alignée et une heure déclarée abrégée.
+    Les libellés n'effectuent ni conversion de fuseau ni qualification d'horloge.
+
+    EN: Place native and aligned views beside a shortened declared-time label.
+    Labels perform neither time-zone conversion nor clock qualification."""
     width = native.width*(2 if aligned is not None else 1)
     result = Image.new('RGB', (width, native.height+60), 'white')
     draw = ImageDraw.Draw(result)
@@ -117,17 +168,22 @@ def _panel(native, aligned, ordinal, time):
 
 def write_archive_gallery(result, output, base, *, media_limit=12, candidate_ids=None,
                           maximum_load_bytes=DEFAULT_MAXIMUM_LOAD_BYTES):
-    """Write private local media and HTML/Markdown; no catalog/network query.
+    """FR : Écrire des fiches privées et un échantillon explicite de médias.
+    Les centres natifs x/y partent de zéro. R,t transforment ces centres vers la
+    référence native commune propre au candidat, sans mélanger les fenêtres.
+    Contrôler déclarations et chemins pour toutes les fiches, mais ne lire les
+    copies que pour les médias représentés. Une fiche différée ne prouve donc
+    pas l'intégrité réelle de sa copie. Les contrôles précèdent le décodage ;
+    les empreintes relues ensuite détectent un changement pendant le dessin.
+    Ce parcours ne cherche pas de catalogue et ne confirme aucune identité.
 
-    Coordinates are native zero-based x/y pixel centers. Optional aligned_x/y
-    are reference-native coordinates; R,t map source-native to reference-native.
-    Only candidate.models_by_frame supplies the reference-consistent transforms.
-    Every represented frame is read sequentially and checked before and after.
-
-    FR : Les positions natives partent du pixel zéro. Le recalage et le contraste
-    servent à l'affichage. Les en-têtes des médias représentés sont contrôlés
-    avant la sortie ; les fiches différées ne lisent pas leurs copies.
-    """
+    EN: Write private candidate reports and an explicit media sample.
+    Native x/y centres start at zero. R,t map them to the candidate's shared
+    native-reference system without mixing windows. Check declarations and paths
+    for every report, but read copies only for represented media. A deferred card
+    does not establish its copy's actual integrity. Preflight precedes decoding;
+    subsequent hashes detect changes during drawing. This path performs no
+    catalogue query and confirms no identity."""
     validate_budget(maximum_load_bytes)
     output = local_path(output, base)
     if output.exists():
@@ -172,8 +228,10 @@ def write_archive_gallery(result, output, base, *, media_limit=12, candidate_ids
                 if path not in watched:watched[path]=digest(path)
                 declarations.verify(path,watched[path])
     uris_by_id={frame_id:path.as_uri() for frame_id,path in paths_by_id.items()}
-    # FR : Aucun pixel avant le contrôle de tous les médias demandés.
-    # EN: Preflight every requested media input before decoding any pixels.
+    # FR : Aucun décodage avant le contrôle de tous les médias demandés.
+    # Les empreintes ont pu lire les octets, sans allouer un tableau d'image.
+    # EN: Preflight every requested media input before decoding pixels.
+    # Hashing may already have read bytes without allocating an image array.
     preflights = {}
     for candidate in ranked:
         for point in candidate['points']:

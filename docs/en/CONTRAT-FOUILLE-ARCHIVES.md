@@ -2,7 +2,8 @@
 
 [Version française](../CONTRAT-FOUILLE-ARCHIVES.md).
 
-Application version: `0.17.0-alpha.1` (`0.17.0a1`). This prerelease adds two commands.
+Contract introduced in `0.17.0-alpha.1` (`0.17.0a1`), applicable to `0.17.0-alpha.2` (`0.17.0a2`).
+The two C5 commands remain unchanged; the second prerelease improves private-registry error handling.
 Results remain exploratory. This delivery confirms no new real object.
 
 ## Understand the workflow
@@ -35,6 +36,9 @@ An external root requires an exact entry in `local/private-workspaces.json`:
 ```
 
 This example grants no permission for a new drive or analysis. The maintainer must have chosen that destination.
+The registry must be a JSON object and `private_workspace_roots` a list of nonempty paths.
+UTF-8 with or without a BOM is accepted. One invalid entry rejects the whole list; no registry is rewritten automatically.
+Existing relative-path resolution is preserved; prefer explicit absolute paths.
 The local registry is not an operating-system security boundary.
 Never use a drive root, public folder or source device as the destination.
 

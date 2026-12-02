@@ -1,0 +1,632 @@
+{
+  "summary": {
+    "source_modules": 35,
+    "change_kinds": {
+      "comments_only": 24,
+      "intentional_registry_validation_fix_tested_separately": 1,
+      "intentional_version_and_comments": 1,
+      "unchanged": 9
+    },
+    "before": {
+      "docstrings": 111,
+      "fr_en_docstrings": 49,
+      "comments": 280
+    },
+    "after": {
+      "docstrings": 188,
+      "fr_en_docstrings": 163,
+      "comments": 429
+    },
+    "calculation_ast_preserved_except_explicit_registry_fix": true,
+    "source_hashes_changed_resume_compatibility_not_claimed": true,
+    "byte_frozen_runtime_modules_preserved": 4,
+    "bilingual_reading_copies": 4,
+    "annotation_docstrings": 27,
+    "annotation_comments": 44
+  },
+  "files": [
+    {
+      "path": "src/gar/__init__.py",
+      "change_kind": "intentional_version_and_comments",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 1,
+        "fr_en_docstrings": 1,
+        "comments": 5
+      },
+      "sha256_before": "1a2d358f4b99a0654d347a6d2b958713e158e4a7ad4a63e9b0df5be2ad528958",
+      "sha256_after": "0e4db74a013ff518e456a79b1d4e252c4174f156f488e69ca3346e20198f446b"
+    },
+    {
+      "path": "src/gar/__main__.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 0,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 1,
+        "fr_en_docstrings": 1,
+        "comments": 5
+      },
+      "sha256_before": "458114487a80559013e55a6acdaf258a014c5529d01576c5f00b69be95d4ea1d",
+      "sha256_after": "dcc12add500a6d5dc8811655e095ca2072b3c5106934145e29bf7396ab268df9"
+    },
+    {
+      "path": "src/gar/archive_detection.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 13,
+        "fr_en_docstrings": 2,
+        "comments": 49
+      },
+      "after": {
+        "docstrings": 13,
+        "fr_en_docstrings": 2,
+        "comments": 49
+      },
+      "sha256_before": "a6a373f0863dd5ab8db002b89d700d59e4e3605da5ddc974dbf86bc75d5c709a",
+      "sha256_after": "a6a373f0863dd5ab8db002b89d700d59e4e3605da5ddc974dbf86bc75d5c709a"
+    },
+    {
+      "path": "src/gar/archive_gallery.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 4,
+        "fr_en_docstrings": 1,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 10,
+        "fr_en_docstrings": 10,
+        "comments": 7
+      },
+      "sha256_before": "984cc143247d292c83b67fec337b20e323e62a3ff90debb6bd143eb929bd2aaa",
+      "sha256_after": "0768223fc5009df1eb26b5df91cb5a9355473e6033754f015481d927269a72b1"
+    },
+    {
+      "path": "src/gar/archive_gallery_integrity.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 2
+      },
+      "after": {
+        "docstrings": 7,
+        "fr_en_docstrings": 7,
+        "comments": 2
+      },
+      "sha256_before": "b3ab144a160bb68dda4f9d02162d37f4212850c80b07c2e8490659fe3f25e0bb",
+      "sha256_after": "af1a1a16e435b7d0b3cc6428bf5aedf675e11d22f24a773beecacfd8b62696d7"
+    },
+    {
+      "path": "src/gar/archive_identification.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 4,
+        "fr_en_docstrings": 3,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 4,
+        "fr_en_docstrings": 3,
+        "comments": 5
+      },
+      "sha256_before": "5d7255c7e6022cefcec3c76d6fcbe9ebda45bcbad310d6b01cdeeb85093f3f95",
+      "sha256_after": "5d7255c7e6022cefcec3c76d6fcbe9ebda45bcbad310d6b01cdeeb85093f3f95"
+    },
+    {
+      "path": "src/gar/archive_load_budget.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 2
+      },
+      "after": {
+        "docstrings": 4,
+        "fr_en_docstrings": 3,
+        "comments": 6
+      },
+      "sha256_before": "38be45c47d017e51cf173c4d69abc15143614af4131096232b9d3e6b9bb22b56",
+      "sha256_after": "c444b5dbe20bf306f3f58397160fee3dbdbcdb28ecab8477a9e24bdabc2ae112"
+    },
+    {
+      "path": "src/gar/archive_privacy.py",
+      "change_kind": "intentional_registry_validation_fix_tested_separately",
+      "before": {
+        "docstrings": 2,
+        "fr_en_docstrings": 2,
+        "comments": 8
+      },
+      "after": {
+        "docstrings": 2,
+        "fr_en_docstrings": 2,
+        "comments": 12
+      },
+      "sha256_before": "1eee57aa026cfb74c2375ee97a8567e4f74bd0047d047b62a0d9f267de11b378",
+      "sha256_after": "8abc7b28151edde5c88ffca0efcdfb3037daee68a46c01191ea0b638f97254c9"
+    },
+    {
+      "path": "src/gar/archive_processing.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 10,
+        "fr_en_docstrings": 10,
+        "comments": 53
+      },
+      "after": {
+        "docstrings": 10,
+        "fr_en_docstrings": 10,
+        "comments": 53
+      },
+      "sha256_before": "204d7baa185924a5237cc4c3dee2d0269328ddd5beb2b6dbebbc3c8621d8be0b",
+      "sha256_after": "204d7baa185924a5237cc4c3dee2d0269328ddd5beb2b6dbebbc3c8621d8be0b"
+    },
+    {
+      "path": "src/gar/archive_provenance.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 6,
+        "fr_en_docstrings": 2,
+        "comments": 2
+      },
+      "after": {
+        "docstrings": 10,
+        "fr_en_docstrings": 9,
+        "comments": 2
+      },
+      "sha256_before": "2ebcae3edee5f08efe664db3df7bac23b215cfb4f5a8558926907c74aad0ea97",
+      "sha256_after": "9d49f6bd7e0813bd0e1e5c1eb265391769060a5f2ba34d470fb14e595599655f"
+    },
+    {
+      "path": "src/gar/archive_survey.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 26,
+        "fr_en_docstrings": 26,
+        "comments": 31
+      },
+      "after": {
+        "docstrings": 26,
+        "fr_en_docstrings": 26,
+        "comments": 31
+      },
+      "sha256_before": "de7ddbd9909d1f6c68ce051c337ac0831f913d63efe470331773f28681992d91",
+      "sha256_after": "de7ddbd9909d1f6c68ce051c337ac0831f913d63efe470331773f28681992d91"
+    },
+    {
+      "path": "src/gar/archive_time_coverage.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 2,
+        "fr_en_docstrings": 2,
+        "comments": 8
+      },
+      "after": {
+        "docstrings": 2,
+        "fr_en_docstrings": 2,
+        "comments": 8
+      },
+      "sha256_before": "b1e58dd9f5b8fc6c14c2791638e65b105587c31173588dc7a2b21feb700e8623",
+      "sha256_after": "b1e58dd9f5b8fc6c14c2791638e65b105587c31173588dc7a2b21feb700e8623"
+    },
+    {
+      "path": "src/gar/astrometry.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 2,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 6,
+        "fr_en_docstrings": 6,
+        "comments": 13
+      },
+      "sha256_before": "7fb91c00505080965c16f20494b01656cb79ad4b61d8ba9592e789c196d3adbe",
+      "sha256_after": "c645e64155a75043ab69ee65038b9a86127abaca52c805027fcef0fbaeccfb58"
+    },
+    {
+      "path": "src/gar/astrometry_reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "after": {
+        "docstrings": 2,
+        "fr_en_docstrings": 2,
+        "comments": 3
+      },
+      "sha256_before": "c41c5ff17005f717e4685c77c298f8be8b9b53a0bfcfa58cec11bfc924f65a07",
+      "sha256_after": "707bcaf1867275adbe5c4b6e1a6bd4e877313d23e0bc0b49d42a0cd7a9025731"
+    },
+    {
+      "path": "src/gar/cli.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 1,
+        "comments": 8
+      },
+      "after": {
+        "docstrings": 8,
+        "fr_en_docstrings": 8,
+        "comments": 21
+      },
+      "sha256_before": "0d1fce8331cff3ae4ae338d0d3c36105b270ab009e7ccbdfc3b1a5c457c4eedb",
+      "sha256_after": "5f1ae54b7ee0d8acf50a9b86f645ec2a2623c3dd9ce0309e527e5220d2a42dac"
+    },
+    {
+      "path": "src/gar/contracts.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 3,
+        "fr_en_docstrings": 3,
+        "comments": 9
+      },
+      "sha256_before": "1c5016b8fddb1b030f7cf99ee5da22ae913c945e224ecbef119aa087d3fb3cc4",
+      "sha256_after": "25a2b0621b84ee07933d1a1ef79fb5a020d288803d98d692f468bf514a5866f0"
+    },
+    {
+      "path": "src/gar/gaia_frames.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 4
+      },
+      "after": {
+        "docstrings": 5,
+        "fr_en_docstrings": 5,
+        "comments": 9
+      },
+      "sha256_before": "e5fa61ad8ad403f27b179acdce03d726d0d68f3a8bc5fedb20e4a7a38a6158ec",
+      "sha256_after": "50dc84b43eb9313f4b6308723708c753a2b5d898aa0421d9299767d83c254946"
+    },
+    {
+      "path": "src/gar/gaia_frames_reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "after": {
+        "docstrings": 2,
+        "fr_en_docstrings": 2,
+        "comments": 3
+      },
+      "sha256_before": "97118802797a7cdb979395a527ff9218e67c145adda3a3e2528a7e54fb6da2c7",
+      "sha256_after": "0c8f0aec113fd4eb90f67148ed6b1555fa976e65d3b0574e505fb85b99def327"
+    },
+    {
+      "path": "src/gar/inventory.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 8,
+        "fr_en_docstrings": 8,
+        "comments": 21
+      },
+      "sha256_before": "c26e02039c34f30d4a7c0f8344958e0d1ee335dcdbda92f975842848c962410f",
+      "sha256_after": "fdd99aeb17cabc2361debc53fafabfef460ac3f4f9d1b00ed0c4efaeb6ae66f7"
+    },
+    {
+      "path": "src/gar/moving.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 4
+      },
+      "after": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 4
+      },
+      "sha256_before": "f492032e0188310484faaf372db4c96597fd7910ecd3821629edb8365f27be67",
+      "sha256_after": "f492032e0188310484faaf372db4c96597fd7910ecd3821629edb8365f27be67"
+    },
+    {
+      "path": "src/gar/moving_reports.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "after": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "sha256_before": "b3b543591ad7cbe35dd0c08a92a8aee67b89888a1488f6b80fdbb354a0b6be0c",
+      "sha256_after": "b3b543591ad7cbe35dd0c08a92a8aee67b89888a1488f6b80fdbb354a0b6be0c"
+    },
+    {
+      "path": "src/gar/nearby_moving.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 2,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "after": {
+        "docstrings": 4,
+        "fr_en_docstrings": 4,
+        "comments": 3
+      },
+      "sha256_before": "a8bdd4abf3752c28e4da64ec5688fba4c162ea89d10723f44e4b889e882e3d92",
+      "sha256_after": "3be4fcdd3c2e2b1477183cf7a97e6424aa5c60fbacc8596e9613fdb16d3e6309"
+    },
+    {
+      "path": "src/gar/registration.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 4,
+        "fr_en_docstrings": 0,
+        "comments": 4
+      },
+      "after": {
+        "docstrings": 4,
+        "fr_en_docstrings": 0,
+        "comments": 4
+      },
+      "sha256_before": "23828292730f324a4a06ba5b247187fd21aa1eeb01bd8e4dfda90c46d3d709da",
+      "sha256_after": "23828292730f324a4a06ba5b247187fd21aa1eeb01bd8e4dfda90c46d3d709da"
+    },
+    {
+      "path": "src/gar/registration_reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "after": {
+        "docstrings": 2,
+        "fr_en_docstrings": 2,
+        "comments": 7
+      },
+      "sha256_before": "d5ea24ac05546fb6b2115e368a05f594e5c8a52d72ec55a0b2c5ef87835036ad",
+      "sha256_after": "918f2a14020cf9e538200e3d56d22eb2aa364b6d9ee7ddbad05163c63395bbba"
+    },
+    {
+      "path": "src/gar/reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 5,
+        "fr_en_docstrings": 5,
+        "comments": 7
+      },
+      "sha256_before": "fb7d71149f57268f280fea86d90996d911468f117b540db20f55a05b0607686c",
+      "sha256_after": "217a468b61dd2672f188d616fe9193a2216355733c60b8a15cd9e754d94416cc"
+    },
+    {
+      "path": "src/gar/session_reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 0,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 4,
+        "fr_en_docstrings": 4,
+        "comments": 5
+      },
+      "sha256_before": "8b3621a2178404cc9580fc012d2db4e45fe58c6fcdbf5d36a7ee2da1a9d8f432",
+      "sha256_after": "488e1e2e50fce788ab5b6a282e3c3d5ff32b1a03101651320ba8cb12d32b121a"
+    },
+    {
+      "path": "src/gar/sessions.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 2,
+        "fr_en_docstrings": 0,
+        "comments": 6
+      },
+      "after": {
+        "docstrings": 7,
+        "fr_en_docstrings": 7,
+        "comments": 21
+      },
+      "sha256_before": "8fe4b6609f7d53119588b33d71141cda02ba2a4a40ca2187ab689e510e57a560",
+      "sha256_after": "d163d5885b3aca520f32d4bdf9c22bffeb87f128d375a225b393c62ad4de0c49"
+    },
+    {
+      "path": "src/gar/slow_moving.py",
+      "change_kind": "unchanged",
+      "before": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 4
+      },
+      "after": {
+        "docstrings": 3,
+        "fr_en_docstrings": 0,
+        "comments": 4
+      },
+      "sha256_before": "3882a2ded3a4faaa02f553520779c48a6301c3bef8e620ed49d2a01a15944846",
+      "sha256_after": "3882a2ded3a4faaa02f553520779c48a6301c3bef8e620ed49d2a01a15944846"
+    },
+    {
+      "path": "src/gar/time_evidence.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 2,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "after": {
+        "docstrings": 6,
+        "fr_en_docstrings": 6,
+        "comments": 33
+      },
+      "sha256_before": "740d82685e1be5e01baa1d3c17f02d09409d1da8105f460f834ac86928b3522a",
+      "sha256_after": "a2ae10045e90d6abf8765987fb9c6c7e61faaadd25cef3ae704a9fb898807f25"
+    },
+    {
+      "path": "src/gar/time_evidence_reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 3
+      },
+      "after": {
+        "docstrings": 3,
+        "fr_en_docstrings": 3,
+        "comments": 3
+      },
+      "sha256_before": "75b2fb9d8432ed0d7247ea72444904515380ed37f7b365d179f738ce65eb3ca3",
+      "sha256_after": "ec83d50af0cdaf9dc508092946d72f04db3677c81086c8bfc18a5ab0674a3574"
+    },
+    {
+      "path": "src/gar/timing.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 2,
+        "fr_en_docstrings": 0,
+        "comments": 7
+      },
+      "after": {
+        "docstrings": 5,
+        "fr_en_docstrings": 5,
+        "comments": 21
+      },
+      "sha256_before": "8453f61ce61ea2ecff2eafa107e9bb97a9d3c0bd9a33dc7c437dc499476fbf28",
+      "sha256_after": "eba190db498b38d15740fefabca40b108d6e4d46b1b16aab0a5e6644dd2287ff"
+    },
+    {
+      "path": "src/gar/timing_reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 0,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 3,
+        "fr_en_docstrings": 3,
+        "comments": 5
+      },
+      "sha256_before": "720c2e1c6d45c2c4bc79b99550777f56321c445b962e16f1fddd0f93da9a280c",
+      "sha256_after": "02f5bac1e434bbc62dd8866e28230fe12345e4a92eaaf3009b8e2e1be0bff33c"
+    },
+    {
+      "path": "src/gar/wcs_audit.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 1,
+        "fr_en_docstrings": 0,
+        "comments": 7
+      },
+      "after": {
+        "docstrings": 5,
+        "fr_en_docstrings": 5,
+        "comments": 27
+      },
+      "sha256_before": "21aa3cbaec28304df6f8d18a004cfc766820bb6f12715a0bd7ab89643fd187d8",
+      "sha256_after": "03fc20d1dc543d673bdad9972230ef823e21e92407db956f28e1499bd42daa4d"
+    },
+    {
+      "path": "src/gar/wcs_reports.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 0,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 3,
+        "fr_en_docstrings": 3,
+        "comments": 5
+      },
+      "sha256_before": "17acf93e6dfb83a91f02eed7cf9ed76640cfb3070ebb0e183c3106b4b02ec7f0",
+      "sha256_after": "7a1aeeaf1c3bf9ee5093a8f3aeea180cde708e68326e662526d5bf3f6ed8eaa2"
+    },
+    {
+      "path": "src/gar/workset.py",
+      "change_kind": "comments_only",
+      "before": {
+        "docstrings": 0,
+        "fr_en_docstrings": 0,
+        "comments": 5
+      },
+      "after": {
+        "docstrings": 6,
+        "fr_en_docstrings": 6,
+        "comments": 13
+      },
+      "sha256_before": "b3511915c8e2867a5152f583bd65e313873594700628ab36317b0f80d73aa450",
+      "sha256_after": "26800eeff73003da2272e4d680b7b7b7af0ede9f01c26f22a6c9685aa67592d2"
+    }
+  ],
+  "annotations": [
+    {
+      "path": "docs/code-bilingue/registration.py",
+      "counts": {
+        "docstrings": 10,
+        "fr_en_docstrings": 10,
+        "comments": 8
+      }
+    },
+    {
+      "path": "docs/code-bilingue/moving.py",
+      "counts": {
+        "docstrings": 9,
+        "fr_en_docstrings": 9,
+        "comments": 14
+      }
+    },
+    {
+      "path": "docs/code-bilingue/moving_reports.py",
+      "counts": {
+        "docstrings": 3,
+        "fr_en_docstrings": 3,
+        "comments": 6
+      }
+    },
+    {
+      "path": "docs/code-bilingue/slow_moving.py",
+      "counts": {
+        "docstrings": 5,
+        "fr_en_docstrings": 5,
+        "comments": 16
+      }
+    }
+  ],
+  "proof_schema_version": "1.0",
+  "license": "GPL-3.0-or-later",
+  "copyright": "2026 Steve Prud'Homme",
+  "source_baseline_commit": "4c862909c0039800ff6454058a4f31ad101ffa7b",
+  "target_version": "0.17.0-alpha.2",
+  "limitations": {
+    "fr": "Comparaison structurelle et empreintes ; aucune validation scientifique indépendante. Le registre et la version sont des changements déclarés distincts.",
+    "en": "Structural and hash comparison; no independent scientific validation. Registry and version are separate declared changes."
+  }
+}
