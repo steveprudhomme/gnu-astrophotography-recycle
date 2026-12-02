@@ -1,5 +1,7 @@
 # Protocole pilote et critères de validation
 
+[English version](en/VALIDATION-PILOTE.md).
+
 ## Premier pilote de mobiles sur huit copies locales
 
 Le [lot 16](PILOTE-MOBILES-SEESTAR.md), plan `8f5a64b` publié avant code, a exécuté le recalage puis la recherche sur les huit poses préparées au lot 15. Sept modèles acceptés avec 64 à 77 contrôles, neuf cellules et quatre quadrants ; P95 de contrôle entre environ 0,69 et 1,09 pixel natif. Recherche achevée avec zéro candidat, GIF réel privé avant/après, copies intactes et aucun nouvel accès USB/réseau. Ce n'est pas une validation de sensibilité, de taux de fausses alertes, d'heure ou de mesure scientifique.

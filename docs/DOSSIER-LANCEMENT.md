@@ -1,5 +1,7 @@
 # Dossier de lancement — GNU Astrophotography Recycle
 
+[English version](en/DOSSIER-LANCEMENT.md).
+
 Version de cadrage du 15 novembre 2026, actualisée pour l’Alpha 0.10 le 17 novembre. Les deux prompts fournis servent de cahier des charges ; leurs formulations techniques sont examinées comme des propositions à vérifier. Une inspection privée des en-têtes a guidé l’inventaire ; les contrôles stellaires, la préparation temporelle et le prototype de mobiles fictifs livrés ensuite sont décrits ci-dessous, avec leurs limites. Les références sont rassemblées dans [SOURCES.md](SOURCES.md).
 
 ## 1. Identité du projet et modèle de README

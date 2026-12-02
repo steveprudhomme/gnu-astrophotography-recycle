@@ -140,3 +140,19 @@ Les bilans anciens restent liés à leurs versions ; une traduction ne les relan
 | Fiche de revue temporelle | [Fiche de revue temporelle](../examples/timing-campaign/review.blank.md) | [Timing review sheet](../examples/timing-campaign/review.blank.en.md) |
 
 Les [copies de code expliquées](code-bilingue/README.md) accompagnent plusieurs ateliers. Le [chapitre 62](TUTORIEL.md#62-lire-un-essai-de-détection-et-vérifier-ses-limites) montre comment lire un résultat sans le surinterpréter.
+
+## 8. Lire les synthèses et préparer une contribution
+
+Les six dernières paires de chemins sont reliées ci-dessous. Les synthèses gardent leur date et leurs limites.
+Les modèles préparent un message ; aucune case ne vaut validation scientifique.
+
+| Besoin | Français | English |
+|---|---|---|
+| Sources et statut des affirmations | [Sources et statut des affirmations](../docs/SOURCES.md) | [Sources and claim status](../docs/en/SOURCES.md) |
+| Dossier de lancement historique | [Dossier de lancement historique](../docs/DOSSIER-LANCEMENT.md) | [Historical launch dossier](../docs/en/DOSSIER-LANCEMENT.md) |
+| Protocole et bilans des pilotes | [Protocole et bilans des pilotes](../docs/VALIDATION-PILOTE.md) | [Pilot protocol and reports](../docs/en/VALIDATION-PILOTE.md) |
+| Signalement de problème | [Signalement de problème](../.github/ISSUE_TEMPLATE/bug.md) | [Problem report](../.github/ISSUE_TEMPLATE/bug.en.md) |
+| Proposition d’objectif | [Proposition d’objectif](../.github/ISSUE_TEMPLATE/proposition.md) | [Objective proposal](../.github/ISSUE_TEMPLATE/proposition.en.md) |
+| Proposition de changements | [Proposition de changements](../.github/pull_request_template.md) | [Change proposal](../.github/pull_request_template.en.md) |
+
+Le [chapitre 63](TUTORIEL.md#63-lire-les-synthèses-et-choisir-un-modèle-de-contribution) explique le choix de langue, le texte de PR à copier et un exercice sans envoi de ticket.

@@ -6,6 +6,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
+Complément BI-02 F : les trois synthèses restantes et les trois modèles GitHub ont leur miroir anglais. Métadonnées des choix de ticket traduites, champs et clauses conservés, compagnon de PR anglais manuel. Chapitre 63 illustré, navigation et instantané daté après E ; les 36 copies de code et tous les Python restent intacts. Le chantier des autres supports continue, version inchangée.
+
 Complément BI-02 E : 27 miroirs de guides de méthode, données et droits, huit autres copies de lecture FR/EN et index à 36 paires. Chapitre 62 illustré par une figure fictive historique et un schéma conservés ; navigation et instantané daté après D ajoutés. Critères, valeurs, résultats et droits historiques conservés ; aucune recette ou archive relancée. Les autres supports restent au programme, version inchangée.
 
 Complément BI-02 D : quatorze guides de règles traduits en anglais, huit ateliers fictifs relus dans des copies commentées FR/EN, index à 28 paires et chapitre 61 illustré. Commandes, valeurs, critères, originaux et anciennes copies conservés. Les contrôles lisent le code sans exécuter les copies ; aucun calcul astronomique relancé. Version inchangée.

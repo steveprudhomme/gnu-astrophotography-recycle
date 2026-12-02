@@ -3112,3 +3112,62 @@ If it fails, keep the message and check the commit. Do not replace a hash to con
 Guides and comments remain work in progress. Translation certifies neither child comprehension nor instrumental qualification.
 
 **Chapter 62 verification.** From clean commit `f9a1af2`, the exact block gives 36 tests passed in 0.50 s. All 35 document pairs, 1697 links/anchors, 189 earlier Python files and 128 media are checked. Prepared dependencies reused; no fresh installation qualified. All 58 blocks in the 27 mirrors are compared without running their recipes or recalculating the historical figure.
+
+## 63. Read the syntheses and choose a contribution template
+
+**What you will learn.** Find the remaining synthesis mirrors and choose the language of a message prepared for GitHub.
+An **issue** is a tracking message describing a problem or objective.
+A **PR** proposes changes for review before integration into the project.
+A **template** provides sections to fill in. Its presence approves no scientific result.
+
+![Bilingual choice diagram: open the French or English page, then follow the same rules and commands](../images/schema-choix-langue.svg)
+
+**Read without the image.** Two paths lead to the same information. A language link lets you move between them.
+This existing diagram is an explanatory drawing; it is not a screenshot of GitHub forms.
+
+| Need | Français | English |
+|---|---|---|
+| Find a source and its status | [Sources](../SOURCES.md) | [Sources](SOURCES.md) |
+| Read historical planning | [Dossier de lancement](../DOSSIER-LANCEMENT.md) | [Launch dossier](DOSSIER-LANCEMENT.md) |
+| Understand criteria and dated trials | [Validation pilote](../VALIDATION-PILOTE.md) | [Pilot validation](VALIDATION-PILOTE.md) |
+| Prepare a report | [Modèle de problème](../../.github/ISSUE_TEMPLATE/bug.md) | [Problem template](../../.github/ISSUE_TEMPLATE/bug.en.md) |
+| Prepare an objective | [Modèle de proposition](../../.github/ISSUE_TEMPLATE/proposition.md) | [Proposal template](../../.github/ISSUE_TEMPLATE/proposition.en.md) |
+| Prepare a contribution | [Modèle de PR](../../.github/pull_request_template.md) | [PR companion](../../.github/pull_request_template.en.md) |
+
+1. Open the launch dossier. Read its date before earlier versions and proposed milestones.
+2. Open its English mirror. Find the same dated result and limitation.
+3. Read both problem templates as files, without submitting an issue for this exercise.
+4. Find “expected result” and “observed result”. These describe different things.
+5. For a future contribution, open the English PR companion and copy its sections if you want to write in English.
+6. Fill fields with a synthetic example and checks actually performed. Keep every unknown explicit.
+
+**Expected result.** You know where to read the three syntheses and prepare three contribution types in either language.
+The names of the two English issue templates distinguish them in GitHub’s chooser after merge into the default branch.
+This project keeps the French PR template as default; the English companion is text to copy manually.
+These placement and selection rules are described in [official GitHub documentation](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates).
+The [official PR-template guide](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) also describes other selection mechanisms; this exercise does not implement them.
+
+The following check preserves explained code copies without importing them. From the main folder after preparing the tools:
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Expected result.** All 36 pairs pass. This check creates no issue and executes no astronomical recipe.
+If it fails, keep the message and check the commit used, without replacing hashes.
+If a language link is missing, check your copy’s version. Template links target public branch `main`; they will be available after merge.
+Review boxes are checked only after the stated check. They certify neither discovery nor instrumental accuracy.
+
+The earlier “outputs outside the repository” instruction belongs to historical planning. Some current commands, such as `gar register`, require output beneath `local/` within the project copy, excluded from Git-tracked files. Follow the [command contract](CONTRAT-RECALAGE.md); do not move archives or change guards to satisfy an earlier sentence.
+
+**Short check.** May you write “tested” for a command that was only translated? Answer: no; you must have run it and preserved its result.
+Attach no secret or personal archive. Authorised public datasets keep their scope; their licence does not publish other observations.
+The [bilingual status](BILINGUISME.md) separates translated paths from interface, scripts, manuscript and graphic labels still to examine.
+
+Operating references consulted on 2 December 2026, without an issue-submission trial:
+
+- GitHub. (n.d.). *About issue and pull request templates*. Retrieved 2 December 2026, from the [official template guide](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates).
+- GitHub. (n.d.). *Creating a pull request template for your repository*. Retrieved 2 December 2026, from the [official creation guide](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository).
+
+**Chapter 63 verification.** From clean commit `aabe06b`, the exact block gives 36 tests passed in 0.48 s. All 13 document pairs, 1519 links/anchors, 197 Python files and 128 media are checked. Templates have four distinct choice names, with fields and checkboxes preserved. The inventory finds 76 Markdown sources with mirror paths; this certifies no wholly bilingual software. Prepared dependencies reused; no fresh installation qualified, astronomical recipe or issue-submission interface tested.

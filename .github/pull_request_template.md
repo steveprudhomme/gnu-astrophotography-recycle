@@ -1,3 +1,5 @@
+[English version](https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/.github/pull_request_template.en.md).
+
 ## Objectif et résultat
 
 Issue liée :

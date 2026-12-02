@@ -3108,3 +3108,62 @@ S’il échoue, conserver le message et vérifier le commit. Ne pas remplacer un
 Les guides et commentaires restent un travail en cours. Aucune compréhension enfant ou qualification instrumentale n’est certifiée par leur traduction.
 
 **Vérification du chapitre 62.** Depuis le commit propre `f9a1af2`, le bloc exact rend 36 tests réussis en 0,50 s. Les 35 paires documentaires, 1697 liens/ancres, 189 Python antérieurs et 128 médias sont contrôlés. Dépendances préparées réutilisées ; aucune installation vierge qualifiée. Les 58 blocs des 27 miroirs sont comparés, sans exécuter leurs recettes ou recalculer la figure historique.
+
+## 63. Lire les synthèses et choisir un modèle de contribution
+
+**Ce que vous allez apprendre.** Trouver les derniers miroirs de synthèse et choisir la langue d’un message préparé pour GitHub.
+Un **ticket** est un message de suivi pour décrire un problème ou un objectif.
+Une **PR** propose des changements à relire avant leur intégration au projet.
+Un **modèle** fournit des rubriques à remplir. Sa présence n’approuve aucun résultat scientifique.
+
+![Schéma bilingue de choix : ouvrir la page française ou anglaise, puis suivre les mêmes règles et commandes](images/schema-choix-langue.svg)
+
+**Lire sans image.** Deux chemins mènent aux mêmes informations. Le lien de langue permet de passer de l’un à l’autre.
+Ce schéma existant est un dessin explicatif ; il ne montre pas une capture des formulaires GitHub.
+
+| Besoin | Français | English |
+|---|---|---|
+| Retrouver une source et son statut | [Sources](SOURCES.md) | [Sources](en/SOURCES.md) |
+| Lire le cadrage historique | [Dossier de lancement](DOSSIER-LANCEMENT.md) | [Launch dossier](en/DOSSIER-LANCEMENT.md) |
+| Comprendre les critères et essais datés | [Validation pilote](VALIDATION-PILOTE.md) | [Pilot validation](en/VALIDATION-PILOTE.md) |
+| Préparer un signalement | [Modèle de problème](../.github/ISSUE_TEMPLATE/bug.md) | [Problem template](../.github/ISSUE_TEMPLATE/bug.en.md) |
+| Préparer un objectif | [Modèle de proposition](../.github/ISSUE_TEMPLATE/proposition.md) | [Proposal template](../.github/ISSUE_TEMPLATE/proposition.en.md) |
+| Préparer une contribution | [Modèle de PR](../.github/pull_request_template.md) | [PR companion](../.github/pull_request_template.en.md) |
+
+1. Ouvrir le dossier de lancement. Lire sa date avant ses versions et futurs jalons anciens.
+2. Ouvrir son miroir anglais. Retrouver le même résultat daté et la même limite.
+3. Lire les deux modèles de problème comme des fichiers, sans envoyer de ticket pour cet exercice.
+4. Repérer les rubriques « résultat attendu » et « résultat observé ». Ce sont deux informations différentes.
+5. Pour une contribution future, ouvrir le compagnon anglais de PR et copier ses rubriques si vous voulez écrire en anglais.
+6. Compléter les champs avec un exemple fictif et les vérifications réellement faites. Garder toute inconnue explicite.
+
+**Résultat attendu.** Vous savez où lire les trois synthèses et où préparer les trois types de contribution dans chaque langue.
+Les noms anglais des deux modèles de ticket les distinguent dans le choix proposé par GitHub après fusion dans la branche par défaut.
+Le modèle de PR français reste le modèle par défaut de ce projet ; le compagnon anglais est un texte à copier manuellement.
+Ces règles d’emplacement et de sélection sont décrites par les [documents officiels GitHub](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates).
+Le [guide officiel des modèles de PR](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) décrit aussi d’autres mécanismes de sélection ; cet exercice ne les met pas en place.
+
+Le contrôle suivant conserve les copies de code expliquées sans les importer. Depuis le dossier principal après préparation des outils :
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Résultat attendu.** Les 36 paires passent. Ce contrôle ne crée aucun ticket et n’exécute aucune recette astronomique.
+En cas d’échec, garder le message et vérifier le commit utilisé, sans remplacer les empreintes.
+Si le lien de langue manque, vérifier la version de votre copie. Les liens des modèles visent la branche publique `main` ; ils seront disponibles après leur fusion.
+Les cases de revue ne se cochent qu’après la vérification annoncée. Elles ne certifient ni découverte ni précision de l’instrument.
+
+L’ancienne consigne « sorties hors du dépôt » appartient au cadrage historique. Certaines commandes actuelles, comme `gar register`, exigent une sortie sous `local/` dans la copie du projet, exclue des fichiers suivis par Git. Suivre le [contrat de la commande](CONTRAT-RECALAGE.md) ; ne pas déplacer les archives ou modifier les gardes pour satisfaire une ancienne phrase.
+
+**Petite vérification.** Peut-on écrire « testé » pour une commande seulement traduite ? Réponse : non ; il faut l’avoir exécutée et conservé son résultat.
+Ne pas joindre de secret ou d’archive personnelle. Les jeux publics autorisés gardent leur périmètre ; leur licence ne publie pas les autres observations.
+Le [suivi du bilinguisme](BILINGUISME.md) sépare chemins traduits, interface, scripts, manuscrit et inscriptions graphiques encore à examiner.
+
+Références de fonctionnement consultées le 2 décembre 2026, sans essai d’envoi de ticket :
+
+- GitHub. (s. d.). *About issue and pull request templates*. Consulté le 2 décembre 2026, à l’adresse du [guide officiel des modèles](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates).
+- GitHub. (s. d.). *Creating a pull request template for your repository*. Consulté le 2 décembre 2026, à l’adresse du [guide officiel de création](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository).
+
+**Vérification du chapitre 63.** Depuis le commit propre `aabe06b`, le bloc exact rend 36 tests réussis en 0,48 s. Les 13 paires documentaires, 1519 liens/ancres, 197 Python et 128 médias sont contrôlés. Les modèles ont quatre noms de choix distincts, avec champs et cases conservés. Le relevé constate 76 sources Markdown avec chemin miroir ; cela ne certifie pas tout le logiciel bilingue. Dépendances préparées réutilisées ; aucune installation vierge qualifiée, recette astronomique ou interface d’envoi de ticket testée.

@@ -140,3 +140,19 @@ Earlier reports stay tied to their versions; translation does not rerun them.
 | Timing review sheet | [Fiche de revue temporelle](../../examples/timing-campaign/review.blank.md) | [Timing review sheet](../../examples/timing-campaign/review.blank.en.md) |
 
 The [explained code copies](code-bilingue/README.md) accompany several workshops. [Chapter 62](TUTORIEL.md#62-read-a-detection-trial-and-check-its-limits) shows how to read a result without overstating it.
+
+## 8. Read syntheses and prepare a contribution
+
+The final six path pairs are linked below. Syntheses retain their dates and limits.
+Templates prepare a message; no checkbox amounts to scientific validation.
+
+| Need | Français | English |
+|---|---|---|
+| Sources and claim status | [Sources et statut des affirmations](../../docs/SOURCES.md) | [Sources and claim status](../../docs/en/SOURCES.md) |
+| Historical launch dossier | [Dossier de lancement historique](../../docs/DOSSIER-LANCEMENT.md) | [Historical launch dossier](../../docs/en/DOSSIER-LANCEMENT.md) |
+| Pilot protocol and reports | [Protocole et bilans des pilotes](../../docs/VALIDATION-PILOTE.md) | [Pilot protocol and reports](../../docs/en/VALIDATION-PILOTE.md) |
+| Problem report | [Signalement de problème](../../.github/ISSUE_TEMPLATE/bug.md) | [Problem report](../../.github/ISSUE_TEMPLATE/bug.en.md) |
+| Objective proposal | [Proposition d’objectif](../../.github/ISSUE_TEMPLATE/proposition.md) | [Objective proposal](../../.github/ISSUE_TEMPLATE/proposition.en.md) |
+| Change proposal | [Proposition de changements](../../.github/pull_request_template.md) | [Change proposal](../../.github/pull_request_template.en.md) |
+
+[Chapter 63](TUTORIEL.md#63-read-the-syntheses-and-choose-a-contribution-template) explains language choice, PR text to copy and an exercise without submitting an issue.
