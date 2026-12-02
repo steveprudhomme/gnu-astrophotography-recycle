@@ -3110,3 +3110,5 @@ If it fails, keep the message and check the commit. Do not replace a hash to con
 
 **Short check.** Does recovering 5/5 objects guarantee no false candidate? Answer: no; read both columns.
 Guides and comments remain work in progress. Translation certifies neither child comprehension nor instrumental qualification.
+
+**Chapter 62 verification.** From clean commit `f9a1af2`, the exact block gives 36 tests passed in 0.50 s. All 35 document pairs, 1697 links/anchors, 189 earlier Python files and 128 media are checked. Prepared dependencies reused; no fresh installation qualified. All 58 blocks in the 27 mirrors are compared without running their recipes or recalculating the historical figure.

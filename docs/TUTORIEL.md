@@ -3106,3 +3106,5 @@ S’il échoue, conserver le message et vérifier le commit. Ne pas remplacer un
 
 **Petite vérification.** Retrouver 5/5 objets suffit-il pour ne proposer aucun faux candidat ? Réponse : non ; lire les deux colonnes.
 Les guides et commentaires restent un travail en cours. Aucune compréhension enfant ou qualification instrumentale n’est certifiée par leur traduction.
+
+**Vérification du chapitre 62.** Depuis le commit propre `f9a1af2`, le bloc exact rend 36 tests réussis en 0,50 s. Les 35 paires documentaires, 1697 liens/ancres, 189 Python antérieurs et 128 médias sont contrôlés. Dépendances préparées réutilisées ; aucune installation vierge qualifiée. Les 58 blocs des 27 miroirs sont comparés, sans exécuter leurs recettes ou recalculer la figure historique.
