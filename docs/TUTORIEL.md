@@ -2641,3 +2641,7 @@ A contradiction remains visible. One refused model can block a whole window even
 A window is a group of frames, not necessarily a complete session.
 The diagram is explanatory and the exercise is fictional. No new candidate, moving-object sensitivity or physical cause is established.
 Choose a new output name when a folder already exists. Keep earlier results.
+
+**Vérification du chapitre 53.** Depuis `13260e5`, 109 tests fictifs passent. Les quatre blocs exacts FR/EN créent l’exemple annoncé et donnent le code0. Les sources exécutées de l’application restent inchangées. Les dépendances étaient déjà préparées localement ; leur téléchargement n’est pas rejoué.
+
+**Chapter 53 verification.** At clean commit `13260e5`, 109 synthetic tests pass. The four exact FR/EN blocks create the stated example and return exit0. Application runtime sources remain unchanged. Dependencies were already prepared locally; their download is not repeated.

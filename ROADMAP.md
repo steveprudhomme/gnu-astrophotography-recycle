@@ -112,14 +112,36 @@ Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts, tests
 But : expliquer quels contrôles gelés refusent les modèles déjà conservés par T1-P, sans chercher un autre modèle ou candidat.
 Les preuves du rejeu T1-P sont les seules entrées réelles ; les rapports diagnostiques réels restent privés.
 
-- [ ] **RD1-01 — Préserver et borner.** Coordinateur : empreintes des rapports survey et résultats de fenêtres T1-P ; lecture des seuls chemins explicitement liés sous `local/`. Aucune lecture FITS, copie USB, nouvelle mesure, ajustement, injection ou requête astronomique. Conserver les sources et résultats historiques intacts.
-- [ ] **RD1-02 — Expliquer les portes.** Agent moteur : nouveau `examples/diagnose_archive_registration.py`. Lecture des seuls rapports JSON, contrôles de forme et cohérence, critères figés identifiés par source/valeurs. Détailler chaque modèle, référence séparée, ajustement/contrôle et portes numériques : satisfaites, échouées ou inconnues. Distinguer résultat scientifique insuffisant, preuve absente et incohérence logicielle ; ne pas inventer de cause physique. Comparer décision restituée et booléens stockés sans les corriger. Pas de chargement pixels ou appel des solveurs/détecteurs. Commentaires/docstrings utiles FR/EN, avis GPL et titulaire.
-- [ ] **RD1-03 — Vérifier indépendamment en interne.** Agent vérification : nouveau `tests/test_archive_registration_diagnostic.py`, jeux entièrement fictifs. Frontières des six critères, valeurs absentes/non finies, référence, booléens contradictoires et entrée corrompue ; aucun appel scientifique ou entrée réelle dans les tests. Relire le helper et la portée ; ne pas modifier d’autre fichier. Cette revue interne ne vaut pas qualification scientifique.
-- [ ] **RD1-04 — Enseigner avec des exemples inventés.** Agent pédagogie : `docs/DIAGNOSTIC-RECALAGE-ARCHIVES.md`, miroir anglais et `docs/images/schema-portes-recalage.svg`. Définir étoile de contrôle, cellule, quadrant, résidu et refus dès 10 ans ; petit rapport fictif reproductible sans FITS, commandes exactes, résultats/erreurs, description sans image. Aucune valeur d’observation nouvelle publiée.
-- [ ] **RD1-05 — Exécuter et contrôler.** Coordinateur : contrat des entrées finalisé avant exécution, lecture locale des rapports T1-P conservés, nouveau bilan privé et empreintes avant/après. Expliquer la couverture par fenêtre, garder causes inconnues et contradictions. Vérifier tests ciblés, absence de modification applicative et exercice fictif depuis commit propre. Chapitre 53 du tutoriel, MD, README FR/EN, CHANGELOG et ROADMAP concernés. Pas de grande fouille ni de prétention de récupération naturelle.
+- [x] **RD1-01 — Préserver et borner.** Coordinateur : empreintes des rapports survey et résultats de fenêtres T1-P ; lecture des seuls chemins explicitement liés sous `local/`. Aucune lecture FITS, copie USB, nouvelle mesure, ajustement, injection ou requête astronomique. Conserver les sources et résultats historiques intacts.
+- [x] **RD1-02 — Expliquer les portes.** Agent moteur : nouveau `examples/diagnose_archive_registration.py`. Lecture des seuls rapports JSON, contrôles de forme et cohérence, critères figés identifiés par source/valeurs. Détailler chaque modèle, référence séparée, ajustement/contrôle et portes numériques : satisfaites, échouées ou inconnues. Distinguer résultat scientifique insuffisant, preuve absente et incohérence logicielle ; ne pas inventer de cause physique. Comparer décision restituée et booléens stockés sans les corriger. Pas de chargement pixels ou appel des solveurs/détecteurs. Commentaires/docstrings utiles FR/EN, avis GPL et titulaire.
+- [x] **RD1-03 — Vérifier indépendamment en interne.** Agent vérification : nouveau `tests/test_archive_registration_diagnostic.py`, jeux entièrement fictifs. Frontières des six critères, valeurs absentes/non finies, référence, booléens contradictoires et entrée corrompue ; aucun appel scientifique ou entrée réelle dans les tests. Relire le helper et la portée ; ne pas modifier d’autre fichier. Cette revue interne ne vaut pas qualification scientifique.
+- [x] **RD1-04 — Enseigner avec des exemples inventés.** Agent pédagogie : `docs/DIAGNOSTIC-RECALAGE-ARCHIVES.md`, miroir anglais et `docs/images/schema-portes-recalage.svg`. Définir étoile de contrôle, cellule, quadrant, résidu et refus dès 10 ans ; petit rapport fictif reproductible sans FITS, commandes exactes, résultats/erreurs, description sans image. Aucune valeur d’observation nouvelle publiée.
+- [x] **RD1-05 — Exécuter et contrôler.** Coordinateur : contrat des entrées finalisé avant exécution, lecture locale des rapports T1-P conservés, nouveau bilan privé et empreintes avant/après. Expliquer la couverture par fenêtre, garder causes inconnues et contradictions. Vérifier tests ciblés, absence de modification applicative et exercice fictif depuis commit propre. Chapitre 53 du tutoriel, MD, README FR/EN, CHANGELOG et ROADMAP concernés. Pas de grande fouille ni de prétention de récupération naturelle.
 - [ ] **RD1-06 — Publier le diagnostic de méthode.** Plan/étapes committés et publiés, revue et PR, intégration puis contrôle distant/local. Résultats réels détaillés privés ; seule méthode et illustrations fictives publiques. Version applicative `0.17.0-alpha.2` conservée : recette expérimentale sans modification de la surface `gar`, des moteurs ou seuils. Aucun tag/release. R29-D2 reste séparé ; vérifier le quota au point sûr.
 
 Critère de fin : chaque modèle conservé reçoit des portes explicites ou une raison d’impossibilité, sans modifier son verdict ; une divergence reste visible. Reproduction fictive propre et anciens rapports préservés.
+
+### Bilan R29-D1 — portes numériques expliquées, causes physiques ouvertes
+
+Plan préalable publié `1517308`. Recette et reproduction au commit propre `13260e5`.
+Le diagnostic lit seulement le survey et les JSON de fenêtres explicitement liés. Il restitue six portes, références, inconnues, valeurs mal formées et contradictions sans modifier les verdicts.
+Les empreintes historiques de registration et du processeur sont rapprochées des sources relues ; absence ou divergence reste visible.
+La référence doit être cohérente avec sa place dans la fenêtre. Elle ne vaut pas six contrôles mesurés.
+
+**109 tests fictifs réussis depuis la copie propre en 4,99 s**, dont 91 nouveaux cas du diagnostic, 14 du processeur existant et quatre copies de lecture bilingues.
+Frontières, unités, absences/non-finis, doublons JSON, contradictions, fenêtres distinctes, confinement avant ouverture, sources historiques et sentinelles sans FITS/solveur/réseau vérifiés.
+Les premières erreurs de montage du répertoire temporaire Windows sont conservées ; les nouveaux dossiers autorisés permettent la vérification complète.
+Aucune source applicative, valeur de seuil, ancienne recette ou version modifiée ; `0.17.0-alpha.2` conservée.
+
+Les quatre blocs PowerShell FR/EN identiques du guide sont exécutés depuis la copie propre, avec un nouvel interpréteur et les dépendances locales déjà préparées.
+L’exemple inventé donne code 0, référence séparée, refus pour cinq cellules et passage strict pour six. Le zéro indique une relecture complète, sans transformer le refus en réussite.
+Les 16 cibles de liens des guides sont présentes. Schéma fictif rendu et inspecté, textes de remplacement/descriptions intégrés ; aucune capture fabriquée ou validation enfant annoncée.
+
+Le diagnostic réel reste privé. Sa reproduction depuis la copie propre est identique octet par octet et concorde avec la relecture séparée des portes.
+Les anciens rapports et sources surveillés restent identiques ; aucune tentative de lecture FITS/support ou connexion n’est signalée par les gardes Python additionnelles.
+Les refus numériques expliquent la couverture partielle du pilote ; ni cause physique unique ni absence d’objet n’est établie. Aucun candidat nouveau ou récupération naturelle.
+Le chapitre 53 et les guides exposent seulement la méthode et des exemples inventés. Les nombres, identifiants et détails réels restent locaux.
+La revue, la PR et la vérification distante/locale terminent RD1-06. R29-D2 reste la prochaine correction de restitution séparée.
 
 ### Bilan T1-P — essai limité, couverture partielle
 
@@ -146,7 +168,7 @@ Le schéma est inspecté, les liens contrôlés et les sources applicatives rest
 Version `0.17.0-alpha.1` conservée ; aucune modification de seuil ou code applicatif, aucun tag ou release.
 
 **Suite.** T1 n'est pas terminé : ni séance source complète couverte, ni déplacement naturel récupéré et validé.
-- [ ] **R29-D1 — Expliquer les refus de recalage.** Préparer un diagnostic limité sur les copies et preuves existantes, avec les critères figés ; distinguer défaut logiciel, manque de contrôles et données insuffisantes. Publier un plan avant ce travail.
+- [x] **R29-D1 — Expliquer les refus de recalage.** Préparer un diagnostic limité sur les copies et preuves existantes, avec les critères figés ; distinguer défaut logiciel, manque de contrôles et données insuffisantes. Publier un plan avant ce travail.
 - [ ] **R29-D2 — Clarifier les profils désactivés.** Préparer un correctif de restitution distinct pour ne pas présenter un profil non demandé comme une recherche essayée. Préserver les anciens rapports ; aucun changement de calcul implicite.
 Les inventaires BI-01 et RC-BI-01 peuvent avancer sans nouvelle analyse réelle, pour organiser traduction et revue du code demandées par le mainteneur.
 
