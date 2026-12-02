@@ -363,6 +363,8 @@ Les calculs, profils, seuils, modèles, recettes et résultats historiques reste
 
 **Complément après vérification, publié avant adaptation.** La suite complète conserve son échec initial : 810 tests passent, 60 échouent et 205 montages échouent. Les recettes historiques vérifient les octets de `registration.py`, `moving.py`, `moving_reports.py` et `slow_moving.py`, pas seulement leurs instructions. Leurs empreintes ne seront pas remplacées pour faire passer les tests. Conserver les versions commentées dans `docs/code-bilingue/`, avec guide de lecture FR/EN et empreintes de correspondance ; restaurer exactement les quatre sources exécutées depuis la sauvegarde. Les copies expliquées ne sont pas importées par l'application. Vérifier AST des copies et octets des originaux, puis rejouer la suite. Le coordinateur conserve les preuves du premier essai et les anciens résultats. Cette exception documente des moteurs gelés ; elle ne prétend pas que tous les fichiers exécutés portent des commentaires bilingues.
 
+Le coordinateur ajoutera `tests/test_bilingual_annotations.py` avant la livraison : contrôler les empreintes et l'égalité des instructions des quatre copies, sans les importer. Les sources Python de lecture suivent aussi les fins de ligne LF du dépôt. Ce contrôle empêche une copie pédagogique de dériver des moteurs gelés.
+
 ### Plan BI-01 / RC-BI-01 — inventorier avant de traduire et commenter
 
 Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts et fichiers d'inventaire.
