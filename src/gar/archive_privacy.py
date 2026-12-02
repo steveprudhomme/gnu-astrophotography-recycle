@@ -38,8 +38,17 @@ def private_root(requested, default):
     registry = default/'private-workspaces.json'
     if not registry.is_file() or not no_links(registry):
         raise ValueError('Racine privée supplémentaire non autorisée dans local/private-workspaces.json.')
-    roots = json.loads(registry.read_text(encoding='utf-8')).get('private_workspace_roots', [])
-    approved = [Path(p).resolve() for p in roots if isinstance(p, str)]
+    # FR : Vérifier la forme complète avant d'accepter une seule entrée.
+    # EN: Validate the whole structure before accepting any individual entry.
+    document = json.loads(registry.read_text(encoding='utf-8-sig'))
+    if not isinstance(document, dict):
+        raise ValueError('Le registre privé doit être un objet JSON.')
+    roots = document.get('private_workspace_roots', [])
+    if (not isinstance(roots, list) or any(not isinstance(p, str) or not p.strip() or '\0' in p for p in roots)):
+        raise ValueError('Le registre privé doit contenir une liste de chemins non vides.')
+    # FR : Garder la résolution relative existante ; aucun registre n'est réécrit.
+    # EN: Preserve existing relative-path resolution; never rewrite the registry.
+    approved = [Path(p).resolve() for p in roots]
     # FR : Hors local/, exiger le nom exact ; refuser la racine d'un disque
     # ou un parent englobant local/, qui autoriserait une zone trop vaste.
     # EN: Outside local/, require an exact entry; reject a drive root or an

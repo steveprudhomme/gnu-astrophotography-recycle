@@ -2,6 +2,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.2 — registre contrôlé et explications FR/EN
+
+- RC-F1 : le registre privé doit contenir un objet JSON et une liste de chemins non vides. Les erreurs de type sont signalées proprement par la CLI. UTF-8 avec ou sans BOM est accepté. Les destinations et la résolution relative existantes sont conservées ; aucun registre utilisateur n'est réécrit.
+- Seize tests ciblés échouent avant correction ; 36 tests du registre et des commandes passent après correction. Le lot de commentaires bilingues et ses vérifications sont préparés dans le plan RC-BI-02.
+- Nouvelle préversion de la cible `0.17.0`, sans nouveau moteur, seuil, tag ou release. Version et empreintes changent : conserver le code des anciens essais et leurs rapports pour une reprise identique.
+
 ## 0.17.0-alpha.1 — intégration expérimentale C5, 2 décembre 2026
 
 Complément BI-01 / RC-BI-01 : inventaire statique des supports publics suivis par Git, trois revues ciblées et glossaire FR/EN. Guide et tutoriel illustrés ; présence de miroir et marqueurs linguistiques distincts d'une équivalence vérifiée. Aucune source applicative, donnée scientifique, version ou ancien rapport modifié. Traductions et commentaires futurs restent organisés par lots. Reproduction depuis `e7de058` : 21 tests fictifs, inventaires identiques et commandes du guide exécutées avec un Python neuf. Le relevé recense 404 supports ; il ne certifie pas les langues.
