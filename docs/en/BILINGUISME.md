@@ -5,7 +5,7 @@
 **Goal.** Make the project readable and reproducible in both languages.
 This guide organises the work. It does not claim the entire project is already bilingual or fully reviewed.
 The [writing guide](../REDACTION-ACCESSIBLE.md) applies to both versions, preserving the same results and limitations.
-The educational aim from age ten remains separate from certification or testing with children.
+The educational aim from age 10 remains separate from certification or testing with children.
 
 ## 1. See what exists
 
@@ -172,7 +172,7 @@ Command blocks remain identical, including French comments inside them. The surr
 The second code-reading batch adds eight recipe copies under `docs/code-bilingue/examples/`.
 The [correspondence table](code-bilingue/README.md) lists their preserved originals and roles.
 French and English explanations cover provenance, units, checks, refusals and scientific limits.
-The sources used by the application, recipes and tests remain intact. The index now checks twelve pairs, including the earlier four engines.
+The sources used by the application, recipes and tests remain intact. At the end of that earlier batch, the index checked twelve pairs, including the four earlier engines.
 This does not complete review of all examples or tests. The application stays at `0.17.0-alpha.3`.
 A separate possible orbital-sample issue is queued in ROADMAP; no historical calculation or result is changed by these explanations.
 
@@ -181,6 +181,22 @@ A separate possible orbital-sample issue is queued in ROADMAP; no historical cal
 Working rules, the changelog, the candidate journal and the writing guide now have complete English mirrors.
 They preserve mandates, rights, declared observations, uncertainty and historical results. AGENTS remains an informative translation of the operational source.
 The [language walkthrough, chapter 57](TUTORIEL.md#57-read-project-rules-and-journals-in-both-languages) lists the pairs and checks to make.
-The long tutorial has a complete English mirror: 57 chapters, with commands and figures preserved. The complete roadmap also has its English mirror, including tasks and dated reports.
+At the end of batch B, the long tutorial has a complete English mirror: 57 chapters, with commands and figures preserved. The complete roadmap also has its English mirror, including tasks and dated reports.
 Existing figures are preserved; English alternatives and descriptions accompany translated prose. Graphic relabelling and interface translation remain separate work.
 When a mirrored page changes, check both languages. The original dated inventories retain their commits and counts.
+
+## Eight further reviewed examples
+
+Batch C adds eight reading copies with 24 FR/EN docstrings. The table now links twenty pairs: four engines and sixteen examples.
+Checks verify hashes and written instructions. All 157 existing sources are preserved; no scientific recipe rerun.
+[Tutorial chapter 58](TUTORIEL.md#58-choose-a-pathway-and-read-examples-in-both-languages) explains choosing a guide and a short code-reading exercise.
+The two RC-F3 questions remain separate diagnostic leads, with no established real-data impact.
+
+## Two further complete pathways
+
+The [beginner pathway](DEMARRER-DE-ZERO.md) and [satellite reproduction](REPRODUIRE-SATELLITES.md) have complete English mirrors.
+They preserve 34 and 14 command blocks, plus 51 and nine image references, with translated descriptions.
+Review clarifies historical version and test notices, slow-profile prerequisites and field quadrants.
+The satellite guide distinguishes the earlier pause from the resumption; it also explains epoch filtering before or after observation.
+The tutorial reaches 58 translated chapters. Earlier commands are not all rerun with the current version.
+Other guides, the interface, GitHub templates and graphic labels remain on the programme.

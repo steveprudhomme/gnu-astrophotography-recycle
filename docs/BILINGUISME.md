@@ -172,7 +172,7 @@ Les blocs de commandes sont identiques, commentaires français éventuels compri
 Le deuxième lot de lecture ajoute huit copies sous `docs/code-bilingue/examples/`.
 Le [tableau des correspondances](code-bilingue/README.md) donne leurs originaux conservés et leurs rôles.
 Les explications FR/EN couvrent provenance, unités, contrôles, refus et limites scientifiques.
-Les sources de l’application, recettes et tests restent intactes. L’index vérifie maintenant douze paires, avec les quatre moteurs précédents.
+Les sources de l’application, recettes et tests restent intactes. À la fin de ce lot précédent, l’index vérifiait douze paires, avec les quatre moteurs précédents.
 Cela ne termine pas la revue de tous les exemples ou tests. L’application reste en `0.17.0-alpha.3`.
 Un point possible sur les échantillons orbitaux est consigné séparément dans ROADMAP ; aucune explication ne change les anciens calculs ou résultats.
 
@@ -181,6 +181,22 @@ Un point possible sur les échantillons orbitaux est consigné séparément dans
 Les règles de travail, le journal des changements, le journal des candidats et le guide de rédaction ont maintenant leurs miroirs anglais complets.
 Ils conservent mandats, droits, observations déclarées, incertitudes et résultats historiques. Le miroir AGENTS reste une traduction informative de la source opérationnelle.
 Le [parcours de langue, chapitre 57 du tutoriel](TUTORIEL.md#57-lire-les-règles-et-les-journaux-dans-les-deux-langues) donne les paires et les vérifications proposées.
-Le grand tutoriel possède son miroir anglais complet : 57 chapitres, commandes et figures conservées. La feuille de route complète possède aussi son miroir anglais, avec les tâches et bilans datés.
+À la fin du lot B, le grand tutoriel possède son miroir anglais complet : 57 chapitres, commandes et figures conservées. La feuille de route complète possède aussi son miroir anglais, avec les tâches et bilans datés.
 Les figures existantes sont préservées ; alternatives et descriptions anglaises accompagnent le texte traduit. L’adaptation des inscriptions graphiques et de l’interface reste distincte.
 Lorsqu’une page en miroir change, vérifier ses deux langues. Les inventaires datés gardent leurs commits et comptes d’origine.
+
+## Huit autres exemples relus
+
+Le lot C ajoute huit copies de lecture avec 24 docstrings FR/EN. Le tableau relie maintenant vingt paires : quatre moteurs et seize exemples.
+Les contrôles vérifient empreintes et instructions écrites. Les 157 sources existantes sont conservées ; aucune recette scientifique rejouée.
+Le [chapitre 58 du tutoriel](TUTORIEL.md#58-choisir-un-parcours-et-lire-les-exemples-dans-les-deux-langues) explique le choix d’un guide et une petite lecture du code.
+Les deux questions RC-F3 restent des pistes diagnostiques distinctes, sans impact réel établi.
+
+## Deux parcours complets supplémentaires
+
+Le [parcours débutant](DEMARRER-DE-ZERO.md) et la [reproduction satellitaire](REPRODUIRE-SATELLITES.md) ont leurs miroirs anglais complets.
+Ils conservent 34 et 14 blocs de commandes, ainsi que 51 et neuf références d’images, avec descriptions traduites.
+La revue précise les annonces de version et tests historiques, les prérequis du profil lent et les quadrants du champ.
+Le guide satellitaire distingue la pause ancienne de la reprise ; il explique aussi le filtre d’époque avant ou après l’observation.
+Le tutoriel atteint 58 chapitres traduits. Les anciennes commandes ne sont pas toutes rejouées avec la version courante.
+Les autres guides, l’interface, les modèles GitHub et les inscriptions graphiques restent au programme.

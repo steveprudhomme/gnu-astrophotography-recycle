@@ -6,6 +6,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
+Complément BI-02 C : parcours débutant et reproduction satellitaire complets en anglais, avec figures et commandes conservées. Huit copies de code supplémentaires et 24 docstrings FR/EN portent l’index à vingt paires. Les annonces anciennes de version/tests, prérequis, quadrants, pause et filtre d’époque sont clarifiées dans les deux langues. Chapitre 58 illustré, navigation et inventaire daté ajoutés ; aucun calcul historique rejoué ou changement applicatif.
+
 Complément BI-02 B, plan : miroir anglais complet de ROADMAP, avec tâches, mandats, bilans datés et liens de langue réciproques. Les six miroirs prévus par ce lot sont complets ; les autres guides, figures et interfaces restent au programme. Aucune modification applicative.
 
 Complément BI-02 B, tutoriel : miroir anglais complet des 57 chapitres, avec textes de remplacement, descriptions, liens de langue et compagnons historiques conservés. Les 55 blocs de commandes restent identiques. La traduction ne rejoue pas les essais datés et ne qualifie pas leur compatibilité actuelle. Version inchangée.

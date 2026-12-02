@@ -2,16 +2,16 @@
 
 [French source](../TUTORIEL.md).
 
-**Translation scope: all 57 chapters.** Chapters 1–56 were translated from commit `f6053ce`; chapter 57 and current navigation were synchronized after PR #32. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
+**Translation scope: all 58 chapters.** Chapters 1–56 were translated from commit `f6053ce`; chapter 57 and current navigation were synchronized after PR #32. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
 
-**Starting out, even at age 10? First open [Build the application, step by step (French)](../DEMARRER-DE-ZERO.md).** That guide is part of this tutorial. It includes images for each main task, explained terms, installation from scratch, commands to copy, expected results and troubleshooting for every available module. This file is the detailed development log. The contracts provide further detail.
+**Starting out, even at age 10? First open [Build the application, step by step](DEMARRER-DE-ZERO.md).** That guide is part of this tutorial. It includes images for each main task, explained terms, installation from scratch, commands to copy, expected results and troubleshooting for every available module. This file is the detailed development log. The contracts provide further detail.
 
 This log preserves the history of the modules and checks.
 The figures distinguish diagrams, synthetic results and authorized real media.
 Since 18 November 2026, the [sixteen FITS files from series 3 and 4 (French)](../../examples/data/seestar-series34/README.md) have been public, including their headers.
 Other archives remain private. The new recipe's software tests use synthetic data.
 
-**New complete guide: [reproduce the three possible passages from scratch (French)](../REPRODUIRE-SATELLITES.md).**
+**New complete guide: [reproduce the three possible passages from scratch](REPRODUIRE-SATELLITES.md).**
 It explains installation, copies, hashes, references, supplied calibration, native measurements, orbital searches and how to read the results.
 It includes nine real or calculated figures, with text descriptions.
 The [log (French)](../../JOURNAL-CANDIDATS.md) preserves three plausible matches; no identity is confirmed.
@@ -672,7 +672,7 @@ A private working dossier is prepared from only the timing report already produc
 
 ## 17. Search for moving objects in invented images
 
-Plan **`a072ff1`**, dated 17 November 2026, precedes coding and evaluations. Qualification of real times still awaits independent evidence. We can train and test an algorithm with known fictional positions and times. No real image or USB drive is used. The [guide for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#13-mission--retrouver-les-points-qui-bougent) explains this task in simple words.
+Plan **`a072ff1`**, dated 17 November 2026, precedes coding and evaluations. Qualification of real times still awaits independent evidence. We can train and test an algorithm with known fictional positions and times. No real image or USB drive is used. The [guide for ages 10 and up](DEMARRER-DE-ZERO.md#13-mission-find-moving-points) explains this task in simple words.
 
 ### Generate, search, then count
 
@@ -731,11 +731,11 @@ Reconstruction in a clean copy revealed a missing instruction: the parent folder
 
 After correction: **241 tests passed in 32.77 seconds**, consistent dependencies (`pip check`), then **24 successful task commands** in this independent installation, including figures and the GIF. Outputs and traces stay private in `local/`. The copy was rebuilt from only Git-tracked files, without reusing the existing environment or reports. This check is not a trial on a fresh Windows system or with a child.
 
-The new [complete beginner guide (French)](../DEMARRER-DE-ZERO.md) starts with installing Python/Git, obtaining code, building the application and trying **every available module**. It links folders to recipes, explains return codes, gives expected results and a troubleshooting table. Its images are identified diagrams or actual synthetic results, without fake screenshots. Steps are checked in new working folders.
+The new [complete beginner guide](DEMARRER-DE-ZERO.md) starts with installing Python/Git, obtaining code, building the application and trying **every available module**. It links folders to recipes, explains return codes, gives expected results and a troubleshooting table. Its images are identified diagrams or actual synthetic results, without fake screenshots. Steps are checked in new working folders.
 
 ## 18. Test the limits without changing the rules
 
-Plan **`6f3e6c5`**, dated 17 November 2026, was committed, published and verified on GitHub before coding. It freezes the engine and experimental conditions. The [task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#13-bis-mission--trouver-les-limites-du-chercheur) explains each step simply. The [protocol and complete tables (French)](../LIMITES-DETECTEUR.md) preserve details and limits.
+Plan **`6f3e6c5`**, dated 17 November 2026, was committed, published and verified on GitHub before coding. It freezes the engine and experimental conditions. The [task for ages 10 and up](DEMARRER-DE-ZERO.md#13-bis-mission-find-the-search-tools-limits) explains each step simply. The [protocol and complete tables (French)](../LIMITES-DETECTEUR.md) preserve details and limits.
 
 ### What we change in the images
 
@@ -791,7 +791,7 @@ The application remains 0.10.0a1, without new dependencies or engine changes. Th
 
 ## 19. Connect registration to searches for synthetic moving objects
 
-Plan **`286af43`**, dated 17 November 2026, was committed, published and verified on GitHub **before coding**. The batch connects existing functions with frozen sources and the same dependencies; the application remains 0.10.0a1. The [protocol details (French)](../RECALAGE-MOBILES-SYNTHETIQUES.md) give all conditions, hashes and criteria. The [task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#13-ter-mission--stabiliser-les-positions-avant-de-chercher) explains the same exercise in simple words and images.
+Plan **`286af43`**, dated 17 November 2026, was committed, published and verified on GitHub **before coding**. The batch connects existing functions with frozen sources and the same dependencies; the application remains 0.10.0a1. The [protocol details (French)](../RECALAGE-MOBILES-SYNTHETIQUES.md) give all conditions, hashes and criteria. The [task for ages 10 and up](DEMARRER-DE-ZERO.md#13-ter-mission-stabilize-positions-before-searching) explains the same exercise in simple words and images.
 
 ### Generate, then compare
 
@@ -849,7 +849,7 @@ The result calls for studying **a better-distributed selection of check stars** 
 
 ## 20. Hold out better-distributed checks and prepare the Seestar pilot
 
-Plan **`bbe9776`**, dated 17 November 2026, was committed, published and verified on GitHub before coding. The [detailed recipe (French)](../CONTROLES-SPATIAUX.md) compares historical and spatial partitions on the same new images with the same thresholds. It belongs to experimental examples. Usual commands and frozen engines remain unchanged, and the application remains 0.10.0a1. The [task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#13-quater-mission--répartir-les-étoiles-de-contrôle) explains the principle with images.
+Plan **`bbe9776`**, dated 17 November 2026, was committed, published and verified on GitHub before coding. The [detailed recipe (French)](../CONTROLES-SPATIAUX.md) compares historical and spatial partitions on the same new images with the same thresholds. It belongs to experimental examples. Usual commands and frozen engines remain unchanged, and the application remains 0.10.0a1. The [task for ages 10 and up](DEMARRER-DE-ZERO.md#13-quater-mission-distribute-check-stars) explains the principle with images.
 
 ### Hold out checks before searching for the model
 
@@ -917,7 +917,7 @@ A real trial need not wait for every project feature. It must establish Bayer/mo
 
 ## 21. Prepare eight real frames and publish authorized examples
 
-Plan **`594c19e`**, dated 17 November 2026, was committed, published and verified before coding and copying. Supplement **`ae07304`** was then published before distribution code, after the maintainer's explicit authorization to share real images under Creative Commons Public Domain, implemented through **CC0 1.0 Universal**. The [detailed preparation (French)](../PREPARER-SERIE-SEESTAR.md) gives the contract. The [task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--préparer-huit-poses-seestar) lets you repeat the steps on synthetic images without a USB drive.
+Plan **`594c19e`**, dated 17 November 2026, was committed, published and verified before coding and copying. Supplement **`ae07304`** was then published before distribution code, after the maintainer's explicit authorization to share real images under Creative Commons Public Domain, implemented through **CC0 1.0 Universal**. The [detailed preparation (French)](../PREPARER-SERIE-SEESTAR.md) gives the contract. The [task for ages 10 and up](DEMARRER-DE-ZERO.md#new-mission-prepare-eight-seestar-frames) lets you repeat the steps on synthetic images without a USB drive.
 
 ### Select without looking at pixels
 
@@ -974,7 +974,7 @@ The real series now exists locally for the next batch: adapt Bayer processing an
 
 **We now have a first real result: seven accepted alignments to the first frame, a completed search with zero candidates and a real before/after GIF produced locally.** The trial does not demonstrate the absence of every moving object. It concerns these eight images and planned thresholds. The clock, detector's real sensitivity, photometry and absolute astrometry remain unqualified.
 
-Plan [**`8f5a64b`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/8f5a64b819d301f7c495b5e9903f3c622cf30639) was committed, published and verified before coding. The [new recipe (French)](../PILOTE-MOBILES-SEESTAR.md) keeps engines and older protocols unchanged. The [guide for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--aligner-les-étoiles-et-chercher-un-mobile) proposes nine commands to reproduce a moving object, a control without one and a useful rejection. Every file in these exercises is invented.
+Plan [**`8f5a64b`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/8f5a64b819d301f7c495b5e9903f3c622cf30639) was committed, published and verified before coding. The [new recipe (French)](../PILOTE-MOBILES-SEESTAR.md) keeps engines and older protocols unchanged. The [guide for ages 10 and up](DEMARRER-DE-ZERO.md#new-mission-align-stars-and-search-for-a-moving-object) proposes nine commands to reproduce a moving object, a control without one and a useful rejection. Every file in these exercises is invented.
 
 ### Understand what we are doing
 
@@ -1062,7 +1062,7 @@ Engine sources, search verdict and older evidence remain unchanged. Tests and sy
 
 ## 24. Search for points added to the Seestar background
 
-**This new trial recovers 10 artificial moving objects out of 36 on the real background, with 26 misses and zero unavailable cases.** It discovers no object: the control without additions exactly reproduces the natural pilot's zero candidates. Plan [**`9344495`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/9344495d49d8051e74663ab41e49de6ce05286eb) was committed and published on `codex/injections-seestar` before coding. The [detailed method (French)](../INJECTIONS-SEESTAR.md) and [task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--retrouver-des-points-ajoutés-exprès) explain the five new commands.
+**This new trial recovers 10 artificial moving objects out of 36 on the real background, with 26 misses and zero unavailable cases.** It discovers no object: the control without additions exactly reproduces the natural pilot's zero candidates. Plan [**`9344495`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/9344495d49d8051e74663ab41e49de6ce05286eb) was committed and published on `codex/injections-seestar` before coding. The [detailed method (French)](../INJECTIONS-SEESTAR.md) and [task for ages 10 and up](DEMARRER-DE-ZERO.md#new-mission-recover-deliberately-added-points) explain the five new commands.
 
 ### Why add a point whose position we know?
 
@@ -1118,7 +1118,7 @@ This first summary shows misses under planned conditions, without claiming a lim
 
 ## 25. Diagnose the 26 misses with frozen positions
 
-**The real background's 26 misses are reconciled: nine additions are outside the planned speed range; the other 17 lack enough nearby positions recorded at detection.** No threshold changed and no search reran. Plan [**`b69ca08`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/b69ca0894acb40c404856ecf482eaf014e799332) was committed, published and checked on `codex/diagnostic-manques` before coding. The [detailed diagnostic (French)](../DIAGNOSTIC-MANQUES.md) gives the rules. The [new task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--comprendre-les-points-manqués) explains the two commands.
+**The real background's 26 misses are reconciled: nine additions are outside the planned speed range; the other 17 lack enough nearby positions recorded at detection.** No threshold changed and no search reran. Plan [**`b69ca08`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/b69ca0894acb40c404856ecf482eaf014e799332) was committed, published and checked on `codex/diagnostic-manques` before coding. The [detailed diagnostic (French)](../DIAGNOSTIC-MANQUES.md) gives the rules. The [new task for ages 10 and up](DEMARRER-DE-ZERO.md#new-mission-understand-missed-points) explains the two commands.
 
 ### Follow three gates without repeating the work
 
@@ -1211,7 +1211,7 @@ The real rerun of 17 misses represents 136 image-addition situations, with final
 
 No nearby raw maximum remains an observed absence at that gate. Alone, it demonstrates neither an overly faint signal, overly high threshold, separation effect nor confusion. Shape criteria can overlap. They describe numerical decisions, not necessarily a physical cause. Columns within one series are not independent trials, and this benchmark does not qualify Seestar sensitivity.
 
-A modified or incompatible input, rerun discrepancy or error gives a rejection and may leave partial output. Keep that trial, correct its cause, then choose a new output. An incomplete state cannot be drawn as finished. The [new task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--ouvrir-le-carnet-du-détecteur) and [trace details (French)](../TRACE-DETECTEUR.md) explain terms, commands and limits. No comprehension trial with a child or trial on a fresh computer is claimed.
+A modified or incompatible input, rerun discrepancy or error gives a rejection and may leave partial output. Keep that trial, correct its cause, then choose a new output. An incomplete state cannot be drawn as finished. The [new task for ages 10 and up](DEMARRER-DE-ZERO.md#new-mission-open-the-detectors-notebook) and [trace details (French)](../TRACE-DETECTEUR.md) explain terms, commands and limits. No comprehension trial with a child or trial on a fresh computer is claimed.
 
 The 42 new synthetic cases pass in 25.32 seconds. The three agents' internal review strengthened, among other things, rejection of incomplete protocols, comparison in native coordinates and drawing consistency. Windows rejections of the first temporary folders were kept. An authorized rerun succeeded without changing the engine. The first three-command guide run gives codes 0. On the benchmark, both radii give two retained points, four shape rejections, two margin rejections and four nearby-maximum absences. Diagrams and figures were inspected; this summary is not instrumental qualification.
 
@@ -1225,7 +1225,7 @@ Guards record zero association, stationary-filter or injection calls, zero exter
 
 ## 27. Follow gates before proposed maxima
 
-Plan [**`4a5bd4b`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/4a5bd4b9161056e2ac81d429c130e421801bc0be) and the extension of the three-agent mandate were committed, published and checked before coding. Diagnosis, verification and teaching work in separate files. The coordinator integrates and publishes after review. The [batch details (French)](../ABSENCES-MAXIMA.md) and [new task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--comprendre-pourquoi-aucun-sommet-nest-proposé) explain terms and commands.
+Plan [**`4a5bd4b`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/4a5bd4b9161056e2ac81d429c130e421801bc0be) and the extension of the three-agent mandate were committed, published and checked before coding. Diagnosis, verification and teaching work in separate files. The coordinator integrates and publishes after review. The [batch details (French)](../ABSENCES-MAXIMA.md) and [new task for ages 10 and up](DEMARRER-DE-ZERO.md#new-mission-understand-why-no-peak-is-proposed) explain terms and commands.
 
 Batch 20 retained 115 situations without a nearby raw maximum and 21 with a retained point, on the eight backgrounds of 17 cases. Batch 21 follows upstream gates without changing these cohorts, parameters or scores. The 115 situations are not 115 objects or independent experiments. An internal explanation can remain incomplete without becoming a scientific success.
 
@@ -1311,7 +1311,7 @@ New float32 derivatives are written locally, without rewriting FITS files. Gener
 
 ### New synthetic guide and new real copies
 
-The generator creates two independently invented Bayer backgrounds, seeds 2026111901/2026111902, with fictional 10 s cadence, drift and rotation. Generation parameters and both paths are fixed before analysis. The [guide for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--chercher-à-la-bonne-vitesse) gives nine commands: shared generation, then generation/analysis/scoring/drawing for each context. The [detailed instructions (French)](../MOBILES-REALISTES.md) also give output paths and limits.
+The generator creates two independently invented Bayer backgrounds, seeds 2026111901/2026111902, with fictional 10 s cadence, drift and rotation. Generation parameters and both paths are fixed before analysis. The [guide for ages 10 and up](DEMARRER-DE-ZERO.md#new-mission-search-at-the-right-speed) gives nine commands: shared generation, then generation/analysis/scoring/drawing for each context. The [detailed instructions (French)](../MOBILES-REALISTES.md) also give output paths and limits.
 
 For real data, the coordinator uses the local pilot and deterministic blocks from existing manifests. New authorization permits only reading selected files and making local copies, with historical/source-before/copy/source-after SHA hashes, sizes and dates checked. No new recursive scan or report/cache/folder on the medium. Later analyses and reproductions use copies, rejecting the context if audit or registration is insufficient. Blocks from one field are not automatically independent nights.
 
@@ -2866,3 +2866,64 @@ Writing references retain their consultation dates and distinctions between scho
 No new standards audit or child comprehension test is claimed.
 A missing link may indicate an older checkout. Preserve it when needed for earlier experiments and consult the published current path separately.
 Commands and text embedded in some figures may remain French; accompanying explanations are translated.
+
+## 58. Choose a pathway and read examples in both languages
+
+**What you will learn.** Choose the right guide, change language and compare a recipe with its explained copy.
+A **recipe** is a program that chains steps together. A **reading copy** adds explanations to the same instructions.
+You need a browser or editor to read. Each pathway explains installation.
+
+![Bilingual explanatory diagram: French and English pages lead to the same commands and limits](../images/schema-choix-langue.svg)
+
+**Read without the image.** Two language paths lead to the same steps and expected results.
+The drawing is explanatory; it shows no observation or screenshot.
+Words change language. File names and commands keep their spelling.
+
+| Your goal | Français | English |
+|---|---|---|
+| Rebuild the application and try its available modules with a synthetic sky | [French beginner pathway](../DEMARRER-DE-ZERO.md) | [Beginner pathway](DEMARRER-DE-ZERO.md) |
+| Reproduce the study of sixteen public photos and three plausible associations | [French satellite reproduction](../REPRODUIRE-SATELLITES.md) | [Satellite reproduction](REPRODUIRE-SATELLITES.md) |
+| Understand code instructions and precautions | [French explained copies](../code-bilingue/README.md) | [Reading copies](code-bilingue/README.md) |
+
+1. Choose a table row that matches your goal.
+2. Open its guide in your preferred language.
+3. Read the required tools and expected result before a command.
+4. Keep the guide’s version number and limitations.
+5. Use the language link to compare a difficult explanation.
+
+**Expected result.** You find the same steps, images and limits in the other language.
+Older evidence keeps its date. Its translation does not mean every historical command was rerun today.
+Some figure labels remain French; their English descriptions convey the same meaning.
+
+### Read a recipe without running its calculation
+
+The copy table contains four engines and sixteen explained examples, making twenty pairs.
+Eight new examples explain pixels, result tables and checks of provenance or budgets, among other topics.
+Originals remain the files used for authorised calculations. Copies are intended for reading.
+
+1. Open [the correspondence table](code-bilingue/README.md).
+2. Choose `check_archive_load_budget.py` among the new examples.
+3. Open its original and reading copy side by side.
+4. Read the French comment, then the English comment for the same check.
+5. Find the difference between an estimated budget and memory actually used.
+
+**Small check.** Does an estimated budget prove the computer’s peak memory use? Answer: no.
+The comment explains what the check measures and what it leaves unknown.
+The same caution applies to the three satellite associations: they remain plausible, without confirmed identities.
+
+After installation, the following check compares files. It does not run copies or astronomical recipes.
+From the project’s main folder:
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Expected result.** All twenty pairs pass the hash and written-instruction check.
+A **hash** is a code calculated from the file’s bytes.
+The **AST** comparison reads the structure of Python instructions after removing explanatory docstrings.
+It protects their written fidelity; it does not establish scientific validity.
+If a check fails, preserve the message and verify the commit. Do not change a hash to hide a difference.
+
+Other guides, the interface and graphic labels continue as separate tasks.
+The aim from age 10 remains educational; no comprehension test with children is claimed.

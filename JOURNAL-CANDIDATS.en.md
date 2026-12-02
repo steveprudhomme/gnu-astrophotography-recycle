@@ -7,7 +7,7 @@ Three passages of known satellites are proposed. **No identity is confirmed. No 
 The journal preserves hypotheses, their evidence and their changes. An isolated numerical result is not enough to change a status.
 
 Real data authorized under CC0: [sixteen FITS and manifest (French)](examples/data/seestar-series34/README.md).
-Reproduction: [tutorial from scratch (French)](docs/REPRODUIRE-SATELLITES.md). Article: [LaTeX sources and PDF (French)](docs/article-satellites/README.md).
+Reproduction: [tutorial from scratch](docs/en/REPRODUIRE-SATELLITES.md). Article: [LaTeX sources and PDF (French)](docs/article-satellites/README.md).
 
 ## The three initial entries
 

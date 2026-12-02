@@ -2,6 +2,8 @@
 
 [English version](README.en.md).
 
+Les [missions pour débuter](docs/DEMARRER-DE-ZERO.md) et la [reproduction des passages plausibles](docs/REPRODUIRE-SATELLITES.md) sont maintenant disponibles dans les deux langues. Les [copies de lecture du code](docs/code-bilingue/README.md) ajoutent des explications FR/EN aux originaux conservés.
+
 **Donner une seconde vie scientifique aux archives du Seestar S50.**
 
 **Version de développement : [0.17.0-alpha.3](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.17.0a3`. Cette mise à jour ne crée pas de release.

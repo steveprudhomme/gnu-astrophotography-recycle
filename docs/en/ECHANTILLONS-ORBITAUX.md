@@ -208,7 +208,7 @@ It does not determine any effect on the three historical matches.
 It chooses no new mask, different interpolation or alternative direction calculation.
 Any impact on real data remains unknown without a later authorized mission.
 
-Read [the historical recipe, in French](../REPRODUIRE-SATELLITES.md), [the annotated copies](code-bilingue/README.md)
+Read [the historical recipe,](REPRODUIRE-SATELLITES.md), [the annotated copies](code-bilingue/README.md)
 and [the main tutorial, in French](../TUTORIEL.md).
 
 ## References — UQAM-APA

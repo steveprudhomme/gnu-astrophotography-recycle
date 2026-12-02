@@ -46,7 +46,7 @@ The diagnostic measures neither a discovery probability nor real detection sensi
 ## 3. Repeat the public example
 
 You need Python 3.12 or later and a copy of the repository.
-The [getting-started path](../DEMARRER-DE-ZERO.md) explains preparation; its English translation is planned separately.
+The [getting-started path](DEMARRER-DE-ZERO.md) explains preparation; its English translation is planned separately.
 This exercise uses only Python's standard tools, without FITS files, network or USB access.
 
 1. Open the repository folder.

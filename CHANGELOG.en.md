@@ -6,6 +6,8 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 ## 0.17.0-alpha.3 — disabled profiles explicitly not requested
 
+BI-02 C supplement: complete English beginner and satellite-reproduction pathways, with figures and commands preserved. Eight further code copies and 24 FR/EN docstrings bring the index to twenty pairs. Old version/test notices, prerequisites, quadrants, pause and epoch filtering are clarified in both languages. Illustrated chapter 58, navigation and a dated inventory added; no historical calculation rerun or application change.
+
 BI-02 B roadmap supplement: complete English ROADMAP mirror, including tasks, mandates, dated reports and reciprocal language links. The six mirrors planned in this batch are complete; other guides, figures and interfaces remain on the programme. No application change.
 
 BI-02 B tutorial supplement: complete English mirror of all 57 chapters, with alternative text, descriptions, language links and preserved historical companions. The 55 command blocks remain identical. Translation does not rerun dated trials or qualify their current compatibility. Version unchanged.

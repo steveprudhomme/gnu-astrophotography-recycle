@@ -2,6 +2,8 @@
 
 [Version française / French version](README.md).
 
+The [beginner missions](docs/en/DEMARRER-DE-ZERO.md) and [plausible-passage reproduction](docs/en/REPRODUIRE-SATELLITES.md) are now available in both languages. [Code reading copies](docs/en/code-bilingue/README.md) add FR/EN explanations alongside preserved originals.
+
 **Give Seestar S50 archives a second scientific life.**
 
 **Development version: [0.17.0-alpha.3](VERSION)**. See the [SemVer rules](VERSIONING.en.md) and [changelog](CHANGELOG.en.md). The Python package uses the equivalent number `0.17.0a3`. This update does not create a release.
@@ -18,10 +20,10 @@ Other archives remain private. The code retains GPL-3.0-or-later.
 
 **Status: experimental development, 0.17.0-alpha.3.** The application includes inventory, stellar checks, time-evidence preparation and local window-based archive searches. Provenance, loading, gallery and temporal-coverage checks C1–C4 are integrated. The clock, scientific performance on real moving objects, photometry and portable distribution still need qualification or development.
 
-**Getting started?** Follow [Build the application, step by step (French)](docs/DEMARRER-DE-ZERO.md), an illustrated learning path intended for ages 10 and up. It covers installation, obtaining all the code, rebuilding the application and reproducing each module on synthetic images. Commands, expected results and solutions to errors are explained.
+**Getting started?** Follow [Build the application, step by step](docs/en/DEMARRER-DE-ZERO.md), an illustrated learning path intended for ages 10 and up. It covers installation, obtaining all the code, rebuilding the application and reproducing each module on synthetic images. Commands, expected results and solutions to errors are explained.
 
 The [candidate journal](JOURNAL-CANDIDATS.en.md) preserves three plausible matches with known satellites and one faint unidentified streak.
-The [illustrated tutorial from scratch (French)](docs/REPRODUIRE-SATELLITES.md) reproduces the study on the sixteen authorised real frames.
+The [illustrated tutorial from scratch](docs/en/REPRODUIRE-SATELLITES.md) reproduces the study on the sixteen authorised real frames.
 The [LaTeX/PDF scientific manuscript (French)](docs/article-satellites/README.md) includes photographs, plots, French and English abstracts, and UQAM-APA references.
 No identity or clock is confirmed. The [review and its fictional example (French)](docs/REVUE-TRACES-CIBLEE.md) remain available.
 **The project was reactivated on 28 November 2026 at the maintainer's request.**
@@ -100,15 +102,15 @@ The project is independent. It claims no official affiliation with the GNU proje
 
 ## Limitations
 
-The [first Seestar pilot (French)](docs/PILOTE-MOBILES-SEESTAR.md), planned publicly before coding, adds 19 synthetic tests, bringing that work package to **335 passing tests**. The [new illustrated exercise intended for ages 10 and up (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--aligner-les-étoiles-et-chercher-un-mobile) reproduces the moving object, control and refusal in nine commands. The maintainer's reaffirmed permission now also allows publication of the real GIF and illustrations under CC0. Three additional publication tests bring the suite to **338 passing tests**. Zero candidates in eight frames does not prove the absence of a moving object.
+The [first Seestar pilot (French)](docs/PILOTE-MOBILES-SEESTAR.md), planned publicly before coding, adds 19 synthetic tests, bringing that work package to **335 passing tests**. The [new illustrated exercise intended for ages 10 and up](docs/en/DEMARRER-DE-ZERO.md#new-mission-align-stars-and-search-for-a-moving-object) reproduces the moving object, control and refusal in nine commands. The maintainer's reaffirmed permission now also allows publication of the real GIF and illustrations under CC0. Three additional publication tests bring the suite to **338 passing tests**. Zero candidates in eight frames does not prove the absence of a moving object.
 
 ![Eight real Seestar frames, original views on the left and registered display views on the right, under CC0](docs/images/reels/seestar-pilote-cc0.gif)
 
 *Real observations, unlike the synthetic exercises. Artificial playback cadence of 0.6 seconds per frame; interpolation for display only. No moving object was detected in this trial. [Provenance and CC0 licence (French)](docs/images/reels/LICENCE.md).*
 
-The [conditional-injection report (French)](docs/INJECTIONS-SEESTAR.md) adds 19 synthetic tests, bringing the suite to **357 passing tests**. In derivatives of the real background, 10/36 artificial points are recovered and 26 are missed. The control retains exactly the natural pilot's zero candidates. Registration is frozen; this result does not qualify universal Seestar sensitivity. The [new illustrated exercise (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--retrouver-des-points-ajoutés-exprès) can be reproduced in five commands on a fully synthetic background.
+The [conditional-injection report (French)](docs/INJECTIONS-SEESTAR.md) adds 19 synthetic tests, bringing the suite to **357 passing tests**. In derivatives of the real background, 10/36 artificial points are recovered and 26 are missed. The control retains exactly the natural pilot's zero candidates. Registration is frozen; this result does not qualify universal Seestar sensitivity. The [new illustrated exercise](docs/en/DEMARRER-DE-ZERO.md#new-mission-recover-deliberately-added-points) can be reproduced in five commands on a fully synthetic background.
 
-The [post-scoring diagnostic (French)](docs/DIAGNOSTIC-MANQUES.md) adds 24 synthetic tests, bringing the suite to **381 passing tests**. With thresholds unchanged, it accounts for all 26 missed injections: nine outside the speed range and 17 with fewer than five images containing a nearby point from the recorded detection positions onward, for both neighbourhoods. This does not prove that brightness alone is responsible. The [illustrated tutorial (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--comprendre-les-points-manqués) adds two commands using existing results; there is no USB access or new search.
+The [post-scoring diagnostic (French)](docs/DIAGNOSTIC-MANQUES.md) adds 24 synthetic tests, bringing the suite to **381 passing tests**. With thresholds unchanged, it accounts for all 26 missed injections: nine outside the speed range and 17 with fewer than five images containing a nearby point from the recorded detection positions onward, for both neighbourhoods. This does not prove that brightness alone is responsible. The [illustrated tutorial](docs/en/DEMARRER-DE-ZERO.md#new-mission-understand-missed-points) adds two commands using existing results; there is no USB access or new search.
 
 A detection is not a confirmed discovery. A GIF is not a scientific measurement. Archive, calibration, timestamp and catalogue quality determine possible uses. Bayer green is not automatically a Johnson V measurement. No export format or acceptance by an organisation is guaranteed at this stage. No automatic submission is planned.
 
@@ -220,23 +222,23 @@ The [prototype contract (French)](docs/CONTRAT-MOBILES-SYNTHETIQUES.md) explains
 
 ![Animation computed from the prototype's synthetic images, with measured tracks](docs/images/exemple-mobiles-animation.gif)
 
-*Fully synthetic images; lines connect measured candidates. The [beginner's path (French)](docs/DEMARRER-DE-ZERO.md#13-mission--retrouver-les-points-qui-bougent) and [reference tutorial](docs/en/TUTORIEL.md) explain how to reproduce the animation.*
+*Fully synthetic images; lines connect measured candidates. The [beginner's path](docs/en/DEMARRER-DE-ZERO.md#13-mission-find-moving-points) and [reference tutorial](docs/en/TUTORIEL.md) explain how to reproduce the animation.*
 
 ## Explore the limits
 
-The [new limits benchmark (French)](docs/LIMITES-DETECTEUR.md) measures the unchanged engine on **120 sequences / 960 synthetic images**. Very slow moving objects are missed; higher noise reduces recovery. Outside the aligned-image assumption, field drift produces many false candidates among stars. Controls and failures remain visible; no real-data performance is inferred. The [mission intended for ages 10 and up (French)](docs/DEMARRER-DE-ZERO.md#13-bis-mission--trouver-les-limites-du-chercheur) reproduces maps and animation without USB access.
+The [new limits benchmark (French)](docs/LIMITES-DETECTEUR.md) measures the unchanged engine on **120 sequences / 960 synthetic images**. Very slow moving objects are missed; higher noise reduces recovery. Outside the aligned-image assumption, field drift produces many false candidates among stars. Controls and failures remain visible; no real-data performance is inferred. The [mission intended for ages 10 and up](docs/en/DEMARRER-DE-ZERO.md#13-bis-mission-find-the-search-tools-limits) reproduces maps and animation without USB access.
 
 ![Recovery map actually computed from the new synthetic images](docs/images/limites-detecteur-grille.png)
 
 ## Register before searching
 
-The [registration-then-search pipeline (French)](docs/RECALAGE-MOBILES-SYNTHETIQUES.md) compares 40 new synthetic sequences without changing engines or FITS pixels. Overall criteria are **not all met**: only 15/20 primary sequences are usable after registration. Their 15 moving objects are recovered without false candidates; the other five sequences are blocked by insufficient check-star coverage. On seven comparable drift/combined sequences, 557 false candidates drop to zero, without extrapolating to blocked sequences. The [mission intended for ages 10 and up (French)](docs/DEMARRER-DE-ZERO.md#13-ter-mission--stabiliser-les-positions-avant-de-chercher) also explains expected exit code 2, refusals and coordinate overlays on a fixed background.
+The [registration-then-search pipeline (French)](docs/RECALAGE-MOBILES-SYNTHETIQUES.md) compares 40 new synthetic sequences without changing engines or FITS pixels. Overall criteria are **not all met**: only 15/20 primary sequences are usable after registration. Their 15 moving objects are recovered without false candidates; the other five sequences are blocked by insufficient check-star coverage. On seven comparable drift/combined sequences, 557 false candidates drop to zero, without extrapolating to blocked sequences. The [mission intended for ages 10 and up](docs/en/DEMARRER-DE-ZERO.md#13-ter-mission-stabilize-positions-before-searching) also explains expected exit code 2, refusals and coordinate overlays on a fixed background.
 
 ## Distribute check stars and prepare the Seestar pilot
 
-[Spatial check-star allocation (French)](docs/CONTROLES-SPATIAUX.md) is compared with the earlier partition on **50 new synthetic sequences**: 20/20 primary sequences are available, versus 17/20 on the same images. Twenty moving objects are recovered without false candidates; fifteen negative controls remain refused. Criteria are unchanged and the normal registration command is not replaced. Earlier results are preserved. The [illustrated educational mission (French)](docs/DEMARRER-DE-ZERO.md#13-quater-mission--répartir-les-étoiles-de-contrôle) reproduces the trial.
+[Spatial check-star allocation (French)](docs/CONTROLES-SPATIAUX.md) is compared with the earlier partition on **50 new synthetic sequences**: 20/20 primary sequences are available, versus 17/20 on the same images. Twenty moving objects are recovered without false candidates; fifteen negative controls remain refused. Criteria are unchanged and the normal registration command is not replaced. Earlier results are preserved. The [illustrated educational mission](docs/en/DEMARRER-DE-ZERO.md#13-quater-mission-distribute-check-stars) reproduces the trial.
 
-**Seestar images are now being used:** [eight real frames prepared as verified local copies (French)](docs/PREPARER-SERIE-SEESTAR.md) were used for the natural pilot, then for a trial on derivatives with artificial injections. FITS files stay intact; the natural control retains zero candidates. The [tutorial intended for ages 10 and up (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--retrouver-des-points-ajoutés-exprès) reproduces the new steps on a synthetic background without a USB drive. Scientific timestamps, sensor modelling and end-to-end performance remain to be qualified.
+**Seestar images are now being used:** [eight real frames prepared as verified local copies (French)](docs/PREPARER-SERIE-SEESTAR.md) were used for the natural pilot, then for a trial on derivatives with artificial injections. FITS files stay intact; the natural control retains zero candidates. The [tutorial intended for ages 10 and up](docs/en/DEMARRER-DE-ZERO.md#new-mission-recover-deliberately-added-points) reproduces the new steps on a synthetic background without a USB drive. Scientific timestamps, sensor modelling and end-to-end performance remain to be qualified.
 
 ![Eight real Seestar frames, an authorised CC0 example](docs/images/reels/seestar-serie-cc0.png)
 

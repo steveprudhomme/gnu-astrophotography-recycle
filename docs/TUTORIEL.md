@@ -2862,3 +2862,64 @@ Writing references retain their consultation dates and distinctions between scho
 No new standards audit or child comprehension test is claimed.
 A missing link may indicate an older checkout. Preserve it when needed for earlier experiments and consult the published current path separately.
 Commands and text embedded in some figures may remain French; accompanying explanations are translated.
+
+## 58. Choisir un parcours et lire les exemples dans les deux langues
+
+**Ce que vous allez apprendre.** Choisir le bon guide, changer de langue et comparer une recette avec sa copie expliquée.
+Une **recette** est un programme qui enchaîne des étapes. Une **copie de lecture** ajoute des explications aux mêmes instructions.
+Il faut un navigateur ou un éditeur pour lire. L’installation est expliquée dans chaque parcours.
+
+![Schéma explicatif bilingue : les pages françaises et anglaises conduisent aux mêmes commandes et aux mêmes limites](images/schema-choix-langue.svg)
+
+**Lire sans image.** Deux chemins de langue mènent aux mêmes étapes et résultats attendus.
+Le dessin est explicatif ; il ne montre aucune observation ou capture d’écran.
+Les mots changent de langue. Les noms des fichiers et les commandes gardent leur écriture.
+
+| Votre but | Français | English |
+|---|---|---|
+| Reconstruire l’application et essayer ses modules disponibles avec un ciel fictif | [Parcours débutant](DEMARRER-DE-ZERO.md) | [Beginner pathway](en/DEMARRER-DE-ZERO.md) |
+| Refaire l’étude des seize photos publiques et des trois associations plausibles | [Reproduction satellitaire](REPRODUIRE-SATELLITES.md) | [Satellite reproduction](en/REPRODUIRE-SATELLITES.md) |
+| Comprendre les instructions et les précautions du code | [Copies expliquées](code-bilingue/README.md) | [Reading copies](en/code-bilingue/README.md) |
+
+1. Choisir une ligne du tableau selon votre but.
+2. Ouvrir son guide dans la langue voulue.
+3. Lire les outils nécessaires et le résultat attendu avant une commande.
+4. Garder le numéro de version et les limites du guide.
+5. Utiliser le lien de langue pour comparer une explication difficile.
+
+**Résultat attendu.** Vous retrouvez les mêmes étapes, images et limites dans l’autre langue.
+Les anciennes preuves restent datées. Leur traduction ne signifie pas que toutes les commandes historiques ont été rejouées aujourd’hui.
+Les inscriptions de certaines figures restent françaises ; leurs descriptions anglaises donnent le même sens.
+
+### Lire une recette sans lancer son calcul
+
+Le tableau des copies contient quatre moteurs et seize exemples expliqués, soit vingt paires.
+Huit nouveaux exemples expliquent notamment les pixels, les tableaux de résultats et les contrôles de provenance ou de budget.
+Les originaux restent les fichiers utilisés pour les calculs autorisés. Les copies sont destinées à la lecture.
+
+1. Ouvrir [le tableau des correspondances](code-bilingue/README.md).
+2. Choisir `check_archive_load_budget.py` dans les nouveaux exemples.
+3. Ouvrir son original et sa copie expliquée côte à côte.
+4. Lire le commentaire français, puis le commentaire anglais du même contrôle.
+5. Chercher la différence entre un budget estimé et la mémoire réellement utilisée.
+
+**Petite vérification.** Un budget estimé prouve-t-il le pic de mémoire de l’ordinateur ? Réponse : non.
+Le commentaire explique ce que le contrôle mesure et ce qu’il laisse inconnu.
+La même prudence s’applique aux trois associations satellitaires : elles restent plausibles, sans identité confirmée.
+
+Après l’installation, le contrôle suivant compare les fichiers. Il ne lance pas les copies ou les recettes astronomiques.
+Depuis le dossier principal du projet :
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Résultat attendu.** Les vingt paires passent le contrôle des empreintes et des instructions écrites.
+Une **empreinte** est un code calculé à partir des octets du fichier.
+La comparaison **AST** lit la structure des instructions Python, après retrait des docstrings explicatives.
+Elle protège leur fidélité écrite ; elle ne démontre pas leur validité scientifique.
+Si un contrôle échoue, conserver le message et vérifier le commit. Ne pas modifier une empreinte pour masquer l’écart.
+
+Les autres guides, l’interface et les inscriptions des figures continuent dans des tâches séparées.
+L’objectif dès 10 ans reste un objectif pédagogique ; aucun essai de compréhension avec des enfants n’est annoncé.
