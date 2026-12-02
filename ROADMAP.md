@@ -448,7 +448,7 @@ Les 21 blocs des six pages d’entrée restent identiques entre langues. Les 157
 Liens de langue réciproques ajoutés, liens de lecture anglais actualisés, suivi BILINGUISME et tutoriel chapitre 57 illustré.
 Les références normatives restent celles de la source datée ; aucune nouvelle certification, vérification normative ou compréhension enfant annoncée.
 Le plan et le tutoriel complets continuent sur leurs branches, avec checkpoints signalés partiels ; ce groupe ne prétend pas terminer tout BI-02.
-La reproduction statique propre et la publication par PR sont précisées avant intégration. Application `0.17.0-alpha.3` conservée, aucun tag/release.
+Reproduction statique depuis le commit propre `66fdef2` : quatre paires contrôlées, mêmes blocs et valeurs, liens présents et 157 sources Python conservées. Publication par PR après revue interne. Application `0.17.0-alpha.3` conservée, aucun tag/release.
 
 ### Plan RC-F2 / R29-O1 — tracer les échantillons, sans corriger les orbites
 
