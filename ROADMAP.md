@@ -106,6 +106,8 @@ Une cible déclarée dans un en-tête ne confirme pas sa récupération par le d
 
 **Critère de fin T1-P.** Exécution terminée ou arrêt explicitement motivé, chaque entrée comptée, coûts et limites conservés, galerie si le rapport le permet, intégrité recontrôlée. Aucun succès de détection ou identité présumé. Les ressources et le quota sont revérifiés entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
 
+**Complément de mesure, avant correction.** Le premier suivi mémoire observait le petit lanceur Windows du Python virtuel, qui crée un autre processus interpréteur. Sa valeur ne mesure pas la mémoire de l'analyse. Conserver cet essai et ses métriques brutes avec cette limite. Le coordinateur fera déclarer son PID à l'interpréteur avant le calcul, ouvrira le suivi sur ce PID puis autorisera le départ. Rejouer les mêmes entrées et paramètres dans une sortie neuve ; vérifier l'équivalence des résultats. Aucune correction applicative ou adaptation de seuil.
+
 ### Bilan R29-06
 
 Plans `ede2a48`, `167c180` et `b5ac3fa` publiés avant la recette et les nouveaux tests.
