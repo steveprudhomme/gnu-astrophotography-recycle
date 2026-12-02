@@ -1,5 +1,7 @@
 # Essayer le profil pour les mobiles lents
 
+[English version](en/MOBILES-LENTS.md).
+
 Ce parcours ajoute une nouvelle recherche expérimentale. Il garde l'ancien moteur et ses résultats.
 Le plan [0f06368](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/0f063684ec85495f4497348d18cbac566d41a2ea) précède le code.
 Trois agents préparent le profil, ses contrôles et ses explications. Leur revue reste interne au projet.

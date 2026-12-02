@@ -1,5 +1,7 @@
 # Données, confidentialité et préservation
 
+[English version](en/DONNEES.md).
+
 **Exception autorisée le 18 novembre 2026.** Les seuls seize FITS du [manifeste des séries 3 et 4](../examples/data/seestar-series34/manifest.json) sont publics sous CC0-1.0, avec leurs en-têtes.
 Cela publie les dates et coordonnées inscrites dans ces fichiers, ainsi que les mesures et références de calibration documentées.
 Les [figures associées](images/satellites/LICENCE.md) sont autorisées. Les autres archives, supports et chemins personnels restent protégés.

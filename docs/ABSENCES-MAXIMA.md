@@ -1,5 +1,7 @@
 # Comprendre les absences de maxima
 
+[English version](en/ABSENCES-MAXIMA.md).
+
 Le [carnet du détecteur](TRACE-DETECTEUR.md) a examiné les 17 ajouts artificiels manqués dans le domaine de recherche. Parmi leurs 136 situations image-ajout, 115 n'avaient aucun maximum brut proche aux deux rayons examinés, et 21 avaient un point retenu proche. Ce lot suit les portes **avant** la liste des maxima proposés. Les 115 situations constituent une cohorte fixée par le lot précédent, pas 115 objets ou expériences indépendantes.
 
 Le plan [**`4a5bd4b`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/4a5bd4b9161056e2ac81d429c130e421801bc0be) a été committé, publié et contrôlé avant le code. Trois agents travaillent sur diagnostic, vérification et pédagogie, avec des fichiers distincts et un coordinateur chargé de l'intégration. Leur revue reste interne.

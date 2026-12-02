@@ -287,6 +287,86 @@
       "ast_equal_without_docstrings": true,
       "runtime_bytes_preserved_exactly": true,
       "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_time_evidence_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_time_evidence_demo.py",
+      "runtime_sha256": "ec28784df6971e6a05e467b07d814c7c9bad755d84e686b2931ef75812791104",
+      "annotated_sha256": "8e652e250565b1a0b68929cc679173332858a20e75c352a39937c4e651810e2c",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_series_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_series_demo.py",
+      "runtime_sha256": "2b8b9166215214344061b3a49c53e78a0668a7e0c4564738e93b2436befa4256",
+      "annotated_sha256": "8508133171c9aa7bef983ec55d1801007d2aa807c19e4f177b583b1d4ad6d0f7",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_seestar_pilot_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_seestar_pilot_demo.py",
+      "runtime_sha256": "c2a62d407afff0d387fc919e88c77ed017573efb3ebdba34d6b4d85e2f5b249b",
+      "annotated_sha256": "6790e0b97b06da44474ca850477d4b7cdad07d9ff244757fa52730c2cf0f136e",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_moving_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_moving_demo.py",
+      "runtime_sha256": "de54588d3b7a93b9ea677743aae8b5e8398977a45f424f232ecf6353aacaa72c",
+      "annotated_sha256": "b77ee69b09b94736ac23f78f112a622a13efccbaa987954ea38bac47bea0518e",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_slow_motion_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_slow_motion_demo.py",
+      "runtime_sha256": "6146793c792554b9fd01f5fa763b61d9c22464c60b067193fa6f4d62756ee3cd",
+      "annotated_sha256": "87e8520a0bd12fd44ed29ae906c7f4a9946fd84ed6883bd9963c170e68254a24",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_asymmetric_slow_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_asymmetric_slow_demo.py",
+      "runtime_sha256": "ff21075c98d2a1d2e877051a0aa9f76ae4102ad9fb6e7e955478727b88aea662",
+      "annotated_sha256": "954f14f2400c0699f6f2b042cd8f361a02c097819f147804578604568b124651",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_detector_trace_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_detector_trace_demo.py",
+      "runtime_sha256": "101d9b1c55411a5d76e49da578157b2170a6818d53698218c92635bd84ed0c8b",
+      "annotated_sha256": "3874bcb051ffc944c06de4ec01bb66b08524c7a2fd6db7e4c3be859857fcf137",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_peak_absence_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_peak_absence_demo.py",
+      "runtime_sha256": "c13ae3012dc5ac936ed01765d1b50edb1bf92f2f36e6e0474b75eb3998acab16",
+      "annotated_sha256": "a111b573d4d174b5f724b0e45cf24e9e9fd1e203af3ce935d097d14ec2e6e60f",
+      "source_baseline_commit": "f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
     }
   ]
 }

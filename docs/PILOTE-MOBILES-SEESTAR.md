@@ -1,5 +1,7 @@
 # Premier pilote exploratoire sur les copies Seestar
 
+[English version](en/PILOTE-MOBILES-SEESTAR.md).
+
 **Les huit poses réelles ont été analysées : sept recalages vers la première pose acceptés, recherche terminée avec zéro candidat aux seuils prévus.** Le GIF réel avant/après est maintenant publié sous CC0 avec l'autorisation réaffirmée du mainteneur. Ce résultat concerne une seule petite série et ne prouve pas qu'aucun mobile soit présent. Il ne mesure pas la sensibilité réelle du détecteur.
 
 ![Vraies poses Seestar : brut à gauche, affichage aligné à droite, CC0](images/reels/seestar-pilote-cc0.gif)

@@ -222,3 +222,13 @@ Commands remain literal. Translation does not turn declarations, refusals and un
 Eight additional copies explain the related synthetic workshops; the index reaches 28 pairs.
 [Chapter 61](TUTORIEL.md#61-understand-the-rules-and-read-a-synthetic-workshop) offers illustrated reading without running these copies.
 Originals and the twenty earlier copies stay intact. Other guides, messages, templates and graphic labels remain to be addressed.
+
+## Trial guides, rights and additional workshops
+
+A [snapshot after batch D](../i18n/inventory-after-d-2026-12-02.json) describes `f3f39cf`, before batch E: 496 items, 119 Markdown files, 76 sources including 43 with tracked mirrors. At that point 33 sources lack mirrors. The 189 Python files include 161 sources and 28 reading copies; text is read, FITS and binary media are only listed. Earlier reports are not replaced.
+
+Batch E adds 27 mirrors for methods, data, rights and worksheets. The [trial and rights selection](LIRE-EN-DEUX-LANGUES.md#7-read-trials-and-rights) links these pages.
+Eight additional FR/EN annotated copies bring the index to 36 pairs. [Chapter 62](TUTORIEL.md#62-read-a-detection-trial-and-check-its-limits) distinguishes recovery from false candidates using an earlier synthetic figure.
+Dated results and limits remain preserved, without new astronomical processing or private-archive publication.
+The six Markdown sources still without mirrors in this scope are SOURCES, DOSSIER-LANCEMENT, VALIDATION-PILOTE and three GitHub templates. Software messages, scripts, complete manuscript and figure labels remain to be examined separately.
+A present mirror path proves neither perfect translation, child comprehension nor wholly bilingual software.

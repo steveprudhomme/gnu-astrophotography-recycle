@@ -2,7 +2,7 @@
 
 [Version française](../../code-bilingue/README.md).
 
-The first four Python files are **reading copies of frozen engines**. Twenty-four additional example reading copies are listed below.
+The first four Python files are **reading copies of frozen engines**. Thirty-two additional example reading copies are listed below.
 Their comments and docstrings are bilingual. The application still imports the original `src/gar/` files.
 Do not execute, import or copy these files over the originals for this exercise.
 
@@ -47,7 +47,7 @@ The application remains `0.17.0-alpha.3`; no scientific method or runtime source
 
 ## Eight further examples
 
-These copies explain units, controls, refusals and limits. All twenty-eight source/copy pairs are checked by the same index.
+These copies explain units, controls, refusals and limits. All thirty-six source/copy pairs are checked by the same index.
 
 | Preserved original | Reading copy | Purpose |
 |---|---|---|
@@ -83,7 +83,29 @@ Originals retain commit `ac1ee001dd4eb62f7711829313cf3c41873b2032` bytes.
 Start with the module purpose, then read units, decisions and limits.
 A module is a Python file; a function gathers instructions under a name.
 Workshop dates and catalogues are synthetic. No Gaia catalogue or personal FITS is needed for this reading.
-The copies contain 16 bilingual docstrings. All 28 indexed pairs retain the same instructions after removing docstrings.
+The copies contain 16 bilingual docstrings. All 36 indexed pairs retain the same instructions after removing docstrings.
 Do not import or execute reading copies: this check reads their text. It tests neither a child’s understanding nor a scientific method.
 If a hash differs, keep the message and check the version; do not replace the reference to make the check pass.
 Other examples and tests remain for later review batches. These eight copies do not make the entire project fully commented in both languages.
+
+## Eight time and detection workshops
+
+These lot E copies retain instructions from commit `f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda`.
+A generator can also call checks: read the whole function before concluding what it does.
+
+| Preserved original | Reading copy | Purpose |
+|---|---|---|
+| [make_time_evidence_demo.py](../../../examples/make_time_evidence_demo.py) | [FR/EN](../../code-bilingue/examples/make_time_evidence_demo.py) | Synthetic time declarations and conflicts |
+| [make_series_demo.py](../../../examples/make_series_demo.py) | [FR/EN](../../code-bilingue/examples/make_series_demo.py) | Twelve frames with field drift |
+| [make_seestar_pilot_demo.py](../../../examples/make_seestar_pilot_demo.py) | [FR/EN](../../code-bilingue/examples/make_seestar_pilot_demo.py) | Synthetic pilot inventory, copies and audit |
+| [make_moving_demo.py](../../../examples/make_moving_demo.py) | [FR/EN](../../code-bilingue/examples/make_moving_demo.py) | Common grid, jitter case and separate answers |
+| [make_slow_motion_demo.py](../../../examples/make_slow_motion_demo.py) | [FR/EN](../../code-bilingue/examples/make_slow_motion_demo.py) | Long backgrounds, registration and baseline search |
+| [make_asymmetric_slow_demo.py](../../../examples/make_asymmetric_slow_demo.py) | [FR/EN](../../code-bilingue/examples/make_asymmetric_slow_demo.py) | Irregular backgrounds and geometry checks |
+| [make_detector_trace_demo.py](../../../examples/make_detector_trace_demo.py) | [FR/EN](../../code-bilingue/examples/make_detector_trace_demo.py) | Reduced planes for reading detector gates |
+| [make_peak_absence_demo.py](../../../examples/make_peak_absence_demo.py) | [FR/EN](../../code-bilingue/examples/make_peak_absence_demo.py) | Reduced planes for explaining peaks |
+
+These eight copies add 27 FR/EN docstrings. All 36 pairs are indexed; other sources remain to be reviewed.
+The two slow workshops also prepare registration baselines and searches on synthetic backgrounds, preserving refusals.
+Trace workshops retain reduced planes and separate native-coordinate answers. A known answer is not a detection.
+Do not import or execute reading copies. The AST check reads text; it does not repeat these calculations.
+Instruction fidelity establishes neither sensitivity, statistical independence nor a child’s understanding.

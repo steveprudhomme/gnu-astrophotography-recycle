@@ -1,5 +1,7 @@
 # Article scientifique — étude de science citoyenne
 
+[English version](../en/article-satellites/README.md).
+
 Le [PDF de l’article](article.pdf) présente les trois associations plausibles de satellites connus.
 Il commence par un résumé français et un **Abstract anglais**, avec les mêmes résultats et limites.
 Le manuscrit n’a pas été évalué par les pairs. L’auteur doit le relire avant toute soumission.

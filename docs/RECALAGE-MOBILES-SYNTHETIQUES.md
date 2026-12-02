@@ -1,5 +1,7 @@
 # Recaler les positions puis chercher les mobiles — essai synthétique
 
+[English version](en/RECALAGE-MOBILES-SYNTHETIQUES.md).
+
 Le plan **[`286af43`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/286af43976e85140a663e1019779731c40153262)** a été committé, publié et vérifié sur GitHub avant de coder le lot 13. Cette recette relie les fonctions existantes des [mobiles](CONTRAT-MOBILES-SYNTHETIQUES.md) et du [recalage](CONTRAT-RECALAGE.md), **sans changer leurs moteurs ou seuils**. L’application reste 0.10.0a1, avec de nouveaux exemples et tests. Aucun pixel FITS n’est rééchantillonné ou réécrit, aucune clé USB n’est consultée.
 
 **Résultat : les critères exploratoires globaux ne sont pas tous satisfaits.** Quinze des vingt séquences principales sont exploitables après recalage et leurs quinze mobiles sont retrouvés, sans faux candidat. Les cinq autres séquences sont bloquées par une couverture insuffisante des étoiles de contrôle ; elles ne sont pas comptées comme des réussites. Ce résultat incomplet est conservé sans relâcher les critères.

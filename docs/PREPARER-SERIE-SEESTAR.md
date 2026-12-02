@@ -1,5 +1,7 @@
 # Préparer une série Seestar réelle en copies locales
 
+[English version](en/PREPARER-SERIE-SEESTAR.md).
+
 Plan **[`594c19e`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/594c19ede1e38a227e966f09ae7fc9588e6768ce)** committé, publié et vérifié avant le code et la copie du lot 15. Huit poses réelles ont été préparées en copies locales vérifiées ; les fichiers sources n’ont été ouverts que pour lecture et aucune écriture n’a été faite sur le support. L’audit et les aperçus travaillent ensuite uniquement sur les copies.
 
 Le complément **[`ae07304`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/ae07304f2daf057aedfab6dba61a16a18632cde7)** précède le code de diffusion. Il consigne l’autorisation explicite du mainteneur de publier des images réelles sous **CC0 1.0**, à titre d’exemple. Les deux PNG listés dans la [notice CC0](images/reels/LICENCE.md) sont l’exception autorisée ; les FITS, en-têtes, chemins, coordonnées et rapports restent locaux.

@@ -1,5 +1,7 @@
 # Références de l’étude — UQAM-APA
 
+[English version](en/SOURCES-SATELLITES.md).
+
 Les références suivantes suivent l’adaptation UQAM de la 7e édition APA.
 Les noms sont classés par ordre alphabétique. Les personnes sont nommées avec leurs initiales.
 Dans le texte, trois auteurs ou plus deviennent, par exemple, Rood *et al.* (2022).

@@ -1,5 +1,7 @@
 # Les seize vraies poses des séries 3 et 4
 
+[English version](README.en.md).
+
 Ces observations Seestar S50 sont fournies par Steve Prud’Homme.
 Elles visent le champ d’IC 342, le 20 septembre 2025 selon les dates des en-têtes.
 Chaque pose dure 10 secondes. Chaque image mesure 1080 × 1920 pixels natifs.

@@ -1,5 +1,7 @@
 # Retrouver des points ajoutés au fond Seestar
 
+[English version](en/INJECTIONS-SEESTAR.md).
+
 **Sur les dérivés du fond réel, 10 mobiles artificiels sur 36 ont été retrouvés, 26 manqués et aucun cas bloqué.** Le témoin sans ajout reproduit exactement le pilote naturel : zéro candidat. Ce sont des ajouts de test, pas dix objets astronomiques découverts. Les huit FITS et le rapport du premier pilote restent intacts.
 
 Le plan [**`9344495`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/9344495d49d8051e74663ab41e49de6ce05286eb) a été publié sur `codex/injections-seestar` avant le code. Le recalage est **déjà accepté et gelé** : cet essai teste la détection et l'association conditionnellement à ces modèles. Il ne teste pas à nouveau la capacité à trouver le bon recalage quand un mobile est présent. La version reste 0.10.0a1 et les moteurs historiques sont inchangés.

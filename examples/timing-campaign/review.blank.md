@@ -1,5 +1,7 @@
 # Revue de campagne temporelle — canevas non renseigné
 
+[English version](review.blank.en.md).
+
 Ce document ne contient ni approbation, ni mesure. Aucun logiciel ne l’ingère comme preuve de qualification.
 
 ## Avant une éventuelle acquisition

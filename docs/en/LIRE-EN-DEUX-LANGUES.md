@@ -103,3 +103,40 @@ A translation reruns no calculation and changes no criteria.
 | Gallery consistency | [Cohérence de galerie](../GALERIE-COHERENTE.md) | [Gallery consistency](GALERIE-COHERENTE.md) |
 
 [Chapter 61](TUTORIEL.md#61-understand-the-rules-and-read-a-synthetic-workshop) links these rules to explained code copies, with a diagram and a reading exercise.
+
+## 7. Read trials and rights
+
+The guides below have complete mirrors. Read their scope and result dates before reusing a command.
+Earlier reports stay tied to their versions; translation does not rerun them.
+
+| Need | Français | English |
+|---|---|---|
+| Synthetic moving-target contract | [Contrat des mobiles fictifs](../CONTRAT-MOBILES-SYNTHETIQUES.md) | [Synthetic moving-target contract](CONTRAT-MOBILES-SYNTHETIQUES.md) |
+| Spatial checks | [Contrôles spatiaux](../CONTROLES-SPATIAUX.md) | [Spatial checks](CONTROLES-SPATIAUX.md) |
+| Detector limits | [Limites du détecteur](../LIMITES-DETECTEUR.md) | [Detector limits](LIMITES-DETECTEUR.md) |
+| Slow moving targets | [Mobiles lents](../MOBILES-LENTS.md) | [Slow moving targets](MOBILES-LENTS.md) |
+| Realistic moving targets | [Mobiles réalistes](../MOBILES-REALISTES.md) | [Realistic moving targets](MOBILES-REALISTES.md) |
+| Registration and synthetic targets | [Recalage et mobiles fictifs](../RECALAGE-MOBILES-SYNTHETIQUES.md) | [Registration and synthetic targets](RECALAGE-MOBILES-SYNTHETIQUES.md) |
+| Reduced neighbourhood | [Voisinage réduit](../VOISINAGE-REDUIT.md) | [Reduced neighbourhood](VOISINAGE-REDUIT.md) |
+| Slow-target diagnostic | [Diagnostic des mobiles lents](../DIAGNOSTIC-MOBILES-LENTS.md) | [Slow-target diagnostic](DIAGNOSTIC-MOBILES-LENTS.md) |
+| Detector trace | [Trace du détecteur](../TRACE-DETECTEUR.md) | [Detector trace](TRACE-DETECTEUR.md) |
+| Slow-target trace | [Trace des mobiles lents](../TRACE-MOBILES-LENTS.md) | [Slow-target trace](TRACE-MOBILES-LENTS.md) |
+| Missing maxima | [Absences de maxima](../ABSENCES-MAXIMA.md) | [Missing maxima](ABSENCES-MAXIMA.md) |
+| Real positive control | [Contrôle positif réel](../CONTROLE-POSITIF-REEL.md) | [Real positive control](CONTROLE-POSITIF-REEL.md) |
+| Miss diagnostic | [Diagnostic des manques](../DIAGNOSTIC-MANQUES.md) | [Miss diagnostic](DIAGNOSTIC-MANQUES.md) |
+| Expanded Seestar trial | [Essai Seestar élargi](../ESSAI-SEESTAR-ELARGI.md) | [Expanded Seestar trial](ESSAI-SEESTAR-ELARGI.md) |
+| Seestar injections | [Injections Seestar](../INJECTIONS-SEESTAR.md) | [Seestar injections](INJECTIONS-SEESTAR.md) |
+| Moving to Seestar images | [Passage aux images Seestar](../PASSAGE-AUX-IMAGES-SEESTAR.md) | [Moving to Seestar images](PASSAGE-AUX-IMAGES-SEESTAR.md) |
+| Seestar moving-target pilot | [Pilote des mobiles Seestar](../PILOTE-MOBILES-SEESTAR.md) | [Seestar moving-target pilot](PILOTE-MOBILES-SEESTAR.md) |
+| Prepare a series | [Préparer une série](../PREPARER-SERIE-SEESTAR.md) | [Prepare a series](PREPARER-SERIE-SEESTAR.md) |
+| Targeted streak review | [Revue ciblée des traces](../REVUE-TRACES-CIBLEE.md) | [Targeted streak review](REVUE-TRACES-CIBLEE.md) |
+| Data | [Données](../DONNEES.md) | [Data](DONNEES.md) |
+| Third-party licences | [Licences tierces](../LICENCES-TIERCES.md) | [Third-party licences](LICENCES-TIERCES.md) |
+| Satellite sources | [Sources satellitaires](../SOURCES-SATELLITES.md) | [Satellite sources](SOURCES-SATELLITES.md) |
+| Article guide | [Guide de l’article](../article-satellites/README.md) | [Article guide](article-satellites/README.md) |
+| Real-media licence | [Licence des médias réels](../images/reels/LICENCE.md) | [Real-media licence](images/reels/LICENCE.md) |
+| Satellite-figure licence | [Licence des figures satellitaires](../images/satellites/LICENCE.md) | [Satellite-figure licence](images/satellites/LICENCE.md) |
+| Series 3 and 4 data | [Données des séries 3 et 4](../../examples/data/seestar-series34/README.md) | [Series 3 and 4 data](../../examples/data/seestar-series34/README.en.md) |
+| Timing review sheet | [Fiche de revue temporelle](../../examples/timing-campaign/review.blank.md) | [Timing review sheet](../../examples/timing-campaign/review.blank.en.md) |
+
+The [explained code copies](code-bilingue/README.md) accompany several workshops. [Chapter 62](TUTORIEL.md#62-read-a-detection-trial-and-check-its-limits) shows how to read a result without overstating it.

@@ -259,3 +259,5 @@ Une [note de propositions pour les métadonnées Seestar S50](docs/PROPOSITIONS-
 [English version — Seestar S50 FITS recommendations](docs/SEESTAR-S50-FITS-RECOMMENDATIONS.en.md), including the translated illustration and references.
 
 Les [règles des données dans les deux langues](docs/LIRE-EN-DEUX-LANGUES.md#6-lire-les-règles-des-données) et le [chapitre 61 illustré](docs/TUTORIEL.md#61-comprendre-les-règles-et-lire-un-atelier-fictif) aident à relier les contrats aux ateliers fictifs expliqués.
+
+Les [guides d’essais et de droits FR/EN](docs/LIRE-EN-DEUX-LANGUES.md#7-lire-les-essais-et-les-droits) et le [chapitre 62](docs/TUTORIEL.md#62-lire-un-essai-de-détection-et-vérifier-ses-limites) expliquent comment lire les résultats historiques et les ateliers commentés.

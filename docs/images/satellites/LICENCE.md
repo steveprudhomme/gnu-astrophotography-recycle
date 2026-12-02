@@ -1,5 +1,7 @@
 # Figures de l’étude ciblée — droits et description
 
+[English version](../../en/images/satellites/LICENCE.md).
+
 Steve Prud’Homme autorise ces dérivés de ses seize FITS publics, sous **CC0-1.0**, le 18 novembre 2026.
 Le code de calcul reste GPL-3.0-or-later. Les catalogues tiers ne sont pas couverts par cette dédicace.
 

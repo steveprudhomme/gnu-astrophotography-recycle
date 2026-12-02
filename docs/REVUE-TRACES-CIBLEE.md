@@ -1,5 +1,7 @@
 # Examiner deux séries avant de traiter toute l'archive
 
+[English version](en/REVUE-TRACES-CIBLEE.md).
+
 Cette page explique l'examen ciblé des séries 3 et 4. Le travail sur les 16 poses est terminé.
 La grande fouille reste arrêtée.
 Depuis l’autorisation du 18 novembre 2026, les seules seize poses sélectionnées sont publiques avec leurs en-têtes.
