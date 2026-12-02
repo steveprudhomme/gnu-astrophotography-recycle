@@ -2594,3 +2594,54 @@ A plausible match stays a hypothesis in both languages. This activity claims no 
 **Vérification du chapitre 52.** Depuis `999225e`, les six paires conservent leurs 21 blocs de code et leurs cibles de liens/ancres. Les revues croisées sont internes. Aucun ancien essai scientifique n’est rejoué pour ce lot documentaire.
 
 **Chapter 52 verification.** At clean commit `999225e`, the six pairs preserve their 21 code blocks and valid local links/anchors. Cross-reviews are internal. Earlier scientific experiments are not replayed for this documentation batch.
+
+## 53. Comprendre un refus de recalage conservé
+
+**Ce que vous allez apprendre.** Lire les contrôles d’un modèle déjà enregistré, sans refaire l’analyse des images.
+Un modèle de recalage décrit comment placer une image dans le repère d’une autre.
+Le guide existe en [français](DIAGNOSTIC-RECALAGE-ARCHIVES.md) et en [anglais](en/DIAGNOSTIC-RECALAGE-ARCHIVES.md).
+Il propose un petit rapport entièrement inventé, sans FITS ni clé USB.
+
+![Schéma explicatif bilingue : six contrôles du modèle déjà conservé ; une porte échouée suffit au refus, une preuve absente reste inconnue](images/schema-portes-recalage.svg)
+
+**Lire sans image.** On compare les nombres déjà enregistrés aux six critères fixés.
+Une porte échouée explique un refus numérique. Une information absente empêche de vérifier cette porte.
+Ces constats ne donnent pas automatiquement la cause physique du problème.
+Le dessin et l’exercice sont fictifs ; ils ne représentent aucune nouvelle observation.
+
+Les étoiles d’ajustement servent à calculer le modèle. Les étoiles de contrôle sont réservées pour le vérifier.
+Leur nombre et leur répartition sont distincts : dix étoiles proches peuvent laisser une grande partie du champ sans contrôle.
+Le résidu mesure l’écart entre deux positions comparées. Ici, son unité est le pixel natif.
+Le modèle de l’image de référence est une identité : elle est déjà dans son propre repère.
+Cette identité ne mesure pas une précision absolue dans le ciel.
+
+1. Créer le petit exemple inventé décrit dans le guide.
+2. Lancer le diagnostic sur ses rapports JSON, sans ouvrir d’image.
+3. Lire chaque porte et le verdict conservé.
+4. Comparer le résultat attendu et les inconnues de l’exercice.
+
+**Résultat attendu.** Le nouveau bilan explique les décisions enregistrées. Il ne remplace aucun ancien rapport.
+Une divergence entre les nombres et le verdict reste signalée. Elle n’est pas corrigée silencieusement.
+Un modèle refusé peut bloquer toute une fenêtre, même si d’autres modèles de cette fenêtre passent leurs contrôles.
+Une fenêtre est un groupe de poses examiné ensemble ; elle ne représente pas forcément une séance entière.
+Le diagnostic ne crée aucun candidat et ne mesure pas la sensibilité aux mobiles.
+Si le dossier de sortie existe, choisir un nouveau nom. Préserver les anciens résultats.
+
+### English companion: understand a stored registration refusal
+
+The [English guide](en/DIAGNOSTIC-RECALAGE-ARCHIVES.md) uses invented JSON reports, without FITS or external devices.
+Registration places an image in a reference image’s coordinates.
+Training stars fit the model; held-out check stars evaluate it. Their count and spatial coverage are separate checks.
+Residuals compare positions in native pixels. Reference identity is not an absolute sky-accuracy measurement.
+
+The diagram shows six checks on stored metrics. A failed check explains a numerical refusal; missing evidence stays unknown.
+Create the fictional example, run the report-only diagnostic, then compare gates and the stored verdict.
+Expected result: a new report explains earlier decisions without replacing them or recomputing image measurements.
+A contradiction remains visible. One refused model can block a whole window even when other models pass.
+A window is a group of frames, not necessarily a complete session.
+The diagram is explanatory and the exercise is fictional. No new candidate, moving-object sensitivity or physical cause is established.
+Choose a new output name when a folder already exists. Keep earlier results.
+
+**Vérification du chapitre 53.** Depuis `13260e5`, 109 tests fictifs passent. Les quatre blocs exacts FR/EN créent l’exemple annoncé et donnent le code0. Les sources exécutées de l’application restent inchangées. Les dépendances étaient déjà préparées localement ; leur téléchargement n’est pas rejoué.
+
+**Chapter 53 verification.** At clean commit `13260e5`, 109 synthetic tests pass. The four exact FR/EN blocks create the stated example and return exit0. Application runtime sources remain unchanged. Dependencies were already prepared locally; their download is not repeated.

@@ -59,6 +59,8 @@ La [fiche opérationnelle de campagne](docs/CAMPAGNE-TEMPORELLE.md) complète ce
 
 *Résultats réellement calculés sur des données synthétiques, sans observation personnelle. Le [tutoriel de comparaison Gaia](docs/TUTORIEL.md#13-comparer-les-trois-poses-à-gaia-sans-réajuster-les-modèles) fournit les commandes, les critères et la lecture de cette figure. La [procédure de publication](docs/TUTORIEL.md#14-mettre-à-jour-github-et-vérifier-la-publication) explique les vérifications avant et après envoi.*
 
+Le [diagnostic des recalages conservés](docs/DIAGNOSTIC-RECALAGE-ARCHIVES.md) explique les décisions figées depuis les rapports existants, avec un exercice fictif sans observation. Il ne réajuste aucun modèle et ne crée aucun candidat.
+
 ## Mission
 
 Permettre aux astronomes amateurs de réexaminer leurs poses FITS individuelles du ZWO Seestar S50 pour rechercher des objets mobiles et des variations stellaires. Chaque mesure devra être traçable, accompagnée de ses incertitudes et reproductible. Les originaux resteront intacts ; le traitement scientifique s’effectuera localement, sur Windows 11.

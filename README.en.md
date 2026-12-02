@@ -59,6 +59,8 @@ The [operational campaign worksheet (French)](docs/CAMPAGNE-TEMPORELLE.md) suppl
 
 *Results actually computed from synthetic data, without personal observations. The [Gaia-comparison tutorial (French)](docs/TUTORIEL.md#13-comparer-les-trois-poses-à-gaia-sans-réajuster-les-modèles) provides commands, criteria and an explanation of this figure. The [publication procedure (French)](docs/TUTORIEL.md#14-mettre-à-jour-github-et-vérifier-la-publication) explains checks before and after uploading.*
 
+The [stored-registration diagnostic](docs/en/DIAGNOSTIC-RECALAGE-ARCHIVES.md) explains frozen decisions from existing reports, with a fictional observation-free exercise. It does not refit models or create candidates.
+
 ## Mission
 
 Enable amateur astronomers to re-examine their individual ZWO Seestar S50 FITS frames for moving objects and stellar variations. Each measurement must be traceable, accompanied by uncertainties and reproducible. Originals will remain intact; scientific processing will run locally on Windows 11.
