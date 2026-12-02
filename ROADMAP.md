@@ -17,7 +17,7 @@ Le plan est committé et publié avant toute correction applicative.
 - [x] **R29-03 — Relire les trois composants.** Agent moteur : `src/gar/archive_detection.py` et ses tests. Agent pipeline : `src/gar/archive_survey.py`, `src/gar/archive_processing.py` et leurs tests. Agent galerie : `src/gar/archive_gallery.py`, `src/gar/archive_privacy.py`, leurs tests et `examples/make_archive_demo.py`. Première mission en lecture seule : interfaces, limites, états partiels, reprise, traçabilité et confidentialité. Aucun agent ne modifie, committe ou publie de fichier.
 - [x] **R29-04 — Vérifier le coordinateur.** Relire l'identification et la CLI. Exécuter les tests fictifs ciblés du lot inachevé dans un nouveau dossier local. Conserver les échecs et les limites ; un test réussi ne confirme pas une identité réelle.
 - [x] **R29-05 — Choisir la prochaine action.** Consolider les constats et publier le complément ci-dessous avant son code. La prochaine action est la sécurisation de la provenance des copies, suivie des autres corrections. La réconciliation applicative avec la base publique reste à faire, sans écraser les études ciblées.
-- [ ] **R29-06 — Préparer le premier lot réel.** Après corrections et vérifications adaptées : choisir une série depuis les manifestes locaux, vérifier les copies et mesurer l'espace disponible. Fixer le budget, les profils et les critères avant l'essai. Le traitement de toute l'archive suit seulement un pilote reproductible et son bilan de couverture.
+- [x] **R29-06 — Préparer le premier lot réel.** Après corrections et vérifications adaptées : choisir une série depuis les manifestes locaux, vérifier les copies et mesurer l'espace disponible. Fixer le budget, les profils et les critères avant l'essai. Le traitement de toute l'archive suit seulement un pilote reproductible et son bilan de couverture.
 
 Critère de fin de la remise en activité : statut public cohérent, travail local préservé, trois revues et vérifications ciblées consignées, prochaine action explicite.
 Cette première étape n'ajoute aucun candidat réel et ne reprend pas un traitement interrompu à l'aveugle.
@@ -42,7 +42,7 @@ Complément à publier avant les corrections, dans cet ordre :
 - [x] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 à R29-C5 sont réalisées selon leurs bilans. La prochaine étape est **R29-06**, préparer le premier lot réel sur copies locales.
+R29-C1 à R29-C5 sont réalisées selon leurs bilans. R29-06 prépare le premier lot local ; la prochaine étape est **T1**, son essai borné avec un plan distinct.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C5 — intégrer avant le pilote
@@ -74,12 +74,12 @@ Plan du 2 décembre 2026, après intégration de C5 par la PR nº 22.
 Publier et vérifier ce plan avant tout script de préparation ou nouveau test.
 Cette étape prépare les entrées ; elle ne lance pas encore la recherche réelle.
 
-- [ ] **P06-01 — Figer le choix.** Retenir les dix-huit copies explicitement représentées dans la quatrième séance du rapport historique local `archive-real-v2`. Enregistrer l'empreinte de ce rapport, les identifiants choisis et leur ordre dans un manifeste privé neuf. Cette sélection bornée ne prétend pas couvrir toute l'archive. Ne pas reprendre l'ancien point de reprise.
-- [ ] **P06-02 — Établir la provenance.** Retrouver chaque entrée par son manifeste de copies et son indice déjà enregistrés, puis vérifier son chemin local exact et son empreinte. Conserver l'identifiant source déclaré du manifeste, sans rapprochement par suffixe ni ouverture du chemin source. Préparer un inventaire de sélection explicite et des références aux copies existantes ; ne fabriquer aucune empreinte historique indépendante.
-- [ ] **P06-03 — Mesurer et borner.** Lire seulement les en-têtes des copies choisies. Recalculer séances et fenêtres selon les règles publiées, sans lecture de pixels. Vérifier les capacités natives inchangées et le budget de chargement de 256 Mio. Mesurer l'espace et la mémoire disponibles ; réserver au moins 3 Gio sur la destination. Aucun nouveau fichier sur D: tant que sa réserve est insuffisante. Enregistrer refus et inconnues.
-- [ ] **P06-04 — Relire à trois.** Agent moteur : vérifier profils figés et domaine annoncé. Agent pipeline : vérifier sélection, empreintes, budget, ordre et absence de lecture source. Agent galerie : relire le guide fictif et les textes de remplacement. Travail en lecture seule sur preuves locales, sans traitement réel, commit ou publication par les agents.
-- [ ] **P06-05 — Expliquer et publier.** Ajouter un guide de préparation illustré FR/EN et une section du tutoriel dès 10 ans. Utiliser un exemple fictif public ; manifeste, chemins, dates, coordonnées et rapports réels restent ignorés. Actualiser README, ROADMAP et CHANGELOG. Version `0.17.0-alpha.1` conservée : aucune modification de commande, de contrat applicatif ou de seuil.
-- [ ] **P06-06 — Décider le passage.** Terminer seulement si toutes les copies et fenêtres retenues possèdent une décision explicite, les budgets et limites sont consignés et la revue n'a aucun défaut bloquant. Publier par PR, vérifier `main`, puis planifier séparément T1 avant la recherche réelle. Un refus de préparation reste un résultat ; ne pas élargir le choix pour le cacher.
+- [x] **P06-01 — Figer le choix.** Retenir les dix-huit copies explicitement représentées dans la quatrième séance du rapport historique local `archive-real-v2`. Enregistrer l'empreinte de ce rapport, les identifiants choisis et leur ordre dans un manifeste privé neuf. Cette sélection bornée ne prétend pas couvrir toute l'archive. Ne pas reprendre l'ancien point de reprise.
+- [x] **P06-02 — Établir la provenance.** Retrouver chaque entrée par son manifeste de copies et son indice déjà enregistrés, puis vérifier son chemin local exact et son empreinte. Conserver l'identifiant source déclaré du manifeste, sans rapprochement par suffixe ni ouverture du chemin source. Préparer un inventaire de sélection explicite et des références aux copies existantes ; ne fabriquer aucune empreinte historique indépendante.
+- [x] **P06-03 — Mesurer et borner.** Lire seulement les en-têtes des copies choisies. Recalculer séances et fenêtres selon les règles publiées, sans lecture de pixels. Vérifier les capacités natives inchangées et le budget de chargement de 256 Mio. Mesurer l'espace et la mémoire disponibles ; réserver au moins 3 Gio sur la destination. Aucun nouveau fichier sur D: tant que sa réserve est insuffisante. Enregistrer refus et inconnues.
+- [x] **P06-04 — Relire à trois.** Agent moteur : vérifier profils figés et domaine annoncé. Agent pipeline : vérifier sélection, empreintes, budget, ordre et absence de lecture source. Agent galerie : relire le guide fictif et les textes de remplacement. Travail en lecture seule sur preuves locales, sans traitement réel, commit ou publication par les agents.
+- [x] **P06-05 — Expliquer et publier.** Ajouter un guide de préparation illustré FR/EN et une section du tutoriel dès 10 ans. Utiliser un exemple fictif public ; manifeste, chemins, dates, coordonnées et rapports réels restent ignorés. Actualiser README, ROADMAP et CHANGELOG. Version `0.17.0-alpha.1` conservée : aucune modification de commande, de contrat applicatif ou de seuil.
+- [x] **P06-06 — Décider le passage.** Terminer seulement si toutes les copies et fenêtres retenues possèdent une décision explicite, les budgets et limites sont consignés et la revue n'a aucun défaut bloquant. Publier par PR, vérifier `main`, puis planifier séparément T1 avant la recherche réelle. Un refus de préparation reste un résultat ; ne pas élargir le choix pour le cacher.
 
 **Limites.** Copies locales uniquement, sans USB, copie supplémentaire, requête astronomique ou nouvelle publication réelle.
 Fichiers du coordinateur : `examples/prepare_archive_pilot.py`, `tests/test_archive_pilot_preparation.py`, `docs/PREPARER-PILOTE-LOCAL.md`, sa version `docs/en/`, un schéma fictif, le tutoriel et les Markdown de statut. L'exemple est une recette expérimentale, sans nouvelle commande `gar` ou API stable. Les trois agents restent en lecture seule.
@@ -87,6 +87,31 @@ Politique fixée avant tests : fenêtres de huit poses avec quatre poses de reco
 Les heures restent déclarées et les mesures célestes non qualifiées. Aucun candidat n'est créé pendant cette préparation.
 La mémoire disponible est une photographie du système ; le modèle de chargement ne mesure pas le pic total du futur traitement.
 Le quota est vérifié entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
+
+### Bilan R29-06
+
+Plans `ede2a48`, `167c180` et `b5ac3fa` publiés avant la recette et les nouveaux tests.
+La sélection privée est figée depuis le rapport local préexistant. Les copies restent à leur place.
+Les contrôles de provenance, empreintes, en-têtes, fenêtres et ressources passent pour le lot retenu.
+Les détails d'observation, chemins, mesures de ressources et rapports réels restent privés.
+Le contrôle réel interdit le réseau, les sondages des chemins sources et tout décodage de pixels.
+Aucun détecteur n'est appelé. La préparation n'est pas une validation scientifique.
+
+Les trois revues internes couvrent moteur, pipeline et pédagogie.
+La revue pipeline relève deux cas pouvant perdre le bilan ; leurs tests échouent avant correction puis réussissent.
+Les erreurs d'en-tête et les copies devenues illisibles gardent désormais une décision explicite.
+Le premier montage de test avait omis le dossier parent temporaire ; le rejeu après sa création passe.
+Les **297 tests fictifs de fouille et préparation passent en 10,82 s**, avec quatre avertissements attendus d'en-têtes incomplets.
+Depuis le commit propre **`2b76130`**, les **14 tests de préparation passent en 3,28 s**.
+Ces ensembles se recouvrent et ne sont pas des validations indépendantes.
+La recette propre prépare aussi vingt copies fictives déjà locales, sans erreur et avec le code `0`.
+
+Le schéma distingue les dix-huit poses fictives illustrées et les vingt poses de l'atelier.
+Le dernier recouvrement de six poses dans l'exemple de dix-huit suit la fermeture historique des fenêtres.
+Les cinq blocs PowerShell FR/EN sont identiques ; liens, licences, versions et absence de modification applicative sont vérifiés.
+La version reste `0.17.0-alpha.1` : recette expérimentale, sans nouvelle commande `gar` ni contrat public modifié.
+Prochaine étape : publier un plan **T1** avant l'essai de cette sélection, avec résultats et nouveaux médias réels privés.
+La grande archive, l'identification et la mesure de sensibilité réelle restent des étapes distinctes.
 
 ### Bilan R29-C5
 
