@@ -1,6 +1,8 @@
 # Contribuer
 
-Documentation en français ; noms de modules, champs et interfaces en anglais pour faciliter les contributions internationales. Une traduction est bienvenue.
+[English version](CONTRIBUTING.en.md).
+
+La documentation est principalement française ; ses miroirs anglais sont ajoutés par lots. Les noms de modules, champs et interfaces sont anglais pour faciliter les contributions internationales. Les traductions sont bienvenues.
 
 Pour toute nouvelle page et toute section révisée, suivre le [guide de rédaction accessible](docs/REDACTION-ACCESSIBLE.md). Il donne les références, les règles pratiques et les preuves à conserver. Expliquer les mots techniques à leur première utilisation. Écrire une action par étape et annoncer le résultat attendu. Ajouter une description en texte pour chaque figure. Signaler les vérifications encore absentes : un guide de rédaction ne prouve pas une conformité complète ou un niveau de lecture.
 

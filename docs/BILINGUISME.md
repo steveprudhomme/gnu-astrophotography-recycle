@@ -152,3 +152,12 @@ Planifier séparément les changements de messages ou d'options visibles.
 Les défauts découverts pendant la relecture gardent leurs propres tâches et tests ; ne pas les cacher dans une traduction.
 Les images réelles conservent leurs octets. Adapter légendes et descriptions sans fabriquer de capture.
 Vérifier chaque version avec les mêmes faits et réserves, sans annoncer le chantier terminé avant sa revue complète.
+
+## Six pages d’entrée en anglais
+
+Ce lot ajoute les miroirs complets de README, INSTALL, CONTRIBUTING, GOVERNANCE, VERSIONING et LICENSE-NOTICE.
+Le [parcours de choix de langue](LIRE-EN-DEUX-LANGUES.md) relie les six paires et explique le retour au français.
+L’application reste en `0.17.0-alpha.2` / `0.17.0a2`. Les annonces de version courante d’INSTALL et GOVERNANCE sont actualisées dans les deux langues ; les versions historiques restent conservées.
+Les inventaires précédents gardent leur commit et leurs comptes d’origine. Ce sont des instantanés, sans certification de traduction à jour.
+ROADMAP, CHANGELOG, AGENTS, le journal des candidats et les autres guides restent à traduire entièrement.
+Les blocs de commandes sont identiques, commentaires français éventuels compris. Leur sens est expliqué en anglais autour du bloc.

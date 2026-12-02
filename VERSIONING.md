@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+[English version](VERSIONING.en.md).
+
 **Préversion `0.17.0-alpha.2`, équivalent Python `0.17.0a2`.**
 RC-F1 corrige la validation du registre privé ; le lot RC-BI-02 ajoute des explications FR/EN sans changer les calculs.
 La cible `0.17.0` reste la même ; le numéro de préversion augmente. Les anciennes valeurs et tags ne sont pas remplacés.

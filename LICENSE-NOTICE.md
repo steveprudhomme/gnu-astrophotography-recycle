@@ -1,5 +1,7 @@
 # Application de la licence au projet
 
+[English version](LICENSE-NOTICE.en.md).
+
 Les contenus originaux de ce dépôt sont proposés sous **GNU General Public License, version 3 ou ultérieure** : `GPL-3.0-or-later`.
 Les exceptions CC0-1.0 couvrent les [cinq médias initiaux](docs/images/reels/LICENCE.md), les [seize FITS autorisés et leurs références propres au projet](examples/data/seestar-series34/README.md), et les [figures de cette étude](docs/images/satellites/LICENCE.md).
 

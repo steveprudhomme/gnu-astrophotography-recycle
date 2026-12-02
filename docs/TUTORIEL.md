@@ -2549,3 +2549,44 @@ Examples, tests and a fully translated interface remain separate work.
 **Vérification du chapitre 51.** Reproduction depuis `67ad1d1` : 1 079 tests réussis. Les trois blocs du guide fonctionnent avec le paquet installé dans un dossier neuf, sans observation. Les quatre avertissements concernent des fichiers fictifs volontairement incomplets.
 
 **Chapter 51 verification.** Clean reproduction at `67ad1d1`: 1,079 tests pass. The three guide blocks work with the installed package in a new folder, without observations. The four warnings concern deliberately incomplete fictional files.
+
+## 52. Choisir la langue des pages d’entrée
+
+**Ce que vous allez apprendre.** Passer du français à l’anglais, puis revenir au même guide.
+Un navigateur suffit. Aucune observation ou commande scientifique n’est nécessaire.
+Le parcours détaillé existe en [français](LIRE-EN-DEUX-LANGUES.md) et en [anglais](en/LIRE-EN-DEUX-LANGUES.md).
+
+![Schéma explicatif bilingue : deux langues mènent aux mêmes commandes et limites ; les autres pages encore françaises restent signalées](images/schema-choix-langue.svg)
+
+**Lire sans image.** Sélectionner une langue change les explications. Les commandes, fichiers et réserves restent les mêmes.
+Le schéma est un dessin explicatif, sans capture d’écran ou photo réelle.
+
+1. Ouvrir [README.md](../README.md), la page d’accueil.
+2. Choisir « English version » près du début.
+3. Vérifier que la page ouverte s’appelle `README.en.md`.
+4. Choisir « Version française » pour revenir.
+
+**Résultat attendu.** Les deux pages décrivent le même projet. Aucun fichier ne doit être renommé.
+Si le lien manque, vérifier la version du dépôt. Conserver les anciens dossiers utiles à une reproduction.
+Les six pages d’entrée traduites sont l’accueil, l’installation, la contribution, la gouvernance, les versions et les avis de licences.
+Le reste du projet est traduit par lots. Les messages du logiciel peuvent encore être français.
+
+Ouvrir les deux installations côte à côte. Repérer une commande et comparer son texte exact.
+Ne pas traduire ses options ou ses noms de fichiers. Reformuler avec vos mots l’explication qui l’accompagne.
+Le texte de licence officiel reste dans COPYING ; ses explications traduites ne le remplacent pas.
+Une correspondance plausible reste une hypothèse dans les deux langues.
+Aucun essai avec un enfant, qualification scientifique ou conformité complète n’est annoncé par cette activité.
+
+### English companion: choose a language
+
+The walkthrough is available in [English](en/LIRE-EN-DEUX-LANGUES.md).
+Open the French overview, select “English version”, then use “Version française” to return.
+Expected result: the page changes between `README.md` and `README.en.md`; no file needs renaming.
+The diagram shows two languages leading to the same commands and limits. It is an explanatory drawing without observation data.
+
+Six complete entry pages cover overview, installation, contributing, governance, versioning and licence notices.
+Other guides and software messages may still be French. A missing language link can indicate an older repository copy.
+Preserve exact earlier code and results when reproducing earlier experiments.
+Compare a command in the two installation pages. Copy it exactly, then explain the surrounding instructions in your own words.
+Official COPYING remains authoritative; translated explanations do not replace it.
+A plausible match stays a hypothesis in both languages. This activity claims no child test, scientific qualification or complete accessibility conformity.

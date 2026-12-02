@@ -357,6 +357,8 @@ Ce lot ne traduit pas encore tout ROADMAP, CHANGELOG, le journal scientifique ou
 
 **Précision avant correction éditoriale.** INSTALL et GOVERNANCE présentent encore `0.16.0-alpha.1` comme version courante. Le coordinateur corrigera uniquement ces annonces actuelles en `0.17.0-alpha.2` / `0.17.0a2`, et précisera la conservation du code des anciennes recettes dans INSTALL. Les états historiques restent datés et inchangés. Les miroirs appliqueront ces mêmes corrections. Aucune instruction ou dépendance applicative modifiée.
 
+La phrase actuelle de CONTRIBUTING précise aussi que les miroirs sont ajoutés par lots ; elle ne présente plus la documentation comme seulement française. La revue de traduction distingue une série sélectionnée d’une séance entière.
+
 Critère de fin : six miroirs complets et reliés, commandes préservées, texte et droits relus, schéma décrit sans image et vérifications reproduites. Une aide encore française dans l’application demeure explicitement indiquée.
 
 ### Plan RC-F1 / RC-BI-02, lot 1 — corriger puis expliquer le code

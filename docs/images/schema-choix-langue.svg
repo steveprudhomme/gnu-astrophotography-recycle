@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
+  <title id="title">Choisir une langue / Choose a language</title>
+  <desc id="desc">Schéma explicatif sans données : les pages françaises et anglaises conservent les mêmes commandes et limites. Explanatory diagram without data: French and English pages keep the same commands and limits.</desc>
+  <rect width="1000" height="440" fill="#f5f7fb"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#14243b">
+    <text x="500" y="42" font-size="25" font-weight="bold">Une page, deux langues / One page, two languages</text>
+    <rect x="55" y="82" width="380" height="104" rx="12" fill="#fff" stroke="#234b73" stroke-width="3"/>
+    <text x="245" y="122" font-size="23">Français / French</text><text x="245" y="157" font-size="20">README.md</text>
+    <rect x="565" y="82" width="380" height="104" rx="12" fill="#fff" stroke="#234b73" stroke-width="3"/>
+    <text x="755" y="122" font-size="23">Anglais / English</text><text x="755" y="157" font-size="20">README.en.md</text>
+    <path d="M245 190 L245 218 L500 218 L500 244 M755 190 L755 218 L500 218" fill="none" stroke="#234b73" stroke-width="3"/>
+    <path d="M490 234 L500 247 L510 234" fill="none" stroke="#234b73" stroke-width="3"/>
+    <rect x="205" y="252" width="590" height="89" rx="12" fill="#e4eef7" stroke="#234b73" stroke-width="3"/>
+    <text x="500" y="288" font-size="23">Mêmes commandes et limites</text><text x="500" y="321" font-size="23">Same commands and limits</text>
+    <text x="500" y="386" font-size="20">Autre page encore française ? Le lien l’indique.</text>
+    <text x="500" y="416" font-size="20">Another page still in French? The link says so.</text>
+  </g>
+</svg>

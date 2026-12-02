@@ -152,3 +152,12 @@ Plan changes to displayed messages or options separately.
 Defects found during review retain their own tasks and tests; never hide fixes within a translation.
 Real images retain their bytes. Adapt captions and descriptions without fabricating screenshots.
 Verify versions against the same facts and limitations before claiming the entire effort complete.
+
+## Six English entry pages
+
+The entry-page batch adds complete English mirrors for README, INSTALL, CONTRIBUTING, GOVERNANCE, VERSIONING and LICENSE-NOTICE.
+The [language walkthrough](LIRE-EN-DEUX-LANGUES.md) links all six pairs and explains how to return to French.
+The application stays at `0.17.0-alpha.2` / `0.17.0a2`. Current-version notices in INSTALL and GOVERNANCE are updated in both languages; historical version references remain.
+The earlier inventories keep their original commit and counts. They are snapshots, not a live translation certificate.
+ROADMAP, CHANGELOG, AGENTS, the candidate journal and remaining guides still need complete English mirrors.
+Command blocks remain identical, including French comments inside them. The surrounding English text explains their meaning.
