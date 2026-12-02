@@ -84,6 +84,7 @@ Cette étape prépare les entrées ; elle ne lance pas encore la recherche réel
 - [ ] **P06-06 — Décider le passage.** Terminer seulement si toutes les copies et fenêtres retenues possèdent une décision explicite, les budgets et limites sont consignés et la revue n'a aucun défaut bloquant. Publier par PR, vérifier `main`, puis planifier séparément T1 avant la recherche réelle. Un refus de préparation reste un résultat ; ne pas élargir le choix pour le cacher.
 
 **Limites.** Copies locales uniquement, sans USB, copie supplémentaire, requête astronomique ou nouvelle publication réelle.
+Fichiers du coordinateur : `examples/prepare_archive_pilot.py`, `tests/test_archive_pilot_preparation.py`, `docs/PREPARER-PILOTE-LOCAL.md`, sa version `docs/en/`, un schéma fictif, le tutoriel et les Markdown de statut. L'exemple est une recette expérimentale, sans nouvelle commande `gar` ou API stable. Les trois agents restent en lecture seule.
 Les heures restent déclarées et les mesures célestes non qualifiées. Aucun candidat n'est créé pendant cette préparation.
 La mémoire disponible est une photographie du système ; le modèle de chargement ne mesure pas le pic total du futur traitement.
 Le quota est vérifié entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
