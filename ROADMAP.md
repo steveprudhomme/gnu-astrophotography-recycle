@@ -106,6 +106,21 @@ Une cible déclarée dans un en-tête ne confirme pas sa récupération par le d
 
 **Complément de mesure, avant correction.** Le premier suivi mémoire observait le petit lanceur Windows du Python virtuel, qui crée un autre processus interpréteur. Sa valeur ne mesure pas la mémoire de l'analyse. Conserver cet essai et ses métriques brutes avec cette limite. Le coordinateur fera déclarer son PID à l'interpréteur avant le calcul, ouvrira le suivi sur ce PID puis autorisera le départ. Rejouer les mêmes entrées et paramètres dans une sortie neuve ; vérifier l'équivalence des résultats. Aucune correction applicative ou adaptation de seuil.
 
+### Plan R29-D1 — diagnostiquer les refus conservés, sans nouveau recalage
+
+Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts, tests et diagnostics.
+But : expliquer quels contrôles gelés refusent les modèles déjà conservés par T1-P, sans chercher un autre modèle ou candidat.
+Les preuves du rejeu T1-P sont les seules entrées réelles ; les rapports diagnostiques réels restent privés.
+
+- [ ] **RD1-01 — Préserver et borner.** Coordinateur : empreintes des rapports survey et résultats de fenêtres T1-P ; lecture des seuls chemins explicitement liés sous `local/`. Aucune lecture FITS, copie USB, nouvelle mesure, ajustement, injection ou requête astronomique. Conserver les sources et résultats historiques intacts.
+- [ ] **RD1-02 — Expliquer les portes.** Agent moteur : nouveau `examples/diagnose_archive_registration.py`. Lecture des seuls rapports JSON, contrôles de forme et cohérence, critères figés identifiés par source/valeurs. Détailler chaque modèle, référence séparée, ajustement/contrôle et portes numériques : satisfaites, échouées ou inconnues. Distinguer résultat scientifique insuffisant, preuve absente et incohérence logicielle ; ne pas inventer de cause physique. Comparer décision restituée et booléens stockés sans les corriger. Pas de chargement pixels ou appel des solveurs/détecteurs. Commentaires/docstrings utiles FR/EN, avis GPL et titulaire.
+- [ ] **RD1-03 — Vérifier indépendamment en interne.** Agent vérification : nouveau `tests/test_archive_registration_diagnostic.py`, jeux entièrement fictifs. Frontières des six critères, valeurs absentes/non finies, référence, booléens contradictoires et entrée corrompue ; aucun appel scientifique ou entrée réelle dans les tests. Relire le helper et la portée ; ne pas modifier d’autre fichier. Cette revue interne ne vaut pas qualification scientifique.
+- [ ] **RD1-04 — Enseigner avec des exemples inventés.** Agent pédagogie : `docs/DIAGNOSTIC-RECALAGE-ARCHIVES.md`, miroir anglais et `docs/images/schema-portes-recalage.svg`. Définir étoile de contrôle, cellule, quadrant, résidu et refus dès 10 ans ; petit rapport fictif reproductible sans FITS, commandes exactes, résultats/erreurs, description sans image. Aucune valeur d’observation nouvelle publiée.
+- [ ] **RD1-05 — Exécuter et contrôler.** Coordinateur : contrat des entrées finalisé avant exécution, lecture locale des rapports T1-P conservés, nouveau bilan privé et empreintes avant/après. Expliquer la couverture par fenêtre, garder causes inconnues et contradictions. Vérifier tests ciblés, absence de modification applicative et exercice fictif depuis commit propre. Chapitre 53 du tutoriel, MD, README FR/EN, CHANGELOG et ROADMAP concernés. Pas de grande fouille ni de prétention de récupération naturelle.
+- [ ] **RD1-06 — Publier le diagnostic de méthode.** Plan/étapes committés et publiés, revue et PR, intégration puis contrôle distant/local. Résultats réels détaillés privés ; seule méthode et illustrations fictives publiques. Version applicative `0.17.0-alpha.2` conservée : recette expérimentale sans modification de la surface `gar`, des moteurs ou seuils. Aucun tag/release. R29-D2 reste séparé ; vérifier le quota au point sûr.
+
+Critère de fin : chaque modèle conservé reçoit des portes explicites ou une raison d’impossibilité, sans modifier son verdict ; une divergence reste visible. Reproduction fictive propre et anciens rapports préservés.
+
 ### Bilan T1-P — essai limité, couverture partielle
 
 Plans `e2b0b80` et `8350db5` publiés avant le lanceur et sa correction de mesure.
@@ -353,7 +368,7 @@ Ce lot ne traduit pas encore tout ROADMAP, CHANGELOG, le journal scientifique ou
 - [x] **BIA-02 — Traduire à trois.** Agent accueil : `README.en.md` ; agent installation : `INSTALL.en.md` ; agent règles : `CONTRIBUTING.en.md`, `GOVERNANCE.en.md`, `VERSIONING.en.md`, `LICENSE-NOTICE.en.md`. Lire sources complètes, guide de rédaction et glossaire. Conserver commandes, noms, identifiants, nombres, réserves, licences et titres officiels. Ne pas traduire les chaînes des commandes. Liens vers miroirs existants, français signalé sinon. Aucun commit, changement de branche ou publication par les agents.
 - [x] **BIA-03 — Relier et expliquer.** Coordinateur : ajouter les six liens de langue réciproques dans les sources, créer `docs/LIRE-EN-DEUX-LANGUES.md` et miroir anglais, schéma bilingue fictif et chapitre 52 du tutoriel. Définir miroir, lien et copie ; montrer le choix d’une langue sans renommer de fichiers ou toucher aux données. Décrire résultat attendu et lien encore français.
 - [x] **BIA-04 — Vérifier.** Comparer les blocs de commandes et identifiants des six paires, relire toutes leurs sections, liens locaux et images. Garder les avis officiels et droits de tiers exacts ; aucune nouvelle recherche normative, promesse de conformité ou validation enfant. Aucun changement Python, test scientifique, requête astronomique, FITS ou USB. Les tests déjà exécutés ne deviennent pas une validation de traduction. Reproduction des contrôles depuis une copie propre.
-- [ ] **BIA-05 — Publier le bilan.** Actualiser BILINGUISME FR/EN, CHANGELOG et ROADMAP avec les limites et la liste des miroirs. Garder l’inventaire daté existant inchangé. Version applicative `0.17.0-alpha.2` conservée pour ce lot documentaire. Revue, PR, intégration et comparaison GitHub/distant/local ; aucun tag ou release. Vérifier le quota à la fin et poursuivre seulement au-dessus du point d’arrêt convenu.
+- [x] **BIA-05 — Publier le bilan.** Actualiser BILINGUISME FR/EN, CHANGELOG et ROADMAP avec les limites et la liste des miroirs. Garder l’inventaire daté existant inchangé. Version applicative `0.17.0-alpha.2` conservée pour ce lot documentaire. Revue, PR, intégration et comparaison GitHub/distant/local ; aucun tag ou release. Vérifier le quota à la fin et poursuivre seulement au-dessus du point d’arrêt convenu.
 
 **Précision avant correction éditoriale.** INSTALL et GOVERNANCE présentent encore `0.16.0-alpha.1` comme version courante. Le coordinateur corrigera uniquement ces annonces actuelles en `0.17.0-alpha.2` / `0.17.0a2`, et précisera la conservation du code des anciennes recettes dans INSTALL. Les états historiques restent datés et inchangés. Les miroirs appliqueront ces mêmes corrections. Aucune instruction ou dépendance applicative modifiée.
 
@@ -373,7 +388,7 @@ Les paragraphes, résultats et réserves sont relus par le traducteur puis en re
 Les anciennes commandes d’analyse ne sont pas rejouées pour cette traduction. Les cinq images de l’accueil sont partagées avec descriptions anglaises, sans nouveau média réel.
 Les références officielles et COPYING restent intacts ; les inventaires datés ne sont pas réécrits.
 Version applicative `0.17.0-alpha.2` conservée. Les autres MD, interfaces et supports scientifiques restent dans BI-02 à BI-05.
-La PR et la vérification distante/locale terminent BIA-05 ; aucun tag ou release automatique.
+Intégration par la PR nº 27 ; GitHub, référence distante et copies locales concordent à `14df3d6`. Aucun tag ou release automatique.
 
 ### Plan RC-F1 / RC-BI-02, lot 1 — corriger puis expliquer le code
 
