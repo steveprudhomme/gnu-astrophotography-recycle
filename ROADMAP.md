@@ -68,8 +68,6 @@ Le budget concerne le chargement estimé, pas le pic mémoire total.
 Les positions en pixels ne suffisent pas à identifier un objet céleste ; les références hors ligne ne qualifient pas l'horloge.
 Ce lot n'ajoute aucun candidat réel et ne garantit pas la récupération de tous les mobiles.
 
-### Bilan R29-C5
-
 ### Plan détaillé R29-06 — préparer un pilote local borné
 
 Plan du 2 décembre 2026, après intégration de C5 par la PR nº 22.

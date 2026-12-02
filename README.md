@@ -28,6 +28,7 @@ Le [plan de reprise](ROADMAP.md#reprise-du-28-novembre-2026) décrit les vérifi
 R29-C5 intègre les commandes expérimentales `archive-survey` et `archive-gallery`.
 Le contrat est disponible en [français](docs/CONTRAT-FOUILLE-ARCHIVES.md) et en [anglais](docs/en/CONTRAT-FOUILLE-ARCHIVES.md).
 Le [guide illustré](docs/FOUILLE-ARCHIVES.md) fournit un atelier fictif, les commandes, les refus et les limites.
+La préparation du prochain pilote possède aussi un guide [FR](docs/PREPARER-PILOTE-LOCAL.md) / [EN](docs/en/PREPARER-PILOTE-LOCAL.md), avec une recette fictive et les contrôles avant recherche.
 Le pilote réel reste une étape distincte ; aucun nouveau candidat réel n'est publié ici.
 
 Le [guide illustré de provenance des copies](docs/PROVENANCE-COPIES.md) accompagne le correctif préparatoire R29-C1.

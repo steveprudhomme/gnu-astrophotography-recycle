@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+<title id="title">Fenêtres du pilote / Pilot windows</title>
+<desc id="desc">Exemple fictif de dix-huit poses. Fenêtres 1 à 8, 5 à 12, 9 à 16 et 11 à 18. La dernière partage six poses avec la précédente pour couvrir la fin. Fictional eighteen-frame example. Windows 1–8, 5–12, 9–16 and 11–18. The last overlaps six frames to cover the tail.</desc>
+<rect width="1100" height="540" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#16324f">
+<text x="35" y="42" font-size="26" font-weight="bold">Préparer sans détecter / Prepare without detecting</text>
+<text x="35" y="78" font-size="19">EXEMPLE FICTIF : 18 poses / FICTIONAL EXAMPLE: 18 frames</text>
+<text x="35" y="119" font-size="17">Pose / Frame</text>
+<g font-size="17" text-anchor="middle">
+<text x="180" y="119">1</text><text x="226" y="119">2</text><text x="272" y="119">3</text><text x="318" y="119">4</text><text x="364" y="119">5</text><text x="410" y="119">6</text><text x="456" y="119">7</text><text x="502" y="119">8</text><text x="548" y="119">9</text><text x="594" y="119">10</text><text x="640" y="119">11</text><text x="686" y="119">12</text><text x="732" y="119">13</text><text x="778" y="119">14</text><text x="824" y="119">15</text><text x="870" y="119">16</text><text x="916" y="119">17</text><text x="962" y="119">18</text>
+</g>
+<g fill="#eaf2f8" stroke="#355c7d" stroke-width="2">
+<rect x="157" y="145" width="368" height="44" rx="8"/><rect x="341" y="212" width="368" height="44" rx="8"/><rect x="525" y="279" width="368" height="44" rx="8"/><rect x="617" y="346" width="368" height="44" rx="8"/>
+</g>
+<g font-size="20"><text x="35" y="174">F1 / W1</text><text x="35" y="241">F2 / W2</text><text x="35" y="308">F3 / W3</text><text x="35" y="375">F4 / W4</text></g>
+<g font-size="20" font-weight="bold" text-anchor="middle"><text x="341" y="174">1–8</text><text x="525" y="241">5–12</text><text x="709" y="308">9–16</text><text x="801" y="375">11–18</text></g>
+<text x="35" y="440" font-size="20">Recouvrement courant : 4 poses / Usual overlap: 4 frames.</text>
+<text x="35" y="475" font-size="20" font-weight="bold">Dernier recouvrement : 6 poses / Final overlap: 6 frames.</text>
+<text x="35" y="512" font-size="18">F = fenêtre / W = window. Vérifier les copies ≠ détecter / Checking copies ≠ detecting.</text>
+</g></svg>

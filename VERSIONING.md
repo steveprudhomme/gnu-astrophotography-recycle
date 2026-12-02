@@ -10,6 +10,10 @@ Les mentions de version `0.16` ci-dessous décrivent les livraisons préparatoir
 La révision bilingue avance par fichiers ; elle ne constitue pas encore une traduction de tout le dépôt.
 Aucun tag, release ou remplacement d'une version publiée n'est effectué.
 
+R29-06 ajoute une recette expérimentale dans `examples/` et ses tests fictifs pour préparer un pilote.
+Elle ne modifie aucune commande `gar`, fonction applicative ou garantie de format promise par les contrats.
+La version `0.17.0-alpha.1` / `0.17.0a1` est conservée ; les paramètres et preuves de préparation ont leur propre schéma `1.0`.
+
 La publication documentaire ciblée du 18 novembre 2026 ajoute un journal, des données autorisées, un manuscrit et une recette expérimentale dans `examples`.
 Elle conserve la surface `gar`, ses contrats et la version `0.16.0-alpha.1`.
 Les schémas du jeu public et du journal sont distincts de la version applicative.
