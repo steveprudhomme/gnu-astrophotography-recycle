@@ -361,6 +361,8 @@ Les calculs, profils, seuils, modèles, recettes et résultats historiques reste
 **Helpers du coordinateur.** `archive_provenance.py`, `archive_load_budget.py`, `archive_gallery_integrity.py` ; `archive_privacy.py` porte seulement RC-F1 et ses explications utiles.
 **Critère de fin.** Erreurs de configuration maîtrisées, explications révisées dans les fichiers attribués, AST conservés pour commentaires seuls, tests adaptés réussis, sources et versions cohérentes. Le chantier des exemples/tests et la traduction de tous les MD restent distincts. Contrôler le quota entre étapes et s'arrêter au premier point sûr à 75 % restant ou moins.
 
+**Complément après vérification, publié avant adaptation.** La suite complète conserve son échec initial : 810 tests passent, 60 échouent et 205 montages échouent. Les recettes historiques vérifient les octets de `registration.py`, `moving.py`, `moving_reports.py` et `slow_moving.py`, pas seulement leurs instructions. Leurs empreintes ne seront pas remplacées pour faire passer les tests. Conserver les versions commentées dans `docs/code-bilingue/`, avec guide de lecture FR/EN et empreintes de correspondance ; restaurer exactement les quatre sources exécutées depuis la sauvegarde. Les copies expliquées ne sont pas importées par l'application. Vérifier AST des copies et octets des originaux, puis rejouer la suite. Le coordinateur conserve les preuves du premier essai et les anciens résultats. Cette exception documente des moteurs gelés ; elle ne prétend pas que tous les fichiers exécutés portent des commentaires bilingues.
+
 ### Plan BI-01 / RC-BI-01 — inventorier avant de traduire et commenter
 
 Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts et fichiers d'inventaire.
