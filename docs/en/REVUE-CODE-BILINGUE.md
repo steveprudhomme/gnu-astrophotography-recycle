@@ -188,7 +188,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 & $python -m pytest tests/test_bilingual_annotations.py -q
 ```
 
-**Expected result.** Twenty pairs pass: four engines and sixteen examples. This checks hashes and instructions after removing docstrings for comparison.
+**Expected result.** 28 pairs pass: four engines and 24 examples. This checks hashes and instructions after removing docstrings for comparison.
 If a pair fails, preserve the message and check the repository commit. Do not change hashes to hide the difference.
 A hash is a code computed from file bytes. AST is Python's parsed instruction structure; it is explained earlier in this guide.
 The index records each new recipe's source commit, separate from the first four engines' initial baseline.
@@ -208,3 +208,11 @@ The [L2 pathway](CONTROLE-MESURES-PUBLIEES.md) explains checking the four previo
 Their points are preserved, including outside the frame. Tests stay synthetic and new real values stay local.
 Astropy reading, the L1 factory and the historical function are checked; no engine or threshold is modified.
 Successful optimisation confirms neither object, identity, clock nor scientific quality.
+
+## Read the small starting workshops
+
+Eight new FR/EN copies explain how to build examples for inventory, sessions, work copies, WCS, astrometry, registration, Gaia comparison and dates.
+The [copy table](code-bilingue/README.md) links their originals. Comments distinguish invented numbers, construction choices and limits.
+[Chapter 61](TUTORIEL.md#61-understand-the-rules-and-read-a-synthetic-workshop) guides reading two workshops and checking all 28 pairs.
+Copies are neither application modules nor launchers. Their fidelity is checked as Python text, without execution.
+Other examples and tests will continue through staged reviews; no claim of exhaustive commenting or scientific validity is made.

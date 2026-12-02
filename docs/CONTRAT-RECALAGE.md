@@ -1,5 +1,7 @@
 # Recalage relatif exploratoire 1.0
 
+[English version](en/CONTRAT-RECALAGE.md).
+
 `gar register` utilise exclusivement les copies d’un `workset.json` local, une référence et des indices de poses distincts (numérotation à partir de 1). Les chemins sources historiques ne sont jamais consultés. Les chemins hors de `local/` sont refusés avant de les sonder ; liens et jonctions sont refusés en parcourant les parents depuis la racine. Les empreintes des copies sont vérifiées avant/après. Aucune image n’est réenregistrée, rééchantillonnée ou modifiée. Aucun réseau ni support externe n’est nécessaire.
 
 ## Détection et ajustement

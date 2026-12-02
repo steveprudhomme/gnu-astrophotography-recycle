@@ -1,5 +1,7 @@
 # Diagnostic temporel 1.0 — contrat et limites
 
+[English version](en/CONTRAT-HORODATAGES.md).
+
 La commande `gar timing` lit un manifeste d’inventaire local 1.0. Elle ne rouvre pas les FITS, ne modifie pas le manifeste et ne déplace aucune observation. Conserver ses sorties dans `local/` sur l’ordinateur, jamais sur le support externe. Les protections de destination sont identiques à celles du regroupement des séances.
 
 ## Ce que le diagnostic établit

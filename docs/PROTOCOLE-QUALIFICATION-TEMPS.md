@@ -1,5 +1,7 @@
 # Protocole préparatoire de qualification temporelle
 
+[English version](en/PROTOCOLE-QUALIFICATION-TEMPS.md).
+
 **État : protocole proposé, aucun essai instrumental réalisé par ce lot.** Les copies locales servent à préparer le dossier ; aucune acquisition, action sur le télescope ou consultation du support USB n’est effectuée. Une future campagne demandera son propre plan préalable, un matériel de référence caractérisé et une revue des résultats.
 
 ![Schéma conceptuel de la chaîne à caractériser, de la référence indépendante à l’horodatage FITS](images/schema-qualification-temps.png)

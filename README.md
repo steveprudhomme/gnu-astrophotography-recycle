@@ -257,3 +257,5 @@ Voir [gouvernance](GOVERNANCE.md), [licences tierces](docs/LICENCES-TIERCES.md) 
 Une [note de propositions pour les métadonnées Seestar S50](docs/PROPOSITIONS-SEESTAR-S50.md) rassemble les demandes de clarification et améliorations à discuter avec la communauté, en séparant constats limités et recommandations.
 
 [English version — Seestar S50 FITS recommendations](docs/SEESTAR-S50-FITS-RECOMMENDATIONS.en.md), including the translated illustration and references.
+
+Les [règles des données dans les deux langues](docs/LIRE-EN-DEUX-LANGUES.md#6-lire-les-règles-des-données) et le [chapitre 61 illustré](docs/TUTORIEL.md#61-comprendre-les-règles-et-lire-un-atelier-fictif) aident à relier les contrats aux ateliers fictifs expliqués.

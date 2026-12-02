@@ -207,6 +207,86 @@
       "runtime_bytes_restored_exactly": true,
       "reading_copy_imported_by_application": false,
       "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/make_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_demo.py",
+      "runtime_sha256": "22309012f80635cca6a503477702668654a01ba6d2f332fce25e87742ad1bbef",
+      "annotated_sha256": "28038beec334e3b08dceaa5ba4771eee0c41830a1d6dc35e231e7b789e20aa96",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_sessions_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_sessions_demo.py",
+      "runtime_sha256": "bf6e14fa3da667344bf97f8dfe8cc0052fa368ad8f11aa1d8d3220d4ea68e99f",
+      "annotated_sha256": "8edb3bc8c614a3df550f344a1a34053a24589e9932bd08c53fe9f1edba045cd2",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_workset_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_workset_demo.py",
+      "runtime_sha256": "baf5fe4f3092a1d4bd8f85eb05bde3e9a734ac5360d1adb0aa228ba125136558",
+      "annotated_sha256": "fc790b9a2cce1accf13839c232f2a6068d26727e84a10bcf0a7bba618fe5990b",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_wcs_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_wcs_demo.py",
+      "runtime_sha256": "4bde0f039dbc466de6bfe1d046bee0235b562f4e426375008e7382060109d572",
+      "annotated_sha256": "16516fe1135d3e7cb49ec0ec84dcf9fcc78928c8d5c63639b7217c345fa2badd",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_astrometry_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_astrometry_demo.py",
+      "runtime_sha256": "0630eb0c60e5a2362cc229507abb0df0932c2ec1b29b1379f0249d4d58d41b0b",
+      "annotated_sha256": "10c3546d0a49fc54eaf82e13f9d15d7170245599774b1f74f1695d87c2273a4a",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_registration_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_registration_demo.py",
+      "runtime_sha256": "0705ca07e600af8543cc288e95f735c031e0136bd6b9d7b10d95f231f75b7e24",
+      "annotated_sha256": "16c31fd5e728dd76f06f20650ec6d3b887b87850dbdc44b5bd28bb0fc1ef9144",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_gaia_frames_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_gaia_frames_demo.py",
+      "runtime_sha256": "970a2242acb136248b5515da3d7b5840c756b37bd2bb90e9f4bde4a7675fb4e2",
+      "annotated_sha256": "2e74320140353ab65587e9dc1f1e3ccd292644b2d26757fd60354359bbb70c33",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_timing_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_timing_demo.py",
+      "runtime_sha256": "83b26fe8fc7e87037e7ff76d4bc44c3b62a72f588c3547b1b4f6038c5c95f298",
+      "annotated_sha256": "b0b0d7aa8475a82f1fcbd362b11b8faa4711c81bb6c2e75fad5457adce5d3813",
+      "source_baseline_commit": "ac1ee001dd4eb62f7711829313cf3c41873b2032",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
     }
   ]
 }

@@ -257,3 +257,5 @@ See [governance](GOVERNANCE.en.md), [third-party licences (French)](docs/LICENCE
 A [note proposing Seestar S50 metadata improvements (French)](docs/PROPOSITIONS-SEESTAR-S50.md) gathers clarification requests and improvements for discussion with the community. It separates limited findings from recommendations.
 
 [English version — Seestar S50 FITS recommendations](docs/SEESTAR-S50-FITS-RECOMMENDATIONS.en.md), including the translated illustration and references.
+
+The [data rules in both languages](docs/en/LIRE-EN-DEUX-LANGUES.md#6-read-the-data-rules) and [illustrated chapter 61](docs/en/TUTORIEL.md#61-understand-the-rules-and-read-a-synthetic-workshop) help relate contracts to explained synthetic workshops.

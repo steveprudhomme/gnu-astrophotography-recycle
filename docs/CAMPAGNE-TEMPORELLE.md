@@ -1,5 +1,7 @@
 # Fiche opérationnelle d’une future campagne temporelle
 
+[English version](en/CAMPAGNE-TEMPORELLE.md).
+
 **État : préparation non exécutée.** Le dossier logiciel 0.9 a déjà collecté les déclarations des copies locales. Cette fiche rend la suite renseignable : configuration, moyens disponibles, critères, planning et journaux. Elle n’ajoute ni commande d’acquisition ni validation automatique. Aucun accès USB ou au télescope n’est nécessaire pour préparer les documents.
 
 ![Schéma conceptuel de préparation, revue avant essai et décision séparée pour les archives](images/fiche-campagne-temps.png)

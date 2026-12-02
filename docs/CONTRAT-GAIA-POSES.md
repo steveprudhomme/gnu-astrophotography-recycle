@@ -1,5 +1,7 @@
 # Comparaison Gaia des poses — contrat 1.0
 
+[English version](en/CONTRAT-GAIA-POSES.md).
+
 `gar gaia-frames` compare les détections réservées avant recalage aux références d’un catalogue local. Les modèles de `gar register` sont **gelés** : aucun ajustement, résolution, correction du biais ou écrêtage après association. Le contrôle porte sur les coordonnées obtenues par composition pose → pixels de référence → WCS céleste avec SIP.
 
 ## Entrées et préservation

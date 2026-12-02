@@ -1,5 +1,7 @@
 # Comparaison astrométrique exploratoire 1.0
 
+[English version](en/CONTRAT-ASTROMETRIE.md).
+
 `gar astrometry` lit un lot de copies vérifiées et un catalogue CSV local. Tous les chemins doivent rester dans `local/` du projet, sans liens ou jonctions. La copie choisie est vérifiée par SHA-256 avant/après ; l’original externe n’est jamais ouvert. Aucun service réseau n’est appelé pendant cette analyse.
 
 ## Préparer le catalogue séparément

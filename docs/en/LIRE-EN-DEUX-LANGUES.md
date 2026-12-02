@@ -77,5 +77,29 @@ The French and English pages explain its use without replacing that reference.
 Third-party data keep their own rights.
 
 The [accessible writing rules, in French](../REDACTION-ACCESSIBLE.md) guide this work.
-The age-ten goal remains a teaching goal, without certification, complete WCAG conformity or a verified school reading level.
+The age 10 goal remains a teaching goal, without certification, complete WCAG conformity or a verified school reading level.
 
+
+## 6. Read the data rules
+
+These fourteen guides have complete English mirrors. They describe the same inputs, outputs, refusals and limits.
+A translation reruns no calculation and changes no criteria.
+
+| Need | Français | English |
+|---|---|---|
+| Inventory | [Inventaire](../CONTRAT-INVENTAIRE.md) | [Inventory](CONTRAT-INVENTAIRE.md) |
+| Sessions | [Séances](../CONTRAT-SEANCES.md) | [Sessions](CONTRAT-SEANCES.md) |
+| Work copies | [Copies de travail](../CONTRAT-WORKSET.md) | [Work copies](CONTRAT-WORKSET.md) |
+| WCS coordinates | [Repère WCS](../CONTRAT-WCS.md) | [WCS coordinates](CONTRAT-WCS.md) |
+| Astrometry | [Astrométrie](../CONTRAT-ASTROMETRIE.md) | [Astrometry](CONTRAT-ASTROMETRIE.md) |
+| Registration | [Recalage](../CONTRAT-RECALAGE.md) | [Registration](CONTRAT-RECALAGE.md) |
+| Frame comparison with Gaia | [Comparaison Gaia des poses](../CONTRAT-GAIA-POSES.md) | [Frame comparison with Gaia](CONTRAT-GAIA-POSES.md) |
+| Declared timestamps | [Horodatages déclarés](../CONTRAT-HORODATAGES.md) | [Declared timestamps](CONTRAT-HORODATAGES.md) |
+| Time evidence | [Preuves de temps](../CONTRAT-PREUVES-TEMPS.md) | [Time evidence](CONTRAT-PREUVES-TEMPS.md) |
+| Campaign sheet | [Fiche de campagne](../CAMPAGNE-TEMPORELLE.md) | [Campaign sheet](CAMPAGNE-TEMPORELLE.md) |
+| Time protocol | [Protocole de temps](../PROTOCOLE-QUALIFICATION-TEMPS.md) | [Time protocol](PROTOCOLE-QUALIFICATION-TEMPS.md) |
+| Copy provenance | [Provenance des copies](../PROVENANCE-COPIES.md) | [Copy provenance](PROVENANCE-COPIES.md) |
+| Load budget | [Budget de chargement](../BUDGET-CHARGEMENT.md) | [Load budget](BUDGET-CHARGEMENT.md) |
+| Gallery consistency | [Cohérence de galerie](../GALERIE-COHERENTE.md) | [Gallery consistency](GALERIE-COHERENTE.md) |
+
+[Chapter 61](TUTORIEL.md#61-understand-the-rules-and-read-a-synthetic-workshop) links these rules to explained code copies, with a diagram and a reading exercise.

@@ -213,3 +213,12 @@ Le [guide des quatre mesures publiques](CONTROLE-MESURES-PUBLIEES.md) et son mir
 Le nouveau programme et ses tests sont commentés en FR/EN. Les tests utilisent exclusivement des fichiers fictifs.
 Le chapitre 60 reprend une figure historique autorisée avec descriptions françaises et anglaises. Aucun nouveau média réel n’est publié.
 Les autres guides et l’interface restent à traduire selon les tâches ouvertes de ROADMAP.
+
+## Quatorze guides de règles et huit ateliers expliqués
+
+Le lot D ajoute quatorze miroirs complets : contrats d’inventaire, séances, copies, WCS, astrométrie, recalage et comparaison Gaia ; puis temps déclaré, preuves, campagne, protocole, provenance, budget et galerie.
+Le [choix des guides](LIRE-EN-DEUX-LANGUES.md#6-lire-les-règles-des-données) relie chaque paire.
+Les commandes restent littérales. Déclarations, refus et incertitudes ne deviennent pas des validations par traduction.
+Huit copies supplémentaires expliquent les ateliers fictifs correspondants ; l’index atteint 28 paires.
+Le [chapitre 61](TUTORIEL.md#61-comprendre-les-règles-et-lire-un-atelier-fictif) propose une lecture illustrée, sans lancer ces copies.
+Les originaux et les vingt copies antérieures restent intacts. Les autres guides, messages, modèles et inscriptions graphiques restent à traiter.

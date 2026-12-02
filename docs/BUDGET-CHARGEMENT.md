@@ -1,5 +1,7 @@
 # Prévoir la place avant de charger des images
 
+[English version](en/BUDGET-CHARGEMENT.md).
+
 **Actualisation C5.** Le [pilote complet](CONTRAT-FOUILLE-ARCHIVES.md) intègre ce contrôle et l'option `--maximum-load-mib`.
 Les mentions du branchement local ci-dessous décrivent C2 avant cette livraison ; les patchs restent des preuves historiques.
 
