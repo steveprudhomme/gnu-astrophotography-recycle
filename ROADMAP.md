@@ -431,6 +431,7 @@ But : distinguer bruit, finitude et statut d’optimisation sur quatre images en
 - [ ] **L1-05 — Reproduire et publier.** Coordinateur : revue croisée, tests adaptés, exécution des commandes depuis commit propre, contrôle des empreintes des sources et vingt copies existantes. Ajouter chapitre 59 illustré FR/EN, bilan, liens, CHANGELOG et suivi de code. Publier par PR puis vérifier GitHub/local. Les autres traductions restent ouvertes. Version `0.17.0-alpha.3` conservée : outil diagnostique autonome expérimental, aucune nouvelle commande `gar`, correction applicative ou release.
 
 Cas fixés avant code, chacun en tableau 128×128, coordonnées natives à origine zéro. L’image nominale est un bruit normal de moyenne zéro et écart-type un, graine `2026120201`, plus une ligne gaussienne d’amplitude 8 et largeur 1,1 pixel, centrée sur y = 48 + 0,1x. Points initiaux `[0,48]` et `[127,60.7]`.
+Formule fixée : `rng=np.random.default_rng(2026120201)`, `yy,xx=np.indices((128,128))`, puis `rng.normal(0,1,(128,128))+8*np.exp(-0.5*((yy-(48+0.1*xx))/1.1)**2)`. La largeur 1,1 est l’écart-type gaussien. Le cas contrôlé utilise le statut `-99` et le message `controlled synthetic optimizer response; no Powell run`.
 1. `nominal` : ce tableau, statistique et Powell historiques réels, simplement observés.
 2. `constant_zero` : tableau nul, mêmes points, sans imposer une erreur ou un retour ; conserver le comportement réel et ses avertissements.
 3. `single_nan` : copie nominale avec le pixel `[64,64]` remplacé par NaN ; conserver le comportement sans forcer sa catégorie.

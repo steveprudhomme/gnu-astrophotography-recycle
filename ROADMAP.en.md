@@ -432,6 +432,7 @@ Goal: distinguish noise, finiteness and optimizer status on four entirely synthe
 - [ ] **L1-05 — Reproduce and publish.** Coordinator: cross-review, suitable tests, commands run from a clean commit, hashes of sources and twenty existing copies checked. Add illustrated FR/EN chapter 59, report, links, CHANGELOG and code-review tracking. Publish by PR, then verify GitHub/local. Other translations remain open. Version `0.17.0-alpha.3` retained: experimental standalone diagnostic tool, no new `gar` command, application fix or release.
 
 Cases fixed before code, each a 128×128 array, zero-origin native coordinates. The nominal image is normal noise with zero mean and unit standard deviation, seed `2026120201`, plus a Gaussian line of amplitude 8 and width 1.1 pixels, centred on y = 48 + 0.1x. Initial points `[0,48]` and `[127,60.7]`.
+Fixed formula: `rng=np.random.default_rng(2026120201)`, `yy,xx=np.indices((128,128))`, then `rng.normal(0,1,(128,128))+8*np.exp(-0.5*((yy-(48+0.1*xx))/1.1)**2)`. Width 1.1 is the Gaussian standard deviation. The controlled case uses status `-99` and message `controlled synthetic optimizer response; no Powell run`.
 1. `nominal`: this array, actual historical statistic and Powell, simply observed.
 2. `constant_zero`: a zero array, same points, without imposing an error or return; preserve actual behaviour and warnings.
 3. `single_nan`: nominal copy with pixel `[64,64]` replaced by NaN; preserve behaviour without forcing its category.
