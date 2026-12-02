@@ -355,6 +355,8 @@ Ce lot ne traduit pas encore tout ROADMAP, CHANGELOG, le journal scientifique ou
 - [ ] **BIA-04 — Vérifier.** Comparer les blocs de commandes et identifiants des six paires, relire toutes leurs sections, liens locaux et images. Garder les avis officiels et droits de tiers exacts ; aucune nouvelle recherche normative, promesse de conformité ou validation enfant. Aucun changement Python, test scientifique, requête astronomique, FITS ou USB. Les tests déjà exécutés ne deviennent pas une validation de traduction. Reproduction des contrôles depuis une copie propre.
 - [ ] **BIA-05 — Publier le bilan.** Actualiser BILINGUISME FR/EN, CHANGELOG et ROADMAP avec les limites et la liste des miroirs. Garder l’inventaire daté existant inchangé. Version applicative `0.17.0-alpha.2` conservée pour ce lot documentaire. Revue, PR, intégration et comparaison GitHub/distant/local ; aucun tag ou release. Vérifier le quota à la fin et poursuivre seulement au-dessus du point d’arrêt convenu.
 
+**Précision avant correction éditoriale.** INSTALL et GOVERNANCE présentent encore `0.16.0-alpha.1` comme version courante. Le coordinateur corrigera uniquement ces annonces actuelles en `0.17.0-alpha.2` / `0.17.0a2`, et précisera la conservation du code des anciennes recettes dans INSTALL. Les états historiques restent datés et inchangés. Les miroirs appliqueront ces mêmes corrections. Aucune instruction ou dépendance applicative modifiée.
+
 Critère de fin : six miroirs complets et reliés, commandes préservées, texte et droits relus, schéma décrit sans image et vérifications reproduites. Une aide encore française dans l’application demeure explicitement indiquée.
 
 ### Plan RC-F1 / RC-BI-02, lot 1 — corriger puis expliquer le code
