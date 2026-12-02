@@ -436,6 +436,14 @@ Les trois agents travaillent sur fichiers distincts, sans commit/branche/publica
 Critère de fin : sélection exacte, calcul historique fidèle, statuts et limites explicites, sources intactes, reproduction et GitHub vérifiés. Un éventuel statut numérique défavorable reste conservé ; les trois associations plausibles ne deviennent pas confirmées.
 Version `0.17.0-alpha.3` conservée pour cet outil expérimental hors surface `gar` ; aucun tag/release. Les traductions restantes continuent après ce contrôle. Quota contrôlé aux étapes ; arrêt au point sûr à 75 % disponibles ou moins.
 
+### Bilan RC-F3 / R29-L2 — contrôle borné reproduit
+
+Plans `9929b49` et `976543c` publiés avant le code ; outil figé au commit `af7c28f` avant la lecture réelle. Les 36 nouveaux tests utilisent uniquement des fichiers fictifs. Les calculs sur les seules copies publiques fixées ont leur journal et leurs résultats conservés en privé ; aucune valeur numérique réelle supplémentaire n’est publiée.
+
+Reproduction depuis le commit propre `a8f3569` : **80 tests ciblés réussis en 4,31 s**, trois blocs du guide et un bloc du chapitre 60 exécutés. Les JSON numériques et CSV des deux sorties sont identiques au premier essai ; les budgets variables restent séparés. Les 179 fichiers Python antérieurs et la figure historique sont exacts. Les empreintes des sources choisies restent inchangées. Vérification de 931 liens et ancres locaux et de neuf paires de documents. Dépendances préparées réutilisées ; aucune installation vierge qualifiée.
+
+Revue interne des trois attributions et du coordinateur, sans validation scientifique indépendante. Aucun USB, service astronomique, nouveau repérage ou changement de recette historique. Les trois associations restent plausibles et S04-01 reste douteuse/non identifiée. Version `0.17.0-alpha.3` conservée, sans tag/release. Publication et fusion à vérifier après revue ; aucun contrôle automatique GitHub configuré.
+
 ### Plan RC-F3 / R29-L1 — observer la robustesse d’une mesure isolée
 
 Plan du 2 décembre 2026. Publier et vérifier avant le nouveau diagnostic ou ses tests.

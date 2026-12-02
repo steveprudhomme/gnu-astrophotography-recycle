@@ -437,6 +437,14 @@ Three agents work in distinct files without commit/branch/publication. The coord
 Completion criterion: exact selection, faithful historical calculation, explicit statuses/limits, intact sources, reproduction and GitHub verified. Any adverse numerical status stays recorded; the three plausible associations do not become confirmed.
 Version `0.17.0-alpha.3` retained for this experimental tool outside the `gar` surface; no tag/release. Remaining translations continue after this check. Quota checked at milestones; stop safely with 75 % available or less.
 
+### RC-F3 / R29-L2 report — bounded check reproduced
+
+Plans `9929b49` and `976543c` published before code; tool frozen at commit `af7c28f` before real-data reading. The 36 new tests use synthetic files only. Calculations on the fixed public copies have their journal and results retained privately; no additional real numerical value is published.
+
+Reproduction from clean commit `a8f3569`: **80 targeted tests passed in 4.31 s**, three guide blocks and one chapter 60 block executed. Numerical JSON and CSV files from both outputs match the first trial; variable budgets remain separate. All 179 earlier Python files and the historical figure are exact. Selected-source hashes remain unchanged. Checked 931 local links and anchors and nine document pairs. Prepared dependencies reused; no fresh installation qualified.
+
+Internal review of the three assignments and by the coordinator, without independent scientific validation. No USB, astronomical service, new search or historical-recipe change. The three associations remain plausible and S04-01 remains doubtful/unidentified. Version `0.17.0-alpha.3` retained, without tag/release. Publication and merge to be checked after review; no automatic GitHub checks configured.
+
 ### Plan RC-F3 / R29-L1 — observe robustness of an isolated measurement
 
 Plan dated 2 December 2026. Publish and verify before the new diagnostic or tests.

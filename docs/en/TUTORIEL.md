@@ -3014,3 +3014,5 @@ New real reports and counts stay private under `local/`. Do not copy them to Git
 After a stop, save the message yourself in a private log; no automatic stop log is promised.
 The other twelve frames, private archives, USB and astronomical services stay outside this check.
 This pathway qualifies neither the clock, astrometry nor photometry.
+
+**Chapter 60 verification.** At clean commit `a8f3569`, all 80 targeted synthetic tests pass in 4.31 s. The four published blocks run; numerical reports and CSV files match the first trial, without publishing their values. All 179 earlier Python files, the figure and selected sources are preserved. Prepared dependencies reused; no fresh installation, instrumental accuracy or identity qualified.

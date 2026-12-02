@@ -3010,3 +3010,5 @@ Les nouveaux rapports et comptes réels restent privés dans `local/`. Ne pas le
 Après un arrêt, conserver soi-même le message dans un journal privé ; aucun journal automatique d’arrêt n’est promis.
 Les douze autres poses, les archives privées, l’USB et les services astronomiques restent hors du contrôle.
 Ce parcours ne qualifie ni l’horloge, ni l’astrométrie, ni la photométrie.
+
+**Vérification du chapitre 60.** Au commit propre `a8f3569`, les 80 tests fictifs ciblés passent en 4,31 s. Les quatre blocs publiés sont exécutés ; les rapports numériques et CSV concordent avec le premier essai, sans publier leurs valeurs. Les 179 fichiers Python antérieurs, la figure et les sources choisies sont préservés. Dépendances préparées réutilisées ; aucune installation vierge, précision instrumentale ou identité qualifiée.
