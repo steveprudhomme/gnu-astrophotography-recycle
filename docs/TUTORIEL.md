@@ -2369,3 +2369,48 @@ Never edit checkpoint hashes to bypass a refusal. Choose any different profile b
 The [English contract](en/CONTRAT-FOUILLE-ARCHIVES.md) defines inputs, budgets, exit codes and scientific limits.
 The bilingual diagram shows local copies, checks before pixels, window search with checkpoints and a gallery retaining refusals.
 Loading estimates are not process-wide memory guarantees. Candidates remain proposals, not confirmed discoveries.
+
+## 48. Vérifier un petit lot avant de rechercher des objets
+
+Le guide de préparation existe en [français](PREPARER-PILOTE-LOCAL.md) et en [anglais](en/PREPARER-PILOTE-LOCAL.md).
+Il donne toutes les commandes pour refaire cette étape avec des images inventées.
+Un pilote est un essai limité avant un traitement plus grand.
+
+![Schéma fictif bilingue : les quatre fenêtres couvrent les dix-huit poses, avec un dernier recouvrement de six poses](images/schema-preparation-pilote.svg)
+
+**Lire sans image.** Pour dix-huit poses, les fenêtres couvrent 1–8, 5–12, 9–16 et 11–18.
+Le recouvrement courant vaut quatre poses. La dernière fenêtre partage six poses pour couvrir la fin.
+La règle reste celle du moteur existant. Ce dessin n'est pas une observation ou une capture d'écran.
+
+Depuis PowerShell dans le dossier principal du projet :
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python .\examples\prepare_archive_pilot.py --help
+```
+
+**Résultat attendu.** L'aide décrit `selection`, `--output` et `--local-root`. Aucun FITS n'est ouvert.
+Si le fichier est introuvable, vérifier le dossier courant et la mise à jour du dépôt.
+Suivre ensuite les six étapes du guide : créer l'exercice fictif, figer ses choix, préparer et lire les refus.
+
+La préparation vérifie seulement les entrées, leurs en-têtes et les ressources.
+Les empreintes lisent les octets en flux sans décoder un tableau de pixels.
+Une entrée de manifeste est choisie par son indice exact ; aucun nom ressemblant ne la remplace.
+Une mémoire inconnue ou insuffisante empêche le passage. Les réserves ne garantissent pas le pic mémoire futur.
+Le bilan garde les erreurs d'en-tête et les copies devenues illisibles.
+Un résultat prêt demande encore un plan distinct avant de lancer la recherche réelle.
+Cette étape ne produit aucun candidat et ne qualifie aucune horloge.
+
+### English companion: check a small input set
+
+The [complete English guide](en/PREPARER-PILOTE-LOCAL.md) explains every command using fictional images.
+Run the help command above from the main project folder; it lists `selection`, `--output` and `--local-root` without opening FITS files.
+If the script cannot be found, check the current folder and repository version.
+Follow the six guide sections to create fictional inputs, freeze choices, prepare and inspect refusals.
+
+The diagram shows fictional windows 1–8, 5–12, 9–16 and 11–18.
+Usual overlap is four frames; the final six-frame overlap covers the tail under the existing rule.
+Preparation verifies exact manifest entries, hashes, headers and available resources without decoding pixel arrays.
+Missing or insufficient memory prevents passage; reserves cannot guarantee future peak memory.
+Header errors and unreadable copies retain explicit refusals. Readiness requires a separate pilot plan before searching real images.
+No candidate or clock qualification is produced here.
