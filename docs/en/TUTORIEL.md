@@ -25,7 +25,7 @@ The match remains plausible, without a confirmed identification or a qualified c
 
 Plans `97060a4`, `6e4f821` and `8b49410` were published before their respective implementation.
 The recipe is separate from the historical engines. It does not rerun analysis of the whole archive.
-The reproduction report and publication checks are recorded in [ROADMAP.md (French)](../../ROADMAP.md).
+The reproduction report and publication checks are recorded in [ROADMAP.md](../../ROADMAP.en.md).
 
 A rerun was verified from a completely fresh Git copy of commit `d0653a4`: six phases completed, sixteen hashes preserved and nine identical figures.
 The measurements, rankings and 935 proposals agree with the guide using freshly downloaded references.
@@ -47,7 +47,7 @@ Direct access: [installation](#2-installation-and-running), [frame registration]
 
 ## 1. Plan before coding
 
-The first batch turns the exploratory inventory into a reusable command. Steps P1-A to P1-I are recorded in [ROADMAP.md (French)](../../ROADMAP.md). The plan was recorded in commit **`6c79043` before implementation**. The tracking rules are in [AGENTS.md (French)](../../AGENTS.md).
+The first batch turns the exploratory inventory into a reusable command. Steps P1-A to P1-I are recorded in [ROADMAP.md](../../ROADMAP.en.md). The plan was recorded in commit **`6c79043` before implementation**. The tracking rules are in [AGENTS.md (French)](../../AGENTS.md).
 
 ![Diagram of the planned processing, from read-only archives to separate reports](../images/plan-inventaire.svg)
 
@@ -1857,7 +1857,7 @@ After integration, compare the `main` commit on GitHub, the remote reference and
 
 On 18 November 2026, the maintainer clarifies the goal: recover passages missed in the large FITS collection.
 **Tracking** links an object's positions between frames. A candidate is a proposal to check.
-The [roadmap's tracking section (French)](../../ROADMAP.md#tracking-des-objets-mobiles) preserves this direction, its 14 tasks and four milestones.
+The [roadmap's tracking section](../../ROADMAP.en.md#tracking-moving-objects) preserves this direction, its 14 tasks and four milestones.
 Unchecked boxes indicate planned work. They do not describe a search already performed.
 
 ![Conceptual diagram of planned work: copies, sessions, four searches, candidate review, references and summary](../images/schema-tracking-archives.svg)
@@ -1941,7 +1941,7 @@ See the [sources for this trial (French)](../SOURCES.md#identification-ciblée-d
 ## 39. Try an adaptation of the method presented at AMOS
 
 This trial concerns only series 3 and 4. The general search remains paused.
-The [AMOS plan (French)](../../ROADMAP.md#essai-amos-adapté-aux-séries-3-et-4) is published before the private prototype.
+The [AMOS plan](../../ROADMAP.en.md#amos-trial-adapted-to-series-3-and-4) is published before the private prototype.
 The study uses closely spaced images. Our exposures last 10 seconds, with nearly five minutes between selected frames.
 We therefore cannot assume that a passage continues in the next frame.
 
@@ -2129,7 +2129,7 @@ Open the correct folder and try again. Do not delete displayed files to make a d
 
 ### Check before real images
 
-The [R29 plan (French)](../../ROADMAP.md#reprise-du-28-novembre-2026) assigns three reviews: engine, pipeline and gallery.
+The [R29 plan](../../ROADMAP.en.md#resuming-work-on-28-november-2026) assigns three reviews: engine, pipeline and gallery.
 The **pipeline** organizes steps and keeps a batch's progress.
 The coordinator also reviews identification and application commands.
 Initial tests use only synthetic images. Existing real evidence remains preserved.
@@ -2161,7 +2161,7 @@ The current profile searches for a point pair separated by at least half the win
 A passage visible only at the start can therefore be missed, even on three frames.
 This limit must remain visible; the brightness threshold will not change to hide the miss.
 
-The [resume summary and tasks (French)](../../ROADMAP.md#bilan-de-reprise-et-corrections-à-préparer) also preserve memory and gallery points.
+The [resume summary and tasks](../../ROADMAP.en.md#restart-report-and-corrections-to-prepare) also preserve memory and gallery points.
 Scenarios not yet reproduced are distinguished from the two examples checked in memory.
 Resume application tests use six still-local `tests/test_archive_*.py` files.
 They are not supplied by public version `0.16.0-alpha.1` alone. No missing public command is presented as reproducible.
@@ -2814,7 +2814,7 @@ Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
 **What you will learn.** Find the same instructions, changes and hypotheses in French or English.
 A translation changes explanations, not commands or trial results.
 The entry pages already have language links. This group adds the rules and journals below.
-The full tutorial now has a complete English mirror. The roadmap is translated separately in checked sections, with progress stated.
+The full tutorial and roadmap now have complete English mirrors. Dated reports retain their historical scope.
 
 ![Bilingual explanatory diagram: choosing a French or English page leads to the same commands and limits](../images/schema-choix-langue.svg)
 
@@ -2852,7 +2852,7 @@ Commands and some text embedded in figures may remain French; their English expl
 ### English companion: read project rules and journals
 
 Four complete mirrors cover [working rules](../../AGENTS.en.md), [dated changes](../../CHANGELOG.en.md), [candidate records](../../JOURNAL-CANDIDATS.en.md) and [accessible writing](REDACTION-ACCESSIBLE.md).
-The full tutorial now has a complete English mirror. The roadmap is translated separately in checked sections, with progress stated.
+The full tutorial and roadmap now have complete English mirrors. Dated reports retain their historical scope.
 The explanatory diagram shows language choices leading to the same commands and limits; it contains no observation or screenshot.
 
 Open a French journal, select its English link, then compare the same version or candidate identifier and its limitations.

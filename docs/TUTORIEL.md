@@ -2810,7 +2810,7 @@ Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
 **Ce que vous allez apprendre.** Retrouver les mêmes consignes, changements et hypothèses en français ou en anglais.
 Une traduction change les explications, pas les commandes ou les résultats d’un essai.
 Les pages d’entrée possèdent déjà leurs liens de langue. Ce groupe ajoute les règles et les journaux ci-dessous.
-Le grand tutoriel possède maintenant son miroir anglais complet. Le plan est traduit séparément, par sections vérifiées ; sa progression reste indiquée.
+Le grand tutoriel et la feuille de route possèdent maintenant leurs miroirs anglais complets. Les bilans datés gardent leur portée historique.
 
 ![Schéma explicatif bilingue : choisir une page française ou anglaise conduit aux mêmes commandes et aux mêmes limites](images/schema-choix-langue.svg)
 
@@ -2848,7 +2848,7 @@ Les textes des commandes et certaines inscriptions dans les figures peuvent rest
 ### English companion: read project rules and journals
 
 Four complete mirrors cover [working rules](../AGENTS.en.md), [dated changes](../CHANGELOG.en.md), [candidate records](../JOURNAL-CANDIDATS.en.md) and [accessible writing](en/REDACTION-ACCESSIBLE.md).
-The full tutorial now has a complete English mirror. The roadmap is translated separately in checked sections, with progress stated.
+The full tutorial and roadmap now have complete English mirrors. Dated reports retain their historical scope.
 The explanatory diagram shows language choices leading to the same commands and limits; it contains no observation or screenshot.
 
 Open a French journal, select its English link, then compare the same version or candidate identifier and its limitations.

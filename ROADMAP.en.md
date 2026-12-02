@@ -1,7 +1,7 @@
 # Roadmap
 
 [French source](ROADMAP.md). Source commit: `f6053ce96cfc45ba123f31c8d8d0bdcc0ab3b149`.
-**complete draft of the frozen source; final synchronization/review pending**. This English version covers all 1 687 source lines of commit `f6053ce96cfc45ba123f31c8d8d0bdcc0ab3b149`. Changes published after that frozen source still need synchronization before final integration.
+**Translation scope: complete roadmap.** The initial translation covers all 1 687 source lines at `f6053ce96cfc45ba123f31c8d8d0bdcc0ab3b149`; later reports and task states are synchronized after PRs #32 and #33. Dated plans retain their original scope and limitations.
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
@@ -426,17 +426,40 @@ Plan dated 2 December 2026. Publish and verify before the new mirrors.
 Goal: make complete documents accessible in English, preserving all their commands, dated evidence and limits.
 Translation does not rerun old analyses or declare the entire application or its figures already bilingual.
 
-- [ ] **BIB-01 — Freeze the sources.** Coordinator: French source and hashes at the published plan's commit, six explicit pairs. No changes to Python sources, parameters, results or data. Application `0.17.0-alpha.3` retained; no FITS/USB, catalogue or astronomical query.
-- [ ] **BIB-02A — Translate ROADMAP in full.** Plan agent, branch `codex/bilingue-roadmap`, local folder `bilingue-roadmap-worktree`: `ROADMAP.en.md` only, from the frozen source. Every section, task, dated state, number, identifier and caveat, without summary or deletion. French links labelled when a mirror is unavailable. Progress by complete sections; unfinished parts remain clearly marked on their branch.
-- [ ] **BIB-02B — Translate the tutorial in full.** Pathway agent, branch `codex/bilingue-tutoriel`, folder `bilingue-tutoriel-worktree`: `docs/en/TUTORIEL.md` only. Every chapter and subsection, strictly identical commands, alternative text and descriptions in English. Keep original media and historical English companions, without presenting them as a new test of old exercises. Preserve historical versions and criteria; explain their dated scope.
-- [ ] **BIB-02C — Translate four rules and journal pages.** Rules agent, branch `codex/bilingue-parcours`, folder `bilingue-parcours-worktree`: `AGENTS.en.md`, `CHANGELOG.en.md`, `JOURNAL-CANDIDATS.en.md`, `docs/en/REDACTION-ACCESSIBLE.md`. Complete text, faithful rights/assignments and bibliographies. The AGENTS mirror is informational; AGENTS.md and the maintainer's instructions remain the operational rules, without new authorization. Writing references retain their consultation dates and 2027–2028 distinctions.
-- [ ] **BIB-03 — Preserve exact elements.** Each translator preserves code blocks, filenames, commands, keys, statuses, units, numbers and proper names. Glossary vocabulary, simple sentences, nearby definitions, same results and uncertainties. Do not translate command strings or official bibliographic titles. No old exercise or download executed. No commit, branch change or publication by agents.
-- [ ] **BIB-04 — Verify and link complete groups.** Coordinator: checks of sections, tasks, numbers/code, links/anchors, images and licences; internal cross-review. Add reciprocal language links only with the complete mirror, adjust links in English pages and BILINGUISME tracking. Tutorial chapter 57 in FR, then EN mirror, with the existing language-choice diagram and descriptions. Long-document translators' frozen sources remain available despite intermediate publications.
+- [x] **BIB-01 — Freeze the sources.** Coordinator: French source and hashes at the published plan's commit, six explicit pairs. No changes to Python sources, parameters, results or data. Application `0.17.0-alpha.3` retained; no FITS/USB, catalogue or astronomical query.
+- [x] **BIB-02A — Translate ROADMAP in full.** Plan agent, branch `codex/bilingue-roadmap`, local folder `bilingue-roadmap-worktree`: `ROADMAP.en.md` only, from the frozen source. Every section, task, dated state, number, identifier and caveat, without summary or deletion. French links labelled when a mirror is unavailable. Progress by complete sections; unfinished parts remain clearly marked on their branch.
+- [x] **BIB-02B — Translate the tutorial in full.** Pathway agent, branch `codex/bilingue-tutoriel`, folder `bilingue-tutoriel-worktree`: `docs/en/TUTORIEL.md` only. Every chapter and subsection, strictly identical commands, alternative text and descriptions in English. Keep original media and historical English companions, without presenting them as a new test of old exercises. Preserve historical versions and criteria; explain their dated scope.
+- [x] **BIB-02C — Translate four rules and journal pages.** Rules agent, branch `codex/bilingue-parcours`, folder `bilingue-parcours-worktree`: `AGENTS.en.md`, `CHANGELOG.en.md`, `JOURNAL-CANDIDATS.en.md`, `docs/en/REDACTION-ACCESSIBLE.md`. Complete text, faithful rights/assignments and bibliographies. The AGENTS mirror is informational; AGENTS.md and the maintainer's instructions remain the operational rules, without new authorization. Writing references retain their consultation dates and 2027–2028 distinctions.
+- [x] **BIB-03 — Preserve exact elements.** Each translator preserves code blocks, filenames, commands, keys, statuses, units, numbers and proper names. Glossary vocabulary, simple sentences, nearby definitions, same results and uncertainties. Do not translate command strings or official bibliographic titles. No old exercise or download executed. No commit, branch change or publication by agents.
+- [x] **BIB-04 — Verify and link complete groups.** Coordinator: checks of sections, tasks, numbers/code, links/anchors, images and licences; internal cross-review. Add reciprocal language links only with the complete mirror, adjust links in English pages and BILINGUISME tracking. Tutorial chapter 57 in FR, then EN mirror, with the existing language-choice diagram and descriptions. Long-document translators' frozen sources remain available despite intermediate publications.
 - [ ] **BIB-05 — Publish verified progress.** Commits/push of concrete steps and separate PRs for completed groups, GitHub/remote/local verification. Long mirrors may be saved by section, but are not claimed complete or merged as such before full checking. Static reproduction from a clean commit; existing dated inventories intact. Separate new scope inventory if useful, without equivalence certification. No tag/release.
 
 Isolated assignment: the three agents do not change French sources or one another's work. The coordinator manages branches, integration and report additions.
 Completion criterion: six faithful complete mirrors, navigation/language and scope verified; original commands/images intact, no claim of child testing or full compliance.
 Quota is checked at resume points; stop at the first safe point with 75 % available or less. An unfinished document keeps its progress clearly marked; no false completeness.
+
+### BI-02 B report, group B — complete tutorial
+
+All 57 chapters have their complete English mirror. Chapters 1–56 come from frozen source `f6053ce`; chapter 57 and links are synchronized after PR #32.
+Static reproduction from clean commit `8c85c66`: 55 exact blocks, the same heading levels, identifiers and numbers; 446 local links/anchors checked and 94 figure references preserved in the same order. All 157 Python sources remain intact.
+Targeted internal review preserves restrictions, unqualified times, engine limitations and negative results. Three learning points are clarified: a total of sixteen frames across both series, declared error code and the decimal comma in a historical formula.
+Older analyses are not rerun. The separate beginner pathway and several guides still need translation; some figure labels remain French with English descriptions.
+English entry pages now lead to translated chapters. Version `0.17.0-alpha.3` retained; no FITS, USB or astronomical service opened. No reading level, compliance or scientific validity certified.
+
+### BI-02 B report, group C — four complete mirrors
+
+Prior plan `f6053ce`. All four rules/journal pages are fully translated: AGENTS, CHANGELOG, JOURNAL-CANDIDATS and REDACTION-ACCESSIBLE.
+Mandates/rights, identifiers, numbers, scientific statuses, consultation dates and the distinction between 2027–2028 programmes remain preserved.
+The AGENTS mirror is informative; its long sentences are simplified without changing conditions.
+Cross-review clarifies two separate synthetic positive-control cases: a reference at 250 arcseconds/h and a missing-reference case. No historical result changed.
+The three matches remain plausible/unconfirmed; S04-01 remains unidentified with no plausible association.
+
+Static checks: sections and inline code present, equivalent numbers, UTF-8/LF, valid local links, original references/figures preserved.
+The 21 blocks of the six entry pages remain identical between languages. All 157 original Python sources are intact. No scientific exercise rerun, FITS opened, USB access or astronomical query.
+Reciprocal language links added, English reading links updated, BILINGUISME tracking and illustrated tutorial chapter 57 included.
+Standards references remain those of the dated source; no new certification, standards audit or child comprehension test claimed.
+The complete roadmap and tutorial continue on their branches, with checkpoints marked partial; this group does not claim to complete all of BI-02.
+Static reproduction from clean commit `66fdef2`: four pairs checked, same blocks and values, links present and 157 Python sources preserved. Publication by PR after internal review. Application `0.17.0-alpha.3` retained, no tag/release.
 
 ### Plan RC-F2 / R29-O1 — trace samples, without correcting orbits
 
@@ -756,7 +779,7 @@ Plan dated 18 November 2026. Maintainer's autonomous assignment with three agent
 **Current status, 28 November 2026: restart through the review described at the top of this roadmap.** Local work is not yet a delivery.
 
 The local inventory counts 20 678 files, including 20 317 candidate frames. Existing copies contain 63 distinct frames and one stack.
-The archive represents approximately 86,5 Go; the local disk initially has only approximately 7 Go free.
+The archive represents approximately 86.5 GB; the local disk initially has only approximately 7 GB free.
 Processing must therefore state its actual coverage and limit its workspace. No general copying without a measured budget.
 
 | Step | Work and completion criterion | Responsible party and files |
@@ -783,8 +806,8 @@ Formats will have a separate contract; no old report will be rewritten. No tag o
 New real-data media and service responses remain private in `local/`; only synthetic illustrations are public.
 The coordinator publishes this plan before code, then assigns distinct files to agents and checks integration.
 
-**Storage extension authorized on 18 November.** The maintainer also proposes D:, with approximately 24 Go free measured.
-A dedicated private working folder may receive copies and reports there. Keep a 3 Go reserve and measure cost before wider use.
+**Storage extension authorized on 18 November.** The maintainer also proposes D:, with approximately 24 GB free measured.
+A dedicated private working folder may receive copies and reports there. Keep a 3 GB reserve and measure cost before wider use.
 Files already present on D: must neither be moved nor deleted. Processing stays on verified copies.
 
 **Substep added before its code — separate exploratory registration.** The first development trial on comet copies preserves a strict refusal: too few check stars.

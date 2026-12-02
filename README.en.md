@@ -26,7 +26,7 @@ The [LaTeX/PDF scientific manuscript (French)](docs/article-satellites/README.md
 No identity or clock is confirmed. The [review and its fictional example (French)](docs/REVUE-TRACES-CIBLEE.md) remain available.
 **The project was reactivated on 28 November 2026 at the maintainer's request.**
 Work resumed with a review of the unfinished `0.17` archive-search package.
-The [resume plan (French)](ROADMAP.md#reprise-du-28-novembre-2026) describes checks before the next local trial.
+The [resume plan](ROADMAP.en.md#resuming-work-on-28-november-2026) describes checks before the next local trial.
 R29-C5 integrates the experimental `archive-survey` and `archive-gallery` commands.
 The contract is available in [French](docs/CONTRAT-FOUILLE-ARCHIVES.md) and [English](docs/en/CONTRAT-FOUILLE-ARCHIVES.md).
 The [illustrated guide](docs/en/FOUILLE-ARCHIVES.md) provides a synthetic workshop, commands, refusals and limitations.
@@ -43,7 +43,7 @@ The synthetic example shows checks before pixel access and distinguishes estimat
 The [consistent-gallery guide (French)](docs/GALERIE-COHERENTE.md) explains R29-C3: valid local links and compatible declared hashes before media creation.
 
 The short-passage diagnostic is explained in [French](docs/PASSAGES-COURTS.md) and [English](docs/en/PASSAGES-COURTS.md).
-Translation of the whole project and bilingual code comments are tracked in [ROADMAP.md (French)](ROADMAP.md#projet-bilingue-français-et-anglais).
+Translation of the whole project and bilingual code comments are tracked in [ROADMAP.md](ROADMAP.en.md#bilingual-project-in-french-and-english).
 The bilingualism guide in [French](docs/BILINGUISME.md) / [English](docs/en/BILINGUISME.md) defines paths, the glossary and checks.
 Its inventory prepares the work; it does not declare every document translated or all code reviewed.
 The first code-review package in [French](docs/REVUE-CODE-BILINGUE.md) / [English](docs/en/REVUE-CODE-BILINGUE.md) adds explanations and fixes private-registry validation.
@@ -143,7 +143,7 @@ The [expanded Seestar trial (French)](docs/ESSAI-SEESTAR-ELARGI.md) prepares fou
 The documents can be read immediately. The inventory was tested with Python 3.13.6, Astropy 7.2.0 and NumPy 2.4.1 on Windows. The `scripts/gar-inventory.bat` launcher uses your Python or the project's `.venv` environment; see [INSTALL.en.md](INSTALL.en.md). It is not yet standalone.
 
 1. Read the [launch dossier (French)](docs/DOSSIER-LANCEMENT.md).
-2. Follow the [roadmap (French)](ROADMAP.md) and [pilot protocol (French)](docs/VALIDATION-PILOTE.md).
+2. Follow the [roadmap](ROADMAP.en.md) and [pilot protocol (French)](docs/VALIDATION-PILOTE.md).
 3. Read [INSTALL.en.md](INSTALL.en.md) and [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
 4. Follow the [illustrated tutorial](docs/en/TUTORIEL.md) to produce a synthetic example and read the reports.
 

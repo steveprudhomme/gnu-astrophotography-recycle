@@ -46,7 +46,7 @@ No delivery date is promised.
 **Current status as of December 2, 2026.** The repository has been public since November 15.
 The development version is [0.17.0-alpha.3](VERSION), without creating a tag or release.
 The [changelog](CHANGELOG.en.md) summarises changes.
-The [roadmap (French)](ROADMAP.md) preserves historical plans and evidence.
+The [roadmap](ROADMAP.en.md) preserves historical plans and evidence.
 
 Work package 23 uses three agents, with internal coordination and review. Its plan is published before code.
 The slow-moving profile is separate; historical engines and results remain intact.

@@ -2,9 +2,11 @@
 
 [French source](CHANGELOG.md).
 
-The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md (French)](ROADMAP.md) and commits; no earlier release is invented.
+The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
 ## 0.17.0-alpha.3 — disabled profiles explicitly not requested
+
+BI-02 B roadmap supplement: complete English ROADMAP mirror, including tasks, mandates, dated reports and reciprocal language links. The six mirrors planned in this batch are complete; other guides, figures and interfaces remain on the programme. No application change.
 
 BI-02 B tutorial supplement: complete English mirror of all 57 chapters, with alternative text, descriptions, language links and preserved historical companions. The 55 command blocks remain identical. Translation does not rerun dated trials or qualify their current compatibility. Version unchanged.
 
