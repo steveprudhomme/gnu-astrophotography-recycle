@@ -437,6 +437,14 @@ Attribution isolée : les trois agents ne modifient pas les sources françaises 
 Critère de fin : six miroirs complets fidèles, navigation/langue et portée vérifiées ; commandes/images originales intactes, aucune prétention d’essai enfant ou de conformité complète.
 Le quota est vérifié aux points de reprise ; arrêt au premier point sûr à 75 % disponibles ou moins. Un document inachevé conserve sa progression clairement indiquée ; aucune fausse complétude.
 
+### Bilan BI-02 B, groupe A — feuille de route complète
+
+Le miroir anglais contient toutes les sections de la source figée `f6053ce`, puis les compléments publiés par les PR nº 32 et 33. Les états des 182 tâches concordent.
+La revue interne ciblée conserve les autorisations, gels historiques, résultats négatifs, SemVer et pauses datées. Les unités de stockage en prose anglaise sont exprimées en GB, à valeurs inchangées.
+Reproduction statique depuis `c4f540c` : titres, identifiants et nombres présents ; 474 liens locaux/ancres contrôlés, 157 sources Python intactes. Le tutoriel conserve ses 55 blocs et 94 références de figures.
+Les six miroirs du lot B sont complets. Les autres guides, inscriptions graphiques et interfaces restent à traiter ; l’inventaire ancien garde son commit et ses comptes.
+Les PR nº 32 et 33 sont intégrées, avec GitHub et les copies locales concordants. La publication du groupe A termine le lot après contrôle distant/local. Aucun exercice, FITS, USB ou service astronomique exécuté ; application inchangée, aucun tag/release.
+
 ### Bilan BI-02 B, groupe B — tutoriel complet
 
 Les 57 chapitres possèdent leur miroir anglais complet. Les chapitres 1–56 viennent de la source figée `f6053ce` ; le chapitre 57 et les liens sont synchronisés après la PR nº 32.

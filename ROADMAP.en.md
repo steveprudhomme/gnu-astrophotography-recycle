@@ -438,6 +438,14 @@ Isolated assignment: the three agents do not change French sources or one anothe
 Completion criterion: six faithful complete mirrors, navigation/language and scope verified; original commands/images intact, no claim of child testing or full compliance.
 Quota is checked at resume points; stop at the first safe point with 75 % available or less. An unfinished document keeps its progress clearly marked; no false completeness.
 
+### BI-02 B report, group A — complete roadmap
+
+The English mirror contains every section of frozen source `f6053ce`, followed by additions published in PRs #32 and #33. The states of all 182 tasks agree.
+Targeted internal review preserves authorisations, historical freezes, negative results, SemVer and dated pauses. Storage units in English prose use GB, with values unchanged.
+Static reproduction from `c4f540c`: headings, identifiers and numbers present; 474 local links/anchors checked, 157 Python sources intact. The tutorial retains its 55 blocks and 94 figure references.
+The six batch B mirrors are complete. Other guides, graphic labels and interfaces remain to be addressed; the earlier inventory keeps its commit and counts.
+PRs #32 and #33 are merged, with GitHub and local copies agreeing. Group A publication completes the batch after remote/local checks. No exercise, FITS, USB or astronomical service used; application unchanged, no tag/release.
+
 ### BI-02 B report, group B — complete tutorial
 
 All 57 chapters have their complete English mirror. Chapters 1–56 come from frozen source `f6053ce`; chapter 57 and links are synchronized after PR #32.
