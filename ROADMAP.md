@@ -37,12 +37,12 @@ Complément à publier avant les corrections, dans cet ordre :
 
 - [x] **R29-C1 — Provenance des copies, priorité initiale.** Règle autonome et branchement local vérifié ; aucun rapprochement par suffixe. Les anciens chemins relatifs demandent une correspondance exacte ou une table explicite. Les tests fictifs refusent la mauvaise copie. La reproduction publique de toute l'intégration reste C5, comme précisé ci-dessous.
 - [x] **R29-C2 — Mémoire avant chargement.** Capacités déclarées, dimensions, format et budget cumulé vérifiés avant accès aux pixels. Refus et paramètres conservés. Le composant et l'exercice sont publics ; le branchement au pilote est corrigé localement et fourni en patch. Le bilan ci-dessous distingue estimation et pic mémoire réel.
-- [ ] **R29-C3 — Galerie importée.** Tester les chemins relatifs et les empreintes contradictoires d'un même fichier sous deux identifiants. Valider les entrées avant la création des médias et vérifier chaque empreinte attendue. La revue est statique ; ces deux scénarios restent à reproduire par tests fictifs.
+- [x] **R29-C3 — Galerie importée.** Chemins relatifs corrigés par réutilisation du chemin absolu validé. Toutes les empreintes déclarées sont contrôlées avant sortie ; une copie partagée ne masque plus une contradiction. Médias différés explicitement non vérifiés. Composant public et branchement local testé, fourni en patch jusqu'à C5.
 - [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
 - [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 et R29-C2 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C3**, avant le prochain lot réel.
+R29-C1 à R29-C3 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C4**, avant le prochain lot réel.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
@@ -142,6 +142,38 @@ Ses quatre décisions attendues sont reproduites, avec 166 076 416 octets estim�
 Les cas refusés avant estimation gardent une valeur inconnue, jamais une quantité nulle déduite.
 Le patch reste identique dans cette copie propre ; les derniers changements après reproduction concernent seulement les Markdown.
 Aucun tag, release, nouvelle donnée réelle ou qualification scientifique n'est annoncé.
+
+### Plan détaillé R29-C3 — cohérence des entrées de galerie
+
+Mission autonome du 2 décembre 2026, avec contrôle du quota entre les étapes et arrêt à 75 % restant ou moins au premier point sûr.
+Le plan est committé, publié et son commit distant vérifié avant les tests et le code.
+Les copies restent locales ; aucun accès USB, catalogue ou analyse réelle.
+
+- [x] **C3-01 — Préserver.** Garder les empreintes du travail inachevé et les deux fichiers de départ : `archive_gallery.py` et `test_archive_gallery.py`. Préparer la publication dans une copie Git isolée.
+- [x] **C3-02 — Prouver les défauts.** Tests fictifs rouges avant correction : un chemin relatif accepté doit produire une fiche valide ; deux identifiants visant le même fichier avec des empreintes contradictoires doivent être refusés avant création de la sortie. Tester aussi le cas sans médias, sans lecture de pixels ou d'empreinte réelle.
+- [x] **C3-03 — Corriger.** Réutiliser le chemin absolu déjà validé pour les liens des fiches. Contrôler toutes les empreintes déclarées, même si le fichier a déjà été vérifié. Ajouter un registre interne autonome `archive_gallery_integrity.py` qui contrôle forme et cohérence des déclarations sans lire de fichier. Conserver le confinement et la convention actuelle des chemins relatifs depuis le dossier courant.
+- [x] **C3-04 — Préserver la portée.** Les fiches différées ne lisent toujours pas leurs pixels ni leur empreinte réelle. Leur déclaration est contrôlée, mais leur contenu n'est pas annoncé comme vérifié. Même fichier et même empreinte peuvent être partagés ; des déclarations différentes ne peuvent pas être cachées par le cache.
+- [x] **C3-05 — Expliquer et publier.** Exemple public entièrement fictif, tests autonomes, guide illustré dès 10 ans selon les normes de rédaction du projet. Fournir patch et empreintes des deux fichiers locaux, comme C1/C2 ; la reproduction publique complète de leur branchement reste C5. Actualiser les Markdown concernés.
+- [x] **C3-06 — Vérifier.** Tests du composant, intégration fictive et non-régression du lot local ; reproduction depuis commit propre, contrôle du patch, des liens, des licences et des autres fichiers. Revue interne, PR, intégration et comparaison de `main` distant/local. Contrôler à nouveau le quota avant de commencer C4.
+
+La version publique reste `0.16.0-alpha.1` / `0.16.0a1` : composant interne préparatoire, aucune commande ou contrat déjà livré changé.
+Le lot local `0.17` reste non livré jusqu'à C5. Aucun seuil, moteur ou résultat historique modifié, tag ou release.
+Critère de fin : les deux défauts sont reproduits puis corrigés, les déclarations contradictoires sont refusées avant sortie et les médias différés restent explicitement non vérifiés.
+
+### Bilan R29-C3
+
+Plan **`69b1ef9`** publié et vérifié avant les nouveaux tests et le code.
+Trois tests rouges montrent l'échec d'un chemin relatif et les contradictions ignorées avec ou sans médias.
+Après correction, les **225 tests fictifs locaux passent en 7,53 s**, dont 15 tests du registre autonome.
+Les trois avertissements de fichiers tronqués viennent des en-têtes fictifs négatifs de C2, conservés.
+La revue interne ne relève aucun défaut supplémentaire dans le périmètre C3 ; elle ne constitue pas une validation indépendante.
+Les déclarations de toutes les copies référencées sont cohérentes avant création de la sortie ; seuls les contenus représentés sont vérifiés.
+Les liens des fiches utilisent le chemin absolu déjà confiné, avec la même convention du dossier courant pour les entrées relatives.
+Le patch de deux fichiers est appliqué aux copies préservées de départ ; ses textes d'arrivée sont contrôlés par empreinte.
+Reproduction depuis le commit propre **`3157665`** : **82 tests publics C1/C2/C3 réussis en 0,25 s**, exemple isolé au code 0 et aux valeurs attendues.
+Les effectifs local/public se recouvrent ; ils ne s'additionnent pas en validations indépendantes.
+Les 17 autres fichiers du travail inachevé restent intacts ; seuls la galerie, ses tests et le guide local changent.
+Le schéma, les liens locaux, les licences et les versions sont contrôlés. Les derniers changements après reproduction concernent seulement les Markdown.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|

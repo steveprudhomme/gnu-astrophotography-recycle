@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="320" viewBox="0 0 1080 320" role="img" aria-labelledby="t d">
+<title id="t">Vérifier les déclarations avant de dessiner</title>
+<desc id="d">Schéma fictif. Deux identifiants désignent la même copie. Des empreintes déclarées identiques sont cohérentes ; des empreintes différentes sont refusées avant la sortie. Une fiche différée ne vérifie pas le contenu du fichier.</desc>
+<rect width="1080" height="320" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#132b3c" text-anchor="middle">
+<text x="540" y="40" font-size="25" font-weight="bold">Une copie, des déclarations cohérentes</text>
+<g fill="#eef4f7" stroke="#486a80" stroke-width="2"><rect x="30" y="70" width="480" height="125" rx="8"/><rect x="570" y="70" width="480" height="125" rx="8"/></g>
+<text x="270" y="110" font-size="23" font-weight="bold">Pose A et pose B → même copie</text>
+<text x="270" y="152" font-size="21">Même empreinte : accepté</text>
+<text x="810" y="110" font-size="23" font-weight="bold">Pose A et pose B → même copie</text>
+<text x="810" y="152" font-size="21">Empreintes différentes : refusé</text>
+<text x="540" y="239" font-size="21">Contrôle avant la création des médias et des fiches.</text>
+<text x="540" y="278" font-size="20">Média différé : déclaration contrôlée, contenu du fichier non vérifié.</text>
+</g></svg>
