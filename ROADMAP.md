@@ -349,10 +349,10 @@ Plan du 2 décembre 2026. Publier et vérifier ce plan avant la rédaction des m
 But : fournir les pages complètes d’accueil, installation, contribution, gouvernance, versions et licences en anglais.
 Ce lot ne traduit pas encore tout ROADMAP, CHANGELOG, le journal scientifique ou les instructions AGENTS.
 
-- [ ] **BIA-01 — Figer le périmètre.** Sources françaises au commit `433505a` ; empreintes locales et liste des six paires. Conserver les états historiques datés. Les instructions de projet restent dans AGENTS.md ; leur traduction future ne crée pas une nouvelle autorité.
-- [ ] **BIA-02 — Traduire à trois.** Agent accueil : `README.en.md` ; agent installation : `INSTALL.en.md` ; agent règles : `CONTRIBUTING.en.md`, `GOVERNANCE.en.md`, `VERSIONING.en.md`, `LICENSE-NOTICE.en.md`. Lire sources complètes, guide de rédaction et glossaire. Conserver commandes, noms, identifiants, nombres, réserves, licences et titres officiels. Ne pas traduire les chaînes des commandes. Liens vers miroirs existants, français signalé sinon. Aucun commit, changement de branche ou publication par les agents.
-- [ ] **BIA-03 — Relier et expliquer.** Coordinateur : ajouter les six liens de langue réciproques dans les sources, créer `docs/LIRE-EN-DEUX-LANGUES.md` et miroir anglais, schéma bilingue fictif et chapitre 52 du tutoriel. Définir miroir, lien et copie ; montrer le choix d’une langue sans renommer de fichiers ou toucher aux données. Décrire résultat attendu et lien encore français.
-- [ ] **BIA-04 — Vérifier.** Comparer les blocs de commandes et identifiants des six paires, relire toutes leurs sections, liens locaux et images. Garder les avis officiels et droits de tiers exacts ; aucune nouvelle recherche normative, promesse de conformité ou validation enfant. Aucun changement Python, test scientifique, requête astronomique, FITS ou USB. Les tests déjà exécutés ne deviennent pas une validation de traduction. Reproduction des contrôles depuis une copie propre.
+- [x] **BIA-01 — Figer le périmètre.** Sources françaises au commit `433505a` ; empreintes locales et liste des six paires. Conserver les états historiques datés. Les instructions de projet restent dans AGENTS.md ; leur traduction future ne crée pas une nouvelle autorité.
+- [x] **BIA-02 — Traduire à trois.** Agent accueil : `README.en.md` ; agent installation : `INSTALL.en.md` ; agent règles : `CONTRIBUTING.en.md`, `GOVERNANCE.en.md`, `VERSIONING.en.md`, `LICENSE-NOTICE.en.md`. Lire sources complètes, guide de rédaction et glossaire. Conserver commandes, noms, identifiants, nombres, réserves, licences et titres officiels. Ne pas traduire les chaînes des commandes. Liens vers miroirs existants, français signalé sinon. Aucun commit, changement de branche ou publication par les agents.
+- [x] **BIA-03 — Relier et expliquer.** Coordinateur : ajouter les six liens de langue réciproques dans les sources, créer `docs/LIRE-EN-DEUX-LANGUES.md` et miroir anglais, schéma bilingue fictif et chapitre 52 du tutoriel. Définir miroir, lien et copie ; montrer le choix d’une langue sans renommer de fichiers ou toucher aux données. Décrire résultat attendu et lien encore français.
+- [x] **BIA-04 — Vérifier.** Comparer les blocs de commandes et identifiants des six paires, relire toutes leurs sections, liens locaux et images. Garder les avis officiels et droits de tiers exacts ; aucune nouvelle recherche normative, promesse de conformité ou validation enfant. Aucun changement Python, test scientifique, requête astronomique, FITS ou USB. Les tests déjà exécutés ne deviennent pas une validation de traduction. Reproduction des contrôles depuis une copie propre.
 - [ ] **BIA-05 — Publier le bilan.** Actualiser BILINGUISME FR/EN, CHANGELOG et ROADMAP avec les limites et la liste des miroirs. Garder l’inventaire daté existant inchangé. Version applicative `0.17.0-alpha.2` conservée pour ce lot documentaire. Revue, PR, intégration et comparaison GitHub/distant/local ; aucun tag ou release. Vérifier le quota à la fin et poursuivre seulement au-dessus du point d’arrêt convenu.
 
 **Précision avant correction éditoriale.** INSTALL et GOVERNANCE présentent encore `0.16.0-alpha.1` comme version courante. Le coordinateur corrigera uniquement ces annonces actuelles en `0.17.0-alpha.2` / `0.17.0a2`, et précisera la conservation du code des anciennes recettes dans INSTALL. Les états historiques restent datés et inchangés. Les miroirs appliqueront ces mêmes corrections. Aucune instruction ou dépendance applicative modifiée.
@@ -360,6 +360,20 @@ Ce lot ne traduit pas encore tout ROADMAP, CHANGELOG, le journal scientifique ou
 La phrase actuelle de CONTRIBUTING précise aussi que les miroirs sont ajoutés par lots ; elle ne présente plus la documentation comme seulement française. La revue de traduction distingue une série sélectionnée d’une séance entière.
 
 Critère de fin : six miroirs complets et reliés, commandes préservées, texte et droits relus, schéma décrit sans image et vérifications reproduites. Une aide encore française dans l’application demeure explicitement indiquée.
+
+### Bilan BI-02, lot A
+
+Plans préalables `c7facde` et `c7a1f0f` publiés avant rédaction/corrections. Six miroirs complets : README, INSTALL, CONTRIBUTING, GOVERNANCE, VERSIONING et LICENSE-NOTICE.
+Six liens réciproques ajoutés. Guide de navigation FR/EN, schéma bilingue fictif inspecté et chapitre 52 du tutoriel.
+Annonces de version courante corrigées ; constat du 28 novembre reformulé au passé pour préserver sa portée historique.
+La contribution indique les traductions par lots. Les revues corrigent trois confusions série/séance, l’unité des cases réduites et la formulation des tests sur données fictives.
+
+Reproduction depuis la copie propre `999225e` : 21 blocs de code identiques entre paires (8 accueil, 12 installation, 1 avis GPL), liens locaux et ancres vérifiés sans défaut, sources applicatives/tests/exemples/version inchangés.
+Les paragraphes, résultats et réserves sont relus par le traducteur puis en revue croisée interne ; aucune relecture externe anglophone ou compréhension enfant évaluée.
+Les anciennes commandes d’analyse ne sont pas rejouées pour cette traduction. Les cinq images de l’accueil sont partagées avec descriptions anglaises, sans nouveau média réel.
+Les références officielles et COPYING restent intacts ; les inventaires datés ne sont pas réécrits.
+Version applicative `0.17.0-alpha.2` conservée. Les autres MD, interfaces et supports scientifiques restent dans BI-02 à BI-05.
+La PR et la vérification distante/locale terminent BIA-05 ; aucun tag ou release automatique.
 
 ### Plan RC-F1 / RC-BI-02, lot 1 — corriger puis expliquer le code
 

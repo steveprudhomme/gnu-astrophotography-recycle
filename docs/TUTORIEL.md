@@ -2590,3 +2590,7 @@ Preserve exact earlier code and results when reproducing earlier experiments.
 Compare a command in the two installation pages. Copy it exactly, then explain the surrounding instructions in your own words.
 Official COPYING remains authoritative; translated explanations do not replace it.
 A plausible match stays a hypothesis in both languages. This activity claims no child test, scientific qualification or complete accessibility conformity.
+
+**Vérification du chapitre 52.** Depuis `999225e`, les six paires conservent leurs 21 blocs de code et leurs cibles de liens/ancres. Les revues croisées sont internes. Aucun ancien essai scientifique n’est rejoué pour ce lot documentaire.
+
+**Chapter 52 verification.** At clean commit `999225e`, the six pairs preserve their 21 code blocks and valid local links/anchors. Cross-reviews are internal. Earlier scientific experiments are not replayed for this documentation batch.
