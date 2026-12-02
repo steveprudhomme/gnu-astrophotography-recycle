@@ -60,6 +60,8 @@ Les copies restent locales. Aucun accès USB, catalogue externe ou traitement r�
 - [ ] **C5-06 — Vérifier sans observations.** Tests fictifs des commandes, refus avant chargement, reprise identique ou incompatible, puis suite adaptée complète. Exécuter la recette synthétique fixée sans retoucher les profils après résultats. Reproduire depuis un commit propre ; vérifier le paquet installé, les licences, liens, versions et absences de données privées nouvelles.
 - [ ] **C5-07 — Publier et réconcilier.** Cible SemVer `0.17.0-alpha.1`, équivalent Python `0.17.0a1`, nouvelle surface expérimentale additive. Publier les étapes vérifiées, revoir la PR, intégrer puis contrôler `main` distant et local. Préserver les 20 originaux avant synchronisation. Aucun tag ou release automatique. Revoir R29-06 ensuite.
 
+**Complément de reproduction, publié avant correction.** La vérification des empreintes révèle que l'environnement Python partagé chargeait le projet racine pour le raccourci, malgré le dossier courant propre. Les tests pytest utilisent bien le `src` de leur copie, mais cet atelier ne constitue pas encore une reproduction applicative propre. Ajouter au générateur l'amorçage explicite du `src` de sa copie, comme les exercices autonomes précédents. Relancer l'atelier et les commandes avec import local vérifié ; conserver les premiers résultats et leur limite. Ce changement concerne le lancement, pas la recette ou le détecteur.
+
 **Critère de fin.** Une copie propre reproduit les essais fictifs et les commandes publiées.
 Chaque entrée refusée ou partielle garde une raison. Une recherche terminée reste limitée aux hypothèses configurées.
 Le budget concerne le chargement estimé, pas le pic mémoire total.
