@@ -4,6 +4,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.2 — registre contrôlé et explications FR/EN
 
+Complément expérimental R29-D1 : diagnostic des portes de recalage à partir des seuls rapports conservés, sans pixels ou nouvel ajustement. Guide complet FR/EN, schéma fictif et tutoriel. Les preuves absentes et contradictions restent explicites ; aucun moteur, seuil, ancienne décision ou version applicative changé.
+
 Complément documentaire BI-02 A : six pages d’entrée complètes en anglais, liens de langue réciproques, guide FR/EN et schéma fictif. Les annonces actuelles d’INSTALL et GOVERNANCE sont corrigées ; les états historiques restent conservés. Aucun changement de code ou version. Le reste des traductions demeure ouvert.
 
 - RC-F1 : le registre privé doit contenir un objet JSON et une liste de chemins non vides. Les erreurs de type sont signalées proprement par la CLI. UTF-8 avec ou sans BOM est accepté. Les destinations et la résolution relative existantes sont conservées ; aucun registre utilisateur n'est réécrit.
