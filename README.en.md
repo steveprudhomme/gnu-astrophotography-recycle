@@ -57,7 +57,7 @@ The [operational campaign worksheet (French)](docs/CAMPAGNE-TEMPORELLE.md) suppl
 
 ![Synthetic example: three frames compared with a fictional catalogue, retaining a known bias](docs/images/exemple-gaia-poses.png)
 
-*Results actually computed from synthetic data, without personal observations. The [Gaia-comparison tutorial (French)](docs/TUTORIEL.md#13-comparer-les-trois-poses-à-gaia-sans-réajuster-les-modèles) provides commands, criteria and an explanation of this figure. The [publication procedure (French)](docs/TUTORIEL.md#14-mettre-à-jour-github-et-vérifier-la-publication) explains checks before and after uploading.*
+*Results actually computed from synthetic data, without personal observations. The [Gaia-comparison tutorial](docs/en/TUTORIEL.md#13-compare-the-three-frames-with-gaia-without-refitting-the-models) provides commands, criteria and an explanation of this figure. The [publication procedure](docs/en/TUTORIEL.md#14-update-github-and-verify-publication) explains checks before and after uploading.*
 
 The [stored-registration diagnostic](docs/en/DIAGNOSTIC-RECALAGE-ARCHIVES.md) explains frozen decisions from existing reports, with a fictional observation-free exercise. It does not refit models or create candidates.
 
@@ -145,7 +145,7 @@ The documents can be read immediately. The inventory was tested with Python 3.13
 1. Read the [launch dossier (French)](docs/DOSSIER-LANCEMENT.md).
 2. Follow the [roadmap (French)](ROADMAP.md) and [pilot protocol (French)](docs/VALIDATION-PILOTE.md).
 3. Read [INSTALL.en.md](INSTALL.en.md) and [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
-4. Follow the [illustrated tutorial (French)](docs/TUTORIEL.md) to produce a synthetic example and read the reports.
+4. Follow the [illustrated tutorial](docs/en/TUTORIEL.md) to produce a synthetic example and read the reports.
 
 From PowerShell at the project root, with dependencies installed:
 
@@ -181,7 +181,7 @@ The [WCS diagnostic (French)](docs/CONTRAT-WCS.md) does not reopen FITS files or
 
 Personal FITS files, observing coordinates and local settings must not accompany public contributions. See the [data policy (French)](docs/DONNEES.md).
 
-To prepare working copies in `local/`, follow the [local-sample contract (French)](docs/CONTRAT-WORKSET.md) and [illustrated tutorial (French)](docs/TUTORIEL.md). Sources are read only; complete headers and constructed models stay private and do not certify sky positions.
+To prepare working copies in `local/`, follow the [local-sample contract (French)](docs/CONTRAT-WORKSET.md) and [illustrated tutorial](docs/en/TUTORIEL.md). Sources are read only; complete headers and constructed models stay private and do not certify sky positions.
 
 The [astrometry command (French)](docs/CONTRAT-ASTROMETRIE.md) then provides an offline comparison against stars without refitting the WCS. Criteria must be fixed before evaluation. Obtaining a catalogue over the network, if needed, is a separate, explicitly authorised step.
 
@@ -191,7 +191,7 @@ To register frames already copied without accessing the historical sources:
 .\.venv\Scripts\python.exe -m gar register ".\local\lot\workset.json" --reference-index 4 --frame-indices 1 2 3 --output ".\local\recalage-01"
 ```
 
-The [registration contract (French)](docs/CONTRAT-RECALAGE.md) explains held-out check stars, criteria, composition with the reference WCS and inherited error. No FITS is changed; this command accesses no external device or online catalogue. The [tutorial (French)](docs/TUTORIEL.md#12-recaler-trois-poses-locales-avec-un-contrôle-réservé) provides a fully synthetic illustrated example.
+The [registration contract (French)](docs/CONTRAT-RECALAGE.md) explains held-out check stars, criteria, composition with the reference WCS and inherited error. No FITS is changed; this command accesses no external device or online catalogue. The [tutorial](docs/en/TUTORIEL.md#12-register-three-local-frames-with-held-out-checks) provides a fully synthetic illustrated example.
 
 To check the composed coordinates against the local catalogue without refitting the models:
 
@@ -207,7 +207,7 @@ To prepare time evidence from existing local copies without accessing originals:
 .\.venv\Scripts\python.exe -m gar time-evidence ".\local\lot\workset.json" --output ".\local\preuves-temps-01"
 ```
 
-Exit code **2** means the evidence package was produced while time remains unqualified. The [illustrated tutorial (French)](docs/TUTORIEL.md#15-préparer-la-qualification-des-horodatages-sur-les-copies-locales) explains the six outputs, synthetic case and evidence still required. No UTC mid-exposure timestamp is calculated.
+Exit code **2** means the evidence package was produced while time remains unqualified. The [illustrated tutorial](docs/en/TUTORIEL.md#15-prepare-timestamp-qualification-on-local-copies) explains the six outputs, synthetic case and evidence still required. No UTC mid-exposure timestamp is calculated.
 
 To try moving-object searches without real observations or USB access:
 
@@ -220,7 +220,7 @@ The [prototype contract (French)](docs/CONTRAT-MOBILES-SYNTHETIQUES.md) explains
 
 ![Animation computed from the prototype's synthetic images, with measured tracks](docs/images/exemple-mobiles-animation.gif)
 
-*Fully synthetic images; lines connect measured candidates. The [beginner's path (French)](docs/DEMARRER-DE-ZERO.md#13-mission--retrouver-les-points-qui-bougent) and [reference tutorial (French)](docs/TUTORIEL.md) explain how to reproduce the animation.*
+*Fully synthetic images; lines connect measured candidates. The [beginner's path (French)](docs/DEMARRER-DE-ZERO.md#13-mission--retrouver-les-points-qui-bougent) and [reference tutorial](docs/en/TUTORIEL.md) explain how to reproduce the animation.*
 
 ## Explore the limits
 

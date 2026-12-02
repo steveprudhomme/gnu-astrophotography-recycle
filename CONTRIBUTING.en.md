@@ -45,7 +45,7 @@ Inventory tests use `pytest`; run `python -m pytest -q` from the project root.
 Their scope is described in [VALIDATION-PILOTE.md (French)](docs/VALIDATION-PILOTE.md).
 
 Before coding a new work package, detail its steps in `ROADMAP.md` and commit the plan.
-Document operations in [TUTORIEL.md (French)](docs/TUTORIEL.md), with explanatory images or actual results from synthetic data.
+Document operations in [TUTORIEL.md](docs/en/TUTORIEL.md), with explanatory images or actual results from synthetic data.
 Update other affected Markdown files. Persistent working rules are in [AGENTS.md (French)](AGENTS.md), with an [informative English mirror](AGENTS.en.md).
 
 Keep discussions respectful. Critique methods and results without personal attacks.

@@ -6,6 +6,8 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 ## 0.17.0-alpha.3 — disabled profiles explicitly not requested
 
+BI-02 B tutorial supplement: complete English mirror of all 57 chapters, with alternative text, descriptions, language links and preserved historical companions. The 55 command blocks remain identical. Translation does not rerun dated trials or qualify their current compatibility. Version unchanged.
+
 BI-02 B, first group: complete English mirrors for working rules, changelog, candidate journal and accessible writing. Reciprocal language links and tutorial chapter 57 added. Mandates, rights, numbers and scientific limits preserved; full roadmap/tutorial translations continue separately. No application or version change.
 
 RC-F2/R29-O1 supplement: isolated diagnostic on eleven synthetic arrays, separate interpolation/derivative contributions and masks. Historical sources, calculations and matches remain intact; no real-data impact assessed. FR/EN guide, diagram and tutorial chapter 56, with UQAM-APA technical references. No astronomical propagator or catalogue used.

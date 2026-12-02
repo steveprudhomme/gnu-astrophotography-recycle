@@ -1,5 +1,7 @@
 # Tutoriel illustré — construire et comprendre GNU Astrophotography Recycle
 
+[English version](en/TUTORIEL.md).
+
 **Tu commences, même à 10 ans ? Ouvre d’abord [Construire l’application, pas à pas](DEMARRER-DE-ZERO.md).** Ce parcours fait partie du tutoriel : images à chaque grande mission, mots expliqués, installation depuis zéro, commandes à copier, résultats attendus et dépannage pour tous les modules disponibles. Le présent fichier est le carnet détaillé des étapes de développement ; les contrats permettent ensuite d’approfondir.
 
 Ce carnet conserve l’historique des modules et des vérifications.
@@ -974,7 +976,7 @@ Le plan [**`8f5a64b`**](https://github.com/steveprudhomme/gnu-astrophotography-r
 
 Sur huit photos, le télescope peut bouger : toutes les étoiles glissent ensemble. Nous calculons la rotation et le déplacement qui ramènent leurs positions dans la première photo. Environ un quart des étoiles est réservé comme témoin avant le calcul ; elles ne servent ni aux hypothèses ni à l'ajustement. Si les témoins ne permettent pas de vérifier le résultat, la recherche est bloquée.
 
-La moyenne 2×2 donne un plan d'intensité pour la recherche, pas une couleur calibrée. Les blocs contenant un pixel non fini ou ≥65 000 sont masqués. Les positions détectées reviennent en coordonnées natives par `2*x+0,5`. Seules ces positions sont transformées pour mesurer les trajectoires ; les FITS exacts ne sont jamais réécrits. L'interpolation du GIF est uniquement un outil d'affichage.
+La moyenne 2×2 donne un plan d'intensité pour la recherche, pas une couleur calibrée. Les blocs contenant un pixel non fini ou ≥65 000 sont masqués. Les positions détectées reviennent en coordonnées natives par `2*x+0,5`. Ici, la virgule indique la partie décimale. Dans une expression Python, écrire 0.5 pour une moitié. Seules ces positions sont transformées pour mesurer les trajectoires ; les FITS exacts ne sont jamais réécrits. L'interpolation du GIF est uniquement un outil d'affichage.
 
 ![Exercice fictif de la nouvelle recette : brut à gauche, affichage aligné à droite](images/exemple-pilote-seestar.gif)
 
@@ -2808,7 +2810,7 @@ Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
 **Ce que vous allez apprendre.** Retrouver les mêmes consignes, changements et hypothèses en français ou en anglais.
 Une traduction change les explications, pas les commandes ou les résultats d’un essai.
 Les pages d’entrée possèdent déjà leurs liens de langue. Ce groupe ajoute les règles et les journaux ci-dessous.
-Le plan complet et le grand tutoriel sont traduits séparément, par sections vérifiées ; leur progression reste indiquée.
+Le grand tutoriel possède maintenant son miroir anglais complet. Le plan est traduit séparément, par sections vérifiées ; sa progression reste indiquée.
 
 ![Schéma explicatif bilingue : choisir une page française ou anglaise conduit aux mêmes commandes et aux mêmes limites](images/schema-choix-langue.svg)
 
@@ -2846,7 +2848,7 @@ Les textes des commandes et certaines inscriptions dans les figures peuvent rest
 ### English companion: read project rules and journals
 
 Four complete mirrors cover [working rules](../AGENTS.en.md), [dated changes](../CHANGELOG.en.md), [candidate records](../JOURNAL-CANDIDATS.en.md) and [accessible writing](en/REDACTION-ACCESSIBLE.md).
-The full roadmap and tutorial are translated separately in checked sections, with progress stated.
+The full tutorial now has a complete English mirror. The roadmap is translated separately in checked sections, with progress stated.
 The explanatory diagram shows language choices leading to the same commands and limits; it contains no observation or screenshot.
 
 Open a French journal, select its English link, then compare the same version or candidate identifier and its limitations.
