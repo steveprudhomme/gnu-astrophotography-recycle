@@ -1,0 +1,154 @@
+# Organise French and English versions
+
+[Version française](../BILINGUISME.md).
+
+**Goal.** Make the project readable and reproducible in both languages.
+This guide organises the work. It does not claim the entire project is already bilingual or fully reviewed.
+The [writing guide](../REDACTION-ACCESSIBLE.md) applies to both versions, preserving the same results and limitations.
+The educational aim from age ten remains separate from certification or testing with children.
+
+## 1. See what exists
+
+An **inventory** lists materials requiring review.
+An **English mirror** is a document's English version with a link back to French.
+A **snapshot** describes files at a particular commit. A commit is a state recorded in Git.
+
+![Bilingual fictional diagram: inventory, review, translate or comment, then verify; a mirror's presence does not establish equivalence](../images/schema-bilinguisme.svg)
+
+**Description without the image.** The inventory provides a worklist.
+A person or agent reviews context. Translation or comments follow in a published work package.
+Links, commands, units, results and limitations are checked before integration.
+This explanatory drawing contains neither screenshots nor observation data.
+
+The initial manual inventory describes commit `8584e0e`:
+
+| Material | Observed state in that snapshot |
+|---|---|
+| Markdown | 73 files, including three GitHub templates. |
+| Existing FR/EN pairs | Six pairs; presence alone cannot certify equivalence. |
+| French documents without English mirrors | 61; translation remains to be done. |
+| Visual materials, manuscript and legal reference | 124 identified materials, including 32 SVG, 76 PNG and 12 GIF files. |
+
+Files added after that snapshot appear in the [automatic inventory](../i18n/inventory.json).
+It names its observed commit. Do not mix its counts with the older manual snapshot.
+The tool does not certify a clean Git working tree; hashes describe the public text read and paths come from the index.
+The targeted [core](../i18n/review-core.json), [pipeline](../i18n/review-pipeline.json) and [document](../i18n/review-documents.json) reviews state their scope and limits.
+These internal reviews are neither scientific validation nor exhaustive audits.
+Task tracking remains in [ROADMAP](../../ROADMAP.md#projet-bilingue-français-et-anglais).
+
+## 2. Keep paths stable
+
+| Preserved source | English destination |
+|---|---|
+| `README.md` | `README.en.md` |
+| Other root Markdown | Same name with `.en.md`, for example `INSTALL.en.md`. |
+| `docs/UN-GUIDE.md` | `docs/en/UN-GUIDE.md` |
+| Example Markdown | Neighbouring file with `.en.md`. |
+| Existing Seestar recommendations | Preserve `PROPOSITIONS-SEESTAR-S50.md` and `SEESTAR-S50-FITS-RECOMMENDATIONS.en.md`. |
+
+Every pair receives reciprocal language links.
+French paths remain valid. Illustrations can be shared with descriptions in both languages.
+Never rename data files to translate them.
+Preserve the official `COPYING` text. Translate the project's explanations separately.
+Keep official bibliographic titles, proper names, licences and scientific identifiers.
+
+## 3. Use consistent terms
+
+This glossary fixes project terminology. The French version preserves the same distinctions.
+
+| Français | English | Meaning to preserve |
+|---|---|---|
+| pose | frame | An individual image obtained during an exposure. |
+| exposition | exposure | Acquisition or its duration; not the file itself. |
+| pixel | pixel | An image cell; specify reference system and origin. |
+| séance | session | Frames grouped by configuration and declared-time rules. |
+| fenêtre | window | A subset of frames examined together. |
+| recouvrement | overlap | Frames shared by two windows; tail closure can change it. |
+| inventaire | inventory | A list of entries and their states. |
+| manifeste | manifest | Explicit description of files, identifiers and retained evidence. |
+| copie | copy | A local analysis file; the original stays intact. |
+| empreinte SHA-256 | SHA-256 hash | A code calculated from a file's bytes. |
+| provenance déclarée | declared provenance | Recorded origin; a hash alone cannot establish that origin. |
+| recalage | registration | Placement in a common reference system using stars. |
+| empilement | stack | An image combining several frames. |
+| traînée | streak | An elongated shape within one frame; its cause needs review. |
+| objet mobile | moving object | An object whose position can vary between frames. |
+| forme diffuse | diffuse source | Extended signal; shape alone does not identify its nature. |
+| candidat | candidate | A retained proposal requiring review, not a confirmed discovery. |
+| correspondance plausible | plausible match | A possible association with limitations and evidence requiring review. |
+| non identifié | unidentified | Without supported identification; not necessarily a new object. |
+| heure déclarée | declared time | A recorded time without implied clock qualification. |
+| horloge qualifiée | qualified clock | A clock evaluated under a documented protocol and error budget. |
+| éphéméride | ephemeris | Predicted position at a stated time and observer geometry. |
+| étoiles de contrôle réservées | held-out check stars | Stars excluded from fitting and used for checking; not an independent study. |
+| bruit | noise | Variations measured with a stated statistic. |
+| seuil | threshold | A decision boundary; preserve its value, unit and domain. |
+| mémoire résidente | resident memory | A process's physical memory, separate from estimated loading budgets. |
+| reprise | resume | Reuse of results with matching inputs, parameters and sources. |
+| fictif | synthetic / fictional | A calculated image or invented example, distinct from an observation. |
+
+Keep FITS keywords, commands, Python names, JSON keys, CSV columns and status codes unchanged.
+Explain their meaning in each language. Translating the application's displayed text requires a separate contract.
+A fully English interface is not yet delivered: some help and messages remain French.
+
+## 4. Comment code precisely
+
+A **comment** explains an instruction without becoming a Python instruction.
+A **docstring** is text associated with a module, class or function; tools can display it.
+Explain purpose, stages, units, assumptions, refusals and limitations in both languages.
+Do not mechanically restate every line.
+
+For a comments-only work package:
+
+1. Save sources and their hashes before work.
+2. Publish the plan and file assignments.
+3. Add FR/EN explanations without changing calculations or constants.
+4. Compare Python structure while removing only docstrings.
+5. Review explanations and run appropriate checks.
+6. Publish limitations and preserve historical results.
+
+Python structure, called an **AST**, describes instructions recognised by its parser.
+Equal structure does not prove every observable behavior identical: `__doc__`, help and hashes can change.
+In the survey, editing a comment anywhere in `src/gar/` changes the resume signature.
+An earlier checkpoint can therefore be rejected despite unchanged calculations. Preserve its code version and evidence.
+Never rewrite an old report to substitute new hashes.
+
+## 5. Reproduce the static inventory
+
+Open PowerShell in the project. Python and Git must be installed.
+First follow [installation](../../INSTALL.md) to create the `.venv` environment.
+The script examines only Git-tracked files. It never executes Python source contents.
+Private folders remain excluded even if a file there was force-tracked.
+It does not read FITS, binary images or scientific tables.
+
+```powershell
+$projectRoot = (Get-Location).Path
+$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+$output = Join-Path $projectRoot 'local\inventaire-bilingue-01.json'
+& $python .\examples\audit_bilingual_inventory.py --root $projectRoot --output $output
+```
+
+**Expected result.** The script prints counts and creates private JSON with relative paths for each material.
+Counts depend on the commit. Existing output files and paths outside the repository are rejected.
+If output exists, choose `inventaire-bilingue-02.json`. If Git is missing, complete its installation.
+
+```powershell
+$inventory = Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
+$inventory.source_revision
+$inventory.summary
+$inventory.all_project_bilingual_verified
+```
+
+**Small check.** The final value remains `False`.
+`FR:` and `EN:` markers or a mirror file cannot establish translation quality.
+Unreadable files, symbolic links and syntax errors retain explicit states.
+The inventory excludes its own JSON to avoid recursively hashing itself.
+
+## 6. Continue in small work packages
+
+Priorities: project access and installation, the from-zero learning path, contracts, scientific guides, then other materials.
+For code, start with provenance, checks, units and refusals, then extend explanations to engines and reports.
+Plan changes to displayed messages or options separately.
+Defects found during review retain their own tasks and tests; never hide fixes within a translation.
+Real images retain their bytes. Adapt captions and descriptions without fabricating screenshots.
+Verify versions against the same facts and limitations before claiming the entire effort complete.

@@ -42,6 +42,8 @@ Le [guide de galerie cohérente](docs/GALERIE-COHERENTE.md) explique R29-C3 : li
 
 Le diagnostic des passages courts est expliqué en [français](docs/PASSAGES-COURTS.md) et en [anglais](docs/en/PASSAGES-COURTS.md).
 Le chantier de traduction de tout le projet et de commentaires bilingues est suivi dans [ROADMAP.md](ROADMAP.md#projet-bilingue-français-et-anglais).
+Le [guide du bilinguisme FR](docs/BILINGUISME.md) / [EN](docs/en/BILINGUISME.md) fixe les chemins, le glossaire et les vérifications.
+Son inventaire prépare le travail ; il ne déclare pas tous les documents traduits ou tout le code révisé.
 
 Le [contrôle Gaia des poses](docs/CONTRAT-GAIA-POSES.md) est livré dans le [commit `9bcf431`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/9bcf4318fc1fd1f5ffe2afe4ef72d7c364626f6e). Le lot applicatif 0.8 a passé **197 tests** ; ce résultat ne certifie ni l’horloge ni un budget d’erreur absolue complet.
 

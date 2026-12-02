@@ -343,6 +343,52 @@ Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
 ## Projet bilingue français et anglais
 
+### Plan BI-01 / RC-BI-01 — inventorier avant de traduire et commenter
+
+Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts et fichiers d'inventaire.
+Objectif : connaître la portée réelle et organiser des lots vérifiables de traduction et de commentaires utiles FR/EN.
+Cette étape ne prétend pas traduire tout le dépôt ou terminer sa revue de code.
+
+- [x] **BIR-01 — Recenser.** Utiliser seulement les fichiers suivis par Git et les sources publiques locales. Recenser Markdown, Python, schémas, manuscrit et autres supports de texte ; distinguer les médias binaires et fichiers machine. Aucun FITS décodé, archive privée lue, USB ou requête astronomique.
+- [x] **BIR-02 — Fixer la convention.** Conserver tous les chemins français existants. Cibles anglaises : `README.en.md` et autres racines `*.en.md`, `docs/en/` en miroir sous docs, `README.en.md` voisin pour les exemples. Conserver les textes légaux officiels, identifiants, clés JSON, commandes, unités et valeurs. Une traduction doit garder résultats et réserves, avec liens réciproques.
+- [x] **BIR-03 — Établir le glossaire.** Guide `docs/BILINGUISME.md` et miroir anglais, avec termes FR/EN et sens scientifiques. Distinguer pose/exposition, recalage/empilement, proposition/identification et heure déclarée/qualifiée. L'objectif dès 10 ans et les références de rédaction restent appliqués sans certification annoncée.
+- [x] **BIR-04 — Réviser à trois.** Agent moteur : relire les familles de moteurs et recalage, fichier attribué `docs/i18n/review-core.json`. Agent pipeline : inventaire, provenance, CLI et tests associés, `docs/i18n/review-pipeline.json`. Agent galerie : documents, schémas, légendes et supports, `docs/i18n/review-documents.json`. Chacun écrit uniquement son relevé, sans modifier code, traductions ou résultats ; aucun commit/branche/publication par agent. Le coordinateur garde génération, glossaire, intégration et publication.
+- [x] **BIR-05 — Produire un relevé reproductible.** Coordinateur : `examples/audit_bilingual_inventory.py`, `tests/test_bilingual_inventory.py` et `docs/i18n/inventory.json`. Relevé daté et lié à un commit, chemins relatifs seulement. Compter docstrings/commentaires et repères FR/EN par analyse statique, sans exécuter les sources. Un repère FR/EN ne démontre pas une traduction complète ou correcte. Les absences restent du travail prévu, pas un faux succès.
+- [x] **BIR-06 — Vérifier et publier.** Vérifier portée, noms, liens, parité des glossaires, non-exécution et licences. Ajouter tutoriel illustré, bilan et prochains lots dans ROADMAP. Reproduire l'inventaire depuis un commit propre puis intégrer par PR. Aucune modification applicative ou SemVer dans cet inventaire préparatoire ; `0.17.0-alpha.1` conservée. Planifier les commentaires effectifs et leurs comparaisons de structure avant le lot suivant.
+
+**Critère de fin.** Chaque support public retenu a une catégorie et une décision explicite ; les tâches restantes ne sont pas présentées comme terminées.
+ROADMAP reste le suivi des tâches. L'inventaire est un état de repérage, pas un second système de gestion ou une certification linguistique.
+Les anciens rapports et sources scientifiques restent conservés. Les réserves de ressources et le quota sont contrôlés entre étapes.
+
+Constats à traiter dans des lots distincts, sans les corriger pendant cet inventaire :
+- [ ] **RC-F1 — Registre privé mal formé.** Valider le type du JSON et de la liste de racines avant leur lecture dans `private_root`, avec message maîtrisé et tests fictifs. Aucun élargissement des destinations autorisées.
+- [ ] **BI-G1 — Harmoniser les termes existants.** Revoir notamment *exposure* utilisé pour « pose » dans les anciens guides anglais, selon le contexte. Le glossaire distingue `frame` et `exposure` sans changer commandes, données ou résultats.
+
+### Bilan BI-01 / RC-BI-01 — premier inventaire et glossaire
+
+Plan `8584e0e` publié et vérifié avant le relevé et le nouvel outil.
+Le relevé manuel conserve son instantané initial : 73 Markdown, six paires présentes et 61 documents français sans miroir.
+Trois agents fournissent des revues ciblées, avec fichiers et limites : moteur, pipeline et documents/supports.
+Le relevé automatique depuis **`e7de058`** contient **404 supports retenus**, dont **75 Markdown**, **151 fichiers Python** et **33 SVG**.
+Il inclut les nouveaux guides et outils ; ses sept paires présentes ne sont pas sept traductions certifiées.
+Les 61 miroirs manquants restent à produire. Les messages et aides dans le code doivent encore être détaillés avant localisation.
+BI-01 reste donc partiellement ouverte ; RC-BI-01 cartographie les modules, exemples, tests et priorités, sans déclarer toute leur revue terminée.
+
+Le glossaire contient 28 couples FR/EN et leurs distinctions scientifiques. Les chemins existants et l'exception Seestar sont conservés.
+Le guide et son miroir anglais décrivent les limites : marqueurs et présence de fichier ne prouvent ni qualité, ni équivalence.
+La source légale officielle reste intacte. Les données et médias binaires ne sont pas lus par le relevé ; leurs légendes seront traitées séparément.
+Le recensement ignore les dossiers privés, y compris un fichier suivi de force. Les liens et jonctions sont refusés avant lecture.
+L'outil n'exécute pas les sources, ne parcourt pas l'archive et ne certifie pas la propreté de la copie de travail.
+
+Depuis le commit propre **`e7de058`**, les **21 tests fictifs passent en 2,11 s**.
+Les deux inventaires produits depuis ce même commit sont identiques octet pour octet.
+Les commandes exactes du guide fonctionnent aussi avec un Python neuf sans dépendance ni téléchargement.
+Le glossaire, deux blocs PowerShell FR/EN, schéma, licences et liens sont contrôlés ; les sources applicatives restent inchangées.
+Version `0.17.0-alpha.1` conservée, sans tag ou release. Aucun USB, donnée privée ou requête astronomique.
+
+Les prochaines étapes sont la correction isolée RC-F1, puis les commentaires FR/EN par lots et la traduction des pages d'entrée.
+Les calculs, seuils et anciens résultats restent gelés. Les futurs changements de commentaires auront de nouvelles empreintes et peuvent refuser d'anciennes reprises.
+
 Demande du mainteneur du 2 décembre 2026 : ajouter le chantier de rendre tout le projet bilingue, y compris tous les Markdown, la documentation et le tutoriel.
 Ce chantier transversal complète la reprise. Son ajout ne déclare pas les traductions déjà réalisées.
 
@@ -360,7 +406,7 @@ La préparation des traductions peut suivre C5 ; elle ne doit pas masquer les co
 
 Demande complémentaire du mainteneur du 2 décembre 2026 : réviser le code et le commenter le plus possible en français et en anglais.
 
-- [ ] **RC-BI-01 — Cartographier la revue.** Recenser modules, exemples et tests ; prioriser provenance, accès aux copies, ressources, reprises, détection, identification et galerie. Garder une liste de fichiers relus, commentaires ajoutés, défauts trouvés et vérifications.
+- [x] **RC-BI-01 — Cartographier la revue.** Recenser modules, exemples et tests ; prioriser provenance, accès aux copies, ressources, reprises, détection, identification et galerie. Garder une liste de fichiers relus, commentaires ajoutés, défauts trouvés et vérifications.
 - [ ] **RC-BI-02 — Expliquer les modules et fonctions.** Ajouter des docstrings et commentaires FR/EN détaillés : objectif, entrées/sorties, unités, repères, hypothèses, étapes difficiles, erreurs, invariants et limites scientifiques. Les exemples et les tests expliquent aussi ce qu'ils prouvent et ce qu'ils ne prouvent pas.
 - [ ] **RC-BI-03 — Préserver le comportement.** Séparer annotations et corrections fonctionnelles. Une correction découverte reçoit son plan et ses tests de non-régression avant intégration. Préserver les résultats et les recettes historiques ; identifier tout changement d'empreinte de source et l'effet sur la reprise. Conserver une trace lisible des états gelés.
 - [ ] **RC-BI-04 — Vérifier et publier.** Contrôler l'équivalence des commentaires FR/EN, les noms du glossaire, les avis GPL et les tests adaptés. Publier les avancées par étapes, avec statut clair. Une revue par agent reste interne et ne constitue pas une validation scientifique indépendante.

@@ -1,0 +1,154 @@
+# Organiser les versions françaises et anglaises
+
+[English version](en/BILINGUISME.md).
+
+**But.** Permettre de lire et de reconstruire le projet dans les deux langues.
+Ce guide organise le travail. Il ne déclare pas tout le projet déjà bilingue ou entièrement révisé.
+Le [guide de rédaction](REDACTION-ACCESSIBLE.md) s'applique aux deux versions, avec les mêmes résultats et les mêmes limites.
+L'objectif pédagogique dès 10 ans reste distinct d'une certification ou d'un essai avec des enfants.
+
+## 1. Voir ce qui existe
+
+Un **inventaire** est une liste de supports à examiner.
+Un **miroir anglais** est la version anglaise d'un document, avec un lien vers le français.
+Un **instantané** décrit les fichiers à un commit donné. Un commit est un état enregistré dans Git.
+
+![Schéma fictif bilingue : inventorier, relire, traduire ou commenter, puis vérifier ; présence d'un miroir ne prouve pas son équivalence](images/schema-bilinguisme.svg)
+
+**Description sans image.** Le relevé fournit une liste de travail.
+Une personne ou un agent relit le contexte. La traduction ou le commentaire vient ensuite dans un lot publié.
+Les liens, commandes, unités, résultats et réserves sont vérifiés avant l'intégration.
+Ce schéma est un dessin explicatif, sans capture d'écran ou donnée d'observation.
+
+Le relevé manuel initial porte sur le commit `8584e0e` :
+
+| Support | État constaté dans cet instantané |
+|---|---|
+| Markdown | 73 fichiers, dont trois modèles GitHub. |
+| Paires FR/EN déjà présentes | Six paires ; leur présence seule ne certifie pas leur équivalence. |
+| Documents français sans miroir anglais | 61 ; la traduction reste à faire. |
+| Supports visuels, manuscrit et référence légale | 124 supports repérés, dont 32 SVG, 76 PNG et 12 GIF. |
+
+Les fichiers ajoutés après cet instantané apparaissent dans le [relevé automatique](i18n/inventory.json).
+Il donne le commit observé. Ne pas mélanger ses comptes avec ceux de l'instantané manuel plus ancien.
+L'outil ne certifie pas la propreté de la copie Git ; les empreintes décrivent les textes publics lus et les chemins viennent de l'index.
+Les relevés ciblés du [moteur](i18n/review-core.json), du [pipeline](i18n/review-pipeline.json) et des [documents](i18n/review-documents.json) indiquent leur portée et leurs limites.
+Ces revues internes ne constituent pas une validation scientifique ou un audit exhaustif.
+Le suivi des tâches reste dans [ROADMAP](../ROADMAP.md#projet-bilingue-français-et-anglais).
+
+## 2. Garder des chemins stables
+
+| Source conservée | Cible anglaise |
+|---|---|
+| `README.md` | `README.en.md` |
+| Autre Markdown à la racine | Même nom avec `.en.md`, par exemple `INSTALL.en.md`. |
+| `docs/UN-GUIDE.md` | `docs/en/UN-GUIDE.md` |
+| Markdown d'un exemple | Fichier voisin avec `.en.md`. |
+| Recommandations Seestar existantes | Conserver `PROPOSITIONS-SEESTAR-S50.md` et `SEESTAR-S50-FITS-RECOMMENDATIONS.en.md`. |
+
+Chaque paire reçoit des liens réciproques de langue.
+Les chemins français restent valables. Les illustrations peuvent être partagées avec des descriptions dans les deux langues.
+Ne pas renommer des fichiers de données pour les traduire.
+Préserver le texte officiel de `COPYING`. Traduire les explications du projet séparément.
+Conserver les titres bibliographiques officiels, noms propres, licences et identifiants scientifiques.
+
+## 3. Employer les mêmes mots
+
+Le glossaire ci-dessous fixe les termes du projet. La version anglaise garde les mêmes distinctions.
+
+| Français | English | Sens à conserver |
+|---|---|---|
+| pose | frame | Une image individuelle obtenue pendant une exposition. |
+| exposition | exposure | L'acquisition ou sa durée ; ce n'est pas le fichier lui-même. |
+| pixel | pixel | Une case de l'image ; préciser son repère et son origine. |
+| séance | session | Groupe de poses selon les règles de configuration et de temps déclarés. |
+| fenêtre | window | Sous-groupe de poses examiné ensemble. |
+| recouvrement | overlap | Poses partagées par deux fenêtres ; la fermeture finale peut le modifier. |
+| inventaire | inventory | Liste des entrées et de leur état. |
+| manifeste | manifest | Description explicite des fichiers, identifiants et preuves conservées. |
+| copie | copy | Fichier local utilisé pour l'analyse ; l'original reste intact. |
+| empreinte SHA-256 | SHA-256 hash | Code calculé depuis les octets d'un fichier. |
+| provenance déclarée | declared provenance | Origine renseignée ; une empreinte seule ne prouve pas cette origine. |
+| recalage | registration | Mise dans un repère commun à partir des étoiles. |
+| empilement | stack | Image obtenue en combinant plusieurs poses. |
+| traînée | streak | Forme étirée dans une image ; sa cause reste à vérifier. |
+| objet mobile | moving object | Objet dont une position peut varier entre les poses. |
+| forme diffuse | diffuse source | Signal étendu ; sa nature n'est pas identifiée par sa forme seule. |
+| candidat | candidate | Proposition conservée pour examen, pas découverte confirmée. |
+| correspondance plausible | plausible match | Association possible, avec limites et preuves à examiner. |
+| non identifié | unidentified | Sans identification étayée ; cela ne signifie pas nouvel objet. |
+| heure déclarée | declared time | Heure inscrite, sans qualification implicite de l'horloge. |
+| horloge qualifiée | qualified clock | Horloge évaluée selon un protocole et un budget d'erreur documentés. |
+| éphéméride | ephemeris | Position prévue à une date donnée, avec sa géométrie. |
+| étoiles de contrôle réservées | held-out check stars | Étoiles exclues de l'ajustement pour son contrôle ; pas étude indépendante. |
+| bruit | noise | Variations mesurées selon une statistique précisée. |
+| seuil | threshold | Limite de décision ; conserver valeur, unité et domaine. |
+| mémoire résidente | resident memory | Mémoire physique du processus, distincte du budget de chargement estimé. |
+| reprise | resume | Réutilisation de résultats dont les entrées, paramètres et sources correspondent. |
+| fictif | synthetic / fictional | Image calculée ou exemple inventé, à distinguer d'une observation. |
+
+Garder inchangés les mots-clés FITS, commandes, noms Python, clés JSON, colonnes CSV et codes de statut.
+Expliquer leur sens dans chaque langue. Leur traduction effective dans l'application demande un contrat distinct.
+Une interface entièrement anglaise n'est pas encore livrée : des aides et messages restent français.
+
+## 4. Commenter le code avec précision
+
+Un **commentaire** explique une instruction sans devenir une instruction Python.
+Une **docstring** est un texte associé à un module, une classe ou une fonction ; les outils peuvent l'afficher.
+Expliquer le rôle, les étapes, les unités, hypothèses, refus et limites dans les deux langues.
+Ne pas répéter chaque ligne avec d'autres mots.
+
+Pour un lot de commentaires seuls :
+
+1. Enregistrer les sources et leurs empreintes avant le travail.
+2. Publier le plan et les fichiers attribués.
+3. Ajouter les explications FR/EN sans changer les calculs ou constantes.
+4. Comparer la structure Python en retirant seulement les docstrings.
+5. Relire les explications et exécuter les vérifications adaptées.
+6. Publier les limites et conserver les anciens résultats.
+
+La structure Python, appelée **AST**, décrit les instructions reconnues par l'analyseur.
+Une structure égale ne prouve pas toute équivalence observable : `__doc__`, l'aide et les empreintes peuvent changer.
+Dans la fouille, un commentaire modifié dans `src/gar/` change la signature de reprise.
+Une ancienne reprise peut donc être refusée même avec les mêmes calculs. Conserver sa version du code et ses preuves.
+Ne jamais réécrire un ancien rapport pour lui appliquer de nouvelles empreintes.
+
+## 5. Refaire le relevé statique
+
+Ouvrir PowerShell dans le projet. Python et Git doivent être installés.
+Suivre d'abord [l'installation](../INSTALL.md) pour créer l'environnement `.venv`.
+Le script consulte uniquement les fichiers suivis par Git. Il n'exécute pas le contenu des sources Python.
+Les dossiers privés restent exclus même si un fichier y a été suivi de force.
+Il ne lit pas les contenus des FITS, images binaires ou tableaux scientifiques.
+
+```powershell
+$projectRoot = (Get-Location).Path
+$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+$output = Join-Path $projectRoot 'local\inventaire-bilingue-01.json'
+& $python .\examples\audit_bilingual_inventory.py --root $projectRoot --output $output
+```
+
+**Résultat attendu.** Le script affiche les comptes et crée un JSON privé avec un chemin relatif par support.
+Le nombre dépend du commit. Le script refuse un fichier de sortie déjà présent ou hors du dépôt.
+Si la sortie existe, choisir `inventaire-bilingue-02.json`. Si Git manque, terminer son installation.
+
+```powershell
+$inventory = Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
+$inventory.source_revision
+$inventory.summary
+$inventory.all_project_bilingual_verified
+```
+
+**Petite vérification.** La dernière valeur reste `False`.
+Des marqueurs `FR:` et `EN:` ou un fichier miroir ne prouvent pas la qualité de la traduction.
+Un fichier illisible, un lien symbolique ou une erreur de syntaxe garde un état explicite.
+L'inventaire exclut son propre JSON pour éviter un calcul d'empreinte qui se contient lui-même.
+
+## 6. Continuer par petits lots
+
+Priorités : accès au projet et installation, parcours depuis zéro, contrats, guides scientifiques, puis autres supports.
+Pour le code : commencer par provenance, contrôles, unités et refus, puis étendre les explications aux moteurs et rapports.
+Planifier séparément les changements de messages ou d'options visibles.
+Les défauts découverts pendant la relecture gardent leurs propres tâches et tests ; ne pas les cacher dans une traduction.
+Les images réelles conservent leurs octets. Adapter légendes et descriptions sans fabriquer de capture.
+Vérifier chaque version avec les mêmes faits et réserves, sans annoncer le chantier terminé avant sa revue complète.

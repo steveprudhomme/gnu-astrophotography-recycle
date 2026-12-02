@@ -1,0 +1,537 @@
+{
+  "review_version": "1.0",
+  "date": "2026-12-02",
+  "role": "pipeline",
+  "purpose": {
+    "fr": "Prioriser la révision et les explications bilingues du pipeline, sans changer le code.",
+    "en": "Prioritize pipeline review and bilingual explanations without changing code."
+  },
+  "scope": {
+    "method": "manual_semantic_source_review",
+    "application_modules_reviewed": 15,
+    "long_module_review": "Targeted reading of command dispatch, survey lifecycle and gallery validation/rendering; not an exhaustive security or correctness audit.",
+    "small_module_review": "Source read for responsibilities, validation boundaries, scientific limitations and current prose language.",
+    "tests_and_examples": "Selected test names and focused bodies/docstrings inspected for teaching priorities; no complete review or execution of the test suite.",
+    "tests_executed": false,
+    "application_code_changed": false,
+    "translations_implemented": false,
+    "private_observations_accessed": false,
+    "usb_accessed": false,
+    "network_queries": false,
+    "independent_scientific_validation": false,
+    "wcag_conformance_claim": false,
+    "child_user_testing_performed": false
+  },
+  "cross_cutting_rules": [
+    {
+      "fr": "Un changement de commentaire dans src/gar/*.py change la signature de reprise. Garder les anciens résultats et annoncer le refus des anciennes reprises.",
+      "en": "A comment edit anywhere in src/gar/*.py changes the resume signature. Preserve old results and explain rejection of earlier checkpoints.",
+      "evidence": {
+        "path": "src/gar/archive_survey.py",
+        "line": 359
+      }
+    },
+    {
+      "fr": "Un AST identique après retrait des docstrings prouve la conservation des instructions, pas celle des empreintes, de __doc__ ou de toute observation du programme.",
+      "en": "Equal ASTs after removing docstrings preserve executable statements, not source hashes, __doc__ or every observable program behavior."
+    },
+    {
+      "fr": "Séparer les commentaires des chaînes affichées. Traduire messages, aides, clés de schéma, commandes ou statuts dépasse un lot de commentaires seuls.",
+      "en": "Separate comments from runtime strings. Translating messages, help, schema keys, commands or status values is outside a comments-only batch."
+    },
+    {
+      "fr": "Définir les unités et repères : octet, Mio, pixels natifs ou réduits, indices zéro ou un, secondes déclarées, degrés et secondes d'arc.",
+      "en": "Define units and frames: bytes, MiB, native or reduced pixels, zero- or one-based indices, declared seconds, degrees and arcseconds."
+    },
+    {
+      "fr": "Une empreinte vérifie des octets. Elle ne prouve ni la vérité d'une origine déclarée, ni une identification, ni une mesure d'horloge.",
+      "en": "A hash checks bytes. It does not prove declared origin, object identity or clock accuracy."
+    },
+    {
+      "fr": "Le groupe inventory peut parcourir une source et workset peut copier des sources explicites. Ne pas leur attribuer la règle copies locales seules des commandes archive-survey et archive-gallery.",
+      "en": "Inventory can traverse a source and workset can copy explicit sources. Do not describe them as having the local-copy-only contract of archive-survey and archive-gallery."
+    }
+  ],
+  "files": [
+    {
+      "path": "src/gar/cli.py",
+      "responsibility": {
+        "fr": "Recevoir les commandes, appeler les composants et rendre bilans, provenance et codes de sortie.",
+        "en": "Parse commands, dispatch components and expose reports, provenance and exit codes."
+      },
+      "manual_prose_status": "mostly_french_runtime_text_sparse_bilingual_internal_prose",
+      "comment_evidence": "_positive_integer and the new auxiliary-input validation block are bilingual; source_commit, main and legacy command handlers lack substantial bilingual docstrings.",
+      "explain_next": [
+        "Codes 0, 1 et 2 selon la commande ; diagnostics toujours non qualifiés.",
+        "Racine CWD/local des deux nouvelles commandes et racines fondées sur le module pour les anciennes.",
+        "Ordre de validation des références et de la table de provenance avant analyse.",
+        "Séparer empreinte des références, cache d'analyse et identification hors ligne.",
+        "Limite de la provenance Git si Git est absent ou le paquet installé hors dépôt."
+      ],
+      "anchor": {
+        "symbol": "main",
+        "line": 56
+      },
+      "safe_comment_group": "G4-command-orchestration",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_archive_cli.py",
+        "tests/test_inventory.py",
+        "tests/test_sessions.py",
+        "tests/test_timing.py",
+        "tests/test_wcs_audit.py"
+      ]
+    },
+    {
+      "path": "src/gar/contracts.py",
+      "responsibility": {
+        "fr": "Définir le schéma d'inventaire, les mots-clés conservés et les valeurs JSON sûres.",
+        "en": "Define inventory schema, retained keywords and safe JSON values."
+      },
+      "manual_prose_status": "english_only_short_docstrings",
+      "comment_evidence": "Module, parse_declared_time and json_value have short English explanations; French action-level guidance is absent.",
+      "explain_next": [
+        "Version du schéma distincte de la version applicative.",
+        "null signifie inconnu ; il ne vaut pas zéro.",
+        "Sous-ensemble des dates accepté, sans fuseau, conversion d'échelle ou seconde intercalaire.",
+        "Valeurs primitives, NaN/Infinity rejetés et autres valeurs converties en texte."
+      ],
+      "anchor": {
+        "symbol": "parse_declared_time",
+        "line": 23
+      },
+      "safe_comment_group": "G1-pure-contracts",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_inventory.py",
+        "tests/test_sessions.py",
+        "tests/test_timing.py"
+      ]
+    },
+    {
+      "path": "src/gar/inventory.py",
+      "responsibility": {
+        "fr": "Parcourir en lecture seule les archives choisies, calculer les empreintes et relever les en-têtes.",
+        "en": "Traverse selected archives read-only, hash files and record headers."
+      },
+      "manual_prose_status": "english_only_partial_docstrings_sparse_algorithm_comments",
+      "comment_evidence": "Module, check_paths and discover are explained in English; hashing, HDU classification, changed-file detection and duplicate handling have little explanatory prose.",
+      "explain_next": [
+        "Le hachage lit les octets complets ; il ne charge pas un tableau de pixels.",
+        "HDU, ordre FITS des dimensions et absence d'héritage automatique entre en-têtes.",
+        "Liens et jonctions, incidents de parcours et source modifiée pendant lecture.",
+        "Classification provisoire par en-tête/nom, distincte d'une validation scientifique.",
+        "Une copie d'octets identiques est un doublon de fichier, pas une identité d'objet céleste."
+      ],
+      "anchor": {
+        "symbol": "inspect_file",
+        "line": 104
+      },
+      "safe_comment_group": "G2-source-and-copy-io",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_inventory.py"
+      ]
+    },
+    {
+      "path": "src/gar/workset.py",
+      "responsibility": {
+        "fr": "Copier une sélection explicite, comparer les empreintes et conserver les en-têtes complets.",
+        "en": "Copy an explicit selection, compare hashes and preserve complete headers."
+      },
+      "manual_prose_status": "english_license_header_no_substantial_function_docstrings",
+      "comment_evidence": "Most functions are compact and undocumented; French exceptions describe failures but do not explain the full copying contract.",
+      "explain_next": [
+        "Différence entre source ouverte en rb et nouvelle copie créée en xb.",
+        "Contrôles avant/copier/après ; empreinte historique facultative et distincte.",
+        "Confinement de la destination et refus des liens sur tout le chemin.",
+        "FITS cards, HDU et construction d'un WCS non validé, sans coordonnées célestes calculées.",
+        "Rapport success=False conservé même après un échec ; aucun droit implicite de publication."
+      ],
+      "anchor": {
+        "symbol": "prepare_workset",
+        "line": 88
+      },
+      "safe_comment_group": "G2-source-and-copy-io",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_workset.py",
+        "examples/make_workset_demo.py"
+      ]
+    },
+    {
+      "path": "src/gar/sessions.py",
+      "responsibility": {
+        "fr": "Valider un manifeste et regrouper prudemment les poses selon leurs déclarations.",
+        "en": "Validate a manifest and conservatively group frames from declared metadata."
+      },
+      "manual_prose_status": "mostly_english_short_prose_major_functions_without_docstrings",
+      "comment_evidence": "Module and load_manifest have English docstrings; the directory-preservation comment is English. group_sessions lacks a pedagogical docstring.",
+      "explain_next": [
+        "Configuration, dossier et date civile déclarée ne définissent pas nécessairement une nuit astronomique.",
+        "Coupure strictement au-dessus de gap_seconds, en secondes.",
+        "Exclusions explicites, doublons de contenu et heures répétées.",
+        "Durées connues additionnées sans inventer les durées absentes.",
+        "Aucun FITS relu pour le groupement ; validation de structure distincte d'une qualification temporelle."
+      ],
+      "anchor": {
+        "symbol": "group_sessions",
+        "line": 100
+      },
+      "safe_comment_group": "G3-declared-metadata-diagnostics",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_sessions.py",
+        "examples/make_sessions_demo.py"
+      ]
+    },
+    {
+      "path": "src/gar/timing.py",
+      "responsibility": {
+        "fr": "Diagnostiquer les dates déclarées, la cadence et les durées sans qualifier l'horloge.",
+        "en": "Audit declared dates, cadence and exposure durations without qualifying the clock."
+      },
+      "manual_prose_status": "english_only_sparse_explanatory_prose",
+      "comment_evidence": "Module, audit_timing and two key block comments are English; helpers and uncertainty distinctions need bilingual explanations.",
+      "explain_next": [
+        "Nombre de décimales et quantum écrit distincts de l'exactitude physique.",
+        "Indication normative UTC distincte d'une preuve pour cet instrument.",
+        "Début, milieu ou fin suggérés par un commentaire restent non vérifiés.",
+        "Cadence reconstruite au-delà des coupures pour conserver les interruptions.",
+        "Tolérance de comparaison des durées de 1e-6 seconde ; absence de conversion UTC."
+      ],
+      "anchor": {
+        "symbol": "audit_timing",
+        "line": 64
+      },
+      "safe_comment_group": "G3-declared-metadata-diagnostics",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_timing.py",
+        "examples/make_timing_demo.py"
+      ]
+    },
+    {
+      "path": "src/gar/time_evidence.py",
+      "responsibility": {
+        "fr": "Collecter les déclarations temporelles des copies et préparer un canevas de preuves indépendantes.",
+        "en": "Collect timing declarations from copies and prepare a template for independent evidence."
+      },
+      "manual_prose_status": "english_short_docstrings_french_runtime_template_no_complete_bilingual_prose",
+      "comment_evidence": "Module and inspect_header explain limits in English; firmware applicability, duplicate cards and template semantics are mostly encoded in field names and French descriptions.",
+      "explain_next": [
+        "Cartes répétées : conserver toutes les valeurs et laisser une valeur unique inconnue.",
+        "Dates calendaires, JD/MJD et autres coordonnées numériques conservées sans conversion.",
+        "Firmware explicitement déclaré distinct de PROGRAM/CREATOR et de son applicabilité historique.",
+        "Dossier préparé et canevas rempli ne constituent pas une preuve ingérée par la commande.",
+        "Incertitudes déclarées, unités et durée d'exposition restent non validées ; export scientifique refusé."
+      ],
+      "anchor": {
+        "symbol": "inspect_header",
+        "line": 47
+      },
+      "safe_comment_group": "G3-declared-metadata-diagnostics",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_time_evidence.py",
+        "examples/make_time_evidence_demo.py",
+        "examples/plot_time_evidence.py"
+      ]
+    },
+    {
+      "path": "src/gar/wcs_audit.py",
+      "responsibility": {
+        "fr": "Examiner le bloc WCS partiel d'un inventaire sans reconstruire ni certifier une transformation céleste.",
+        "en": "Inspect partial inventory WCS parameters without reconstructing or certifying a celestial transform."
+      },
+      "manual_prose_status": "english_module_and_selected_math_comments_no_function_docstrings",
+      "comment_evidence": "Two English comments explain legal off-image reference pixels and matrix scaling; function responsibilities and numerical units are otherwise implicit.",
+      "explain_next": [
+        "WCS, CRPIX d'origine FITS un, CRVAL, CD et unités observées.",
+        "Conditionnement numérique en unités brutes distinct d'une précision en secondes d'arc.",
+        "Normalisation de la matrice, sous-flux numérique et singularité.",
+        "Pixel de référence hors image légal ; informations absentes dans l'inventaire non inventées.",
+        "SIP, PC/CDELT et contexte complet non évalués ; aucun calcul de coordonnées célestes."
+      ],
+      "anchor": {
+        "symbol": "_check_parameters",
+        "line": 28
+      },
+      "safe_comment_group": "G3-declared-metadata-diagnostics",
+      "priority": "medium",
+      "related_public_files": [
+        "tests/test_wcs_audit.py",
+        "examples/make_wcs_demo.py"
+      ]
+    },
+    {
+      "path": "src/gar/archive_provenance.py",
+      "responsibility": {
+        "fr": "Résoudre les origines déclarées par correspondance exacte ou table explicite, sans lire les sources.",
+        "en": "Resolve declared origins through exact identities or an explicit map without probing sources."
+      },
+      "manual_prose_status": "bilingual_module_and_json_parser_remaining_helpers_mostly_english",
+      "comment_evidence": "Module and parse_source_map_json contain French/English prose; normalize_source, SourceResolver and resolution branches remain English or uncommented.",
+      "explain_next": [
+        "Identifiants lexicaux Windows : casse, séparateurs, segments refusés ; aucun accès au chemin source.",
+        "source_identifier explicite prioritaire, même invalide ; pas de repli par suffixe.",
+        "Ancien chemin relatif : correspondance exacte ou table, jamais deviné.",
+        "Clés JSON répétées, alias normalisés et null explicitement refusés.",
+        "Origine déclarée concordante distincte d'une provenance scientifiquement prouvée."
+      ],
+      "anchor": {
+        "symbol": "_resolve",
+        "line": 85
+      },
+      "safe_comment_group": "G1-pure-contracts",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_archive_provenance.py",
+        "tests/test_archive_survey.py",
+        "examples/check_archive_provenance.py"
+      ]
+    },
+    {
+      "path": "src/gar/archive_load_budget.py",
+      "responsibility": {
+        "fr": "Estimer et refuser un chargement depuis de petits descripteurs d'en-tête, sans allouer d'image.",
+        "en": "Estimate and refuse input loading from small header descriptors without allocating images."
+      },
+      "manual_prose_status": "english_only_substantial_module_and_function_docstrings",
+      "comment_evidence": "English prose states the budget scope well; French explanations and step-level comments for decision branches are missing.",
+      "explain_next": [
+        "Mio = 1 048 576 octets ; huit octets par pixel décodé.",
+        "Somme des entrées, copie transitoire de la plus grande pose et réserve de 16 Mio.",
+        "Plafonds, capacités du processeur, dimensions dans l'ordre hauteur/largeur et borne inclusive.",
+        "Refus des données distinct d'une politique invalide qui lève une erreur.",
+        "Estimation de chargement distincte du pic RAM total et de la mémoire libre du système."
+      ],
+      "anchor": {
+        "symbol": "assess_window_load",
+        "line": 45
+      },
+      "safe_comment_group": "G1-pure-contracts",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_archive_load_budget.py",
+        "tests/test_archive_survey.py",
+        "examples/check_archive_load_budget.py"
+      ]
+    },
+    {
+      "path": "src/gar/archive_privacy.py",
+      "responsibility": {
+        "fr": "Accepter local/ ou une racine supplémentaire explicitement inscrite, sans créer de dossier.",
+        "en": "Accept local/ or an explicitly registered extra workspace without creating directories."
+      },
+      "manual_prose_status": "substantial_bilingual_module_function_and_block_comments",
+      "comment_evidence": "Responsibilities, requested-path link checks, exact extra roots and privacy limitations are already explained in both languages.",
+      "explain_next": [
+        "Relecture de cohérence plutôt qu'ajout de commentaires répétitifs.",
+        "Autorisation d'un chemin distincte des droits d'accès au disque et des droits de publication.",
+        "Réserver une correction fonctionnelle séparée pour les structures invalides du registre."
+      ],
+      "anchor": {
+        "symbol": "private_root",
+        "line": 18
+      },
+      "safe_comment_group": "G2-source-and-copy-io",
+      "priority": "low_for_comments_separate_validation_issue",
+      "related_public_files": [
+        "tests/test_archive_privacy.py"
+      ]
+    },
+    {
+      "path": "src/gar/archive_survey.py",
+      "responsibility": {
+        "fr": "Organiser la fouille locale par fenêtres, conserver chaque état et reprendre les résultats compatibles.",
+        "en": "Orchestrate local survey windows, preserve every state and resume compatible cached results."
+      },
+      "manual_prose_status": "substantial_bilingual_docstrings_and_key_block_comments_from_c5",
+      "comment_evidence": "Helpers, provenance, header-first checks, units, resume hashing and scientific limits already have bilingual explanations; this review targets lifecycle and boundaries rather than all branches.",
+      "explain_next": [
+        "Distinguer ligne d'inventaire, pose unique, séance, fenêtre et occurrence de candidat.",
+        "Hash source de tous les modules : un commentaire modifié invalide aussi une reprise.",
+        "États partial/refused/unavailable non assimilés à zéro candidat.",
+        "Déduplication à un pixel et repères de fenêtres incompatibles, sans identité d'objet prouvée.",
+        "GARSYNTH est une déclaration ; mixed/missing restent unclassified. Couverture complète limitée aux profils demandés."
+      ],
+      "anchor": {
+        "symbol": "run_archive_survey",
+        "line": 523
+      },
+      "safe_comment_group": "G5-survey-and-review-artifacts",
+      "priority": "low_for_redundant_comments_high_for_lifecycle_review",
+      "related_public_files": [
+        "tests/test_archive_survey.py",
+        "examples/make_archive_demo.py",
+        "examples/prepare_archive_pilot.py"
+      ]
+    },
+    {
+      "path": "src/gar/archive_gallery_integrity.py",
+      "responsibility": {
+        "fr": "Contrôler les empreintes déclarées et leurs contradictions sans ouvrir de fichier.",
+        "en": "Check declared hashes and contradictions without opening any file."
+      },
+      "manual_prose_status": "english_module_docstring_no_method_docstrings",
+      "comment_evidence": "The English module explains caller-owned canonical keys; declare, verify and normalization need bilingual descriptions.",
+      "explain_next": [
+        "Clé canonique fournie par l'appelant et empreinte SHA-256 de 64 chiffres hexadécimaux.",
+        "Déclaration répétée identique autorisée ; contradiction refusée même après vérification.",
+        "Déclarer ne lit rien ; verify compare une empreinte réelle fournie séparément.",
+        "Les déclarations des médias différés ne certifient pas leurs octets."
+      ],
+      "anchor": {
+        "symbol": "CopyHashDeclarations",
+        "line": 17
+      },
+      "safe_comment_group": "G1-pure-contracts",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_archive_gallery_integrity.py",
+        "tests/test_archive_gallery.py",
+        "examples/check_gallery_integrity.py"
+      ]
+    },
+    {
+      "path": "src/gar/archive_identification.py",
+      "responsibility": {
+        "fr": "Comparer des positions célestes mesurées à des références locales sans requête externe.",
+        "en": "Compare measured celestial positions with local references without external queries."
+      },
+      "manual_prose_status": "bilingual_responsibilities_and_limits_sparse_math_branch_comments",
+      "comment_evidence": "Module and three public operations include both languages; simultaneous matching, units and qualification branches would benefit from paired block explanations.",
+      "explain_next": [
+        "Au moins trois positions célestes mesurées, même frame_id et epoch_key.",
+        "RA/DEC en degrés, distance de comparaison en secondes d'arc.",
+        "Positions prédites de shift-and-stack exclues des mesures indépendantes.",
+        "Correspondance géocentrique seulement plausible ; concurrence ambiguë ; qualifications explicitement cumulées.",
+        "Références structurellement valides distinctes d'éphémérides exactes et aucune revendication de découverte."
+      ],
+      "anchor": {
+        "symbol": "compare_ephemerides",
+        "line": 44
+      },
+      "safe_comment_group": "G3-declared-metadata-diagnostics",
+      "priority": "medium",
+      "related_public_files": [
+        "tests/test_archive_identification.py",
+        "tests/test_archive_cli.py"
+      ]
+    },
+    {
+      "path": "src/gar/archive_gallery.py",
+      "responsibility": {
+        "fr": "Créer fiches, planches fixes et GIF privés depuis les candidats et copies vérifiés.",
+        "en": "Create private candidate sheets, static panels and GIFs from checked records and copies."
+      },
+      "manual_prose_status": "english_helpers_bilingual_preflight_and_main_contract_french_generated_content",
+      "comment_evidence": "Preflight and the main contract are bilingual; sampling, bounds, contrast, ranking, fixed-field rendering and escaping mostly lack bilingual explanation.",
+      "explain_next": [
+        "Positions natives d'origine zéro, repère aligné distinct, inverse du modèle rigide et ordre y/x de l'interpolation.",
+        "Contraste commun depuis la première vignette ; affichage transformé, pixels FITS inchangés.",
+        "Budget par pose séquentielle distinct de la RAM des planches conservées.",
+        "Classement par nombre de positions distinct d'une mesure de fiabilité ; fiches différées sans lecture de leurs copies.",
+        "GIF à cadence artificielle de 0,7 seconde ; texte et planche fixe indispensables ; données réelles privées.",
+        "Séparer traduction future des titres, textes de remplacement et HTML lang d'un lot de commentaires seuls."
+      ],
+      "anchor": {
+        "symbol": "write_archive_gallery",
+        "line": 118
+      },
+      "safe_comment_group": "G5-survey-and-review-artifacts",
+      "priority": "high",
+      "related_public_files": [
+        "tests/test_archive_gallery.py",
+        "examples/make_archive_demo.py"
+      ]
+    }
+  ],
+  "safe_comment_groups": [
+    {
+      "id": "G1-pure-contracts",
+      "order": 1,
+      "files": [
+        "src/gar/contracts.py",
+        "src/gar/archive_provenance.py",
+        "src/gar/archive_load_budget.py",
+        "src/gar/archive_gallery_integrity.py"
+      ],
+      "boundary": "Comments/docstrings only; retain constants, JSON keys, normalization, exceptions and decision values. Small pure components make paired explanations easiest to review."
+    },
+    {
+      "id": "G2-source-and-copy-io",
+      "order": 2,
+      "files": [
+        "src/gar/inventory.py",
+        "src/gar/workset.py",
+        "src/gar/archive_privacy.py"
+      ],
+      "boundary": "Explain existing read/copy boundaries only. Do not refactor path checks, I/O order, link policy, report finally blocks or exception behavior."
+    },
+    {
+      "id": "G3-declared-metadata-diagnostics",
+      "order": 3,
+      "files": [
+        "src/gar/sessions.py",
+        "src/gar/timing.py",
+        "src/gar/time_evidence.py",
+        "src/gar/wcs_audit.py",
+        "src/gar/archive_identification.py"
+      ],
+      "boundary": "Retain formulas, thresholds, supported declarations and all unqualified flags. Keep runtime requirements/templates and translated output strings in a separate localization task."
+    },
+    {
+      "id": "G4-command-orchestration",
+      "order": 4,
+      "files": [
+        "src/gar/cli.py"
+      ],
+      "boundary": "Document existing handlers only. Do not split main, add --lang, translate help/errors, change exit codes or alter default paths in this batch."
+    },
+    {
+      "id": "G5-survey-and-review-artifacts",
+      "order": 5,
+      "files": [
+        "src/gar/archive_survey.py",
+        "src/gar/archive_gallery.py"
+      ],
+      "boundary": "Prefer filling remaining conceptual gaps over duplicating C5 prose. Preserve cache signatures, status aggregation, rendered/deferred scopes and every generated field or label."
+    }
+  ],
+  "verification_for_future_comment_batches": [
+    "Publish the scoped plan first and preserve baseline hashes.",
+    "Compare ASTs with docstrings removed; compare every constant and runtime string unchanged.",
+    "Review paired French/English statements for identical units, limits and promises.",
+    "Run focused synthetic checks appropriate to the changed modules; do not claim this inventory already ran them.",
+    "Explain expected resume-signature changes, preserve previous outputs and avoid rewriting historical evidence.",
+    "Review public diffs for private paths/data and update affected documentation without claiming verified reading age or WCAG conformance."
+  ],
+  "separate_findings": [
+    {
+      "id": "PIPELINE-REGISTRY-SHAPE-01",
+      "kind": "functional_validation_issue_not_a_comment_change",
+      "path": "src/gar/archive_privacy.py",
+      "line": 41,
+      "related_path": "src/gar/cli.py",
+      "related_lines": [
+        137,
+        181
+      ],
+      "trigger": "An extra workspace is requested and existing local/private-workspaces.json contains valid JSON with a non-object root, such as [] or null.",
+      "observed_from_source": "json.loads(...).get(...) assumes a dict; list/None cause AttributeError, which the two archive CLI exception handlers do not catch.",
+      "impact": "A malformed local registry escapes the intended concise error/code-1 flow with a traceback. This does not grant filesystem access or bypass the allowlist.",
+      "recommendation": "Plan a separate functional validation fix: require an object and a list of string roots, then raise a clear ValueError before use. Add a synthetic malformed-registry case.",
+      "reproduction_executed": false,
+      "status": "reported_not_fixed"
+    }
+  ],
+  "limits": {
+    "fr": "Ce relevé manuel priorise les explications de 15 modules. Il ne certifie ni l'exhaustivité de la revue, ni la justesse du logiciel, ni sa conformité linguistique ou son accessibilité.",
+    "en": "This manual inventory prioritizes explanations in 15 modules. It certifies neither review completeness, software correctness, linguistic compliance nor accessibility."
+  },
+  "license": "GPL-3.0-or-later",
+  "copyright": "2026 Steve Prud'Homme",
+  "source_snapshot_commit": "8584e0ee47e436e21d60f8a4693df96e6f3737c7"
+}

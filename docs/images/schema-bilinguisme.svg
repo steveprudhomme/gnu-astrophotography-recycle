@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
+<title id="title">Organiser le bilinguisme / Organise bilingual work</title><desc id="desc">Schéma fictif : inventorier, relire le contexte, traduire ou commenter, vérifier. Un miroir présent n'est pas une traduction certifiée. Fictional diagram: inventory, review context, translate or comment, verify. A present mirror is not certified translation quality.</desc>
+<rect width="1100" height="440" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#16324f">
+<text x="35" y="45" font-size="27" font-weight="bold">Deux langues, mêmes faits / Two languages, same facts</text>
+<text x="35" y="83" font-size="19">SCHÉMA FICTIF / FICTIONAL DIAGRAM — aucune capture / no screenshot</text>
+<g fill="#eef4f8" stroke="#355c7d" stroke-width="2"><rect x="35" y="130" width="225" height="125" rx="10"/><rect x="300" y="130" width="225" height="125" rx="10"/><rect x="565" y="130" width="225" height="125" rx="10"/><rect x="830" y="130" width="235" height="125" rx="10"/></g>
+<g font-size="22" text-anchor="middle" font-weight="bold"><text x="147" y="177">1. Inventorier</text><text x="147" y="216">Inventory</text><text x="412" y="177">2. Relire</text><text x="412" y="216">Review context</text><text x="677" y="177">3. FR / EN</text><text x="677" y="216">Texte / Text</text><text x="947" y="177">4. Vérifier</text><text x="947" y="216">Verify</text></g>
+<g fill="none" stroke="#16324f" stroke-width="3"><path d="M265 192H290m-9-8 9 8-9 8M530 192H555m-9-8 9 8-9 8M795 192H820m-9-8 9 8-9 8"/></g>
+<text x="35" y="315" font-size="21">Miroir présent ≠ équivalence vérifiée / Mirror present ≠ verified equivalence.</text>
+<text x="35" y="357" font-size="21">Commentaire modifié → empreinte modifiée / Edited comment → changed hash.</text>
+<text x="35" y="400" font-size="19">Garder unités, résultats et limites / Preserve units, results and limitations.</text>
+</g></svg>
