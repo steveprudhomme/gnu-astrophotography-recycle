@@ -1,7 +1,7 @@
 # Roadmap
 
 [French source](ROADMAP.md). Source commit: `f6053ce96cfc45ba123f31c8d8d0bdcc0ab3b149`.
-**PARTIAL translation in progress.** This English version covers source lines 1–822, from the introduction through “Targeted trial — streaks in series 3 and 4”. The following sections are not yet translated here.
+**PARTIAL translation in progress.** This English version covers source lines 1–1261, from the introduction through the end of work batch 11. The following sections are not yet translated here.
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
@@ -822,4 +822,443 @@ First check: the 16 copies are verified by hashes; each frame has an exposure of
 Times remain declared without an explicit time scale; no complete celestial transformation is present in these FITS.
 Both historical SatChecker queries, including one minimal query, time out without a usable reference.
 At that stage, no satellite had been identified. Reports remained local; the general survey remained paused.
+
+## First tasks to open
+
+### Public journal and reproducible tutorial for the three hypotheses
+
+Assignment dated 18 November 2026. Plan to commit and publish before implementation.
+The maintainer makes the 16 selected FITS from series 3 and 4 public; their headers include dates and site coordinates.
+The exception does not extend to other archives. At that date, the large analysis remained paused.
+
+- [x] Work in an isolated Git copy and preserve the paused general application changes.
+- [x] Prepare a public manifest of the 16 intact FITS: simple identifiers, original names, sizes, SHA-256 and rights notice; publish only these entries.
+- [x] Supply necessary calibration references without adding another raw FITS to the authorized scope; explain their origin and what they do not qualify.
+- [x] Create a readable structured journal, with lasting identifiers, statuses, provenance, dates, measurements, alternative hypotheses and change history.
+- [x] Record the three existing plausible matches; distinguish observation of a known object, confirmed identity and new discovery.
+- [x] Make the recipe standalone: check/copy inputs, display frames, find stars, recalculate transformations, examine lines and measure native streaks.
+- [x] Document guided visual selection, preserve automatic-search limits and do not present this rerun as blind detection.
+- [x] Supply controlled retrieval of the historical orbital catalogue and geodetic grid, with cache, pagination and provenance; allow use of the already local historical cache without arbitrarily redistributing it.
+- [x] Recalculate passes locally, rank candidates and reproduce the three hypotheses with explicit geometric and temporal uncertainties.
+- [x] Write a tutorial from zero, accessible to beginners: installation, folders, exact commands, measured indicative duration, expected results, errors and small checks; illustrate every useful phase.
+- [x] Test in a clean installation from public inputs alone and downloaded references; check hashes, licences, links and rendering.
+- [x] Update relevant Markdown, publish a PR with evidence and limits, then merge and verify remote and local commits.
+
+The independent teaching recipe and journal do not deliver the paused general engine. Existing versions and tags remain immutable.
+Completion criterion: a person can repeat the steps leading to the three plausible matches without access to the developer's private paths.
+
+#### Citizen-science research article added to the assignment
+
+- [x] Write a standard French manuscript: French summary and English abstract, hypotheses, data, method, results, discussion, limits, conclusion and availability of data and code. Both abstracts preserve the same results and limits.
+- [x] Present exploratory reidentification of known satellites, without claiming new objects or confirmed identification.
+- [x] Describe the citizen observer's role, manual selection, checks, rights, contributions and software/AI assistance, with limits and feedback to the community.
+- [x] Verify the official names of the Société d'Astronomie de Montréal and Club d'Astronomie Bois de Belle-Rivière-Mirabel. Mention the author's declared membership, without endorsement by the organizations.
+- [x] Illustrate with excerpts from real frames, measured/predicted overlays, deviation and time-compatibility plots, and a method diagram; explicitly identify real, calculated and synthetic content.
+- [x] Apply UQAM-APA bibliographic style: author-date citations and verified references, links/DOIs, order and typography checked against the official guide.
+- [x] Deliver LaTeX sources, bibliography and compiled PDF; supply rebuilding commands and visually check every rendered page.
+- [x] Integrate the manuscript as a working document without peer review, with references to the journal and tutorial; merge the whole set on GitHub after verification.
+
+Published plans: `97060a4`, `6e4f821` and `8b49410`. Sixteen FITS identical by SHA-256, 696 reference centres supplied and nine figures described.
+Isolated Python 3.13 installation; reruns with historical cache, then freshly downloaded references: same four rankings, three plausible associations and 935 proposals.
+The 27 779 received orbital rows are identical, despite different JSON serialization. Two network interruptions are preserved before resuming only missing pages.
+Targeted checks: **51 tests passed in 12,59 s**; no historical engine changed. The historical full suite was not rerun in this batch.
+XeLaTeX/Biber manuscript of 11 pages, matching French and English abstracts, 11 UQAM-APA references and seven figures; every page rendered and inspected.
+No confirmed identity, discovery or clock.
+
+First rerun **`5a2b32b`**: six successful phases, but insufficient Git-copy evidence for CSV bytes; this attempt is superseded by the corrective check below.
+The sixteen FITS remain intact. Measurements, rankings, 935 proposals and nine figures agree with the pathway using freshly downloaded references.
+The stellar reference is preserved as bytes to maintain its hash on other systems; only Windows was run.
+The clean Git copy remains unchanged. No USB access, computation network or launch of the large archive.
+The [reproduction evidence](journal/reproduction-verification.json) and [publication review evidence](journal/publication-verification.json) are preserved.
+Publication merged through [PR nº 14](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/14), with 69 reviewed files, exactly sixteen authorized FITS and no `src` source change.
+Merge commit **`b94cc9b`** is observed on GitHub and matches the remote reference fetched locally.
+No automatic GitHub check is configured for this PR; the 51 tests and reproductions are local.
+This closing update changes only evidence and Markdown. No tag or release, no resumption of the large survey.
+
+**Reproduction correction detected at final check, 18 November 2026 — prior plan.**
+The stellar CSV stored by Git uses LF, but its published hash matches CRLF bytes from the first Windows environment.
+The first rerun reused an already created Git copy; its local state masked this byte difference.
+The sixteen FITS, stellar values and scientific results are unchanged.
+
+- [x] Correct the calibration hash for LF bytes actually preserved in Git, without changing centres or WCS.
+- [x] Check hashes directly on Git bytes, then create an entirely new Git copy of the corrected commit.
+- [x] Rerun all six phases with already cached downloaded references; compare measurements, rankings and nine figures.
+- [x] Replace insufficient initial evidence with evidence retaining the explanation of this correction; update the tutorial and prepare integration through a PR.
+
+Publish this plan before correction. No new archive processing, tuning, USB access or astronomical network access.
+
+Implementation: plan **`c0ed984`** published before correction. New copy created directly from **`d0653a4`**, without reusing an old Git folder.
+The CSV extracted from the commit and the one in the copy have the same LF bytes and the same hash as `calibration.json`.
+All six phases return zero in **30,555 s**, references cached. The sixteen FITS, four measurements, four rankings and nine figures remain identical.
+Initial evidence is explicitly superseded, with its reason preserved. No scientific result, model or threshold is changed.
+
+### AMOS trial adapted to series 3 and 4
+
+Prior plan dated 18 November 2026. Separate local trial; at that date, the general survey remained paused.
+The AMOS publication describes alignment, image differences, composite preserving maximum and time index, line search and TLE/SGP4 comparison.
+Selected frames are spaced 291 to 313 seconds apart for 10 seconds of exposure: no continuity of a pass is presumed.
+
+- [ ] Test a prototype of differences and Hough-accumulator line search on synthetic images.
+- [ ] Reuse each series' eight existing models without refitting them; preserve masks and hashes.
+- [ ] Produce differences, the maximum composite with frame index and per-frame proposals; measure angular-grid limits.
+- [ ] Fix before the trial: threshold five times difference noise, angles from 0 to 179 degrees in one-degree steps, at least 30 votes, length of at least 24 reduced pixels; group neighbouring maxima without changing historical engines.
+- [ ] Keep proposals, limits and real-data illustrations private. Document synthetic controls, successes and misses.
+- [ ] Compare later with SGP4 trajectories only with available historical orbits and checked geometry; do not claim an identity from a detected line.
+
+This prototype evaluates an adaptation of published steps; it does not fully reproduce the AMOS system or its performance.
+
+First trial result: horizontal, diagonal and fixed stellar-background synthetic controls checked before real images.
+The 16 frames are processed with existing models and unchanged hashes. Frame 8 of series 3 gives seven line fits, mainly on the same large visible streak.
+The grid does not recover the faint streak in frame 3 and proposes no line in series 4; these misses are preserved.
+Maximum composite and frame index recorded privately. No orbital comparison or confirmed identity; SGP4 and geometric qualification steps remain open.
+
+### Initial project tasks
+
+### Targeted orbital comparison — prior plan
+
+On 18 November 2026, the maintainer asks to continue comparison of series 3 and 4 only.
+At that date, the general survey remained paused. Preserve old trials and thresholds.
+
+- [ ] Retry the SatChecker historical catalogue through another HTTPS client, with only the already authorized date; record access, pagination and age.
+- [ ] Check whether already local registration and reference WCS allow linking series 3 to the sky; check hashes and models used.
+- [ ] Measure endpoints in original pixels and prepare a celestial check, without treating this preparation as identification.
+- [ ] If a suitable catalogue is available, calculate SGP4 passes locally at the declared location; preserve errors, time ambiguities, angular differences and competing hypotheses.
+- [ ] Without a usable catalogue, preserve the “comparison not executed” state, a reproducible report and steps still needed.
+- [ ] Document the result and its limits with an explanatory figure without private data published.
+
+### Historical tasks
+
+### Targeted closure of series 3 and 4 before the large survey
+
+Assignment dated 18 November 2026: complete examination of the 16 frames and stop before any restart of the general archive.
+
+- [ ] Preserve paused code and results; use only local copies and the already received historical catalogue.
+- [ ] Locally convert CGVD28 map elevation with a documented geodetic grid; keep unknowns about terrain, telescope height and horizontal reference frame.
+- [ ] Examine every frame and create an illustrated register of proposed streaks, including initial Hough misses. Keep earlier engines and results.
+- [ ] Evaluate a separate line-integration addition, on planes reduced from four native pixels: angles every 0,5 degree, support of at least 100 cells, threshold of eight robust accumulator dispersions. This score is not a probability and does not replace the historical threshold.
+- [ ] Check the addition on synthetic controls before a real-data trial, then measure proposed streaks in native pixels; preserve ambiguities and possible false alignments.
+- [ ] Check geometry on held-out stars to link each series to the sky; rank orbital hypotheses with uncertainties and without automatic confirmation.
+- [ ] Evaluate compatible time ranges, under start/middle/end assumptions, from distinct passes. Do not qualify the clock using only passes used to choose identities.
+- [ ] Produce private gallery and report, illustrated tutorial with public synthetic figures, updated Markdown and verified documentation publication.
+- [ ] Mandatory stop after the targeted report: no launch of processing of the entire archive, no new USB copy, no instrumental acquisition.
+
+This work does not deliver the paused application batch or create a tag or release. New observation details remain private.
+
+**Targeted closure completed.** The 16 copies are reviewed, with four visually retained streaks: three plausible orbital matches and one faint unidentified streak.
+The addition's 935 proposals are preserved, without treating them as distinct objects; its real-data false-alert rate is not validated.
+Local geodetic conversion, native measurement, held-out stars and hashes are checked.
+Time ranges are conditional: the check using a distinct pass shares references and is not independent or blind qualification.
+Detailed gallery and report remain private. The [illustrated guide (French)](docs/REVUE-TRACES-CIBLEE.md) and synthetic example explain results.
+**Stopping point reached: no large analysis restarted.** At that date, the general batch remained paused.
+
+Prior addendum to the targeted orbital calculation: complete paginated catalogue, elements dated no more than seven days from the observation.
+First local ranking under the explicit assumption that DATE-OBS represents UTC, window from −10 to +20 seconds around the declared time.
+Preselection within ten degrees of the field at times −10, 0, +10 and +20 seconds, then fine calculation at 0,1 second for retained satellites.
+Comparison ranks angular distances and orientations; it does not automatically confirm an identity.
+Catalogue exclusions, time assumption and possible cutting of the streak by the field edge remain explicit.
+
+Targeted orbital-trial result: HTTPS IPv4 access works; 14 pages received, 27 779 rows and 27 714 distinct identifiers.
+Duplicates and multiple elements are preserved; receiving every page does not prove a catalogue without omissions.
+539 rows excluded as older than seven days; 27 240 element sets enter the calculation, with SGP4 errors reported.
+Preselection performed for the 16 frames. Fine comparison concerns only the large streak in frame 8, series 3.
+One hypothesis stands out, without confirmed identity. Names, coordinates, times, orbital elements and real-data illustrations remain in private reports.
+Missing altitude is tested separately at 0 and 500 metres, without fitting to observations; its effect is visible and must remain in the uncertainty budget.
+
+- P1-01: define the `frame_id`/HDU manifest, provenance and error statuses.
+- P1-02: generate synthetic FITS: valid, truncated, multi-HDU, missing metadata and duplicates.
+- P1-03: implement inventory without writing inputs; test Unicode paths, links and access refusal.
+- P1-04: freeze the first Windows-compatible Python/library combination and audit exact artefacts.
+- P1-05: produce and review reports; verify before/after hashes.
+- P2-01: record keywords and processing actually present in the pilot, without presuming firmware.
+- P2-02: document time meanings and available precision; construct eligible mid-exposure times.
+- P2-03: measure rotation/drift and validate WCS against a local catalogue.
+- P2-04: characterize calibrations, saturation and Bayer channel; record unknowns.
+- P2-05: apply pilot-protocol criteria and publish only an authorized anonymized summary.
+
+Phases 1 and 2 do not imply that detections or publishable measurements are already available. An “insufficient archives” result is a valid pilot conclusion.
+
+## Work batch 1 — executable inventory (plan dated 15 November 2026)
+
+Local exploratory inspection revealed mosaicked frames, RGB stacks, files without a primary image and unqualified time conventions. The first module must preserve these distinctions. Personal files and reports remain excluded from Git.
+
+Before every new batch: examine substeps, complete this roadmap, then **make a planning commit before implementation**. Keep the [illustrated tutorial (French)](docs/TUTORIEL.md) and other relevant Markdown updated. These rules are also recorded in `AGENTS.md`.
+
+| Substep | Work and completion criterion | Batch status |
+|---|---|---|
+| P1-A | Define contract v1: files/HDUs, SHA-256, provenance, statuses, units and explicit unknowns | Done — contract 1.0 documented |
+| P1-B | Add a local command, its arguments and a Windows launcher; reject outputs within inputs, links/junctions and report overwriting | Done — CLI, module, editable package and `.bat` checked |
+| P1-C | Traverse FITS without loading pixels; inventory every HDU, including empty primaries and extensions; record errors without stopping the batch | Done — synthetic cases checked |
+| P1-D | Hash whole files, detect duplicates and changes during reading; distinguish WCS presence and validation, declared Bayer and actually mosaicked pixels | Done — heuristic limits documented |
+| P1-E | Produce JSON manifest, CSV table, Markdown summary and local SVG chart; provenance and warnings; no presumed time conversion | Done — reproducible synthetic example |
+| P1-F | Test with synthetic files: multi-HDU, empty, truncated, invalid, duplicate, ambiguous dates, access errors, Unicode paths, links and dangerous outputs | Done — 25 cases pass, also in the corrected isolated environment |
+| P1-G | Run on the selected local pilot; compare counts and before/after hashes; keep results private | Done — all pilot hashes agree |
+| P1-H | Illustrate the tutorial with a diagram and an actually produced synthetic example; update README, INSTALL, validation, sources and limits | Done — SVG diagram, SVG report and PNG illustration |
+| P1-I | Review files intended for Git, make an implementation commit with validation evidence; remote publication separate | Delivered in this batch's implementation commit |
+
+This first batch covers inventory from sources. It did not complete grouping, delivered separately below. Full native-wheel audit, hash locking, portable distribution and scientific qualification of times/WCS remain open.
+
+Initial plan recorded before development: **`6c79043`**. During the installation trial, withdrawal of NumPy 2.4.0 led to choosing 2.4.1 and running tests again. CSV protection against spreadsheet formulas was added to the report contract. These adjustments fall within the robustness and installation substeps above.
+
+## Work batch 2 — indicative session grouping
+
+Plan dated 15 November 2026, recorded in **`1523035` before implementation**. The command works **on an existing manifest**, without rereading or changing FITS. A session is a working grouping, not time qualification or a certified astronomical night.
+
+| Substep | Work and completion criterion | Status |
+|---|---|---|
+| S1 | Define the contract: target, instrument, filter, dimensions, Bayer, mode, site and declared time scale; keep folders separate | Done — session contract 1.0 |
+| S2 | Exclude errors, non-candidate HDUs, stacks, copies and unusable dates; explain every exclusion | Done — HDU reconciliation and explicit reasons |
+| S3 | Parse complete dates without conversion; separate declared dates and interruptions according to a configurable threshold | Done — default threshold of 1 800 s and parser limits documented |
+| S4 | Detect duplicate dates, unknown durations and missing metadata; stable identifiers and SHA-256 provenance | Done — unqualified times and integrations remain flagged |
+| S5 | Add `gar sessions` and a Windows launcher; check manifest and outputs | Done — CLI trials and paths with spaces/accents |
+| S6 | Produce JSON, CSV, Markdown and SVG; distinguish coverage and declared integration | Done — no fabricated total if durations are missing |
+| S7 | Test configurations, dates, thresholds, duplicates, extensions and errors | Done — 42 new cases; 67 tests total |
+| S8 | Illustrated synthetic example and comparison with the pilot's private manifest | Done — five expected synthetic groups; private members reconciled without rereading FITS |
+| S9 | Update Markdown and tutorial, check illustrations and make the implementation commit | Delivered in this batch's implementation commit |
+
+Cautious choice: split at midnight of the **declared** date for this first grouping; this may divide a real session crossing midnight. Do not call this division “local night” or UTC when the scale is absent. Instrumental time validation remains in phase 2. Incomplete groups are flagged; no missing exposure is replaced by zero or an assumed value.
+
+Batch version: **0.2.0a1**. Exact site or gain variations remain separate, even if they might result from metadata noise: no tolerance or geographic merging is assumed. The USB storage device remains unchanged; this batch uses only local manifests. Detailed real-data results remain excluded from Git.
+
+## Work batch 3 — timestamp diagnostic
+
+Plan dated 15 November 2026, recorded in **`e21a5e8` before development**. Goal: distinguish readable form, declared convention, standard default and **unproven** instrumental accuracy. Local manifests are the only observation inputs; no FITS on external storage is reopened. This batch does not promise to certify a clock from its headers alone.
+
+| Substep | Work and completion criterion | Status |
+|---|---|---|
+| T1 | Examine official FITS and Seestar sources; separate recommendations, instrumental evidence and unknowns | Done — references and limits documented, S50 accuracy not established |
+| T2 | Define the contract: form, written resolution, scale, comment and unknown accuracy | Done — timestamp contract 1.0 |
+| T3 | Add `gar timing`, launcher, SHA-256 provenance and input/output checks | Done — ambiguous manifests also rejected |
+| T4 | Audit contradictory dates, scales, comments and durations | Done — declarations preserved, no invented mid-exposure time |
+| T5 | Diagnose cadence, duplicates, interruptions and short intervals | Done — comparisons limited to one configuration and date |
+| T6 | Produce JSON, CSV, Markdown and SVG with reasons and limits | Done — times remain unqualified, explicit return code 2 |
+| T7 | Test temporal cases and absence of FITS access | Done — 33 new cases; 100 tests total |
+| T8 | Illustrated public example and comparison with the private manifest | Done — expected synthetic anomalies; private manifest unchanged |
+| T9 | Update Markdown, check version and commit/publish without private data | Delivered with this batch's implementation commit |
+
+Resolving instrumental unknowns will require firmware-applicable documentation or an independent synchronization/trigger measurement. A long regular series or six decimal places of a second does not demonstrate time accuracy. Negative or inconclusive results will be explicitly preserved.
+
+Batch version: **0.3.0a1**. The diagnostic is completed, instrumental qualification remains open. Future collection of unselected fields (firmware, DATE-BEG/END, declared timing errors), if necessary and authorized, must have another prior plan; no USB-drive rereading is performed here.
+
+## Community note — FITS proposals for the Seestar S50
+
+Founder's request: record constructive suggestions that he can transmit to the community himself. Prepare this note without new external-storage reading or publication of personal observations.
+
+- C1 — done: findings verified in local manifests and distinguished from uncollected fields.
+- C2 — done: official FITS, Siril and AAVSO references consulted; priorities ranked.
+- C3 — done: standalone note, concrete requests, benefits, criteria and conceptual PNG/SVG diagrams.
+- C4 — delivered in the documentation commit: links to tutorial and sources, privacy and illustration review. Transmission to the community remains the founder's action.
+
+Plan recorded in **`2f3302c` before final writing**. The [community note (French)](docs/PROPOSITIONS-SEESTAR-S50.md) is not a new application feature and makes no claim of general Seestar-file non-compliance.
+
+### English version of the community note
+
+At the founder's request: add a complete translation, without replacing French.
+
+- EN1 — done: eight proposals, precautions and references translated without additional technical findings.
+- EN2 — done: English PNG/SVG illustration, reciprocal links and access from README/tutorial.
+- EN3 — delivered in the local documentation commit: consistency, illustrations, links and privacy checked.
+
+Plan recorded in **`76c7e56` before final translation**. The [English version](docs/SEESTAR-S50-FITS-RECOMMENDATIONS.en.md) preserves the French note; no archive access or application change was needed.
+
+## Work batch 4 — diagnostic of available WCS information
+
+Plan dated 15 November 2026, recorded in **`a7044f1` before code**; finalized on 16 November. French and English community notes are published before this batch. Inputs remain local manifests; no observation on external storage is reopened.
+
+**Decisive limitation:** manifest 1.0 does not preserve every WCS field (units, PC/CDELT, reference frame, distortions, alternative solutions). It therefore cannot systematically reconstruct a faithful celestial transformation. The diagnostic must flag this limit rather than silently fill missing information.
+
+| Substep | Work and completion criterion | Status |
+|---|---|---|
+| W1 | Define the contract for observed fields and collection limits | Done — WCS contract 1.0 |
+| W2 | `gar wcs` command, launcher, provenance and protections | Done — local manifest only |
+| W3 | Distinguish pointing and WCS; check axes and references without assumed units | Done — explicit limits |
+| W4 | CD values, singularity and numerical conditioning | Done — no angular accuracy inferred |
+| W5 | Uncollected parameterizations and distortions, no transfer between images | Done — incomplete context flagged |
+| W6 | JSON, CSV, Markdown and SVG without certification | Done — code 2, accuracy and residuals unknown |
+| W7 | Synthetic tests and absence of FITS access | Done — 36 new cases; 136 tests total |
+| W8 | Illustrated example and comparison with the pilot | Done — eight synthetic files/nine HDUs; private identifiers reconciled |
+| W9 | Markdown, tutorial, version, commit and publication | Delivered with the implementation commit |
+
+Plate solving or catalogue validation will subsequently require local working images and collection of the complete WCS context, with a new plan. This batch implies neither plate solving, time qualification nor authorization to change archives.
+
+Version: **0.4.0a1**. The initial interruption of test execution was not presented as success; all 136 cases were successfully executed on resumption.
+
+## Work batch 5 — local sample and complete headers
+
+Plan dated 16 November 2026, recorded in **`34930d0` before development**. Read and copy a few explicitly selected files, never move or write on source storage. All new products remain in the project's `local/`, excluded from Git.
+
+- L1 — done: three frames and one compatible stack selected; exact membership unproven.
+- L2 — done: `gar workset` command, explicit selection and source/destination protections.
+- L3 — done: four copies identical to sources before/after; three historical hashes also checked.
+- L4 — done: all cards and text representations captured from copies only.
+- L5 — done: SIP celestial model constructible on the stack; three frames without declared primary axes; no astrometric validation.
+- L6 — done: 11 new cases, 147 tests total, illustrated public example.
+- L7 — done: private real-data reports, documentation and tutorial updated.
+- L8 — delivered with the implementation commit: installation, privacy, commit and publication of code/documentation only.
+
+Plate solving of images without a solution and catalogue validation remain later steps. The presence of a library-constructed model does not prove its accuracy.
+
+Batch version: **0.5.0a1**. No file deletion, modification or creation was performed on source storage; the only new observation data are the requested local copies.
+
+## Work batch 6 — astrometric comparison on stars
+
+Plan dated 16 November 2026, to commit before code. Only verified local copies are used; no external-storage access. The stack retains its WCS model without refitting on check stars.
+
+- A1: locally prepare a Gaia DR3 reference extract, with origin, query, epoch, proper motions, errors and hash; no FITS, header or geographic position is sent to the provider. Only the celestial field is needed for the public-catalogue query.
+- A2: fix criteria before measurement: at least 30 unique mutual matches, matching radius 8 arcseconds, median deviations ≤2 arcseconds, percentile 95 ≤4 arcseconds, coverage of at least 6 cells on a 3×3 grid and all four quadrants. These are exploratory project criteria, not an MPC standard.
+- A3: add an offline command using a local copy and local catalogue; detect unsaturated isolated stars, trace rejections, thresholds and channel selection.
+- A4: propagate reference positions to the approximate observation date, without claiming to qualify its clock; calculate positions from original WCS with SIP, without registration, fitting or removing large residuals afterward to meet criteria.
+- A5: measure tangential deviations, separation, bias, RMS, percentiles and an exploratory bootstrap interval of the median; examine distribution and residuals across the field. Document limits of the error budget, epoch and radius-based selection.
+- A6: test synthetic data with known geometry, offsets, wrong WCS, low counts, duplicates and preservation; produce real and synthetic check images, private/public respectively.
+- A7: run on the local stack, verify its SHA-256 before/after; report passing or failing criteria without scientific-submission certification and without changing copies.
+- A8: update illustrated tutorial and Markdown, dependencies/licences and installation; commit, then publish only code and synthetic examples.
+
+Missing references, unsuitable geometry or an unavailable dependency must be explicitly reported; do not fabricate validation. Real data and field catalogue remain in `local/`. Time validation and WCS transfer to frames remain later work.
+
+Parameters fixed before real-data measurement: DAO detection at 8 robust standard deviations, initial FWHM of 3 pixels, margin of 10 pixels, exclusion of peaks at least 65 000 ADU for this 16-bit image and neighbours closer than 8 pixels; catalogue G between 9 and 17,5 and RUWE <1,4, proper motions available, references isolated by 16 arcseconds. On a three-plane image, use their mean for detection only, without photometric interpretation of channels. If these parameters fail, preserve that result; every new trial must be separately documented.
+
+The first Gaia query was stopped by the approval check before execution. The founder then explicitly authorized sending the celestial region to ESA, without FITS, complete header or terrestrial position. The query and its provenance will remain private.
+
+Implementation 0.6.0a1: plan **`d349984`** and parameters **`fe3b1c4`** before measurements.
+
+- A1 — done: Gaia DR3 catalogue acquired after approval, local query and hash.
+- A2 — done: criteria fixed before measurement, without changes after reading results.
+- A3/A4 — done: Photutils detection and reference propagation, offline analysis on a copy, original WCS preserved.
+- A5 — done: unique matches, residuals, statistics, coverage and exploratory bootstrap; private maps and error-budget limits documented.
+- A6 — done: nine new cases, 156 tests; synthetic bias of 0,5″ recovered without refitting.
+- A7 — done: empirical criteria satisfied on the private stack, hash unchanged; independence of references from the initial solver not established.
+- A8 — delivered with the implementation commit: illustrated tutorial, dependencies and documentation updated, publication of synthetic data only.
+
+Selected Photutils/SciPy now require Python ≥3.12. Complete error-budget diagnosis and suitability of future measurements for submission remain open; the check does not allow conclusions for all sources or moving objects.
+
+## Work batch 7 — registration of the three local frames
+
+Plan dated 16 November 2026, to commit before development. Exclusive inputs: the already verified local workset's four copies. Never consult manifest source paths or access USB storage. No additional download.
+
+- R1: add `gar register`, explicitly select reference and three frames, verify their before/after hashes and reject links, existing outputs or paths outside `local/`.
+- R2: detect on 2×2 block means to reduce the Bayer mosaic without inventing photometry; same geometric reduction on the reference, coordinates returned to native centres (`2*x+0,5`). DAO detection at 5 robust sigmas, FWHM 2 reduced pixels, native saturation 65 000 ADU, native margin 10 pixels and isolation 8 pixels. Document possible colour and centroid biases.
+- R3: hold out 25 % of each frame's detections before fitting (deterministic draw, seed 20261116). Identify star triangles and fit only rotation and translation, without reflection, free scale, shear or distortion; mutual matches within a radius of 3 native pixels. Preserve failures.
+- R4: freeze exploratory criteria before measurement: at least 20 fitting matches, 10 check stars, check median ≤0,75 pixel, percentile 95 ≤1,5 pixel, check coverage of at least 6 cells on 3×3 and all four quadrants. Do not remove large residuals after matching to pass; however, the radius limits observable errors. Checks held out from fitting, not proof of stack independence.
+- R5: export the explicit composition frame → reference pixels → frozen celestial SIP WCS and its provenance. Export no copied approximate FITS WCS; model usable only if criteria are satisfied, with inherited reference error and clock still unqualified.
+- R6: synthetic tests of rotations/translations, held-out checks, wrong fields, low counts, reflection and copy integrity; JSON/CSV/Markdown reports and public synthetic and private real-data illustrations.
+- R7: run on the three local frames, report criteria separately, verify four hashes and limits; no time resynchronization or moving-object measurement.
+- R8: update contracts, illustrated tutorial, README and other relevant Markdown; check tests, privacy and installation; implementation commit and publication of code and synthetic examples only.
+
+The result may be registration or coverage failure. Any later relaxation of parameters will require a new explicitly documented trial; no absolute astrometric or time certification is promised.
+
+Implementation **0.7.0a1**, prior plan **`6480df2`**:
+
+- R1/R2 — done: copies checked, external paths rejected before probing, detection on 2×2 blocks and native coordinates; no historical source consulted.
+- R3/R4 — done: triangles, rotation/translation, partition fixed before fitting, held-out checks and unchanged criteria; unmatched counts preserved.
+- R5 — done: explicit composition serialized with SIP, use blocked if criteria unmet or point outside the domain; no FITS WCS copied.
+- R6 — done: 21 new cases, 177 tests; public synthetic figures and private real-data maps inspected.
+- R7 — done: three local frames satisfy criteria, four hashes unchanged; no USB access or new catalogue.
+- R8 — delivered in the implementation commit: contracts and illustrated tutorial, Markdown, installation and privacy review; only code and synthetic examples intended for publication.
+
+Observed relative accuracy does not qualify frames' absolute astrometry, photometry or clock. The complete error budget and time checks remain to be pursued before any use of moving objects.
+
+## Work batch 8 — Gaia check of the three frames
+
+Plan dated 16 November 2026, to commit before code and measurement. Use only already local workset, frozen registration and Gaia catalogue. No USB access, historical source path consulted or download. Preserve the result even with insufficient counts or failure.
+
+- G1: add `gar gaia-frames` with explicit workset, registration report and local catalogue; check links, local boundaries, indices, copy hashes and model/catalogue provenance before/after.
+- G2: redetect with unchanged registration parameters and check reproduction of recorded detections, their partition and matches; stars held out before fitting form the main sample. Fitting stars are excluded from this verdict; a report on all detections will be clearly secondary.
+- G3: freeze each frame's model; apply rotation/translation, then reference SIP WCS without refitting, bias correction or new plate solving. Limit points to overlap; catalogue G 9–17,5, RUWE <1,4, finite proper motions, isolation 16″, approximate calendar epoch as in batch 6. Unique mutual matches within 8″, no clipping after matching.
+- G4: prior main exploratory criteria, per frame: at least 20 held-out Gaia matches, median ≤2″, P95 ≤4″, at least 6 cells on a 3×3 grid and all four quadrants. The minimum suits the held-out quarter, distinct from the stack check's 30 stars; do not lower it after reading results. Unmatched count and radius-based selection remain visible.
+- G5: measure separation, East/North bias, RMS, percentiles, conditional bootstrap interval and spatial distribution; distinguish held-out checks and all-detection report, count references shared between frames without treating these measurements as independent. No complete absolute budget or time qualification/MPC certification.
+- G6: synthetic tests with fictional catalogue and known geometry: celestial bias preserved, wrong compositions, fitting stars excluded, low counts/coverage, proper motion, inconsistent integrity/provenance, network forbidden and preservation; illustrated public examples without private data.
+- G7: run on the three copies, separately compare preregistered criteria and inspect private maps; check unchanged copies, model and catalogue, and reproducibility. Every new trial will be separate and documented.
+- G8: update contract, illustrated tutorial, README, installation, validation and sources; check installation and privacy, commit implementation and publish only code/documentation/synthetic illustrations.
+
+A check against Gaia does not prove that this catalogue is independent of the initial solver's references. Holding out check stars avoids using them in current registration, without removing inherited stack errors. Times remain unqualified and no moving-object speed is calculated.
+
+Implementation **0.8.0a1**, prior plan **`93c13cb`**:
+
+- G1/G2 — done: provenance and hashes matched, detections/partition reproduced and main checks held out, without consulting a historical source path.
+- G3/G4 — done: frozen models with SIP, Gaia selection and criteria preserved without relaxation after measurement; unmatched/outside-overlap detections counted.
+- G5 — done: residuals, bias, RMS, percentiles, conditional bootstrap, coverage and shared references; no verdict based on the secondary report.
+- G6 — done: 20 new cases, 197 tests; fictional bias of 0,5″ preserved, public synthetic figures and private real-data maps inspected.
+- G7 — done: three copies separately satisfy criteria; copies, catalogue and model unchanged, no USB access or download.
+- G8 — delivered in the implementation commit: illustrated tutorial, contract, Markdown, installation and privacy; publication of code and synthetic examples only.
+
+The complete absolute budget, photometric calibrations and time qualification remain open. The Gaia check does not turn these results into certification of each star's accuracy or MPC suitability.
+
+## Documentation and GitHub update — Alpha 0.8
+
+Documentation plan dated 16 November 2026, to record before changes. Remote branch `main` already contains Gaia implementation `9bcf431`, verified through GitHub; no new scientific processing is necessary.
+
+- D1: update framing and governance that have become historical, preserve scientific limits and give direct access to illustrated examples from README.
+- D2: extend the tutorial with publication procedure, its commands, an explicitly conceptual diagram and the local commit/remote publication distinction; publish no real data or figure.
+- D3: check links, illustrations, differences and privacy, commit documentation, send to GitHub, then check remote commit. No USB access or measurement rerun; the previous 197 tests remain identified as results of application batch 0.8.
+
+Prior plan **`835eac9`**. D1/D2 completed: illustrated README, direct tutorial access, updated framing/governance and conceptual PNG/SVG publication diagram. D3 delivered with the documentation commit: link, illustration and privacy checks, then remote publication verified separately. This maintenance changes neither application code nor scientific results.
+
+## Work batch 9 — prepare time qualification
+
+Plan dated 16 November 2026, to commit before development. Exclusive input: local workset and already verified copies, without USB access, historical source-path consultation or new observation acquisition. This batch prepares necessary evidence; it does not certify a clock from headers alone.
+
+- H1: consult applicable FITS/Astropy references and define a contract distinguishing complete-field presence, declarative consistency, standard default, instrumental evidence and applicability to old archives.
+- H2: add `gar time-evidence`, read headers of every HDU from copies only, without pixels; check local boundaries, links, SHA-256 of copies and workset before/after, new outputs and valid indices/provenance.
+- H3: preserve time cards and software/firmware clues with comments and duplicates: start/middle/end/creation dates, numerical coordinates, origin/scale/unit, declared durations and errors. A PROGRAM/CREATOR value does not prove exact firmware; absence is confirmed only in examined local headers.
+- H4: diagnose supported dates, conflicts and naive calendar intervals, without converting to UTC/JD/BJD or inventing a mid-exposure time. Distinguish exposure duration, elapsed time and stack; every written uncertainty remains a declaration, never an independent measurement.
+- H5: produce a JSON/CSV/Markdown/SVG dossier and evidence template to complete, without automatic measurement ingestion or approval. Time/export statuses remain false and actual accuracy unknown; code 2 after dossier produced, code 1 if impossible.
+- H6: write an illustrated protocol: independent traceable time reference, exposure start/end, offset/drift/jitter, duration, uncertainties and dependencies, repetitions/configurations, criteria fixed before trial and requirements for linking to old archives. A future measurement does not retroactively certify these archives.
+- H7: synthetic tests of dates, duplicates, scales/units/errors and durations, frame/stack/extension distinctions, integrity, rejected paths, absence of network/pixels and continued qualification refusal even with rich headers; public synthetic or conceptual illustrations only.
+- H8: run the dossier on the four local copies, inspect private products, verify hashes and reproducibility; record established/unknown elements without publishing real data.
+- H9: update illustrated tutorial, README, installation, contracts, validation and sources; check version, dependencies and privacy, commit implementation and publish only code/documentation/synthetic examples on GitHub.
+
+Availability of a preparation dossier does not complete time qualification. Without independent evidence applicable to firmware, mode and observation epoch, `time_validated`, `exposure_reference_verified` and `scientific_time_export_allowed` remain false; `clock_accuracy_seconds` and `mid_exposure_utc` remain unknown.
+
+Implementation **0.9.0a1**, prior plan **`a157beb`**:
+
+- H1/H2 — done: preparation contract, FITS/Astropy references and reading only copy headers, without pixels or historical-source access.
+- H3/H4 — done: complete selected fields, comments/duplicates, statuses and limits; naive calendar differences separated from physical times, no invented conversion or accuracy.
+- H5/H6 — done: six private products and non-ingested template, eight requirements and illustrated protocol for a future trial; historical linkage separate, no instrumental trial performed.
+- H7 — done: 26 new cases, 223 tests, synthetic/conceptual examples and figures inspected; even rich declarations do not qualify time.
+- H8 — done: dossier produced on four local copies, workset and copies unchanged; no independent evidence supplied to this analysis, real-data reports private.
+- H9 — delivered in the implementation commit: tutorial, contracts and Markdown updated, installation and privacy checked, publication of code and synthetic/conceptual illustrations only.
+
+Moving to instrumental qualification requires a separate campaign and reviewed evidence. This batch completes neither qualification of old archives nor suitability for scientific submission.
+
+## Preparation batch 10 — operational sheet for a future timing campaign
+
+Plan dated 16 November 2026, to commit before implementation. Software dossier 0.9 is already delivered; do not repeat the audit or invent a measurement. Extend preparation through documents and trial templates, without changing analysis code. Only the already produced local timing dossier and working copies of these templates will be used; no USB access, analysis network or instrumental acquisition.
+
+- CTP1: collect reference resources and firmware/application versions, if available. Unsupplied information explicitly remains to be confirmed; no equipment or configuration assumed, no purchase recommendation.
+- CTP2: deliver a decision sheet before trial: use/tolerance, independent reference and uncertainty, event-based method, configurations, exclusions, session duration, responsible person and review. Distinguish “complete sheet” from qualification or automated authorization.
+- CTP3: supply empty public templates for configuration, planned blocks, measurement log, uncertainty budget and review. Proposed 3 blocks of 10 repetitions to adapt before trial; no real-result row or fictitiously measured row.
+- CTP4: prepare a private working dossier from the local timing report, preserving its hash and unknowns. Do not reopen FITS or consult their sources; do not ingest a template as evidence in `gar time-evidence`.
+- CTP5: illustrate the procedure in the tutorial, update protocol/contract/README and relevant Markdown; check template structure, block consistency, links, images and privacy. The 223 tests remain the result of application batch 0.9, without a new instrumental result.
+- CTP6: commit public documents and templates, publish on GitHub and verify remote commit; private dossier, equipment information and configuration answers are not published.
+
+Intended deliverable: a campaign ready to be filled in and reviewed, not an executed trial. Without documented reference, versions, tolerance and review, campaign startup remains the operator's decision. Old archives remain unqualified in time.
+
+Prior plan **`0ad755c`**. CTP1: unsupplied information kept to be confirmed, without equipment assumptions. CTP2/CTP3: decision sheet and five public templates created, proposed blocks without measurements. CTP4: private dossier prepared from existing local report, hash preserved; no FITS reopened. CTP5/CTP6 delivered in the documentation commit: illustrated tutorial and Markdown, template/link/privacy checks, then verified remote publication. No application change or instrumental trial; the 223 tests remain batch 0.9's result.
+
+## Work batch 11 — fully synthetic moving-object prototype and beginner pathway
+
+Plan dated 17 November 2026, to commit before code and evaluation. Instrumental time qualification remains open; this research batch uses only local synthetic FITS, single-plane and already in a common coordinate system, with known synthetic relative times. No USB access or real data, no celestial speed or scientific submission.
+
+- M1: define explicit synthetic manifest, hashes and increasing relative times; `gar moving-synthetic` command, inputs/outputs in `local/`, without links, overwriting or network and with files preserved before/after. Require synthetic declaration and a FITS marker; this does not prove the origin of an arbitrarily relabelled file.
+- M2: produce 18 sequences (six scenarios × seeds 17, 23, 41), eight 256×256 images at a synthetic cadence of 10 s, background 100 ADU and Gaussian noise sigma 2, Gaussian PSF sigma 1,3 pixel. Scenarios: two bright isolated moving objects, no-moving-object control with defects, moving object absent in two images, faint and very slow moving objects, passage near a star, common registration defects up to 0,35 pixel. Isolated nominal and difficult cases explicitly separated.
+- M3: freeze DAO detection before measurement (5 robust sigmas, FWHM 3 pixels, separation 5 pixels, margin 8 pixels, saturation 65 000 ADU). Remove sources present within 2 pixels in at least half the images; document risk of removing slow moving objects or those near stars.
+- M4: associate remaining detections without consulting injected truth: straight-line motion hypotheses between images one or two steps apart, synthetic speed from 0,1 to 1,5 pixel/s, neighbour at most 1,5 pixel per image, at least five images and coverage of 40 s of synthetic time; linear fit, RMS ≤0,75 pixel and P95 ≤1,5 pixel. Unique associations per image, deterministic deduplication by detection overlap; preserve confusion and radius-selection limits.
+- M5: load truth only after freezing candidates; one-to-one matching to an injection on at least five visible points, position error RMS ≤1 pixel and velocity-vector error ≤0,05 pixel/s. Report recovered/missed injections, false candidates, false positives per synthetic image/area/duration, position and velocity errors, separately per scenario/seed. No tuning on evaluation results.
+- M6: preregistered exploratory criteria for nominal and absence cases: recover all six nominal and three intermittent moving objects, zero false candidate on the three no-moving-object controls; position P95 ≤0,75 pixel and velocity-vector error ≤0,03 pixel/s on recovered objects in these cases. Faint/slow, blending and registration-defect scenarios: descriptive sensitivity results, never hidden or presented as established. Insufficiency remains a result; every new trial must be separate.
+- M7: synthetic tests of association, known coordinates and speeds, absence of truth leakage, controls/defects, missing counts, invalid inputs, integrity and network forbidden; plots and animation from synthetic pixels, without changing FITS. No performance certification on the real Seestar.
+- M8: produce JSON/CSV/Markdown/SVG reports and actually calculated PNG/GIF example, examine failures, check reproducibility and installation; keep all products under `local/` except selected public synthetic illustrations.
+- M9: add a “start from zero” teaching pathway for a 10-year-old child: explained words, short steps, copyable commands, expected results, captioned images and troubleshooting. Allow retrieving code, installing/rebuilding the complete application and reproducing every module on synthetic data; keep technical details in the reference tutorial. Check the reproduction chain, update README/INSTALL/contracts/validation/sources.
+- M10: privacy review, implementation commit and verified GitHub publication. This batch's new USB-access prohibition takes precedence over earlier read authorization; no private data, real firmware value or operator configuration published.
+
+The beginner pathway includes images at every major step (explicitly conceptual diagrams, synthetic plots and animation). It describes rebuilding from public source code, without claiming a portable package, discovery or qualified clock exists. This prototype's criteria are not an MPC standard and do not close scientific phase 2.
+
+Implementation **0.10.0a1**, prior plan **`a072ff1`**:
+
+- M1/M3/M4 — done: engine on synthetic copies, hashes, detection and stationary filtering, preregistered trajectories and limits; no USB access or real observation.
+- M2/M5/M6 — done: suite of 18 sequences and truth separated after candidate freezing; six nominal and three intermittent objects recovered, zero false candidate on controls. Total 16/21 injections recovered, five faint/slow misses preserved; criteria unchanged. Control corrected for independent flashes, initial trial preserved.
+- M7/M8 — done: 18 new cases, 241 tests; calculated reports and PNG/GIF, eight-image animation inspected, optional plotting tools separated from engine. Absence of guarantees for real data made explicit.
+- M9 — done: complete illustrated beginner pathway, glossary, installation, source code, missions for every module and troubleshooting; 24 mission commands checked on new synthetic folders. Contracts and reference tutorial preserve technical details; no user test with a child claimed.
+- M8/M9 verification from a clean copy — done: explicit creation of working folder added before tests, absent from first pathway; 241 tests and 24 mission commands succeeded in a new independent installation, consistent dependencies, figures and GIF reproduced.
+- M10 — delivered with the implementation commit: installation/rebuilding, reproducibility, privacy and documentation checked, then GitHub publication of public files only; private data and reports unchanged.
+
+Clock qualification and detection performance on the real Seestar remain open. This batch prepares the algorithm on controlled cases and learning to use the application, without certifying archives.
 
