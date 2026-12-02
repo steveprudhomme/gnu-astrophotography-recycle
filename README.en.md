@@ -63,6 +63,8 @@ The [stored-registration diagnostic](docs/en/DIAGNOSTIC-RECALAGE-ARCHIVES.md) ex
 
 The [profile-state guide](docs/en/PROFILS-NON-DEMANDES.md) explains the alpha3 correction: disabled is explicitly not requested, while an enabled profile can remain unavailable. Its fictional exercise preserves all scientific limits.
 
+The [orbital-sample diagnostic](docs/en/ECHANTILLONS-ORBITAUX.md) traces eleven invented cases, with separate ranking, interpolation and direction dependencies. It changes no historical calculation or match.
+
 ## Mission
 
 Enable amateur astronomers to re-examine their individual ZWO Seestar S50 FITS frames for moving objects and stellar variations. Each measurement must be traceable, accompanied by uncertainties and reproducible. Originals will remain intact; scientific processing will run locally on Windows 11.

@@ -63,6 +63,8 @@ Le [diagnostic des recalages conservés](docs/DIAGNOSTIC-RECALAGE-ARCHIVES.md) e
 
 Le [guide des états de profil](docs/PROFILS-NON-DEMANDES.md) explique la correction alpha3 : un profil désactivé reste explicitement non demandé, tandis qu’un profil activé peut rester indisponible. Son exercice fictif conserve les limites scientifiques.
 
+Le [diagnostic des échantillons orbitaux](docs/ECHANTILLONS-ORBITAUX.md) trace onze cas inventés, en séparant classement, interpolation et direction. Il ne change aucun calcul historique ou correspondance.
+
 ## Mission
 
 Permettre aux astronomes amateurs de réexaminer leurs poses FITS individuelles du ZWO Seestar S50 pour rechercher des objets mobiles et des variations stellaires. Chaque mesure devra être traçable, accompagnée de ses incertitudes et reproductible. Les originaux resteront intacts ; le traitement scientifique s’effectuera localement, sur Windows 11.
