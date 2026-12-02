@@ -2740,3 +2740,7 @@ Do not run, import or substitute the reading copies. Use original recipes within
 The guide's test should pass twelve pairs by checking hashes and parsed instructions. Keep any failure message without replacing reference hashes.
 Runtime sources stay intact and the application remains `0.17.0-alpha.3`.
 Other examples and tests remain future review batches. Code comparison does not establish satellite identity, scientific validity or child comprehension.
+
+**Vérification du chapitre 55.** Depuis `3572036`, les douze paires passent. La nouvelle commande exacte du guide fonctionne avec un interpréteur neuf et pytest déjà disponible localement. Les 72 cibles de liens sont présentes ; les 155 sources originales restent intactes et aucune copie n’est exécutée ou importée.
+
+**Chapter 55 verification.** At clean commit `3572036`, all twelve pairs pass. The new exact guide command works with a new interpreter and locally prepared pytest. All 72 link targets exist; the 155 original sources remain intact and no reading copy is executed or imported.
