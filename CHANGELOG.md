@@ -5,7 +5,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 ## 0.17.0-alpha.2 — registre contrôlé et explications FR/EN
 
 - RC-F1 : le registre privé doit contenir un objet JSON et une liste de chemins non vides. Les erreurs de type sont signalées proprement par la CLI. UTF-8 avec ou sans BOM est accepté. Les destinations et la résolution relative existantes sont conservées ; aucun registre utilisateur n'est réécrit.
-- Seize tests ciblés échouent avant correction ; 36 tests du registre et des commandes passent après correction. Le lot de commentaires bilingues et ses vérifications sont préparés dans le plan RC-BI-02.
+- Seize tests ciblés échouent avant correction ; 36 tests du registre et des commandes passent après correction. Revue de 35 modules : explications FR/EN, quatre copies de lecture pour les moteurs gelés et conservation des instructions hors correctif/version déclarés. Les originaux gelés restent identiques.
+- Reproduction propre depuis `67ad1d1` : **1 079 tests réussis**, quatre avertissements de refus fictifs attendus. Paquet hors ligne et exercice FR/EN vérifiés.
 - Nouvelle préversion de la cible `0.17.0`, sans nouveau moteur, seuil, tag ou release. Version et empreintes changent : conserver le code des anciens essais et leurs rapports pour une reprise identique.
 
 ## 0.17.0-alpha.1 — intégration expérimentale C5, 2 décembre 2026

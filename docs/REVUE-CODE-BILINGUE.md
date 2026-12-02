@@ -149,3 +149,11 @@ Pour un ancien essai, conserver son code exact, ses copies et ses résultats.
 Pour utiliser la nouvelle version, choisir une nouvelle sortie plutôt que modifier le point de reprise.
 Ne jamais remplacer les anciennes empreintes dans les rapports.
 Les calculs et critères historiques restent préservés ; cette livraison n'annonce aucune nouvelle récupération de mobile.
+
+## 7. Bilan vérifié de ce lot
+
+Depuis le commit propre `67ad1d1`, 1 079 tests passent en 349,85 s. Quatre avertissements viennent de FITS fictifs volontairement tronqués pour tester les refus.
+Le paquet installé hors ligne et les trois blocs PowerShell ci-dessus sont vérifiés dans un nouveau dossier d’exercice.
+Les 35 sources Python du paquet correspondent aux sources vérifiées ; les quatre copies de lecture restent hors du paquet exécuté.
+Trois revues internes couvrent la conservation du code, le registre et le guide bilingue. Elles ne sont ni une validation scientifique indépendante ni un essai de compréhension enfant.
+La revue des exemples/tests et la traduction complète de l’interface restent à faire.

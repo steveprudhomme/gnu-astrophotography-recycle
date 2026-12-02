@@ -2545,3 +2545,7 @@ Version `0.17.0a2` rejects its wrong JSON type with a controlled message and exi
 Update first if an older version appears. The project's real registry remains unchanged.
 Preserve exact earlier code and evidence for old checkpoints, or choose a new output folder.
 Examples, tests and a fully translated interface remain separate work.
+
+**Vérification du chapitre 51.** Reproduction depuis `67ad1d1` : 1 079 tests réussis. Les trois blocs du guide fonctionnent avec le paquet installé dans un dossier neuf, sans observation. Les quatre avertissements concernent des fichiers fictifs volontairement incomplets.
+
+**Chapter 51 verification.** Clean reproduction at `67ad1d1`: 1,079 tests pass. The three guide blocks work with the installed package in a new folder, without observations. The four warnings concern deliberately incomplete fictional files.

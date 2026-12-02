@@ -149,3 +149,11 @@ For earlier runs, preserve exact code, copies and results.
 For the new version, choose fresh output rather than editing a checkpoint.
 Never replace old report hashes.
 Historical calculations and criteria are preserved; this delivery announces no new moving-object recovery.
+
+## 7. Verified outcome for this batch
+
+From clean commit `67ad1d1`, 1,079 tests pass in 349.85 s. Four warnings come from deliberately truncated fictional FITS rejection tests.
+The offline installed package and the three PowerShell blocks above were checked in a new exercise folder.
+The 35 packaged Python sources match the verified sources; the four reading copies stay outside the runtime package.
+Three internal reviews cover code preservation, the registry and the two-language guide. They are not independent scientific validation or a child comprehension test.
+Examples, tests and complete interface translation remain future work.
