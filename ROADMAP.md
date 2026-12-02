@@ -117,7 +117,7 @@ Résultat attendu : `not_requested` dans ces branches ; une activation explicite
 - [x] **RD2-03 — Corriger seulement la restitution.** Agent moteur : `src/gar/archive_processing.py` exclusivement. Limiter le changement aux diagnostics de profils dans les deux sorties précoces ; `shift_stack` non activé devient `not_requested`, avec la même raison que le parcours normal. L’activation explicite conserve les erreurs. Commentaires FR/EN utiles. Aucune formule, détection, association, seuil, modèle, masque, interpolation ou critère modifié. Attendre les preuves rouges avant de coder.
 - [x] **RD2-04 — Expliquer sans observation.** Agent pédagogie : `docs/PROFILS-NON-DEMANDES.md`, miroir anglais et `docs/images/schema-profils-demandes.svg`. Distinguer non demandé, indisponible, partiel et terminé. Exemple fictif sans FITS, commandes exactes, résultats et erreurs, illustration bilingue décrite sans image. Coordonner le contrat avec les deux autres agents.
 - [x] **RD2-05 — Intégrer et vérifier.** Coordinateur : comparaison avant/après sur cas fictifs en ne retirant que le diagnostic shift_stack attendu ; tests ciblés puis suite complète stabilisée. Reproduction propre du code et de l’exercice. Adapter contrat/guide de fouille FR/EN, tutoriel chapitre 54, notices courantes README/INSTALL/GOVERNANCE FR/EN et Markdown concernés. Les preuves et inventaires datés restent inchangés.
-- [ ] **RD2-06 — Versionner et publier.** Nouvelle préversion compatible `0.17.0-alpha.3` / `0.17.0a3`, valeurs canoniques et CHANGELOG/VERSIONING FR/EN cohérents. Sources modifiées : anciennes signatures et diagnostics D1 historiques peuvent refuser la correspondance ; conserver le code exact de leurs essais, ne pas changer les empreintes. Publier les étapes, revue/PR, intégration et vérification GitHub/distant/local. Aucun tag/release automatique. Vérifier le quota au point sûr.
+- [x] **RD2-06 — Versionner et publier.** Nouvelle préversion compatible `0.17.0-alpha.3` / `0.17.0a3`, valeurs canoniques et CHANGELOG/VERSIONING FR/EN cohérents. Sources modifiées : anciennes signatures et diagnostics D1 historiques peuvent refuser la correspondance ; conserver le code exact de leurs essais, ne pas changer les empreintes. Publier les étapes, revue/PR, intégration et vérification GitHub/distant/local. Aucun tag/release automatique. Vérifier le quota au point sûr.
 
 Critère de fin : rouge avant correctif, vert après ; seul le diagnostic désactivé change dans les comparaisons, anciennes preuves intactes et guide reproduit. Aucun succès de recherche supplémentaire annoncé.
 
@@ -141,7 +141,7 @@ Guides, contrats, notices courantes FR/EN, CHANGELOG, VERSIONING et tutoriel cha
 Trois attributions et revue croisée internes ; aucune validation indépendante, sensibilité réelle ou compréhension enfant revendiquée.
 Aucun accès USB, pixel réel, nouvelle requête astronomique, recalage réel ou candidat. La correction clarifie la couverture ; elle n’améliore pas le détecteur.
 Version publique `0.17.0-alpha.3`, Python `0.17.0a3`. Les signatures changent ; préserver les anciens commits/rapports pour leurs reprises et diagnostics historiques.
-La revue, la PR et la comparaison distante/locale terminent RD2-06 ; aucun tag ou release automatique.
+Intégration par la PR nº 29 ; GitHub, référence distante et copies locales concordent à `db874af`. Installation modifiable actualisée hors ligne en `0.17.0a3`, métadonnées cohérentes. Aucun tag ou release automatique.
 
 ### Plan R29-D1 — diagnostiquer les refus conservés, sans nouveau recalage
 
@@ -416,6 +416,19 @@ Version publique `0.16.0-alpha.1` / `0.16.0a1` conservée ; cible locale `0.17` 
 Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
 ## Projet bilingue français et anglais
+
+### Plan RC-BI-02, lot 2 — expliquer huit recettes sans changer leurs sources
+
+Plan du 2 décembre 2026. Publier et vérifier avant les copies annotées.
+But : aider à comprendre préparation, pilote et reproduction satellitaire, tout en préservant les empreintes des recettes historiques.
+
+- [ ] **RC2-01 — Préserver les originaux.** Coordinateur : huit sources au commit `db874af`, empreintes avant/après, copies de lecture sous `docs/code-bilingue/examples/`. Les fichiers `examples/` et `src/gar/` ne sont pas modifiés. Aucune analyse, donnée réelle, FITS, USB ou requête astronomique.
+- [ ] **RC2-02 — Relire et annoter à trois.** Agent moteur : `run_seestar_pilot.py`, `make_archive_demo.py`. Agent pipeline : `prepare_archive_pilot.py`, `prepare_seestar_series.py`, `copy_survey_worksets.py`. Agent galerie : `reproduce_series34.py`, `satellite_recipe/orbit.py`, `satellite_recipe/pipeline.py`. Tous les chemins désignent des copies sous `docs/code-bilingue/examples/` ; leurs originaux restent à `examples/`. Ajouter avis de lecture, docstrings et commentaires FR/EN utiles : rôle, unités, étapes, refus, provenance et limites. Aucune instruction, constante, import, chaîne affichée ou paramètre changé. Ni exécution/import des copies, commit, branche ou publication par les agents.
+- [ ] **RC2-03 — Vérifier les copies.** Coordinateur : étendre `docs/code-bilingue/annotation-index.json` avec les huit correspondances, sources/empreintes et statut de lecture seule. Le test existant `tests/test_bilingual_annotations.py` vérifie automatiquement chaque paire : origines exactes, fichiers LF, avis GPL et AST égal hors docstrings. Comparer toutes les sources exécutées au début du lot ; conserver inconnues et défauts éventuels en tâches distinctes, sans correction implicite.
+- [ ] **RC2-04 — Enseigner le parcours.** Actualiser les README des copies FR/EN, guide de revue FR/EN, chapitre55 du tutoriel et suivi BILINGUISME. Schéma fictif bilingue `schema-recettes-commentees.svg`, avec descriptions. Expliquer pourquoi une copie se lit mais ne s’exécute pas, comment retrouver l’original et comparer une fonction. Aucune capture inventée ou compréhension enfant revendiquée.
+- [ ] **RC2-05 — Publier les preuves.** Contrôles adaptés des annotations et recettes concernées, sans rejouer les anciens essais réels. Reproduction des contrôles depuis un commit propre, revue croisée des commentaires, liens/licences/confidentialité. CHANGELOG et ROADMAP à jour, application `0.17.0-alpha.3` conservée. Publier les étapes, PR, intégration et contrôle distant/local ; aucun tag ou release. Les autres exemples/tests restent un prochain lot, sans prétendre toute la revue terminée. Vérifier le quota au point sûr.
+
+Critère de fin : huit recettes relues avec explications bilingues fidèles, douze paires source/copie vérifiées au total et toutes les sources exécutées exactes. Les preuves AST ne qualifient ni les méthodes scientifiques ni la compréhension du public.
 
 ### Plan BI-02, lot A — traduire les six pages d’entrée
 
