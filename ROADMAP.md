@@ -70,6 +70,26 @@ Ce lot n'ajoute aucun candidat réel et ne garantit pas la récupération de tou
 
 ### Bilan R29-C5
 
+### Plan détaillé R29-06 — préparer un pilote local borné
+
+Plan du 2 décembre 2026, après intégration de C5 par la PR nº 22.
+Publier et vérifier ce plan avant tout script de préparation ou nouveau test.
+Cette étape prépare les entrées ; elle ne lance pas encore la recherche réelle.
+
+- [ ] **P06-01 — Figer le choix.** Retenir les dix-huit copies explicitement représentées dans la quatrième séance du rapport historique local `archive-real-v2`. Enregistrer l'empreinte de ce rapport, les identifiants choisis et leur ordre dans un manifeste privé neuf. Cette sélection bornée ne prétend pas couvrir toute l'archive. Ne pas reprendre l'ancien point de reprise.
+- [ ] **P06-02 — Établir la provenance.** Retrouver chaque entrée par son manifeste de copies et son indice déjà enregistrés, puis vérifier son chemin local exact et son empreinte. Conserver l'identifiant source déclaré du manifeste, sans rapprochement par suffixe ni ouverture du chemin source. Préparer un inventaire de sélection explicite et des références aux copies existantes ; ne fabriquer aucune empreinte historique indépendante.
+- [ ] **P06-03 — Mesurer et borner.** Lire seulement les en-têtes des copies choisies. Recalculer séances et fenêtres selon les règles publiées, sans lecture de pixels. Vérifier les capacités natives inchangées et le budget de chargement de 256 Mio. Mesurer l'espace et la mémoire disponibles ; réserver au moins 3 Gio sur la destination. Aucun nouveau fichier sur D: tant que sa réserve est insuffisante. Enregistrer refus et inconnues.
+- [ ] **P06-04 — Relire à trois.** Agent moteur : vérifier profils figés et domaine annoncé. Agent pipeline : vérifier sélection, empreintes, budget, ordre et absence de lecture source. Agent galerie : relire le guide fictif et les textes de remplacement. Travail en lecture seule sur preuves locales, sans traitement réel, commit ou publication par les agents.
+- [ ] **P06-05 — Expliquer et publier.** Ajouter un guide de préparation illustré FR/EN et une section du tutoriel dès 10 ans. Utiliser un exemple fictif public ; manifeste, chemins, dates, coordonnées et rapports réels restent ignorés. Actualiser README, ROADMAP et CHANGELOG. Version `0.17.0-alpha.1` conservée : aucune modification de commande, de contrat applicatif ou de seuil.
+- [ ] **P06-06 — Décider le passage.** Terminer seulement si toutes les copies et fenêtres retenues possèdent une décision explicite, les budgets et limites sont consignés et la revue n'a aucun défaut bloquant. Publier par PR, vérifier `main`, puis planifier séparément T1 avant la recherche réelle. Un refus de préparation reste un résultat ; ne pas élargir le choix pour le cacher.
+
+**Limites.** Copies locales uniquement, sans USB, copie supplémentaire, requête astronomique ou nouvelle publication réelle.
+Les heures restent déclarées et les mesures célestes non qualifiées. Aucun candidat n'est créé pendant cette préparation.
+La mémoire disponible est une photographie du système ; le modèle de chargement ne mesure pas le pic total du futur traitement.
+Le quota est vérifié entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
+
+### Bilan R29-C5
+
 Plans `7493db3`, `32ea4fd` et `667fff5` publiés et vérifiés avant leurs corrections respectives.
 Les vingt fichiers inachevés sont sauvegardés avec leurs empreintes ; aucun moteur ou résultat historique n'est remplacé.
 Les trois agents relisent et commentent des fichiers distincts. Le coordinateur intègre commandes, contrôles et documentation.
