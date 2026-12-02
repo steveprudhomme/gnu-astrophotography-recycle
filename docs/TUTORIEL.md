@@ -3052,3 +3052,5 @@ Si le contrôle échoue, garder le message et vérifier le commit utilisé. Ne p
 La qualification demande une preuve indépendante ; les [règles de temps](CONTRAT-PREUVES-TEMPS.md) détaillent cette distinction.
 Les anciens ateliers ne sont pas rejoués pour cette traduction. Les archives, l’USB et les catalogues externes ne sont pas consultés.
 L’objectif dès 10 ans guide les explications ; aucun essai de compréhension avec un enfant n’est annoncé.
+
+**Vérification du chapitre 61.** Depuis le commit propre `3980a3d`, le bloc exact ci-dessus rend 28 tests réussis en 0,40 s. Les 181 Python antérieurs et 128 médias sont préservés ; 22 paires de documents et 1249 liens/ancres sont contrôlés. Dépendances préparées réutilisées, sans qualification d’installation vierge. Aucun atelier astronomique ou copie expliquée exécuté.

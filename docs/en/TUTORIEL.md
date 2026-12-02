@@ -3056,3 +3056,5 @@ If a check fails, keep the message and check the commit used. Do not change hash
 Qualification requires independent evidence; the [time rules](CONTRAT-PREUVES-TEMPS.md) explain this distinction.
 Earlier workshops are not rerun for this translation. Archives, USB and external catalogues are not consulted.
 The age 10 goal guides these explanations; no comprehension trial with a child is claimed.
+
+**Chapter 61 verification.** From clean commit `3980a3d`, the exact block above gives 28 tests passed in 0.40 s. All 181 earlier Python files and 128 media are preserved; 22 document pairs and 1249 links/anchors are checked. Prepared dependencies reused, without fresh-installation qualification. No astronomical workshop or explained copy executed.
