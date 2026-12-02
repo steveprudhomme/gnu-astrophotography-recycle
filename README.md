@@ -1,5 +1,7 @@
 # GNU Astrophotography Recycle
 
+[English version](README.en.md).
+
 **Donner une seconde vie scientifique aux archives du Seestar S50.**
 
 **Version de développement : [0.17.0-alpha.2](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.17.0a2`. Cette mise à jour ne crée pas de release.

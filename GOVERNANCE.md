@@ -1,5 +1,7 @@
 # Gouvernance
 
+[English version](GOVERNANCE.en.md).
+
 ## Responsabilités proposées
 
 | Rôle | Responsabilité | Attribution initiale |
@@ -30,8 +32,8 @@ Le diagnostic WCS 0.4 conserve la même distinction : cohérence numérique d’
 8. Ajouter l’intégration continue au premier module ; exécuter les contributions externes sans secrets ni privilèges d’écriture. Éviter `pull_request_target` pour exécuter le code des contributeurs.
 9. Publier les versions avec code source correspondant, avis tiers et journal des changements. Réviser la liste des personnes habilitées à chaque arrivée ou départ.
 
-**État au 17 novembre 2026.** Le dépôt est public depuis le 15 novembre.
-La version de développement est [0.16.0-alpha.1](VERSION), sans création de tag ou de release.
+**État courant au 2 décembre 2026.** Le dépôt est public depuis le 15 novembre.
+La version de développement est [0.17.0-alpha.2](VERSION), sans création de tag ou de release.
 Le [journal](CHANGELOG.md) résume les changements. La [feuille de route](ROADMAP.md) conserve les plans et les preuves historiques.
 
 Le lot 23 utilise trois agents, avec coordination et revue internes. Le plan est publié avant le code.

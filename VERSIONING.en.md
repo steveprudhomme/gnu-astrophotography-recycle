@@ -1,0 +1,100 @@
+# Project versioning
+
+[Version française](VERSIONING.md).
+
+**Prerelease `0.17.0-alpha.2`, Python equivalent `0.17.0a2`.**
+RC-F1 fixes private-registry validation; RC-BI-02 adds FR/EN explanations without changing calculations.
+The `0.17.0` target stays the same; the prerelease number increases.
+Earlier values and tags are not replaced.
+The new hashes and version make an earlier checkpoint incompatible, as specified by its contract.
+Keep the exact version and reports of earlier trials, or choose a new output.
+No private registry is modified automatically.
+The C5 and R29-06 paragraphs below preserve the history of `alpha.1`.
+
+**R29-C5 delivery: `0.17.0-alpha.1`, Python equivalent `0.17.0a1`.**
+It adds `archive-survey` and `archive-gallery`, with their [French contract](docs/CONTRAT-FOUILLE-ARCHIVES.md) / [English contract](docs/en/CONTRAT-FOUILLE-ARCHIVES.md).
+These commands were not previously delivered. Historical commands remain compatible.
+The new commands' roots are relative to the current folder, including for an installed package.
+The experimental survey and gallery schemas separately use `1.0`.
+Compatibility with the signatures of earlier local trials is not promised; preserve their reports and choose a new output.
+References to version `0.16` below describe the preparatory deliveries before C5.
+Bilingual review progresses file by file; it is not yet a translation of the entire repository.
+No tag, release or replacement of a published version is made.
+
+R29-06 adds an experimental recipe in `examples/` and its fictional tests to prepare a pilot.
+It changes no `gar` command, application function or format guarantee promised by the contracts.
+Version `0.17.0-alpha.1` / `0.17.0a1` is preserved; preparation parameters and evidence have their own `1.0` schema.
+
+The targeted documentation publication of November 18, 2026 adds a journal, authorised data, a manuscript and an experimental recipe in `examples`.
+It preserves the `gar` public surface, its contracts and version `0.16.0-alpha.1`.
+The public dataset and journal schemas are separate from the application version.
+At the November 28, 2026 restart, general work package 0.17 had not yet been delivered.
+That restart began with review and did not yet change the public application version. The C5 delivery is described above.
+No previously published tag or number is replaced.
+
+R29-C1 publishes an internal provenance component and its fictional example.
+It changes no previously delivered public command or contract.
+`VERSION`, `pyproject.toml` and `gar.__version__` remain at `0.16.0-alpha.1` / `0.16.0a1`.
+Integration into the `0.17` pilot is checked locally and provided as a patch, with its starting state identified.
+This preparatory publication is not delivery of the general pilot; C5 retains that responsibility.
+
+R29-C2 follows the same separation: a public internal budget component, example and tests; a patch for integration into the unfinished pilot.
+The check before loading changes no previously delivered public command or contract.
+The public version remains `0.16.0-alpha.1` / `0.16.0a1`; the local `0.17` target remains undelivered until C5.
+
+R29-C3 similarly publishes an internal consistency ledger and its fictional example.
+Its integration into the unfinished gallery remains local, with a patch; no existing public command or contract changes.
+
+R29-C4 adds an internal temporal-coverage diagnostic, its example and FR/EN guide.
+Profiles and associations remain frozen.
+The new preparatory field is not yet a delivered public `gar` contract; public version `0.16.0-alpha.1` is preserved until C5.
+
+Since November 17, 2026, the project follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
+The canonical public version is in [VERSION](VERSION): **0.17.0-alpha.2**.
+The `0.17` target adds experimental local archive searching.
+Its second prerelease fixes the registry and extends explanations without changing historical calculations.
+
+## What the version describes
+
+The public surface includes documented `gar` commands, their options and exit codes, and the format semantics promised by `docs/CONTRAT-*.md` contracts.
+Internal functions and experimental recipes in `examples/` are not a stable Python API.
+Data-schema versions remain separate from the application version.
+
+| Published change | Version component to change |
+|---|---|
+| Compatible fix | PATCH |
+| Compatible feature | MINOR, reset PATCH to zero |
+| Breaking public-surface change from 1.0.0 onward | MAJOR, reset MINOR and PATCH to zero |
+
+Before 1.0.0, the API is under development.
+By project policy, a breaking change increments MINOR and resets PATCH to zero, with documented migration.
+A prerelease uses `-alpha.N`, `-beta.N` or `-rc.N`.
+A new prerelease for the same target increases N.
+A work-package number is not a release number; commits identify unpublished working states precisely.
+
+## Correspondence with Python
+
+The project keeps two equivalent spellings because Python tools follow [PEP 440](https://packaging.python.org/en/latest/specifications/version-specifiers/):
+
+| Public version and future tag | Python package |
+|---|---|
+| `0.17.0-alpha.2` / `v0.17.0-alpha.2` | `0.17.0a2` |
+| `1.2.3-beta.2` / `v1.2.3-beta.2` | `1.2.3b2` |
+| `1.2.3-rc.1` / `v1.2.3-rc.1` | `1.2.3rc1` |
+| `1.2.3` / `v1.2.3` | `1.2.3` |
+
+The last three rows are examples, not announced versions.
+`pyproject.toml`, `gar.__version__` and installed metadata use the Python spelling.
+Earlier reports retain it; they are not rewritten.
+No engine-source change is needed to adopt the current public name.
+
+## Prepare a delivery
+
+1. Choose the number from the public-surface change. Update [CHANGELOG.md (French)](CHANGELOG.md), initially under “Non publié” (“Unpublished”).
+2. Align `VERSION`, `pyproject.toml` and `src/gar/__init__.py`. Reinstall the editable package if needed. Check equivalence with `packaging.version.Version` and installed metadata. Update affected documents.
+3. Run appropriate tests, audit public files and review formats, licences and migrations. Record the commit actually checked and its scientific limitations.
+4. When a delivery is explicitly requested and ready, create tag `v` followed by its SemVer version on the verified commit. Publish the corresponding notes. A published tag or release is immutable: each correction takes a new version. No force push or replacement of earlier artefacts.
+
+The current configuration creates no tag or release automatically.
+Experiments with frozen thresholds retain their code version and hashes.
+A method change requires its own protocol and checks.
