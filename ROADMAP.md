@@ -45,8 +45,6 @@ Ces tâches concernent des règles de provenance, de ressources et de restitutio
 R29-C1 à R29-C4 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C5**, avant le prochain lot réel.
 Les données et résultats antérieurs restent conservés.
 
-### Plan détaillé R29-C1 — provenance des copies
-
 ### Plan détaillé R29-C5 — intégrer avant le pilote
 
 Plan du 2 décembre 2026. Publier et vérifier ce commit avant le code et les nouveaux tests.
@@ -56,6 +54,7 @@ Les copies restent locales. Aucun accès USB, catalogue externe ou traitement r�
 - [ ] **C5-01 — Préserver et isoler.** Sauvegarder les 20 fichiers inachevés et leurs empreintes. Intégrer leurs copies dans une branche issue du `main` vérifié. Conserver les moteurs et résultats historiques.
 - [ ] **C5-02 — Terminer les commandes.** Exposer `--source-map` et `--maximum-load-mib`. Refuser les clés JSON répétées de la table de provenance. Valider les références locales avant analyse et conserver leur empreinte. Ancrer les nouvelles commandes dans `local/` du dossier courant, avec le registre explicite des racines privées supplémentaires.
 - [ ] **C5-03 — Borner la lecture des galeries.** Avant la sortie et les pixels, contrôler les en-têtes des médias représentés : image FITS ordinaire 2D et budget par pose. Relire le descripteur avant décodage. Les fiches différées ne lisent ni pixels, ni en-têtes, ni empreintes réelles. Conserver les déclarations et refus explicites.
+- [ ] **C5-03b — Conserver le caractère fictif.** La revue de l'atelier relève une étiquette fictive seulement ajoutée en mémoire par le raccourci. Avant correction, publier ce complément : conserver la balise `GARSYNTH` des copies dans les métadonnées et distinguer les images toutes déclarées fictives des copies de type non qualifié. Une absence de balise ne prouve pas une observation réelle. Vérifier la galerie après une reprise CLI, sans toucher à la recette ou aux pixels.
 - [ ] **C5-04 — Relire et commenter en FR/EN.** Trois attributions distinctes : moteur (`archive_detection.py`), pipeline (`archive_survey.py`, `archive_processing.py`), galerie (`archive_gallery.py`, `archive_privacy.py`, exemple). Le coordinateur traite CLI, identification, contrats et intégration. Expliquer unités, choix, limites et invariants avec des commentaires utiles bilingues. Les agents ne changent ni seuils, ni branche, ni version, et ne committent pas. Comparer la structure du code pour les changements documentaires seuls.
 - [ ] **C5-05 — Définir le contrat et enseigner.** Publier `docs/CONTRAT-FOUILLE-ARCHIVES.md` et sa version anglaise. Expliquer commandes, reprise, budgets, états partiels et limites d'identification. Actualiser le guide de fouille, le tutoriel illustré, README, CHANGELOG et VERSIONING. Garder les preuves historiques C1–C4, en précisant que les fichiers complets sont désormais livrés après C5. Le chantier bilingue global reste suivi séparément.
 - [ ] **C5-06 — Vérifier sans observations.** Tests fictifs des commandes, refus avant chargement, reprise identique ou incompatible, puis suite adaptée complète. Exécuter la recette synthétique fixée sans retoucher les profils après résultats. Reproduire depuis un commit propre ; vérifier le paquet installé, les licences, liens, versions et absences de données privées nouvelles.
