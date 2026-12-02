@@ -16,7 +16,7 @@ Pour toute nouvelle page et toute section révisée, suivre le [guide de rédact
 
 ## Versionner une livraison
 
-Pour les prochaines livraisons, appliquer [SemVer et la procédure du projet](VERSIONING.md). Décrire les effets sur les commandes et contrats publics, choisir la progression appropriée, tenir [CHANGELOG.md](CHANGELOG.md) à jour et vérifier l'équivalence de `VERSION` avec les versions Python du paquet et de l'installation. Aucun tag/release ne doit être remplacé après publication ; les numéros de lots ne sont pas des versions applicatives.
+Pour les prochaines livraisons, appliquer [SemVer et la procédure du projet](VERSIONING.md). Décrire les effets sur les commandes et contrats publics, choisir la progression appropriée, tenir [CHANGELOG.md](CHANGELOG.md) et son [miroir anglais](CHANGELOG.en.md) à jour et vérifier l'équivalence de `VERSION` avec les versions Python du paquet et de l'installation. Aucun tag/release ne doit être remplacé après publication ; les numéros de lots ne sont pas des versions applicatives.
 
 ## Signaler un problème
 

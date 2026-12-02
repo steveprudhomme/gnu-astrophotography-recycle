@@ -159,7 +159,7 @@ The entry-page batch adds complete English mirrors for README, INSTALL, CONTRIBU
 The [language walkthrough](LIRE-EN-DEUX-LANGUES.md) links all six pairs and explains how to return to French.
 The application stays at `0.17.0-alpha.2` / `0.17.0a2`. Current-version notices in INSTALL and GOVERNANCE are updated in both languages; historical version references remain.
 The earlier inventories keep their original commit and counts. They are snapshots, not a live translation certificate.
-ROADMAP, CHANGELOG, AGENTS, the candidate journal and remaining guides still need complete English mirrors.
+The complete ROADMAP, tutorial and remaining guides continue in separate translation batches. Four rules/journal mirrors are listed below.
 Command blocks remain identical, including French comments inside them. The surrounding English text explains their meaning.
 
 ## Eight recipe reading copies
@@ -170,3 +170,12 @@ French and English explanations cover provenance, units, checks, refusals and sc
 The sources used by the application, recipes and tests remain intact. The index now checks twelve pairs, including the earlier four engines.
 This does not complete review of all examples or tests. The application stays at `0.17.0-alpha.3`.
 A separate possible orbital-sample issue is queued in ROADMAP; no historical calculation or result is changed by these explanations.
+
+## Four complete rules and journal mirrors
+
+Working rules, the changelog, the candidate journal and the writing guide now have complete English mirrors.
+They preserve mandates, rights, declared observations, uncertainty and historical results. AGENTS remains an informative translation of the operational source.
+The [language walkthrough, chapter 57](TUTORIEL.md#57-read-project-rules-and-journals-in-both-languages) lists the pairs and checks to make.
+The long tutorial now has a complete English mirror: 57 chapters, with commands and figures preserved. The full roadmap remains in progress on a separate branch.
+Existing figures are preserved; English alternatives and descriptions accompany translated prose. Graphic relabelling and interface translation remain separate work.
+When a mirrored page changes, check both languages. The original dated inventories retain their commits and counts.

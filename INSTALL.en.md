@@ -42,7 +42,7 @@ A local editable installation of the package has also been checked.
 After installing dependencies, run `.\.venv\Scripts\python.exe -m pip install --no-deps -e .`, then `.\.venv\Scripts\gar.exe --version`.
 This step may download the setuptools build tool. Other version combinations still need validation.
 No PyPI package or portable binary has been published.
-The [tutorial (French)](docs/TUTORIEL.md) describes a first fully synthetic exercise.
+The [tutorial](docs/en/TUTORIEL.md) describes a first fully synthetic exercise.
 The [inventory contract (French)](docs/CONTRAT-INVENTAIRE.md) explains errors, limitations and outputs.
 
 ## Repeat a fictional timing example
@@ -64,7 +64,7 @@ They do not repeat the inventory or reopen the FITS files:
 The threshold uses seconds. A session is split when a gap exceeds it, or when the declared date or configuration changes.
 Output folders must be new and outside the archives.
 Code `2` flags exclusions or anomalies to inspect in the reports, even when the reports were created successfully.
-See the [illustrated tutorial (French)](docs/TUTORIEL.md) and [session contract (French)](docs/CONTRAT-SEANCES.md).
+See the [illustrated tutorial](docs/en/TUTORIEL.md) and [session contract (French)](docs/CONTRAT-SEANCES.md).
 
 ## Diagnose timestamps from a local manifest
 
@@ -90,7 +90,7 @@ No additional dependency is needed. The observations are not reopened:
 
 Outputs are `wcs.json`, `wcs.csv`, `wcs.svg` and `report.md`.
 Code `2` means the diagnostic was produced without astrometric certification. Missing units and uncaptured distortions are not invented.
-See the [WCS contract (French)](docs/CONTRAT-WCS.md) and the example in the [tutorial (French)](docs/TUTORIEL.md).
+See the [WCS contract (French)](docs/CONTRAT-WCS.md) and the example in the [tutorial](docs/en/TUTORIEL.md).
 
 ## Prepare verified local copies
 
@@ -148,7 +148,7 @@ Update the editable installation, then provide the existing workset and registra
 
 Do not remake copies or access the external archives for this step. The models remain frozen.
 The [Gaia frame contract (French)](docs/CONTRAT-GAIA-POSES.md) explains the criteria, input checks and codes `0`/`2`/`1`.
-The [tutorial (French)](docs/TUTORIEL.md) gives a fully synthetic test sequence.
+The [tutorial](docs/en/TUTORIEL.md) gives a fully synthetic test sequence.
 SVG output does not require Matplotlib. The optional PNG script `examples/plot_gaia_frames.py` uses it separately.
 
 ## Prepare timing evidence from copies

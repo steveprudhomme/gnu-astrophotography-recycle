@@ -45,7 +45,7 @@ No delivery date is promised.
 
 **Current status as of December 2, 2026.** The repository has been public since November 15.
 The development version is [0.17.0-alpha.3](VERSION), without creating a tag or release.
-The [changelog (French)](CHANGELOG.md) summarises changes.
+The [changelog](CHANGELOG.en.md) summarises changes.
 The [roadmap (French)](ROADMAP.md) preserves historical plans and evidence.
 
 Work package 23 uses three agents, with internal coordination and review. Its plan is published before code.
@@ -89,9 +89,9 @@ New real-observation details remain private.
 The five real media already authorised retain their CC0 licence and hashes.
 New public figures and all tests use synthetic data.
 
-The [accessible writing rules (French)](docs/REDACTION-ACCESSIBLE.md) apply to new documents and revised sections.
+The [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md) apply to new documents and revised sections.
 The tutorial explains operations with images and descriptions. No full WCAG audit or child-user test is claimed.
 
 Times, the absolute error budget, photometry and performance on real moving objects still require qualification.
 Branch rules and continuous integration still need configuration.
-A local commit does not prove remote publication: also check the GitHub commit, following the [tutorial (French)](docs/TUTORIEL.md#14-mettre-à-jour-github-et-vérifier-la-publication).
+A local commit does not prove remote publication: also check the GitHub commit, following the [tutorial](docs/en/TUTORIEL.md#14-update-github-and-verify-publication).
