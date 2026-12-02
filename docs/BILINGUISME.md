@@ -32,6 +32,11 @@ Le relevé manuel initial porte sur le commit `8584e0e` :
 Les fichiers ajoutés après cet instantané apparaissent dans le [relevé automatique](i18n/inventory.json).
 Il donne le commit observé. Ne pas mélanger ses comptes avec ceux de l'instantané manuel plus ancien.
 L'outil ne certifie pas la propreté de la copie Git ; les empreintes décrivent les textes publics lus et les chemins viennent de l'index.
+Un [nouvel instantané après le lot B](i18n/inventory-after-b-2026-12-02.json) décrit le commit `6f820d5`, avant le lot C.
+Il recense 454 supports suivis : 99 Markdown, dont 74 sources avec 25 miroirs repérés ; 49 sources restent sans chemin miroir suivi.
+Ces nombres décrivent des chemins, pas la qualité ou la complétude des traductions. Les 169 fichiers Python comprennent 157 sources existantes et 12 copies de lecture.
+Les FITS et médias binaires sont seulement listés, sans lecture de leur contenu. Les anciens relevés restent disponibles avec leurs commits.
+
 Les relevés ciblés du [moteur](i18n/review-core.json), du [pipeline](i18n/review-pipeline.json) et des [documents](i18n/review-documents.json) indiquent leur portée et leurs limites.
 Ces revues internes ne constituent pas une validation scientifique ou un audit exhaustif.
 Le suivi des tâches reste dans [ROADMAP](../ROADMAP.md#projet-bilingue-français-et-anglais).

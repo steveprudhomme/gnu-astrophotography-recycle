@@ -32,6 +32,11 @@ The initial manual inventory describes commit `8584e0e`:
 Files added after that snapshot appear in the [automatic inventory](../i18n/inventory.json).
 It names its observed commit. Do not mix its counts with the older manual snapshot.
 The tool does not certify a clean Git working tree; hashes describe the public text read and paths come from the index.
+A [new snapshot after batch B](../i18n/inventory-after-b-2026-12-02.json) describes commit `6f820d5`, before batch C.
+It lists 454 tracked materials: 99 Markdown files, including 74 sources with 25 detected mirrors; 49 sources still lack a tracked mirror path.
+These counts describe paths, not translation quality or completeness. The 169 Python files include 157 existing sources and 12 reading copies.
+FITS and binary media are listed without reading their contents. Earlier inventories remain available with their commits.
+
 The targeted [core](../i18n/review-core.json), [pipeline](../i18n/review-pipeline.json) and [document](../i18n/review-documents.json) reviews state their scope and limits.
 These internal reviews are neither scientific validation nor exhaustive audits.
 Task tracking remains in [ROADMAP](../../ROADMAP.en.md#bilingual-project-in-french-and-english).
