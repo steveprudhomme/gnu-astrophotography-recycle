@@ -343,6 +343,24 @@ Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
 ## Projet bilingue français et anglais
 
+### Plan RC-F1 / RC-BI-02, lot 1 — corriger puis expliquer le code
+
+Plan du 2 décembre 2026, après l'inventaire intégré par la PR nº 25.
+Publier et vérifier avant les nouveaux tests, corrections et commentaires.
+Objectif : traiter le registre mal formé séparément, puis ajouter des explications utiles FR/EN aux modules existants.
+Les calculs, profils, seuils, modèles, recettes et résultats historiques restent conservés.
+
+- [ ] **RC1-01 — Préserver.** Copier les 35 sources `src/gar/` et leurs empreintes dans un dossier local ignoré. Préserver les preuves précédentes. Aucun accès FITS réel, USB ou catalogue. Les anciennes signatures de reprise ne seront pas réécrites.
+- [ ] **RC1-02 — Corriger RC-F1.** Coordinateur : `archive_privacy.py`, `tests/test_archive_privacy.py` et tests CLI ciblés. Valider objet JSON, liste de racines et chaînes non vides avant usage ; accepter UTF-8 avec ou sans BOM. Refuser proprement les valeurs invalides. Conserver les règles des destinations autorisées et la résolution relative existante, sans modification automatique du registre privé.
+- [ ] **RC1-03 — Commenter à trois.** Agent moteur : `registration.py`, `astrometry.py`, `gaia_frames.py`, `moving.py`, `slow_moving.py`, `nearby_moving.py`. Agent pipeline : `inventory.py`, `workset.py`, `contracts.py`, `sessions.py`, `timing.py`, `wcs_audit.py`, `time_evidence.py`. Agent galerie : les neuf `*_reports.py`/`reports.py` existants et `archive_gallery.py`. Chacun modifie uniquement les commentaires/docstrings de ses fichiers ; aucune instruction, chaîne affichée, constante, branche, version, commit ou publication. Le coordinateur traite `cli.py`, `__init__.py`, `__main__.py` et les helpers de provenance, budget et déclarations de galerie. Les cinq modules récents déjà expliqués en FR/EN ne demandent pas d'ajouts mécaniques.
+- [ ] **RC1-04 — Prouver la conservation.** Comparer les AST avant/après en retirant seulement les docstrings pour chaque fichier commenté. RC-F1 et les versions sont des changements intentionnels distincts ; garder leur preuve séparée. Les unités, valeurs et chaînes des rapports restent identiques. Relire la qualité des explications : rôle, étapes, hypothèses, erreurs et limites ; ne pas commenter chaque ligne par répétition.
+- [ ] **RC1-05 — Vérifier et enseigner.** Tests fictifs rouges avant RC-F1, puis contrôles adaptés et suite complète après stabilisation des fichiers. Aucune édition des sources pendant les tests de reprise. Guide `docs/REVUE-CODE-BILINGUE.md` et miroir anglais, schéma fictif, tutoriel et Markdown concernés. Reproduction depuis commit propre ; aucun test de compréhension enfant ou conformité complète revendiqué.
+- [ ] **RC1-06 — Versionner et publier.** Nouvelle préversion de la cible existante : `0.17.0-alpha.2`, équivalent `0.17.0a2`, dans les trois valeurs canoniques. Correction compatible et explications bilingues, sans nouveau moteur ni changement de seuil. Les nouvelles empreintes et version refusent les anciennes reprises : conserver leur code et leurs résultats, ou créer une nouvelle sortie. Revue, PR, intégration et vérification distante/locale. Aucun tag ou release automatique.
+
+**Attributions détaillées galerie.** `reports.py`, `session_reports.py`, `timing_reports.py`, `wcs_reports.py`, `time_evidence_reports.py`, `registration_reports.py`, `gaia_frames_reports.py`, `astrometry_reports.py`, `moving_reports.py`, `archive_gallery.py`.
+**Helpers du coordinateur.** `archive_provenance.py`, `archive_load_budget.py`, `archive_gallery_integrity.py` ; `archive_privacy.py` porte seulement RC-F1 et ses explications utiles.
+**Critère de fin.** Erreurs de configuration maîtrisées, explications révisées dans les fichiers attribués, AST conservés pour commentaires seuls, tests adaptés réussis, sources et versions cohérentes. Le chantier des exemples/tests et la traduction de tous les MD restent distincts. Contrôler le quota entre étapes et s'arrêter au premier point sûr à 75 % restant ou moins.
+
 ### Plan BI-01 / RC-BI-01 — inventorier avant de traduire et commenter
 
 Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts et fichiers d'inventaire.
