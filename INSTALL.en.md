@@ -2,7 +2,7 @@
 
 [Version française](INSTALL.md).
 
-To repeat the study using the sixteen authorized FITS files, follow the [tutorial from scratch (French)](docs/REPRODUIRE-SATELLITES.md).
+To repeat the study using the sixteen authorized FITS files, follow the [tutorial from scratch](docs/en/REPRODUIRE-SATELLITES.md).
 It uses `requirements/satellite-tutorial.txt`, with SGP4 and PyProj in addition to the image tools.
 These tools belong to the experimental recipe. The dependencies of the `gar` command remain unchanged.
 [Rebuilding the LaTeX manuscript (French)](docs/article-satellites/README.md) is optional for this analysis.
@@ -12,7 +12,7 @@ These tools belong to the experimental recipe. The dependencies of the `gar` com
 Development version [0.17.0-alpha.3](VERSION) includes inventory, grouping, diagnostics and verified copies.
 It also includes stellar checks, timing preparation and experimental moving-object profiles.
 Installation from source is available. The portable package and scientific performance on real moving objects still need validation.
-For a first workshop aimed at beginners aged 10 and up, follow the [illustrated learning path (French)](docs/DEMARRER-DE-ZERO.md).
+For a first workshop aimed at beginners aged 10 and up, follow the [illustrated learning path](docs/en/DEMARRER-DE-ZERO.md).
 
 ## Set up an environment from source
 
@@ -197,7 +197,7 @@ Real images must not be relabelled as synthetic.
 The [detector-limits benchmark (French)](docs/LIMITES-DETECTEUR.md) reuses the same dependencies and retains application version 0.10.0a1.
 Its three commands generate, analyse and illustrate 120 local synthetic sequences.
 Allow about 260 MB for the FITS files alone.
-The [learning path for ages 10 and up (French)](docs/DEMARRER-DE-ZERO.md#13-bis-mission--trouver-les-limites-du-chercheur) gives the commands and expected results.
+The [learning path for ages 10 and up](docs/en/DEMARRER-DE-ZERO.md#13-bis-mission-find-the-search-tools-limits) gives the commands and expected results.
 No USB access or extra tool is needed.
 
 ## Synthetic registration followed by search
@@ -206,14 +206,14 @@ The [registration-then-search recipe (French)](docs/RECALAGE-MOBILES-SYNTHETIQUE
 Allow about 86 MB for its 320 synthetic FITS files, plus outputs.
 Its analysis command returns **2 on the supplied dataset**: some branches are blocked and not all criteria pass.
 Complete reports can then be used to draw the figures.
-Commands and explanations are in the [learning mission (French)](docs/DEMARRER-DE-ZERO.md#13-ter-mission--stabiliser-les-positions-avant-de-chercher).
+Commands and explanations are in the [learning mission](docs/en/DEMARRER-DE-ZERO.md#13-ter-mission-stabilize-positions-before-searching).
 No new package or USB access is needed.
 
 ## Experimental distribution of check stars
 
 The [spatial check-star comparison (French)](docs/CONTROLES-SPATIAUX.md) still uses the same dependencies.
 Its 400 synthetic FITS files require about 108 MB, plus reports and figures.
-The three commands in the [illustrated mission (French)](docs/DEMARRER-DE-ZERO.md#13-quater-mission--répartir-les-étoiles-de-contrôle) return 0 on the supplied dataset.
+The three commands in the [illustrated mission](docs/en/DEMARRER-DE-ZERO.md#13-quater-mission-distribute-check-stars) return 0 on the supplied dataset.
 The earlier mission retains code 2 on its earlier dataset.
 The method remains an experimental recipe, separate from the usual commands.
 [Moving to Seestar images (French)](docs/PASSAGE-AUX-IMAGES-SEESTAR.md) requires separate series preparation and real-data adaptation, not relabelling as synthetic data.
@@ -221,14 +221,14 @@ The method remains an experimental recipe, separate from the usual commands.
 ## Prepare a real series and repeat the synthetic exercise
 
 [Preparing eight real frames (French)](docs/PREPARER-SERIE-SEESTAR.md) adds three example recipes, without a new dependency or version change.
-The six commands in the [new learning mission (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--préparer-huit-poses-seestar) repeat selection→copy→audit→preview using twelve synthetic FITS files and no USB drive.
+The six commands in the [new learning mission](docs/en/DEMARRER-DE-ZERO.md#new-mission-prepare-eight-seestar-frames) repeat selection→copy→audit→preview using twelve synthetic FITS files and no USB drive.
 Public real-image renderings are authorized [CC0 PNGs (French licence note)](docs/images/reels/LICENCE.md), not the FITS files of the exercise.
 
 ## Exploratory test on the local series
 
 The [Seestar pilot (French)](docs/PILOTE-MOBILES-SEESTAR.md) adds a synthetic generator, a copy-analysis recipe and a before/after figure.
 It uses the dependencies already installed, including Matplotlib/Pillow for figures.
-The nine commands in the [illustrated path (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--aligner-les-étoiles-et-chercher-un-mobile) create three small eight-frame datasets, their copies, reports and figures.
+The nine commands in the [illustrated path](docs/en/DEMARRER-DE-ZERO.md#new-mission-align-stars-and-search-for-a-moving-object) create three small eight-frame datasets, their copies, reports and figures.
 Expected codes are 0/0/0 for the moving-object and control datasets, and 0/2/0 for the check-star refusal case.
 Always choose new outputs under `local/`.
 The first real test is complete with zero candidates. Its recipe changes neither the `moving-synthetic` command nor the software version.
@@ -238,7 +238,7 @@ The authorized GIF and illustrations are already in the documentation. No privat
 ## Conditional injections into derived images
 
 The [injection batch (French)](docs/INJECTIONS-SEESTAR.md) adds three experimental recipes using existing dependencies.
-The five commands in the [new exercise (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--retrouver-des-points-ajoutés-exprès) create a synthetic background and generate 37 sequences.
+The five commands in the [new exercise](docs/en/DEMARRER-DE-ZERO.md#new-mission-recover-deliberately-added-points) create a synthetic background and generate 37 sequences.
 They analyse without answers, then score and draw the results. Their expected codes are 0.
 Allow about 100 MB for the exercise and 650 MB per generation on the real background, plus space for other retained trials.
 The `.npy` derivatives use float32 and are loaded without pickle, only under `local/`.
@@ -250,7 +250,7 @@ The version remains 0.10.0a1.
 
 The [missed-detection diagnostic (French)](docs/DIAGNOSTIC-MANQUES.md) adds two recipes with the same dependencies.
 They read a complete score and its frozen positions, then draw the findings.
-The two commands in the [new mission (French)](docs/DEMARRER-DE-ZERO.md#nouvelle-mission--comprendre-les-points-manqués) use the previous exercise's score.
+The two commands in the [new mission](docs/en/DEMARRER-DE-ZERO.md#new-mission-understand-missed-points) use the previous exercise's score.
 They return 0 when the diagnostic is complete, even if some causes remain unknown.
 No new injection or search is run. Pixels are loaded only to draw figures.
 JSON/CSV/Markdown and PNG outputs go into new folders under `local/`.

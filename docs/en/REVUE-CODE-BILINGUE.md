@@ -5,7 +5,7 @@
 **Goal.** Understand the added explanations and checks protecting calculations.
 This stage uses public sources and fictional tests. It analyses no new observations.
 The [bilingual glossary](BILINGUISME.md) and [writing guide](../REDACTION-ACCESSIBLE.md) remain project references.
-The educational aim from age ten guides explanations; no school level or child-user test is certified.
+The educational aim from age 10 guides explanations; no school level or child-user test is certified.
 
 ## 1. Distinguish text and instructions
 
@@ -152,7 +152,7 @@ Historical calculations and criteria are preserved; this delivery announces no n
 
 ## 7. Verified outcome for this batch
 
-From clean commit `67ad1d1`, 1,079 tests pass in 349.85 s. Four warnings come from deliberately truncated fictional FITS rejection tests.
+From clean commit `67ad1d1`, 1 079 tests pass in 349.85 s. Four warnings come from deliberately truncated fictional FITS rejection tests.
 The offline installed package and the three PowerShell blocks above were checked in a new exercise folder.
 The 35 packaged Python sources match the verified sources; the four reading copies stay outside the runtime package.
 Three internal reviews cover code preservation, the registry and the two-language guide. They are not independent scientific validation or a child comprehension test.
@@ -188,7 +188,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 & $python -m pytest tests/test_bilingual_annotations.py -q
 ```
 
-**Expected result.** Twelve pairs pass: four engines and eight recipes. This checks hashes and instructions after removing docstrings for comparison.
+**Expected result.** Twenty pairs pass: four engines and sixteen examples. This checks hashes and instructions after removing docstrings for comparison.
 If a pair fails, preserve the message and check the repository commit. Do not change hashes to hide the difference.
 A hash is a code computed from file bytes. AST is Python's parsed instruction structure; it is explained earlier in this guide.
 The index records each new recipe's source commit, separate from the first four engines' initial baseline.

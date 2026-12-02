@@ -41,7 +41,7 @@ The learning goal of age 10 and up is not a certified school level or a level ve
 ## 1. Prepare the workshop
 
 You need Windows, PowerShell and the project installed with its dependencies.
-First follow the [getting started workshop](../DEMARRER-DE-ZERO.md), then the [installation instructions](../../INSTALL.md).
+First follow the [getting started workshop](DEMARRER-DE-ZERO.md), then the [installation instructions](../../INSTALL.md).
 
 Open PowerShell in the project's main folder.
 This folder contains `pyproject.toml`, `src`, `examples` and `docs`.

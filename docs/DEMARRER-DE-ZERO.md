@@ -1,12 +1,14 @@
 # Construire l’application, pas à pas
 
+[English version](en/DEMARRER-DE-ZERO.md).
+
 **Tu veux essayer de vraies photos ?** Suis [Retrouver les trois passages possibles, depuis zéro](REPRODUIRE-SATELLITES.md).
 Ce parcours séparé donne toutes les commandes et les images pour les seize FITS autorisés.
 Il explique l’étalonnage fourni et les limites des trois associations de satellites connus. Aucune identité n’est confirmée.
 
 Ce parcours est écrit pour une personne qui débute, y compris un enfant de 10 ans. Tu peux faire une étape, regarder son résultat, puis faire une pause. Pour installer Python ou Git, fais-toi accompagner si tu ne les connais pas encore.
 
-**Notre but :** récupérer les recettes du projet, reconstruire l’application sur ton ordinateur et essayer **tous ses modules disponibles** avec de fausses images du ciel. C’est une application à laquelle tu parles avec des commandes dans PowerShell. Les prochaines fonctions du projet ne sont pas encore toutes construites.
+**Notre but :** récupérer les recettes du projet, reconstruire l’application sur ton ordinateur et essayer **les modules présentés dans ce parcours** avec de fausses images du ciel. C’est une application à laquelle tu parles avec des commandes dans PowerShell. Les prochaines fonctions du projet ne sont pas encore toutes construites.
 
 ![Schéma de notre trajet, du code téléchargé aux images et rapports](images/debutant-parcours.png)
 
@@ -77,7 +79,8 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Tu dois voir :** `0.10.0a1` pour cette leçon. Une version plus récente peut apparaître si le projet a évolué ; ses nombres de tests et résultats peuvent alors changer.
+**Tu dois voir :** la version installée. La livraison courante est `0.17.0a3`, équivalente à `0.17.0-alpha.3` dans [VERSION](../VERSION).
+La preuve historique de cette leçon utilisait `0.10.0a1`. Les nombres de tests et les résultats datés restent liés à leur version.
 
 La première ligne fabrique la boîte `.venv`. La deuxième y range les outils. La troisième reconstruit et installe l’application à partir de **tout son code source**. Le point final `.` signifie « ce dossier-ci » : garde-le. L’option `-e` relie l’application à ses recettes, pour que les modifications de code soient visibles pendant l’apprentissage.
 
@@ -97,7 +100,10 @@ New-Item -ItemType Directory -Path local/parcours -Force
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-**Tu dois voir :** `316 passed` pour cette édition et `No broken requirements found.` La première phrase signifie que les 316 contrôles logiciels ont réussi, y compris la préparation des séries. Elle ne certifie pas un télescope ou son horloge. L’application reste en version 0.10.0a1 : les nouvelles recettes complètent les commandes habituelles.
+**Tu dois voir :** des tests terminés sans échec, puis `No broken requirements found.`
+L’édition historique `0.10.0a1` affichait `316 passed` : ces 316 contrôles incluaient la préparation des séries.
+Le nombre actuel dépend du commit installé. Aucun nouveau total de suite complète n’est annoncé par cette traduction.
+Des tests réussis ne certifient ni le télescope ni son horloge. Conserver tout message d’échec avant de continuer.
 
 La première ligne prépare les boîtes `local` et `parcours` pour les essais. `-Force` permet de garder ces dossiers s’ils existent déjà ; cette commande ne vide pas leur contenu. Il faut les créer avant les tests : le programme de test ne crée pas tout seul les dossiers parents de son espace temporaire.
 
@@ -525,7 +531,7 @@ La première commande invente huit photos, leur petit mouvement d'ensemble et un
 
 ![Contrôle des étoiles réservées dans l'exercice fictif réussi](images/exemple-pilote-seestar-controles.png)
 
-À gauche, chaque point montre une erreur mesurée sur les étoiles témoins ; il doit rester sous la ligne rouge. À droite, chaque barre compte les témoins associés ; il en faut au moins dix. Ils doivent aussi occuper les quatre coins du champ et assez de cases : ces deux graphiques ne suffisent pas à eux seuls.
+À gauche, chaque point montre une erreur mesurée sur les étoiles témoins ; il doit rester sous la ligne rouge. À droite, chaque barre compte les témoins associés ; il en faut au moins dix. Ils doivent aussi occuper les quatre quadrants du champ, c’est-à-dire ses quatre quartiers et assez de cases : ces deux graphiques ne suffisent pas à eux seuls.
 
 ### Ce qu'il faut retenir pour les vraies photos
 
@@ -740,7 +746,9 @@ Sur les deux fonds réels admissibles, les essais retrouvent cinq puis quatre aj
 
 ## Lire la version de ton application
 
-Notre version de développement s'écrit **0.10.0-alpha.1**. Le mot « alpha » dit que le projet est encore en construction. Python écrit la même version `0.10.0a1` : ce sont deux écritures du même état, pas deux applications différentes. Un numéro de version ne garantit pas que le programme sache déjà trouver tous les astéroïdes.
+L’exemple historique s’écrit **0.10.0-alpha.1**, ou `0.10.0a1` pour Python. Le mot « alpha » indique un projet encore en construction.
+La livraison courante s’écrit **0.17.0-alpha.3**, ou `0.17.0a3` pour Python ; consulter [VERSION](../VERSION).
+Pour une livraison, ses écritures publique et Python nomment le même état du logiciel. Un numéro de version ne garantit pas la détection de tous les astéroïdes.
 
 ![Lire une version, schéma conceptuel avec exemple fictif](images/semver-concept.svg)
 
@@ -752,7 +760,8 @@ Pour suivre un marcheur, six photos ne suffisent pas toujours : il faut aussi as
 Le [parcours des trois manques brillants](DIAGNOSTIC-MOBILES-LENTS.md) explique cette idée avec les mesures conservées du profil lent.
 Il contient treize commandes, des tableaux, les erreurs possibles et des images décrites dans le texte.
 
-Commencer par les deux scores fictifs de la mission précédente. Ne pas changer leurs fichiers.
+Commencer par la [mission supplémentaire du profil lent](#mission-supplémentaire--suivre-un-point-qui-avance-lentement), située à la fin de ce guide.
+Elle prépare les deux scores fictifs nécessaires dans `local/exercice-lents-score-1/` et `local/exercice-lents-score-2/`. Ne pas changer leurs fichiers.
 Le diagnostic montre les photos avec un point proche et la durée qu'elles couvrent.
 Un nouveau ciel fictif place ensuite les étoiles de façon irrégulière pour vérifier l'orientation.
 Les moteurs et leurs seuils restent les mêmes. Aucun support USB n'est nécessaire.
@@ -819,7 +828,7 @@ Une copie intacte ne suffit pas à rendre son groupe admissible. Une préparatio
 
 ## 14. Comprendre ce que tu as reconstruit
 
-Tu as maintenant installé l’application entière depuis ses recettes publiques et essayé les modules disponibles. Voici où regarder le code pour comprendre chaque brique :
+Tu as maintenant installé l’application entière depuis ses recettes publiques et essayé les modules présentés dans ce parcours. Voici où regarder le code pour comprendre chaque brique :
 
 | Recette | Sa responsabilité |
 |---|---|
@@ -836,6 +845,10 @@ Tu as maintenant installé l’application entière depuis ses recettes publique
 | `examples/moving_registration.py` | Relier les positions recalées au chercheur, en conservant les refus |
 | `examples/spatial_controls.py`, `compare_spatial_controls.py` | Répartir les contrôles avant ajustement et comparer les deux méthodes |
 | `examples/prepare_seestar_series.py` | Préparer la liste, puis examiner les copies locales sans rouvrir les originaux |
+
+Pour essayer les modules récents de fouille, suivre [le parcours expérimental d’archives](FOUILLE-ARCHIVES.md).
+Il fabrique un ciel fictif, explique chaque commande et conserve les refus. Le [chapitre 47](TUTORIEL.md#47-réunir-les-protections-et-essayer-la-fouille-fictive) explique cette intégration.
+Le code de ces modules est installé avec le reste de l’application ; ce parcours supplémentaire guide leur utilisation.
 
 Le [tutoriel de référence](TUTORIEL.md) raconte les décisions et les critères avant chaque lot de code. Les contrats expliquent les formats exacts. Pour apprendre à modifier l’application, commence par une copie de travail du code et un petit changement d’explication ; fais les contrôles avant de proposer ce changement. Tu n’as pas besoin de publier des observations personnelles pour apprendre.
 

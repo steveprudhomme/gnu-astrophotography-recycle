@@ -188,7 +188,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 & $python -m pytest tests/test_bilingual_annotations.py -q
 ```
 
-**Résultat attendu.** Douze paires passent : quatre moteurs et huit recettes. Ce contrôle compare empreintes et instructions après retrait des docstrings pour la comparaison.
+**Résultat attendu.** Vingt paires passent : quatre moteurs et seize exemples. Ce contrôle compare empreintes et instructions après retrait des docstrings pour la comparaison.
 Si une paire échoue, conserver le message et vérifier le commit du dépôt. Ne pas changer les empreintes pour masquer la différence.
 Une empreinte est un code calculé depuis les octets d’un fichier. L’AST est la structure des instructions reconnue par Python, expliquée plus haut.
 L’index donne le commit source de chaque nouvelle recette, distinct du commit initial des quatre moteurs.

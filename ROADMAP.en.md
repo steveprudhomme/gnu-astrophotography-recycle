@@ -420,6 +420,37 @@ Local copies only, no USB, external catalogue, tag or release.
 
 ## Bilingual project in French and English
 
+### Plan BI-02, batch C — beginner pathway, satellites and eight code readings
+
+Plan dated 2 December 2026. Publish and verify this commit before new translations or annotations.
+Goal: help readers rebuild the application and read the published recipe in both languages. This batch continues the bilingual mandate and code review, without new scientific calculations.
+
+- [x] **BIC-01 — Freeze.** Coordinator: sources at the published plan commit, private hashes of the guides and 157 existing Python sources. Historical inventories remain intact. Batch B is merged through PRs #32–34 and its six mirrors are complete.
+- [x] **BIC-02A — Translate the beginner pathway.** Teaching agent: only `docs/en/DEMARRER-DE-ZERO.md`, a full translation of `docs/DEMARRER-DE-ZERO.md`. Keep every action, command, output, troubleshooting step, figure, alternative text, version and limitation. Define new terms and preserve expected answers; no extra step executed. Previously checked references retain their dates. Supply explicit private progress, without claiming comprehension tested from age 10.
+- [x] **BIC-02B — Translate satellite reproduction.** Verification agent: only `docs/en/REPRODUIRE-SATELLITES.md`. Keep every step and figure, table, reference, licence and command. Preserve the three plausible associations and unidentified S04-01, unqualified clock, geodetic source and absence of a confirmed discovery. No download, FITS or orbital calculation rerun.
+- [x] **BIC-02C — Review and annotate eight examples.** Code agent: reading copies only under `docs/code-bilingue/examples/`, with the same relative paths as `examples/`. Files: `satellite_recipe/__init__.py`, `satellite_recipe/imaging.py`, `satellite_recipe/report.py`, `check_gallery_integrity.py`, `check_archive_provenance.py`, `check_archive_load_budget.py`, `check_short_passage_coverage.py`, `seestar_survey.py`. Explain in FR/EN the role, inputs/outputs, units, refusals, privacy and limits where useful. Keep every instruction and GPL notice. Do not import or execute copies; report any issue separately without fixing it. No changes to originals, thresholds, parameters or earlier results.
+- [x] **BIC-03 — Check and link.** Coordinator: compare structure/commands/numbers/links/anchors and figure references; targeted internal review. Update the copy index with hashes and AST equality excluding docstrings. Run only the suitable synthetic/static pair check, without an astronomical exercise. Add reciprocal links when both guides are complete; synchronize available English links.
+- [ ] **BIC-04 — Explain and publish completed groups.** Update README, FR/EN ROADMAP, FR/EN CHANGELOG, BILINGUISME, review guide and FR/EN tutorial with illustrated chapter 58. Reuse the explanatory language diagram with a description; no fabricated screenshot. Reproduce from a clean commit, PR after review, GitHub/local check at each merge. Other guides and graphic labels remain open. Application `0.17.0-alpha.3` unchanged; no tag/release.
+
+Three agents work in distinct files in a dedicated Git copy; no commit, branch change or upload by agents. The coordinator owns indexes, reports and publication.
+Limits: public text and local evidence only; no USB access, additional copy, newly published real image or astronomical query.
+Completion criterion: two faithful complete mirrors and eight linked reading copies, exact originals, identical commands, described figures, recorded checks and limits. No standards, scientific or child-comprehension certification.
+Quota checked at completed steps; stop at the first safe point with 75 % available or less, without artificial consumption.
+
+### BI-02 C report — two guides and eight further readings
+
+Prior plan `2c51c9a`, published and verified before annotations. The beginner guide and satellite reproduction are complete in English, with 34 and 14 exact blocks and 51 and nine image references preserved.
+Eight further copies contain 24 FR/EN docstrings; all twenty pairs are indexed. Review also clarifies when the report writes a refusal receipt; a missing hypothesis raises an error directly.
+Caller review preserves the scope of sixteen authorised FITS files. The reduced-plane noise check differs from the native-residual check; measurement does not preserve convergence status. RC-F3 awaits separate diagnosis, with no established real-data defect.
+Both languages clarify historical versions/tests, the slow-profile prerequisite, quadrants, project resumption, the ignored folder and epoch filtering before or after observation. Recent modules link to the archive pathway.
+From clean commit `090d04b`: **20 fidelity tests passed in 0.31 s**, through the exact chapter 58 block. Prepared dependencies reused in a separate environment; no old astronomical exercise rerun or fresh-installation trial claimed.
+The nine checked document pairs preserve headings, commands, identifiers, values and figure references. All 1 211 local links/anchors pass; 157 Python sources, engines, parameters, data and versions remain intact.
+The added inventory describes only commit `6f820d5`, before this batch. The three agents and reviews remain internal; no standards, scientific or child-comprehension certification. Version `0.17.0-alpha.3` retained, without tag/release; publication by PR after review.
+
+### RC-F3 — line-measurement robustness questions
+
+- [ ] **RC-F3 — Prepare a separate diagnostic.** Review of `examples/satellite_recipe/imaging.py` identifies division by noise without a local zero/non-finite guard and use of `fit.x` without reading `fit.success`. First check caller guarantees and preconditions, then plan isolated synthetic cases if needed. No error on real images or influence on the three associations is established. Do not change recipes, results or thresholds during batch C; any correction would need a separate plan, tests and versioning.
+
 ### Plan BI-02, batch B — translate the main pathways and rules
 
 Plan dated 2 December 2026. Publish and verify before the new mirrors.
@@ -432,7 +463,7 @@ Translation does not rerun old analyses or declare the entire application or its
 - [x] **BIB-02C — Translate four rules and journal pages.** Rules agent, branch `codex/bilingue-parcours`, folder `bilingue-parcours-worktree`: `AGENTS.en.md`, `CHANGELOG.en.md`, `JOURNAL-CANDIDATS.en.md`, `docs/en/REDACTION-ACCESSIBLE.md`. Complete text, faithful rights/assignments and bibliographies. The AGENTS mirror is informational; AGENTS.md and the maintainer's instructions remain the operational rules, without new authorization. Writing references retain their consultation dates and 2027–2028 distinctions.
 - [x] **BIB-03 — Preserve exact elements.** Each translator preserves code blocks, filenames, commands, keys, statuses, units, numbers and proper names. Glossary vocabulary, simple sentences, nearby definitions, same results and uncertainties. Do not translate command strings or official bibliographic titles. No old exercise or download executed. No commit, branch change or publication by agents.
 - [x] **BIB-04 — Verify and link complete groups.** Coordinator: checks of sections, tasks, numbers/code, links/anchors, images and licences; internal cross-review. Add reciprocal language links only with the complete mirror, adjust links in English pages and BILINGUISME tracking. Tutorial chapter 57 in FR, then EN mirror, with the existing language-choice diagram and descriptions. Long-document translators' frozen sources remain available despite intermediate publications.
-- [ ] **BIB-05 — Publish verified progress.** Commits/push of concrete steps and separate PRs for completed groups, GitHub/remote/local verification. Long mirrors may be saved by section, but are not claimed complete or merged as such before full checking. Static reproduction from a clean commit; existing dated inventories intact. Separate new scope inventory if useful, without equivalence certification. No tag/release.
+- [x] **BIB-05 — Publish verified progress.** Commits/push of concrete steps and separate PRs for completed groups, GitHub/remote/local verification. Long mirrors may be saved by section, but are not claimed complete or merged as such before full checking. Static reproduction from a clean commit; existing dated inventories intact. Separate new scope inventory if useful, without equivalence certification. No tag/release.
 
 Isolated assignment: the three agents do not change French sources or one another's work. The coordinator manages branches, integration and report additions.
 Completion criterion: six faithful complete mirrors, navigation/language and scope verified; original commands/images intact, no claim of child testing or full compliance.
