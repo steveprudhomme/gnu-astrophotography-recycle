@@ -2798,3 +2798,7 @@ The isolated interval function retains the original instructions; no orbital rec
 No replacement mask, historical match, qualified clock or real scientific result is selected or confirmed.
 The guide cites primary NumPy documentation in UQAM-APA style. Real-data impact remains unknown.
 Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
+
+**Vérification du chapitre 56.** Depuis `112cea4`, 51 tests passent, dont 39 nouveaux. Les trois blocs exacts créent 11 cas et deux fichiers identiques à la première exécution. Les 155 sources originales restent intactes ; aucune entrée astronomique ou recette orbitale exécutée.
+
+**Chapter 56 verification.** At clean commit `112cea4`, 51 tests pass, including 39 new tests. The three exact blocks create 11 cases and two files identical to the first run. All 155 original sources stay intact; no astronomical input or orbital recipe is executed.
