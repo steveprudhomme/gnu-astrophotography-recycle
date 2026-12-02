@@ -2,7 +2,7 @@
 
 [French source](../TUTORIEL.md).
 
-**Partial English translation.** This page covers the introduction and chapters 1–25 only, from source commit `f6053ce` (lines 1–1159). Later chapters remain in the French source. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied.
+**Partial English translation.** This page covers the introduction and chapters 1–36 only, from source commit `f6053ce` (lines 1–1849). Later chapters remain in the French source. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied.
 
 **Starting out, even at age 10? First open [Build the application, step by step (French)](../DEMARRER-DE-ZERO.md).** That guide is part of this tutorial. It includes images for each main task, explained terms, installation from scratch, commands to copy, expected results and troubleshooting for every available module. This file is the detailed development log. The contracts provide further detail.
 
@@ -1162,3 +1162,693 @@ Two initial tests shared the same coordinate list between stages. Independent co
 Reproduction succeeded from clean commit **`234c439`**: **381 tests in 120.42 seconds**, two new commands with codes 0, the same diagnostics for 36 injections per background, the same summaries (24 synthetic misses, 26 on the real background) and three identical figures per background. Scores, candidates, derivatives, copies and five CC0 media are intact. No search/pixel-analysis call for the diagnostic, external/network access or FITS/NPY writing is recorded. The 193 public files and 43 Markdown anchors are checked.
 
 The 53 earlier commands retain their evidence without all being rerun; no new real injection is generated. New diagnostic provenance changes with the commit, without presenting all reports as byte-for-byte identical. Integration goes through [PR no. 2](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/2) to `main`, with internal review of 20 files and a merge preserving the planning commit. Tests are local; no automated GitHub check is configured. Remote checking then verifies publication. The version remains 0.10.0a1. No trial with a child, on a fresh computer or independent scientific validation is claimed.
+
+## 26. Trace the unchanged detector's internal gates
+
+Plan [**`08219f0`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/08219f018968d05479248fab4277144f8c93d45a) and autonomous operation were committed, published and checked before coding. Three agents work in separate files: diagnostic recipes; tests and a new synthetic benchmark; documentation and drawings. The coordinator integrates results and checks publication. Their review remains internal and is not independent scientific validation.
+
+### Why open a new log?
+
+Batch 19 read frozen arrays without analysing pixels. It found that 17 in-domain additions already lacked nearby points at the detector output. Yet that output had passed internal criteria it could not see. Batch 20 **reruns the same detector to trace those criteria**, without changing thresholds or repeating trajectory associations.
+
+![Conceptual diagram of internal gates, without real observations](../images/exemple-trace-portes.svg)
+
+The log keeps raw maxima proposed by Photutils 3.1.1, their centres and shape measurements, non-finite values, cumulative rejection reasons and the final margin. A maximum is a locally high value. It preserves the mask, background/noise and engine parameters. The internal effective threshold is recorded separately from the input threshold. Neither is a source peak or limiting magnitude. Access to the internal interface is isolated and checked for this version.
+
+Reconstructing the gates must recover the detector output. For pilot caches, this output must also match previously recorded positions to within 10⁻⁹ pixel for serialization. A discrepancy blocks the summary; no position is adjusted to pass. Maxima are proposed without giving answers to the finder, then traces are compared with known additions. Native radii of 1.5 and 3 pixels remain those of the diagnostic; the maximum's seed and measured centre remain distinct.
+
+### Three commands on a new synthetic benchmark
+
+Twelve 96 × 96 images, six situations and seeds 2026111701/2026111702 are independent of real positions. Noise is paired between situations with the same seed. We retain faint/bright, point-defect, elongated, edge and masked cases, without turning their names into mandatory expected results.
+
+```powershell
+.\.venv\Scripts\python.exe examples/make_detector_trace_demo.py local/exercice-trace-images
+.\.venv\Scripts\python.exe examples/trace_detector_decisions.py local/exercice-trace-images/manifest.json local/exercice-trace-images/truth.json local/exercice-trace-bilan
+.\.venv\Scripts\python.exe examples/plot_detector_trace.py local/exercice-trace-bilan/trace.json local/exercice-trace-figures
+```
+
+The three expected codes are 0 on the complete benchmark. The generator writes a manifest, twelve synthetic NumPy files and separate answers. The trace examines every image before reading answers and writes `trace.json` and `report.md`. Drawings use only complete traces and display pixels, without calling the detector again. `figures.json` keeps figure hashes. New outputs must not already exist.
+
+![Nearby presences at each gate, calculated on twelve synthetic images](../images/exemple-trace-portes-calcul.png)
+
+![The six synthetic situations for the first planned seed](../images/exemple-trace-situations.png)
+
+*Images are calculated, without fake screenshots. Green circle: known invented position, not a detection; orange: proposed peak; cyan: retained centre; pink: rejected centre. Both figures come from the entirely synthetic benchmark. The gate diagram is conceptual. A peak and its centre can occupy different positions; nearby presence does not establish identity.*
+
+The three commands completed with codes 0 on this new benchmark. All twelve final lists are identical to the usual detector's lists. At both radii: two bright sources retained, two sharpness rejections on defects, two roundness rejections on elongated sources and two margin rejections at edges. The two faint and two masked cases have no nearby raw maximum. Figures were visually inspected. Scenario names do not replace these measured findings or prove a general cause.
+
+### Reuse existing local reports
+
+```powershell
+.\.venv\Scripts\python.exe examples/trace_scored_misses.py local/exercice-injections-bilan/score.json local/exercice-diagnostic-manques/diagnostic.json local/exercice-trace-manques
+```
+
+These paths belong to the synthetic exercise, not observations. The recipe validates linked reports and 37 frozen results before reading answers, then works on already local derivatives. It recalculates neither models, association, stationary filtering nor real injection. Copies, scores and candidates are preserved. New detailed real reports remain ignored under `local/`. No USB or analysis network access is needed.
+
+The real rerun of 17 misses represents 136 image-addition situations, with final lists identical to frozen positions. At both radii, 115 situations have no nearby raw maximum and 21 have a nearby retained centre. No nearby shape or margin rejection is observed in this batch. We therefore locate an upstream absence without demonstrating its cause. The same eight backgrounds are reused; these 136 situations are not independent experiments. The nine speed exclusions and ten recoveries remain unchanged, as does the natural control without candidates.
+
+### Keep unknowns visible
+
+No nearby raw maximum remains an observed absence at that gate. Alone, it demonstrates neither an overly faint signal, overly high threshold, separation effect nor confusion. Shape criteria can overlap. They describe numerical decisions, not necessarily a physical cause. Columns within one series are not independent trials, and this benchmark does not qualify Seestar sensitivity.
+
+A modified or incompatible input, rerun discrepancy or error gives a rejection and may leave partial output. Keep that trial, correct its cause, then choose a new output. An incomplete state cannot be drawn as finished. The [new task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--ouvrir-le-carnet-du-détecteur) and [trace details (French)](../TRACE-DETECTEUR.md) explain terms, commands and limits. No comprehension trial with a child or trial on a fresh computer is claimed.
+
+The 42 new synthetic cases pass in 25.32 seconds. The three agents' internal review strengthened, among other things, rejection of incomplete protocols, comparison in native coordinates and drawing consistency. Windows rejections of the first temporary folders were kept. An authorized rerun succeeded without changing the engine. The first three-command guide run gives codes 0. On the benchmark, both radii give two retained points, four shape rejections, two margin rejections and four nearby-maximum absences. Diagrams and figures were inspected; this summary is not instrumental qualification.
+
+### Final verification and publication
+
+From clean commit **`f6ec207`**, the **423 tests pass in 139.60 seconds**. The three new guide commands were extracted from the guide and executed in new folders: codes 0, twelve identical images and traces, two PNG figures identical by hash. The protected real rerun reproduces 17 cases and their 136 traces: still 115 nearby-raw-maximum absences and 21 retained points at both radii. Positions, older scores/candidates, derivatives, copies and five CC0 media remain intact; 360 entries and notices/media are checked.
+
+Guards record zero association, stationary-filter or injection calls, zero external/network access and zero FITS/NPY writes. The detector rereads authorized pixels for this trace; drawings do not call it again. The 202 public files, 44 anchors, notices and links are reviewed. The 55 older commands retain their evidence without all being rerun; no new real injection is created. A dedicated branch, PR and internal review precede integration, then remote checking. Tests are local; no automated GitHub check is configured. The three agents do not provide independent scientific validation, and no trial with a child or on fresh Windows is claimed.
+
+[PR no. 3](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/3) allows review of the 24 changed files. The merge preserves the plan commit published before coding. The coordinator then checks the commit on GitHub and the local `main` copy.
+
+## 27. Follow gates before proposed maxima
+
+Plan [**`4a5bd4b`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/4a5bd4b9161056e2ac81d429c130e421801bc0be) and the extension of the three-agent mandate were committed, published and checked before coding. Diagnosis, verification and teaching work in separate files. The coordinator integrates and publishes after review. The [batch details (French)](../ABSENCES-MAXIMA.md) and [new task for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--comprendre-pourquoi-aucun-sommet-nest-proposé) explain terms and commands.
+
+Batch 20 retained 115 situations without a nearby raw maximum and 21 with a retained point, on the eight backgrounds of 17 cases. Batch 21 follows upstream gates without changing these cohorts, parameters or scores. The 115 situations are not 115 objects or independent experiments. An internal explanation can remain incomplete without becoming a scientific success.
+
+![Gates before proposing a maximum, conceptual diagram](../images/exemple-maxima-portes.svg)
+
+### Rerun every map before looking at answers
+
+The new recipe preserves the detector's mask, background/noise, kernel and effective threshold. It follows comparison with the circular maximum, mask removal, library border, strict `valeur > seuil` comparison (value greater than threshold), plateau grouping and tie breaking. Internal Photutils 3.1.1 functions and the convolution source are identified by version and hashes. Replacement of masked pixels in the finder is preserved; no source is forced to match answers.
+
+Proposed seeds must recover the complete ordered list from the library and previous trace. Final positions must recover already frozen positions to within 10⁻⁹ native pixel. A discrepancy blocks the summary; no displacement or relaxation is applied to pass. Maps are calculated without injected positions. Those positions are then used only to read samples within native radii of 1.5 and 3 pixels.
+
+The report keeps per-gate counts, first empty gate, simultaneous obstacles, best-sample response and a higher neighbour when observable. A first zero count is a stage finding, not an exclusive physical cause. The convolved response is neither calibrated flux, photometric signal-to-noise nor a magnitude. Measuring a neighbour proves neither its identity nor its sole causal role.
+
+### Three commands on a new synthetic benchmark
+
+Twelve 96 × 96 images use seeds 2026111801/2026111802 and six constructions fixed before analysis: isolated bright source, faint source, brighter neighbour, masked source, library border and plateau/tie. Noise is paired per seed. Names do not guarantee verdicts; actual outputs are retained.
+
+```powershell
+.\.venv\Scripts\python.exe examples/make_peak_absence_demo.py local/exercice-maxima-images
+.\.venv\Scripts\python.exe examples/trace_peak_creation.py local/exercice-maxima-images/manifest.json local/exercice-maxima-images/truth.json local/exercice-maxima-bilan
+.\.venv\Scripts\python.exe examples/plot_peak_absences.py local/exercice-maxima-bilan/trace.json local/exercice-maxima-figures
+```
+
+The three expected codes are 0 for a complete, consistent batch. Answers are separate from the image manifest. Analysis reads them only after calculating maps. `trace.json` contains evidence and `report.md` its interpretation. Drawing produces `gates.png`, `examples.png` and a hash log, without calling the detector again or recalculating convolution. The gate diagram is conceptual. Both PNGs come from synthetic pixels and traces, without fake screenshots.
+
+The first three-command guide run gives codes 0. On this benchmark, first empty gates at 1.5 native pixel are eight local-maximum gates and two borders, with two proposed maxima. At 3 pixels: five local-maximum gates, two borders and one threshold, with four proposed maxima. This preserves differences between radii and does not turn construction names into mandatory verdicts. Direct tests on invented maps check plateaus and ties separately, without claiming that the case named plateau necessarily illustrates them in its noisy pixels.
+
+![Counts calculated at every gate on the entirely synthetic benchmark](../images/exemple-maxima-portes-calcul.png)
+
+![Synthetic situations, invented positions and calculated samples](../images/exemple-maxima-situations.png)
+
+*Green: invented answer, not a detection. Blue squares: response above threshold; orange: below or equal. Pink: proposed seed; yellow: recorded higher neighbour. The number is the best value used for peaks divided by the effective threshold, without a photometric unit. A value above 1 does not guarantee the local comparison. A negative value does not represent negative physical brightness. The matrix uses 1.5 pixel and the context view 3, clearly distinguished.*
+
+### Reuse existing caches
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_peak_absences.py local/exercice-injections-bilan/score.json local/exercice-diagnostic-manques/diagnostic.json local/exercice-trace-manques/trace.json local/exercice-maxima-manques
+```
+
+These paths are the reference synthetic examples. The recipe checks linked reports and frozen individual traces. New real details, positions, values and logs remain ignored under `local/`. No USB access, association, stationary filtering, registration or new real injection is needed. Copies, scores, models and candidates are preserved, with hash checks before and after.
+
+Existing output is not overwritten. An inconsistency, modified input or error gives a rejection and may preserve incomplete products. Keep messages and choose new output after correction. An incomplete trace cannot be drawn as finished. Stages remain descriptive, and the three agents' review remains internal. No independent scientific qualification, trial with a child or trial on a fresh computer is claimed.
+
+### Findings on the fixed real cohort
+
+The 115 absences reconcile: first empty gates at 1.5 native pixel, **69 without a local maximum and 46 at threshold**; at 3 pixels, **47 without a local maximum and 68 at threshold**. Twenty-two situations change first gate with radius, without different program settings. No mask or border blocking is observed in these neighbourhoods.
+
+Independent conditions give, at each radius, **105 situations without any sample above threshold**, and ten with a response above it but no nearby local maximum. These counts overlap with first gates: do not add them or turn them into exclusive physical causes. The 136 situations use the same eight backgrounds and are not independent trials.
+
+A strictly higher neighbour is recorded in all ten above-threshold situations, at both reading radii. The trace measures it within the maximum finder's planned neighbourhood. It does not identify the object or make it a unique physical cause.
+
+The 21 nearby retained centres remain as context. At the smaller radius, twenty seeds are nearby and one lies outside the circle despite a nearby fitted centre. At the larger radius, all 21 seeds are nearby. This positional difference is neither a new absence nor a candidate modification. Scores, models and original files remain intact. New individual real evidence stays local, without publication of private coordinates.
+
+### Checks, reproduction and publication
+
+The 48 new entirely synthetic tests pass in 32.61 s, including maps directly constructed for the strict threshold, constants, masks, borders, plateaus and ties. The three agents' internal review corrected a position-verification flag and strengthened checks on nine speed exclusions, without changing the detector. A counterexample retains the threshold obstacle despite a different first empty gate by radius. New figures were inspected, without fabricated screenshots.
+
+From clean commit **`f1f159f`**, the **471 tests pass in 172.63 seconds**. Three guide commands, extracted from the guide and executed in new folders, return 0. Twelve synthetic images and traces and two PNGs are identical. The protected real rerun reproduces 17 cases, 136 traces, cohort 115 and context 21. The 380 monitored entries, traces and notices/media, including five CC0 media, remain intact. Zero association, stationary filtering, injection, external/network access and FITS/NPY writing. Local pixels are indeed reread for the authorized trace, never modified.
+
+Public review covers 211 files, 45 anchors, notices and links. The 58 older commands retain their evidence without all being rerun; no new real injection. Errors give code 1 and can leave an incomplete state. Code 0 means only that diagnosis or drawing is complete. Application version, engines, thresholds and scores are unchanged. Dedicated branch, PR and internal review before integration, then remote/local checking. No automated GitHub check, child/fresh-Windows trial or independent scientific qualification is claimed.
+
+[PR no. 4](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/4) gathers the 23 reviewed files. Merging into `main` preserves the plan published before coding. The coordinator then checks the remote commit and local synchronization.
+
+## 28. Check detection at representative astronomical speeds
+
+Plan [**`082e162`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/082e1623b6881eebb4c6903dd24f9964643c80ff) was committed, published and checked before coding. Three agents work on the experiment, benchmark and tests, then drawings and teaching. The coordinator integrates and checks publication. Review remains internal.
+
+### The domain is a suitability condition
+
+We preserve engines and bounds of 0.1–1.5 native pixel per declared second. Nominal scale is calculated as `206264,806247 × taille_pixel_mm / focale_mm`, from consistent declarations in copies. This means the angular conversion factor multiplied by pixel size in millimetres, divided by focal length in millimetres. At 2.9 µm and 250 mm, it is about 2.393″/native pixel; the lower bound corresponds to about 861″/h. Scenarios 10/30/60″/h are outside this domain, and 900″/h is a fast contrast case. These are neither ephemerides of known objects nor sky or timing calibration.
+
+![Conceptual diagram of domain and units, without real observations](../images/exemple-realistes-domaine.svg)
+
+A software test confirming these exclusions does not make the engine suitable for these slow motions. Stationary removal can also delete points moving little. We do not change these rules after results to make the experiment pass.
+
+### Separate generation, searching and scoring
+
+Each context has eight frames and 19 series: a control without additions, sixteen angular cases (four speeds, two peaks, two fixed paths) and two bright technical controls at 0.5 pixel/s without streaking. Peaks 6/12 times the initial reduced sigma are not magnitudes or photometric signal-to-noise ratios. Original masks and accepted registration models remain frozen. No star is removed using known answers.
+
+The sixteen angular cases use a Gaussian with native sigma 2.2, averaged over seven positions during the declared exposure. Model flux is preserved; the peak can spread. This simplified streak simulates neither an exact instrumental PSF, Bayer colour nor added photon noise. It does not prove that DATE-OBS is a UTC mid-exposure time.
+
+New float32 derivatives are written locally, without rewriting FITS files. Generation stores truth separately. Analysis does not receive it and freezes all 19 results with hashes. Scoring then opens answers and reuses the protocol's mathematical matching: five points, position RMS ≤1 native pixel and vector velocity error ≤0.05 declared pixel/s. Recovered, missed, unavailable and unmatched candidates remain distinct. An unmatched candidate on a real background is not automatically a false candidate.
+
+### New synthetic guide and new real copies
+
+The generator creates two independently invented Bayer backgrounds, seeds 2026111901/2026111902, with fictional 10 s cadence, drift and rotation. Generation parameters and both paths are fixed before analysis. The [guide for ages 10 and up (French)](../DEMARRER-DE-ZERO.md#nouvelle-mission--chercher-à-la-bonne-vitesse) gives nine commands: shared generation, then generation/analysis/scoring/drawing for each context. The [detailed instructions (French)](../MOBILES-REALISTES.md) also give output paths and limits.
+
+For real data, the coordinator uses the local pilot and deterministic blocks from existing manifests. New authorization permits only reading selected files and making local copies, with historical/source-before/copy/source-after SHA hashes, sizes and dates checked. No new recursive scan or report/cache/folder on the medium. Later analyses and reproductions use copies, rejecting the context if audit or registration is insufficient. Blocks from one field are not automatically independent nights.
+
+The [plan supplement `e823f6c`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/e823f6c) was published before continuing the experiment. Context C, although registered and naturally without candidates, covers 139.4 declared seconds, exceeding the frozen injection recipe's maximum 120. Contexts A/B cover 88.3/87.6 seconds. C's rejection is preserved with 18 unavailable injections, without shortening the series, relaxing the contract or selecting another block to pass. A first preparatory check stopped before generation and is preserved; resuming keeps the finding explicit. Sixteen new copies were prepared and rechecked, without writes to the medium. Subsequent work uses only copies.
+
+New public figures are entirely synthetic. New real details, derivatives and media stay local. The five existing CC0 media are preserved. No applicable catalogue of known objects is available locally for this batch. The natural positive control is not performed, and no identity is assigned to additions. No private query is sent to SkyBoT or Horizons. A candidate list or GIF is not a discovery or scientific qualification.
+
+### Draw frozen results
+
+![Domain coverage and recovery calculated on the first synthetic context](../images/exemple-realistes-bilan.png)
+
+![Synthetic motion examples, first view](../images/exemple-realistes-premiere-vue.png)
+
+![Eight-view animation, entirely synthetic](../images/exemple-realistes-animation.gif)
+
+Before results, drawing selects the control, 30/900″/h cases at peak 12 and first path, then the first technical control. Green circles reveal answers after scoring. Cyan crosses show only points from matched candidates. Pixels are interpolated for display, with shared contrast fixed to the first control, without changing measured positions. GIF playback at 600 ms per frame is artificial.
+
+The three calculated outputs and hashes are kept in `figures.json`. The drawing program checks reports and links, frozen candidates before reading answers, paths, mathematical scoring and summaries. It reruns no detection, stationary removal, association or injection. Incomplete output is not accepted as complete, and existing output is not overwritten. Unavailable states remain indicated instead of becoming zeros.
+
+### Findings on real backgrounds
+
+Contexts A/B respectively recover **5/18 and 4/18 additions**, with 13/14 missed and none unavailable in these eligible contexts. Each recovers its two technical controls but **none of the twelve slow additions at 10/30/60″/h**. At 900″/h, A gives 3/4 (peak 6: 1/2; peak 12: 2/2) and B 2/4 (peak 6: 0/2; peak 12: 2/2). Controls reproduce natural pilots without candidates, and no unmatched candidate is recorded. C retains 18 unavailable injections, without a recovery measurement.
+
+This result confirms the current domain's mismatch with the chosen slow speeds. It does not prove that images contain no moving object, or that a recovered technical control is an identified asteroid. Blocks reuse the same field and are not an independent population of nights. Overall real suitability is not validated. Data, new reports and mixed figures stay local, with copies and older results preserved.
+
+### Checks, reproduction and publication
+
+The 46 new synthetic tests pass in 37.02 s. Units/domain, streaking and model flux before masking, separate answers, integrity and unknowns are checked. The three agents' review strengthened final hashes of 19 candidate reports, unavailable groups and drawn summaries. C's duration rejection is preserved, without extending the 120 s limit or choosing a new block. The two synthetic benchmarks give 3/18 and 2/18, with 2/2 controls and 0/12 slow additions each, controls without candidates. Software operation is verified; slow-motion suitability is negative.
+
+From clean commit **`61cac96`**, the **517 tests pass in 210.82 seconds**. Nine new commands are extracted from the guide and complete with codes 0 in new folders: sixteen identical synthetic FITS files, 152 derivatives and 19 candidate reports per background, the same scores and three figures per background. Both real backgrounds reproduce A5/18 and B4/18, 0/12 slow additions and 2/2 controls each, plus C's rejection with 18 unavailable. The two public PNGs and GIF exactly match the first reproduced synthetic background. Eight views and artificial 600 ms playback are checked.
+
+Sixteen extra copies were taken from only sources selected in the manifest: `rb` mode, historical/source-before/copy/source-after hashes and unchanged size/date. No folder, report or cache created on the medium. All three natural pilots give zero candidates, and the 24 real copies remain intact. Every later analysis and reproduction blocks external/network access, FITS writes and writes to older NPY files. Only new local derivatives are written. Guards remain at zero; 379 older inputs and five CC0 media are preserved. The medium is not reread for reproduction.
+
+Review of 220 public files and 46 anchors, without tracked private FITS/NPY files; 61 previous commands retain evidence without all being rerun. Error/incompleteness gives 1; unavailable cases or unmet synthetic criteria give 2 at affected stages. Code 0 can accompany negative scientific suitability. It means the procedure completed, not that slow motions are covered. Dedicated branch, PR and internal review, then remote/local checking. Local tests; no automated GitHub check, independent scientific qualification or child/fresh-Windows trial is claimed.
+
+## 29. Adopt SemVer without changing frozen experiments
+
+The maintainer requests SemVer on 17 November 2026. Plan **`f743e8b`** is committed, published and checked before adoption. [VERSION](../../VERSION) contains public version **0.10.0-alpha.1**. [VERSIONING.en.md](../../VERSIONING.en.md) defines the public surface, progression, Python mapping and delivery procedure. [CHANGELOG.md (French)](../../CHANGELOG.md) starts with unreleased changes, without inventing older releases. Instructions are added to AGENTS and CONTRIBUTING.
+
+![Synthetic example for learning SemVer's three numbers](../images/semver-concept.svg)
+
+Python notation `0.10.0a1` stays in the package and older reports, equivalent to public notation under PEP 440. The check compares VERSION with `pyproject.toml`, `gar.__version__` and installed metadata using `packaging.version.Version`, alongside SemVer syntax and link/XML checks. No tag, release or package is created here; no old result is rewritten. The 517 tests and descriptive scientific evidence remain those of clean code `61cac96`. The diagram is conceptual, not a screenshot.
+
+Check performed: all four sources agree with the expected SemVer version and its Python normalization. Public review after document additions covers 224 files, notices, links and valid XML. Application sources, scientific recipes and tests are identical to commit `61cac96`. No new scientific validation is inferred from the notation change.
+
+[PR no. 5](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/5) gathers the 27 changed files after internal review. Merging preserves the three plans published before their operations. The coordinator then checks the `main` commit on GitHub and the local copy, without creating a tag or release.
+
+## 30. Give slow motion more time
+
+Plan [0f06368](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/0f063684ec85495f4497348d18cbac566d41a2ea) precedes batch 23 code.
+The new profile leaves the old engine intact. It requires eight photographs spread over 1800 to 2700 declared seconds.
+The synthetic exercise uses five-minute intervals: 35 minutes between start and end.
+
+![Diagram of the slow profile's five steps, with eight photographs spaced five minutes apart](../images/exemple-lents-etapes.svg)
+
+**Read the diagram without the image.** Prepare and align eight photographs. Add twelve points in separate derivatives.
+Search for candidates without reading answers. Then compare candidates with answers and explain every result.
+The control receives no addition. It shows candidates already proposed in the background.
+
+An arcsecond measures a very small angle. Nominal scale is about 2.393 arcseconds per native pixel.
+At 30 arcseconds per hour, a point moves about 7.31 pixels in 35 minutes.
+This longer comparison allows a slow search to be tried. It does not guarantee detection of a real object.
+
+The separate profile does not first remove points near fixed stars.
+It compares a fixed model with a linear path. The path must explain measurements sufficiently better, with at least six photographs.
+Rules and the formula are in [Try the slow-moving-object profile (French)](../MOBILES-LENTS.md).
+That guide contains the new exercise's nine commands in execution order.
+Each step explains its files, checks and possible errors.
+
+The two synthetic backgrounds use held-out seeds 2026112301 and 2026112302.
+The summary distinguishes twelve additions, six bright cases, the control and unmatched candidates.
+Parameters remain fixed before these trials. A failure or unavailable context retains its state.
+Answers serve neither registration nor searching.
+
+The public version of this compatible feature becomes `0.11.0-alpha.1` under SemVer.
+The Python package uses equivalent notation `0.11.0a1`.
+VERSION, `pyproject.toml`, `gar.__version__` and installed metadata agree.
+Editable installation with isolation completes after a first non-isolated attempt blocked by missing setuptools.
+Analysis dependencies remain unchanged. This change creates no tag or release.
+
+For real data, selection uses the existing manifest. Only chosen sources may be copied in read-only mode.
+Historical, before-copy, copy and after-copy hashes must match.
+Later analyses read only local copies. New real details remain private.
+A rejected series does not become an example replaced after results.
+
+### Results of the new profile
+
+The guide's nine commands give `0, 0, 0, 2, 0, 0, 0, 2, 0`.
+Both `2` codes indicate failure of the planned criterion for bright additions.
+The two held-out backgrounds each recover **5/12 additions**, with zero unavailable, control at zero and zero unmatched candidates.
+The first recovers 5/6 bright and 0/6 faint. The second recovers 4/6 bright and 1/6 faint.
+No setting changes after these results. Suitability remains partial.
+
+![Entirely synthetic summary: five additions out of twelve recovered and bright-case criterion unmet](../images/exemple-lents-bilan.png)
+
+The table shows three speeds and two amplitudes.
+On the first background, bright cases give 1/2 at 10″/h, 2/2 at 30″/h and 2/2 at 60″/h.
+Faint cases give 0/2 at each speed. The criterion requires six bright recoveries; it remains unmet.
+
+![Eight synthetic views of the preselected path at 30 arcseconds per hour](../images/exemple-lents-huit-vues.png)
+
+A circle indicates the known added position after searching. A cross marks a matched candidate measurement.
+The third view shows a different neighbourhood: that photograph's model has a symmetry ambiguity.
+The regular synthetic grid allows accepted registration with a near-half-turn of about 179.859°, despite a small generated rotation.
+Models remain preserved. This finding limits the benchmark; it does not demonstrate the sole cause of each miss.
+
+The [optional animation](../images/exemple-lents-animation.gif) has eight views at 600 milliseconds.
+The [guide (French)](../MOBILES-LENTS.md) also provides a fixed first view, eight views and every count in writing.
+No essential information requires watching the animation.
+
+The two real backgrounds give **A6/12 and B9/12**, with 6/6 bright each and 0/6 then 3/6 faint.
+In B, each faint speed gives 1/2. Natural controls keep zero candidates and remain identical to their starting results.
+Zero unavailable and zero unmatched candidates are recorded in these two experiments.
+The sixteen selected sources are copied in read-only mode, with hashes and dates preserved.
+Analysis guards preserve 838 older files, without external access, FITS or older NPY writing, or analysis network access.
+New real media remain private.
+
+The 77 targeted tests pass in 23.37 seconds. Drawing also works with detection and association blocked.
+Three public PNGs are inspected and the GIF checked. Table text keeps a calculated contrast above 12:1.
+The profile recovers some added moving objects but does not pass the held-out criterion.
+Real results turn this into neither scientific qualification nor identification of a natural object.
+
+## 31. Write for beginners
+
+The maintainer requests new writing references during batch 23.
+The lasting rule is in [Write documentation that is easy to follow (French)](../REDACTION-ACCESSIBLE.md) and AGENTS.
+It applies to new documents and revised sections.
+
+The kit's 14 resources are downloaded into an ignored local folder.
+Their inventory keeps links and hashes. The supplied script is not executed; documents are not redistributed.
+Verification consults useful sources without claiming full reading or complete compliance with standards.
+
+References are French WCAG 2.2, criterion 3.1.5, CAN-ASC-3.1:2025, Québec school resources and Simple French.
+The guide distinguishes current programs from versions mandatory from the 2027–2028 school year.
+WCAG criterion 3.1.5 is AAA; its reference level is not age 10.
+Our teaching goal for ages 10 and up is more specific and still requires comprehension trials.
+
+In practice, the guide defines terms, separates actions and gives results to check.
+Every useful figure has alternative text and a written description.
+Animations have still equivalents. Symbols and numbers complement colours.
+Internal content review replaces neither an audit of the final display nor testing with the audience.
+
+### Batch 23 checks before reproduction
+
+The 77 new synthetic tests pass in 23.37 seconds. The full suite gives 594 passing tests in 230.44 seconds.
+These tests check software. They do not turn missed held-out criteria into scientific validation.
+The seven checked historical sources remain identical. Five already authorized real media retain their hashes.
+Review covers 237 public files, links, licence notices and the SVG diagram.
+Reproduction from clean commit `6f9950f` confirms the same results on all four backgrounds.
+The nine commands retain their codes: `0, 0, 0, 2, 0, 0, 0, 2, 0`.
+Both codes 2 signal unmet synthetic criteria. They are not replaced with success codes.
+The sixteen invented FITS files are identical. Each context retains the same 104 derivatives and thirteen candidate reports.
+Scores and four figures per background are identical, including public illustrations.
+The first trial's 571 files remain intact. Reproduction does not reread the medium or repeat source copying.
+Guards again confirm preservation of 838 older files and five CC0 media.
+[PR no. 6](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/6) publishes the batch's 26 reviewed files.
+Final additions after reproduction concern only Markdown documents.
+Internal review checks results, licences and data to keep private.
+Tests are local: no automated GitHub check is configured.
+After integration, compare the `main` commit on GitHub, the remote reference and the local copy.
+
+This final check distinguishes remote publication from a local commit alone.
+
+## 32. Understand the slow profile's three bright misses
+
+Plan `13ded75` is published before coding. Engines and thresholds from previous batches remain frozen.
+The [new illustrated guide (French)](../DIAGNOSTIC-MOBILES-LENTS.md) describes the exercise's thirteen commands.
+It starts with the two retained synthetic scores, then creates two new backgrounds without a regular grid.
+
+The diagnostic reads already recorded raw and registered positions. It checks their transformation and linked files.
+The thirteen candidate reports and derivatives are checked before opening answers.
+No detection, registration or association call is needed for this diagnostic or its drawings.
+
+Two misses have five nearby photographs over 1200 seconds. The third has six photographs over 1500 seconds.
+The profile requires at least six photographs covering 1800 seconds. All three supports are therefore insufficient.
+They are identical before and after the shared field, at radii of 1.5 and 3 pixels.
+Absence of a nearby point alone does not reveal its physical cause.
+
+The first background also shows a nearly reversed orientation for its third photograph.
+The diagnostic compares models with known generation. It preserves accepted models, even incorrect ones.
+The second background has two misses without that reversal; one explanation is therefore insufficient.
+
+The new benchmark moves stars within their cells using held-out seeds 2026112401 and 2026112402.
+It preserves the previous batch's cadence, rotation, twelve additions and engines.
+An independent generation check occurs after models are frozen and before new additions.
+It can reject a context without choosing another seed or replacing the model.
+
+The compatible development version becomes `0.12.0-alpha.1`, with `0.12.0a1` for Python.
+New sources carry required GPL notices. No tag or release is created.
+
+![Measured support of six bright cases from the second older synthetic background: count and duration remain visible](../images/exemple-diagnostic-lents-supports.png)
+
+**Description.** The two misses have nearby points in photographs 4 to 8, then 3 to 8.
+That represents five photographs over 1200 seconds, then six over 1500 seconds.
+The labels “oui” (yes) and “non” (no) make reading possible without distinguishing colours.
+These neighbourhoods around answers do not replace a full trace of engine hypotheses.
+
+![Comparison of retained models with known inverse rotation, with a half-turn in the third synthetic photograph](../images/exemple-diagnostic-lents-orientation.png)
+
+**Description.** Seven angle differences remain near zero; the third photograph's approaches −180°.
+The figure is calculated on the first older synthetic background. It is neither a screenshot nor a real observation.
+
+### New benchmark without a regular grid
+
+Both generation checks pass: rotation differences below 0.003° and maximum spatial errors below 0.024 pixel.
+The profile recovers 5/12 then 6/12 additions, including 5/6 bright cases in each background.
+Controls and unmatched candidates remain at zero. All additions are available.
+Both scores return 2: bright-case criteria are still unmet. No setting changes after the held-out trial.
+
+![Summary of the first new synthetic background, with five bright recoveries and one retained miss](../images/exemple-diagnostic-lents-asym.png)
+
+**Description.** No faint addition is recovered in this background. At high amplitude, results are 1/2, 2/2 then 2/2.
+These counts correspond to speeds of 10, 30 and 60 arcseconds per hour.
+The miss at 10 has only five nearby photographs over 1200 seconds, despite orientation consistent with generation.
+New backgrounds have different positions and noise; these trials do not measure the isolated effect of symmetry.
+
+### Checks and operations
+
+The 26 new tests pass in 20.69 seconds; the full suite gives 620 passing tests in 298.92 seconds.
+The guide's thirteen commands execute with codes `0,0,0,0,0,0,0,2,0,0,0,2,0`.
+Four extra diagnostics reread new backgrounds and the two older real summaries. Their scores remain unchanged.
+The 1892 monitored older files and CC0 media remain intact, without medium or analysis network access.
+
+A first guard also blocks copying a new synthetic FITS file, before analysis of held-out trials.
+The first folder remains incomplete and preserved. The guard is refined for synthetic copies only; the second trial completes.
+Engines, new method sources and criteria do not change during this retry.
+The exercise's only FITS writes create new entirely synthetic images and copies in the new local folder.
+
+### Reproduce from preserved code
+
+Reproduction from clean commit `b2c7a97` gives the same thirteen return codes.
+The six diagnostics and their six CSV files are identical. Sixteen new synthetic source images are identical.
+Each new background retains the same 104 derivatives, thirteen candidate reports, score and four media.
+Four PNGs from the older diagnostic and three public PNGs are identical to reproduced files.
+Both older real scores retain their results. No new real search is performed.
+
+Ten historical sources are identical to those in `8c1b9e6`. Public, Python and installed versions agree.
+The audit checks 245 public files, licences and links. Thirteen commands match the arguments actually executed.
+The coordinator performs review. It does not replace independent scientific validation.
+
+[PR no. 7](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/7) publishes the batch's 20 reviewed files.
+After reproduction, only Markdown notes change. Engines and new exercise sources remain identical.
+After integration, compare the `main` commit on GitHub, the remote reference and the local copy.
+The absence of automated GitHub checks does not replace local tests and retained evidence.
+
+## 33. Follow the detector before missing positions
+
+Plan `61fc2b8` is published before coding. This check uses only the two irregular synthetic backgrounds already retained.
+The [slow-moving-object trace guide (French)](../TRACE-MOBILES-LENTS.md) contains four commands and their possible errors.
+In each background, the first three photographs of case `r10-a12-p1` are the target.
+The ten following photographs and sixteen controls provide comparison.
+
+The program checks older files and reruns the detector without a forced position.
+For each background, sixteen raw traces finish before answers are opened.
+Their final positions must reproduce every recorded position to within 10⁻⁹ native pixel.
+A difference causes rejection. Answers are used only for comparisons after this freeze.
+
+![Decisions on the first synthetic background, with three nearby-maximum absences then five retained centres](../images/exemple-trace-lents-etapes.png)
+
+**Description.** At both radii, photographs with additions 1 to 3 have no nearby raw maximum.
+Photographs 4 to 8 have a retained centre. Controls have no nearby maximum within the compared circle.
+The second background gives the same counts. Six absences and ten presences remain preserved.
+
+The threshold is a minimum response level. A local maximum must also pass a comparison with neighbouring values.
+The six initial images have a best main-circle response about 1.72 to 2.03 times the effective threshold.
+Yet they have no nearby raw maximum. The trace records a higher neighbouring sample in each.
+No nearby shape or margin rejection explains these six observed absences.
+
+![Filtered values and threshold on the first synthetic background: exceeding the threshold is insufficient to propose a maximum](../images/exemple-trace-lents-reponses.png)
+
+**Description.** The threshold line is 1. Added responses exceed it; control responses remain below.
+Higher neighbouring samples appear in the first three photographs.
+This neighbour is a calculated value, without an assigned astrophysical identity. These ratios are not calibrated magnitudes.
+
+![Calculated comparison of synthetic photographs 1 and 4, with known circle and retained centre marked by a cross](../images/exemple-trace-lents-photos.png)
+
+**Description.** The first row shows photograph 1, the second photograph 4.
+In both, the circle indicates the known position after rerunning. The cross appears only when the centre is retained.
+Filtered maps complement intensities; drawing these views needs no new detector call.
+Pixels and neighbourhoods change between photographs while rules stay identical.
+
+Traces also retain noise, thresholds, existing shape metrics and positions between cells.
+These observations prove neither a unique physical cause nor source identity.
+The development version becomes `0.13.0-alpha.1`, with `0.13.0a1` for Python.
+Engines and thresholds remain unchanged. No tag or release is created.
+
+### Checks and limits of rerunning
+
+The 18 new synthetic tests pass in 31.10 seconds. The full suite gives **638 passing tests in 375.49 seconds**.
+Tests use development data distinct from both studied backgrounds.
+They check discrepancies, corruption, answer-reading order and drawings without detection calls.
+A first test mixed sixteen raw traces and eight post-rerun pieces of evidence in its count.
+It is corrected to separate these categories, without changing the detector or criteria.
+
+The four commands for both contexts return 0. All 32 reruns reproduce every recorded native position.
+Six absences and ten presences are preserved. Sixteen controls have no nearby maximum in the main circle.
+The 2554 monitored older files and five CC0 media remain intact.
+Guards record no external/network access, FITS/NPY writing, registration, association or injection.
+Sixteen historical application sources and four pinned Photutils sources are unchanged.
+
+Three PNGs are inspected. They come from the first synthetic background; descriptions do not rely only on colours.
+The filtered map is limited to 0 to 3 times the threshold for display; full values remain preserved.
+Thumbnail crosses mark only centres near the circle. Traces keep all positions.
+Reproduction from clean commit `c7230a0` confirms four codes 0.
+The 32 raw traces, sixteen post-rerun pieces of evidence, two summaries and two CSV files are identical.
+Six PNGs are identical, including three public figures.
+Six absences and ten presences remain preserved. Older scores and 2554 monitored files stay intact.
+The audit covers 252 public files, notices, links and four commands compared with executed arguments.
+
+[PR no. 8](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/8) publishes the batch's 19 reviewed files.
+After reproduction, only Markdown documents change. No automated GitHub check is configured; tests are local.
+After integration, compare the `main` commit on GitHub, the remote reference and the local copy.
+
+## 34. Compare a three-cell neighbourhood with the reference
+
+Plan `785b9de` is published before coding. A separate new profile reduces the neighbourhood from five to three reduced cells.
+The threshold stays at five times noise. Kernels, effective thresholds and shape ranges are compared and must remain identical.
+Masks, margins, caps, models and trajectory rules are preserved.
+The [illustrated reduced-neighbourhood guide (French)](../VOISINAGE-REDUIT.md) describes nine commands and their errors.
+
+Two new synthetic backgrounds are held out, seeds 2026112601 and 2026112602.
+The irregular recipe and injection generator remain unchanged. Both detectors receive the same pixels.
+A context's twenty-six candidate reports are sealed before opening answers for scoring.
+No known position is supplied to the detector or association.
+
+Held-out backgrounds go from 4/12 to 6/12, then from 3/12 to 8/12 recovered additions.
+The variant recovers all six bright cases in each, without synthetic false candidates, unavailability or loss of any reference recovery.
+Both held-out criteria are satisfied. Faint recovery remains partial: zero, then two out of six.
+
+![Comparison calculated on the first held-out synthetic background: all bright cases recovered with the smaller neighbourhood](../images/exemple-voisinage-bilan.png)
+
+**Description.** In this first background, neither profile recovers faint cases.
+For bright cases, the reference recovers 1/2, 1/2 then 2/2 at the three speeds. The variant recovers 2/2 in every group.
+Controls and unmatched candidates remain at zero. These results concern artificial additions.
+
+![Synthetic photographs 1 and 4, compared with identical pixels and two neighbourhood sizes](../images/exemple-voisinage-comparaison.png)
+
+**Description.** In the first photograph, a nearby cross appears for the variant. In the fourth, both profiles have one.
+The circle marks the known answer after searching. A cross is a measurement, not an object identity.
+Crosses are limited to measurements near the circle to keep the thumbnail readable.
+
+The [synthetic GIF](../images/exemple-voisinage-animation.gif) shows eight photographs at an artificial 600 ms cadence.
+Still images and tables also give the result without animation.
+
+The two older irregular backgrounds give 5/12 versus 6/12, then 6/12 versus 8/12.
+Older references reproduce their reports; no historical result is replaced.
+The two older missed bright paths have eight measurements with the variant, including the six initial absences.
+On both local real backgrounds, results stay 6/12 and 9/12 for both profiles, with six bright recoveries each.
+No extra natural or unmatched candidate is recorded. No new real injection or USB reading is performed.
+
+The compatible version becomes `0.14.0-alpha.1`, with `0.14.0a1` for Python. No tag or release is created.
+Historical engines remain intact. Improvement on these examples does not qualify general scientific sensitivity.
+
+### Comparison checks
+
+The 30 new synthetic tests pass in 24.82 seconds. The full suite gives **668 passing tests in 298.80 seconds**.
+Development data are distinct from the two new held-out backgrounds.
+Tests check the changed parameter, detector signatures, caps and rejection of modified files.
+They also check answers opened after reports, unknown counts and drawings without searches.
+
+A first test assumed that the reference would miss a simple example. It was already visible.
+The test preserves that visibility. A separate example checks the neighbourhood's effect on two nearby peaks.
+Program parameters do not change after held-out trials.
+
+The nine public commands and twelve context commands return 0: 21 commands in total.
+Four historical references reproduce their candidates and scores.
+The 2678 monitored older files and five CC0 media remain intact.
+Guards record no external or analysis network access, real FITS writing or older-derivative modification.
+Only sixteen new synthetic source images, their sixteen copies and new derivatives are created.
+Public figures come from the first held-out background, selected before results.
+
+### Reproduce from preserved code
+
+Reproduction from clean commit `13b8faf` confirms all 21 return codes at zero.
+Sixteen new synthetic source images and their sixteen copies are identical.
+Each new background retains the same 104 derivatives. The 156 candidate reports and six CSV files are identical.
+Six summaries give the same measurements and decisions. All 24 media are identical, including four public files.
+Both held-out criteria remain satisfied. Real results stay unchanged and 2678 older files are preserved.
+
+The 17 historical application sources and four pinned Photutils sources remain identical.
+Public, Python and installed versions agree. The audit checks 261 public files, licences and links.
+Nine documented commands match executed arguments. Three PNGs are inspected; the GIF has eight 600 ms views.
+The coordinator performs review, without independent validation or a child trial.
+After reproduction, only Markdown documents change. New profile sources remain identical.
+
+[PR no. 9](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/9) publishes the batch's 21 reviewed files.
+Tests are local; no automated GitHub check is configured.
+Integration preserves plan and reproduction commits.
+After integration, compare the `main` commit on GitHub, the remote reference and the local copy.
+
+## 35. Examine four Seestar series without changing thresholds
+
+Plan `29665f3` is published before coding. Supplement `4d3f677` publishes the copy command before implementation.
+The [illustrated expanded-trial guide (French)](../ESSAI-SEESTAR-ELARGI.md) describes commands, results and errors.
+A series contains eight frames. A window is a portion of a session chosen before searching.
+
+Two windows start at markers zero and 2400 seconds in each of the local manifest's two sessions.
+The program chooses eight frames near markers spaced 300 seconds apart, without shared frames between windows of one session.
+Rejections remain preserved. No other window is chosen to improve the result.
+
+Four series represent 32 distinct frames. Sixteen local copies are reused, and sixteen extra sources are copied from USB.
+Sources are opened only for reading, at manifest-selected paths. No scanning or writing on the medium.
+Historical/source/copy/source hashes agree, with size and modification date preserved.
+Analysis then uses only local copies. Alignment models are shared by both profiles.
+Neighbourhood stays five for the reference and three for the variant; thresholds, shapes, masks, margins and caps remain intact.
+
+All four alignments and eight searches are available. Each series gives **zero candidates in each profile**.
+This does not prove the absence of moving objects in every archive frame.
+Two sessions of the same field are not evidence across multiple fields or independent nights.
+No known natural moving object serves as a positive control. Real sensitivity and false-alert rate remain unknown.
+
+### Repeat the public exercise
+
+The guide provides three commands to generate, analyse and draw two entirely synthetic sessions.
+An invented point moves at 30 arcseconds per hour. Its expected position is never given to searches.
+All four series give one candidate in each profile. These occurrences do not count distinct objects.
+
+![Synthetic summary of four series: one candidate per row in both profiles](../images/exemple-essai-elargi-bilan.png)
+
+**Description.** Rows S01, S02, S03 and S04 each give 1 and 1.
+Zero would mean a completed search without a proposal; “indisponible” (unavailable) would keep the count unknown.
+
+![Eight entirely synthetic thumbnails showing a circled point moving near a fixed star](../images/exemple-essai-elargi-mobile.png)
+
+**Description.** The upper point moves rightward and upward. The brighter star below stays nearly fixed after alignment.
+Circles mark candidate measurements. Images are calculated, without invented screenshots.
+The [optional synthetic GIF](../images/exemple-essai-elargi-animation.gif) shows eight frames at 600 ms per view.
+Still images and this description also explain the motion without animation.
+
+New real media remain private. Five already authorized CC0 media remain intact.
+The compatible version becomes `0.15.0-alpha.1`, with `0.15.0a1` for Python, without a tag or release.
+Calculation time and input volume are measured in the local report.
+Volume is the size of copies; it does not measure all repeated reading.
+
+### Guide checks
+
+The 17 pilot tests pass in 60.04 seconds. Four extra copy tests pass in 47.00 seconds.
+They use synthetic development sessions distinct from the public exercise's two seeds.
+They check selection without sources, rejections, duplicates, read-only copying, unknown counts and drawings without searching.
+A first test changes a hash without changing its frame identifier. Rejection is correct; the test is corrected.
+
+A source change during verification also causes an integrity stop.
+The retry uses frozen sources. The private plan is linked to current code, with exactly the same selected frames.
+A helper initially keeps the old link and refuses the real search. Its incomplete folder is preserved.
+These retries change no threshold or selection rule after observations.
+
+The guide's seven commands finish with code zero. Four synthetic series each propose one candidate in each profile.
+Four real series each give zero candidates in each profile, with searches available.
+Guards preserve 461 older files and five CC0 media. No USB or network access occurs during analyses.
+The only FITS creations are synthetic images and identical copies in new local folders.
+The audit checks 271 public files, notices and links, plus seven commands.
+The 102 checked older Python files remain identical, except version metadata; four Photutils sources remain pinned.
+
+The final full suite gives **689 passing tests in 367.19 seconds**.
+Reproduction from clean commit `86410ab` confirms seven return codes at zero.
+The 32 synthetic sources, their 32 copies and 32 new real copies are identical.
+The same selections and models give the same measurements and proposals in eight reports, for sixteen searches.
+Full reports and CSV files may differ in paths and measured durations; their counts are identical.
+All 58 media are identical, including four public files. The 461 monitored older files remain intact.
+No USB reading occurs in this reproduction. Only identical copies and new synthetic images are created.
+After reproduction, only Markdown documents change. Review remains the coordinator's, without independent validation.
+
+[PR no. 10](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/10) publishes the batch's 22 reviewed files.
+Tests are local; no automated GitHub check is configured in the repository.
+Integration preserves both plans published before their code and reproduction evidence.
+After integration, compare the `main` commit on GitHub, the remote reference and the local copy.
+
+## 36. Prepare a positive control with a comet
+
+Plan `3799e33` is published before coding. Supplement `a3b66df` clarifies the distinction between an intact copy and eligible configuration.
+The [illustrated positive-control guide (French)](../CONTROLE-POSITIF-REEL.md) explains terms, commands and rejections.
+A positive control must check recovery of an object actually present and known through an independent reference.
+This batch prepares conditions. It runs no detection, alignment or trajectory search.
+
+The maintainer reports a comet. The local exploratory inventory contains series identified by comet labels.
+These header names are not an independent identification. Groups that are too short stay in the private report.
+Selection fixes eight frames before images and the reference are examined.
+It follows 240–360-second spacing and 1800–2700-second duration, without changing parameters.
+A deterministic search avoids invalid intervals that simple rounding to markers could produce.
+
+Eight selected sources are read in `rb` mode to create local copies.
+Their contents match before/after copying. Sizes and metadata match the older inventory.
+That exploratory inventory had no historical hash for all pixels; the report states this.
+The first check stops after copying: the historical contract refuses the group's configuration.
+Preparation is refined to keep this rejection separate from copy integrity.
+The same copies are then reused, without rereading the medium or changing headers.
+
+The maintainer explicitly authorizes a JPL query limited to the fixed name and eight selected dates.
+No field or terrestrial coordinates, images or other headers are transmitted. Calculation is geocentric, from Earth's centre.
+`DATE-OBS` times are conditionally interpreted as UTC, without time-zone or mid-exposure correction.
+The raw response arrives, but its calendar format is initially rejected by the reader expecting Julian days.
+The reader is corrected for both documented formats. The same response is reread offline, without a new query.
+Original response and rejection are preserved; a new receipt describes this retry.
+
+The reference gives a nominal speed outside the slow profile's 5–120 arcseconds/h domain.
+This reason and configuration rejection remain visible. No threshold or engine is adapted to this series.
+The natural positive control remains unvalidated. Clock, absolute geometry and central reference frame are unqualified.
+Real views and reference details remain private.
+
+![Entirely synthetic preparation: copies and cadence checked, incompatible speed and unvalidated control](../images/exemple-controle-positif-conditions.png)
+
+**Description.** The first three conditions are satisfied. Compatible speed and control validation give “non” (no).
+Clock, astrometry and central reference frame remain unqualified. This proves neither a wrong clock nor an absent object.
+
+![Eight fictional speeds of 250 arcseconds/h, above the profile's preserved domain of 5 to 120](../images/exemple-controle-positif-rates.png)
+
+**Description.** All points are at 250. Two dashed lines bound the current domain.
+A visible object's presence is therefore insufficient to make this preparation eligible.
+The guide also shows eight synthetic views and a case without a reference, whose speed stays unknown.
+
+Five synthetic commands and four local real commands return codes `0,2,0,2,0,0,0,2,0`.
+Code 2 is expected: preparation is complete but the control is not validated.
+The 39 new synthetic tests pass in 5.81 seconds, with a development seed distinct from the public exercise.
+They check cadence selection, paths, modified copies, references, parameter privacy and no searching.
+Guards preserve 163 older files and monitored CC0 media. No medium/network access occurs during evaluation.
+The only new images produced during the guide run are eight entirely synthetic sources and eight copies.
+The compatible version becomes `0.16.0-alpha.1`, package `0.16.0a1`, without a tag or release.
+
+Teaching review makes the invented reference's positions consistent with its stated speed.
+An independent test compares angular displacement with that speed. This correction changes neither the real reference nor parameters.
+Three public images are inspected and match calculated synthetic figures.
+The audit checks 280 public files, notices and links, and nine offline commands.
+The 107 older Python files remain identical, except version metadata; four Photutils sources remain pinned.
+
+### Reproduce preparation without medium or network access
+
+Reproduction from clean commit `f189c22` confirms nine codes `0,2,0,2,0,0,0,2,0`.
+Eight synthetic sources and their eight copies are identical. Eight real copies remain intact and are reused.
+Selections and decisions of all three preparations are identical, as are their three CSV files.
+JSON paths and metadata vary with the folder and commit; no equality of those paths is claimed.
+Nine PNGs are identical, including three public images. The initial raw JPL response stays identical.
+The 163 monitored older files remain intact. No network, medium, detector, alignment or association is called.
+After reproduction, only Markdown documents change. Sources and parameters remain unchanged.
+
+Final overall suite: **728 passing tests in 341.74 seconds**, including 39 new synthetic tests. No natural positive control is validated.
+
+[PR no. 11](https://github.com/steveprudhomme/gnu-astrophotography-recycle/pull/11) publishes the batch's 22 reviewed files.
+Tests are local; no automated GitHub check is configured in the repository.
+Integration preserves both prior plans and reproduction evidence.
+After integration, compare the `main` commit on GitHub, the remote reference and the local copy.
