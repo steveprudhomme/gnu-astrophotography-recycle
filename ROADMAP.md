@@ -6,7 +6,7 @@ Les phases sont ordonnées par dépendances et critères de sortie, sans échéa
 
 **État : actif, reprise du lot 29.** Le mainteneur a demandé de remettre le projet en activité.
 La pause est levée. Les points d'arrêt des bilans précédents restent conservés comme historique.
-La version publique reste `0.16.0-alpha.1` ; le travail local `0.17` est inachevé et non livré.
+R29-C5 livre maintenant `0.17.0-alpha.1` ; les fichiers applicatifs complets sont intégrés après vérification.
 
 Objectif de cette première étape : retrouver un état de travail vérifié avant le prochain essai de fouille.
 Un **commit** enregistre un état du projet. Le publier permet de vérifier cet état sur GitHub.
@@ -39,11 +39,69 @@ Complément à publier avant les corrections, dans cet ordre :
 - [x] **R29-C2 — Mémoire avant chargement.** Capacités déclarées, dimensions, format et budget cumulé vérifiés avant accès aux pixels. Refus et paramètres conservés. Le composant et l'exercice sont publics ; le branchement au pilote est corrigé localement et fourni en patch. Le bilan ci-dessous distingue estimation et pic mémoire réel.
 - [x] **R29-C3 — Galerie importée.** Chemins relatifs corrigés par réutilisation du chemin absolu validé. Toutes les empreintes déclarées sont contrôlées avant sortie ; une copie partagée ne masque plus une contradiction. Médias différés explicitement non vérifiés. Composant public et branchement local testé, fourni en patch jusqu'à C5.
 - [x] **R29-C4 — Couverture des passages courts.** Diagnostic du domaine temporel publié, cas court conservé manqué et borne exacte testée. `search_complete` est borné aux hypothèses configurées. Profils, candidats et scores inchangés ; guide FR/EN et patch local jusqu'à C5.
-- [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
+- [x] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 à R29-C4 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C5**, avant le prochain lot réel.
+R29-C1 à R29-C5 sont réalisées selon leurs bilans. La prochaine étape est **R29-06**, préparer le premier lot réel sur copies locales.
 Les données et résultats antérieurs restent conservés.
+
+### Plan détaillé R29-C5 — intégrer avant le pilote
+
+Plan du 2 décembre 2026. Publier et vérifier ce commit avant le code et les nouveaux tests.
+Objectif : livrer les commandes expérimentales de fouille avec les protections C1 à C4.
+Les copies restent locales. Aucun accès USB, catalogue externe ou traitement réel pour cette intégration.
+
+- [x] **C5-01 — Préserver et isoler.** Sauvegarder les 20 fichiers inachevés et leurs empreintes. Intégrer leurs copies dans une branche issue du `main` vérifié. Conserver les moteurs et résultats historiques.
+- [x] **C5-02 — Terminer les commandes.** Exposer `--source-map` et `--maximum-load-mib`. Refuser les clés JSON répétées de la table de provenance. Valider les références locales avant analyse et conserver leur empreinte. Ancrer les nouvelles commandes dans `local/` du dossier courant, avec le registre explicite des racines privées supplémentaires.
+- [x] **C5-03 — Borner la lecture des galeries.** Avant la sortie et les pixels, contrôler les en-têtes des médias représentés : image FITS ordinaire 2D et budget par pose. Relire le descripteur avant décodage. Les fiches différées ne lisent ni pixels, ni en-têtes, ni empreintes réelles. Conserver les déclarations et refus explicites.
+- [x] **C5-03b — Conserver le caractère fictif.** La revue de l'atelier relève une étiquette fictive seulement ajoutée en mémoire par le raccourci. Avant correction, publier ce complément : conserver la balise `GARSYNTH` des copies dans les métadonnées et distinguer les images toutes déclarées fictives des copies de type non qualifié. Une absence de balise ne prouve pas une observation réelle. Vérifier la galerie après une reprise CLI, sans toucher à la recette ou aux pixels.
+- [x] **C5-04 — Relire et commenter en FR/EN.** Trois attributions distinctes : moteur (`archive_detection.py`), pipeline (`archive_survey.py`, `archive_processing.py`), galerie (`archive_gallery.py`, `archive_privacy.py`, exemple). Le coordinateur traite CLI, identification, contrats et intégration. Expliquer unités, choix, limites et invariants avec des commentaires utiles bilingues. Les agents ne changent ni seuils, ni branche, ni version, et ne committent pas. Comparer la structure du code pour les changements documentaires seuls.
+- [x] **C5-05 — Définir le contrat et enseigner.** Publier `docs/CONTRAT-FOUILLE-ARCHIVES.md` et sa version anglaise. Expliquer commandes, reprise, budgets, états partiels et limites d'identification. Actualiser le guide de fouille, le tutoriel illustré, README, CHANGELOG et VERSIONING. Garder les preuves historiques C1–C4, en précisant que les fichiers complets sont désormais livrés après C5. Le chantier bilingue global reste suivi séparément.
+- [x] **C5-06 — Vérifier sans observations.** Tests fictifs des commandes, refus avant chargement, reprise identique ou incompatible, puis suite adaptée complète. Exécuter la recette synthétique fixée sans retoucher les profils après résultats. Reproduire depuis un commit propre ; vérifier le paquet installé, les licences, liens, versions et absences de données privées nouvelles.
+- [x] **C5-07 — Publier et réconcilier.** Cible SemVer `0.17.0-alpha.1`, équivalent Python `0.17.0a1`, nouvelle surface expérimentale additive. Publier les étapes vérifiées, revoir la PR, intégrer puis contrôler `main` distant et local. Préserver les 20 originaux avant synchronisation. Aucun tag ou release automatique. Revoir R29-06 ensuite.
+
+**Complément de reproduction, publié avant correction.** La vérification des empreintes révèle que l'environnement Python partagé chargeait le projet racine pour le raccourci, malgré le dossier courant propre. Les tests pytest utilisent bien le `src` de leur copie, mais cet atelier ne constitue pas encore une reproduction applicative propre. Ajouter au générateur l'amorçage explicite du `src` de sa copie, comme les exercices autonomes précédents. Relancer l'atelier et les commandes avec import local vérifié ; conserver les premiers résultats et leur limite. Ce changement concerne le lancement, pas la recette ou le détecteur.
+
+**Critère de fin.** Une copie propre reproduit les essais fictifs et les commandes publiées.
+Chaque entrée refusée ou partielle garde une raison. Une recherche terminée reste limitée aux hypothèses configurées.
+Le budget concerne le chargement estimé, pas le pic mémoire total.
+Les positions en pixels ne suffisent pas à identifier un objet céleste ; les références hors ligne ne qualifient pas l'horloge.
+Ce lot n'ajoute aucun candidat réel et ne garantit pas la récupération de tous les mobiles.
+
+### Bilan R29-C5
+
+Plans `7493db3`, `32ea4fd` et `667fff5` publiés et vérifiés avant leurs corrections respectives.
+Les vingt fichiers inachevés sont sauvegardés avec leurs empreintes ; aucun moteur ou résultat historique n'est remplacé.
+Les trois agents relisent et commentent des fichiers distincts. Le coordinateur intègre commandes, contrôles et documentation.
+La comparaison de structure confirme l'absence de changement exécutable dans le moteur, le traitement et la règle de racine commentés seulement.
+Le générateur conserve sa recette ; son seul changement exécutable supplémentaire impose les sources de sa copie.
+
+Douze nouveaux tests échouent avant les corrections des commandes et de la galerie.
+Trois autres reproduisent la perte du caractère fictif, puis réussissent avec la balise conservée.
+La revue relève aussi le JSON `null`, désormais refusé pour une table fournie.
+Une vérification initiale de 1 015 tests passe, puis les contrôles ciblés accompagnent les corrections supplémentaires.
+Depuis le commit propre **`501c965`**, les **1 020 tests** passent en **351,21 s**, avec les dépendances facultatives déjà locales.
+Les quatre avertissements concernent des en-têtes fictifs volontairement incomplets, sans grande allocation.
+
+Le premier atelier dit propre utilisait encore le code racine via l'environnement partagé ; sa portée est corrigée et conservée.
+Un test place volontairement un mauvais paquet sur le chemin de chargement : échec avant correction, réussite après.
+Depuis le commit propre **`a11b0fa`**, les **15 tests de commande** passent en **2,21 s** ; ils recouvrent des tests précédents.
+L'atelier relancé en mode isolé vérifie les empreintes de toutes les sources réellement importées.
+Ses deux jeux de vingt poses donnent **378** et **279** propositions, avec trois médias sélectionnés par jeu.
+Les empreintes des FITS fictifs, positions natives proposées, vitesses, scores examinés et bilans reproduisent les premiers résultats.
+Les identifiants peuvent différer entre dossiers car ils conservent la provenance ; la comparaison emploie l'ordre des poses.
+La reprise CLI utilise les sources de la copie propre, rend le code `0` et conserve l'étiquette fictive dans la nouvelle galerie.
+
+Le paquet construit depuis le commit propre est installé dans un dossier privé isolé.
+Sur une entrée fictive hors domaine, recherche et reprise rendent `2` avec la raison conservée ; galerie textuelle rend `0`.
+Le réseau est interdit pendant ce contrôle. L'aide et la version `0.17.0a1` correspondent au paquet installé.
+Les liens locaux, commandes FR/EN, avis GPL, schéma et trois valeurs de version sont vérifiés.
+Le contrat et l'atelier existent intégralement dans les deux langues ; le tutoriel ajoute une étape illustrée et son accompagnement anglais.
+La traduction globale et la revue des anciens modules restent ouvertes dans BI et RC-BI.
+
+La livraison additive est **`0.17.0-alpha.1`**. Aucun tag ou release automatique.
+Les tests restent fictifs ; aucun nouveau candidat réel, qualification d'horloge ou taux de récupération réel n'est annoncé.
+Prochaine étape : R29-06, sélection et budget d'un pilote depuis les manifestes locaux, avant un nouvel essai réel.
 
 ### Plan détaillé R29-C1 — provenance des copies
 

@@ -2,7 +2,7 @@
 
 **Donner une seconde vie scientifique aux archives du Seestar S50.**
 
-**Version de développement : [0.16.0-alpha.1](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.16.0a1`. Cette mise à jour ne crée pas de release.
+**Version de développement : [0.17.0-alpha.1](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.17.0a1`. Cette mise à jour ne crée pas de release.
 
 Les nouvelles pages et les sections révisées suivent le [guide de rédaction accessible](docs/REDACTION-ACCESSIBLE.md). Il réunit les références demandées par le mainteneur et les vérifications à faire. Une conformité complète et une compréhension dès 10 ans restent à vérifier avec les lecteurs.
 
@@ -14,7 +14,7 @@ Les [cinq médias initiaux](docs/images/reels/LICENCE.md), les [seize FITS des s
 L’autorisation supplémentaire du 18 novembre 2026 rend publics les dates et le site inscrits dans ces seize poses.
 Les autres archives restent privées. Le code conserve GPL-3.0-or-later.
 
-**Statut : développement expérimental, 0.16.0-alpha.1.** L'application contient l'inventaire, les contrôles stellaires, la préparation temporelle et trois profils de recherche de mobiles. Des diagnostics séparés suivent les mesures et les décisions du détecteur. Les 728 tests logiciels passent. L'horloge, les performances scientifiques sur mobiles réels, la photométrie et la distribution portable restent à qualifier ou développer.
+**Statut : développement expérimental, 0.17.0-alpha.1.** L'application contient l'inventaire, les contrôles stellaires, la préparation temporelle et la fouille locale par fenêtres. Les contrôles de provenance, chargement, galerie et couverture temporelle C1–C4 sont intégrés. L'horloge, les performances scientifiques sur mobiles réels, la photométrie et la distribution portable restent à qualifier ou développer.
 
 **Tu débutes ?** Suis [Construire l’application, pas à pas](docs/DEMARRER-DE-ZERO.md), un parcours illustré pour apprendre dès 10 ans : installer, récupérer tout le code, reconstruire l’application et reproduire chaque module sur de fausses images. Les commandes, résultats attendus et solutions aux erreurs y sont expliqués.
 
@@ -23,9 +23,12 @@ Le [tutoriel illustré depuis zéro](docs/REPRODUIRE-SATELLITES.md) permet de re
 Le [manuscrit scientifique LaTeX/PDF](docs/article-satellites/README.md) contient photos, graphiques, résumés français et anglais, et références UQAM-APA.
 Aucune identité ou horloge n’est confirmée. La [revue et son exemple fictif](docs/REVUE-TRACES-CIBLEE.md) restent disponibles.
 **Projet remis en activité le 28 novembre 2026, à la demande du mainteneur.**
-La reprise commence par la revue du lot de fouille `0.17` resté inachevé.
+La reprise a commencé par la revue du lot de fouille `0.17` resté inachevé.
 Le [plan de reprise](ROADMAP.md#reprise-du-28-novembre-2026) décrit les vérifications avant le prochain essai local.
-La version publique reste `0.16.0-alpha.1`. La recette séparée dans `examples` ne livre pas le moteur général en préparation.
+R29-C5 intègre les commandes expérimentales `archive-survey` et `archive-gallery`.
+Le contrat est disponible en [français](docs/CONTRAT-FOUILLE-ARCHIVES.md) et en [anglais](docs/en/CONTRAT-FOUILLE-ARCHIVES.md).
+Le [guide illustré](docs/FOUILLE-ARCHIVES.md) fournit un atelier fictif, les commandes, les refus et les limites.
+Le pilote réel reste une étape distincte ; aucun nouveau candidat réel n'est publié ici.
 
 Le [guide illustré de provenance des copies](docs/PROVENANCE-COPIES.md) accompagne le correctif préparatoire R29-C1.
 Il explique pourquoi un même nom de fichier n'autorise pas une copie d'une autre archive, avec un exemple fictif exécutable.

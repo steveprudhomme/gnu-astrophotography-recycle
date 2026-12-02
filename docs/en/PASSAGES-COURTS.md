@@ -2,6 +2,9 @@
 
 [Version française](../PASSAGES-COURTS.md)
 
+**C5 update.** The diagnostic is now integrated into the [complete pilot](CONTRAT-FOUILLE-ARCHIVES.md).
+References to the patch and preparatory version below preserve the C4 history.
+
 This R29-C4 guide explains a retained limitation of the experimental profile. It is written for beginners, aiming to be useful from age 10.
 It follows the project's [accessible writing rules](../REDACTION-ACCESSIBLE.md), without claiming a certified reading level, testing with children or complete compliance.
 

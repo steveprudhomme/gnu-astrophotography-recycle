@@ -2268,3 +2268,104 @@ Ces indices désignent les première et troisième poses. L'exemple ne cherche p
 Si le fichier est introuvable, vérifier le dossier courant et la version du dépôt.
 Le guide donne les entrées invalides, les actions utiles et les limites de la reproduction.
 Les commentaires du composant sont FR/EN ; la généralisation bilingue est un chantier suivi distinctement.
+
+## 47. Réunir les protections et essayer la fouille fictive
+
+Cette étape correspond à R29-C5. Les fichiers applicatifs complets réunissent maintenant C1 à C4.
+Les anciens patchs restent les preuves des étapes préparatoires. Il n'est pas nécessaire de les appliquer à cette version.
+La nouvelle version est `0.17.0-alpha.1`, écrite `0.17.0a1` par Python.
+Une préversion permet de vérifier un logiciel encore expérimental.
+
+![Schéma fictif bilingue : copies locales, contrôles avant pixels, recherche avec reprise et galerie ; les refus restent conservés](images/schema-integration-c5.svg)
+
+**Lire sans image.** Les manifestes nomment les copies. Les contrôles vérifient provenance, empreinte, en-têtes et budget.
+La recherche enregistre chaque fenêtre. La galerie conserve les fiches, y compris celles dont les images sont différées.
+Le budget estime le chargement ; il ne mesure pas toute la mémoire utilisée.
+Un candidat reste à examiner. Le schéma n'est ni une observation, ni une capture d'écran.
+
+### Préparer les outils
+
+Terminer d'abord l'[installation](../INSTALL.md). Ouvrir PowerShell dans le dossier du projet.
+Une personne débutante peut demander l'aide d'un adulte pour cette préparation.
+Ces commandes n'accèdent pas aux observations ni à l'USB :
+
+```powershell
+$projectRoot = (Get-Location).Path
+$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+& $python -m gar --version
+& $python -m gar archive-survey --help
+```
+
+**Résultat attendu.** La version est `0.17.0a1`. L'aide présente notamment `--source-map` et `--maximum-load-mib`.
+Si la commande est inconnue, vérifier la version installée et terminer l'installation depuis cette copie du projet.
+Si Python est introuvable, vérifier le dossier courant ; ne pas chercher sur le support des observations.
+
+### Créer et analyser des images inventées
+
+Une **recette** fixe les images fictives avant l'essai. Une **graine** permet de les fabriquer de nouveau.
+Les réponses sont conservées à part : la recherche ne les reçoit pas.
+Choisir un nouveau dossier. Le programme refuse d'écraser une expérience précédente.
+
+```powershell
+$demoRoot = Join-Path $projectRoot 'local\atelier-c5-01'
+& $python .\examples\make_archive_demo.py $demoRoot --run --gallery-limit 3
+$LASTEXITCODE
+```
+
+**Résultat attendu.** `development` et `reserved` contiennent chacun vingt poses fictives, des manifestes, une analyse et une galerie.
+`demonstration-summary.json` conserve les comptes observés. Le script termine avec le code `0` si l'exécution finit.
+Lire aussi l'état des analyses : ce code du script ne garantit pas que chaque pose est exploitable.
+Les refus et résultats négatifs font partie du bilan ; ne pas modifier les seuils pour obtenir un nombre désiré.
+
+```powershell
+$summary = Get-Content -LiteralPath (Join-Path $demoRoot 'demonstration-summary.json') -Raw | ConvertFrom-Json
+$summary.development.summary
+Invoke-Item -LiteralPath (Join-Path $demoRoot 'development\gallery\index.html')
+```
+
+**Petite vérification.** Trouver le nombre de poses analysées et les médias différés.
+Ouvrir une fiche. Comparer ses positions à la planche fixe avant d'ouvrir le GIF.
+Le rythme du GIF sert à lire le mouvement ; il ne représente pas la vitesse céleste réelle.
+
+### Reprendre sans refaire les fenêtres
+
+Une **reprise** réutilise des résultats dont les empreintes correspondent.
+Elle demande les mêmes copies, paramètres et sources Python :
+
+```powershell
+$development = Join-Path $demoRoot 'development'
+& $python -m gar archive-survey (Join-Path $development 'inventory.json') --workset (Join-Path $development 'workset.json') --output (Join-Path $development 'analysis') --resume
+$LASTEXITCODE
+```
+
+**Résultat attendu.** Les fenêtres terminées sont relues et vérifiées ; le code vaut `0` ou `2` selon la couverture conservée.
+Si les paramètres ou le code diffèrent, la reprise est refusée. Garder l'ancien dossier et choisir une nouvelle sortie.
+Ne jamais modifier une empreinte dans `checkpoint.json` pour contourner ce refus.
+Pour comparer un autre profil, choisir une autre sortie et ses options avant l'analyse.
+
+Le [guide complet](FOUILLE-ARCHIVES.md) explique chaque fichier et les médias différés.
+Le contrat existe en [français](CONTRAT-FOUILLE-ARCHIVES.md) et en [anglais](en/CONTRAT-FOUILLE-ARCHIVES.md).
+Les commentaires FR/EN expliquent aussi les unités, contrôles, étapes et limites dans les nouveaux modules.
+Leur comparaison de structure exclut les changements de calcul pour les fichiers relus uniquement à des fins pédagogiques.
+La traduction de tout le dépôt reste un chantier distinct ; aucun essai avec un enfant ou audit complet n'est revendiqué.
+
+### English companion: reproduce the fictional exercise
+
+First complete [installation](../INSTALL.md). Open PowerShell in the project folder.
+The commands above use local fictional images and never access USB devices.
+`--version` should display `0.17.0a1`. Help should list `--source-map` and `--maximum-load-mib`.
+If Python or the command cannot be found, check installation and the current folder.
+
+Run the generator with `--run --gallery-limit 3` in a new `local/atelier-c5-01` folder.
+Each split contains twenty fictional frames, manifests, analysis and a gallery.
+The recipe and random seeds are fixed; the search never receives the separate answer file.
+The script's exit code `0` means execution finished; inspect the survey state separately for partial coverage.
+Read `demonstration-summary.json`. Find analysed-frame and deferred-media counts, then open a review card and its static sheet.
+GIF playback is artificial and does not represent actual celestial speed.
+
+The resume command above reuses verified windows only with identical copies, parameters and Python sources.
+Its code is `0` or `2` according to retained coverage. On rejection, preserve the output and choose a new folder.
+Never edit checkpoint hashes to bypass a refusal. Choose any different profile before a separate run.
+The [English contract](en/CONTRAT-FOUILLE-ARCHIVES.md) defines inputs, budgets, exit codes and scientific limits.
+The bilingual diagram shows local copies, checks before pixels, window search with checkpoints and a gallery retaining refusals.
+Loading estimates are not process-wide memory guarantees. Candidates remain proposals, not confirmed discoveries.
