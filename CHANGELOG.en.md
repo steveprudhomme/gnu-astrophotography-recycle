@@ -1,0 +1,175 @@
+# Changelog
+
+[French source](CHANGELOG.md).
+
+The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md (French)](ROADMAP.md) and commits; no earlier release is invented.
+
+## 0.17.0-alpha.3 — disabled profiles explicitly not requested
+
+BI-02 B, first group: complete English mirrors for working rules, changelog, candidate journal and accessible writing. Reciprocal language links and tutorial chapter 57 added. Mandates, rights, numbers and scientific limits preserved; full roadmap/tutorial translations continue separately. No application or version change.
+
+RC-F2/R29-O1 supplement: isolated diagnostic on eleven synthetic arrays, separate interpolation/derivative contributions and masks. Historical sources, calculations and matches remain intact; no real-data impact assessed. FR/EN guide, diagram and tutorial chapter 56, with UQAM-APA technical references. No astronomical propagator or catalogue used.
+
+RC-BI-02 supplement, batch 2: eight recipes reviewed in copies with FR/EN comments. Twelve source/copy pairs in total, with a hash index and preserved instructions. Originals and application remain intact; no recipe or observation rerun. Guides, synthetic diagram and tutorial chapter 55 updated. A question about orbital sample validity remains a separate diagnostic task, with no established real-data impact.
+
+- Without `--shift-stack` activation, early time or registration refusals preserve `shift_stack: not_requested`. With explicit activation, unavailability and its reason remain preserved.
+- Reporting fix only: calculations, thresholds, other profiles, candidates and models unchanged. Old reports are not rewritten; source/version signatures change.
+- Verification: 14 failures before the fix, then the same 43 tests passing; 28 comparisons preserve the other fields. Full suite: 1 213 tests, four expected synthetic warnings. Clean reproduction at `6e47b4c`: 152 targeted tests, four guide blocks and an offline package installation.
+- FR/EN guide, synthetic diagram and tutorial chapter 54. Public version and Python equivalent are consistent; no automatic tag or release.
+
+## 0.17.0-alpha.2 — checked registry and FR/EN explanations
+
+Experimental R29-D1 supplement: diagnostic of registration gates from preserved reports alone, without pixels or a new fit. Complete FR/EN guide, synthetic diagram and tutorial. Missing evidence and contradictions remain explicit; no engine, threshold, old decision or application version changed.
+
+BI-02 A documentation supplement: six complete English entry pages, reciprocal language links, FR/EN guide and synthetic diagram. Current announcements in INSTALL and GOVERNANCE are corrected; historical states remain preserved. No code or version change. The remaining translations stay open.
+
+- RC-F1: the private registry must contain a JSON object and a list of nonempty paths. Type errors are reported cleanly by the CLI. UTF-8 with or without BOM is accepted. Existing destinations and relative resolution are preserved; no user registry is rewritten.
+- Sixteen targeted tests fail before the fix; 36 registry and command tests pass after the fix. Review of 35 modules: FR/EN explanations, four reading copies for frozen engines and preservation of instructions outside the declared fix/version changes. Frozen originals remain identical.
+- Clean reproduction from `67ad1d1`: **1 079 tests passed**, four expected synthetic refusal warnings. Offline package and FR/EN exercise verified.
+- New prerelease of target `0.17.0`, without a new engine, threshold, tag or release. Version and hashes change: preserve the code of old trials and their reports for identical resumption.
+
+## 0.17.0-alpha.1 — experimental C5 integration, 2 December 2026
+
+BI-01 / RC-BI-01 supplement: static inventory of public materials tracked by Git, three targeted reviews and an FR/EN glossary. Illustrated guide and tutorial; mirror presence and language markers distinguished from verified equivalence. No application source, scientific data, version or old report changed. Future translations and comments remain organized in batches. Reproduction from `e7de058`: 21 synthetic tests, identical inventories and guide commands run with a fresh Python installation. The inventory lists 404 items; it does not certify languages.
+
+T1-P supplement: bounded operational trial on local copies, with private real-data results, integrity checks and monitored resources. Registration refused for temporal profiles: no validated natural recovery. Complete FR/EN reading guide, synthetic exercise and diagram, updated tutorial. No application code, threshold or version changed; full T1 remains open.
+
+R29-06 supplement: experimental preparation recipe on a frozen selection, with exact provenance, preserved refusals and measured resources, without pixel decoding or detection. Complete FR/EN guide, synthetic diagram and tutorial. Version and `gar` commands unchanged; real-data results and details private. Checks: 297 search/preparation tests, then 14 tests and a twenty-copy synthetic exercise from `2b76130`. The sets overlap; no real-data sensitivity is measured.
+
+- Additive commands `archive-survey` and `archive-gallery`: verified local copies, status of every entry, recorded windows and resumption with a signature. Historical engines and thresholds remain intact.
+- C1–C4 protections integrated: exact provenance, refusal before pixels, consistent gallery declarations and temporal coverage diagnostic. Options `--source-map` and `--maximum-load-mib`, rejection of repeated keys and JSON `null` for a supplied table.
+- Galleries limited to ordinary uncompressed 2D FITS images; prior checking of all represented media, then descriptor rechecked before pixels. Estimated budget per frame, excluding panels and overall peak memory; deferred cards without opening copies.
+- Synthetic origin preserved from `GARSYNTH` and after resumption. Without a sufficient declaration, image type remains unqualified. Offline references checked before analysis and hash preserved; pixel coordinates alone remain insufficient for identification.
+- Internal three-agent review and FR/EN comments. Executable structure unchanged for files with comment-only changes. Complete FR/EN contract and workshop, bilingual tutorial and diagram. Overall translation and review of all old modules remain tracked.
+- Initial verification: 1 015 full synthetic tests, then 280 search tests after adding origin tracking. Review adds rejection of `null`, checked by 45 targeted tests. These sets overlap. Clean reproduction: 1 020 tests from `501c965`, then 15 command tests from `a11b0fa` after fixing launch. Isolated workshop, source hashes and resumption checked; see the C5 report.
+- Frozen normal workshop: twenty frames analysed per set, 378 proposals in development and 279 in the held-out set; three media per set. These counts are not discoveries or false-alert rates. No new real-data result, USB access, tag or release.
+
+## R29-C4 — scope of short passages, 2 December 2026
+
+- Standalone temporal diagnostic: frame pairs permitted and excluded by the already frozen seeding threshold, separate from geometric hypotheses. `search_complete` does not mean sensitivity to all moving objects.
+- Preserved short passage missed; exact boundary at 50 s and shifted times checked. Eight comparisons with the preserved engine yield the same candidates, scores, hypotheses and earlier diagnostics; profiles identical.
+- Complete FR/EN guide, bilingual diagram, synthetic example and bilingual teaching comments for the new diagnostic. Cross-cutting translation and code review work added to the plan at the maintainer's request.
+- Public version `0.16.0-alpha.1` preserved; local wiring supplied as a patch, full public reproduction in C5. No new threshold, association, tag, release or real-data result.
+- Checks: 255 local synthetic tests, then 106 public C1 to C4 tests and the isolated example reproduced from `a9223ec`. Internal review and eight comparisons preserving all old candidates and scores.
+
+## R29-C3 — gallery consistency, 2 December 2026
+
+- Internal registry of SHA-256 declarations: structure and contradictions checked for every referenced copy, even with deferred media. Actual content checked only for represented copies.
+- Local wiring: link prepared from the already validated absolute path; second expected hash checked despite the cache. Both defects are refused or corrected before output creation.
+- Synthetic example, illustrated tutorial and two-file patch with hashes. Public version `0.16.0-alpha.1` preserved; complete pilot delivery planned in C5. No tag, release or new real-data analysis.
+- Three failing tests before the fix; 225 local synthetic tests passed, then 82 public C1/C2/C3 tests and the isolated example reproduced from `3157665`. Internal review, without independent scientific validation.
+
+## R29-C2 — check before loading, 28 November 2026
+
+- Standalone internal component for checking capabilities, dimensions, format and cumulative budget. Preventive estimate for decoded inputs and one transient copy, with a 16 MiB reserve and a default 256 MiB budget; no guarantee about process peak memory.
+- Local wiring: capabilities checked before reading, all headers checked before pixels, geometry checked before floating-point conversion. Compressed formats, random groups and types outside the model are refused. Budget and capabilities included in the resumption signature; refusals retain their reasons.
+- Illustrated tutorial for readers aged 10 and over, and synthetic example without an image array. Four-file patch with starting and ending hashes; full public reproduction of the pilot remains C5.
+- Public version preserved at `0.16.0-alpha.1`, without changing an existing public command or contract. No tag, release, historical threshold change or new real-data analysis.
+- Checks: three expected failures before the fix, 204 local synthetic tests passed, then 67 public C1/C2 tests and the isolated example reproduced from `b5a1ba0`. Fifteen other files from unfinished work remain intact. The three truncated-file warnings concern incomplete synthetic headers in negative tests.
+
+## R29-C1 — copy provenance, 28 November 2026
+
+- Standalone internal rule: exact identifier or explicit table for old relative paths. No path-suffix fallback, even with identical bytes.
+- Local integration into the unfinished pilot: traceable decision per entry, refusal of a structured path replacing its root, table included in the resumption signature and hash checks preserved.
+- Component, tests, synthetic example and illustrated tutorial published. Patch and hashes provided to examine the two local files; full public reproduction of this wiring reserved for C5.
+- Public version preserved at `0.16.0-alpha.1`; no existing public command or contract changed, no tag or release. No historical threshold, engine or real FITS changed.
+- Checks: three expected failures before the fix, 146 local synthetic tests passed after the fix, then 26 public tests and the isolated example reproduced from `f2660a8`. Seventeen other files from the unfinished batch remain intact; the review is not independent scientific validation.
+
+## Project resumption — 28 November 2026
+
+- Pause lifted at the maintainer's request. Batch 29 resumes with review of unfinished local components, using the three assignments already planned.
+- Recovery plan published before fixes: file preservation, engine/pipeline/gallery review, synthetic tests and criteria before the next real-data batch.
+- Status and illustrated tutorial updated. Public version preserved at `0.16.0-alpha.1`; no tag, release or additional scientific result announced.
+- Internal three-agent review and 106 targeted synthetic tests passed on unfinished local work. Priorities recorded before fixes: copy provenance, budget before loading, gallery robustness and temporal coverage of the frozen profile.
+- The stopping points below remain the history of work on 18 November, not the project's current status.
+
+## Targeted study — stop before the large search
+
+Reproducible publication of 18 November 2026: journal of three plausible associations, sixteen authorized intact FITS with their headers, and nine described figures.
+Separate recipe, tutorial from scratch, illustrated LaTeX/PDF manuscript, French summary, English abstract and UQAM-APA references.
+The search recovers historical hypotheses; it confirms no identity or clock.
+The application surface remains `0.16.0-alpha.1`: no engine, threshold, `gar` contract, tag or release changes.
+New scientific tools concern only the recipe in `examples`, outside the stable API according to VERSIONING.md.
+
+Recipe documentation correction: the stellar CSV hash is aligned with the LF bytes published by Git.
+Reproduction from an entirely new copy of `d0653a4`, with direct checking of Git bytes; all results and the nine figures remain identical.
+The insufficient initial evidence is replaced and its explanation preserved. No FITS or engine is changed.
+
+Targeted closure of 18 November 2026: review of two series, private gallery and measurements, geodetic checks and conditional temporal compatibilities.
+The illustrated public guide and `examples/trace_time_intervals.py` use synthetic values; no new real identity is published.
+The large search remains stopped. The ongoing application batch 0.17 remains unfinished and unpublished; this closure creates no tag or release.
+
+## Upcoming — archive tracking planning
+
+- Phase 3 roadmap clarified: 14 tasks and four milestones to examine complete sessions, then the archive.
+- Additional searches planned: moving points, diffuse comets, streaks and, later, faint objects using shift-and-stack.
+- Local gallery, identification, measurement of misses and false alerts, coverage report and batch resumption planned. Conceptual diagram and tutorial updated.
+- Documentation update only: application version preserved at `0.16.0-alpha.1`, without new processing, threshold change, dependency, tag or release.
+
+## Development state — 0.16.0-alpha.1
+
+- Positive-control preparation: deterministic selection of eight frames from the existing exploratory inventory, verified copying or local reuse, minimal authorized JPL reference and offline report. No new threshold or engine.
+- Copy integrity and configuration contract distinguished. Real-data preparation blocked by configuration and a geocentric speed outside the preserved domain. UTC times assumed, absolute astrometry and central reference frame unqualified; no natural positive control validated or new search launched.
+- Raw reference preserved after an initial calendar-format refusal, then reread offline after support for documented formats was added. A single JPL query, limited to the fixed name and eight dates, without field or terrestrial coordinates, an image or any other header.
+- Entirely synthetic exercise at 250 arcseconds/h, plus a separate missing-reference case; three calculated and described PNGs, tutorial for readers aged 10 and over, and writing rules applied. 39 new synthetic tests pass in 5.81 s. Package `0.16.0a1`, without tag/release.
+- Full suite: **728 tests passed in 341.74 s**, including 39 new synthetic tests.
+- Reproduction from clean `f189c22`: same nine expected codes, identical synthetic sources/copies and eight real copies reused, same selections and decisions for three preparations, three identical CSVs and nine identical PNGs. Initial JPL cache unchanged, 163 old files and five CC0 media preserved. Audit of 280 public files, licences, links, nine commands and 107 old Python files outside version changes.
+
+## Earlier development state — 0.15.0-alpha.1
+
+- Pilot of four windows preselected from the local manifest; verified copying, local index, searches and drawings. Profiles 5 and 3 unchanged, common models preserved, no threshold relaxed.
+- First real-data trial: four available searches per profile, on 32 distinct frames from two sessions of the same field; zero candidates in each series. No real-data addition or natural positive control. New real-data reports and media private.
+- Public path through two entirely synthetic sessions: four series with one candidate each in both profiles. Three PNGs and optional GIF, still and text descriptions; tutorial and accessible writing rules applied.
+- Preparation: sixteen local copies reused and sixteen additional files read from USB using the manifest, without browsing the medium. Analysis and reproduction then local. Python SemVer `0.15.0a1`, without tag/release.
+- Verification: 21 new synthetic tests, full suite of 689 tests passed in 367.19 s. Reproduction from clean `86410ab`: seven commands with zero codes, same selections/models and sixteen profile results, 96 identical new source/copy FITS and 58 identical media. Measured durations may vary. The 461 monitored old files and five CC0 media remain intact. Audit of 271 public files, licences, links and commands; 102 old Python files unchanged outside the version number.
+
+## Earlier development state — 0.14.0-alpha.1
+
+- New separate detector: neighbourhood of 3 downsampled cells instead of 5. Same brightness threshold, kernel, shape filters, mask and caps.
+- Comparison of both profiles on the same pixels and models, with answers opened after the 26 candidate reports were sealed. Two new held-out synthetic backgrounds; old synthetic and real-data derivatives reused without change.
+- Guide, illustrated tutorial and criteria for recovery/false proposals. Python version `0.14.0a1`, without tag or release.
+- Two held-out synthetic backgrounds: 4/12 versus 6/12, then 3/12 versus 8/12. All six bright additions recovered in each with the variant, without a false candidate or loss of the reference. Faint additions remain partial.
+- Local real backgrounds: results unchanged at 6/12 and 9/12, without a new natural candidate. Old derivatives reused, without USB or a new injection into real data.
+- Verification: 30 new synthetic tests; 668 tests passed in 298.80 s. The 21 commands return 0 and the 2678 monitored old files remain intact.
+- Teaching guide for readers aged 10 and over, nine commands, three calculated PNGs and optional GIF with still and text equivalents. Coordinator review, without scientific qualification or a full accessibility audit.
+- Reproduction from clean `13b8faf`: same 21 zero codes, 156 identical candidate reports and six identical CSVs, same measurements and decisions in the six reports, 24 identical media. Seventeen historical sources and four pinned Photutils sources remain intact. Audit of 261 public files, licences, links and nine commands.
+
+## Earlier development state — 0.13.0-alpha.1
+
+- Descriptive detector trace for the six initial absences in the two irregular synthetic backgrounds. Later frames and controls provide comparisons.
+- Replay compared with all recorded positions, then matched against the answers. No threshold change, new candidate, addition or registration.
+- Figures and tutorial explaining local maximum, threshold and neighbourhood. Python version `0.13.0a1`, without tag or release.
+- For the six absences, no nearby raw maximum and an empty first gate “maximum local” (local maximum), at both radii. The best response in the main circle is about 1.72 to 2.03 times the threshold. A higher neighbouring sample is reported in each case; no identity or single physical cause assigned.
+- The ten later frames have a retained centre. The 32 traces reproduce recorded positions; old scores and candidates are unchanged.
+- Verification: 18 new synthetic tests, 638 tests passed in total. Three public PNGs calculated and described; four commands run. No USB access, FITS/NPY writing or new association.
+- Reproduction from clean `c7230a0`: same 32 traces, sixteen post-replay evidence records, reports, CSVs and six PNGs. Old results, sixteen historical application sources and four pinned Photutils sources preserved.
+
+## Earlier development state — 0.12.0-alpha.1
+
+- New diagnostic of already recorded positions for the three missed bright additions. No new candidate or change to old scores.
+- Orientation check by comparison with known construction, then new synthetic bench with irregular positions. Engines and thresholds remain unchanged.
+- Tutorial and figures describing frame count, duration and ambiguities. Equivalent Python version: `0.12.0a1`. No tag or release created.
+- The three bright misses have insufficient nearby support from the raw measurements onward: five frames over 1200 seconds, five over 1200, six over 1500. This diagnostic does not prove all physical causes or internal decisions.
+- New bench: orientation checked, 5/12 then 6/12 additions recovered, including 5/6 bright additions in each. Both criteria remain missed, without retuning after results. Controls and unmatched cases at zero; no new injection into real data.
+- Verification: 26 new synthetic tests, full suite of 620 tests passed. Engines and old results preserved.
+- Reproduction from clean `b2c7a97`: same thirteen codes, six diagnostics, sixteen new synthetic images, derivatives, scores and figures. Ten historical sources and 1892 old files preserved, without USB access or a new injection into real data.
+
+## Earlier development state — 0.11.0-alpha.1
+
+- Separate experimental profile added for slow moving objects. Eight frames are spread over a declared duration of 30 to 45 minutes. The historical engine and its settings are preserved.
+- New experiment with answers separate from the search: two held-out synthetic backgrounds and two real-data selections from the local manifest. Failures and refused series remain in the report.
+- Results: each synthetic background recovers 5/12 additions, with 5/6 then 4/6 bright cases. The held-out criterion fails. Real backgrounds recover 6/12 then 9/12, including 6/6 bright cases in each. No candidate in controls or unmatched among additions; no known natural object tested.
+- Ambiguity preserved: one frame from the first synthetic background receives an almost reversed alignment on its regular grid. Registration criteria are accepted but do not prove correct orientation. No setting is changed after these trials.
+- Adoption of requested writing references: WCAG 2.2 in French, criterion 3.1.5, Canadian plain language, Québec curricula and Simple French. New pages have simple explanations and images described in text. No complete conformance audit or test with a child is claimed.
+- Equivalent Python version: `0.11.0a1`. No tag or package published.
+- Verification: 77 new synthetic tests; full suite of 594 tests passed. Internal review, images checked and historical hashes preserved. The held-out criterion remains missed despite these software checks.
+
+## Earlier development state — 0.10.0-alpha.1
+
+- Adoption of SemVer 2.0.0, VERSION file and delivery procedure; Python mapping `0.10.0a1` preserved.
+- New representative-motion experiment: two synthetic backgrounds, two eligible real backgrounds, technical control and modelled streak, separate answers and descriptive scores.
+- Negative capability for slow 10/30/60″/h scenarios with current thresholds; real context that is too long preserved as unavailable. No natural object discovery or known natural positive control claimed.
+- Tutorial for readers aged 10 and over, synthetic images and GIFs, authorized read-only source copies followed by local analysis; old data and thresholds preserved.
+- Batch verification: 517 tests passed and reproduction from `61cac96`. This evidence concerns the software experiment and does not qualify scientific capability for slow objects.
+
+No tag or package is published by these unreleased entries.

@@ -93,7 +93,7 @@ No engine-source change is needed to adopt the current public name.
 
 ## Prepare a delivery
 
-1. Choose the number from the public-surface change. Update [CHANGELOG.md (French)](CHANGELOG.md), initially under “Non publié” (“Unpublished”).
+1. Choose the number from the public-surface change. Update [French CHANGELOG](CHANGELOG.md) and [English CHANGELOG](CHANGELOG.en.md), initially under “Non publié” (“Unpublished”).
 2. Align `VERSION`, `pyproject.toml` and `src/gar/__init__.py`. Reinstall the editable package if needed. Check equivalence with `packaging.version.Version` and installed metadata. Update affected documents.
 3. Run appropriate tests, audit public files and review formats, licences and migrations. Record the commit actually checked and its scientific limitations.
 4. When a delivery is explicitly requested and ready, create tag `v` followed by its SemVer version on the verified commit. Publish the corresponding notes. A published tag or release is immutable: each correction takes a new version. No force push or replacement of earlier artefacts.

@@ -1,5 +1,7 @@
 # Écrire une documentation facile à suivre
 
+[English version](en/REDACTION-ACCESSIBLE.md).
+
 **Références scientifiques, précision du 18 novembre 2026.** Utiliser le [style UQAM-APA officiel](https://style-apa.uqam.ca/).
 Vérifier auteurs, dates, titres et liens dans les sources primaires.
 Employer les citations auteur-date, les initiales et l’ordre alphabétique ; écrire « et » et mettre *et al.* en italique.

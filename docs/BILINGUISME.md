@@ -159,7 +159,7 @@ Ce lot ajoute les miroirs complets de README, INSTALL, CONTRIBUTING, GOVERNANCE,
 Le [parcours de choix de langue](LIRE-EN-DEUX-LANGUES.md) relie les six paires et explique le retour au français.
 L’application reste en `0.17.0-alpha.2` / `0.17.0a2`. Les annonces de version courante d’INSTALL et GOVERNANCE sont actualisées dans les deux langues ; les versions historiques restent conservées.
 Les inventaires précédents gardent leur commit et leurs comptes d’origine. Ce sont des instantanés, sans certification de traduction à jour.
-ROADMAP, CHANGELOG, AGENTS, le journal des candidats et les autres guides restent à traduire entièrement.
+Le plan complet, le grand tutoriel et les autres guides continuent par lots distincts. Les quatre miroirs de règles et journaux figurent ci-dessous.
 Les blocs de commandes sont identiques, commentaires français éventuels compris. Leur sens est expliqué en anglais autour du bloc.
 
 ## Huit copies de recettes commentées
@@ -170,3 +170,12 @@ Les explications FR/EN couvrent provenance, unités, contrôles, refus et limite
 Les sources de l’application, recettes et tests restent intactes. L’index vérifie maintenant douze paires, avec les quatre moteurs précédents.
 Cela ne termine pas la revue de tous les exemples ou tests. L’application reste en `0.17.0-alpha.3`.
 Un point possible sur les échantillons orbitaux est consigné séparément dans ROADMAP ; aucune explication ne change les anciens calculs ou résultats.
+
+## Quatre miroirs complets des règles et journaux
+
+Les règles de travail, le journal des changements, le journal des candidats et le guide de rédaction ont maintenant leurs miroirs anglais complets.
+Ils conservent mandats, droits, observations déclarées, incertitudes et résultats historiques. Le miroir AGENTS reste une traduction informative de la source opérationnelle.
+Le [parcours de langue, chapitre 57 du tutoriel](TUTORIEL.md#57-lire-les-règles-et-les-journaux-dans-les-deux-langues) donne les paires et les vérifications proposées.
+Le plan complet et le grand tutoriel restent en cours sur des branches séparées. Ils ne sont pas annoncés complets avant la fin des contrôles.
+Les figures existantes sont préservées ; alternatives et descriptions anglaises accompagnent le texte traduit. L’adaptation des inscriptions graphiques et de l’interface reste distincte.
+Lorsqu’une page en miroir change, vérifier ses deux langues. Les inventaires datés gardent leurs commits et comptes d’origine.
