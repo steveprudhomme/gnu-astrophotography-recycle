@@ -1,5 +1,7 @@
 # Préparer une galerie cohérente
 
+[English version](en/GALERIE-COHERENTE.md).
+
 **Actualisation C5.** La [galerie complète](CONTRAT-FOUILLE-ARCHIVES.md#galerie) intègre cette règle et la prélecture des en-têtes avant pixels.
 Les mentions du branchement local ci-dessous décrivent la publication préparatoire C3.
 

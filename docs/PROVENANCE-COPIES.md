@@ -1,5 +1,7 @@
 # Savoir de quelle observation vient une copie
 
+[English version](en/PROVENANCE-COPIES.md).
+
 **Actualisation C5.** Le [pilote complet](CONTRAT-FOUILLE-ARCHIVES.md) intègre désormais cette règle et l'option `--source-map`.
 Les mentions du branchement local ci-dessous conservent l'état historique de C1 ; aucun ancien patch n'est à appliquer à `0.17`.
 

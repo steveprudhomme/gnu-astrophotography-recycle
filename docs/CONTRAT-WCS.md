@@ -1,5 +1,7 @@
 # Diagnostic WCS 1.0 — paramètres observés, pas de certification
 
+[English version](en/CONTRAT-WCS.md).
+
 `gar wcs` consomme un manifeste d’inventaire 1.0 local. Il ne rouvre pas les FITS et ne lit aucun pixel. Les sorties doivent rester dans un nouveau dossier local, hors des archives et du support externe. L’empreinte SHA-256 du manifeste, son run source, la version et le commit du programme sont conservés.
 
 ## Portée de la collecte

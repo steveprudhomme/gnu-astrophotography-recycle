@@ -3012,3 +3012,43 @@ Les douze autres poses, les archives privées, l’USB et les services astronomi
 Ce parcours ne qualifie ni l’horloge, ni l’astrométrie, ni la photométrie.
 
 **Vérification du chapitre 60.** Au commit propre `a8f3569`, les 80 tests fictifs ciblés passent en 4,31 s. Les quatre blocs publiés sont exécutés ; les rapports numériques et CSV concordent avec le premier essai, sans publier leurs valeurs. Les 179 fichiers Python antérieurs, la figure et les sources choisies sont préservés. Dépendances préparées réutilisées ; aucune installation vierge, précision instrumentale ou identité qualifiée.
+
+## 61. Comprendre les règles et lire un atelier fictif
+
+**Ce que vous allez apprendre.** Trouver une règle de données, choisir sa langue, puis lire le programme qui fabrique son exemple.
+Un **contrat** décrit ce qu’un outil accepte, produit et refuse. Ce mot ne désigne pas ici un contrat à signer.
+Une **pose** est une image prise pendant une exposition. Une **donnée fictive** est inventée pour un exercice.
+
+![Schéma bilingue : conserver le programme original, lire sa copie expliquée, puis comparer ses instructions sans l’exécuter](images/schema-recettes-commentees.svg)
+
+**Lire sans image.** Le premier cadre représente le code conservé. Le deuxième donne ses explications dans les deux langues.
+Le dernier cadre représente un contrôle de fidélité. Le dessin est un schéma, sans photo ni capture d’écran.
+
+1. Ouvrir le [choix des guides](LIRE-EN-DEUX-LANGUES.md#6-lire-les-règles-des-données).
+2. Choisir « Inventaire » et lire les produits attendus. Un inventaire est une liste de fichiers et de leurs informations.
+3. Ouvrir le miroir anglais. Retrouver `time_validated` : une liste de dates ne qualifie pas l’horloge.
+4. Ouvrir le [tableau de code expliqué](code-bilingue/README.md) et choisir `make_demo.py`.
+5. Lire l’explication de `make_demo`, puis repérer `shutil.copyfile`. Cette instruction fabrique un doublon exact pour l’exercice.
+6. Lire `make_workset_demo.py` comme du texte : sa sélection référence trois images fictives. Ne pas lancer la copie expliquée.
+
+**Résultat attendu de cette lecture.** Vous distinguez le contrat de l’outil, l’exemple inventé et une observation réelle.
+Les huit ateliers expliqués couvrent inventaire, séances, copies de travail, WCS, astrométrie, recalage, comparaison aux références et dates.
+Le **WCS** relie des pixels à des coordonnées célestes. L’**astrométrie** mesure des positions dans le ciel.
+Le **recalage** cherche comment superposer des images. Une image fabriquée pour apprendre ne prouve pas une précision sur le ciel.
+
+Depuis le dossier principal après préparation des outils, le contrôle suivant lit les fichiers Python sans importer les copies :
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Résultat attendu.** Les 28 paires passent. Une **empreinte** est un code calculé à partir des octets d’un fichier.
+L’**AST** représente les instructions reconnues par Python. Le contrôle ignore les docstrings explicatives pour comparer ces instructions.
+Il vérifie leur fidélité écrite ; il ne prouve ni résultat scientifique ni possibilité d’exécuter une copie de lecture.
+Si le contrôle échoue, garder le message et vérifier le commit utilisé. Ne pas changer les empreintes pour cacher un écart.
+
+**Petite vérification.** Dans l’atelier de dates, `TIMESYS='UTC'` est-il une mesure de précision de l’horloge ? Réponse : non, c’est une déclaration fictive.
+La qualification demande une preuve indépendante ; les [règles de temps](CONTRAT-PREUVES-TEMPS.md) détaillent cette distinction.
+Les anciens ateliers ne sont pas rejoués pour cette traduction. Les archives, l’USB et les catalogues externes ne sont pas consultés.
+L’objectif dès 10 ans guide les explications ; aucun essai de compréhension avec un enfant n’est annoncé.

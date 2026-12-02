@@ -3016,3 +3016,43 @@ The other twelve frames, private archives, USB and astronomical services stay ou
 This pathway qualifies neither the clock, astrometry nor photometry.
 
 **Chapter 60 verification.** At clean commit `a8f3569`, all 80 targeted synthetic tests pass in 4.31 s. The four published blocks run; numerical reports and CSV files match the first trial, without publishing their values. All 179 earlier Python files, the figure and selected sources are preserved. Prepared dependencies reused; no fresh installation, instrumental accuracy or identity qualified.
+
+## 61. Understand the rules and read a synthetic workshop
+
+**What you will learn.** Find a data rule, choose its language, then read the program that builds its example.
+A **contract** describes what a tool accepts, produces and refuses. Here this word does not mean a document to sign.
+A **frame** is an image taken during an exposure. **Synthetic data** are invented for an exercise.
+
+![Bilingual diagram: preserve the original program, read its explained copy, then compare instructions without running it](../images/schema-recettes-commentees.svg)
+
+**Read without the image.** The first box represents preserved code. The second gives explanations in both languages.
+The last box represents a fidelity check. This is an explanatory diagram, without a photograph or screenshot.
+
+1. Open the [guide selection](LIRE-EN-DEUX-LANGUES.md#6-read-the-data-rules).
+2. Choose “Inventory” and read the expected products. An inventory is a list of files and their information.
+3. Open the English mirror. Find `time_validated`: a list of dates does not qualify the clock.
+4. Open the [explained-code table](code-bilingue/README.md) and choose `make_demo.py`.
+5. Read the explanation of `make_demo`, then find `shutil.copyfile`. This instruction makes an exact duplicate for the exercise.
+6. Read `make_workset_demo.py` as text: its selection refers to three synthetic images. Do not run the explained copy.
+
+**Expected reading result.** You distinguish a tool contract, an invented example and a real observation.
+The eight explained workshops cover inventory, sessions, work copies, WCS, astrometry, registration, reference comparison and dates.
+**WCS** relates pixels to celestial coordinates. **Astrometry** measures positions in the sky.
+**Registration** finds how to align images. An image built for learning does not prove accuracy on the sky.
+
+From the main folder after preparing the tools, this check reads Python files without importing the copies:
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Expected result.** All 28 pairs pass. A **hash** is a code computed from a file’s bytes.
+The **AST** represents instructions parsed by Python. The check ignores explanatory docstrings when comparing those instructions.
+It checks their written fidelity; it proves neither scientific results nor that a reading copy can be run.
+If a check fails, keep the message and check the commit used. Do not change hashes to conceal a difference.
+
+**Short check.** In the timing workshop, is `TIMESYS='UTC'` a measurement of clock accuracy? Answer: no, it is a synthetic declaration.
+Qualification requires independent evidence; the [time rules](CONTRAT-PREUVES-TEMPS.md) explain this distinction.
+Earlier workshops are not rerun for this translation. Archives, USB and external catalogues are not consulted.
+The age 10 goal guides these explanations; no comprehension trial with a child is claimed.

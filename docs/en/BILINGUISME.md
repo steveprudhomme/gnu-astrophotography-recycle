@@ -213,3 +213,12 @@ The [guide to four public measurements](CONTROLE-MESURES-PUBLIEES.md) and its mi
 The new program and tests have FR/EN comments. Tests use exclusively synthetic files.
 Chapter 60 reuses an authorised historical figure with French and English descriptions. No new real media is published.
 Other guides and the interface still need translation under ROADMAP’s open tasks.
+
+## Fourteen rule guides and eight explained workshops
+
+Batch D adds fourteen complete mirrors: contracts for inventory, sessions, copies, WCS, astrometry, registration and Gaia comparison; then declared time, evidence, campaign, protocol, provenance, budget and gallery.
+The [guide selection](LIRE-EN-DEUX-LANGUES.md#6-read-the-data-rules) links each pair.
+Commands remain literal. Translation does not turn declarations, refusals and uncertainties into validations.
+Eight additional copies explain the related synthetic workshops; the index reaches 28 pairs.
+[Chapter 61](TUTORIEL.md#61-understand-the-rules-and-read-a-synthetic-workshop) offers illustrated reading without running these copies.
+Originals and the twenty earlier copies stay intact. Other guides, messages, templates and graphic labels remain to be addressed.

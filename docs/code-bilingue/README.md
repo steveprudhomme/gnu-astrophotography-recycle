@@ -2,7 +2,7 @@
 
 [English version](../en/code-bilingue/README.md).
 
-Les quatre premiers fichiers Python sont des **copies de lecture de moteurs gelés**. Seize copies d’exemples les complètent ci-dessous.
+Les quatre premiers fichiers Python sont des **copies de lecture de moteurs gelés**. Vingt-quatre copies d’exemples les complètent ci-dessous.
 Leurs commentaires et docstrings sont bilingues. L'application importe toujours les fichiers originaux dans `src/gar/`.
 Ne pas exécuter, importer ou recopier ces fichiers sur les originaux pour faire l'exercice.
 
@@ -47,7 +47,7 @@ L’application reste en `0.17.0-alpha.3` ; ce lot de lecture ne change aucune m
 
 ## Huit exemples supplémentaires
 
-Ces copies expliquent unités, contrôles, refus et limites. Les vingt paires source/copie sont contrôlées par le même index.
+Ces copies expliquent unités, contrôles, refus et limites. Les vingt-huit paires source/copie sont contrôlées par le même index.
 
 | Original conservé | Copie de lecture | Rôle |
 |---|---|---|
@@ -60,6 +60,30 @@ Ces copies expliquent unités, contrôles, refus et limites. Les vingt paires so
 | [check_short_passage_coverage.py](../../examples/check_short_passage_coverage.py) | [FR/EN](examples/check_short_passage_coverage.py) | Domaine temporel et passages courts |
 | [seestar_survey.py](../../examples/seestar_survey.py) | [FR/EN](examples/seestar_survey.py) | Fenêtres sélectionnées et états conservés |
 
-Les huit nouvelles copies contiennent 24 docstrings bilingues. Une docstring est un texte explicatif attaché à un module ou une fonction Python.
+Les huit copies du lot C contiennent 24 docstrings bilingues. Une docstring est un texte explicatif attaché à un module ou une fonction Python.
 Chaque original reste intact. Ne pas lancer les copies de lecture. Leur contrôle compare les textes sans exécuter les recettes.
 Deux questions historiques sur le bruit local et la réussite de l’optimisation figurent dans ROADMAP sous RC-F3. Leur impact réel est inconnu ; aucune correction appliquée ici.
+
+## Huit ateliers fictifs à lire
+
+Ces huit copies du lot D expliquent les générateurs des premiers exercices. Un générateur construit des données inventées.
+Les originaux restent ceux du commit `ac1ee001dd4eb62f7711829313cf3c41873b2032`.
+
+| Original conservé | Copie de lecture | Rôle |
+|---|---|---|
+| [make_demo.py](../../examples/make_demo.py) | [FR/EN](examples/make_demo.py) | Formes FITS, doublon et HDU |
+| [make_sessions_demo.py](../../examples/make_sessions_demo.py) | [FR/EN](examples/make_sessions_demo.py) | Dates et configurations pour les séances |
+| [make_workset_demo.py](../../examples/make_workset_demo.py) | [FR/EN](examples/make_workset_demo.py) | Sélection explicite et empreintes de trois fichiers |
+| [make_wcs_demo.py](../../examples/make_wcs_demo.py) | [FR/EN](examples/make_wcs_demo.py) | Déclarations WCS complètes ou incomplètes |
+| [make_astrometry_demo.py](../../examples/make_astrometry_demo.py) | [FR/EN](examples/make_astrometry_demo.py) | Catalogue fictif et biais nominal de 0,5 seconde d’arc |
+| [make_registration_demo.py](../../examples/make_registration_demo.py) | [FR/EN](examples/make_registration_demo.py) | Positions, rotations et copies fictives |
+| [make_gaia_frames_demo.py](../../examples/make_gaia_frames_demo.py) | [FR/EN](examples/make_gaia_frames_demo.py) | Catalogue de forme Gaia, sans téléchargement |
+| [make_timing_demo.py](../../examples/make_timing_demo.py) | [FR/EN](examples/make_timing_demo.py) | Dates déclarées, contradictions et inconnues |
+
+Commencer par le rôle du module, puis lire les unités, les décisions et les limites.
+Un module est un fichier Python ; une fonction rassemble des instructions sous un nom.
+Les dates et catalogues de ces ateliers sont fictifs. Aucun catalogue Gaia ou FITS personnel n’est nécessaire pour cette lecture.
+Les copies contiennent 16 docstrings bilingues. Les 28 paires de l’index gardent les mêmes instructions après retrait des docstrings.
+Ne pas importer ou exécuter les copies : ce contrôle lit leur texte. Il ne teste pas la compréhension d’un enfant ou une méthode scientifique.
+Si une empreinte diffère, conserver le message et vérifier la version ; ne pas remplacer la référence pour faire passer le contrôle.
+Les autres exemples et tests restent à revoir par lots. Ces huit copies ne rendent pas tout le projet déjà commenté en deux langues.

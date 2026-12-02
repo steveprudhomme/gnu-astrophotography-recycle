@@ -188,7 +188,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 & $python -m pytest tests/test_bilingual_annotations.py -q
 ```
 
-**Résultat attendu.** Vingt paires passent : quatre moteurs et seize exemples. Ce contrôle compare empreintes et instructions après retrait des docstrings pour la comparaison.
+**Résultat attendu.** 28 paires passent : quatre moteurs et 24 exemples. Ce contrôle compare empreintes et instructions après retrait des docstrings pour la comparaison.
 Si une paire échoue, conserver le message et vérifier le commit du dépôt. Ne pas changer les empreintes pour masquer la différence.
 Une empreinte est un code calculé depuis les octets d’un fichier. L’AST est la structure des instructions reconnue par Python, expliquée plus haut.
 L’index donne le commit source de chaque nouvelle recette, distinct du commit initial des quatre moteurs.
@@ -208,3 +208,11 @@ Le [parcours L2](CONTROLE-MESURES-PUBLIEES.md) explique le contrôle des quatre 
 Leurs points sont conservés, y compris hors cadre. Les tests restent fictifs et les nouvelles valeurs réelles restent locales.
 La lecture Astropy, la fabrique L1 et la fonction historique sont contrôlées ; aucun moteur ou seuil n’est modifié.
 Une réussite d’optimisation ne confirme ni objet, identité, horloge ou qualité scientifique.
+
+## Lire les petits ateliers de départ
+
+Huit nouvelles copies FR/EN expliquent comment fabriquer les exemples d’inventaire, séances, copies de travail, WCS, astrométrie, recalage, comparaison Gaia et dates.
+Le [tableau des copies](code-bilingue/README.md) relie leurs originaux. Les commentaires distinguent les nombres inventés, les choix de fabrication et les limites.
+Le [chapitre 61](TUTORIEL.md#61-comprendre-les-règles-et-lire-un-atelier-fictif) guide la lecture de deux ateliers et le contrôle des 28 paires.
+Les copies ne sont ni des modules applicatifs ni des lanceurs. Leur fidélité est contrôlée comme du texte Python, sans exécution.
+Les autres exemples et tests poursuivront leur revue par étapes ; aucune promesse de commentaire intégral ou de validité scientifique n’est faite.

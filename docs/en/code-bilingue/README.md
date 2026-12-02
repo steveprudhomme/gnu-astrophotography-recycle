@@ -2,7 +2,7 @@
 
 [Version française](../../code-bilingue/README.md).
 
-The first four Python files are **reading copies of frozen engines**. Sixteen additional example reading copies are listed below.
+The first four Python files are **reading copies of frozen engines**. Twenty-four additional example reading copies are listed below.
 Their comments and docstrings are bilingual. The application still imports the original `src/gar/` files.
 Do not execute, import or copy these files over the originals for this exercise.
 
@@ -47,7 +47,7 @@ The application remains `0.17.0-alpha.3`; no scientific method or runtime source
 
 ## Eight further examples
 
-These copies explain units, controls, refusals and limits. All twenty source/copy pairs are checked by the same index.
+These copies explain units, controls, refusals and limits. All twenty-eight source/copy pairs are checked by the same index.
 
 | Preserved original | Reading copy | Purpose |
 |---|---|---|
@@ -60,6 +60,30 @@ These copies explain units, controls, refusals and limits. All twenty source/cop
 | [check_short_passage_coverage.py](../../../examples/check_short_passage_coverage.py) | [FR/EN](../../code-bilingue/examples/check_short_passage_coverage.py) | Time domain and short passages |
 | [seestar_survey.py](../../../examples/seestar_survey.py) | [FR/EN](../../code-bilingue/examples/seestar_survey.py) | Selected windows and preserved states |
 
-The eight new copies contain 24 bilingual docstrings. A docstring is explanatory text attached to a Python module or function.
+The eight lot C copies contain 24 bilingual docstrings. A docstring is explanatory text attached to a Python module or function.
 Every original remains intact. Do not run reading copies. Their equality check parses text without executing the recipes.
 Two historical questions about local noise checks and optimizer success are recorded in ROADMAP as RC-F3. Their real-data impact is unknown; no correction is applied here.
+
+## Eight synthetic workshops to read
+
+These eight lot D copies explain generators for the first exercises. A generator builds invented data.
+Originals retain commit `ac1ee001dd4eb62f7711829313cf3c41873b2032` bytes.
+
+| Preserved original | Reading copy | Purpose |
+|---|---|---|
+| [make_demo.py](../../../examples/make_demo.py) | [FR/EN](../../code-bilingue/examples/make_demo.py) | FITS shapes, duplicate and HDU |
+| [make_sessions_demo.py](../../../examples/make_sessions_demo.py) | [FR/EN](../../code-bilingue/examples/make_sessions_demo.py) | Dates and configurations for sessions |
+| [make_workset_demo.py](../../../examples/make_workset_demo.py) | [FR/EN](../../code-bilingue/examples/make_workset_demo.py) | Explicit selection and hashes for three files |
+| [make_wcs_demo.py](../../../examples/make_wcs_demo.py) | [FR/EN](../../code-bilingue/examples/make_wcs_demo.py) | Complete or incomplete WCS declarations |
+| [make_astrometry_demo.py](../../../examples/make_astrometry_demo.py) | [FR/EN](../../code-bilingue/examples/make_astrometry_demo.py) | Synthetic catalogue and nominal 0.5-arcsecond bias |
+| [make_registration_demo.py](../../../examples/make_registration_demo.py) | [FR/EN](../../code-bilingue/examples/make_registration_demo.py) | Synthetic positions, rotations and copies |
+| [make_gaia_frames_demo.py](../../../examples/make_gaia_frames_demo.py) | [FR/EN](../../code-bilingue/examples/make_gaia_frames_demo.py) | Gaia-shaped catalogue without downloads |
+| [make_timing_demo.py](../../../examples/make_timing_demo.py) | [FR/EN](../../code-bilingue/examples/make_timing_demo.py) | Declared dates, conflicts and unknowns |
+
+Start with the module purpose, then read units, decisions and limits.
+A module is a Python file; a function gathers instructions under a name.
+Workshop dates and catalogues are synthetic. No Gaia catalogue or personal FITS is needed for this reading.
+The copies contain 16 bilingual docstrings. All 28 indexed pairs retain the same instructions after removing docstrings.
+Do not import or execute reading copies: this check reads their text. It tests neither a child’s understanding nor a scientific method.
+If a hash differs, keep the message and check the version; do not replace the reference to make the check pass.
+Other examples and tests remain for later review batches. These eight copies do not make the entire project fully commented in both languages.

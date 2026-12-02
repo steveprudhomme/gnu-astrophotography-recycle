@@ -79,3 +79,27 @@ Les données tierces gardent leurs propres droits.
 Les règles de [rédaction accessible](REDACTION-ACCESSIBLE.md) guident ce travail.
 L’objectif dès 10 ans reste un objectif pédagogique, sans certification, conformité WCAG complète ou niveau scolaire vérifié.
 
+
+## 6. Lire les règles des données
+
+Ces quatorze guides ont leur miroir anglais complet. Ils décrivent les mêmes entrées, sorties, refus et limites.
+Une traduction ne relance aucun calcul et ne change pas les critères.
+
+| Besoin | Français | English |
+|---|---|---|
+| Inventaire | [Inventaire](CONTRAT-INVENTAIRE.md) | [Inventory](en/CONTRAT-INVENTAIRE.md) |
+| Séances | [Séances](CONTRAT-SEANCES.md) | [Sessions](en/CONTRAT-SEANCES.md) |
+| Copies de travail | [Copies de travail](CONTRAT-WORKSET.md) | [Work copies](en/CONTRAT-WORKSET.md) |
+| Repère WCS | [Repère WCS](CONTRAT-WCS.md) | [WCS coordinates](en/CONTRAT-WCS.md) |
+| Astrométrie | [Astrométrie](CONTRAT-ASTROMETRIE.md) | [Astrometry](en/CONTRAT-ASTROMETRIE.md) |
+| Recalage | [Recalage](CONTRAT-RECALAGE.md) | [Registration](en/CONTRAT-RECALAGE.md) |
+| Comparaison Gaia des poses | [Comparaison Gaia des poses](CONTRAT-GAIA-POSES.md) | [Frame comparison with Gaia](en/CONTRAT-GAIA-POSES.md) |
+| Horodatages déclarés | [Horodatages déclarés](CONTRAT-HORODATAGES.md) | [Declared timestamps](en/CONTRAT-HORODATAGES.md) |
+| Preuves de temps | [Preuves de temps](CONTRAT-PREUVES-TEMPS.md) | [Time evidence](en/CONTRAT-PREUVES-TEMPS.md) |
+| Fiche de campagne | [Fiche de campagne](CAMPAGNE-TEMPORELLE.md) | [Campaign sheet](en/CAMPAGNE-TEMPORELLE.md) |
+| Protocole de temps | [Protocole de temps](PROTOCOLE-QUALIFICATION-TEMPS.md) | [Time protocol](en/PROTOCOLE-QUALIFICATION-TEMPS.md) |
+| Provenance des copies | [Provenance des copies](PROVENANCE-COPIES.md) | [Copy provenance](en/PROVENANCE-COPIES.md) |
+| Budget de chargement | [Budget de chargement](BUDGET-CHARGEMENT.md) | [Load budget](en/BUDGET-CHARGEMENT.md) |
+| Cohérence de galerie | [Cohérence de galerie](GALERIE-COHERENTE.md) | [Gallery consistency](en/GALERIE-COHERENTE.md) |
+
+Le [chapitre 61](TUTORIEL.md#61-comprendre-les-règles-et-lire-un-atelier-fictif) relie ces règles aux copies de code expliquées, avec un schéma et un exercice de lecture.

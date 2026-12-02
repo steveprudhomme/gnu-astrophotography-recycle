@@ -1,5 +1,7 @@
 # Contrat d’inventaire 1.0
 
+[English version](en/CONTRAT-INVENTAIRE.md).
+
 La commande `gar inventory` lit les fichiers `.fit`, `.fits`, `.fts` et leurs variantes `.gz`/`.fz`, sans distinction de casse. Les liens et jonctions sont ignorés et signalés. Les fichiers non FITS ne font pas partie du manifeste ; les dossiers inaccessibles deviennent des incidents explicites.
 
 ## Fichiers de sortie

@@ -1,5 +1,7 @@
 # Contrat des séances candidates 1.0
 
+[English version](en/CONTRAT-SEANCES.md).
+
 `gar sessions` lit uniquement un manifeste d’inventaire 1.0 déjà enregistré. Il ne parcourt pas les archives, ne rouvre pas les FITS et ne déplace aucun fichier. Dans le flux documenté, les sorties restent dans `local/` sur l’ordinateur : rien n’est créé sur le support externe des observations. Le contrôle de la destination résout les chemins déclarés pour éviter une sortie dans la racine des archives ; il ne remplace pas le choix explicite d’une destination locale hors du support externe.
 
 ## Entrée et provenance

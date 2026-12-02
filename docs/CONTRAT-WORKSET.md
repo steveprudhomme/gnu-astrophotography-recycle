@@ -1,5 +1,7 @@
 # Échantillon de travail local 1.0
 
+[English version](en/CONTRAT-WORKSET.md).
+
 `gar workset` lit une sélection JSON explicite, copie les fichiers en lecture seule puis travaille uniquement sur les copies. Aucun parcours récursif des archives, déplacement, suppression, réparation ou écriture sur le support source n’est effectué.
 
 ## Sélection et destination

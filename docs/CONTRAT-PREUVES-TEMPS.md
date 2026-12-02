@@ -1,5 +1,7 @@
 # Préparation des preuves temporelles — contrat 1.0
 
+[English version](en/CONTRAT-PREUVES-TEMPS.md).
+
 `gar time-evidence` prépare un dossier à partir des en-têtes complets des **copies locales déjà vérifiées**. Cette commande complète `gar timing`, qui utilise le manifeste partiel d’inventaire. Elle ne certifie aucune heure et ne transforme pas des déclarations en mesures d’horloge.
 
 ## Entrée et protections
