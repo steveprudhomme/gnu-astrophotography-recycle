@@ -175,6 +175,22 @@ Les effectifs local/public se recouvrent ; ils ne s'additionnent pas en validati
 Les 17 autres fichiers du travail inachevé restent intacts ; seuls la galerie, ses tests et le guide local changent.
 Le schéma, les liens locaux, les licences et les versions sont contrôlés. Les derniers changements après reproduction concernent seulement les Markdown.
 
+### Plan détaillé R29-C4 — rendre visibles les limites temporelles
+
+Étape autonome du 2 décembre 2026. Plan committé, publié et vérifié avant tests et code.
+Le quota est contrôlé entre les étapes ; arrêt au premier point sûr à 75 % restant ou un peu moins.
+
+- [ ] **C4-01 — Préserver.** Conserver les empreintes et les fichiers de départ `archive_detection.py` et `test_archive_detection.py`. Garder les profils, seuils, modèles et résultats historiques gelés.
+- [ ] **C4-02 — Reproduire la limite.** Exemple fictif aux temps 0, 10, 20, 30, 40, 100 s, point présent aux trois premières poses et absent ensuite. Vérifier zéro hypothèse dans les profils point et diffus ; tester aussi une paire exactement à la limite de 50 s et les temps décalés d'une constante. L'échec de récupération du passage court reste un résultat conservé.
+- [ ] **C4-03 — Ajouter un diagnostic séparé.** Composant standard autonome `archive_time_coverage.py` et tests publics : domaine temporel des paires d'amorçage à partir des temps, des nombres de détections et des paramètres déjà figés. Ne pas relier de nouvelles positions ni modifier la recherche. Compter paires temporellement admissibles/exclues, et distinguer cela des hypothèses géométriques réellement essayées.
+- [ ] **C4-04 — Préciser `search_complete`.** Ajouter ce diagnostic aux seuls nouveaux résultats du moteur local. `search_complete=True` signifie que le domaine configuré a été parcouru, pas que tous les mobiles ou passages ont été couverts. Préserver les positions et scores. Fournir un patch d'intégration et les empreintes des deux fichiers locaux ; reproduction publique complète du moteur en C5.
+- [ ] **C4-05 — Expliquer et vérifier.** Exemple et schéma fictifs, guide dès 10 ans selon les règles de rédaction, tutoriel et Markdown concernés. Vérifier les cas limites et entrées invalides, les anciens tests, l'intégrité des profils, les licences et les liens. Revue interne ; reproduction depuis commit propre du composant public ; commit et publication par PR avant C5.
+
+Le nouveau diagnostic ne mesure pas la sensibilité réelle et ne valide aucun objet naturel.
+Aucun nouveau profil, changement de fenêtrage ou de seuil n'est introduit. Les améliorations éventuelles demanderont leur propre plan et comparaison.
+Version publique `0.16.0-alpha.1` / `0.16.0a1` conservée ; cible locale `0.17` encore non livrée jusqu'à C5.
+Copies locales seulement, aucun USB, catalogue externe, tag ou release.
+
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
 | 0 — Fondation | Identité, GPL, documentation, gouvernance, dépôt public | Base relue, titulaire identifié, première publication publique |
