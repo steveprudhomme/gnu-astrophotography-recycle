@@ -2,7 +2,7 @@
 
 [French source](../TUTORIEL.md).
 
-**Translation scope: all 58 chapters.** Chapters 1–56 were translated from commit `f6053ce`; chapter 57 and current navigation were synchronized after PR #32. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
+**Translation scope: all 59 chapters.** Chapters 1–56 were translated from commit `f6053ce`; chapter 57 and current navigation were synchronized after PR #32. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
 
 **Starting out, even at age 10? First open [Build the application, step by step](DEMARRER-DE-ZERO.md).** That guide is part of this tutorial. It includes images for each main task, explained terms, installation from scratch, commands to copy, expected results and troubleshooting for every available module. This file is the detailed development log. The contracts provide further detail.
 
@@ -2929,3 +2929,44 @@ Other guides, the interface and graphic labels continue as separate tasks.
 The aim from age 10 remains educational; no comprehension test with children is claimed.
 
 **Chapter 58 verification.** From clean commit `090d04b`, all twenty pairs pass in 0.31 s through the exact block above. Prepared dependencies are reused; this check does not qualify a fresh installation. All 157 existing sources remain intact. No old astronomical calculation or reading copy executed.
+
+## 59. Observe a measurement without changing the recipe
+
+**What you will learn.** Distinguish a finite coordinate, a usable signal and calculation status.
+A **finite value** is neither infinite nor `NaN`. Its presence does not prove a measurement is correct.
+An **optimizer** searches for parameters for a numerical criterion. Its status describes how that search ended.
+
+![Bilingual conceptual diagram: an isolated historical function receives four invented arrays; the diagnostic preserves noise, values, statuses and limits](../images/schema-mesure-ligne.svg)
+
+**Read without the image.** Historical instructions remain intact.
+Three cases use actual numerical calculations on synthetic arrays. A fourth imposes only an optimizer response.
+The miniatures are explanatory drawings, with no real photograph or screenshot.
+
+1. Open [the robustness guide](ROBUSTESSE-MESURE-LIGNE.md) and read its new terms.
+2. Find the four fixed cases and their formula before calculation.
+3. Keep warnings and negative results in the notebook.
+4. Compare coordinates, signals and status separately.
+
+In PowerShell, from the project copy with its tools prepared, choose a new output:
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_line_measurement.py --output local/mesure-ligne-tutoriel-01
+$LASTEXITCODE
+```
+
+**Expected result.** Code 0 means all four cases are recorded in `diagnostic.json` and `summary.csv`.
+The guide provides reading commands and possible errors. If the folder exists, keep the trial and choose a new name.
+
+In this synthetic record, all four results have finite endpoints.
+Yet the zero and `NaN` cases contain non-finite signals; historical strict JSON writing refuses them.
+Diagnostic output describes them with `null`, their paths and their type. `null` does not mean zero.
+The controlled case returns finite numbers with `success=False`, but does not call Powell.
+It shows a simulated response, not an actual Powell failure producing those numbers.
+
+**Small check.** Is a finite coordinate enough to declare a measurement valid? Answer: no; also read signals and status.
+The ten non-finite measurement fields differ from the eleven non-finite values in the complete record, which includes `fun`.
+Nominal-case numbers remain synthetic and measure no instrumental accuracy.
+
+These arrays lie outside the manifest of sixteen public FITS files. No defect in those photos or the three associations is established.
+Historical sources and calculations remain preserved; no noise or convergence fix is applied.
+The guide distinguishes consulted SciPy manual **1.18.0** from executed library **1.18.1**, with UQAM-APA references.

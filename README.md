@@ -2,6 +2,8 @@
 
 [English version](README.en.md).
 
+Le [diagnostic de robustesse d’une mesure](docs/ROBUSTESSE-MESURE-LIGNE.md) observe quatre tableaux entièrement fictifs, avec le calcul historique intact. Il distingue coordonnées finies, signaux, statut et écriture JSON ; aucun défaut des observations réelles n’est établi.
+
 Les [missions pour débuter](docs/DEMARRER-DE-ZERO.md) et la [reproduction des passages plausibles](docs/REPRODUIRE-SATELLITES.md) sont maintenant disponibles dans les deux langues. Les [copies de lecture du code](docs/code-bilingue/README.md) ajoutent des explications FR/EN aux originaux conservés.
 
 **Donner une seconde vie scientifique aux archives du Seestar S50.**

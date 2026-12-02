@@ -193,3 +193,11 @@ Si une paire échoue, conserver le message et vérifier le commit du dépôt. Ne
 Une empreinte est un code calculé depuis les octets d’un fichier. L’AST est la structure des instructions reconnue par Python, expliquée plus haut.
 L’index donne le commit source de chaque nouvelle recette, distinct du commit initial des quatre moteurs.
 Cette preuve contrôle la fidélité du code écrit. Elle ne démontre ni justesse scientifique, traduction complète de l’interface ou compréhension du lecteur.
+
+## Observer la robustesse de la mesure historique
+
+Le [diagnostic RC-F3/R29-L1](ROBUSTESSE-MESURE-LIGNE.md) isole seulement `line_fit`, après contrôle des octets et de l’AST.
+Quatre tableaux fictifs restent fixés. Bruit, statut d’optimisation, coordonnées, signaux et sérialisation sont observés séparément.
+Les cas nul et `NaN` ont ici des coordonnées finies, mais des signaux non finis refusés par l’écriture historique stricte.
+Le retour contrôlé fini avec `success=False` ne lance pas Powell ; il ne démontre pas un échec réel de cet optimiseur.
+Les vingt copies précédentes restent intactes. Les nouvelles explications et tests sont aussi FR/EN ; aucune recette historique ou mesure réelle modifiée.

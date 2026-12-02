@@ -6,6 +6,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
+Complément RC-F3/R29-L1 : diagnostic isolé de `line_fit` sur quatre tableaux fixés avant code, avec empreinte/AST, bruit, statut, non-finis et sérialisation conservés. Trois vrais calculs fictifs et une réponse d’optimiseur contrôlée, explicitement distincts. Vingt-quatre tests nouveaux, guide FR/EN, schéma et chapitre 59. Les recettes et la surface `gar` restent intactes. Impact réel non évalué ; version conservée.
+
 Complément BI-02 C : parcours débutant et reproduction satellitaire complets en anglais, avec figures et commandes conservées. Huit copies de code supplémentaires et 24 docstrings FR/EN portent l’index à vingt paires. Les annonces anciennes de version/tests, prérequis, quadrants, pause et filtre d’époque sont clarifiées dans les deux langues. Chapitre 58 illustré, navigation et inventaire daté ajoutés ; aucun calcul historique rejoué ou changement applicatif.
 
 Complément BI-02 B, plan : miroir anglais complet de ROADMAP, avec tâches, mandats, bilans datés et liens de langue réciproques. Les six miroirs prévus par ce lot sont complets ; les autres guides, figures et interfaces restent au programme. Aucune modification applicative.

@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+Le diagnostic RC-F3/R29-L1 est un nouvel exemple expérimental autonome. Il ne change aucune commande `gar` ou garantie de format des contrats publics.
+La version `0.17.0-alpha.3` / `0.17.0a3` est conservée ; son rapport expérimental porte séparément le schéma `1.0`. Aucun tag ou release.
+
 **Préversion `0.17.0-alpha.3`, équivalent Python `0.17.0a3`.**
 R29-D2 corrige l’état affiché du profil collectif désactivé lors des refus précoces. Les calculs et seuils restent inchangés. Les sources et la version changent : choisir une sortie neuve ou conserver le code exact pour les anciennes reprises. Les diagnostics historiques gardent aussi leurs empreintes de sources. Aucun tag ou release créé.
 

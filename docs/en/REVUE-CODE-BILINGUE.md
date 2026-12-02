@@ -193,3 +193,11 @@ If a pair fails, preserve the message and check the repository commit. Do not ch
 A hash is a code computed from file bytes. AST is Python's parsed instruction structure; it is explained earlier in this guide.
 The index records each new recipe's source commit, separate from the first four engines' initial baseline.
 This evidence checks written code fidelity. It does not establish scientific correctness, complete English-interface coverage or reader comprehension.
+
+## Observe historical measurement robustness
+
+The [RC-F3/R29-L1 diagnostic](ROBUSTESSE-MESURE-LIGNE.md) isolates only `line_fit`, after byte and AST checks.
+Four synthetic arrays stay fixed. Noise, optimizer status, coordinates, signals and serialization are observed separately.
+Here the zero and `NaN` cases have finite coordinates but non-finite signals refused by historical strict writing.
+The finite controlled return with `success=False` does not run Powell; it does not demonstrate an actual optimizer failure.
+The twenty earlier copies remain intact. New explanations and tests are also FR/EN; no historical recipe or real measurement changed.

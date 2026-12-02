@@ -200,3 +200,9 @@ Review clarifies historical version and test notices, slow-profile prerequisites
 The satellite guide distinguishes the earlier pause from the resumption; it also explains epoch filtering before or after observation.
 The tutorial reaches 58 translated chapters. Earlier commands are not all rerun with the current version.
 Other guides, the interface, GitHub templates and graphic labels remain on the programme.
+
+## A new diagnostic explained in both languages
+
+The RC-F3 review adds an [isolated-measurement guide](ROBUSTESSE-MESURE-LIGNE.md), its mirror and a bilingual diagram.
+The helper and tests contain FR/EN explanations. Tutorial chapter 59 presents four synthetic cases and their limits.
+The twenty earlier reading copies and their originals remain preserved. This step does not complete the other translations.
