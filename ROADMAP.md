@@ -38,11 +38,11 @@ Complément à publier avant les corrections, dans cet ordre :
 - [x] **R29-C1 — Provenance des copies, priorité initiale.** Règle autonome et branchement local vérifié ; aucun rapprochement par suffixe. Les anciens chemins relatifs demandent une correspondance exacte ou une table explicite. Les tests fictifs refusent la mauvaise copie. La reproduction publique de toute l'intégration reste C5, comme précisé ci-dessous.
 - [x] **R29-C2 — Mémoire avant chargement.** Capacités déclarées, dimensions, format et budget cumulé vérifiés avant accès aux pixels. Refus et paramètres conservés. Le composant et l'exercice sont publics ; le branchement au pilote est corrigé localement et fourni en patch. Le bilan ci-dessous distingue estimation et pic mémoire réel.
 - [x] **R29-C3 — Galerie importée.** Chemins relatifs corrigés par réutilisation du chemin absolu validé. Toutes les empreintes déclarées sont contrôlées avant sortie ; une copie partagée ne masque plus une contradiction. Médias différés explicitement non vérifiés. Composant public et branchement local testé, fourni en patch jusqu'à C5.
-- [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
+- [x] **R29-C4 — Couverture des passages courts.** Diagnostic du domaine temporel publié, cas court conservé manqué et borne exacte testée. `search_complete` est borné aux hypothèses configurées. Profils, candidats et scores inchangés ; guide FR/EN et patch local jusqu'à C5.
 - [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 à R29-C3 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C4**, avant le prochain lot réel.
+R29-C1 à R29-C4 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C5**, avant le prochain lot réel.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
@@ -191,7 +191,7 @@ Aucun nouveau profil, changement de fenêtrage ou de seuil n'est introduit. Les 
 Version publique `0.16.0-alpha.1` / `0.16.0a1` conservée ; cible locale `0.17` encore non livrée jusqu'à C5.
 Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
-## Projet bilingue français–anglais
+## Projet bilingue français et anglais
 
 Demande du mainteneur du 2 décembre 2026 : ajouter le chantier de rendre tout le projet bilingue, y compris tous les Markdown, la documentation et le tutoriel.
 Ce chantier transversal complète la reprise. Son ajout ne déclare pas les traductions déjà réalisées.
@@ -217,6 +217,18 @@ Demande complémentaire du mainteneur du 2 décembre 2026 : réviser le code et 
 
 Application immédiate sur C4 : enrichir les commentaires du nouveau diagnostic autonome et documenter en FR/EN la portée de son insertion locale.
 Cette annotation ne modifie aucune association, position, seuil ou score. La généralisation à tous les fichiers reste le chantier suivi ci-dessus.
+
+### Bilan R29-C4
+
+Plan initial **`7205057`** publié et vérifié avant tests et code ; les nouveaux chantiers bilingues sont planifiés dans **`4f5d68f`** avant les annotations correspondantes.
+Deux tests rouges documentent l'absence du diagnostic dans les profils point et diffus. Le passage court reste manqué après ajout du diagnostic.
+La borne exacte de 50 s reste inclusive, avec ou sans décalage d'origine des temps.
+Huit comparaisons avec le moteur préservé donnent des candidats, scores, nombres d'hypothèses et diagnostics antérieurs identiques ; les profils sont égaux.
+La revue interne ne relève aucun défaut bloquant dans ce périmètre.
+Les **255 tests fictifs locaux passent en 6,81 s**, dont 24 tests du diagnostic autonome.
+Les trois avertissements d'en-têtes tronqués sont ceux des tests négatifs C2, conservés.
+Le guide FR/EN utilise le même exemple, les mêmes nombres et les mêmes limites ; schéma et commentaires du nouveau composant bilingues.
+L'intégration locale est fournie en patch. Reproduction du composant public et publication finale : à consigner après exécution.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|

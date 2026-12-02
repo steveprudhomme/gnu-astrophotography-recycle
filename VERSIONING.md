@@ -19,6 +19,9 @@ La version publique reste `0.16.0-alpha.1` / `0.16.0a1` ; la cible locale `0.17`
 R29-C3 publie de la même manière un registre interne de cohérence et son exemple fictif.
 Son branchement à la galerie inachevée reste local, avec patch ; aucune commande ou contrat public existant ne change.
 
+R29-C4 ajoute un diagnostic interne de couverture temporelle, son exemple et son guide FR/EN.
+Les profils et associations restent figés. Le nouveau champ préparatoire n'est pas encore un contrat public livré de `gar` ; version publique `0.16.0-alpha.1` conservée jusqu'à C5.
+
 Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique est dans [VERSION](VERSION) : **0.16.0-alpha.1**. Elle ajoute la préparation d’un contrôle positif et une référence géocentrique conditionnelle, sans changer les moteurs. Elle ne crée pas de release et ne change pas les anciens résultats scientifiques.
 
 ## Ce que la version décrit

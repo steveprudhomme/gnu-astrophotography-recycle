@@ -2,6 +2,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## R29-C4 — portée des passages courts, 2 décembre 2026
+
+- Diagnostic temporel autonome : paires de poses autorisées et exclues par le seuil d'amorçage déjà figé, distinctes des hypothèses géométriques. `search_complete` ne signifie pas sensibilité à tous les mobiles.
+- Passage court conservé manqué ; borne exacte à 50 s et temps décalés vérifiés. Huit comparaisons avec le moteur préservé donnent les mêmes candidats, scores, hypothèses et diagnostics antérieurs ; profils identiques.
+- Guide complet FR/EN, schéma bilingue, exemple fictif et commentaires pédagogiques bilingues du nouveau diagnostic. Chantiers transversaux de traduction et revue du code ajoutés au plan à la demande du mainteneur.
+- Version publique `0.16.0-alpha.1` conservée ; branchement local fourni comme patch, reproduction publique complète en C5. Aucun nouveau seuil, association, tag, release ou résultat réel.
+
 ## R29-C3 — cohérence de la galerie, 2 décembre 2026
 
 - Registre interne de déclarations SHA-256 : forme et contradictions vérifiées pour toutes les copies référencées, même avec médias différés. Contenu réel vérifié seulement pour les copies représentées.

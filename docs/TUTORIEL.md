@@ -2243,3 +2243,28 @@ Les valeurs attendues sont `accepted`, `refused` et `not_verified`, avec un code
 Si l'exemple est introuvable, vérifier le dossier courant et la version du dépôt.
 Le guide explique les autres erreurs et les actions utiles. Aucun fichier d'observation n'est ouvert par l'exemple.
 Le composant est public ; la reproduction complète de son branchement au pilote local reste C5.
+
+## 46. Voir ce que les passages courts peuvent manquer
+
+Le guide existe en [français](PASSAGES-COURTS.md) et en [anglais](en/PASSAGES-COURTS.md), avec le même exemple et les mêmes limites.
+Une amorce est une paire de positions utilisée pour proposer un mouvement.
+Dans une fenêtre de 100 secondes, le profil figé exige une paire couvrant au moins 50 secondes.
+
+![Schéma fictif bilingue : présence seulement à 0, 10 et 20 secondes, trop courte pour une amorce de 50 secondes](images/schema-passages-courts.svg)
+
+**Lire sans image.** Trois positions sur 20 secondes ne donnent aucune paire assez longue.
+Un résultat `search_complete=True` peut donc accompagner ce manque.
+Le nouveau diagnostic explique le domaine parcouru ; il ne promet pas la recherche de tous les mobiles.
+Le dessin illustre des temps fictifs, sans photographie ou capture reconstituée.
+
+Depuis PowerShell à la racine du dépôt :
+
+```powershell
+python examples/check_short_passage_coverage.py
+```
+
+Le premier cas affiche `[]` pour les paires autorisées ; le second affiche `[[0, 2]]`, avec code `0`.
+Ces indices désignent les première et troisième poses. L'exemple ne cherche pas de positions.
+Si le fichier est introuvable, vérifier le dossier courant et la version du dépôt.
+Le guide donne les entrées invalides, les actions utiles et les limites de la reproduction.
+Les commentaires du composant sont FR/EN ; la généralisation bilingue est un chantier suivi distinctement.
