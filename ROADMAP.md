@@ -423,10 +423,10 @@ Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux miroirs.
 But : rendre accessibles en anglais les documents complets, en conservant toutes leurs commandes, preuves datées et limites.
 La traduction ne rejoue pas les anciennes analyses et ne déclare pas toute l’application ou ses figures déjà bilingues.
 
-- [ ] **BIB-01 — Figer les sources.** Coordinateur : source française et empreintes au commit du plan publié, six paires explicites. Aucun changement des sources Python, paramètres, résultats ou données. Application `0.17.0-alpha.3` conservée ; aucun FITS/USB, catalogue ou requête astronomique.
+- [x] **BIB-01 — Figer les sources.** Coordinateur : source française et empreintes au commit du plan publié, six paires explicites. Aucun changement des sources Python, paramètres, résultats ou données. Application `0.17.0-alpha.3` conservée ; aucun FITS/USB, catalogue ou requête astronomique.
 - [ ] **BIB-02A — Traduire ROADMAP entièrement.** Agent plan, branche `codex/bilingue-roadmap`, dossier local `bilingue-roadmap-worktree` : `ROADMAP.en.md` seulement, depuis la source figée. Toutes sections, tâches, états datés, nombres, identifiants et réserves, sans résumé ou suppression. Liens français signalés si le miroir n’est pas disponible. Progression par sections complètes ; les parties encore incomplètes restent clairement signalées sur leur branche.
 - [ ] **BIB-02B — Traduire le tutoriel entièrement.** Agent parcours, branche `codex/bilingue-tutoriel`, dossier `bilingue-tutoriel-worktree` : `docs/en/TUTORIEL.md` seulement. Tous chapitres et sous-sections, commandes strictement identiques, textes de remplacement et descriptions en anglais. Conserver les médias originaux et les compagnons anglais historiques, sans les présenter comme un nouveau test des anciens exercices. Préserver versions et critères historiques ; expliquer leur portée datée.
-- [ ] **BIB-02C — Traduire quatre pages de règles et journal.** Agent règles, branche `codex/bilingue-parcours`, dossier `bilingue-parcours-worktree` : `AGENTS.en.md`, `CHANGELOG.en.md`, `JOURNAL-CANDIDATS.en.md`, `docs/en/REDACTION-ACCESSIBLE.md`. Texte complet, droits/mandats et bibliographies fidèles. Le miroir AGENTS est informatif ; AGENTS.md et les instructions du mainteneur restent les règles opérationnelles, sans nouvelle autorisation. Les références de rédaction conservent leurs dates de consultation et distinctions 2027–2028.
+- [x] **BIB-02C — Traduire quatre pages de règles et journal.** Agent règles, branche `codex/bilingue-parcours`, dossier `bilingue-parcours-worktree` : `AGENTS.en.md`, `CHANGELOG.en.md`, `JOURNAL-CANDIDATS.en.md`, `docs/en/REDACTION-ACCESSIBLE.md`. Texte complet, droits/mandats et bibliographies fidèles. Le miroir AGENTS est informatif ; AGENTS.md et les instructions du mainteneur restent les règles opérationnelles, sans nouvelle autorisation. Les références de rédaction conservent leurs dates de consultation et distinctions 2027–2028.
 - [ ] **BIB-03 — Préserver les éléments exacts.** Chaque traducteur conserve blocs de code, noms de fichiers, commandes, clés, statuts, unités, nombres et noms propres. Vocabulaire du glossaire, phrases simples, définitions proches, mêmes résultats et incertitudes. Ne pas traduire les chaînes des commandes ou titres bibliographiques officiels. Aucun ancien exercice ou téléchargement exécuté. Aucun commit, changement de branche ou publication par les agents.
 - [ ] **BIB-04 — Vérifier et relier par groupes complets.** Coordinateur : contrôles des sections, tâches, nombres/code, liens/ancres, images et licences ; revue croisée interne. Ajouter les liens de langue réciproques seulement avec le miroir complet, ajuster les liens des pages anglaises et le suivi BILINGUISME. Chapitre 57 du tutoriel FR puis miroir EN, avec schéma de choix de langue existant et descriptions. Les sources figées des longs traducteurs restent disponibles malgré les publications intermédiaires.
 - [ ] **BIB-05 — Publier les avancées vérifiées.** Commits/push des étapes concrètes et PR séparées pour groupes terminés, vérification GitHub/distant/local. Les grands miroirs peuvent être sauvegardés par sections, mais ne sont pas annoncés complets ou intégrés comme tels avant contrôle total. Reproduction statique depuis commit propre ; inventaires datés existants intacts. Nouveau relevé de portée distinct si utile, sans certification d’équivalence. Aucun tag/release.
@@ -434,6 +434,21 @@ La traduction ne rejoue pas les anciennes analyses et ne déclare pas toute l’
 Attribution isolée : les trois agents ne modifient pas les sources françaises ou le travail des autres. Le coordinateur gère les branches, intégrations et compléments de bilan.
 Critère de fin : six miroirs complets fidèles, navigation/langue et portée vérifiées ; commandes/images originales intactes, aucune prétention d’essai enfant ou de conformité complète.
 Le quota est vérifié aux points de reprise ; arrêt au premier point sûr à 75 % disponibles ou moins. Un document inachevé conserve sa progression clairement indiquée ; aucune fausse complétude.
+
+### Bilan BI-02 B, groupe C — quatre miroirs complets
+
+Plan préalable `f6053ce`. Les quatre pages de règles/journaux sont traduites entièrement : AGENTS, CHANGELOG, JOURNAL-CANDIDATS et REDACTION-ACCESSIBLE.
+Les mandats/droits, identifiants, nombres, statuts scientifiques, dates de consultation et distinction des programmes 2027–2028 restent conservés.
+Le miroir AGENTS est informatif ; ses longues phrases sont simplifiées sans changer les conditions.
+La revue croisée clarifie deux cas fictifs distincts du contrôle positif : référence à 250 secondes d’arc/h et cas sans référence. Aucun résultat historique changé.
+Les trois correspondances restent plausibles/non confirmées, S04-01 reste non identifié sans association plausible.
+
+Contrôles statiques : sections et code en ligne présents, nombres équivalents, UTF-8/LF, liens locaux valides, références/figures originales conservées.
+Les 21 blocs des six pages d’entrée restent identiques entre langues. Les 157 sources Python originales sont intactes. Aucun exercice scientifique rejoué, FITS ouvert, accès USB ou requête astronomique.
+Liens de langue réciproques ajoutés, liens de lecture anglais actualisés, suivi BILINGUISME et tutoriel chapitre 57 illustré.
+Les références normatives restent celles de la source datée ; aucune nouvelle certification, vérification normative ou compréhension enfant annoncée.
+Le plan et le tutoriel complets continuent sur leurs branches, avec checkpoints signalés partiels ; ce groupe ne prétend pas terminer tout BI-02.
+Reproduction statique depuis le commit propre `66fdef2` : quatre paires contrôlées, mêmes blocs et valeurs, liens présents et 157 sources Python conservées. Publication par PR après revue interne. Application `0.17.0-alpha.3` conservée, aucun tag/release.
 
 ### Plan RC-F2 / R29-O1 — tracer les échantillons, sans corriger les orbites
 
