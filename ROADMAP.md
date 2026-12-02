@@ -90,6 +90,24 @@ Le quota est vérifié entre étapes ; arrêt au premier point sûr à 75 % rest
 
 ### Bilan R29-06
 
+### Plan T1-P — essai opérationnel du lot local préparé
+
+Plan du 2 décembre 2026. Publier et vérifier avant le nouveau lanceur privé et l'analyse.
+R29-06 passe ses contrôles. Le lot local retenu ne représente pas toutes les poses de son groupe dans l'inventaire historique.
+Cet essai **T1-P** prépare T1 ; il ne suffit pas à terminer le jalon « séance complète connue ».
+Une cible déclarée dans un en-tête ne confirme pas sa récupération par le détecteur.
+
+- [ ] **T1P-01 — Revalider.** Conserver sélection et préparation existantes ; vérifier de nouveau leurs empreintes, les copies et les sources applicatives. Mesurer les ressources avant le départ. Aucun nouveau fichier d'observation, accès USB ou requête astronomique.
+- [ ] **T1P-02 — Figer l'essai.** Nouvelle sortie privée, commande `archive-survey`, profil normal, fenêtre huit, recouvrement courant quatre, budget 256 Mio. Sans recalage faible, recherche collective ou références externes. Conserver chaque état et refus ; ne modifier aucun seuil après résultat. Ne pas reprendre les anciennes grandes analyses.
+- [ ] **T1P-03 — Surveiller.** Lanceur privé du coordinateur sous `local/` ignoré, sans modifier l'application. Mesurer temps, mémoire du processus et espace disponible. Arrêt préventif après dix minutes, mémoire résidente observée au-delà de 4 Gio, moins de 1 Gio physique disponible ou moins de 3 Gio libres sur la destination. Mesures échantillonnées, sans garantie d'une limite système stricte. Garder les points de reprise et le motif d'un arrêt.
+- [ ] **T1P-04 — Lire les résultats.** Examiner la couverture par pose et profil, hypothèses bornées, refus et coûts. Produire une galerie privée avec trois médias au maximum et toutes les fiches. Garder tous les candidats non confirmés ; aucun compte de propositions n'est une récupération naturelle ou un taux de fausses alertes. Les coordonnées en pixels seules restent non identifiables.
+- [ ] **T1P-05 — Relire et expliquer.** Trois agents en lecture seule : moteur pour limites/diagnostics, pipeline pour intégrité/ressources, galerie pour le guide fictif. Le coordinateur garde résultats et images réels privés, publie une explication illustrée FR/EN de la lecture d'un bilan et actualise les MD. Fichiers publics : `docs/LIRE-BILAN-PILOTE.md`, miroir anglais, schéma fictif, TUTORIEL, README, ROADMAP et CHANGELOG. Aucun nouveau code applicatif ou changement SemVer.
+- [ ] **T1P-06 — Bilan et publication.** Vérifier les empreintes après essai et les nouveaux fichiers publiables, puis intégrer par PR. Décider les suites selon les refus et la couverture ; T1, T2 et la grande fouille restent distincts. Le travail bilingue et la revue du code continuent dans leurs tâches dédiées.
+
+**Critère de fin T1-P.** Exécution terminée ou arrêt explicitement motivé, chaque entrée comptée, coûts et limites conservés, galerie si le rapport le permet, intégrité recontrôlée. Aucun succès de détection ou identité présumé. Les ressources et le quota sont revérifiés entre étapes ; arrêt au premier point sûr à 75 % restant ou moins.
+
+### Bilan R29-06
+
 Plans `ede2a48`, `167c180` et `b5ac3fa` publiés avant la recette et les nouveaux tests.
 La sélection privée est figée depuis le rapport local préexistant. Les copies restent à leur place.
 Les contrôles de provenance, empreintes, en-têtes, fenêtres et ressources passent pour le lot retenu.
