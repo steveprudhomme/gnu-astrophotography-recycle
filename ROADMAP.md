@@ -38,11 +38,11 @@ Complément à publier avant les corrections, dans cet ordre :
 - [x] **R29-C1 — Provenance des copies, priorité initiale.** Règle autonome et branchement local vérifié ; aucun rapprochement par suffixe. Les anciens chemins relatifs demandent une correspondance exacte ou une table explicite. Les tests fictifs refusent la mauvaise copie. La reproduction publique de toute l'intégration reste C5, comme précisé ci-dessous.
 - [x] **R29-C2 — Mémoire avant chargement.** Capacités déclarées, dimensions, format et budget cumulé vérifiés avant accès aux pixels. Refus et paramètres conservés. Le composant et l'exercice sont publics ; le branchement au pilote est corrigé localement et fourni en patch. Le bilan ci-dessous distingue estimation et pic mémoire réel.
 - [x] **R29-C3 — Galerie importée.** Chemins relatifs corrigés par réutilisation du chemin absolu validé. Toutes les empreintes déclarées sont contrôlées avant sortie ; une copie partagée ne masque plus une contradiction. Médias différés explicitement non vérifiés. Composant public et branchement local testé, fourni en patch jusqu'à C5.
-- [ ] **R29-C4 — Couverture des passages courts.** Documenter l'amorçage actuel : deux points doivent couvrir au moins la moitié de la fenêtre. Le cas fictif aux temps 0, 10, 20, 30, 40 et 100 s, visible seulement aux trois premières poses, produit zéro hypothèse malgré 2 pixels de déplacement. Ajouter ce cas aux tests et expliciter la portée de `search_complete`. Conserver le profil gelé ; tout nouveau fenêtrage aura un plan et une comparaison distincts.
+- [x] **R29-C4 — Couverture des passages courts.** Diagnostic du domaine temporel publié, cas court conservé manqué et borne exacte testée. `search_complete` est borné aux hypothèses configurées. Profils, candidats et scores inchangés ; guide FR/EN et patch local jusqu'à C5.
 - [ ] **R29-C5 — Intégration avant pilote.** Reprendre les fichiers applicatifs dans une branche fondée sur le `main` actuel, corriger selon C1–C4, tester la CLI et la reprise. Rejouer les vérifications adaptées, puis reproduire depuis une copie propre. Tenir les versions cohérentes au moment de la livraison ; conserver `0.16.0-alpha.1` jusque-là. Revoir ce bilan avant R29-06.
 
 Ces tâches concernent des règles de provenance, de ressources et de restitution. Elles n'autorisent pas un changement des seuils historiques.
-R29-C1 à R29-C3 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C4**, avant le prochain lot réel.
+R29-C1 à R29-C4 sont réalisées selon les bilans ci-dessous. La prochaine étape est **R29-C5**, avant le prochain lot réel.
 Les données et résultats antérieurs restent conservés.
 
 ### Plan détaillé R29-C1 — provenance des copies
@@ -174,6 +174,64 @@ Reproduction depuis le commit propre **`3157665`** : **82 tests publics C1/C2/C3
 Les effectifs local/public se recouvrent ; ils ne s'additionnent pas en validations indépendantes.
 Les 17 autres fichiers du travail inachevé restent intacts ; seuls la galerie, ses tests et le guide local changent.
 Le schéma, les liens locaux, les licences et les versions sont contrôlés. Les derniers changements après reproduction concernent seulement les Markdown.
+
+### Plan détaillé R29-C4 — rendre visibles les limites temporelles
+
+Étape autonome du 2 décembre 2026. Plan committé, publié et vérifié avant tests et code.
+Le quota est contrôlé entre les étapes ; arrêt au premier point sûr à 75 % restant ou un peu moins.
+
+- [x] **C4-01 — Préserver.** Conserver les empreintes et les fichiers de départ `archive_detection.py` et `test_archive_detection.py`. Garder les profils, seuils, modèles et résultats historiques gelés.
+- [x] **C4-02 — Reproduire la limite.** Exemple fictif aux temps 0, 10, 20, 30, 40, 100 s, point présent aux trois premières poses et absent ensuite. Vérifier zéro hypothèse dans les profils point et diffus ; tester aussi une paire exactement à la limite de 50 s et les temps décalés d'une constante. L'échec de récupération du passage court reste un résultat conservé.
+- [x] **C4-03 — Ajouter un diagnostic séparé.** Composant standard autonome `archive_time_coverage.py` et tests publics : domaine temporel des paires d'amorçage à partir des temps, des nombres de détections et des paramètres déjà figés. Ne pas relier de nouvelles positions ni modifier la recherche. Compter paires temporellement admissibles/exclues, et distinguer cela des hypothèses géométriques réellement essayées.
+- [x] **C4-04 — Préciser `search_complete`.** Ajouter ce diagnostic aux seuls nouveaux résultats du moteur local. `search_complete=True` signifie que le domaine configuré a été parcouru, pas que tous les mobiles ou passages ont été couverts. Préserver les positions et scores. Fournir un patch d'intégration et les empreintes des deux fichiers locaux ; reproduction publique complète du moteur en C5.
+- [x] **C4-05 — Expliquer et vérifier.** Exemple et schéma fictifs, guide dès 10 ans selon les règles de rédaction, tutoriel et Markdown concernés. Vérifier les cas limites et entrées invalides, les anciens tests, l'intégrité des profils, les licences et les liens. Revue interne ; reproduction depuis commit propre du composant public ; commit et publication par PR avant C5.
+
+Le nouveau diagnostic ne mesure pas la sensibilité réelle et ne valide aucun objet naturel.
+Aucun nouveau profil, changement de fenêtrage ou de seuil n'est introduit. Les améliorations éventuelles demanderont leur propre plan et comparaison.
+Version publique `0.16.0-alpha.1` / `0.16.0a1` conservée ; cible locale `0.17` encore non livrée jusqu'à C5.
+Copies locales seulement, aucun USB, catalogue externe, tag ou release.
+
+## Projet bilingue français et anglais
+
+Demande du mainteneur du 2 décembre 2026 : ajouter le chantier de rendre tout le projet bilingue, y compris tous les Markdown, la documentation et le tutoriel.
+Ce chantier transversal complète la reprise. Son ajout ne déclare pas les traductions déjà réalisées.
+
+- [ ] **BI-01 — Inventorier et organiser.** Recenser tous les documents, messages, aides, galeries, légendes, textes de remplacement et ressources distribuées. Définir un glossaire FR/EN et une arborescence stable, avec liens réciproques de langue. Conserver les liens français existants ; prévoir `README.en.md` et une documentation anglaise en miroir dans `docs/en/`.
+- [ ] **BI-02 — Traduire les Markdown.** Couvrir README, ROADMAP, installation, contribution, gouvernance, sécurité, versions, journal des changements, contrats et guides. Distinguer les états courants et les historiques datés. Expliquer les textes légaux dans les deux langues tout en conservant leur version officielle de référence.
+- [ ] **BI-03 — Traduire le parcours complet.** Fournir tutoriel et démarrage depuis zéro en FR/EN, avec mêmes étapes, commandes, résultats attendus, erreurs et limites. Appliquer les normes de rédaction du projet et l'objectif pédagogique dès 10 ans dans les deux versions, sans certification ou essai utilisateur inventé.
+- [ ] **BI-04 — Localiser l'application.** Prévoir le choix de langue pour aides, messages d'erreur, rapports lisibles, galeries, boutons et libellés. Conserver identifiants techniques, commandes, mots-clés FITS et clés des formats machine ; documenter leur sens dans les deux langues. Fixer le contrat et la version SemVer avant toute modification publique.
+- [ ] **BI-05 — Adapter les images et publications.** Produire légendes, descriptions et alternatives textuelles FR/EN. Adapter les schémas depuis leurs sources et garder les valeurs identiques. Les captures restent authentiques ; une capture française peut recevoir une description anglaise. Prévoir les articles, résumés, exemples et contenus communautaires, avec résultats et réserves scientifiques équivalents.
+- [ ] **BI-06 — Maintenir la parité.** Relier les versions linguistiques et suivre la dernière synchronisation. Vérifier les liens, les commandes et l'équivalence des nombres, unités, statuts et limites. Prévoir des contrôles de traduction manquante et une revue humaine linguistique lorsque disponible, sans la présenter comme déjà faite.
+
+Le déploiement sera planifié et publié par lots, avec documentation illustrée et vérifications adaptées.
+La préparation des traductions peut suivre C5 ; elle ne doit pas masquer les corrections ou la préparation scientifique encore nécessaires.
+
+## Revue du code et commentaires pédagogiques bilingues
+
+Demande complémentaire du mainteneur du 2 décembre 2026 : réviser le code et le commenter le plus possible en français et en anglais.
+
+- [ ] **RC-BI-01 — Cartographier la revue.** Recenser modules, exemples et tests ; prioriser provenance, accès aux copies, ressources, reprises, détection, identification et galerie. Garder une liste de fichiers relus, commentaires ajoutés, défauts trouvés et vérifications.
+- [ ] **RC-BI-02 — Expliquer les modules et fonctions.** Ajouter des docstrings et commentaires FR/EN détaillés : objectif, entrées/sorties, unités, repères, hypothèses, étapes difficiles, erreurs, invariants et limites scientifiques. Les exemples et les tests expliquent aussi ce qu'ils prouvent et ce qu'ils ne prouvent pas.
+- [ ] **RC-BI-03 — Préserver le comportement.** Séparer annotations et corrections fonctionnelles. Une correction découverte reçoit son plan et ses tests de non-régression avant intégration. Préserver les résultats et les recettes historiques ; identifier tout changement d'empreinte de source et l'effet sur la reprise. Conserver une trace lisible des états gelés.
+- [ ] **RC-BI-04 — Vérifier et publier.** Contrôler l'équivalence des commentaires FR/EN, les noms du glossaire, les avis GPL et les tests adaptés. Publier les avancées par étapes, avec statut clair. Une revue par agent reste interne et ne constitue pas une validation scientifique indépendante.
+
+Application immédiate sur C4 : enrichir les commentaires du nouveau diagnostic autonome et documenter en FR/EN la portée de son insertion locale.
+Cette annotation ne modifie aucune association, position, seuil ou score. La généralisation à tous les fichiers reste le chantier suivi ci-dessus.
+
+### Bilan R29-C4
+
+Plan initial **`7205057`** publié et vérifié avant tests et code ; les nouveaux chantiers bilingues sont planifiés dans **`4f5d68f`** avant les annotations correspondantes.
+Deux tests rouges documentent l'absence du diagnostic dans les profils point et diffus. Le passage court reste manqué après ajout du diagnostic.
+La borne exacte de 50 s reste inclusive, avec ou sans décalage d'origine des temps.
+Huit comparaisons avec le moteur préservé donnent des candidats, scores, nombres d'hypothèses et diagnostics antérieurs identiques ; les profils sont égaux.
+La revue interne ne relève aucun défaut bloquant dans ce périmètre.
+Les **255 tests fictifs locaux passent en 6,81 s**, dont 24 tests du diagnostic autonome.
+Les trois avertissements d'en-têtes tronqués sont ceux des tests négatifs C2, conservés.
+Le guide FR/EN utilise le même exemple, les mêmes nombres et les mêmes limites ; schéma et commentaires du nouveau composant bilingues.
+L'intégration locale est fournie en patch, appliqué à des copies des deux fichiers préservés et contrôlé par empreintes.
+Reproduction depuis le commit propre **`a9223ec`** : **106 tests publics C1 à C4 réussis en 0,33 s**, exemple isolé au code 0.
+Les effectifs publics/locaux se recouvrent. Dix-sept autres fichiers du travail inachevé restent intacts.
+Les liens FR/EN, le schéma, les licences et les versions sont vérifiés. Les derniers changements après reproduction concernent seulement les Markdown.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|

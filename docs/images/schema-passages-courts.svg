@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="390" viewBox="0 0 1080 390" role="img" aria-labelledby="t d">
+<title id="t">Passage court / Short passage</title>
+<desc id="d">FR : Exemple fictif sur cent secondes, détections aux temps zéro, dix et vingt seulement. La paire d'amorçage exige cinquante secondes ; aucune paire n'est permise. EN: Synthetic hundred-second window with detections only at zero, ten and twenty. The seed pair requires fifty seconds; no pair qualifies.</desc>
+<rect width="1080" height="390" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#153044" text-anchor="middle">
+<text x="540" y="38" font-size="25" font-weight="bold">Passage court / Short passage — exemple fictif / synthetic example</text>
+<text x="540" y="78" font-size="21">Présence pendant 20 s / Present for 20 s</text>
+<path d="M90 150H990" stroke="#4b6c80" stroke-width="4"/>
+<g fill="#245776" stroke="#245776"><circle cx="90" cy="150" r="12"/><circle cx="180" cy="150" r="12"/><circle cx="270" cy="150" r="12"/></g>
+<g fill="white" stroke="#4b6c80" stroke-width="3"><circle cx="360" cy="150" r="11"/><circle cx="450" cy="150" r="11"/><circle cx="990" cy="150" r="11"/></g>
+<g font-size="20"><text x="90" y="188">0</text><text x="180" y="188">10</text><text x="270" y="188">20</text><text x="360" y="188">30</text><text x="450" y="188">40</text><text x="990" y="188">100 s</text></g>
+<path d="M90 218V238H540V218" stroke="#916115" stroke-width="3" fill="none"/>
+<text x="315" y="270" font-size="21">Paire minimale / Minimum seed span : 50 s</text>
+<text x="540" y="320" font-size="21">20 &lt; 50 : aucune amorce / no qualifying seed pair</text>
+<text x="540" y="356" font-size="19">Complet dans le domaine configuré ≠ sensible à tous les passages / configured completeness ≠ full sensitivity</text>
+</g></svg>

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "scope": "r29-c4 integration into the unpublished local lot 29",
+  "canonical_encoding": "UTF-8; LF for patch and canonical hashes",
+  "files": [
+    {
+      "path": "src/gar/archive_detection.py",
+      "before_raw_sha256": "47875a009261ad5e18d0f0a2ad24cb18ab6da8a49be2db1a2d69474518630fb3",
+      "after_raw_sha256": "f685f4cd0ab0b0c868e54179fee33cf6b16778314906a8d9e1c36053ca62cd18",
+      "before_lf_sha256": "47875a009261ad5e18d0f0a2ad24cb18ab6da8a49be2db1a2d69474518630fb3",
+      "after_lf_sha256": "f685f4cd0ab0b0c868e54179fee33cf6b16778314906a8d9e1c36053ca62cd18"
+    },
+    {
+      "path": "tests/test_archive_detection.py",
+      "before_raw_sha256": "1bc0cd6ed7da86650efad3c7b9743187955523695109ba6077176af54589f457",
+      "after_raw_sha256": "1b3cd9cdabf66f83f4d377f1b5e57cc780afcdb4f477dc35ee5f765aeeb89730",
+      "before_lf_sha256": "1bc0cd6ed7da86650efad3c7b9743187955523695109ba6077176af54589f457",
+      "after_lf_sha256": "1b3cd9cdabf66f83f4d377f1b5e57cc780afcdb4f477dc35ee5f765aeeb89730"
+    }
+  ],
+  "patch_sha256": "7b2b87e05beeac2be168b915a7053106ff523e14500add172f88441bd587b3b4"
+}

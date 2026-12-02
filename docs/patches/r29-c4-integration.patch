@@ -1,0 +1,68 @@
+--- a/src/gar/archive_detection.py
++++ b/src/gar/archive_detection.py
+@@ -15,6 +15,7 @@
+ from astropy.stats import sigma_clipped_stats
+ from scipy import ndimage
+ from scipy.spatial import cKDTree
++from .archive_time_coverage import temporal_seed_domain
+ 
+ from .nearby_moving import detect_sources as _point_detector
+ 
+@@ -185,6 +186,10 @@
+     All seeded hypotheses in the declared domain are counted. Resource refusal
+     is an explicit error rather than a truncated successful empty catalogue.
+     This is a constant-velocity, three-or-more-pose exploratory profile.
++
++    FR : Associer les catalogues sans réponses connues ou retrait préalable des
++    étoiles fixes. Les paramètres et l'amorçage restent figés. Le diagnostic
++    temporel final décrit les paires permises ; il n'élargit pas la recherche.
+     """
+     p = _profile(profile)
+     times = _times(times, len(detections), p['minimum_frames'])
+@@ -265,9 +270,13 @@
+             continue
+         candidate['candidate_id'] = len(chosen)+1
+         chosen.append(candidate); identities.append(used)
++    # FR : « complet » porte sur les hypothèses configurées, pas tous les mobiles.
++    # EN: "complete" covers configured hypotheses, not every moving object.
+     return chosen, dict(search_complete=True, profile=profile, hypotheses=hypotheses,
+         candidate_count=len(chosen), detections_per_frame=[len(c) for c in cats],
+         span_declared_seconds=float(times[-1]), parameters=deepcopy(p),
++        temporal_seed_domain=temporal_seed_domain(times.tolist(),[len(c) for c in cats],
++            seed_min_span_fraction=p['seed_min_span_fraction'],minimum_frames=p['minimum_frames']),
+         uncertainty='internal_residual_not_absolute_astrometry_or_clock_qualification')
+ 
+ 
+--- a/tests/test_archive_detection.py
++++ b/tests/test_archive_detection.py
+@@ -99,6 +99,30 @@
+     assert search.associate_tracks(cats, times)[0] == []
+     tracks, stats = search.associate_tracks([np.empty((0, 2)) for _ in times], times)
+     assert tracks == [] and stats['hypotheses'] == 0 and stats['search_complete']
++
++
++@pytest.mark.parametrize('profile',['point','diffuse'])
++def test_c4_short_support_remains_missed_and_its_seed_domain_is_explicit(profile):
++    times=[0,10,20,30,40,100]
++    cats=[np.array([[40.+k,40.]]) for k in range(3)]+[np.empty((0,2)) for _ in range(3)]
++    tracks,stats=search.associate_tracks(cats,times,profile)
++    assert tracks==[] and stats['hypotheses']==0 and stats['search_complete']
++    domain=stats['temporal_seed_domain']
++    assert domain['minimum_seed_span_seconds']==50
++    assert domain['admissible_seed_frame_pairs']==[]
++    assert domain['temporally_excluded_pairs']==3
++    assert domain['scope']=='temporal_seed_conditions_only_not_detection_sensitivity'
++
++
++@pytest.mark.parametrize('profile',['point','diffuse'])
++@pytest.mark.parametrize('offset',[0,2000])
++def test_c4_exact_boundary_keeps_existing_recovery(profile,offset):
++    times=[offset+t for t in [0,25,50,60,80,100]]
++    cats=[np.array([[40.+.1*t,40.]]) for t in [0,25,50]]+[np.empty((0,2)) for _ in range(3)]
++    tracks,stats=search.associate_tracks(cats,times,profile)
++    assert len(tracks)==1 and len(tracks[0]['points'])==3
++    assert tracks[0]['velocity_pixels_per_declared_second']==pytest.approx([.1,0])
++    assert stats['temporal_seed_domain']['admissible_seed_frame_pairs']==[[0,2]]
+ 
+ 
+ @pytest.mark.parametrize('speed', [(.00001, 0), (.4, .3)])
