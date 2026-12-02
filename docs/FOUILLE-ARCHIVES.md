@@ -2,7 +2,7 @@
 
 [English version](en/FOUILLE-ARCHIVES.md).
 
-**Atelier introduit en R29-C5 (`0.17.0-alpha.1`), conservé en `0.17.0-alpha.2`.**
+**Atelier introduit en R29-C5 (`0.17.0-alpha.1`), conservé en `0.17.0-alpha.3`.**
 Le [contrat FR](CONTRAT-FOUILLE-ARCHIVES.md) et sa [version EN](en/CONTRAT-FOUILLE-ARCHIVES.md) décrivent les garanties et limites.
 R29-C1 exige désormais une provenance exacte ou une table explicite pour les anciens chemins relatifs.
 Les anciens ateliers qui ne déclarent pas cette provenance peuvent être refusés ; ne pas rétablir le rapprochement par fin de chemin.

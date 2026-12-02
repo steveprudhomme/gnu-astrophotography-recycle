@@ -13,4 +13,4 @@ The public SemVer spelling is stored separately in VERSION; both denote
 the same prerelease and are checked together before delivery.
 """
 
-__version__ = "0.17.0a2"
+__version__ = "0.17.0a3"

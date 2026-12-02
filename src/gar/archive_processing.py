@@ -196,6 +196,10 @@ def process_window(images, times_seconds, frame_ids, *, metadata=None, explorato
         # EN: Retain recovered streaks even when temporal tracking is unavailable.
         for profile in ['point', 'diffuse', 'shift_stack']:
             diagnostics[profile] = dict(status='unavailable', reason='Au moins trois temps déclarés utilisables sont requis.')
+        # FR : Une option désactivée n'est pas une recherche tentée puis échouée.
+        # EN: A disabled option is not a search that was attempted and failed.
+        if not enable_shift_stack:
+            diagnostics['shift_stack'] = dict(status='not_requested', reason='Recherche profonde séparée, activation explicite requise.')
         return dict(status=early_status, candidates=candidates, diagnostics=diagnostics, frames_models=models)
     times = np.asarray(times_seconds, dtype=float)
     if times.shape != (len(images),) or not np.isfinite(times).all() or np.any(np.diff(times) <= 0):
@@ -226,6 +230,10 @@ def process_window(images, times_seconds, frame_ids, *, metadata=None, explorato
     except ValueError as exc:
         for profile in ['point', 'diffuse', 'shift_stack']:
             diagnostics[profile] = dict(status='unavailable', reason=str(exc), limit_details=getattr(exc, 'details', None))
+        # FR : Garder le refus de recalage pour la recherche profonde demandée.
+        # EN: Preserve registration refusal for an explicitly requested deep search.
+        if not enable_shift_stack:
+            diagnostics['shift_stack'] = dict(status='not_requested', reason='Recherche profonde séparée, activation explicite requise.')
         return dict(status=early_status, candidates=candidates, diagnostics=diagnostics, frames_models=models)
     model_list = [models[fid] for fid in frame_ids]
     weak_registration = any(m.get('exploratory_only') for m in model_list)

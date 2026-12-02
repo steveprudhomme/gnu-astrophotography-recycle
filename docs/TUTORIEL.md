@@ -2645,3 +2645,59 @@ Choose a new output name when a folder already exists. Keep earlier results.
 **Vérification du chapitre 53.** Depuis `13260e5`, 109 tests fictifs passent. Les quatre blocs exacts FR/EN créent l’exemple annoncé et donnent le code0. Les sources exécutées de l’application restent inchangées. Les dépendances étaient déjà préparées localement ; leur téléchargement n’est pas rejoué.
 
 **Chapter 53 verification.** At clean commit `13260e5`, 109 synthetic tests pass. The four exact FR/EN blocks create the stated example and return exit0. Application runtime sources remain unchanged. Dependencies were already prepared locally; their download is not repeated.
+
+## 54. Distinguer une recherche non demandée d’un refus
+
+**Ce que vous allez apprendre.** Lire les états d’une recherche sans leur donner une portée excessive.
+Le guide complet existe en [français](PROFILS-NON-DEMANDES.md) et en [anglais](en/PROFILS-NON-DEMANDES.md).
+Il crée trois petits tableaux fictifs, sans ouvrir de FITS ou de support d’observations.
+La préversion prévue est `0.17.0-alpha.3`, affichée `0.17.0a3` par Python.
+
+![Schéma fictif bilingue : mêmes tableaux sans temps ; le profil désactivé est non demandé, le profil activé reste indisponible](images/schema-profils-demandes.svg)
+
+**Lire sans image.** Deux appels utilisent les mêmes tableaux, sans temps déclarés.
+Le premier laisse la recherche collective désactivée. Le second la demande.
+Leurs états deviennent respectivement `not_requested` et `unavailable`.
+Les profils ponctuel et diffus restent indisponibles ; la recherche de traînées peut terminer.
+Ces états ne prouvent ni présence ni absence d’objet réel. Le dessin est un schéma, sans capture ou observation.
+
+Un **profil** est une recherche avec ses règles. `shift_stack` décale et additionne des images suivant une liste fixée de déplacements.
+Un **prérequis** est une information ou une étape nécessaire pour poursuivre.
+Dans cet exercice, les temps manquent : les recherches entre poses ne peuvent pas poursuivre.
+Les traînées sont cherchées dans chaque image et suivent leurs propres conditions.
+
+1. Créer un dossier neuf avec le premier bloc du guide.
+2. Copier son petit programme fictif avec le deuxième bloc.
+3. Exécuter le troisième bloc et vérifier le code `0`.
+4. Lire les deux JSON avec le dernier bloc.
+
+**Résultat attendu.** Les deux fenêtres restent `partial`, avec zéro candidat dans cet exemple.
+Le profil `shift_stack` est `not_requested` dans `disabled.json` et `unavailable` dans `enabled.json`.
+Le zéro de l’exercice signifie que ses vérifications passent ; il n’accepte pas les recherches indisponibles.
+Le programme exécute une petite recherche de traînées sur les tableaux inventés, sans recalage ou recherche profonde.
+Cet exercice ne remplace pas les tests distincts des branches de recalage refusé.
+
+La correction change l’état annoncé dans les refus précoces. Les calculs, seuils, modèles et anciens candidats restent conservés.
+Les anciennes sorties ne sont pas réécrites. Une reprise ou une comparaison d’empreintes peut demander le code exact de son ancien essai.
+Si le dossier existe, choisir un nouveau nom. Si la version diffère, vérifier la version prévue avant de poursuivre.
+Aucun nouveau résultat de sensibilité sur un objet réel ou essai avec un enfant n’est revendiqué.
+
+### English companion: unrequested and unavailable profiles
+
+The [English guide](en/PROFILS-NON-DEMANDES.md) uses three computed arrays without FITS or observation devices.
+It targets `0.17.0a3`. Two calls use the same fictional arrays without declared times.
+The disabled collective profile stays `not_requested`; explicitly requesting it makes it `unavailable` because times are missing.
+Point and diffuse profiles remain unavailable. Streak processing can finish under its separate rules.
+The diagram is explanatory and contains no observation or screenshot.
+
+Follow the four blocks to create a fresh folder, save the program, run it and read both JSON files.
+Expected result: both windows stay `partial` with zero candidates in this example; the exercise returns exit0.
+That exit code checks the fictional example, without accepting unavailable searches or measuring sensitivity.
+The program does run a small streak search on generated arrays, without registration or deep search.
+Separate tests cover registration refusals. Existing calculations, thresholds, models, candidates and historical reports are preserved.
+A changed hash or checkpoint can require exact earlier code. Use a new folder if the output exists and check the intended version first.
+No new real-object result or child-user test is claimed.
+
+**Vérification du chapitre 54.** Depuis `6e47b4c`, 152 tests ciblés et les quatre blocs exacts du guide passent. La suite complète sur les mêmes sources gelées compte 1 213 tests réussis ; quatre avertissements concernent des FITS fictifs incomplets de tests de refus. Le paquet installé hors ligne reproduit les deux états attendus. Aucun nouvel essai réel.
+
+**Chapter 54 verification.** At clean commit `6e47b4c`, 152 targeted tests and the four exact guide blocks pass. The full suite on the same frozen sources has 1,213 passing tests; four warnings concern incomplete fictional FITS rejection fixtures. The offline installed package reproduces both expected states. No new real-data trial.

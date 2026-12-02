@@ -2,6 +2,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
+
+- Sans activation de `--shift-stack`, les refus précoces de temps ou de recalage conservent `shift_stack: not_requested`. Avec activation explicite, l’indisponibilité et sa raison restent conservées.
+- Correction de restitution seulement : calculs, seuils, autres profils, candidats et modèles inchangés. Les anciens rapports ne sont pas réécrits ; les signatures de sources/version changent.
+- Vérification : 14 échecs avant correctif, puis les 43 mêmes tests verts ; 28 comparaisons conservent les autres champs. Suite complète : 1 213 tests, quatre avertissements fictifs attendus. Reproduction propre `6e47b4c` : 152 tests ciblés, quatre blocs du guide et paquet installé hors ligne.
+- Guide FR/EN, schéma fictif et chapitre 54 du tutoriel. Version publique et équivalent Python cohérents ; aucun tag ou release automatique.
+
 ## 0.17.0-alpha.2 — registre contrôlé et explications FR/EN
 
 Complément expérimental R29-D1 : diagnostic des portes de recalage à partir des seuls rapports conservés, sans pixels ou nouvel ajustement. Guide complet FR/EN, schéma fictif et tutoriel. Les preuves absentes et contradictions restent explicites ; aucun moteur, seuil, ancienne décision ou version applicative changé.

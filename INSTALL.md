@@ -9,7 +9,7 @@ La [reconstruction LaTeX du manuscrit](docs/article-satellites/README.md) est fa
 
 ## Ce qui fonctionne aujourd’hui
 
-La version de développement [0.17.0-alpha.2](VERSION) contient l'inventaire, le regroupement, les diagnostics et les copies vérifiées. Elle comprend aussi les contrôles stellaires, la préparation temporelle et les profils expérimentaux de mobiles. L'installation depuis le code source est disponible. Le paquet portable et les performances scientifiques sur mobiles réels restent à valider. Pour un premier atelier dès 10 ans, suivre le [parcours pédagogique illustré](docs/DEMARRER-DE-ZERO.md).
+La version de développement [0.17.0-alpha.3](VERSION) contient l'inventaire, le regroupement, les diagnostics et les copies vérifiées. Elle comprend aussi les contrôles stellaires, la préparation temporelle et les profils expérimentaux de mobiles. L'installation depuis le code source est disponible. Le paquet portable et les performances scientifiques sur mobiles réels restent à valider. Pour un premier atelier dès 10 ans, suivre le [parcours pédagogique illustré](docs/DEMARRER-DE-ZERO.md).
 
 ## Environnement depuis les sources
 
@@ -193,7 +193,7 @@ Les sorties restent dans de nouveaux dossiers sous `local/`.
 Un résultat de score peut donner le code 2 : le critère fictif prévu n'est pas atteint, même si le calcul termine.
 Le guide explique les deux échecs observés, les images fixes et l'animation facultative.
 Prévoir de l'espace pour 104 nouveaux plans de travail par contexte et pour chaque reproduction conservée.
-La version courante du paquet affiche `0.17.0a2`, équivalent Python de `0.17.0-alpha.2`. Les recettes historiques ci-dessus décrivent leurs versions d’origine. Pour reprendre un ancien essai, conserver son commit exact, ses sources et ses résultats ; ne pas remplacer ses empreintes.
+La version courante du paquet affiche `0.17.0a3`, équivalent Python de `0.17.0-alpha.3`. Les recettes historiques ci-dessus décrivent leurs versions d’origine. Pour reprendre un ancien essai, conserver son commit exact, ses sources et ses résultats ; ne pas remplacer ses empreintes.
 
 Le [diagnostic illustré des manques](docs/DIAGNOSTIC-MOBILES-LENTS.md) ajoute treize commandes avec les mêmes dépendances.
 Il lit d'abord les scores fictifs déjà produits, puis crée un nouveau banc sans grille régulière.

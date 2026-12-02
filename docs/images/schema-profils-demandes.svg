@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">Profil demandé ou non ? / Profile requested or not?</title>
+<desc id="desc">Schéma fictif. Trois images calculées sans temps déclarés sont utilisées deux fois. Désactivé : shift_stack reste not_requested. Activé : il est unavailable faute de temps. Dans les deux appels, streak complete et point/diffuse unavailable rendent la fenêtre partial. Aucune observation. Fictional diagram: the same three computed frames without declared times are used twice. Disabled shift_stack stays not_requested; enabled shift_stack is unavailable because times are missing. In both calls, streak complete and point/diffuse unavailable make the window partial. No observation.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#334155" stroke-width="2"/></marker></defs>
+<rect width="1200" height="800" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#172554">
+<text x="40" y="45" font-size="29" font-weight="bold">Demander n’est pas exécuter / Requesting is not running</text>
+<text x="40" y="79" font-size="20">EXEMPLE FICTIF / FICTIONAL EXAMPLE — aucun FITS / no FITS</text>
+<rect x="40" y="105" width="1120" height="94" rx="12" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+<text x="65" y="139" font-size="23" font-weight="bold">Mêmes 3 tableaux calculés de 64 × 64 pixels / Same 3 computed 64 × 64 arrays</text>
+<text x="65" y="176" font-size="22">Aucun temps déclaré : None / No declared times: None</text>
+<path d="M600 199V222H310V249 M600 222H890V249" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="258" width="540" height="267" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<rect x="620" y="258" width="540" height="267" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="65" y="296" font-size="24" font-weight="bold">1. Désactivé / Disabled</text>
+<text x="65" y="333" font-size="21">enable_shift_stack=False</text>
+<text x="65" y="379" font-size="23" font-weight="bold">shift_stack: not_requested</text>
+<text x="65" y="418" font-size="21">○ Recherche non demandée.</text>
+<text x="65" y="450" font-size="21">○ Search not requested.</text>
+<text x="65" y="493" font-size="19">Activation explicite requise / Explicit opt-in needed</text>
+<text x="645" y="296" font-size="24" font-weight="bold">2. Activé / Enabled</text>
+<text x="645" y="333" font-size="21">enable_shift_stack=True</text>
+<text x="645" y="379" font-size="23" font-weight="bold">shift_stack: unavailable</text>
+<text x="645" y="418" font-size="21">! Recherche demandée, temps manquants.</text>
+<text x="645" y="450" font-size="21">! Requested search, missing times.</text>
+<text x="645" y="493" font-size="19">Raison conservée / Reason retained</text>
+<rect x="40" y="550" width="1120" height="150" rx="12" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+<text x="65" y="587" font-size="23" font-weight="bold">Dans les deux appels / In both calls</text>
+<text x="65" y="625" font-size="22">streak: complete · point: unavailable · diffuse: unavailable</text>
+<text x="65" y="665" font-size="22">Fenêtre / Window: partial · Candidats / Candidates: 0</text>
+<text x="40" y="738" font-size="21">0 candidat fictif ne mesure pas la sensibilité / 0 fictional candidates does not measure sensitivity.</text>
+<text x="40" y="774" font-size="20">Les couleurs ne portent aucune information seule / No information relies on colour alone.</text>
+</g></svg>

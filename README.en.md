@@ -4,7 +4,7 @@
 
 **Give Seestar S50 archives a second scientific life.**
 
-**Development version: [0.17.0-alpha.2](VERSION)**. See the [SemVer rules](VERSIONING.en.md) and [changelog (French)](CHANGELOG.md). The Python package uses the equivalent number `0.17.0a2`. This update does not create a release.
+**Development version: [0.17.0-alpha.3](VERSION)**. See the [SemVer rules](VERSIONING.en.md) and [changelog (French)](CHANGELOG.md). The Python package uses the equivalent number `0.17.0a3`. This update does not create a release.
 
 New pages and revised sections follow the [accessible writing guide (French)](docs/REDACTION-ACCESSIBLE.md). It gathers the references requested by the maintainer and the checks to perform. Full conformance and comprehension from age 10 still need to be assessed with readers.
 
@@ -16,7 +16,7 @@ The [five original media files (French)](docs/images/reels/LICENCE.md), the [six
 The additional permission of 18 November 2026 makes the dates and site recorded in these sixteen frames public.
 Other archives remain private. The code retains GPL-3.0-or-later.
 
-**Status: experimental development, 0.17.0-alpha.2.** The application includes inventory, stellar checks, time-evidence preparation and local window-based archive searches. Provenance, loading, gallery and temporal-coverage checks C1–C4 are integrated. The clock, scientific performance on real moving objects, photometry and portable distribution still need qualification or development.
+**Status: experimental development, 0.17.0-alpha.3.** The application includes inventory, stellar checks, time-evidence preparation and local window-based archive searches. Provenance, loading, gallery and temporal-coverage checks C1–C4 are integrated. The clock, scientific performance on real moving objects, photometry and portable distribution still need qualification or development.
 
 **Getting started?** Follow [Build the application, step by step (French)](docs/DEMARRER-DE-ZERO.md), an illustrated learning path intended for ages 10 and up. It covers installation, obtaining all the code, rebuilding the application and reproducing each module on synthetic images. Commands, expected results and solutions to errors are explained.
 
@@ -60,6 +60,8 @@ The [operational campaign worksheet (French)](docs/CAMPAGNE-TEMPORELLE.md) suppl
 *Results actually computed from synthetic data, without personal observations. The [Gaia-comparison tutorial (French)](docs/TUTORIEL.md#13-comparer-les-trois-poses-à-gaia-sans-réajuster-les-modèles) provides commands, criteria and an explanation of this figure. The [publication procedure (French)](docs/TUTORIEL.md#14-mettre-à-jour-github-et-vérifier-la-publication) explains checks before and after uploading.*
 
 The [stored-registration diagnostic](docs/en/DIAGNOSTIC-RECALAGE-ARCHIVES.md) explains frozen decisions from existing reports, with a fictional observation-free exercise. It does not refit models or create candidates.
+
+The [profile-state guide](docs/en/PROFILS-NON-DEMANDES.md) explains the alpha3 correction: disabled is explicitly not requested, while an enabled profile can remain unavailable. Its fictional exercise preserves all scientific limits.
 
 ## Mission
 

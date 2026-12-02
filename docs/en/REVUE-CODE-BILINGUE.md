@@ -99,7 +99,7 @@ $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
 & $python -m gar --version
 ```
 
-**Expected result.** `0.17.0a2`. If another version appears, complete the update before this exercise.
+**Expected result.** `0.17.0a2` or `0.17.0a3` for this exercise. Both prereleases retain the registry fix. Update first if an older version appears.
 Displaying the version opens no observation.
 
 Create a new exercise folder. Its small fictional registry does not replace the project's registry:

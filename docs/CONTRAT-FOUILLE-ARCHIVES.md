@@ -2,9 +2,11 @@
 
 [English version](en/CONTRAT-FOUILLE-ARCHIVES.md).
 
-Contrat introduit par `0.17.0-alpha.1` (`0.17.0a1`), applicable à `0.17.0-alpha.2` (`0.17.0a2`).
+Contrat introduit par `0.17.0-alpha.1` (`0.17.0a1`), applicable à `0.17.0-alpha.3` (`0.17.0a3`).
 Les deux commandes ajoutées par C5 restent les mêmes ; la deuxième préversion contrôle mieux les erreurs du registre privé.
 Leurs résultats restent exploratoires. Aucun objet réel nouveau n'est confirmé par cette livraison.
+
+R29-D2 précise les profils désactivés lors d’un refus précoce. Sans `--shift-stack`, ce profil reste `not_requested` ; avec activation explicite, un prérequis manquant le garde `unavailable`, avec sa raison. Les calculs et anciens rapports restent intacts. Voir le [guide des états de profil](PROFILS-NON-DEMANDES.md).
 
 ## Comprendre le parcours
 
