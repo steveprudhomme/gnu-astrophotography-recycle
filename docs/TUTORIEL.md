@@ -2456,3 +2456,48 @@ A disabled profile remains unevaluated even if an existing refusal diagnostic me
 Zero candidates therefore cannot establish no moving object. No candidate or GIF is invented to illustrate success.
 The limited operational pilot does not complete T1's full-session milestone.
 Real results remain private; monitoring records its method and limitations, including the difference between launcher and computation memory.
+
+## 50. Suivre la traduction et les explications du code
+
+Le guide du chantier existe en [français](BILINGUISME.md) et en [anglais](en/BILINGUISME.md).
+Il définit un glossaire commun et explique comment garder les mêmes faits dans les deux langues.
+Un inventaire est une liste de supports à relire. Sa présence ne signifie pas que les traductions sont terminées.
+
+![Schéma fictif bilingue : inventorier, relire le contexte, traduire ou commenter, puis vérifier les faits et limites](images/schema-bilinguisme.svg)
+
+**Lire sans image.** Le relevé crée une liste de travail. La relecture précède la traduction ou le commentaire.
+La vérification contrôle les mots, commandes, unités, résultats et limites.
+Un fichier anglais présent ne prouve pas qu'il correspond encore au français.
+Ce schéma est un dessin explicatif, pas une capture d'écran.
+
+Depuis PowerShell dans le dossier du projet :
+
+```powershell
+$projectRoot = (Get-Location).Path
+$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+$output = Join-Path $projectRoot 'local\inventaire-tutoriel-01.json'
+& $python .\examples\audit_bilingual_inventory.py --root $projectRoot --output $output
+```
+
+**Résultat attendu.** Un JSON apparaît et les comptes sont affichés.
+Le nombre dépend du commit ; il ne constitue pas un score de qualité.
+Si la sortie existe déjà, choisir un nouveau nom. Si Git ou Python manque, terminer l'installation.
+Le guide fournit la lecture du JSON et les erreurs possibles.
+
+Le script n'exécute pas les sources recensées. Il ne lit pas les contenus des FITS ou médias binaires.
+Un repère `FR:` ou `EN:` aide à trouver une explication ; il ne garantit pas une traduction complète.
+Pour les prochains commentaires, comparer les instructions reconnues par Python avant et après.
+Garder aussi les anciennes empreintes : même une phrase de commentaire modifie la signature d'une reprise de fouille.
+Les anciennes preuves ne sont pas réécrites. Le chantier progresse par lots publiés et vérifiés.
+
+### English companion: track translation and code explanations
+
+The [English guide](en/BILINGUISME.md) defines shared terminology and the bilingual workflow.
+Run the command above from the project folder with Python and Git installed.
+It writes a new JSON inventory and prints counts tied to a commit, without executing sources or reading FITS/binary media.
+If output already exists, choose a new name; if tools are missing, complete installation.
+
+The diagram shows inventory, context review, translation or comments, then verification.
+An English file or an `EN:` marker cannot prove translation quality or equivalence.
+Future comments-only work compares Python instructions while preserving historical hashes and results.
+A comment edit still changes survey resume signatures. Earlier evidence must remain intact.

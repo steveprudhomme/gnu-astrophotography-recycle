@@ -1,0 +1,1002 @@
+{
+  "inventory_schema_version": "1.0",
+  "task": "BI-01 / RC-BI-01",
+  "reviewer_role": "core_scientific_semantics",
+  "review_kind": "targeted_manual_source_review_not_exhaustive",
+  "scope": {
+    "fr": "Relecture ciblée de neuf modules scientifiques et de quatre générateurs de rapports publics. Les contrats, étapes principales, unités, statuts et textes de rapport indiqués ci-dessous ont été relus. Ce relevé ne constitue ni une traduction, ni une preuve d'équivalence complète, ni une validation scientifique.",
+    "en": "Targeted manual review of nine scientific modules and four public report generators. The listed contracts, principal steps, units, statuses and report text were read. This inventory is neither a translation, proof of full language equivalence nor scientific validation.",
+    "not_reviewed": [
+      "All execution paths and caller contracts were not audited exhaustively.",
+      "Tests were not executed or reviewed systematically.",
+      "Generated private reports, FITS files and observation metadata were not opened.",
+      "No user comprehension test or complete accessibility audit was performed.",
+      "AST comment/docstring counts are supplied separately by the coordinator, not inferred from these manual labels."
+    ],
+    "source_changes": false,
+    "astronomical_tests_run": false,
+    "private_observation_data_read": false,
+    "usb_access": false,
+    "network_query": false
+  },
+  "priority_legend": {
+    "P1": "Expliquer en premier les unités, critères ou limites nécessaires pour interpréter une mesure ou un résultat.",
+    "P2": "Compléter la pédagogie, les descriptions de sortie et l'équivalence des explications déjà présentes.",
+    "P3": "Maintenir et vérifier une couverture bilingue déjà substantielle."
+  },
+  "common_freeze_constraints": [
+    "Cet inventaire ne modifie aucun fichier source, seuil, profil, paramètre, recette ou résultat historique.",
+    "Une édition ultérieure des commentaires ou docstrings exige son plan préalable et une comparaison AST hors docstrings. Elle change néanmoins l'empreinte du fichier : conserver les références et preuves historiques.",
+    "Ne pas traduire les identifiants Python, clés JSON, colonnes CSV, codes de statut ou messages d'erreur comme s'il s'agissait de simples commentaires. Toute modification de surface observable suit un plan et une revue de compatibilité distincts.",
+    "Ne pas réécrire les rapports ou médias déjà produits pour leur appliquer une autre langue. Prévoir des sorties nouvelles et leur provenance.",
+    "Les mots succès, complet, contrôle, sensibilité et précision doivent conserver leur portée exacte. Ils ne certifient ni horloge, astrométrie absolue, performance réelle ni identité astronomique.",
+    "Appliquer les règles de docs/REDACTION-ACCESSIBLE.md : termes définis, explications courtes, unités explicites, texte de remplacement et description des figures. Aucun niveau scolaire ou conformité complète n'est certifié par cet inventaire."
+  ],
+  "files": [
+    {
+      "path": "src/gar/astrometry.py",
+      "family": "astrometry",
+      "role": {
+        "fr": "Comparer les étoiles mesurées à un catalogue local avec la WCS d'origine, sans réajuster le modèle. Produire les associations, résidus et limites empiriques.",
+        "en": "Compare measured stars with a local catalogue using the original WCS without refitting it. Produce matches, residuals and empirical limits."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "anglais_seul_sur_les_passages_relus",
+        "user_messages_and_report": "francais",
+        "coverage": "partielle_non_bilingue",
+        "observation": "Docstring de module et explications de sélection en anglais ; erreurs et rapport Markdown en français. Beaucoup de fonctions n'ont pas de docstring explicative."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "local_path",
+          "residual_statistics",
+          "prepare_references",
+          "compare_stars",
+          "run_comparison and its written report"
+        ],
+        "anchors": [
+          4,
+          27,
+          31,
+          42,
+          64,
+          76,
+          92,
+          126,
+          138,
+          149,
+          185
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            42,
+            61
+          ],
+          "fr": "Distinguer pixels d'image, résidus Est/Nord en secondes d'arc, RMS radial, P95 et intervalle bootstrap de la médiane. Ce dernier est conditionnel à l'échantillon retenu.",
+          "en": "Distinguish image pixels, east/north arcsecond residuals, radial RMS, P95 and the median bootstrap interval. The interval is conditional on the selected sample."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            64,
+            89
+          ],
+          "fr": "Définir mouvements propres en mas/an, époque TCB calendaire approximative et isolement à 16 secondes d'arc. La propagation n'établit pas l'heure UTC de l'instrument.",
+          "en": "Define proper motion in mas/year, approximate calendar TCB epoch and 16-arcsecond isolation. Propagation does not establish the instrument's UTC time."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            116,
+            146
+          ],
+          "fr": "Expliquer l'association réciproque à rayon borné et la WCS gelée. Le rayon de 8 secondes d'arc sélectionne les résidus observables ; un verdict empirique n'est pas un budget absolu complet.",
+          "en": "Explain reciprocal bounded-radius matching and the frozen WCS. The 8-arcsecond radius selects observable residuals; an empirical pass is not a complete absolute error budget."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            149,
+            189
+          ],
+          "fr": "Décrire les copies vérifiées, les indices de fichier à partir de 1 et les produits privés JSON, CSV, SVG et Markdown.",
+          "en": "Describe verified copies, one-based file selection indices and private JSON, CSV, SVG and Markdown products."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver CRITERIA, sélection Gaia, seuil de détection à 8 fois le bruit, rayon d'association et échantillon bootstrap fixés.",
+        "Aucun ajustement de WCS, retrait de biais ou écrêtage des grands résidus ajouté lors d'une traduction."
+      ],
+      "related_report_paths": [
+        "src/gar/astrometry_reports.py"
+      ],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/registration.py",
+      "family": "registration",
+      "role": {
+        "fr": "Estimer un recalage rigide relatif, avec des étoiles de contrôle réservées avant la recherche d'hypothèses. Composer le modèle accepté avec la WCS de référence.",
+        "en": "Estimate relative rigid registration with control stars held out before hypothesis search. Compose accepted models with the reference WCS."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "anglais_seul_sur_les_passages_relus",
+        "user_messages_and_report": "francais",
+        "coverage": "partielle_non_bilingue",
+        "observation": "Quelques docstrings et le commentaire sur la partition sont en anglais. Les critères et étapes complexes restent principalement portés par le code."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "detect",
+          "rigid_fit",
+          "triangles",
+          "mutual",
+          "solve",
+          "metrics",
+          "register_points",
+          "composed_sky",
+          "run_registration and its written report"
+        ],
+        "anchors": [
+          4,
+          22,
+          31,
+          55,
+          72,
+          80,
+          95,
+          104,
+          138,
+          150,
+          153,
+          170,
+          184,
+          200,
+          264
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            31,
+            77
+          ],
+          "fr": "Distinguer réduction 2 × 2 et centres natifs 2*x + 0,5. Définir la rotation directe, la translation et la convention cible = R @ source + t.",
+          "en": "Distinguish 2x2 reduction from native centres 2*x + 0.5. Define proper rotation, translation and the target = R @ source + t convention."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            150,
+            181
+          ],
+          "fr": "Expliquer que la partition précède les triangles et l'ajustement. Les étoiles réservées vérifient le modèle ; elles ne servent pas à le régler.",
+          "en": "Explain that partitioning precedes triangle search and fitting. Held-out stars assess the model rather than tune it."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            138,
+            181
+          ],
+          "fr": "Définir couverture spatiale, médiane et P95 en pixels natifs. Les associations à 3 pixels bornent les résidus visibles ; les contrôles restent relatifs à la référence.",
+          "en": "Define spatial coverage, median and P95 in native pixels. Three-pixel matching bounds observable residuals; controls remain relative to the reference."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            184,
+            197
+          ],
+          "fr": "Expliquer le domaine de recouvrement et pourquoi composer une WCS ne crée pas une calibration absolue indépendante.",
+          "en": "Explain overlap restrictions and why WCS composition does not create independent absolute calibration."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver les critères, la graine de partition, le détecteur, la convention de rotation et les plafonds d'hypothèses.",
+        "Une explication bilingue ne doit pas déplacer la partition après l'association ni utiliser les contrôles pour ajuster."
+      ],
+      "related_report_paths": [
+        "src/gar/registration_reports.py"
+      ],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/gaia_frames.py",
+      "family": "gaia_frames",
+      "role": {
+        "fr": "Reproduire les détections et la partition d'un recalage gelé, puis comparer les seules étoiles réservées à Gaia localement. Garder toutes les détections comme diagnostic secondaire.",
+        "en": "Reproduce detections and the frozen registration split, then compare held-out stars with local Gaia references. Retain all detections as a secondary diagnostic."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "anglais_seul_sur_les_passages_relus",
+        "user_messages_and_report": "francais",
+        "coverage": "partielle_non_bilingue",
+        "observation": "Les trois explications de fonction/commentaire principales relues sont en anglais ; le rapport humain est français, les clés de contrat sont anglaises."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "verify_redetection",
+          "inside",
+          "compare_frame",
+          "run_gaia_frames and its written report"
+        ],
+        "anchors": [
+          4,
+          20,
+          24,
+          56,
+          61,
+          75,
+          95,
+          109,
+          170,
+          179,
+          202
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            24,
+            53
+          ],
+          "fr": "Définir les indices de détection à partir de zéro, la redétection déterministe et les contrôles de cohérence du modèle et des centroïdes.",
+          "en": "Define zero-based detection indices, deterministic redetection and model/centroid consistency checks."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            61,
+            106
+          ],
+          "fr": "Distinguer les résidus en pixels du recalage et les résidus Gaia en secondes d'arc. Seul le groupe control décide le verdict primaire ; all_diagnostic inclut les étoiles d'ajustement.",
+          "en": "Distinguish registration residuals in pixels from Gaia residuals in arcseconds. Only the control group determines the primary verdict; all_diagnostic includes fit stars."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            170,
+            187
+          ],
+          "fr": "Expliquer les références partagées entre poses : des répétitions ne démontrent pas l'indépendance des erreurs. Horloge et budget absolu restent non qualifiés.",
+          "en": "Explain references shared between frames: repeated comparisons do not establish error independence. Clock and absolute error budget remain unqualified."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver les modèles, la WCS, l'ordre des détections, la partition, les tolérances de reproduction et les critères Gaia.",
+        "Ne pas traduire control/all_diagnostic en renommant les clés du contrat ; expliquer ces noms dans le texte humain."
+      ],
+      "related_report_paths": [
+        "src/gar/gaia_frames_reports.py"
+      ],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/moving.py",
+      "family": "moving_synthetic",
+      "role": {
+        "fr": "Détecter et relier des points dans des séquences explicitement fictives et déjà alignées ; comparer ensuite les trajectoires gelées aux ajouts connus.",
+        "en": "Detect and link points in explicitly synthetic, already aligned sequences; subsequently score frozen tracks against known injections."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "anglais_seul_sur_les_passages_relus",
+        "user_messages_and_report": "francais",
+        "coverage": "partielle_non_bilingue",
+        "observation": "Docstring de module, recherche sans vérité et score postérieur sont expliqués en anglais. Les fonctions de détection et retrait stationnaire ont peu d'explication humaine."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "PARAMETERS",
+          "detect_sources",
+          "remove_stationary",
+          "fit_track",
+          "find_tracks",
+          "evaluate_tracks",
+          "summarize_benchmark",
+          "run_moving_synthetic"
+        ],
+        "anchors": [
+          4,
+          18,
+          31,
+          50,
+          62,
+          69,
+          115,
+          145,
+          170,
+          210,
+          234,
+          240
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            18,
+            59
+          ],
+          "fr": "Définir les pixels du plan d'entrée et les secondes fictives. Le retrait stationnaire peut enlever un mobile lent ou proche d'une étoile ; il ne s'agit pas d'une absence astronomique.",
+          "en": "Define input-plane pixels and fictitious seconds. Stationary filtering can remove a slow mover or one near a star; this is not evidence of astronomical absence."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            69,
+            112
+          ],
+          "fr": "Expliquer les cinq positions, le support de 40 s, la vitesse rectiligne et les limites d'hypothèses. Une trajectoire compatible reste un candidat.",
+          "en": "Explain five positions, 40-second support, constant linear velocity and hypothesis limits. A compatible track remains a candidate."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            115,
+            167
+          ],
+          "fr": "Distinguer recherche aveugle et score après ouverture des réponses. Les faux candidats et taux de récupération sont ici définis par la vérité fictive ; ne pas exporter cette interprétation aux vraies images sans référence.",
+          "en": "Distinguish blind search from scoring after answers are opened. False-candidate and recovery rates rely on synthetic truth here; do not transfer that interpretation to real images without reference truth."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            170,
+            243
+          ],
+          "fr": "Définir les marqueurs GARSYNTH/SYNCTIME, les effectifs bornés et les temps fictifs. Présenter les scénarios séparément avant les totaux du banc.",
+          "en": "Define GARSYNTH/SYNCTIME markers, bounded sample sizes and fictitious times. Present benchmark scenarios separately before aggregate totals."
+        }
+      ],
+      "freeze_constraints": [
+        "Moteur historique gelé : conserver seuil, voisinage, retrait stationnaire, bornes de vitesse, score, appariement et graines.",
+        "Ne pas élargir le manifeste fictif aux observations réelles dans une opération de rédaction."
+      ],
+      "related_report_paths": [
+        "src/gar/moving_reports.py"
+      ],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/slow_moving.py",
+      "family": "slow_moving",
+      "role": {
+        "fr": "Associer lentement des positions déjà recalées en pixels natifs, avec cadence longue fixée et échelle optique nominale ; scorer séparément les ajouts connus.",
+        "en": "Associate slow motion in already registered native-pixel positions using fixed long-cadence conditions and nominal optical scale; score known injections separately."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "anglais_seul_sur_les_passages_relus",
+        "user_messages_and_report": "messages_francais_pas_de_generateur_de_rapport_dans_ce_fichier",
+        "coverage": "partielle_non_bilingue",
+        "observation": "Le rôle et la limite du score sont en anglais ; validation temporelle, unités de scale et étapes de l'association sont peu expliquées."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "PARAMETERS",
+          "validate_times",
+          "fit_track",
+          "find_tracks",
+          "score_track"
+        ],
+        "anchors": [
+          4,
+          12,
+          22,
+          31,
+          44,
+          56,
+          68,
+          95,
+          120,
+          131
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            12,
+            28
+          ],
+          "fr": "Définir les huit poses, leur cadence de 240 à 360 s et la durée de 1800 à 2700 s. Les secondes restent déclarées ; une cadence acceptée ne qualifie pas l'horloge.",
+          "en": "Define eight frames, 240–360-second gaps and an 1800–2700-second span. Seconds remain declared; accepted cadence does not qualify the clock."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            44,
+            81
+          ],
+          "fr": "Définir scale en secondes d'arc par pixel natif et la conversion des 5 à 120 secondes d'arc/h en pixels/s. Cette échelle est nominale, pas une calibration astrométrique mesurée.",
+          "en": "Define scale in arcseconds per native pixel and conversion of 5–120 arcseconds/hour into pixels/second. This is nominal scale, not measured astrometric calibration."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            68,
+            128
+          ],
+          "fr": "Expliquer la paire d'amorçage couvrant une demi-fenêtre, les six poses et 1800 s de support, le score fixe/linéaire et le dédoublonnage. Aucun de ces critères ne constitue une probabilité calibrée.",
+          "en": "Explain half-window seeding, six frames and 1800-second support, fixed-versus-linear scoring and deduplication. None of these criteria is a calibrated probability."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            131,
+            156
+          ],
+          "fr": "Décrire le score d'une trajectoire gelée après la recherche, avec ses erreurs en pixels et pixels par seconde déclarée.",
+          "en": "Describe scoring a frozen track after search, with errors in pixels and pixels per declared second."
+        }
+      ],
+      "freeze_constraints": [
+        "Profil lent historique distinct : conserver la cadence, le support, la plage angulaire nominale, les paramètres d'association et les seuils de score.",
+        "Aucun retrait stationnaire ou emploi des réponses dans la recherche ajouté pour faciliter une explication."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/nearby_moving.py",
+      "family": "nearby_moving",
+      "role": {
+        "fr": "Fournir le détecteur ponctuel séparé à voisinage de trois cases réduites et sa signature, en gardant le seuil et le noyau historiques.",
+        "en": "Provide the separate point detector with three-reduced-pixel neighbourhood and its signature while retaining the historical threshold and kernel."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "anglais_seul_sur_les_passages_relus",
+        "user_messages_and_report": "messages_francais_diagnostics_structurels_anglais",
+        "coverage": "partielle_non_bilingue",
+        "observation": "Rôle et signature expliqués en anglais. describe et detect_sources n'ont pas de docstring pédagogique."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "module contract",
+          "signature",
+          "describe",
+          "detect_sources"
+        ],
+        "anchors": [
+          4,
+          13,
+          21,
+          29
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            13,
+            26
+          ],
+          "fr": "Distinguer signature descriptive et détection effective. Le seuil effectif tient compte du noyau DAO ; une signature à séparation 5 n'active pas ce profil dans detect_sources.",
+          "en": "Distinguish descriptive signature from actual detection. The effective threshold includes the DAO kernel; a separation-five signature does not activate that profile in detect_sources."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            29,
+            50
+          ],
+          "fr": "Définir cases réduites, masque non fini/saturé, marge de huit et plafond de 500. Expliquer pourquoi le refus d'une version Photutils différente protège la reproductibilité.",
+          "en": "Define reduced pixels, nonfinite/saturated mask, eight-pixel margin and 500-source cap. Explain why refusing another Photutils version protects reproducibility."
+        }
+      ],
+      "freeze_constraints": [
+        "Photutils 3.1.1, noyau, seuil 5 fois le bruit, filtres de forme et plafonds sont gelés.",
+        "Conserver la distinction entre signature diagnostique et détecteur effectivement exécuté."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/archive_detection.py",
+      "family": "archive_search",
+      "role": {
+        "fr": "Détecter points, formes diffuses et segments dans des plans préparés, associer des trajectoires exploratoires et évaluer une grille bornée d'addition décalée.",
+        "en": "Detect points, diffuse features and segments in prepared planes, associate exploratory tracks and evaluate a bounded shift-and-stack grid."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "mixte_fr_en_deja_substantiel",
+        "user_messages_and_report": "messages_francais_cles_de_diagnostic_anglais",
+        "coverage": "bilingue_partielle_equivalence_non_certifiee",
+        "observation": "Module, fonctions principales et étapes expliqués dans les deux langues. Certaines informations techniques détaillées restent plus développées dans une seule langue."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "module contract and fixed parameters",
+          "comments/docstrings of helper functions and detectors",
+          "associate_tracks",
+          "shift_stack and output diagnostics"
+        ],
+        "anchors": [
+          4,
+          30,
+          59,
+          71,
+          81,
+          99,
+          111,
+          133,
+          213,
+          226,
+          239,
+          359,
+          369,
+          420,
+          500
+        ],
+        "not_reviewed": "Les chemins numériques de chaque détecteur n'ont pas été audités exhaustivement dans cette mission d'inventaire."
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            133,
+            144
+          ],
+          "fr": "Aligner les deux langues sur le fait que le seuil de cinq fois le bruit du plan lissé n'est pas statistiquement équivalent au seuil ponctuel DAO. L'explication actuelle est plus explicite en anglais.",
+          "en": "Align both languages on the fact that the smoothed-plane five-noise-sigma threshold is not statistically equivalent to the DAO point threshold. The current English explanation is more explicit."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            239,
+            366
+          ],
+          "fr": "Conserver l'explication déjà bilingue : au moins trois poses ne suffit pas sans paire d'amorçage couvrant une demi-fenêtre. Les paires temporelles, hypothèses géométriques et objets réels sont distincts.",
+          "en": "Preserve the existing bilingual explanation: at least three frames is insufficient without a half-window seed pair. Temporal pairs, geometric hypotheses and physical objects are distinct."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            420,
+            504
+          ],
+          "fr": "Compléter la parité des explications sur le prétraitement du fond, les étoiles fixes et le bruit corrélé. Le support compte des pixels valides, pas des détections indépendantes de l'objet.",
+          "en": "Complete explanation parity for background treatment, fixed stars and correlated noise. Support counts valid pixels rather than independent object detections."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            359,
+            366
+          ],
+          "fr": "Relier le champ search_complete à son domaine configuré et expliquer les refus de plafond. Ne pas en déduire une sensibilité ou une absence de mobile.",
+          "en": "Connect search_complete with its configured domain and explain resource refusals. Do not infer sensitivity or absence of movers."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver intégralement PROFILES, STREAK_PARAMETERS, STACK_PARAMETERS, boucles d'hypothèses et critères de classement.",
+        "La rédaction ne doit pas activer un profil profond, élargir une grille ou modifier le domaine temporel.",
+        "Les clés anglaises des diagnostics sont des champs de sortie à expliquer, pas des cibles de traduction directe."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P2"
+    },
+    {
+      "path": "src/gar/archive_processing.py",
+      "family": "archive_processing",
+      "role": {
+        "fr": "Préparer et recaler une fenêtre, garder les coordonnées natives mesurées, exécuter les profils demandés et conserver états, transformations et limites.",
+        "en": "Prepare and register a window, retain measured native coordinates, run requested profiles and preserve statuses, transformations and limitations."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "mixte_fr_en_deja_substantiel",
+        "user_messages_and_report": "raisons_et_erreurs_francaises_cles_de_sortie_anglaises",
+        "coverage": "bilingue_partielle_equivalence_non_certifiee",
+        "observation": "Fonctions, conversions de repère et étapes sensibles disposent d'explications FR/EN. Les raisons de sortie restent en français. La docstring anglaise de process_window est plus courte sur le sens des temps."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "module and PROCESSING_PARAMETERS",
+          "intensity",
+          "fit_registration",
+          "_map",
+          "_inverse",
+          "_aligned_plane",
+          "process_window early exits, associations and deep option",
+          "bilingual wrapper docstrings and capacity declaration"
+        ],
+        "anchors": [
+          4,
+          17,
+          27,
+          48,
+          107,
+          112,
+          117,
+          133,
+          194,
+          213,
+          226,
+          235,
+          246,
+          284,
+          296,
+          339,
+          361
+        ],
+        "not_reviewed": "Le traitement détaillé des segments et tous les cas d'exception n'ont pas été relus ligne par ligne."
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            194,
+            229
+          ],
+          "fr": "Distinguer profil non demandé, profil indisponible et recherche terminée. Deux sorties précoces marquent shift_stack indisponible avant de traiter son option ; voir le constat séparé CORE-STATUS-01.",
+          "en": "Distinguish an unrequested profile, an unavailable profile and a completed search. Two early exits mark shift_stack unavailable before handling its option; see the separate CORE-STATUS-01 finding."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            107,
+            144
+          ],
+          "fr": "Préserver la conversion 2*x + 0,5, l'ordre (x,y)/[y,x] et la différence entre mesure native, interpolation et position prédite. Ajouter en anglais le caractère déclaré des secondes déjà explicite en français.",
+          "en": "Preserve the 2*x + 0.5 mapping, (x,y)/[y,x] ordering and distinction between native measurements, interpolation and predictions. Add the declared-seconds qualification already explicit in French."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            213,
+            245
+          ],
+          "fr": "Expliquer l'option de recalage faible et son état partiel, ainsi que l'intersection géométrique des champs qui ne remplace pas le masque de saturation.",
+          "en": "Explain the weak-registration opt-in and partial status, and the geometric field intersection that does not replace the saturation mask."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            284,
+            336
+          ],
+          "fr": "Décrire l'option profonde distincte, l'atténuation possible d'un mobile lent par la référence médiane et les positions prédites. Une grille évaluée ne mesure pas la récupération naturelle.",
+          "en": "Describe the separate deep option, possible slow-mover attenuation by the median reference and predicted positions. Evaluating a grid does not measure natural recovery."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver les processeurs normal/exploratoire/profond distincts et leurs valeurs par défaut.",
+        "Préserver les capacités de chargement, modèles de recalage, répartition spatiale, transformations et seuils.",
+        "Une correction de statut éventuelle est un changement fonctionnel séparé ; elle ne fait pas partie d'un lot de commentaires bilingues."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P2"
+    },
+    {
+      "path": "src/gar/archive_time_coverage.py",
+      "family": "temporal_coverage",
+      "role": {
+        "fr": "Décrire les paires de poses autorisées par une règle temporelle figée, sans lire de positions, détecter ou associer un objet.",
+        "en": "Describe frame pairs admitted by a fixed temporal rule without reading positions, detecting or associating objects."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "fr_en_sur_les_blocs_explicatifs_relus",
+        "user_messages_and_report": "erreurs_francaises_cles_de_sortie_anglaises",
+        "coverage": "bilingue_substantielle_revue_ciblee",
+        "observation": "Module, fonction et étapes de validation/origine relative/paires disposent des deux langues. Les contrats de données restent correctement distincts du texte humain."
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "module and temporal_seed_domain: validation, relative origin, pair rule and diagnostic fields"
+        ],
+        "anchors": [
+          3,
+          10,
+          25,
+          45,
+          51,
+          55
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P3",
+          "lines": [
+            10,
+            23
+          ],
+          "fr": "Maintenir la distinction déjà explicite entre paire temporelle, hypothèse géométrique, trajectoire et objet confirmé. Les effectifs identifient seulement les poses non vides.",
+          "en": "Maintain the explicit distinction between a temporal pair, geometric hypothesis, track and confirmed object. Counts identify only nonempty frames."
+        },
+        {
+          "priority": "P3",
+          "lines": [
+            45,
+            61
+          ],
+          "fr": "Dans un futur guide bilingue, donner un exemple court et un cas exactement sur la borne inclusive, sans modifier la règle ni prétendre détecter des positions.",
+          "en": "In a future bilingual guide, show a short passage and an exact inclusive-boundary case without changing the rule or claiming to detect positions."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver le diagnostic pur, ses validations, ses champs et la comparaison temporelle inclusive.",
+        "Ne pas utiliser le minimum de poses ou l'effectif des paires comme preuve de sensibilité."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P3"
+    },
+    {
+      "path": "src/gar/astrometry_reports.py",
+      "family": "astrometry_report",
+      "role": {
+        "fr": "Dessiner les positions associées et les résidus Est/Nord de la WCS gelée.",
+        "en": "Draw matched image positions and east/north residuals for the frozen WCS."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "docstring_de_module_anglaise_fonction_sans_docstring",
+        "user_messages_and_report": "titres_et_legendes_francais",
+        "coverage": "mixte_sans_sortie_bilingue"
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "residual_svg and all its embedded labels"
+        ],
+        "anchors": [
+          4,
+          7,
+          10,
+          14,
+          15,
+          20,
+          24
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            14,
+            24
+          ],
+          "fr": "Prévoir des légendes anglaises équivalentes, les unités des deux panneaux et une description textuelle des couleurs. Le rayon de sélection et l'intervalle bootstrap restent des limites à citer.",
+          "en": "Plan equivalent English labels, units for both panels and a text description of colour categories. Selection radius and bootstrap scope remain limitations to state."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            7,
+            24
+          ],
+          "fr": "Expliquer à l'auteur de la figure la différence entre points d'image et positions dessinées dans le SVG. Ce graphique calculé n'est pas une capture d'écran.",
+          "en": "Explain the difference between image coordinates and SVG drawing coordinates. This computed plot is not a screenshot."
+        }
+      ],
+      "freeze_constraints": [
+        "Ne pas remplacer les SVG historiques par une traduction ; générer une sortie distincte si cette fonctionnalité est planifiée.",
+        "Conserver les données, échelles et classes de résidus lors de toute nouvelle présentation."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/registration_reports.py",
+      "family": "registration_report",
+      "role": {
+        "fr": "Dessiner les résidus du groupe de contrôle réservé et résumer les critères du recalage relatif.",
+        "en": "Draw held-out control residuals and summarize relative-registration criteria."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "docstring_de_module_anglaise_fonction_sans_docstring",
+        "user_messages_and_report": "titres_legendes_et_limites_francais",
+        "coverage": "mixte_sans_sortie_bilingue"
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "registration_svg and all its embedded labels"
+        ],
+        "anchors": [
+          4,
+          8,
+          13,
+          14,
+          28,
+          33,
+          36
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            13,
+            42
+          ],
+          "fr": "Maintenir en anglais l'origine en haut à gauche, les pixels natifs, les vecteurs amplifiés vingt fois et le rayon de 3 pixels. Expliquer qu'un contrôle satisfait reste relatif et ne qualifie pas l'horloge.",
+          "en": "Preserve top-left origin, native pixels, twenty-fold vector amplification and the three-pixel match radius in English. Explain that passing controls remain relative and do not qualify the clock."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            17,
+            20
+          ],
+          "fr": "Prévoir une formulation bilingue du refus et des valeurs indéterminées, sans masquer l'erreur originale.",
+          "en": "Plan bilingual wording for refusals and undetermined values without hiding the original error."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver le groupe control, les mesures et l'amplification des vecteurs.",
+        "Les libellés de langue ne doivent pas changer le verdict calculé ni réécrire une ancienne figure."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/gaia_frames_reports.py",
+      "family": "gaia_frames_report",
+      "role": {
+        "fr": "Afficher la répartition des contrôles réservés et leurs résidus Gaia, à partir des modèles gelés.",
+        "en": "Display held-out control coverage and Gaia residuals from frozen models."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "docstring_de_module_anglaise_fonction_sans_docstring",
+        "user_messages_and_report": "titres_legendes_et_limites_francais",
+        "coverage": "mixte_sans_sortie_bilingue"
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "gaia_frames_svg and all its embedded labels"
+        ],
+        "anchors": [
+          4,
+          8,
+          12,
+          13,
+          30,
+          34,
+          37
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            12,
+            42
+          ],
+          "fr": "Traduire ultérieurement les explications des contrôles réservés, résidus Est/Nord, échelle de dessin et rayon de 8 secondes d'arc. Donner l'équivalent textuel des classes colorées.",
+          "en": "Later translate explanations of held-out controls, east/north residuals, drawing scale and the eight-arcsecond match radius. Provide textual equivalents for colour categories."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            37,
+            40
+          ],
+          "fr": "Conserver les contrôles non associés, l'absence de réajustement et le budget absolu incomplet dans les deux langues.",
+          "en": "Retain unmatched controls, absence of refitting and incomplete absolute error budget in both languages."
+        }
+      ],
+      "freeze_constraints": [
+        "Aucune substitution du groupe all_diagnostic au groupe control dans la figure.",
+        "Préserver les mesures et la provenance ; une traduction future produit un nouvel artefact identifié."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P1"
+    },
+    {
+      "path": "src/gar/moving_reports.py",
+      "family": "moving_synthetic_report",
+      "role": {
+        "fr": "Écrire les bilans JSON, CSV, SVG et Markdown d'un banc entièrement fictif de trajectoires.",
+        "en": "Write JSON, CSV, SVG and Markdown summaries for a fully synthetic track benchmark."
+      },
+      "manual_language_state": {
+        "comments_docstrings": "docstring_de_module_anglaise_fonctions_sans_docstring",
+        "user_messages_and_report": "titres_legendes_et_prose_francais",
+        "coverage": "mixte_sans_sortie_bilingue"
+      },
+      "reviewed": {
+        "coverage": "targeted_manual",
+        "focus": [
+          "moving_svg",
+          "write_moving_reports and all its embedded explanatory text"
+        ],
+        "anchors": [
+          4,
+          10,
+          14,
+          17,
+          24,
+          28,
+          36,
+          41
+        ]
+      },
+      "points_to_explain": [
+        {
+          "priority": "P1",
+          "lines": [
+            14,
+            20
+          ],
+          "fr": "Présenter dans les deux langues retrouvés/injectés, faux candidats et scénarios descriptifs. Ces mots se rapportent aux réponses fictives connues, pas à une archive réelle sans vérité indépendante.",
+          "en": "Present recovered/injected counts, false candidates and descriptive scenarios in both languages. These terms rely on known synthetic answers, not on a real archive without independent truth."
+        },
+        {
+          "priority": "P1",
+          "lines": [
+            36,
+            44
+          ],
+          "fr": "Conserver explicitement les limites : repère déjà commun, temps fictifs, modèle rectiligne et absence de validation réelle. Donner les bilans par scénario avant le total mélangé.",
+          "en": "Keep explicit limits: already common frame, fictitious times, linear motion and no real-data validation. Give scenario summaries before the mixed aggregate."
+        },
+        {
+          "priority": "P2",
+          "lines": [
+            24,
+            35
+          ],
+          "fr": "Expliquer les colonnes et unités dans un guide humain bilingue sans renommer les champs JSON/CSV, ni modifier la protection contre les formules de tableur.",
+          "en": "Explain columns and units in bilingual human guidance without renaming JSON/CSV fields or changing spreadsheet-formula protection."
+        }
+      ],
+      "freeze_constraints": [
+        "Conserver le score postérieur et les résultats du banc, ainsi que les formats machine historiques.",
+        "Une traduction de rapport ne doit pas transformer un scénario descriptif en critère principal ou validation instrumentale."
+      ],
+      "related_report_paths": [],
+      "overall_priority": "P1"
+    }
+  ],
+  "separate_findings": [
+    {
+      "id": "CORE-STATUS-01",
+      "category": "output_status_ambiguity_not_translation",
+      "priority": "P2",
+      "path": "src/gar/archive_processing.py",
+      "verified_lines": [
+        194,
+        197,
+        198,
+        226,
+        227,
+        228,
+        284,
+        290,
+        294
+      ],
+      "status": "verified_by_static_reading_not_executed_here",
+      "previously_reported": true,
+      "fr": "Avec enable_shift_stack=False, une sortie précoce pour temps manquants/moins de trois poses ou recalage refusé marque tout de même shift_stack unavailable. La sortie normale plus loin le marque not_requested et conserve shift_stack_requested=False. Les sorties précoces ne conservent pas cette balise. Le lecteur peut donc confondre une option désactivée avec une recherche profonde demandée mais échouée.",
+      "en": "With enable_shift_stack=False, an early exit for missing times/fewer than three frames or refused registration still marks shift_stack unavailable. The later normal exit marks it not_requested and retains shift_stack_requested=False. Early exits omit that marker. Readers may confuse a disabled option with a requested but failed deep search.",
+      "scenario_without_execution": "Call process_window with its default deep option disabled and trigger either listed early-exit condition. Read the explicitly constructed diagnostics and compare them with the later non-deep return.",
+      "handling": "Consigner pour un plan fonctionnel séparé. Dans le texte humain, distinguer explicitement option désactivée et échec d'un profil demandé. Aucun code corrigé pendant BI-01."
+    }
+  ],
+  "functional_review_limit": {
+    "fr": "Un constat de statut déjà signalé est vérifié dans le code public actuel. Aucun autre défaut fonctionnel n'est établi par cette relecture ciblée ; cela ne prouve pas leur absence.",
+    "en": "One previously reported status issue is verified in current public code. This targeted review establishes no other functional defect; it does not prove their absence."
+  },
+  "delivery": {
+    "only_written_path": "docs/i18n/review-core.json",
+    "no_source_or_translation_changes": true,
+    "no_commit_or_publication_by_reviewer": true
+  },
+  "license": "GPL-3.0-or-later",
+  "copyright": "2026 Steve Prud'Homme",
+  "source_snapshot_commit": "8584e0ee47e436e21d60f8a4693df96e6f3737c7"
+}

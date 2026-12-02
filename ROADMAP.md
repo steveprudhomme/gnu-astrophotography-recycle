@@ -360,6 +360,10 @@ Cette étape ne prétend pas traduire tout le dépôt ou terminer sa revue de co
 ROADMAP reste le suivi des tâches. L'inventaire est un état de repérage, pas un second système de gestion ou une certification linguistique.
 Les anciens rapports et sources scientifiques restent conservés. Les réserves de ressources et le quota sont contrôlés entre étapes.
 
+Constats à traiter dans des lots distincts, sans les corriger pendant cet inventaire :
+- [ ] **RC-F1 — Registre privé mal formé.** Valider le type du JSON et de la liste de racines avant leur lecture dans `private_root`, avec message maîtrisé et tests fictifs. Aucun élargissement des destinations autorisées.
+- [ ] **BI-G1 — Harmoniser les termes existants.** Revoir notamment *exposure* utilisé pour « pose » dans les anciens guides anglais, selon le contexte. Le glossaire distingue `frame` et `exposure` sans changer commandes, données ou résultats.
+
 Demande du mainteneur du 2 décembre 2026 : ajouter le chantier de rendre tout le projet bilingue, y compris tous les Markdown, la documentation et le tutoriel.
 Ce chantier transversal complète la reprise. Son ajout ne déclare pas les traductions déjà réalisées.
 
