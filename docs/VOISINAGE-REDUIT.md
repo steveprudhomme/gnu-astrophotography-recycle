@@ -1,5 +1,7 @@
 # Essayer le profil à voisinage réduit
 
+[English version](en/VOISINAGE-REDUIT.md).
+
 Ce parcours compare deux façons de proposer des points dans les mêmes images.
 La référence regarde un voisinage de cinq cases réduites. La nouvelle variante en regarde trois.
 Le [plan publié avant le code](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/785b9dec6c36098bf4982d12d8b0127494374a07) décrit le lot 26.

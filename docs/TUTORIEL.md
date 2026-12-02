@@ -3054,3 +3054,55 @@ Les anciens ateliers ne sont pas rejoués pour cette traduction. Les archives, l
 L’objectif dès 10 ans guide les explications ; aucun essai de compréhension avec un enfant n’est annoncé.
 
 **Vérification du chapitre 61.** Depuis le commit propre `3980a3d`, le bloc exact ci-dessus rend 28 tests réussis en 0,40 s. Les 181 Python antérieurs et 128 médias sont préservés ; 22 paires de documents et 1249 liens/ancres sont contrôlés. Dépendances préparées réutilisées, sans qualification d’installation vierge. Aucun atelier astronomique ou copie expliquée exécuté.
+
+## 62. Lire un essai de détection et vérifier ses limites
+
+**Ce que vous allez apprendre.** Retrouver un guide dans la bonne langue, distinguer un essai fictif d’une observation et lire les commentaires de son atelier.
+Une **injection** est un signal ajouté exprès à une image pour vérifier sa récupération.
+Un **témoin** sert de comparaison. Un **faux candidat** est ici une détection qui ne correspond pas au mobile inventé recherché.
+
+![Ancienne figure entièrement fictive : chaque condition retrouve cinq mobiles, mais deux conditions donnent aussi de nombreux faux candidats](images/limites-detecteur-geometrie.png)
+
+**Lire sans image.** Ce graphique du lot 12 décrit l’ancien prototype sur des images fabriquées, sans recalage.
+Les cinq conditions non alignées sortent volontairement de son hypothèse d’entrée. Ce n’est pas un nouveau test du Seestar.
+Le tableau restitue les deux panneaux ; chaque condition contient cinq séquences :
+
+| Ancienne condition fictive | Mobiles retrouvés | Faux candidats |
+|---|---:|---:|
+| Images alignées | 5/5 | 0 |
+| Dérive 0,05 pixel/s | 5/5 | 0 |
+| Dérive 0,15 pixel/s | 5/5 | 200 |
+| Rotation 0,5 degré | 5/5 | 0 |
+| Rotation 2 degrés | 5/5 | 0 |
+| Dérive 0,15 pixel/s et rotation 2 degrés | 5/5 | 194 |
+
+Une **dérive** déplace tout le champ ; une **rotation** le fait tourner.
+Retrouver les mobiles n’empêche donc pas de proposer aussi des étoiles comme faux mobiles.
+Les zéros de ce tableau ne prouvent aucune tolérance générale aux rotations. Le [guide complet](LIMITES-DETECTEUR.md) donne le protocole et ses réserves.
+
+1. Ouvrir le [choix des méthodes et droits](LIRE-EN-DEUX-LANGUES.md#7-lire-les-essais-et-les-droits).
+2. Choisir les limites du détecteur. Lire le périmètre avant les résultats et comparer avec son miroir anglais.
+3. Repérer les mots « fictif », « refusé » ou « non validé ». Garder la même réserve dans les deux langues.
+4. Ouvrir le [tableau du code expliqué](code-bilingue/README.md), puis `make_moving_demo.py`.
+5. Lire la construction du témoin `control` et de l’image manquante `missing`. Ce sont des choix inventés, pas des objets observés.
+6. Pour une vraie illustration, lire sa notice de licence avant toute réutilisation. L’autorisation de seize FITS précis ne publie pas toutes les archives.
+
+![Schéma bilingue : conserver l’original et lire sa copie expliquée avant de comparer les instructions](images/schema-recettes-commentees.svg)
+
+**Lire sans image.** Les commentaires aident à comprendre les choix. Un contrôle compare ensuite les instructions, sans lancer la copie expliquée.
+Une **docstring** est un texte explicatif placé au début d’un module ou d’une fonction Python.
+Les copies de lecture gardent leurs liens vers les originaux. Elles ne remplacent ni les programmes ni leurs consignes.
+
+Après préparation des outils, depuis le dossier principal :
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Résultat attendu.** Les 36 paires passent la comparaison des empreintes et de la structure des instructions, après retrait des docstrings explicatives.
+Ce contrôle ne rejoue ni les figures historiques ni les recherches astronomiques.
+S’il échoue, conserver le message et vérifier le commit. Ne pas remplacer une empreinte pour faire disparaître l’erreur.
+
+**Petite vérification.** Retrouver 5/5 objets suffit-il pour ne proposer aucun faux candidat ? Réponse : non ; lire les deux colonnes.
+Les guides et commentaires restent un travail en cours. Aucune compréhension enfant ou qualification instrumentale n’est certifiée par leur traduction.

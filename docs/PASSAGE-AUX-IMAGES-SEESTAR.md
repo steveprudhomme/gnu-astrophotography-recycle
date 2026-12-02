@@ -1,5 +1,7 @@
 # Quand essayer les images du Seestar S50 ?
 
+[English version](en/PASSAGE-AUX-IMAGES-SEESTAR.md).
+
 **Le premier pilote sur huit poses Seestar réelles est maintenant terminé : sept alignements acceptés, recherche achevée avec zéro candidat, GIF réel avant/après publié sous CC0.** Le [lot 15](PREPARER-SERIE-SEESTAR.md) a préparé les copies et le [lot 16](PILOTE-MOBILES-SEESTAR.md) les a analysées avec une voie d'intensité adaptée et des contrôles réservés. Ce premier essai ne qualifie pas les performances de détection ni les mesures scientifiques.
 
 ![Trois jalons pour préparer le pilote réel puis les mesures scientifiques](images/passage-seestar-pilote.png)

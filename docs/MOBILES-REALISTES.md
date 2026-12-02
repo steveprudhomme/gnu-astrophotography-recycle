@@ -1,5 +1,7 @@
 # Éprouver le détecteur avec des mouvements représentatifs
 
+[English version](en/MOBILES-REALISTES.md).
+
 Le programme sait retrouver certains points ajoutés artificiellement. Il faut maintenant vérifier si les déplacements qu'il accepte correspondent à ceux que nous voulons étudier. Le plan [**`082e162`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/082e1623b6881eebb4c6903dd24f9964643c80ff) a été committé, publié et contrôlé avant le code. Trois agents travaillent sur l'expérience, ses vérifications et la pédagogie ; leur revue reste interne.
 
 ## Comprendre dès 10 ans

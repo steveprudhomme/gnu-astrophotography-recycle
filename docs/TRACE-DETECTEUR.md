@@ -1,5 +1,7 @@
 # Regarder les décisions internes du détecteur
 
+[English version](en/TRACE-DETECTEUR.md).
+
 Le [diagnostic précédent](DIAGNOSTIC-MANQUES.md) a trouvé où le support manquait déjà : 17 ajouts artificiels du fond réel n'avaient un point proche que dans zéro à quatre images, au lieu des cinq nécessaires. Il ne regardait pas les pixels et ne départageait pas les critères internes du détecteur. Cette nouvelle recette **rejoue le détecteur inchangé pour tracer ses décisions** ; elle ne recherche aucune nouvelle trajectoire et ne remplace aucun candidat.
 
 Le plan [**`08219f0`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/08219f018968d05479248fab4277144f8c93d45a), avec le mandat des trois agents, a été committé et publié avant le code. Le coordinateur réunit diagnostic, vérification et pédagogie, avec des fichiers distincts. Leur revue est interne : elle n'est pas une qualification scientifique indépendante.

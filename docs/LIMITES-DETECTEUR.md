@@ -1,5 +1,7 @@
 # Mesurer les limites du détecteur, sans le modifier
 
+[English version](en/LIMITES-DETECTEUR.md).
+
 Le plan **[`6f3e6c5`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/6f3e6c524cb3678fea43e42f32e83b651ebca684)** a été committé, publié et vérifié sur GitHub **avant le code et les essais** du lot 12. Le moteur reste celui de l’Alpha **0.10.0a1** ; seules les recettes du banc d’essai, leurs contrôles et les documents évoluent. Les seuils du [contrat initial](CONTRAT-MOBILES-SYNTHETIQUES.md) ne sont pas ajustés sur ces résultats.
 
 ## Question et périmètre

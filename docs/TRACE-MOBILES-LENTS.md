@@ -1,5 +1,7 @@
 # Voir pourquoi le détecteur ne propose pas un point
 
+[English version](en/TRACE-MOBILES-LENTS.md).
+
 Ce parcours examine six absences : les trois premières photos de chacun des deux fonds fictifs irréguliers.
 Les photos suivantes et leurs témoins servent de comparaison. Les anciens résultats restent conservés.
 Le [plan publié avant le code](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/61fc2b8181cfae8f851471cce55004f1cc995ead) décrit le lot 25.

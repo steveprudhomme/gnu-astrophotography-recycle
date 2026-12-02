@@ -3058,3 +3058,55 @@ Earlier workshops are not rerun for this translation. Archives, USB and external
 The age 10 goal guides these explanations; no comprehension trial with a child is claimed.
 
 **Chapter 61 verification.** From clean commit `3980a3d`, the exact block above gives 28 tests passed in 0.40 s. All 181 earlier Python files and 128 media are preserved; 22 document pairs and 1249 links/anchors are checked. Prepared dependencies reused, without fresh-installation qualification. No astronomical workshop or explained copy executed.
+
+## 62. Read a detection trial and check its limits
+
+**What you will learn.** Find a guide in the right language, distinguish a synthetic trial from an observation and read its workshop comments.
+An **injection** is a signal deliberately added to an image to check recovery.
+A **control** provides a comparison. Here a **false candidate** is a detection that does not match the invented moving target.
+
+![Earlier wholly synthetic figure: every condition recovers five moving targets, but two conditions also produce many false candidates](../images/limites-detecteur-geometrie.png)
+
+**Read without the image.** This batch 12 chart describes the earlier prototype on generated images, without registration.
+The five nonaligned conditions deliberately exceed its input assumption. This is not a new Seestar test.
+The table restates both panels; each condition contains five sequences:
+
+| Earlier synthetic condition | Moving targets recovered | False candidates |
+|---|---:|---:|
+| Aligned images | 5/5 | 0 |
+| Drift 0.05 pixel/s | 5/5 | 0 |
+| Drift 0.15 pixel/s | 5/5 | 200 |
+| Rotation 0.5 degree | 5/5 | 0 |
+| Rotation 2 degrees | 5/5 | 0 |
+| Drift 0.15 pixel/s and rotation 2 degrees | 5/5 | 194 |
+
+**Drift** shifts the whole field; **rotation** turns it.
+Recovering moving targets therefore does not prevent stars from also being proposed as false moving targets.
+Zeros in this table prove no general tolerance to rotation. The [complete guide](LIMITES-DETECTEUR.md) gives the protocol and limits.
+
+1. Open the [method and rights selection](LIRE-EN-DEUX-LANGUES.md#7-read-trials-and-rights).
+2. Choose detector limits. Read scope before results and compare with its English mirror.
+3. Find “synthetic”, “refused” or “unvalidated”. Keep the same qualification in both languages.
+4. Open the [explained-code table](code-bilingue/README.md), then `make_moving_demo.py`.
+5. Read how the `control` and `missing` cases are built. These are invented choices, not observed objects.
+6. For a real illustration, read its licence notice before reuse. Authorisation for sixteen specific FITS files does not publish every archive.
+
+![Bilingual diagram: preserve the original and read its explained copy before comparing instructions](../images/schema-recettes-commentees.svg)
+
+**Read without the image.** Comments help explain choices. A check then compares instructions without running the explained copy.
+A **docstring** is explanatory text at the start of a Python module or function.
+Reading copies keep links to originals. They replace neither programs nor their instructions.
+
+After preparing the tools, from the main folder:
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Expected result.** All 36 pairs pass hash and instruction-structure comparison, after removing explanatory docstrings.
+This check reruns neither historical figures nor astronomical searches.
+If it fails, keep the message and check the commit. Do not replace a hash to conceal the error.
+
+**Short check.** Does recovering 5/5 objects guarantee no false candidate? Answer: no; read both columns.
+Guides and comments remain work in progress. Translation certifies neither child comprehension nor instrumental qualification.

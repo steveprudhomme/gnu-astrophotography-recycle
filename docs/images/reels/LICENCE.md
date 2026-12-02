@@ -1,5 +1,7 @@
 # Images Seestar réelles — CC0 1.0 Universal
 
+[English version](../../en/images/reels/LICENCE.md).
+
 À la demande et avec l'autorisation explicite de Steve Prud'Homme, mainteneur et fournisseur des observations, reçue puis réaffirmée le **17 novembre 2026**, les cinq fichiers suivants sont mis à disposition sous **CC0 1.0 Universal**. L'autorisation réaffirmée couvre le GIF du pilote et ses illustrations, en plus des deux PNG initiaux.
 
 | Fichier couvert | Nature | SHA-256 du média publié |

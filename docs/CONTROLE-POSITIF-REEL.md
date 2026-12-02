@@ -1,5 +1,7 @@
 # Préparer un contrôle avec un objet mobile connu
 
+[English version](en/CONTROLE-POSITIF-REEL.md).
+
 Un **contrôle positif** est un essai où nous savons qu'un objet recherché est présent.
 Il permet de vérifier si le programme le retrouve. Le préparer ne signifie pas qu'il a réussi.
 Ce lot conserve les seuils et les moteurs. Il ne lance aucune détection, aucun alignement ou recherche de trajet.

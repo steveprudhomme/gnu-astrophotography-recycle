@@ -1,5 +1,7 @@
 # Examiner plusieurs séries Seestar
 
+[English version](en/ESSAI-SEESTAR-ELARGI.md).
+
 Cet atelier apprend à traiter plusieurs séries avec les mêmes règles.
 Une **pose** est une image prise pendant une exposition. Une **série** contient ici huit poses choisies.
 Un **candidat** est une proposition de trajet. Il reste à vérifier ; son identité n'est pas connue automatiquement.

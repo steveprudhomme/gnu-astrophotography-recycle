@@ -1,5 +1,7 @@
 # Suivre les 26 ajouts manqués sans changer les seuils
 
+[English version](en/DIAGNOSTIC-MANQUES.md).
+
 **Le diagnostic réconcilie les 26 manques du fond réel : neuf ajouts sont hors de la plage de vitesse prévue ; les 17 autres ont trop peu d'images avec une position enregistrée proche dès les détections.** Aucun seuil, résultat ou candidat n'est modifié. Le bilan reste 10 ajouts artificiels retrouvés, 26 manqués et zéro indisponible ; le pilote naturel reste à zéro candidat.
 
 Le plan [**`b69ca08`**](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/b69ca0894acb40c404856ecf482eaf014e799332) a été committé, publié et vérifié sur `codex/diagnostic-manques` avant le code. Les moteurs, le pilote et la recette d'injection sont gelés. Le diagnostic lit les rapports existants : il ne rappelle ni détecteur, filtre stationnaire, recherche de trajectoires, génération ou recalage. Les pixels servent uniquement aux vignettes dessinées ensuite.

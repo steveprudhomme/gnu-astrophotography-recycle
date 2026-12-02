@@ -2,7 +2,7 @@
 
 [English version](../en/code-bilingue/README.md).
 
-Les quatre premiers fichiers Python sont des **copies de lecture de moteurs gelés**. Vingt-quatre copies d’exemples les complètent ci-dessous.
+Les quatre premiers fichiers Python sont des **copies de lecture de moteurs gelés**. Trente-deux copies d’exemples les complètent ci-dessous.
 Leurs commentaires et docstrings sont bilingues. L'application importe toujours les fichiers originaux dans `src/gar/`.
 Ne pas exécuter, importer ou recopier ces fichiers sur les originaux pour faire l'exercice.
 
@@ -47,7 +47,7 @@ L’application reste en `0.17.0-alpha.3` ; ce lot de lecture ne change aucune m
 
 ## Huit exemples supplémentaires
 
-Ces copies expliquent unités, contrôles, refus et limites. Les vingt-huit paires source/copie sont contrôlées par le même index.
+Ces copies expliquent unités, contrôles, refus et limites. Les trente-six paires source/copie sont contrôlées par le même index.
 
 | Original conservé | Copie de lecture | Rôle |
 |---|---|---|
@@ -83,7 +83,29 @@ Les originaux restent ceux du commit `ac1ee001dd4eb62f7711829313cf3c41873b2032`.
 Commencer par le rôle du module, puis lire les unités, les décisions et les limites.
 Un module est un fichier Python ; une fonction rassemble des instructions sous un nom.
 Les dates et catalogues de ces ateliers sont fictifs. Aucun catalogue Gaia ou FITS personnel n’est nécessaire pour cette lecture.
-Les copies contiennent 16 docstrings bilingues. Les 28 paires de l’index gardent les mêmes instructions après retrait des docstrings.
+Les copies contiennent 16 docstrings bilingues. Les 36 paires de l’index gardent les mêmes instructions après retrait des docstrings.
 Ne pas importer ou exécuter les copies : ce contrôle lit leur texte. Il ne teste pas la compréhension d’un enfant ou une méthode scientifique.
 Si une empreinte diffère, conserver le message et vérifier la version ; ne pas remplacer la référence pour faire passer le contrôle.
 Les autres exemples et tests restent à revoir par lots. Ces huit copies ne rendent pas tout le projet déjà commenté en deux langues.
+
+## Huit ateliers de temps et de détection
+
+Ces copies du lot E gardent les instructions du commit `f3f39cfd380b3713572dca3bcb1fa3e8cdff5fda`.
+Un générateur peut aussi appeler des contrôles : lire la fonction entière avant de conclure à son rôle.
+
+| Original conservé | Copie de lecture | Rôle |
+|---|---|---|
+| [make_time_evidence_demo.py](../../examples/make_time_evidence_demo.py) | [FR/EN](examples/make_time_evidence_demo.py) | Déclarations et contradictions temporelles fictives |
+| [make_series_demo.py](../../examples/make_series_demo.py) | [FR/EN](examples/make_series_demo.py) | Douze poses avec dérive du champ |
+| [make_seestar_pilot_demo.py](../../examples/make_seestar_pilot_demo.py) | [FR/EN](examples/make_seestar_pilot_demo.py) | Inventaire, copies et audit du pilote fictif |
+| [make_moving_demo.py](../../examples/make_moving_demo.py) | [FR/EN](examples/make_moving_demo.py) | Grille commune, cas jitter et réponses séparées |
+| [make_slow_motion_demo.py](../../examples/make_slow_motion_demo.py) | [FR/EN](examples/make_slow_motion_demo.py) | Fonds longs, recalage et recherche de référence |
+| [make_asymmetric_slow_demo.py](../../examples/make_asymmetric_slow_demo.py) | [FR/EN](examples/make_asymmetric_slow_demo.py) | Fonds irréguliers et contrôle géométrique |
+| [make_detector_trace_demo.py](../../examples/make_detector_trace_demo.py) | [FR/EN](examples/make_detector_trace_demo.py) | Plans réduits pour lire les portes du détecteur |
+| [make_peak_absence_demo.py](../../examples/make_peak_absence_demo.py) | [FR/EN](examples/make_peak_absence_demo.py) | Plans réduits pour expliquer les maxima |
+
+Ces huit copies ajoutent 27 docstrings FR/EN. Les 36 paires sont indexées ; les autres sources restent à revoir.
+Les deux ateliers lents préparent aussi un bilan de recalage et une recherche sur leurs fonds fictifs, avec refus conservés.
+Les ateliers de traces gardent des plans réduits et des réponses natives séparées. Une réponse connue n’est pas une détection.
+Ne pas importer ou exécuter les copies. Le contrôle AST lit du texte ; il ne rejoue pas ces calculs.
+Une preuve de fidélité des instructions ne démontre ni sensibilité, ni indépendance statistique, ni compréhension par un enfant.

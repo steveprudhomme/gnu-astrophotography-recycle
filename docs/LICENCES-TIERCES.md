@@ -1,5 +1,7 @@
 # Préaudit des licences et procédure de distribution
 
+[English version](en/LICENCES-TIERCES.md).
+
 ## Recette des satellites — 18 novembre 2026
 
 La recette facultative ajoute SGP4 2.27 et PyProj 3.8.0, déclarés MIT dans les distributions installées.

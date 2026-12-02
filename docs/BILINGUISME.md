@@ -222,3 +222,13 @@ Les commandes restent littérales. Déclarations, refus et incertitudes ne devie
 Huit copies supplémentaires expliquent les ateliers fictifs correspondants ; l’index atteint 28 paires.
 Le [chapitre 61](TUTORIEL.md#61-comprendre-les-règles-et-lire-un-atelier-fictif) propose une lecture illustrée, sans lancer ces copies.
 Les originaux et les vingt copies antérieures restent intacts. Les autres guides, messages, modèles et inscriptions graphiques restent à traiter.
+
+## Guides des essais, droits et autres ateliers
+
+Un [instantané après le lot D](i18n/inventory-after-d-2026-12-02.json) décrit `f3f39cf`, avant le lot E : 496 supports, 119 Markdown, 76 sources dont 43 avec miroir suivi. Il reste alors 33 sources sans miroir. Les 189 Python comprennent 161 sources et 28 copies de lecture ; les textes sont lus, les FITS et médias binaires seulement listés. Les relevés antérieurs ne sont pas remplacés.
+
+Le lot E ajoute 27 miroirs de méthode, données, droits et fiches. Le [choix des essais et droits](LIRE-EN-DEUX-LANGUES.md#7-lire-les-essais-et-les-droits) relie ces pages.
+Huit autres copies commentées FR/EN portent l’index à 36 paires. Le [chapitre 62](TUTORIEL.md#62-lire-un-essai-de-détection-et-vérifier-ses-limites) distingue récupération et faux candidats sur une figure historique fictive.
+Les résultats datés et réserves restent conservés, sans nouveau traitement astronomique ni publication d’archives privées.
+Les six Markdown encore sans miroir dans ce périmètre sont SOURCES, DOSSIER-LANCEMENT, VALIDATION-PILOTE et les trois modèles GitHub. Les messages du logiciel, scripts, manuscrit complet et inscriptions des figures restent à examiner séparément.
+Un chemin miroir présent ne prouve ni traduction parfaite, compréhension enfant ou bilinguisme intégral du logiciel.

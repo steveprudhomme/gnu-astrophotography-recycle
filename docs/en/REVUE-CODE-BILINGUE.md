@@ -188,7 +188,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 & $python -m pytest tests/test_bilingual_annotations.py -q
 ```
 
-**Expected result.** 28 pairs pass: four engines and 24 examples. This checks hashes and instructions after removing docstrings for comparison.
+**Expected result.** 36 pairs pass: four engines and 32 examples. This checks hashes and instructions after removing docstrings for comparison.
 If a pair fails, preserve the message and check the repository commit. Do not change hashes to hide the difference.
 A hash is a code computed from file bytes. AST is Python's parsed instruction structure; it is explained earlier in this guide.
 The index records each new recipe's source commit, separate from the first four engines' initial baseline.
@@ -216,3 +216,10 @@ The [copy table](code-bilingue/README.md) links their originals. Comments distin
 [Chapter 61](TUTORIEL.md#61-understand-the-rules-and-read-a-synthetic-workshop) guides reading two workshops and checking all 28 pairs.
 Copies are neither application modules nor launchers. Their fidelity is checked as Python text, without execution.
 Other examples and tests will continue through staged reviews; no claim of exhaustive commenting or scientific validity is made.
+
+## Distinguish construction from analysis in workshops
+
+Eight additional copies explain synthetic time evidence, series, pilot, moving targets, slow backgrounds and detector traces.
+Units, declared times and construction answers are described with their limits. Some slow-background generators also call registration/search preparation: their copies must not be run for a simple reading exercise.
+The [36-pair table](code-bilingue/README.md) and [chapter 62](TUTORIEL.md#62-read-a-detection-trial-and-check-its-limits) link comments, guides and fidelity checking.
+Earlier engines, examples, tests and 28 previous copies remain intact. Any question found keeps a separate task before correction.

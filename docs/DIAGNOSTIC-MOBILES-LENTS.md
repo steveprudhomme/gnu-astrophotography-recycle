@@ -1,5 +1,7 @@
 # Comprendre les points lents manqués
 
+[English version](en/DIAGNOSTIC-MOBILES-LENTS.md).
+
 Ce parcours explique les trois ajouts brillants manqués du lot 23.
 Il utilise leurs mesures conservées. Il ne change aucun ancien candidat, modèle ou seuil.
 Le [plan publié avant le code](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/13ded75ad3f0020316a230647e2c12dfeb655ff8) décrit le lot 24.
