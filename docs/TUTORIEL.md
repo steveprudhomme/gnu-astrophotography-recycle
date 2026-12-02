@@ -2923,3 +2923,5 @@ Si un contrôle échoue, conserver le message et vérifier le commit. Ne pas mod
 
 Les autres guides, l’interface et les inscriptions des figures continuent dans des tâches séparées.
 L’objectif dès 10 ans reste un objectif pédagogique ; aucun essai de compréhension avec des enfants n’est annoncé.
+
+**Vérification du chapitre 58.** Depuis le commit propre `090d04b`, les vingt paires passent en 0,31 s par le bloc exact ci-dessus. Les dépendances préparées sont réutilisées ; ce contrôle ne qualifie pas une installation vierge. Les 157 sources existantes restent intactes. Aucun ancien calcul astronomique ou copie de lecture exécuté.

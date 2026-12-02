@@ -436,6 +436,16 @@ Limites : uniquement textes publics et preuves locales ; aucun accès USB, copie
 Critère de fin : deux miroirs complets fidèles et huit copies de lecture reliées, originaux exacts, commandes identiques, figures décrites, contrôles et limites consignés. Aucune certification normative, scientifique ou de compréhension enfant.
 Quota contrôlé aux étapes terminées ; arrêt au premier point sûr à 75 % disponibles ou moins, sans consommation artificielle.
 
+### Bilan BI-02 C — deux guides et huit lectures supplémentaires
+
+Plan préalable `2c51c9a`, publié et vérifié avant les annotations. Le guide débutant et la reproduction satellitaire sont complets en anglais, avec 34 et 14 blocs exacts, 51 et neuf références d’images conservées.
+Huit copies supplémentaires contiennent 24 docstrings FR/EN ; les vingt paires sont indexées. La revue précise aussi quand le rapport écrit un reçu de refus ; une hypothèse absente lève directement une erreur.
+La revue des appelants conserve le cadre des seize FITS autorisés. Le contrôle de bruit du plan réduit est distinct de celui du résidu natif ; le statut de convergence n’est pas conservé par la mesure. RC-F3 reste à diagnostiquer séparément, sans défaut réel établi.
+Les deux langues clarifient les versions/tests historiques, le renvoi au profil lent, les quadrants, la reprise du projet, le dossier ignoré et le filtre d’époque avant ou après l’observation. Les modules récents sont reliés au parcours d’archives.
+Depuis le commit propre `090d04b` : **20 tests de fidélité réussis en 0,31 s**, par le bloc exact du chapitre 58. Dépendances préparées réutilisées dans un environnement distinct ; aucun ancien exercice astronomique rejoué ou essai d’installation vierge annoncé.
+Les neuf paires documentaires contrôlées conservent titres, commandes, identifiants, valeurs et références des figures. Les 1 211 liens locaux/ancres passent ; 157 sources Python, moteurs, paramètres, données et versions restent intacts.
+L’inventaire ajouté décrit le seul commit `6f820d5`, avant ce lot. Les trois agents et revues restent internes ; pas de certification normative, scientifique ou de compréhension enfant. Version `0.17.0-alpha.3` conservée, sans tag/release ; publication par PR après revue.
+
 ### RC-F3 — questions de robustesse de la mesure de ligne
 
 - [ ] **RC-F3 — Préparer un diagnostic séparé.** La relecture de `examples/satellite_recipe/imaging.py` relève une division par le bruit sans garde locale de valeur nulle/non finie et l’utilisation de `fit.x` sans lecture de `fit.success`. Vérifier d’abord les garanties des appelants et les préconditions, puis planifier des cas fictifs isolés si nécessaire. Aucune erreur sur les images réelles ou influence sur les trois associations n’est établie. Ne pas modifier les recettes, résultats ou seuils pendant le lot C ; toute correction demanderait un plan, des tests et un versionnage distincts.

@@ -437,6 +437,16 @@ Limits: public text and local evidence only; no USB access, additional copy, new
 Completion criterion: two faithful complete mirrors and eight linked reading copies, exact originals, identical commands, described figures, recorded checks and limits. No standards, scientific or child-comprehension certification.
 Quota checked at completed steps; stop at the first safe point with 75 % available or less, without artificial consumption.
 
+### BI-02 C report — two guides and eight further readings
+
+Prior plan `2c51c9a`, published and verified before annotations. The beginner guide and satellite reproduction are complete in English, with 34 and 14 exact blocks and 51 and nine image references preserved.
+Eight further copies contain 24 FR/EN docstrings; all twenty pairs are indexed. Review also clarifies when the report writes a refusal receipt; a missing hypothesis raises an error directly.
+Caller review preserves the scope of sixteen authorised FITS files. The reduced-plane noise check differs from the native-residual check; measurement does not preserve convergence status. RC-F3 awaits separate diagnosis, with no established real-data defect.
+Both languages clarify historical versions/tests, the slow-profile prerequisite, quadrants, project resumption, the ignored folder and epoch filtering before or after observation. Recent modules link to the archive pathway.
+From clean commit `090d04b`: **20 fidelity tests passed in 0.31 s**, through the exact chapter 58 block. Prepared dependencies reused in a separate environment; no old astronomical exercise rerun or fresh-installation trial claimed.
+The nine checked document pairs preserve headings, commands, identifiers, values and figure references. All 1 211 local links/anchors pass; 157 Python sources, engines, parameters, data and versions remain intact.
+The added inventory describes only commit `6f820d5`, before this batch. The three agents and reviews remain internal; no standards, scientific or child-comprehension certification. Version `0.17.0-alpha.3` retained, without tag/release; publication by PR after review.
+
 ### RC-F3 — line-measurement robustness questions
 
 - [ ] **RC-F3 — Prepare a separate diagnostic.** Review of `examples/satellite_recipe/imaging.py` identifies division by noise without a local zero/non-finite guard and use of `fit.x` without reading `fit.success`. First check caller guarantees and preconditions, then plan isolated synthetic cases if needed. No error on real images or influence on the three associations is established. Do not change recipes, results or thresholds during batch C; any correction would need a separate plan, tests and versioning.

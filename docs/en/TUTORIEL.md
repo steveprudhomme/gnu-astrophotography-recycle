@@ -2927,3 +2927,5 @@ If a check fails, preserve the message and verify the commit. Do not change a ha
 
 Other guides, the interface and graphic labels continue as separate tasks.
 The aim from age 10 remains educational; no comprehension test with children is claimed.
+
+**Chapter 58 verification.** From clean commit `090d04b`, all twenty pairs pass in 0.31 s through the exact block above. Prepared dependencies are reused; this check does not qualify a fresh installation. All 157 existing sources remain intact. No old astronomical calculation or reading copy executed.
