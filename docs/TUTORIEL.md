@@ -2968,3 +2968,47 @@ Les sources et calculs historiques restent conservés ; aucune correction de bru
 Le guide distingue le manuel SciPy consulté **1.18.0** de la bibliothèque exécutée **1.18.1**, avec références UQAM-APA.
 
 **Vérification du chapitre 59.** Depuis le commit propre `f09865b`, 44 tests ciblés passent. Les trois blocs du guide et celui de ce chapitre donnent deux paires JSON/CSV identiques au premier essai. Les 157 sources et vingt copies précédentes restent exactes. Dépendances préparées réutilisées ; aucune installation vierge ou observation réelle qualifiée.
+
+## 60. Relire le calcul de quatre traces déjà publiées
+
+**Ce que vous allez apprendre.** Relire le bruit, le statut et les nombres d’une mesure guidée sur des copies locales autorisées.
+Ce contrôle utilise les quatre traces déjà sélectionnées. Il ne cherche aucun nouvel objet.
+Le [guide complet](CONTROLE-MESURES-PUBLIEES.md) donne les outils, les fichiers attendus et les erreurs possibles.
+
+![Illustration réelle historique de S03-08 : extrait seul, puis ancienne mesure et ancienne prévision ; cette figure n’est pas produite par le nouveau contrôle](images/satellites/S03-08-comparison.png)
+
+**Lire sans image.** La figure déjà publiée montre une trace et une ancienne superposition de calculs.
+Elle aide à reconnaître la pose. Elle ne renseigne pas le nouveau statut de l’optimiseur.
+Les trois associations restent plausibles ; `S04-01` reste douteuse et non identifiée.
+
+1. Retrouver la sélection fixée : `S03-03`, `S03-08`, `S04-01`, `S04-04`.
+2. Garder les points initiaux exacts, même lorsqu’ils dépassent le cadre.
+3. Vérifier les outils et les ressources décrits dans le guide.
+4. Choisir une sortie neuve sous `local/`.
+
+Depuis PowerShell dans la copie du projet, après ces vérifications :
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_published_line_measurements.py --output local/controle-mesures-tutoriel-01
+$LASTEXITCODE
+```
+
+**Résultat structurel attendu.** Le programme écrit `audit.json`, `summary.csv` et `resources.json` localement.
+Le code 0 signifie que le rapport est écrit ; il ne confirme ni convergence ni identité.
+Le guide montre comment lire les identifiants et les limites, sans annoncer de nouveau résultat réel dans la documentation publique.
+
+Une **empreinte** est un code calculé à partir d’un fichier. Les empreintes avant et après lecture servent à contrôler son contenu.
+Le programme vérifie les quatre sources avant les pixels et garde une seule image en mémoire à la fois.
+Le budget de chargement est une estimation, distincte du pic mémoire réel.
+La lecture conserve le décodage natif d’Astropy ; aucune image, heure, étoile ou mesure ancienne n’est corrigée.
+
+Dans une fiche, `all_numeric_finite` porte sur les champs de `historical_result`.
+Le statut de l’optimiseur se lit avec son message et les autres signaux.
+**Petite vérification.** Une fin favorable identifie-t-elle un satellite ? Réponse : non ; elle décrit seulement le calcul numérique.
+
+Les nouveaux rapports et comptes réels restent privés dans `local/`. Ne pas les copier dans GitHub.
+Après un arrêt, conserver soi-même le message dans un journal privé ; aucun journal automatique d’arrêt n’est promis.
+Les douze autres poses, les archives privées, l’USB et les services astronomiques restent hors du contrôle.
+Ce parcours ne qualifie ni l’horloge, ni l’astrométrie, ni la photométrie.
+
+**Vérification du chapitre 60.** Au commit propre `a8f3569`, les 80 tests fictifs ciblés passent en 4,31 s. Les quatre blocs publiés sont exécutés ; les rapports numériques et CSV concordent avec le premier essai, sans publier leurs valeurs. Les 179 fichiers Python antérieurs, la figure et les sources choisies sont préservés. Dépendances préparées réutilisées ; aucune installation vierge, précision instrumentale ou identité qualifiée.

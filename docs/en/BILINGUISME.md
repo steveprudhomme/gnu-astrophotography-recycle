@@ -206,3 +206,10 @@ Other guides, the interface, GitHub templates and graphic labels remain on the p
 The RC-F3 review adds an [isolated-measurement guide](ROBUSTESSE-MESURE-LIGNE.md), its mirror and a bilingual diagram.
 The helper and tests contain FR/EN explanations. Tutorial chapter 59 presents four synthetic cases and their limits.
 The twenty earlier reading copies and their originals remain preserved. This step does not complete the other translations.
+
+## A local check explained in both languages
+
+The [guide to four public measurements](CONTROLE-MESURES-PUBLIEES.md) and its mirror describe method and limits.
+The new program and tests have FR/EN comments. Tests use exclusively synthetic files.
+Chapter 60 reuses an authorised historical figure with French and English descriptions. No new real media is published.
+Other guides and the interface still need translation under ROADMAP’s open tasks.

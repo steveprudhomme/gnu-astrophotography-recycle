@@ -2,7 +2,7 @@
 
 [French source](../TUTORIEL.md).
 
-**Translation scope: all 59 chapters.** Chapters 1–56 were translated from commit `f6053ce`; chapter 57 and current navigation were synchronized after PR #32. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
+**Translation scope: all 60 chapters.** Chapters 1–56 were translated from commit `f6053ce`; chapter 57 and current navigation were synchronized after PR #32. This development log preserves historical versions, results and limits. Its commands have not been rerun for this translation; compatibility with the latest version is not implied. Historical English companion sections and verification notes are retained in full alongside translations of the French sections; only their relative links are adjusted.
 
 **Starting out, even at age 10? First open [Build the application, step by step](DEMARRER-DE-ZERO.md).** That guide is part of this tutorial. It includes images for each main task, explained terms, installation from scratch, commands to copy, expected results and troubleshooting for every available module. This file is the detailed development log. The contracts provide further detail.
 
@@ -2972,3 +2972,47 @@ Historical sources and calculations remain preserved; no noise or convergence fi
 The guide distinguishes consulted SciPy manual **1.18.0** from executed library **1.18.1**, with UQAM-APA references.
 
 **Chapter 59 verification.** From clean commit `f09865b`, 44 targeted tests pass. The guide’s three blocks and this chapter’s block produce two JSON/CSV pairs identical to the first trial. All 157 earlier sources and twenty reading copies stay exact. Prepared dependencies reused; no fresh installation or real observation qualified.
+
+## 60. Review the calculation of four previously published streaks
+
+**What you will learn.** Read noise, status and measurement numbers from a guided calculation on authorised local copies.
+This check uses the four previously selected streaks. It searches for no new object.
+The [complete guide](CONTROLE-MESURES-PUBLIEES.md) explains tools, expected files and possible errors.
+
+![Historical real S03-08 illustration: excerpt alone, then earlier measurement and prediction; the new check does not produce this figure](../images/satellites/S03-08-comparison.png)
+
+**Read without the image.** The previously published figure shows a streak and an earlier calculation overlay.
+It helps you recognise the frame. It does not show the new optimizer status.
+The three associations remain plausible; `S04-01` stays doubtful and unidentified.
+
+1. Find the fixed selection: `S03-03`, `S03-08`, `S04-01`, `S04-04`.
+2. Keep the exact initial points, even when they extend outside the frame.
+3. Check the tools and resources described in the guide.
+4. Choose a new output beneath `local/`.
+
+From PowerShell in the project copy, after these checks:
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_published_line_measurements.py --output local/controle-mesures-tutoriel-01
+$LASTEXITCODE
+```
+
+**Expected structure.** The program writes `audit.json`, `summary.csv` and `resources.json` locally.
+Code 0 means the report is written; it confirms neither convergence nor identity.
+The guide shows how to read identifiers and limits, without announcing new real results in public documentation.
+
+A **hash** is a code calculated from a file. Before/after reading hashes help check its contents.
+The program verifies all four sources before pixels and keeps only one image in memory at a time.
+The loading budget is an estimate, separate from actual peak memory.
+Reading preserves Astropy’s native decoding; no image, time, star or earlier measurement is corrected.
+
+In a record, `all_numeric_finite` concerns the fields of `historical_result`.
+Read optimizer status alongside its message and the other signals.
+**Small check.** Does successful termination identify a satellite? Answer: no; it describes only numerical calculation.
+
+New real reports and counts stay private under `local/`. Do not copy them to GitHub.
+After a stop, save the message yourself in a private log; no automatic stop log is promised.
+The other twelve frames, private archives, USB and astronomical services stay outside this check.
+This pathway qualifies neither the clock, astrometry nor photometry.
+
+**Chapter 60 verification.** At clean commit `a8f3569`, all 80 targeted synthetic tests pass in 4.31 s. The four published blocks run; numerical reports and CSV files match the first trial, without publishing their values. All 179 earlier Python files, the figure and selected sources are preserved. Prepared dependencies reused; no fresh installation, instrumental accuracy or identity qualified.

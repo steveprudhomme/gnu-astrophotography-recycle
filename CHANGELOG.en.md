@@ -6,6 +6,8 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 ## 0.17.0-alpha.3 — disabled profiles explicitly not requested
 
+RC-F3/R29-L2 supplement: read-only tool bounded to the four previously selected public frames, exact initial points, provenance checked before pixels and per-frame budget. Thirty-six entirely synthetic tests, float64/uint16 decoding checked, FR/EN guide and chapter 60 with preserved historical illustration. New measurements stay local; no new detection or astronomical result published. Historical function and `gar` surface intact, version retained.
+
 RC-F3/R29-L1 supplement: isolated `line_fit` diagnostic on four arrays fixed before implementation, preserving hash/AST, noise, status, non-finites and serialization. Three actual synthetic calculations and one controlled optimizer response, explicitly distinguished. Twenty-four new tests, FR/EN guide, diagram and chapter 59. Recipes and the `gar` surface remain intact. Real-data impact unassessed; version retained.
 
 BI-02 C supplement: complete English beginner and satellite-reproduction pathways, with figures and commands preserved. Eight further code copies and 24 FR/EN docstrings bring the index to twenty pairs. Old version/test notices, prerequisites, quadrants, pause and epoch filtering are clarified in both languages. Illustrated chapter 58, navigation and a dated inventory added; no historical calculation rerun or application change.

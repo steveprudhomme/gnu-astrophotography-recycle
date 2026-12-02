@@ -2,6 +2,8 @@
 
 [English version](README.en.md).
 
+Le [contrôle borné des mesures publiques](docs/CONTROLE-MESURES-PUBLIEES.md) reprend les quatre lignes déjà sélectionnées, avec une lecture seule et des rapports locaux. La méthode et ses limites sont bilingues ; les nouveaux résultats réels restent privés.
+
 Le [diagnostic de robustesse d’une mesure](docs/ROBUSTESSE-MESURE-LIGNE.md) observe quatre tableaux entièrement fictifs, avec le calcul historique intact. Il distingue coordonnées finies, signaux, statut et écriture JSON ; aucun défaut des observations réelles n’est établi.
 
 Les [missions pour débuter](docs/DEMARRER-DE-ZERO.md) et la [reproduction des passages plausibles](docs/REPRODUIRE-SATELLITES.md) sont maintenant disponibles dans les deux langues. Les [copies de lecture du code](docs/code-bilingue/README.md) ajoutent des explications FR/EN aux originaux conservés.

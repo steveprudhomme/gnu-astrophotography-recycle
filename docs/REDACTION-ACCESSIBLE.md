@@ -11,6 +11,12 @@ Un résumé français et un abstract anglais doivent conserver les mêmes résul
 Cette règle concerne les nouveaux documents et les sections révisées du projet. Elle commence le **17 novembre 2026**.
 Le parcours principal vise les personnes débutantes, dès 10 ans. Les détails techniques restent disponibles après les explications simples.
 
+**Précision bibliographique du 2 décembre 2026.** Pour une page Web, relever sa dernière date de mise à jour lorsqu’elle est indiquée.
+Employer cette date dans la référence. Sans auteur individuel nommé, identifier l’organisme responsable du contenu.
+Garder une date de récupération lorsque la page évolue régulièrement et n’est pas archivée.
+Source vérifiée : [UQAM-APA, règles par type de ressource, page Web](https://style-apa.uqam.ca/regles-par-type-ressource/), consultée le 2 décembre 2026.
+Une date de manuel et une version de bibliothèque exécutée restent deux informations distinctes.
+
 ## Préparer une explication
 
 1. Nommer ce que la personne va apprendre.
