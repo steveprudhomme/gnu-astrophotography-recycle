@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">Lire une recette conservée / Read a preserved recipe</title>
+  <desc id="desc">Schéma explicatif : l’original reste intact, sa copie explique les étapes, puis un test compare les instructions sans exécuter la copie. Explanatory diagram: the original stays intact, its copy explains the steps, then a test compares instructions without running the copy.</desc>
+  <rect width="1100" height="520" fill="#f6f8fc"/>
+  <g font-family="Arial,sans-serif" fill="#142840" text-anchor="middle">
+    <text x="550" y="42" font-size="25" font-weight="bold">Une recette, deux usages / One recipe, two uses</text>
+    <rect x="45" y="85" width="450" height="140" rx="12" fill="white" stroke="#244d72" stroke-width="3"/>
+    <text x="270" y="122" font-size="21" font-weight="bold">1. Original conservé / Preserved original</text>
+    <text x="270" y="160" font-size="21">examples/...</text>
+    <text x="270" y="186" font-size="18">Instructions et empreinte intactes</text>
+    <text x="270" y="212" font-size="18">Instructions and hash unchanged</text>
+    <rect x="605" y="85" width="450" height="140" rx="12" fill="white" stroke="#244d72" stroke-width="3"/>
+    <text x="830" y="122" font-size="21" font-weight="bold">2. Copie expliquée / Annotated copy</text>
+    <text x="830" y="160" font-size="21">docs/code-bilingue/examples/...</text>
+    <text x="830" y="193" font-size="20">Lire seulement / Read only</text>
+    <path d="M270 230 L270 255 L550 255 L550 280 M830 230 L830 255 L550 255" stroke="#244d72" stroke-width="3" fill="none"/>
+    <path d="M540 270 L550 283 L560 270" stroke="#244d72" stroke-width="3" fill="none"/>
+    <rect x="235" y="291" width="630" height="108" rx="12" fill="#e2edf7" stroke="#244d72" stroke-width="3"/>
+    <text x="550" y="328" font-size="23" font-weight="bold">3. Comparer les instructions / Compare instructions</text>
+    <text x="550" y="364" font-size="21">Sans importer la copie / Without importing the copy</text>
+    <text x="550" y="442" font-size="20">Les explications changent, les originaux restent exacts.</text>
+    <text x="550" y="474" font-size="20">Explanations change; originals remain byte-identical.</text>
+    <text x="550" y="506" font-size="18">Schéma sans observation / Diagram without observations</text>
+  </g>
+</svg>

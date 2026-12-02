@@ -157,3 +157,39 @@ Le paquet installé hors ligne et les trois blocs PowerShell ci-dessus sont vér
 Les 35 sources Python du paquet correspondent aux sources vérifiées ; les quatre copies de lecture restent hors du paquet exécuté.
 Trois revues internes couvrent la conservation du code, le registre et le guide bilingue. Elles ne sont ni une validation scientifique indépendante ni un essai de compréhension enfant.
 La revue des exemples/tests et la traduction complète de l’interface restent à faire.
+
+## 8. Lire huit recettes sans les changer
+
+Une **recette** est un programme qui enchaîne des étapes. Le [tableau des copies](code-bilingue/README.md) relie chaque original conservé à sa copie expliquée.
+Ce deuxième lot couvre la préparation, un pilote, un atelier fictif et la reproduction satellitaire ciblée.
+Il conserve toutes les sources Python exécutées. L’inventaire et la première revue gardent leurs propres commits et comptes.
+
+![Schéma explicatif bilingue : conserver un original, lire ses explications, puis comparer les instructions sans importer la copie](images/schema-recettes-commentees.svg)
+
+**Description sans image.** L’original garde ses instructions et son empreinte. Un second fichier explique son rôle, ses entrées, unités, contrôles et limites.
+Un test lit les deux comme du texte Python. Il n’importe ni n’exécute la copie expliquée.
+Le dessin ne contient aucune observation ou capture.
+
+1. Ouvrir le tableau et choisir une recette à comprendre.
+2. Ouvrir son original et sa copie côte à côte dans l’éditeur ou GitHub.
+3. Repérer l’explication du module, puis une fonction.
+4. Lire ses explications françaises et anglaises avant de suivre ses branches.
+5. Utiliser le guide de la recette originale pour toute exécution autorisée ; la copie de lecture n’est pas un lanceur.
+
+**Petite vérification.** Dans `reproduce_series34.py`, repérer les choix de `phase`.
+Quelle branche appelle `prepare` ? Réponse : celle où `args.phase` vaut `prepare`.
+Cet exercice est une lecture : ne pas lancer la copie ou télécharger ses références.
+La recette originale garde ses conditions distinctes de données et de téléchargements.
+
+Pour vérifier la fidélité depuis le dossier principal après installation :
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Résultat attendu.** Douze paires passent : quatre moteurs et huit recettes. Ce contrôle compare empreintes et instructions après retrait des docstrings pour la comparaison.
+Si une paire échoue, conserver le message et vérifier le commit du dépôt. Ne pas changer les empreintes pour masquer la différence.
+Une empreinte est un code calculé depuis les octets d’un fichier. L’AST est la structure des instructions reconnue par Python, expliquée plus haut.
+L’index donne le commit source de chaque nouvelle recette, distinct du commit initial des quatre moteurs.
+Cette preuve contrôle la fidélité du code écrit. Elle ne démontre ni justesse scientifique, traduction complète de l’interface ou compréhension du lecteur.

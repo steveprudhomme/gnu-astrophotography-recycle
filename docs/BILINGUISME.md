@@ -161,3 +161,12 @@ L’application reste en `0.17.0-alpha.2` / `0.17.0a2`. Les annonces de version 
 Les inventaires précédents gardent leur commit et leurs comptes d’origine. Ce sont des instantanés, sans certification de traduction à jour.
 ROADMAP, CHANGELOG, AGENTS, le journal des candidats et les autres guides restent à traduire entièrement.
 Les blocs de commandes sont identiques, commentaires français éventuels compris. Leur sens est expliqué en anglais autour du bloc.
+
+## Huit copies de recettes commentées
+
+Le deuxième lot de lecture ajoute huit copies sous `docs/code-bilingue/examples/`.
+Le [tableau des correspondances](code-bilingue/README.md) donne leurs originaux conservés et leurs rôles.
+Les explications FR/EN couvrent provenance, unités, contrôles, refus et limites scientifiques.
+Les sources de l’application, recettes et tests restent intactes. L’index vérifie maintenant douze paires, avec les quatre moteurs précédents.
+Cela ne termine pas la revue de tous les exemples ou tests. L’application reste en `0.17.0-alpha.3`.
+Un point possible sur les échantillons orbitaux est consigné séparément dans ROADMAP ; aucune explication ne change les anciens calculs ou résultats.

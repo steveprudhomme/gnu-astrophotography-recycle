@@ -157,3 +157,39 @@ The offline installed package and the three PowerShell blocks above were checked
 The 35 packaged Python sources match the verified sources; the four reading copies stay outside the runtime package.
 Three internal reviews cover code preservation, the registry and the two-language guide. They are not independent scientific validation or a child comprehension test.
 Examples, tests and complete interface translation remain future work.
+
+## 8. Read eight recipes without changing them
+
+A **recipe** is a program linking several steps. The [reading-copy table](code-bilingue/README.md) connects each preserved original with its annotated copy.
+This second batch covers preparation, a pilot, a synthetic workshop and the targeted satellite reproduction.
+It preserves all executed Python sources. The earlier inventory and first review retain their own commits and counts.
+
+![Bilingual explanatory diagram: preserve an original, read its annotations, then compare instructions without importing the copy](../images/schema-recettes-commentees.svg)
+
+**Description without the image.** The original keeps its instructions and hash. A second file explains its purpose, inputs, units, checks and limits.
+A test reads both as Python text. It never imports or executes the annotated copy.
+The drawing contains no observation or screenshot.
+
+1. Open the table and select a recipe to understand.
+2. Open its original and reading copy side by side in your editor or GitHub.
+3. Find the module explanation, then one function.
+4. Read its French and English explanations before following its branches.
+5. Use the existing recipe guide for any authorised execution; the reading copy is not a launcher.
+
+**Small check.** In `reproduce_series34.py`, find the `phase` choices.
+Which branch calls `prepare`? Answer: the branch where `args.phase` equals `prepare`.
+This is a reading exercise; do not run the copy or download references for it.
+The original recipe keeps its separate data and download conditions.
+
+To check fidelity from the project root after installation:
+
+```powershell
+$python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
+& $python -m pytest tests/test_bilingual_annotations.py -q
+```
+
+**Expected result.** Twelve pairs pass: four engines and eight recipes. This checks hashes and instructions after removing docstrings for comparison.
+If a pair fails, preserve the message and check the repository commit. Do not change hashes to hide the difference.
+A hash is a code computed from file bytes. AST is Python's parsed instruction structure; it is explained earlier in this guide.
+The index records each new recipe's source commit, separate from the first four engines' initial baseline.
+This evidence checks written code fidelity. It does not establish scientific correctness, complete English-interface coverage or reader comprehension.

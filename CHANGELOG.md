@@ -4,6 +4,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
+Complément RC-BI-02, lot2 : huit recettes relues dans des copies commentées FR/EN. Douze paires source/copie au total, index des empreintes et instructions conservées. Les originaux et l’application restent intacts ; aucune recette ou observation relancée. Guides, schéma fictif et tutoriel chapitre55 actualisés. Un point de validité des échantillons orbitaux reste une tâche diagnostique distincte, sans impact réel établi.
+
 - Sans activation de `--shift-stack`, les refus précoces de temps ou de recalage conservent `shift_stack: not_requested`. Avec activation explicite, l’indisponibilité et sa raison restent conservées.
 - Correction de restitution seulement : calculs, seuils, autres profils, candidats et modèles inchangés. Les anciens rapports ne sont pas réécrits ; les signatures de sources/version changent.
 - Vérification : 14 échecs avant correctif, puis les 43 mêmes tests verts ; 28 comparaisons conservent les autres champs. Suite complète : 1 213 tests, quatre avertissements fictifs attendus. Reproduction propre `6e47b4c` : 152 tests ciblés, quatre blocs du guide et paquet installé hors ligne.

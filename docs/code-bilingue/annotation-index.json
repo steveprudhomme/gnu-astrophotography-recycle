@@ -15,7 +15,8 @@
       "annotated_sha256": "03381409d248b1747950349e1b0ccfc43a0c57d5c7f864293981df6948d7afdd",
       "ast_equal_without_docstrings": true,
       "runtime_bytes_restored_exactly": true,
-      "reading_copy_imported_by_application": false
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "4c862909c0039800ff6454058a4f31ad101ffa7b"
     },
     {
       "runtime_source": "src/gar/moving.py",
@@ -24,7 +25,8 @@
       "annotated_sha256": "b08f7aa1d926fea13a24324abe3be61208df79c7565a179dd81c302c4d574b00",
       "ast_equal_without_docstrings": true,
       "runtime_bytes_restored_exactly": true,
-      "reading_copy_imported_by_application": false
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "4c862909c0039800ff6454058a4f31ad101ffa7b"
     },
     {
       "runtime_source": "src/gar/moving_reports.py",
@@ -33,7 +35,8 @@
       "annotated_sha256": "8314f30103f8fbe44914729593d954732487333af1393b5da22b1de651a9dabb",
       "ast_equal_without_docstrings": true,
       "runtime_bytes_restored_exactly": true,
-      "reading_copy_imported_by_application": false
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "4c862909c0039800ff6454058a4f31ad101ffa7b"
     },
     {
       "runtime_source": "src/gar/slow_moving.py",
@@ -42,6 +45,87 @@
       "annotated_sha256": "447182a2c777341a35565525077826d3e7ac5355465350db3c94ef6d4a8871fb",
       "ast_equal_without_docstrings": true,
       "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "4c862909c0039800ff6454058a4f31ad101ffa7b"
+    },
+    {
+      "runtime_source": "examples/run_seestar_pilot.py",
+      "annotated_copy": "docs/code-bilingue/examples/run_seestar_pilot.py",
+      "runtime_sha256": "605504751a6bbc25ffd1134b4c55efcebf47baf31ce044b70c229f47c9553e08",
+      "annotated_sha256": "6c4fd890027cae8aaa7473e4286c859a3933726f3fff5e17dabe87afa3b83802",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/make_archive_demo.py",
+      "annotated_copy": "docs/code-bilingue/examples/make_archive_demo.py",
+      "runtime_sha256": "db225a9ecfafa506458453bcb3274ac4e333bea8f8661b22daa72346f61422dd",
+      "annotated_sha256": "12a9ec22cefee639d7558ca7021483feb805caf516aadf9f290ca75ea611e31c",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/prepare_archive_pilot.py",
+      "annotated_copy": "docs/code-bilingue/examples/prepare_archive_pilot.py",
+      "runtime_sha256": "66dafa1d20ea5db5cc360c740a82910252a54f12d32f8fb5e4681b569cb7c398",
+      "annotated_sha256": "f1704d8e0b87b635dd5d76e82cfe1e5d2b83f878903f55e0565e97bef85c8dac",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/prepare_seestar_series.py",
+      "annotated_copy": "docs/code-bilingue/examples/prepare_seestar_series.py",
+      "runtime_sha256": "10d40fa0896b5d4663e872cc223c771318ffe19ef732c537c3a7759dab42e004",
+      "annotated_sha256": "43073bafbeeacfe975aa008243f0e196d44de9a7c4cc178da958db04c5db9197",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/copy_survey_worksets.py",
+      "annotated_copy": "docs/code-bilingue/examples/copy_survey_worksets.py",
+      "runtime_sha256": "d2db96801c0530dc1936de8173c77fc4104b11ddafe13b878ad5ab03d87c0034",
+      "annotated_sha256": "3b7372d5c1c88a226b3a717c601a2f48ca9472a8b6cf7291c4a0373e23b886d1",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/reproduce_series34.py",
+      "annotated_copy": "docs/code-bilingue/examples/reproduce_series34.py",
+      "runtime_sha256": "488e9ab4b2f2463f314ccb16fbc6a8f34e783e1f1aff602150beaf2907045e18",
+      "annotated_sha256": "4d3539524c4d999facc09ea1924b5b840c0d6df7b7a7a79166b36a86e2f27ff1",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/satellite_recipe/orbit.py",
+      "annotated_copy": "docs/code-bilingue/examples/satellite_recipe/orbit.py",
+      "runtime_sha256": "6e74694934eeb00978fe00ead00a9fdebdafdeade308ad4e4ec8b01097830c4a",
+      "annotated_sha256": "59335a1ed805c3c5ddca7eac451715066a36f82dd010fcbfc787dd49de931830",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/satellite_recipe/pipeline.py",
+      "annotated_copy": "docs/code-bilingue/examples/satellite_recipe/pipeline.py",
+      "runtime_sha256": "dbaa91db0b8d4250fbc0dab112f7a7c02df49346d07a8967ab4096866da61e40",
+      "annotated_sha256": "b82a968c9c4cdb944077ecb808159caf229802ab67db7b168798dfd753796851",
+      "source_baseline_commit": "db874affa2f4b0f98e47d430a8590716bcaf734c",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_preserved_exactly": true,
       "reading_copy_imported_by_application": false
     }
   ]
