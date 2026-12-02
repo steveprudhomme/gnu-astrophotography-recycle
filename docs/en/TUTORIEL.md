@@ -980,7 +980,7 @@ Plan [**`8f5a64b`**](https://github.com/steveprudhomme/gnu-astrophotography-recy
 
 Across eight photographs, the telescope can move: all stars slide together. We calculate the rotation and displacement that bring their positions back into the first photograph. About a quarter of stars are held out as checks before calculation. They serve neither hypotheses nor fitting. If checks cannot verify the result, searching is blocked.
 
-The 2×2 average gives an intensity plane for searching, not a calibrated colour. Blocks containing a non-finite pixel or one ≥65 000 are masked. Detected positions return to native coordinates through `2*x+0,5`. Only those positions are transformed to measure trajectories; exact FITS files are never rewritten. GIF interpolation is only a display tool.
+The 2×2 average gives an intensity plane for searching, not a calibrated colour. Blocks containing a non-finite pixel or one ≥65 000 are masked. Detected positions return to native coordinates through `2*x+0,5`. Here the comma marks the decimal part. In a Python expression, write 0.5 for one half. Only those positions are transformed to measure trajectories; exact FITS files are never rewritten. GIF interpolation is only a display tool.
 
 ![Synthetic exercise for the new recipe: raw on the left, aligned display on the right](../images/exemple-pilote-seestar.gif)
 
@@ -1912,7 +1912,7 @@ This diagram presents a method; it does not show an identified satellite in thes
 
 ### Check available information
 
-Both series contain 16 local frames. Their hashes agree with copy reports.
+Together, the two series contain 16 local frames. Their hashes agree with copy reports.
 Each exposure lasts 10 seconds. Times are distinct and site information is constant.
 The time scale is not explicitly declared. No complete sky model is recorded in these FITS files.
 The pixel-to-sky link must therefore be established and checked before precise comparison.
@@ -2766,7 +2766,7 @@ A point excluded from ranking can therefore still contribute elsewhere. The draw
 
 A **sample** here combines an invented time and position.
 A **mask** selects some samples using yes/no values.
-Declared code, finite values, horizon and segment membership remain distinct conditions.
+Declared error code, finite values, horizon and segment membership remain distinct conditions.
 Being outside the segment is not automatically a numerical error.
 
 1. Prepare the output variable with the guide's first block.

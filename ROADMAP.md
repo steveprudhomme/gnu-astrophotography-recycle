@@ -435,6 +435,14 @@ Attribution isolée : les trois agents ne modifient pas les sources françaises 
 Critère de fin : six miroirs complets fidèles, navigation/langue et portée vérifiées ; commandes/images originales intactes, aucune prétention d’essai enfant ou de conformité complète.
 Le quota est vérifié aux points de reprise ; arrêt au premier point sûr à 75 % disponibles ou moins. Un document inachevé conserve sa progression clairement indiquée ; aucune fausse complétude.
 
+### Bilan BI-02 B, groupe B — tutoriel complet
+
+Les 57 chapitres possèdent leur miroir anglais complet. Les chapitres 1–56 viennent de la source figée `f6053ce` ; le chapitre 57 et les liens sont synchronisés après la PR nº 32.
+Reproduction statique depuis le commit propre `8c85c66` : 55 blocs exacts, mêmes niveaux de titres, identifiants et nombres ; 446 liens locaux/ancres contrôlés et 94 références de figures conservées dans le même ordre. Les 157 sources Python restent intactes.
+La revue interne ciblée conserve les restrictions, heures non qualifiées, limites des moteurs et résultats négatifs. Trois précisions pédagogiques suivent : total de seize poses pour les deux séries, code d’erreur déclaré et virgule décimale dans une formule historique.
+Les anciennes analyses ne sont pas rejouées. Le parcours débutant séparé et plusieurs guides restent à traduire ; les inscriptions dans certaines figures restent françaises avec leur description anglaise.
+Les pages d’entrée anglaises mènent désormais aux chapitres traduits. Version `0.17.0-alpha.3` conservée ; aucun FITS, USB ou service astronomique ouvert. Aucun niveau de lecture, conformité ou validité scientifique certifié.
+
 ### Bilan BI-02 B, groupe C — quatre miroirs complets
 
 Plan préalable `f6053ce`. Les quatre pages de règles/journaux sont traduites entièrement : AGENTS, CHANGELOG, JOURNAL-CANDIDATS et REDACTION-ACCESSIBLE.

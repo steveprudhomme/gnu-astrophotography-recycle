@@ -976,7 +976,7 @@ Le plan [**`8f5a64b`**](https://github.com/steveprudhomme/gnu-astrophotography-r
 
 Sur huit photos, le télescope peut bouger : toutes les étoiles glissent ensemble. Nous calculons la rotation et le déplacement qui ramènent leurs positions dans la première photo. Environ un quart des étoiles est réservé comme témoin avant le calcul ; elles ne servent ni aux hypothèses ni à l'ajustement. Si les témoins ne permettent pas de vérifier le résultat, la recherche est bloquée.
 
-La moyenne 2×2 donne un plan d'intensité pour la recherche, pas une couleur calibrée. Les blocs contenant un pixel non fini ou ≥65 000 sont masqués. Les positions détectées reviennent en coordonnées natives par `2*x+0,5`. Seules ces positions sont transformées pour mesurer les trajectoires ; les FITS exacts ne sont jamais réécrits. L'interpolation du GIF est uniquement un outil d'affichage.
+La moyenne 2×2 donne un plan d'intensité pour la recherche, pas une couleur calibrée. Les blocs contenant un pixel non fini ou ≥65 000 sont masqués. Les positions détectées reviennent en coordonnées natives par `2*x+0,5`. Ici, la virgule indique la partie décimale. Dans une expression Python, écrire 0.5 pour une moitié. Seules ces positions sont transformées pour mesurer les trajectoires ; les FITS exacts ne sont jamais réécrits. L'interpolation du GIF est uniquement un outil d'affichage.
 
 ![Exercice fictif de la nouvelle recette : brut à gauche, affichage aligné à droite](images/exemple-pilote-seestar.gif)
 
