@@ -1,5 +1,8 @@
 # Préparer une galerie cohérente
 
+**Actualisation C5.** La [galerie complète](CONTRAT-FOUILLE-ARCHIVES.md#galerie) intègre cette règle et la prélecture des en-têtes avant pixels.
+Les mentions du branchement local ci-dessous décrivent la publication préparatoire C3.
+
 Ce guide R29-C3 vise les personnes débutantes, avec des explications dès 10 ans.
 Il suit les [règles de rédaction accessible](REDACTION-ACCESSIBLE.md) du projet.
 La structure, les mots définis, les étapes courtes et les descriptions d'images appliquent ces repères.

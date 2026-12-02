@@ -29,6 +29,17 @@ import hashlib
 import json
 
 
+def _positive_integer(text):
+    """FR : Entier strictement positif. EN: Strictly positive CLI integer."""
+    try:
+        value = int(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError('Un entier positif est requis.') from exc
+    if value <= 0:
+        raise argparse.ArgumentTypeError('Un entier positif est requis.')
+    return value
+
+
 def source_commit():
     try:
         result = subprocess.run(["git", "rev-parse", "HEAD"],
@@ -49,6 +60,28 @@ def main(argv=None):
     command = sub.add_parser("inventory", help="Hacher et relever les en-têtes FITS.")
     command.add_argument("source", type=Path, help="Dossier des archives originales.")
     command.add_argument("--output", required=True, type=Path, help="Nouveau dossier de rapports, hors des archives.")
+    archive = sub.add_parser('archive-survey', help='Fouiller les copies locales et rendre compte de chaque fichier inventorié.')
+    archive.add_argument('inventory', type=Path)
+    archive.add_argument('--workset', type=Path, nargs='+', required=True, help='Manifestes des copies vérifiées.')
+    archive.add_argument('--output', type=Path, required=True)
+    archive.add_argument('--local-root', type=Path, default=Path.cwd()/'local',
+                         help='Racine privée contenant toutes les entrées et sorties de cette fouille.')
+    archive.add_argument('--resume', action='store_true', help='Reprendre seulement si entrées et code sont identiques.')
+    archive.add_argument('--exploratory-registration', action='store_true', help='Autoriser un recalage faible distinct, jamais qualifié scientifiquement.')
+    archive.add_argument('--shift-stack', action='store_true', help='Activer la recherche profonde sur sa grille bornée, avec alertes non calibrées.')
+    archive.add_argument('--gallery', type=Path, help='Nouveau dossier de galerie privée, dans la racine locale.')
+    archive.add_argument('--references', type=Path, help='Éphémérides locales explicites, sans requête réseau.')
+    archive.add_argument('--source-map', type=Path, help='Table JSON locale ancien chemin:identifiant complet. / Local provenance map.')
+    archive.add_argument('--maximum-load-mib', type=_positive_integer, default=256,
+                         help='Budget estimé de chargement en Mio, défaut 256. / Estimated input loading budget in MiB.')
+    gallery = sub.add_parser('archive-gallery', help='Créer les médias d’une fouille locale ou de candidats choisis.')
+    gallery.add_argument('survey', type=Path)
+    gallery.add_argument('--output', type=Path, required=True)
+    gallery.add_argument('--candidate', nargs='+', help='Identifiants exacts des candidats à illustrer.')
+    gallery.add_argument('--media-limit', type=int, default=12)
+    gallery.add_argument('--local-root', type=Path, default=Path.cwd()/'local')
+    gallery.add_argument('--maximum-load-mib', type=_positive_integer, default=256,
+                         help='Budget estimé par pose en Mio, défaut 256. / Per-frame estimated loading budget in MiB.')
     sessions_command = sub.add_parser("sessions", help="Regrouper les poses d’un manifeste existant.")
     sessions_command.add_argument("manifest", type=Path, help="manifest.json issu de l’inventaire.")
     sessions_command.add_argument("--output", required=True, type=Path, help="Nouveau dossier de rapports privés.")
@@ -88,6 +121,66 @@ def main(argv=None):
     moving.add_argument('--truth', type=Path, required=True)
     moving.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.command == 'archive-gallery':
+        from .archive_privacy import private_root
+        from .astrometry import local_path
+        from .archive_gallery import write_archive_gallery
+        try:
+            base = private_root(args.local_root, Path.cwd()/'local')
+            survey_path = local_path(args.survey, base)
+            result = json.loads(survey_path.read_text(encoding='utf-8'))
+            report = write_archive_gallery(result, args.output, base,
+                media_limit=args.media_limit, candidate_ids=args.candidate,
+                maximum_load_bytes=args.maximum_load_mib*1024*1024)
+            print(json.dumps(report, ensure_ascii=False))
+            return 0
+        except (ValueError, OSError, ImportError) as exc:
+            print(f'Erreur : {exc}', file=sys.stderr)
+            return 1
+    if args.command == 'archive-survey':
+        from .archive_survey import run_archive_survey
+        from .archive_identification import assess_identifications, validate_references
+        from .archive_provenance import parse_source_map_json
+        from .workset import digest
+        from .archive_privacy import private_root
+        from .astrometry import local_path
+        try:
+            base = private_root(args.local_root, Path.cwd()/'local')
+            # FR : Refuser les entrées auxiliaires avant de traiter les pixels.
+            # EN: Reject invalid auxiliary inputs before expensive pixel work.
+            source_map = parse_source_map_json(local_path(args.source_map, base).read_text(encoding='utf-8-sig')) if args.source_map else None
+            reference_path = local_path(args.references, base) if args.references else None
+            reference_hash = digest(reference_path) if reference_path else None
+            references = json.loads(reference_path.read_text(encoding='utf-8-sig')) if reference_path else []
+            validate_references(references)
+            detector = None
+            if args.shift_stack and args.exploratory_registration:
+                from .archive_processing import process_window_exploratory_deep
+                detector = process_window_exploratory_deep
+            elif args.shift_stack:
+                from .archive_processing import process_window_deep
+                detector = process_window_deep
+            elif args.exploratory_registration:
+                from .archive_processing import process_window_exploratory
+                detector = process_window_exploratory
+            result = run_archive_survey(args.inventory, args.workset, args.output, base,
+                resume=args.resume, detector=detector, source_map=source_map,
+                maximum_load_bytes=args.maximum_load_mib*1024*1024)
+            if reference_path and digest(reference_path) != reference_hash:
+                raise ValueError('Le fichier de références a changé pendant la fouille.')
+            assess_identifications(result, references)
+            result['identification_summary']['reference_file_sha256'] = reference_hash
+            (args.output/'survey.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+            if args.gallery:
+                from .archive_gallery import write_archive_gallery
+                write_archive_gallery(result, args.gallery, base,
+                    maximum_load_bytes=args.maximum_load_mib*1024*1024)
+            print(json.dumps(result['summary'], ensure_ascii=False))
+            print(f'Bilan local : {args.output.resolve()}')
+            return 0 if result['summary']['archive_fully_analysed'] else 2
+        except (ValueError, OSError, ImportError) as exc:
+            print(f'Erreur : {exc}', file=sys.stderr)
+            return 1
     if args.command == 'moving-synthetic':
         from .moving import run_moving_synthetic
         try:

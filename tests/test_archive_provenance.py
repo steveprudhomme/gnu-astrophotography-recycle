@@ -11,6 +11,17 @@ import pytest
 
 from gar.archive_provenance import SourceResolver, normalize_source_map, resolve_copy_source
 
+
+@pytest.mark.parametrize('text', ['{"x":"a","x":"a"}', '{"A/B":"x","a\\\\b":"x"}', '[]', 'null'])
+def test_json_source_map_rejects_literal_and_normalized_duplicates(text):
+    from gar.archive_provenance import parse_source_map_json
+    with pytest.raises(ValueError):
+        parse_source_map_json(text)
+
+
+def test_json_source_map_returns_canonical_mapping():
+    from gar.archive_provenance import parse_source_map_json
+    assert parse_source_map_json('{"Old/A.fit":"Z:/Source/A.fit"}') == {'old/a.fit': 'z:/source/a.fit'}
 A = 'Z:/archive-A/champ/pose.fit'
 B = 'Z:/archive-B/champ/pose.fit'
 REL = 'champ/pose.fit'

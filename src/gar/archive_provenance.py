@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
-"""Pure source-identity decisions for the unfinished archive survey.
+"""FR : Décider la provenance déclarée sans ouvrir le support source.
+
+EN: Pure source-identity decisions for the experimental archive survey.
 
 Identifiers follow the project's Windows inventory convention: case-insensitive,
 with either slash separator. They are labels, never paths to probe or open.
@@ -8,8 +10,28 @@ This internal component does not establish that a declared provenance is true;
 copy hashes and inventory provenance still need their separate checks.
 """
 from pathlib import PurePosixPath, PureWindowsPath
+import json
 
 POLICY = 'exact-or-explicit-v1'
+
+
+def parse_source_map_json(text):
+    """FR : Lire une table sans perdre de clés répétées.
+
+    EN: Parse a map without silently discarding duplicate JSON keys.
+    Both literal duplicates and Windows-normalized aliases must refuse.
+    """
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Clé répétée dans la table JSON de provenance.')
+            result[key] = value
+        return result
+    value = json.loads(text, object_pairs_hook=unique_object)
+    if not isinstance(value, dict):
+        raise ValueError('La table JSON de provenance doit être un objet, jamais null.')
+    return normalize_source_map(value)
 
 
 def normalize_source(value):

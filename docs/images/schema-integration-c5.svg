@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+<title id="title">C5 : intégration locale / Local integration</title>
+<desc id="desc">Schéma fictif. Des listes désignent les copies locales. Contrôles avant pixels, recherche par fenêtres et reprise, puis galerie. Les refus et médias différés restent visibles. Fictional diagram: local copies, checks before pixels, window search and resume, gallery. Refusals and deferred media remain visible.</desc>
+<rect width="1100" height="600" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#16324f">
+<text x="40" y="45" font-size="27" font-weight="bold">Du fichier à la fiche / From file to review card</text>
+<text x="40" y="77" font-size="18">SCHÉMA FICTIF / FICTIONAL DIAGRAM — aucune observation / no observation</text>
+<g stroke="#355c7d" stroke-width="2" fill="#eef4f8">
+<rect x="40" y="120" width="290" height="130" rx="12"/><rect x="405" y="120" width="290" height="130" rx="12"/><rect x="770" y="120" width="290" height="130" rx="12"/>
+<rect x="405" y="320" width="290" height="125" rx="12"/><rect x="770" y="320" width="290" height="125" rx="12"/>
+</g>
+<g font-size="21" text-anchor="middle" font-weight="bold">
+<text x="185" y="155">1. Copies locales</text><text x="185" y="185">Local copies</text>
+<text x="550" y="155">2. Contrôler / Check</text><text x="915" y="155">3. Chercher / Search</text>
+<text x="550" y="355">Refus conservés</text><text x="550" y="385">Refusals retained</text>
+<text x="915" y="355">4. Galerie / Gallery</text>
+</g>
+<g font-size="18" text-anchor="middle">
+<text x="185" y="220">Manifestes / Manifests</text>
+<text x="550" y="190">Provenance + SHA-256</text><text x="550" y="220">En-têtes + budget / Headers</text>
+<text x="915" y="190">Fenêtres / Windows</text><text x="915" y="220">Reprise / Resume</text>
+<text x="550" y="420">Une raison / A reason</text>
+<text x="915" y="390">Fiches + PNG + GIF</text><text x="915" y="420">Différés visibles / Deferred visible</text>
+</g>
+<g fill="none" stroke="#16324f" stroke-width="3"><path d="M335 185H395m-12-9 12 9-12 9M700 185H760m-12-9 12 9-12 9M550 255V310m-9-12 9 12 9-12M915 255V310m-9-12 9 12 9-12"/></g>
+<text x="40" y="505" font-size="20" font-weight="bold">Avant les pixels / Before pixels : contrôler tous les en-têtes demandés.</text>
+<text x="40" y="538" font-size="18">Budget de chargement estimé ≠ pic mémoire total / Estimated loading budget ≠ total peak RAM.</text>
+<text x="40" y="570" font-size="18">Candidat ≠ découverte confirmée / Candidate ≠ confirmed discovery.</text>
+</g></svg>

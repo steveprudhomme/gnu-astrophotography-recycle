@@ -2,6 +2,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.1 — intégration expérimentale C5, 2 décembre 2026
+
+- Commandes additives `archive-survey` et `archive-gallery` : copies locales vérifiées, état de chaque entrée, fenêtres enregistrées et reprise avec signature. Les moteurs et seuils historiques restent intacts.
+- Protections C1–C4 intégrées : provenance exacte, refus avant pixels, déclarations cohérentes de galerie et diagnostic de couverture temporelle. Options `--source-map` et `--maximum-load-mib`, refus des clés répétées et du JSON `null` pour une table fournie.
+- Galeries limitées aux images FITS ordinaires 2D non compressées ; contrôle préalable de tous les médias représentés, puis descripteur revérifié avant pixels. Budget estimé par pose, hors panneaux et pic mémoire global ; fiches différées sans ouverture des copies.
+- Origine fictive conservée depuis `GARSYNTH` et après reprise. Sans déclaration suffisante, les images restent de type non qualifié. Références hors ligne vérifiées avant analyse et empreinte conservée ; les coordonnées en pixels seules restent insuffisantes à l'identification.
+- Revue interne à trois agents et commentaires FR/EN. Structure exécutable inchangée pour les fichiers commentés seulement. Contrat et atelier complets FR/EN, tutoriel et schéma bilingue. La traduction globale et la revue de tous les anciens modules restent suivies.
+- Vérification initiale : 1 015 tests fictifs complets, puis 280 tests de fouille après l'ajout du suivi d'origine. La revue ajoute le refus de `null`, vérifié par 45 tests ciblés. Ces ensembles se recouvrent. La reproduction propre finale est consignée dans le bilan C5.
+- Atelier normal figé : vingt poses analysées par jeu, 378 propositions en développement et 279 dans le jeu réservé ; trois médias par jeu. Ces comptes ne sont pas des découvertes ou taux de fausses alertes. Aucun nouveau résultat réel, accès USB, tag ou release.
+
 ## R29-C4 — portée des passages courts, 2 décembre 2026
 
 - Diagnostic temporel autonome : paires de poses autorisées et exclues par le seuil d'amorçage déjà figé, distinctes des hypothèses géométriques. `search_complete` ne signifie pas sensibilité à tous les mobiles.

@@ -2,6 +2,9 @@
 
 [English version](en/PASSAGES-COURTS.md)
 
+**Actualisation C5.** Le diagnostic est maintenant intégré au [pilote complet](CONTRAT-FOUILLE-ARCHIVES.md).
+Les mentions du patch et de la version préparatoire ci-dessous conservent l'historique C4.
+
 Ce guide R29-C4 explique une limite conservée du profil expérimental. Il vise les personnes débutantes, dès 10 ans.
 Il suit les [règles de rédaction accessible](REDACTION-ACCESSIBLE.md), sans niveau scolaire certifié, essai avec un enfant ou conformité complète revendiquée.
 

@@ -1,5 +1,8 @@
 # Savoir de quelle observation vient une copie
 
+**Actualisation C5.** Le [pilote complet](CONTRAT-FOUILLE-ARCHIVES.md) intègre désormais cette règle et l'option `--source-map`.
+Les mentions du branchement local ci-dessous conservent l'état historique de C1 ; aucun ancien patch n'est à appliquer à `0.17`.
+
 Ce guide explique R29-C1. Il vise les personnes débutantes, avec des explications dès 10 ans.
 Il applique les [règles de rédaction du projet](REDACTION-ACCESSIBLE.md).
 Aucun niveau scolaire vérifié, essai avec un enfant ou audit de conformité n'est annoncé.
