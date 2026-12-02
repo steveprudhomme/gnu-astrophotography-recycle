@@ -3156,7 +3156,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 
 **Expected result.** All 36 pairs pass. This check creates no issue and executes no astronomical recipe.
 If it fails, keep the message and check the commit used, without replacing hashes.
-If a language link is missing, check your copy’s version. Template links target public branch `main`; they will be available after merge.
+If a language link is missing, check your copy’s version. Template links target their merged versions on public branch `main`.
 Review boxes are checked only after the stated check. They certify neither discovery nor instrumental accuracy.
 
 The earlier “outputs outside the repository” instruction belongs to historical planning. Some current commands, such as `gar register`, require output beneath `local/` within the project copy, excluded from Git-tracked files. Follow the [command contract](CONTRAT-RECALAGE.md); do not move archives or change guards to satisfy an earlier sentence.

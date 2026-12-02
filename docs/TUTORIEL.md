@@ -3152,7 +3152,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 
 **Résultat attendu.** Les 36 paires passent. Ce contrôle ne crée aucun ticket et n’exécute aucune recette astronomique.
 En cas d’échec, garder le message et vérifier le commit utilisé, sans remplacer les empreintes.
-Si le lien de langue manque, vérifier la version de votre copie. Les liens des modèles visent la branche publique `main` ; ils seront disponibles après leur fusion.
+Si le lien de langue manque, vérifier la version de votre copie. Les liens des modèles visent leurs versions fusionnées dans la branche publique `main`.
 Les cases de revue ne se cochent qu’après la vérification annoncée. Elles ne certifient ni découverte ni précision de l’instrument.
 
 L’ancienne consigne « sorties hors du dépôt » appartient au cadrage historique. Certaines commandes actuelles, comme `gar register`, exigent une sortie sous `local/` dans la copie du projet, exclue des fichiers suivis par Git. Suivre le [contrat de la commande](CONTRAT-RECALAGE.md) ; ne pas déplacer les archives ou modifier les gardes pour satisfaire une ancienne phrase.
