@@ -87,7 +87,8 @@ def test_binary_and_scientific_data_are_not_read(repo,monkeypatch):
     monkeypatch.setattr(Path,'read_text',refuse)
     result = audit.inventory(repo)
     assert all(not r['content_read'] for r in result['records'])
-    assert not result['astronomical_data_contents_read']
+    assert not result['scientific_data_file_contents_read']
+    assert not result['fits_contents_read'] and not result['binary_media_contents_read']
 
 
 def test_git_symlink_mode_is_never_followed(repo):
