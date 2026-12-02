@@ -106,6 +106,21 @@ Une cible déclarée dans un en-tête ne confirme pas sa récupération par le d
 
 **Complément de mesure, avant correction.** Le premier suivi mémoire observait le petit lanceur Windows du Python virtuel, qui crée un autre processus interpréteur. Sa valeur ne mesure pas la mémoire de l'analyse. Conserver cet essai et ses métriques brutes avec cette limite. Le coordinateur fera déclarer son PID à l'interpréteur avant le calcul, ouvrira le suivi sur ce PID puis autorisera le départ. Rejouer les mêmes entrées et paramètres dans une sortie neuve ; vérifier l'équivalence des résultats. Aucune correction applicative ou adaptation de seuil.
 
+### Plan R29-D2 — garder les profils désactivés explicitement non demandés
+
+Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux tests et le correctif.
+Défaut : sans `--shift-stack`, les refus précoces de temps ou de recalage étiquettent encore ce profil `unavailable`.
+Résultat attendu : `not_requested` dans ces branches ; une activation explicite conserve le refus `unavailable` et sa raison.
+
+- [ ] **RD2-01 — Préserver.** Coordinateur : sauvegarde/empreintes des 35 sources, des rapports T1-P et D1, et de la version de départ `647d9e9`. Aucun rapport existant réécrit. Copies locales seulement, aucun USB, pixel réel, catalogue ou nouveau candidat.
+- [ ] **RD2-02 — Vérifier le défaut avant correction.** Agent vérification : nouveau `tests/test_archive_profile_status.py`, cas fictifs sans temps, moins de trois poses, refus/erreur de recalage, activé/désactivé et parcours normal. Les nouveaux cas attendus doivent échouer sur la version de départ. Conserver états des autres profils, candidats, modèles et code de fenêtre. Pas de modification des anciens tests pour accepter une régression.
+- [ ] **RD2-03 — Corriger seulement la restitution.** Agent moteur : `src/gar/archive_processing.py` exclusivement. Limiter le changement aux diagnostics de profils dans les deux sorties précoces ; `shift_stack` non activé devient `not_requested`, avec la même raison que le parcours normal. L’activation explicite conserve les erreurs. Commentaires FR/EN utiles. Aucune formule, détection, association, seuil, modèle, masque, interpolation ou critère modifié. Attendre les preuves rouges avant de coder.
+- [ ] **RD2-04 — Expliquer sans observation.** Agent pédagogie : `docs/PROFILS-NON-DEMANDES.md`, miroir anglais et `docs/images/schema-profils-demandes.svg`. Distinguer non demandé, indisponible, partiel et terminé. Exemple fictif sans FITS, commandes exactes, résultats et erreurs, illustration bilingue décrite sans image. Coordonner le contrat avec les deux autres agents.
+- [ ] **RD2-05 — Intégrer et vérifier.** Coordinateur : comparaison avant/après sur cas fictifs en ne retirant que le diagnostic shift_stack attendu ; tests ciblés puis suite complète stabilisée. Reproduction propre du code et de l’exercice. Adapter contrat/guide de fouille FR/EN, tutoriel chapitre 54, notices courantes README/INSTALL/GOVERNANCE FR/EN et Markdown concernés. Les preuves et inventaires datés restent inchangés.
+- [ ] **RD2-06 — Versionner et publier.** Nouvelle préversion compatible `0.17.0-alpha.3` / `0.17.0a3`, valeurs canoniques et CHANGELOG/VERSIONING FR/EN cohérents. Sources modifiées : anciennes signatures et diagnostics D1 historiques peuvent refuser la correspondance ; conserver le code exact de leurs essais, ne pas changer les empreintes. Publier les étapes, revue/PR, intégration et vérification GitHub/distant/local. Aucun tag/release automatique. Vérifier le quota au point sûr.
+
+Critère de fin : rouge avant correctif, vert après ; seul le diagnostic désactivé change dans les comparaisons, anciennes preuves intactes et guide reproduit. Aucun succès de recherche supplémentaire annoncé.
+
 ### Plan R29-D1 — diagnostiquer les refus conservés, sans nouveau recalage
 
 Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts, tests et diagnostics.
@@ -117,7 +132,7 @@ Les preuves du rejeu T1-P sont les seules entrées réelles ; les rapports diagn
 - [x] **RD1-03 — Vérifier indépendamment en interne.** Agent vérification : nouveau `tests/test_archive_registration_diagnostic.py`, jeux entièrement fictifs. Frontières des six critères, valeurs absentes/non finies, référence, booléens contradictoires et entrée corrompue ; aucun appel scientifique ou entrée réelle dans les tests. Relire le helper et la portée ; ne pas modifier d’autre fichier. Cette revue interne ne vaut pas qualification scientifique.
 - [x] **RD1-04 — Enseigner avec des exemples inventés.** Agent pédagogie : `docs/DIAGNOSTIC-RECALAGE-ARCHIVES.md`, miroir anglais et `docs/images/schema-portes-recalage.svg`. Définir étoile de contrôle, cellule, quadrant, résidu et refus dès 10 ans ; petit rapport fictif reproductible sans FITS, commandes exactes, résultats/erreurs, description sans image. Aucune valeur d’observation nouvelle publiée.
 - [x] **RD1-05 — Exécuter et contrôler.** Coordinateur : contrat des entrées finalisé avant exécution, lecture locale des rapports T1-P conservés, nouveau bilan privé et empreintes avant/après. Expliquer la couverture par fenêtre, garder causes inconnues et contradictions. Vérifier tests ciblés, absence de modification applicative et exercice fictif depuis commit propre. Chapitre 53 du tutoriel, MD, README FR/EN, CHANGELOG et ROADMAP concernés. Pas de grande fouille ni de prétention de récupération naturelle.
-- [ ] **RD1-06 — Publier le diagnostic de méthode.** Plan/étapes committés et publiés, revue et PR, intégration puis contrôle distant/local. Résultats réels détaillés privés ; seule méthode et illustrations fictives publiques. Version applicative `0.17.0-alpha.2` conservée : recette expérimentale sans modification de la surface `gar`, des moteurs ou seuils. Aucun tag/release. R29-D2 reste séparé ; vérifier le quota au point sûr.
+- [x] **RD1-06 — Publier le diagnostic de méthode.** Plan/étapes committés et publiés, revue et PR, intégration puis contrôle distant/local. Résultats réels détaillés privés ; seule méthode et illustrations fictives publiques. Version applicative `0.17.0-alpha.2` conservée : recette expérimentale sans modification de la surface `gar`, des moteurs ou seuils. Aucun tag/release. R29-D2 reste séparé ; vérifier le quota au point sûr.
 
 Critère de fin : chaque modèle conservé reçoit des portes explicites ou une raison d’impossibilité, sans modifier son verdict ; une divergence reste visible. Reproduction fictive propre et anciens rapports préservés.
 
@@ -141,7 +156,7 @@ Le diagnostic réel reste privé. Sa reproduction depuis la copie propre est ide
 Les anciens rapports et sources surveillés restent identiques ; aucune tentative de lecture FITS/support ou connexion n’est signalée par les gardes Python additionnelles.
 Les refus numériques expliquent la couverture partielle du pilote ; ni cause physique unique ni absence d’objet n’est établie. Aucun candidat nouveau ou récupération naturelle.
 Le chapitre 53 et les guides exposent seulement la méthode et des exemples inventés. Les nombres, identifiants et détails réels restent locaux.
-La revue, la PR et la vérification distante/locale terminent RD1-06. R29-D2 reste la prochaine correction de restitution séparée.
+Intégration par la PR nº 28 ; GitHub, référence distante et copies locales concordent à `647d9e9`. R29-D2 reste la prochaine correction de restitution séparée.
 
 ### Bilan T1-P — essai limité, couverture partielle
 
