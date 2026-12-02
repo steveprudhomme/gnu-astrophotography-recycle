@@ -149,12 +149,12 @@ Mission autonome du 2 décembre 2026, avec contrôle du quota entre les étapes 
 Le plan est committé, publié et son commit distant vérifié avant les tests et le code.
 Les copies restent locales ; aucun accès USB, catalogue ou analyse réelle.
 
-- [ ] **C3-01 — Préserver.** Garder les empreintes du travail inachevé et les deux fichiers de départ : `archive_gallery.py` et `test_archive_gallery.py`. Préparer la publication dans une copie Git isolée.
-- [ ] **C3-02 — Prouver les défauts.** Tests fictifs rouges avant correction : un chemin relatif accepté doit produire une fiche valide ; deux identifiants visant le même fichier avec des empreintes contradictoires doivent être refusés avant création de la sortie. Tester aussi le cas sans médias, sans lecture de pixels ou d'empreinte réelle.
-- [ ] **C3-03 — Corriger.** Réutiliser le chemin absolu déjà validé pour les liens des fiches. Contrôler toutes les empreintes déclarées, même si le fichier a déjà été vérifié. Ajouter un registre interne autonome `archive_gallery_integrity.py` qui contrôle forme et cohérence des déclarations sans lire de fichier. Conserver le confinement et la convention actuelle des chemins relatifs depuis le dossier courant.
-- [ ] **C3-04 — Préserver la portée.** Les fiches différées ne lisent toujours pas leurs pixels ni leur empreinte réelle. Leur déclaration est contrôlée, mais leur contenu n'est pas annoncé comme vérifié. Même fichier et même empreinte peuvent être partagés ; des déclarations différentes ne peuvent pas être cachées par le cache.
-- [ ] **C3-05 — Expliquer et publier.** Exemple public entièrement fictif, tests autonomes, guide illustré dès 10 ans selon les normes de rédaction du projet. Fournir patch et empreintes des deux fichiers locaux, comme C1/C2 ; la reproduction publique complète de leur branchement reste C5. Actualiser les Markdown concernés.
-- [ ] **C3-06 — Vérifier.** Tests du composant, intégration fictive et non-régression du lot local ; reproduction depuis commit propre, contrôle du patch, des liens, des licences et des autres fichiers. Revue interne, PR, intégration et comparaison de `main` distant/local. Contrôler à nouveau le quota avant de commencer C4.
+- [x] **C3-01 — Préserver.** Garder les empreintes du travail inachevé et les deux fichiers de départ : `archive_gallery.py` et `test_archive_gallery.py`. Préparer la publication dans une copie Git isolée.
+- [x] **C3-02 — Prouver les défauts.** Tests fictifs rouges avant correction : un chemin relatif accepté doit produire une fiche valide ; deux identifiants visant le même fichier avec des empreintes contradictoires doivent être refusés avant création de la sortie. Tester aussi le cas sans médias, sans lecture de pixels ou d'empreinte réelle.
+- [x] **C3-03 — Corriger.** Réutiliser le chemin absolu déjà validé pour les liens des fiches. Contrôler toutes les empreintes déclarées, même si le fichier a déjà été vérifié. Ajouter un registre interne autonome `archive_gallery_integrity.py` qui contrôle forme et cohérence des déclarations sans lire de fichier. Conserver le confinement et la convention actuelle des chemins relatifs depuis le dossier courant.
+- [x] **C3-04 — Préserver la portée.** Les fiches différées ne lisent toujours pas leurs pixels ni leur empreinte réelle. Leur déclaration est contrôlée, mais leur contenu n'est pas annoncé comme vérifié. Même fichier et même empreinte peuvent être partagés ; des déclarations différentes ne peuvent pas être cachées par le cache.
+- [x] **C3-05 — Expliquer et publier.** Exemple public entièrement fictif, tests autonomes, guide illustré dès 10 ans selon les normes de rédaction du projet. Fournir patch et empreintes des deux fichiers locaux, comme C1/C2 ; la reproduction publique complète de leur branchement reste C5. Actualiser les Markdown concernés.
+- [x] **C3-06 — Vérifier.** Tests du composant, intégration fictive et non-régression du lot local ; reproduction depuis commit propre, contrôle du patch, des liens, des licences et des autres fichiers. Revue interne, PR, intégration et comparaison de `main` distant/local. Contrôler à nouveau le quota avant de commencer C4.
 
 La version publique reste `0.16.0-alpha.1` / `0.16.0a1` : composant interne préparatoire, aucune commande ou contrat déjà livré changé.
 Le lot local `0.17` reste non livré jusqu'à C5. Aucun seuil, moteur ou résultat historique modifié, tag ou release.
@@ -170,7 +170,10 @@ La revue interne ne relève aucun défaut supplémentaire dans le périmètre C3
 Les déclarations de toutes les copies référencées sont cohérentes avant création de la sortie ; seuls les contenus représentés sont vérifiés.
 Les liens des fiches utilisent le chemin absolu déjà confiné, avec la même convention du dossier courant pour les entrées relatives.
 Le patch de deux fichiers est appliqué aux copies préservées de départ ; ses textes d'arrivée sont contrôlés par empreinte.
-Reproduction depuis commit propre et vérification finale de publication : à consigner après exécution.
+Reproduction depuis le commit propre **`3157665`** : **82 tests publics C1/C2/C3 réussis en 0,25 s**, exemple isolé au code 0 et aux valeurs attendues.
+Les effectifs local/public se recouvrent ; ils ne s'additionnent pas en validations indépendantes.
+Les 17 autres fichiers du travail inachevé restent intacts ; seuls la galerie, ses tests et le guide local changent.
+Le schéma, les liens locaux, les licences et les versions sont contrôlés. Les derniers changements après reproduction concernent seulement les Markdown.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|

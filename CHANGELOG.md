@@ -7,6 +7,7 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Registre interne de déclarations SHA-256 : forme et contradictions vérifiées pour toutes les copies référencées, même avec médias différés. Contenu réel vérifié seulement pour les copies représentées.
 - Branchement local : lien préparé depuis le chemin absolu déjà validé ; seconde empreinte attendue contrôlée malgré le cache. Les deux défauts sont refusés ou corrigés avant création de la sortie.
 - Exemple fictif, tutoriel illustré et patch de deux fichiers avec empreintes. Version publique `0.16.0-alpha.1` conservée ; livraison complète du pilote prévue en C5. Aucun tag, release ou nouvelle analyse réelle.
+- Trois tests rouges avant correction ; 225 tests fictifs locaux réussis, puis 82 tests publics C1/C2/C3 et l'exemple isolé reproduits depuis `3157665`. Revue interne, sans validation scientifique indépendante.
 
 ## R29-C2 — vérifier avant le chargement, 28 novembre 2026
 
