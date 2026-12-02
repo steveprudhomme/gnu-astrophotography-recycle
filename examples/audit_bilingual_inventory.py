@@ -23,6 +23,8 @@ SELF_REPORT = 'docs/i18n/inventory.json'
 SPECIAL_PAIRS = {'docs/PROPOSITIONS-SEESTAR-S50.md':
                  'docs/SEESTAR-S50-FITS-RECOMMENDATIONS.en.md'}
 TEXT_EXTENSIONS = {'.md','.py','.svg','.tex','.bib','.ps1','.txt','.bat','.sh'}
+PRIVATE_ROOTS = {'local','private','data','catalogs','indexes','runs','reports','cache',
+                 '.agents','.codex','.aws','.venv','venv'}
 
 
 def _git(root, *args, allow_missing=False):
@@ -147,8 +149,12 @@ def inventory(root):
             raise ValueError('Index Git non résolu ou chemin invalide / Invalid Git index path.')
         tracked[name] = (mode,oid)
     records = []
+    private_skipped = 0
     for name,(mode,oid) in sorted(tracked.items()):
         if name == SELF_REPORT: continue
+        if PurePosixPath(name).parts[0] in PRIVATE_ROOTS:
+            private_skipped += 1
+            continue
         path = root/name
         kind = classify(name)
         row = dict(path=name,category=kind,git_blob_oid=oid,content_read=False,
@@ -181,15 +187,16 @@ def inventory(root):
         records.append(row)
     revision = _git(root,'rev-parse','--verify','HEAD',allow_missing=True)
     committed_at = _git(root,'show','-s','--format=%cI','HEAD',allow_missing=True) if revision else None
-    dirty = bool(_git(root,'status','--porcelain','--untracked-files=normal'))
     sources = [r for r in records if r['category'] == 'markdown' and r.get('language_role') == 'source']
     return dict(inventory_schema_version='1.0',source_revision=revision.decode('ascii').strip() if revision else None,
         source_commit_time=committed_at.decode('ascii').strip() if committed_at else None,
-        working_tree_dirty=dirty,scope='git_tracked_public_files_only',excluded_self_report=SELF_REPORT,
+        working_tree_dirty=None,working_tree_status_assessed=False,
+        scope='git_index_paths_and_current_public_text',excluded_self_report=SELF_REPORT,
         source_execution_performed=False,scientific_data_file_contents_read=False,
         fits_contents_read=False,binary_media_contents_read=False,
         all_project_bilingual_verified=False,language_quality_assessed=False,
         summary=dict(tracked_records=len(records),categories=dict(sorted(Counter(r['category'] for r in records).items())),
+                     excluded_private_entries=private_skipped,
                      markdown_sources=len(sources),sources_with_tracked_peer=sum(r['peer_tracked'] for r in sources)),
         records=records)
 

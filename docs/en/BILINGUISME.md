@@ -31,6 +31,7 @@ The initial manual inventory describes commit `8584e0e`:
 
 Files added after that snapshot appear in the [automatic inventory](../i18n/inventory.json).
 It names its observed commit. Do not mix its counts with the older manual snapshot.
+The tool does not certify a clean Git working tree; hashes describe the public text read and paths come from the index.
 The targeted [core](../i18n/review-core.json), [pipeline](../i18n/review-pipeline.json) and [document](../i18n/review-documents.json) reviews state their scope and limits.
 These internal reviews are neither scientific validation nor exhaustive audits.
 Task tracking remains in [ROADMAP](../../ROADMAP.md#projet-bilingue-français-et-anglais).
@@ -117,6 +118,7 @@ Never rewrite an old report to substitute new hashes.
 Open PowerShell in the project. Python and Git must be installed.
 First follow [installation](../../INSTALL.md) to create the `.venv` environment.
 The script examines only Git-tracked files. It never executes Python source contents.
+Private folders remain excluded even if a file there was force-tracked.
 It does not read FITS, binary images or scientific tables.
 
 ```powershell

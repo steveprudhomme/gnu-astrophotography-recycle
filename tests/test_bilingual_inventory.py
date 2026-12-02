@@ -55,6 +55,23 @@ def test_only_tracked_public_files_and_no_source_execution(repo):
     assert not signals['language_quality_assessed'] and not result['all_project_bilingual_verified']
 
 
+def test_force_tracked_private_folder_is_still_excluded(repo,monkeypatch):
+    track(repo,'.gitignore','local/\n')
+    private = repo/'local/private.py'
+    private.parent.mkdir()
+    private.write_text("raise RuntimeError('private source must not be read')")
+    git(repo,'add','--force','--','local/private.py')
+    saved = Path.read_text
+    def refuse(path,*args,**kwargs):
+        if path == private:
+            raise AssertionError('Private tracked content must remain excluded')
+        return saved(path,*args,**kwargs)
+    monkeypatch.setattr(Path,'read_text',refuse)
+    result = audit.inventory(repo)
+    assert 'local/private.py' not in by_path(result)
+    assert result['summary']['excluded_private_entries'] == 1
+
+
 @pytest.mark.parametrize('source,peer',[
     ('README.md','README.en.md'),('INSTALL.md','INSTALL.en.md'),
     ('docs/CONTRAT.md','docs/en/CONTRAT.md'),
@@ -185,4 +202,5 @@ def test_cli_isolated_run_produces_an_honest_worklist(repo):
     report = json.loads(output.read_text(encoding='utf-8'))
     assert report['summary']['markdown_sources'] == 1
     assert report['summary']['sources_with_tracked_peer'] == 0
-    assert report['source_revision'] is None and report['working_tree_dirty']
+    assert report['source_revision'] is None and report['working_tree_dirty'] is None
+    assert not report['working_tree_status_assessed']

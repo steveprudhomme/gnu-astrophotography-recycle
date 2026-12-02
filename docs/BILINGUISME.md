@@ -31,6 +31,7 @@ Le relevé manuel initial porte sur le commit `8584e0e` :
 
 Les fichiers ajoutés après cet instantané apparaissent dans le [relevé automatique](i18n/inventory.json).
 Il donne le commit observé. Ne pas mélanger ses comptes avec ceux de l'instantané manuel plus ancien.
+L'outil ne certifie pas la propreté de la copie Git ; les empreintes décrivent les textes publics lus et les chemins viennent de l'index.
 Les relevés ciblés du [moteur](i18n/review-core.json), du [pipeline](i18n/review-pipeline.json) et des [documents](i18n/review-documents.json) indiquent leur portée et leurs limites.
 Ces revues internes ne constituent pas une validation scientifique ou un audit exhaustif.
 Le suivi des tâches reste dans [ROADMAP](../ROADMAP.md#projet-bilingue-français-et-anglais).
@@ -117,6 +118,7 @@ Ne jamais réécrire un ancien rapport pour lui appliquer de nouvelles empreinte
 Ouvrir PowerShell dans le projet. Python et Git doivent être installés.
 Suivre d'abord [l'installation](../INSTALL.md) pour créer l'environnement `.venv`.
 Le script consulte uniquement les fichiers suivis par Git. Il n'exécute pas le contenu des sources Python.
+Les dossiers privés restent exclus même si un fichier y a été suivi de force.
 Il ne lit pas les contenus des FITS, images binaires ou tableaux scientifiques.
 
 ```powershell
