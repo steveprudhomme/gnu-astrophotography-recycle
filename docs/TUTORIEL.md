@@ -2966,3 +2966,5 @@ Les chiffres du cas nominal restent fictifs et ne mesurent aucune précision ins
 Ces tableaux sont hors du manifeste des seize FITS publics. Aucun défaut de ces photos ou des trois associations n’est établi.
 Les sources et calculs historiques restent conservés ; aucune correction de bruit ou de convergence n’est appliquée.
 Le guide distingue le manuel SciPy consulté **1.18.0** de la bibliothèque exécutée **1.18.1**, avec références UQAM-APA.
+
+**Vérification du chapitre 59.** Depuis le commit propre `f09865b`, 44 tests ciblés passent. Les trois blocs du guide et celui de ce chapitre donnent deux paires JSON/CSV identiques au premier essai. Les 157 sources et vingt copies précédentes restent exactes. Dépendances préparées réutilisées ; aucune installation vierge ou observation réelle qualifiée.

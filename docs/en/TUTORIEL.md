@@ -2970,3 +2970,5 @@ Nominal-case numbers remain synthetic and measure no instrumental accuracy.
 These arrays lie outside the manifest of sixteen public FITS files. No defect in those photos or the three associations is established.
 Historical sources and calculations remain preserved; no noise or convergence fix is applied.
 The guide distinguishes consulted SciPy manual **1.18.0** from executed library **1.18.1**, with UQAM-APA references.
+
+**Chapter 59 verification.** From clean commit `f09865b`, 44 targeted tests pass. The guide’s three blocks and this chapter’s block produce two JSON/CSV pairs identical to the first trial. All 157 earlier sources and twenty reading copies stay exact. Prepared dependencies reused; no fresh installation or real observation qualified.

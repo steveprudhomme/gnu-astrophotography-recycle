@@ -443,6 +443,16 @@ Completion criterion: all four cases retained without selection, function fideli
 References consulted: official SciPy **1.18.0** documentation, `OptimizeResult` and `minimize(method='Powell')` pages; declared local environment **1.18.1**, NumPy **2.4.1**, Astropy **7.2.0**. Distinguish manual version from executed version. Versioned 1.18.1 links were inaccessible during this consultation.
 Three agents in distinct files, without commit/branch/publication; coordinator owns integration. Local copy only; disk budget measured and a 3 GiB reserve maintained. Stop at a safe point with 75 % available or less.
 
+### RC-F3 / R29-L1 report — preserved synthetic diagnostic
+
+Plans `3d3acb3` and `54ef20c` published and verified before implementation; four fixed images, hashes cross-checked by the coordinator. Only `line_fit` is extracted through AST after checking the whole source.
+In this environment, the nominal case is finite with successful Powell. Zero and `NaN` cases have finite endpoints but ten non-finite measurement fields; historical strict writing refuses them. The complete record counts eleven, including optimizer `fun`.
+The controlled `success=False` return, status `-99`, stays finite and serializable without any Powell call. This shows a simulated state; that case demonstrates no actual serializable Powell failure.
+From clean commit **`f09865b`**, **44 tests pass in 1.67 s**: 24 new tests and twenty copy checks. The guide’s three PowerShell blocks and chapter 59’s block run; JSON and CSV in two outputs are identical to the first execution.
+All 177 earlier Python files stay exact: 157 sources and twenty copies. Eight document pairs preserve blocks, numbers, identifiers and figures; 909 local links/anchors pass. Diagram inspected, alternative text and description present. Prepared dependencies are reused; no fresh installation qualified.
+All four cases lie outside the sixteen-FITS manifest; no real photo, clock, identity or measurement assessed. Historical sources, parameters and recipes remain unchanged. The diagnostic applies no fix. Application version `0.17.0-alpha.3` retained; experimental standalone tool, no tag/release.
+The three assignments and reviews are internal. FR/EN guide, chapter 59, SciPy UQAM-APA references and tracking published by PR after review. Real-data qualification or a future fix needs a separate plan.
+
 ### Plan BI-02, batch C — beginner pathway, satellites and eight code readings
 
 Plan dated 2 December 2026. Publish and verify this commit before new translations or annotations.
@@ -472,7 +482,7 @@ The added inventory describes only commit `6f820d5`, before this batch. The thre
 
 ### RC-F3 — line-measurement robustness questions
 
-- [ ] **RC-F3 — Prepare a separate diagnostic.** Review of `examples/satellite_recipe/imaging.py` identifies division by noise without a local zero/non-finite guard and use of `fit.x` without reading `fit.success`. First check caller guarantees and preconditions, then plan isolated synthetic cases if needed. No error on real images or influence on the three associations is established. Do not change recipes, results or thresholds during batch C; any correction would need a separate plan, tests and versioning.
+- [x] **RC-F3 — Prepare a separate diagnostic.** Review of `examples/satellite_recipe/imaging.py` identifies division by noise without a local zero/non-finite guard and use of `fit.x` without reading `fit.success`. First check caller guarantees and preconditions, then plan isolated synthetic cases if needed. No error on real images or influence on the three associations is established. Do not change recipes, results or thresholds during batch C; any correction would need a separate plan, tests and versioning.
 
 ### Plan BI-02, batch B — translate the main pathways and rules
 

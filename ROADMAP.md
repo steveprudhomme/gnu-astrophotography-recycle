@@ -442,6 +442,16 @@ Critère de fin : quatre cas conservés sans sélection, fidélité de la foncti
 Références consultées : documentation officielle SciPy **1.18.0**, pages `OptimizeResult` et `minimize(method='Powell')` ; environnement local déclaré **1.18.1**, NumPy **2.4.1**, Astropy **7.2.0**. Ne pas confondre version du manuel et version exécutée. Les liens versionnés 1.18.1 n’étaient pas accessibles lors de cette consultation.
 Trois agents sur fichiers distincts, sans commit/branche/publication ; coordinateur pour intégration. Copie locale uniquement ; budget disque mesuré et réserve de 3 Gio conservée. Arrêt au point sûr à 75 % disponibles ou moins.
 
+### Bilan RC-F3 / R29-L1 — diagnostic fictif conservé
+
+Plans `3d3acb3` et `54ef20c` publiés et vérifiés avant le code ; quatre images fixées, empreintes recoupées par le coordinateur. La seule fonction `line_fit` est extraite par AST après contrôle de la source entière.
+Dans cet environnement, le cas nominal est fini avec Powell réussi. Les cas nul et `NaN` ont des extrémités finies, mais dix champs de mesure non finis ; l’écriture historique stricte les refuse. La fiche complète en compte onze, avec `fun` de l’optimiseur.
+Le retour contrôlé `success=False`, statut `-99`, reste fini et sérialisable sans aucun appel de Powell. Cela montre un état simulé ; aucun véritable échec de Powell sérialisable n’est démontré par ce cas.
+Depuis le commit propre **`f09865b`**, **44 tests passent en 1,67 s** : 24 nouveaux et vingt contrôles des copies. Les trois blocs PowerShell du guide et celui du chapitre 59 s’exécutent ; JSON et CSV de deux sorties sont identiques à la première exécution.
+Les 177 fichiers Python antérieurs restent exacts : 157 sources et vingt copies. Les huit paires documentaires conservent blocs, nombres, identifiants et figures ; 909 liens locaux/ancres passent. Schéma inspecté, alternative et description présentes. Les dépendances préparées sont réutilisées ; aucune installation vierge qualifiée.
+Les quatre cas sont hors du manifeste des seize FITS ; aucune photo, horloge, identité ou mesure réelle évaluée. Les sources, paramètres et recettes historiques restent intacts. Le diagnostic n’applique aucun correctif. Version applicative `0.17.0-alpha.3` conservée ; outil autonome expérimental, aucun tag/release.
+Les trois attributions et revues sont internes. Guide FR/EN, chapitre 59, références SciPy UQAM-APA et suivi publiés par PR après revue. Toute qualification sur les données réelles ou correction future demande un plan distinct.
+
 ### Plan BI-02, lot C — parcours débutant, satellites et huit lectures de code
 
 Plan du 2 décembre 2026. Publier et vérifier ce commit avant les nouvelles traductions ou annotations.
@@ -471,7 +481,7 @@ L’inventaire ajouté décrit le seul commit `6f820d5`, avant ce lot. Les trois
 
 ### RC-F3 — questions de robustesse de la mesure de ligne
 
-- [ ] **RC-F3 — Préparer un diagnostic séparé.** La relecture de `examples/satellite_recipe/imaging.py` relève une division par le bruit sans garde locale de valeur nulle/non finie et l’utilisation de `fit.x` sans lecture de `fit.success`. Vérifier d’abord les garanties des appelants et les préconditions, puis planifier des cas fictifs isolés si nécessaire. Aucune erreur sur les images réelles ou influence sur les trois associations n’est établie. Ne pas modifier les recettes, résultats ou seuils pendant le lot C ; toute correction demanderait un plan, des tests et un versionnage distincts.
+- [x] **RC-F3 — Préparer un diagnostic séparé.** La relecture de `examples/satellite_recipe/imaging.py` relève une division par le bruit sans garde locale de valeur nulle/non finie et l’utilisation de `fit.x` sans lecture de `fit.success`. Vérifier d’abord les garanties des appelants et les préconditions, puis planifier des cas fictifs isolés si nécessaire. Aucune erreur sur les images réelles ou influence sur les trois associations n’est établie. Ne pas modifier les recettes, résultats ou seuils pendant le lot C ; toute correction demanderait un plan, des tests et un versionnage distincts.
 
 ### Plan BI-02, lot B — traduire les grands parcours et les règles
 
