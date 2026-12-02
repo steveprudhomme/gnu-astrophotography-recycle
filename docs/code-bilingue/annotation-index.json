@@ -127,6 +127,86 @@
       "ast_equal_without_docstrings": true,
       "runtime_bytes_preserved_exactly": true,
       "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "examples/satellite_recipe/__init__.py",
+      "annotated_copy": "docs/code-bilingue/examples/satellite_recipe/__init__.py",
+      "runtime_sha256": "b15aaecd0ecf88317108770d5b4101ee38b86030764030acb306c588d9bd670b",
+      "annotated_sha256": "e1c41d01f1687f39bbf69efca48da0b19fef97b7a76fbf9f31b7a42735753118",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/satellite_recipe/imaging.py",
+      "annotated_copy": "docs/code-bilingue/examples/satellite_recipe/imaging.py",
+      "runtime_sha256": "81fac4e5588cbe8f518c64dce2a975f608129bd528c7b3cd8f091c01805109e9",
+      "annotated_sha256": "dfde1da7d674d7559cad25f77e72bf8f2a87586d716a8f317a16c9daa7e4d993",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/satellite_recipe/report.py",
+      "annotated_copy": "docs/code-bilingue/examples/satellite_recipe/report.py",
+      "runtime_sha256": "671cad0775037d7019e31b52b39d205c35f3b183d0409a31602b0e7df9f19b6a",
+      "annotated_sha256": "2e0a2d5749109c70ef3aa7f34db949620283380b3236bfeb827ee1efd39745ef",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/check_gallery_integrity.py",
+      "annotated_copy": "docs/code-bilingue/examples/check_gallery_integrity.py",
+      "runtime_sha256": "4f006ee914416d18fa5ac6dcab1ea699c640d3f97443e9591cd26c6407aa6f84",
+      "annotated_sha256": "c66d2b7bc4d26ddbf27d2357ee6d041e699b5991537036519ddab5e447141525",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/check_archive_provenance.py",
+      "annotated_copy": "docs/code-bilingue/examples/check_archive_provenance.py",
+      "runtime_sha256": "7c2a334c30e623d8cc949531a5f9a0759aec9f5f3775bf2e26f4e31e447f2262",
+      "annotated_sha256": "27f008779acd742e960216fdc2a2e39f4b2343399d00b89e2e9ebdfaa654c815",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/check_archive_load_budget.py",
+      "annotated_copy": "docs/code-bilingue/examples/check_archive_load_budget.py",
+      "runtime_sha256": "0ed471cc6c21596ea75986a42c5641c0d513d44431a581943edad2fc5d1c88e9",
+      "annotated_sha256": "55a5f36a5a30296d920aa2bb12f48ce0009aec3e9b4c35486472af0eb13104bf",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/check_short_passage_coverage.py",
+      "annotated_copy": "docs/code-bilingue/examples/check_short_passage_coverage.py",
+      "runtime_sha256": "df44033eca540c5270d00346c93a6ecfa00311b85279c1b4fd36967b5612efe4",
+      "annotated_sha256": "3bbd5e52165b24c9a778c93d36b1460bda4d8c517951de19b1c4786f6ba6abc8",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
+    },
+    {
+      "runtime_source": "examples/seestar_survey.py",
+      "annotated_copy": "docs/code-bilingue/examples/seestar_survey.py",
+      "runtime_sha256": "0e2754f1d5616ff9a94f2737405606ce20d27fe1f46fccef45f5dd7331dfaca4",
+      "annotated_sha256": "337eb2b15646eb7e49cfd10473e7e581db18ef90a1c7cf47521e146c2182a9f7",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false,
+      "source_baseline_commit": "2c51c9aa62549e4830586d4d48ac4656e3cfc8bb"
     }
   ]
 }

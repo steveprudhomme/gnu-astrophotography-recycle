@@ -1,5 +1,7 @@
 # Retrouver les trois passages possibles, depuis zéro
 
+[English version](en/REPRODUIRE-SATELLITES.md).
+
 Tu vas examiner **de vraies photos**. Tu vas reproduire trois associations possibles avec des satellites connus.
 Une **association** rapproche une trace photographiée d’un passage calculé. Elle reste à vérifier.
 Ce guide ne promet ni découverte nouvelle, ni identification certaine.
@@ -7,7 +9,8 @@ Ce guide ne promet ni découverte nouvelle, ni identification certaine.
 Ce parcours vise les débutants, dès 10 ans, avec de l’aide pour installer les outils.
 Sa compréhension par des enfants n’a pas encore été testée.
 Tu peux faire une pause entre deux missions. Tu n’as pas besoin de toucher à une clé USB.
-La fouille de toute l’archive reste en pause.
+À la rédaction initiale, la fouille de toute l’archive était en pause.
+Le projet est actif depuis le 28 novembre 2026. Cette recette reste un essai ciblé ; voir [le plan courant](../ROADMAP.md).
 
 ![Schéma de la recette : seize FITS, étoiles et étalonnage, quatre lignes revues, catalogue orbital, trois associations possibles](images/satellites/workflow.png)
 
@@ -129,7 +132,8 @@ Deux empreintes différentes signalent des contenus différents.
 
 **Résultat attendu.** Le bilan indique `copies: 16` et `hashes_equal: true`.
 Les copies de travail apparaissent dans `local/mon-essai/fits`.
-Le dossier `local` garde tes essais hors des fichiers publiés automatiquement par Git.
+Le dossier `local` est ignoré par Git dans ce projet. Les commandes ordinaires d’ajout ne sélectionnent pas ses essais.
+Publier demande une action séparée ; ne force pas l’ajout de données privées.
 Les fichiers d’entrée sont seulement lus. La recette ne les déplace pas et ne les corrige pas.
 
 Pour employer tes fichiers d’origine déjà présents sur ton disque dur, rassemble des **copies** dans un dossier local.
@@ -253,7 +257,7 @@ Tu verras la comparaison complète après la mission suivante.
 ```
 
 Le calcul se fait localement, sans transmettre le site au service orbital.
-Il écarte les éléments âgés de plus de sept jours au début de S03 et garde leurs comptes.
+Il écarte les éléments dont l’époque est distante de plus de sept jours du début de S03, avant ou après. Il garde leurs comptes.
 Le cache historique donne **27 228 jeux admissibles**. Plusieurs jeux peuvent concerner un même satellite.
 Le calcul conserve les erreurs de propagation.
 

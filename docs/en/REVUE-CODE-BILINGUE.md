@@ -188,7 +188,7 @@ $python = Join-Path (Get-Location).Path '.venv\Scripts\python.exe'
 & $python -m pytest tests/test_bilingual_annotations.py -q
 ```
 
-**Expected result.** Twelve pairs pass: four engines and eight recipes. This checks hashes and instructions after removing docstrings for comparison.
+**Expected result.** Twenty pairs pass: four engines and sixteen examples. This checks hashes and instructions after removing docstrings for comparison.
 If a pair fails, preserve the message and check the repository commit. Do not change hashes to hide the difference.
 A hash is a code computed from file bytes. AST is Python's parsed instruction structure; it is explained earlier in this guide.
 The index records each new recipe's source commit, separate from the first four engines' initial baseline.

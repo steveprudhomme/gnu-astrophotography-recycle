@@ -2,7 +2,7 @@
 
 [English version](../en/code-bilingue/README.md).
 
-Les quatre premiers fichiers Python sont des **copies de lecture de moteurs gelés**. Huit copies de recettes les complètent ci-dessous.
+Les quatre premiers fichiers Python sont des **copies de lecture de moteurs gelés**. Seize copies d’exemples les complètent ci-dessous.
 Leurs commentaires et docstrings sont bilingues. L'application importe toujours les fichiers originaux dans `src/gar/`.
 Ne pas exécuter, importer ou recopier ces fichiers sur les originaux pour faire l'exercice.
 
@@ -44,3 +44,22 @@ Une recette est un programme qui enchaîne des étapes. Ces originaux ne sont pa
 Ne pas exécuter ou importer ces copies. Utiliser une recette originale seulement dans ses consignes et autorisations documentées. Lire sa copie n’autorise ni téléchargement ni accès aux observations.
 Chaque nouvelle entrée de l’index indique son commit source. Le commit initial de l’index décrit les quatre premiers moteurs.
 L’application reste en `0.17.0-alpha.3` ; ce lot de lecture ne change aucune méthode scientifique ou source exécutée.
+
+## Huit exemples supplémentaires
+
+Ces copies expliquent unités, contrôles, refus et limites. Les vingt paires source/copie sont contrôlées par le même index.
+
+| Original conservé | Copie de lecture | Rôle |
+|---|---|---|
+| [satellite_recipe/__init__.py](../../examples/satellite_recipe/__init__.py) | [FR/EN](examples/satellite_recipe/__init__.py) | Rôle du paquet de reproduction |
+| [satellite_recipe/imaging.py](../../examples/satellite_recipe/imaging.py) | [FR/EN](examples/satellite_recipe/imaging.py) | Mesures de lignes et pixels natifs ou réduits |
+| [satellite_recipe/report.py](../../examples/satellite_recipe/report.py) | [FR/EN](examples/satellite_recipe/report.py) | Tableaux, figures et hypothèses non confirmées |
+| [check_gallery_integrity.py](../../examples/check_gallery_integrity.py) | [FR/EN](examples/check_gallery_integrity.py) | Empreintes avant sortie de galerie |
+| [check_archive_provenance.py](../../examples/check_archive_provenance.py) | [FR/EN](examples/check_archive_provenance.py) | Provenance explicite des copies |
+| [check_archive_load_budget.py](../../examples/check_archive_load_budget.py) | [FR/EN](examples/check_archive_load_budget.py) | Estimation de chargement et refus |
+| [check_short_passage_coverage.py](../../examples/check_short_passage_coverage.py) | [FR/EN](examples/check_short_passage_coverage.py) | Domaine temporel et passages courts |
+| [seestar_survey.py](../../examples/seestar_survey.py) | [FR/EN](examples/seestar_survey.py) | Fenêtres sélectionnées et états conservés |
+
+Les huit nouvelles copies contiennent 24 docstrings bilingues. Une docstring est un texte explicatif attaché à un module ou une fonction Python.
+Chaque original reste intact. Ne pas lancer les copies de lecture. Leur contrôle compare les textes sans exécuter les recettes.
+Deux questions historiques sur le bruit local et la réussite de l’optimisation figurent dans ROADMAP sous RC-F3. Leur impact réel est inconnu ; aucune correction appliquée ici.
