@@ -180,11 +180,11 @@ Le schéma, les liens locaux, les licences et les versions sont contrôlés. Les
 Étape autonome du 2 décembre 2026. Plan committé, publié et vérifié avant tests et code.
 Le quota est contrôlé entre les étapes ; arrêt au premier point sûr à 75 % restant ou un peu moins.
 
-- [ ] **C4-01 — Préserver.** Conserver les empreintes et les fichiers de départ `archive_detection.py` et `test_archive_detection.py`. Garder les profils, seuils, modèles et résultats historiques gelés.
-- [ ] **C4-02 — Reproduire la limite.** Exemple fictif aux temps 0, 10, 20, 30, 40, 100 s, point présent aux trois premières poses et absent ensuite. Vérifier zéro hypothèse dans les profils point et diffus ; tester aussi une paire exactement à la limite de 50 s et les temps décalés d'une constante. L'échec de récupération du passage court reste un résultat conservé.
-- [ ] **C4-03 — Ajouter un diagnostic séparé.** Composant standard autonome `archive_time_coverage.py` et tests publics : domaine temporel des paires d'amorçage à partir des temps, des nombres de détections et des paramètres déjà figés. Ne pas relier de nouvelles positions ni modifier la recherche. Compter paires temporellement admissibles/exclues, et distinguer cela des hypothèses géométriques réellement essayées.
-- [ ] **C4-04 — Préciser `search_complete`.** Ajouter ce diagnostic aux seuls nouveaux résultats du moteur local. `search_complete=True` signifie que le domaine configuré a été parcouru, pas que tous les mobiles ou passages ont été couverts. Préserver les positions et scores. Fournir un patch d'intégration et les empreintes des deux fichiers locaux ; reproduction publique complète du moteur en C5.
-- [ ] **C4-05 — Expliquer et vérifier.** Exemple et schéma fictifs, guide dès 10 ans selon les règles de rédaction, tutoriel et Markdown concernés. Vérifier les cas limites et entrées invalides, les anciens tests, l'intégrité des profils, les licences et les liens. Revue interne ; reproduction depuis commit propre du composant public ; commit et publication par PR avant C5.
+- [x] **C4-01 — Préserver.** Conserver les empreintes et les fichiers de départ `archive_detection.py` et `test_archive_detection.py`. Garder les profils, seuils, modèles et résultats historiques gelés.
+- [x] **C4-02 — Reproduire la limite.** Exemple fictif aux temps 0, 10, 20, 30, 40, 100 s, point présent aux trois premières poses et absent ensuite. Vérifier zéro hypothèse dans les profils point et diffus ; tester aussi une paire exactement à la limite de 50 s et les temps décalés d'une constante. L'échec de récupération du passage court reste un résultat conservé.
+- [x] **C4-03 — Ajouter un diagnostic séparé.** Composant standard autonome `archive_time_coverage.py` et tests publics : domaine temporel des paires d'amorçage à partir des temps, des nombres de détections et des paramètres déjà figés. Ne pas relier de nouvelles positions ni modifier la recherche. Compter paires temporellement admissibles/exclues, et distinguer cela des hypothèses géométriques réellement essayées.
+- [x] **C4-04 — Préciser `search_complete`.** Ajouter ce diagnostic aux seuls nouveaux résultats du moteur local. `search_complete=True` signifie que le domaine configuré a été parcouru, pas que tous les mobiles ou passages ont été couverts. Préserver les positions et scores. Fournir un patch d'intégration et les empreintes des deux fichiers locaux ; reproduction publique complète du moteur en C5.
+- [x] **C4-05 — Expliquer et vérifier.** Exemple et schéma fictifs, guide dès 10 ans selon les règles de rédaction, tutoriel et Markdown concernés. Vérifier les cas limites et entrées invalides, les anciens tests, l'intégrité des profils, les licences et les liens. Revue interne ; reproduction depuis commit propre du composant public ; commit et publication par PR avant C5.
 
 Le nouveau diagnostic ne mesure pas la sensibilité réelle et ne valide aucun objet naturel.
 Aucun nouveau profil, changement de fenêtrage ou de seuil n'est introduit. Les améliorations éventuelles demanderont leur propre plan et comparaison.
@@ -228,7 +228,10 @@ La revue interne ne relève aucun défaut bloquant dans ce périmètre.
 Les **255 tests fictifs locaux passent en 6,81 s**, dont 24 tests du diagnostic autonome.
 Les trois avertissements d'en-têtes tronqués sont ceux des tests négatifs C2, conservés.
 Le guide FR/EN utilise le même exemple, les mêmes nombres et les mêmes limites ; schéma et commentaires du nouveau composant bilingues.
-L'intégration locale est fournie en patch. Reproduction du composant public et publication finale : à consigner après exécution.
+L'intégration locale est fournie en patch, appliqué à des copies des deux fichiers préservés et contrôlé par empreintes.
+Reproduction depuis le commit propre **`a9223ec`** : **106 tests publics C1 à C4 réussis en 0,33 s**, exemple isolé au code 0.
+Les effectifs publics/locaux se recouvrent. Dix-sept autres fichiers du travail inachevé restent intacts.
+Les liens FR/EN, le schéma, les licences et les versions sont vérifiés. Les derniers changements après reproduction concernent seulement les Markdown.
 
 | Phase | Travail | Livrables et critère de sortie |
 |---|---|---|
