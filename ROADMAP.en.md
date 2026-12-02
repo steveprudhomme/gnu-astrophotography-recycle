@@ -420,6 +420,39 @@ Local copies only, no USB, external catalogue, tag or release.
 
 ## Bilingual project in French and English
 
+### Plan RC-F3 / R29-L1 — observe robustness of an isolated measurement
+
+Plan dated 2 December 2026. Publish and verify before the new diagnostic or tests.
+Goal: distinguish noise, finiteness and optimizer status on four entirely synthetic images. No real-data defect or method change is presumed.
+
+- [x] **L1-01 — Freeze limits.** Coordinator: sources and hashes after PR #35. Preserve `examples/satellite_recipe/imaging.py` exactly, SHA-256 `81fac4e5588cbe8f518c64dce2a975f608129bd528c7b3cd8f091c01805109e9`, and all 157 existing sources. No complete-recipe import, FITS/TLE/catalogue/real-report reading, astronomical query, USB access or new match.
+- [x] **L1-02 — Isolate and trace.** Engine agent: only new `examples/diagnose_line_measurement.py`. Extract only historical `line_fit` through AST, verify its hash before compilation and preserve its instructions exactly. Provide `fixed_cases()`, `source_fidelity()`, `diagnose_case(case)` and `diagnose(output)`, with `--output` CLI in a new folder under this Git copy’s `local/`. Observe statistic and optimizer calls without changing their arguments or results. Preserve noise, exceptions, warnings, native coordinates, optimizer status/message, output finiteness and historical JSON serializability. Strict JSON and CSV; describe non-finite values explicitly without turning them into valid values. GPL notice and useful FR/EN explanations.
+- [x] **L1-03 — Check separately.** Verification agent: only new `tests/test_line_measurement_diagnostic.py`. Compare the nominal traced call with the isolated call without observation wrappers; check AST/hash, four cases, simulated nature of imposed status, strict outputs and refusal of existing/linked/outside-`local/` destinations. Do not mirror internal branches in tests. Preserve exceptions and negative results; no image or parameter adjustment after observing outputs.
+- [x] **L1-04 — Explain with a drawing.** Teaching agent: new `docs/ROBUSTESSE-MESURE-LIGNE.md`, `docs/en/ROBUSTESSE-MESURE-LIGNE.md` and `docs/images/schema-mesure-ligne.svg`. Define noise, finite value, optimisation and status; show source → four synthetic miniatures → calculation observations. Distinguish actual numerical trials on synthetic arrays from a controlled optimizer response. Commands, expected results, errors, alternative text and description; SciPy UQAM-APA references below, without scientific-correctness or tested-reading claims.
+- [ ] **L1-05 — Reproduce and publish.** Coordinator: cross-review, suitable tests, commands run from a clean commit, hashes of sources and twenty existing copies checked. Add illustrated FR/EN chapter 59, report, links, CHANGELOG and code-review tracking. Publish by PR, then verify GitHub/local. Other translations remain open. Version `0.17.0-alpha.3` retained: experimental standalone diagnostic tool, no new `gar` command, application fix or release.
+
+Cases fixed before code, each a 128×128 array, zero-origin native coordinates. The nominal image is normal noise with zero mean and unit standard deviation, seed `2026120201`, plus a Gaussian line of amplitude 8 and width 1.1 pixels, centred on y = 48 + 0.1x. Initial points `[0,48]` and `[127,60.7]`.
+Fixed formula: `rng=np.random.default_rng(2026120201)`, `yy,xx=np.indices((128,128))`, then `rng.normal(0,1,(128,128))+8*np.exp(-0.5*((yy-(48+0.1*xx))/1.1)**2)`. Width 1.1 is the Gaussian standard deviation. The controlled case uses status `-99` and message `controlled synthetic optimizer response; no Powell run`.
+1. `nominal`: this array, actual historical statistic and Powell, simply observed.
+2. `constant_zero`: a zero array, same points, without imposing an error or return; preserve actual behaviour and warnings.
+3. `single_nan`: nominal copy with pixel `[64,64]` replaced by NaN; preserve behaviour without forcing its category.
+4. `controlled_unsuccessful`: exact nominal array; replace only the optimizer in the isolated namespace with a controlled return containing finite `x=x0`, `success=False` and explicit status/message. This case does not demonstrate an actual Powell failure.
+
+No astronomical truth, identity or instrumental accuracy is measured. Synthetic images lie outside the frozen sixteen-FITS manifest; their behaviour does not prove a defect in those observations.
+Completion criterion: all four cases retained without selection, function fidelity established, effects/limits explained, clean reproduction and verified publication. No noise or convergence fix added to recipes.
+References consulted: official SciPy **1.18.0** documentation, `OptimizeResult` and `minimize(method='Powell')` pages; declared local environment **1.18.1**, NumPy **2.4.1**, Astropy **7.2.0**. Distinguish manual version from executed version. Versioned 1.18.1 links were inaccessible during this consultation.
+Three agents in distinct files, without commit/branch/publication; coordinator owns integration. Local copy only; disk budget measured and a 3 GiB reserve maintained. Stop at a safe point with 75 % available or less.
+
+### RC-F3 / R29-L1 report — preserved synthetic diagnostic
+
+Plans `3d3acb3` and `54ef20c` published and verified before implementation; four fixed images, hashes cross-checked by the coordinator. Only `line_fit` is extracted through AST after checking the whole source.
+In this environment, the nominal case is finite with successful Powell. Zero and `NaN` cases have finite endpoints but ten non-finite measurement fields; historical strict writing refuses them. The complete record counts eleven, including optimizer `fun`.
+The controlled `success=False` return, status `-99`, stays finite and serializable without any Powell call. This shows a simulated state; that case demonstrates no actual serializable Powell failure.
+From clean commit **`f09865b`**, **44 tests pass in 1.67 s**: 24 new tests and twenty copy checks. The guide’s three PowerShell blocks and chapter 59’s block run; JSON and CSV in two outputs are identical to the first execution.
+All 177 earlier Python files stay exact: 157 sources and twenty copies. Eight document pairs preserve blocks, numbers, identifiers and figures; 909 local links/anchors pass. Diagram inspected, alternative text and description present. Prepared dependencies are reused; no fresh installation qualified.
+All four cases lie outside the sixteen-FITS manifest; no real photo, clock, identity or measurement assessed. Historical sources, parameters and recipes remain unchanged. The diagnostic applies no fix. Application version `0.17.0-alpha.3` retained; experimental standalone tool, no tag/release.
+The three assignments and reviews are internal. FR/EN guide, chapter 59, SciPy UQAM-APA references and tracking published by PR after review. Real-data qualification or a future fix needs a separate plan.
+
 ### Plan BI-02, batch C — beginner pathway, satellites and eight code readings
 
 Plan dated 2 December 2026. Publish and verify this commit before new translations or annotations.
@@ -430,7 +463,7 @@ Goal: help readers rebuild the application and read the published recipe in both
 - [x] **BIC-02B — Translate satellite reproduction.** Verification agent: only `docs/en/REPRODUIRE-SATELLITES.md`. Keep every step and figure, table, reference, licence and command. Preserve the three plausible associations and unidentified S04-01, unqualified clock, geodetic source and absence of a confirmed discovery. No download, FITS or orbital calculation rerun.
 - [x] **BIC-02C — Review and annotate eight examples.** Code agent: reading copies only under `docs/code-bilingue/examples/`, with the same relative paths as `examples/`. Files: `satellite_recipe/__init__.py`, `satellite_recipe/imaging.py`, `satellite_recipe/report.py`, `check_gallery_integrity.py`, `check_archive_provenance.py`, `check_archive_load_budget.py`, `check_short_passage_coverage.py`, `seestar_survey.py`. Explain in FR/EN the role, inputs/outputs, units, refusals, privacy and limits where useful. Keep every instruction and GPL notice. Do not import or execute copies; report any issue separately without fixing it. No changes to originals, thresholds, parameters or earlier results.
 - [x] **BIC-03 — Check and link.** Coordinator: compare structure/commands/numbers/links/anchors and figure references; targeted internal review. Update the copy index with hashes and AST equality excluding docstrings. Run only the suitable synthetic/static pair check, without an astronomical exercise. Add reciprocal links when both guides are complete; synchronize available English links.
-- [ ] **BIC-04 — Explain and publish completed groups.** Update README, FR/EN ROADMAP, FR/EN CHANGELOG, BILINGUISME, review guide and FR/EN tutorial with illustrated chapter 58. Reuse the explanatory language diagram with a description; no fabricated screenshot. Reproduce from a clean commit, PR after review, GitHub/local check at each merge. Other guides and graphic labels remain open. Application `0.17.0-alpha.3` unchanged; no tag/release.
+- [x] **BIC-04 — Explain and publish completed groups.** Update README, FR/EN ROADMAP, FR/EN CHANGELOG, BILINGUISME, review guide and FR/EN tutorial with illustrated chapter 58. Reuse the explanatory language diagram with a description; no fabricated screenshot. Reproduce from a clean commit, PR after review, GitHub/local check at each merge. Other guides and graphic labels remain open. Application `0.17.0-alpha.3` unchanged; no tag/release.
 
 Three agents work in distinct files in a dedicated Git copy; no commit, branch change or upload by agents. The coordinator owns indexes, reports and publication.
 Limits: public text and local evidence only; no USB access, additional copy, newly published real image or astronomical query.
@@ -449,7 +482,7 @@ The added inventory describes only commit `6f820d5`, before this batch. The thre
 
 ### RC-F3 — line-measurement robustness questions
 
-- [ ] **RC-F3 — Prepare a separate diagnostic.** Review of `examples/satellite_recipe/imaging.py` identifies division by noise without a local zero/non-finite guard and use of `fit.x` without reading `fit.success`. First check caller guarantees and preconditions, then plan isolated synthetic cases if needed. No error on real images or influence on the three associations is established. Do not change recipes, results or thresholds during batch C; any correction would need a separate plan, tests and versioning.
+- [x] **RC-F3 — Prepare a separate diagnostic.** Review of `examples/satellite_recipe/imaging.py` identifies division by noise without a local zero/non-finite guard and use of `fit.x` without reading `fit.success`. First check caller guarantees and preconditions, then plan isolated synthetic cases if needed. No error on real images or influence on the three associations is established. Do not change recipes, results or thresholds during batch C; any correction would need a separate plan, tests and versioning.
 
 ### Plan BI-02, batch B — translate the main pathways and rules
 

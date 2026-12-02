@@ -2925,3 +2925,46 @@ Les autres guides, l’interface et les inscriptions des figures continuent dans
 L’objectif dès 10 ans reste un objectif pédagogique ; aucun essai de compréhension avec des enfants n’est annoncé.
 
 **Vérification du chapitre 58.** Depuis le commit propre `090d04b`, les vingt paires passent en 0,31 s par le bloc exact ci-dessus. Les dépendances préparées sont réutilisées ; ce contrôle ne qualifie pas une installation vierge. Les 157 sources existantes restent intactes. Aucun ancien calcul astronomique ou copie de lecture exécuté.
+
+## 59. Observer une mesure sans changer la recette
+
+**Ce que vous allez apprendre.** Distinguer une coordonnée finie, un signal utilisable et le statut d’un calcul.
+Une **valeur finie** n’est ni infinie ni `NaN`. Sa présence ne prouve pas que la mesure est juste.
+Un **optimiseur** cherche des paramètres pour un critère numérique. Son statut décrit la fin de cette recherche.
+
+![Schéma conceptuel bilingue : une fonction historique isolée reçoit quatre tableaux inventés ; le diagnostic conserve bruit, valeurs, statuts et limites](images/schema-mesure-ligne.svg)
+
+**Lire sans image.** Les instructions historiques restent intactes.
+Trois cas utilisent un vrai calcul numérique sur des tableaux fictifs. Un quatrième impose seulement une réponse d’optimiseur.
+Les miniatures sont des dessins explicatifs, sans photo réelle ou capture d’écran.
+
+1. Ouvrir [le guide de robustesse](ROBUSTESSE-MESURE-LIGNE.md) et lire ses mots nouveaux.
+2. Retrouver les quatre cas fixés et leur formule avant le calcul.
+3. Garder les avertissements et résultats négatifs dans le carnet.
+4. Comparer les coordonnées, les signaux et le statut séparément.
+
+Dans PowerShell, depuis la copie du projet avec ses outils préparés, choisir une sortie neuve :
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_line_measurement.py --output local/mesure-ligne-tutoriel-01
+$LASTEXITCODE
+```
+
+**Résultat attendu.** Le code 0 signifie que les quatre cas sont consignés dans `diagnostic.json` et `summary.csv`.
+Le guide donne les commandes de lecture et les erreurs possibles. Si le dossier existe, garder l’essai et choisir un nouveau nom.
+
+Dans ce relevé fictif, les quatre résultats ont des extrémités finies.
+Les cas nul et `NaN` contiennent pourtant des signaux non finis ; l’écriture historique en JSON strict les refuse.
+La restitution du diagnostic les décrit avec `null`, leurs chemins et leur type. `null` ne signifie pas zéro.
+Le cas contrôlé renvoie des nombres finis avec `success=False`, mais n’appelle pas Powell.
+Il montre une réponse simulée, pas un véritable échec de Powell donnant ces nombres.
+
+**Petite vérification.** Une coordonnée finie suffit-elle pour déclarer la mesure valide ? Réponse : non ; lire aussi les signaux et le statut.
+Les dix champs non finis de la mesure sont distincts des onze valeurs non finies de la fiche complète, qui inclut `fun`.
+Les chiffres du cas nominal restent fictifs et ne mesurent aucune précision instrumentale.
+
+Ces tableaux sont hors du manifeste des seize FITS publics. Aucun défaut de ces photos ou des trois associations n’est établi.
+Les sources et calculs historiques restent conservés ; aucune correction de bruit ou de convergence n’est appliquée.
+Le guide distingue le manuel SciPy consulté **1.18.0** de la bibliothèque exécutée **1.18.1**, avec références UQAM-APA.
+
+**Vérification du chapitre 59.** Depuis le commit propre `f09865b`, 44 tests ciblés passent. Les trois blocs du guide et celui de ce chapitre donnent deux paires JSON/CSV identiques au premier essai. Les 157 sources et vingt copies précédentes restent exactes. Dépendances préparées réutilisées ; aucune installation vierge ou observation réelle qualifiée.

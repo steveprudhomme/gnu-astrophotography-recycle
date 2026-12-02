@@ -1,5 +1,8 @@
 # Project versioning
 
+The RC-F3/R29-L1 diagnostic is a new standalone experimental example. It changes no `gar` command or format guarantee in public contracts.
+Version `0.17.0-alpha.3` / `0.17.0a3` is retained; its experimental report separately uses schema `1.0`. No tag or release.
+
 **Prerelease `0.17.0-alpha.3`, Python equivalent `0.17.0a3`.**
 R29-D2 corrects the state reported for a disabled shift-and-stack profile in early refusals. Calculations and thresholds stay unchanged. Changed sources and version require a fresh output or the exact earlier code for old checkpoints. Historical diagnostics also retain their source hashes. No tag or release is created.
 

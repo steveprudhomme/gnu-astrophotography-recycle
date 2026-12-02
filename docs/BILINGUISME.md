@@ -200,3 +200,9 @@ La revue précise les annonces de version et tests historiques, les prérequis d
 Le guide satellitaire distingue la pause ancienne de la reprise ; il explique aussi le filtre d’époque avant ou après l’observation.
 Le tutoriel atteint 58 chapitres traduits. Les anciennes commandes ne sont pas toutes rejouées avec la version courante.
 Les autres guides, l’interface, les modèles GitHub et les inscriptions graphiques restent au programme.
+
+## Un diagnostic nouveau expliqué dans les deux langues
+
+La revue RC-F3 ajoute un [guide de mesure isolée](ROBUSTESSE-MESURE-LIGNE.md), son miroir et un schéma bilingue.
+Le programme de diagnostic et ses tests contiennent des explications FR/EN. Le chapitre 59 du tutoriel présente quatre cas fictifs et leurs limites.
+Les vingt anciennes copies de lecture et leurs originaux restent conservés. Cette étape ne termine pas les autres traductions.
