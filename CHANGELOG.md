@@ -4,6 +4,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
+Complément RC-F2/R29-O1 : diagnostic isolé sur onze tableaux fictifs, contributions d’interpolation/dérivée et masques distincts. Les sources, calculs et correspondances historiques restent intacts ; aucun impact réel évalué. Guide FR/EN, schéma et tutoriel chapitre56, avec références techniques UQAM-APA. Aucun propagateur ou catalogue astronomique utilisé.
+
 Complément RC-BI-02, lot2 : huit recettes relues dans des copies commentées FR/EN. Douze paires source/copie au total, index des empreintes et instructions conservées. Les originaux et l’application restent intacts ; aucune recette ou observation relancée. Guides, schéma fictif et tutoriel chapitre55 actualisés. Un point de validité des échantillons orbitaux reste une tâche diagnostique distincte, sans impact réel établi.
 
 - Sans activation de `--shift-stack`, les refus précoces de temps ou de recalage conservent `shift_stack: not_requested`. Avec activation explicite, l’indisponibilité et sa raison restent conservées.

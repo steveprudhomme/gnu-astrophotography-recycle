@@ -417,6 +417,41 @@ Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
 ## Projet bilingue français et anglais
 
+### Plan RC-F2 / R29-O1 — tracer les échantillons, sans corriger les orbites
+
+Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux fichiers de diagnostic ou tests.
+But : vérifier sur tableaux inventés si les échantillons exclus du classement influencent encore la dérivée ou les bornes temporelles. Ce n’est pas un nouveau modèle orbital ou une correction des trois correspondances.
+
+- [x] **O1-01 — Figer.** Coordinateur : sources originales de la recette satellitaire et sources applicatives à `ec4dfa7`, empreintes conservées. Aucune lecture FITS, TLE, catalogue, rapport réel, USB, requête astronomique ou propagation SGP4. Seules les documentations techniques NumPy 2.4 d’interp/gradient sont consultées, sans donnée d’observation transmise.
+- [x] **O1-02 — Tracer le calcul historique isolé.** Agent moteur : nouveau `examples/diagnose_orbit_samples.py`. Reproduire la seule fonction `compatible_intervals` dans un espace diagnostique séparé, avec égalité AST au code original hors docstring ; ne pas importer la recette orbitale ou lancer ses phases. Reprendre les comparaisons de classement, np.gradient et interpolation sur les seuls tableaux ci-dessous. Séparer erreur déclarée, finitude, visibilité et appartenance au segment. Indiquer les échantillons/poids qui influencent direction et franchissements, préconditions documentées, sorties historiques observées et valeurs non finies. Aucun « corrigé » choisi ou appliqué.
+- [x] **O1-03 — Jeux fixés avant résultat.** Neuf temps relatifs `[-4,-3,-2,-1,0,1,2,3,4]`s ; segment fictif de (0,0) à (1,0) degré local ; fractions x `[-.25,.05,.2,.35,.5,.65,.8,.95,1.25]`, y `[-.004,-.003,-.002,-.001,0,.001,.002,.003,.004]` degré, altitude déclarée 10°, durée 10 s, codes déclarés 0. Onze cas : base ; code 1 au point 0 avant/après x0=-1 ; code 1 au point 3 avant/après y3=-.1 ; code 1 au point 2 avant/après(x2,y2)=(.21,-.2) ; altitude0=-5 ; y3=NaN ; x2=NaN ; x2=x3. Ces données sont inventées, pas des sorties physiques de SGP4. Conserver cas sans influence et sorties inconnues ; aucun réglage pour faire apparaître un effet.
+- [x] **O1-04 — Vérifier sans astronomie.** Agent vérification : `tests/test_orbit_sample_diagnostic.py`. Réponses mathématiques indépendantes pour cas simples, fidélité AST, bornes et masques séparés, contributions/poids, perturbations qui changent ou préservent les résultats, NaN/doublons et sortie JSON sûre. Sentinelles sans FITS/catalogue/propagateur/réseau ; fichiers privés neufs et entrées originales intactes. Les points hors du segment peuvent être nécessaires pour encadrer son entrée : ne pas les confondre avec une erreur de propagation.
+- [x] **O1-05 — Enseigner la portée.** Agent pédagogie : `docs/ECHANTILLONS-ORBITAUX.md`, miroir anglais et `docs/images/schema-echantillons-orbitaux.svg`. Expliquer échantillon, sélection, interpolation et voisinage de dérivée dès 10 ans ; mêmes commandes, résultats inventés, limites, erreurs et descriptions dans les deux langues. Sources primaires NumPy citées en UQAM-APA avec date de consultation, sans surcitation. Un échantillon exclu du classement n’est pas automatiquement inutilisable pour tout calcul.
+- [ ] **O1-06 — Reproduire et publier.** Coordinateur : diagnostics inventés seulement, tests adaptés, invariance des originaux, reproduction propre et revue croisée ; chapitre 56 du tutoriel, CHANGELOG/MD/ROADMAP. Publier les étapes, PR puis contrôle GitHub/distant/local. Application `0.17.0-alpha.3` conservée, recette expérimentale séparée sans changement de surface gar. Aucune réinterprétation réelle, méthode de remplacement, identité ou horloge confirmée ; aucun tag/release. Vérifier le quota au point sûr.
+
+Critère de fin : rôle des échantillons et éventuelles influences reproduits et expliqués sur les onze cas, avec limites explicites ; tout l’historique reste intact. Un impact réel reste inconnu sans une mission ultérieure autorisée et son plan.
+
+### Bilan RC-F2 / R29-O1 — influence numérique sur tableaux inventés
+
+Plan préalable `4c464b0`, reproduction propre `112cea4`. Onze cas fixés avant calcul.
+La fonction d’intervalle isolée conserve l’AST de l’originale hors docstring. Les empreintes d’orbit.py et pipeline.py sont enregistrées sans importer leurs recettes.
+Les masques erreur/finitude/horizon/segment, le classement et les supports de dérivée/interpolation restent séparés. Aucun masque corrigé ou calcul de remplacement choisi.
+
+**51 tests réussis depuis la copie propre en 0,65 s**, dont 39 nouveaux tests mathématiques et 12 contrôles des copies commentées.
+Attentes rationnelles et géométriques indépendantes concordantes : entrée de base −19/6 s, sortie 19/6 s ; point 0 perturbé → entrée −64/21 s ; voisin 3 perturbé → direction d’environ 18,606664° ; point 2 hors supports perturbé → aucun effet observé.
+NaN/doublons gardent des préconditions fausses malgré des intervalles numériques finis. Le voisin non fini peut rendre la direction non finie ; le JSON écrit null avec les emplacements concernés.
+Un point hors segment peut légitimement encadrer un franchissement : exclusion du classement et inutilisabilité générale restent distinctes.
+
+Les trois blocs PowerShell identiques FR/EN sont exécutés depuis la copie propre avec un nouvel interpréteur et les dépendances locales préparées.
+Les deux sorties JSON/CSV sont identiques octet par octet à la première exécution, code 0 et 11 cas.
+Douze cibles de liens présentes ; schéma fictif rendu/inspecté, unités et chiffres relus. Références primaires NumPy 2.4 selon UQAM-APA, sans longue citation.
+Les 155 sources originales restent préservées. Les gardes Python additionnelles signalent zéro tentative d’import orbital/Astropy/SGP4, lecture FITS/TLE/rapport réel ou connexion. Aucune source historique modifiée.
+
+Trois attributions et revues croisées internes ; ambiguïté anglaise «endpoint» corrigée en «sample».
+Guides FR/EN, tutoriel chapitre 56, navigation et CHANGELOG actualisés. Application `0.17.0-alpha.3` conservée.
+Ce diagnostic décrit un calcul fictif, pas une erreur établie dans les observations. **L’impact sur les trois correspondances réelles reste inconnu.** Aucune identité, horloge ou sensibilité réelle validée, aucune propagation ou grande fouille.
+La revue, la PR et le contrôle distant/local terminent O1-06. Un audit réel éventuel demande une mission et un plan distincts ; aucun tag ou release automatique.
+
 ### Plan RC-BI-02, lot 2 — expliquer huit recettes sans changer leurs sources
 
 Plan du 2 décembre 2026. Publier et vérifier avant les copies annotées.
@@ -426,7 +461,7 @@ But : aider à comprendre préparation, pilote et reproduction satellitaire, tou
 - [x] **RC2-02 — Relire et annoter à trois.** Agent moteur : `run_seestar_pilot.py`, `make_archive_demo.py`. Agent pipeline : `prepare_archive_pilot.py`, `prepare_seestar_series.py`, `copy_survey_worksets.py`. Agent galerie : `reproduce_series34.py`, `satellite_recipe/orbit.py`, `satellite_recipe/pipeline.py`. Tous les chemins désignent des copies sous `docs/code-bilingue/examples/` ; leurs originaux restent à `examples/`. Ajouter avis de lecture, docstrings et commentaires FR/EN utiles : rôle, unités, étapes, refus, provenance et limites. Aucune instruction, constante, import, chaîne affichée ou paramètre changé. Ni exécution/import des copies, commit, branche ou publication par les agents.
 - [x] **RC2-03 — Vérifier les copies.** Coordinateur : étendre `docs/code-bilingue/annotation-index.json` avec les huit correspondances, sources/empreintes et statut de lecture seule. Le test existant `tests/test_bilingual_annotations.py` vérifie automatiquement chaque paire : origines exactes, fichiers LF, avis GPL et AST égal hors docstrings. Comparer toutes les sources exécutées au début du lot ; conserver inconnues et défauts éventuels en tâches distinctes, sans correction implicite.
 - [x] **RC2-04 — Enseigner le parcours.** Actualiser les README des copies FR/EN, guide de revue FR/EN, chapitre 55 du tutoriel et suivi BILINGUISME. Schéma fictif bilingue `schema-recettes-commentees.svg`, avec descriptions. Expliquer pourquoi une copie se lit mais ne s’exécute pas, comment retrouver l’original et comparer une fonction. Aucune capture inventée ou compréhension enfant revendiquée.
-- [ ] **RC2-05 — Publier les preuves.** Contrôles adaptés des annotations et recettes concernées, sans rejouer les anciens essais réels. Reproduction des contrôles depuis un commit propre, revue croisée des commentaires, liens/licences/confidentialité. CHANGELOG et ROADMAP à jour, application `0.17.0-alpha.3` conservée. Publier les étapes, PR, intégration et contrôle distant/local ; aucun tag ou release. Les autres exemples/tests restent un prochain lot, sans prétendre toute la revue terminée. Vérifier le quota au point sûr.
+- [x] **RC2-05 — Publier les preuves.** Contrôles adaptés des annotations et recettes concernées, sans rejouer les anciens essais réels. Reproduction des contrôles depuis un commit propre, revue croisée des commentaires, liens/licences/confidentialité. CHANGELOG et ROADMAP à jour, application `0.17.0-alpha.3` conservée. Publier les étapes, PR, intégration et contrôle distant/local ; aucun tag ou release. Les autres exemples/tests restent un prochain lot, sans prétendre toute la revue terminée. Vérifier le quota au point sûr.
 
 Point séparé relevé pendant la revue : **RC-F2 — Diagnostiquer les échantillons des intervalles orbitaux.** Dans la recette satellitaire conservée, les écarts classés utilisent `valid`, alors que la dérivée et l’interpolation temporelle utilisent la série entière. Préparer un diagnostic fictif distinct des échantillons invalides/hors domaine et de leurs voisins, sans modifier le calcul historique ni réinterpréter les trois correspondances. Aucun impact réel établi. Publier son plan et ses critères avant une éventuelle expérimentation ; ne pas confondre masque de calcul numérique et sélection géométrique du segment.
 
@@ -453,7 +488,7 @@ Le point RC-F2 est consigné séparément : dérivée et interpolation orbitale 
 Guide et README de lecture FR/EN, BILINGUISME, tutoriel chapitre 55 et CHANGELOG actualisés.
 Les autres exemples/tests restent ouverts ; aucune revue exhaustive ou compréhension enfant certifiée.
 Application `0.17.0-alpha.3` conservée, sans donnée réelle nouvelle, accès FITS/USB, requête astronomique ou ancien essai rejoué.
-La revue, la PR et la vérification distante/locale terminent RC2-05 ; aucun tag ou release automatique.
+Intégration par la PR nº 30 ; GitHub, référence distante et copies locales concordent à `ec4dfa7`. Aucun tag ou release automatique.
 
 ### Plan BI-02, lot A — traduire les six pages d’entrée
 

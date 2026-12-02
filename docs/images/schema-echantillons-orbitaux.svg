@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940" role="img" aria-labelledby="title desc">
+<title id="title">Un point, plusieurs rôles / One point, several roles</title>
+<desc id="desc">Schéma fictif, cas base. Neuf échantillons aux temps -4 à +4 secondes. Les points 1 à 7 sont dans le segment. Les points 0 et 8 sont hors segment mais encadrent entrée et sortie avec 1 et 7. La direction au point 4 utilise les voisins 3 et 5. Un point exclu du classement n'est pas automatiquement inutilisable pour tout calcul. Fictional base-case diagram: nine samples at -4 to +4 seconds. Points 1 through 7 lie inside the segment. Points 0 and 8 lie outside but bracket entry and exit with 1 and 7. Direction at point 4 uses neighbours 3 and 5. Exclusion from ranking does not automatically make a point unusable for every calculation.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#334155" stroke-width="2"/></marker></defs>
+<rect width="1200" height="940" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#172554">
+<text x="40" y="46" font-size="29" font-weight="bold">Un point, plusieurs rôles / One point, several roles</text>
+<text x="40" y="81" font-size="21">CAS BASE INVENTÉ / INVENTED BASE CASE — aucune orbite réelle / no real orbit</text>
+<rect x="40" y="105" width="1120" height="242" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="65" y="140" font-size="23" font-weight="bold">1. Classement / Ranking</text>
+<text x="65" y="174" font-size="20">Indices 1–7 dans le segment / Indices 1–7 inside the segment</text>
+<rect x="220" y="202" width="760" height="75" fill="#dbeafe" stroke="#334155" stroke-dasharray="6 4"/>
+<path d="M95 250H1105" stroke="#334155" stroke-width="3"/>
+<circle cx="120" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="120" y="231" text-anchor="middle" font-size="21" font-weight="bold">0</text><text x="120" y="304" text-anchor="middle" font-size="20">-4</text>
+<circle cx="240" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="240" y="231" text-anchor="middle" font-size="21" font-weight="bold">1</text><text x="240" y="304" text-anchor="middle" font-size="20">-3</text>
+<circle cx="360" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="360" y="231" text-anchor="middle" font-size="21" font-weight="bold">2</text><text x="360" y="304" text-anchor="middle" font-size="20">-2</text>
+<circle cx="480" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="480" y="231" text-anchor="middle" font-size="21" font-weight="bold">3</text><text x="480" y="304" text-anchor="middle" font-size="20">-1</text>
+<circle cx="600" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="600" y="231" text-anchor="middle" font-size="21" font-weight="bold">4</text><text x="600" y="304" text-anchor="middle" font-size="20">0</text>
+<circle cx="720" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="720" y="231" text-anchor="middle" font-size="21" font-weight="bold">5</text><text x="720" y="304" text-anchor="middle" font-size="20">1</text>
+<circle cx="840" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="840" y="231" text-anchor="middle" font-size="21" font-weight="bold">6</text><text x="840" y="304" text-anchor="middle" font-size="20">2</text>
+<circle cx="960" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="960" y="231" text-anchor="middle" font-size="21" font-weight="bold">7</text><text x="960" y="304" text-anchor="middle" font-size="20">3</text>
+<circle cx="1080" cy="250" r="10" fill="white" stroke="#172554" stroke-width="3"/><text x="1080" y="231" text-anchor="middle" font-size="21" font-weight="bold">8</text><text x="1080" y="304" text-anchor="middle" font-size="20">4</text>
+<text x="600" y="332" text-anchor="middle" font-size="19">Temps relatifs / Relative time (s) — numéros au-dessus : indices / numbers above: indices</text>
+<rect x="40" y="369" width="1120" height="215" rx="12" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+<text x="65" y="405" font-size="23" font-weight="bold">2. Franchissements interpolés / Interpolated crossings</text>
+<text x="65" y="445" font-size="22">Entrée / Entry : indices 0 + 1</text>
+<text x="635" y="445" font-size="22">Sortie / Exit : indices 7 + 8</text>
+<text x="65" y="480" font-size="21">Poids / Weights : 1/6 + 5/6</text>
+<text x="635" y="480" font-size="21">Poids / Weights : 5/6 + 1/6</text>
+<text x="65" y="520" font-size="22">t = −19/6 s ≈ −3.166667 s</text>
+<text x="635" y="520" font-size="22">t = +19/6 s ≈ +3.166667 s</text>
+<text x="65" y="560" font-size="20">Hors segment ne veut pas dire inutile / Outside the segment does not mean useless.</text>
+<rect x="40" y="607" width="1120" height="218" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="65" y="644" font-size="23" font-weight="bold">3. Direction au point 4 / Direction at point 4</text>
+<text x="125" y="698" font-size="23">Voisin / Neighbour 3</text>
+<text x="835" y="698" font-size="23">Voisin / Neighbour 5</text>
+<path d="M360 690H515 M835 690H685" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="535" y="665" width="130" height="50" rx="10" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="600" y="698" text-anchor="middle" font-size="23" font-weight="bold">Indice 4</text>
+<text x="125" y="740" font-size="21">Poids / Weight : −0.5 /s</text>
+<text x="835" y="740" font-size="21">Poids / Weight : +0.5 /s</text>
+<text x="65" y="790" font-size="21">Dérivée / Derivative : [0.15, 0.001] °/s — angle : ≈ 0.381966°</text>
+<text x="40" y="866" font-size="21">Code, finitude, horizon et segment : contrôles séparés / Code, finiteness, horizon and segment: separate checks.</text>
+<text x="40" y="902" font-size="21">Aucune identité ou horloge validée / No identity or clock validated.</text>
+</g></svg>

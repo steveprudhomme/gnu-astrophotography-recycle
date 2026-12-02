@@ -2744,3 +2744,61 @@ Other examples and tests remain future review batches. Code comparison does not 
 **Vérification du chapitre 55.** Depuis `3572036`, les douze paires passent. La nouvelle commande exacte du guide fonctionne avec un interpréteur neuf et pytest déjà disponible localement. Les 72 cibles de liens sont présentes ; les 155 sources originales restent intactes et aucune copie n’est exécutée ou importée.
 
 **Chapter 55 verification.** At clean commit `3572036`, all twelve pairs pass. The new exact guide command works with a new interpreter and locally prepared pytest. All 72 link targets exist; the 155 original sources remain intact and no reading copy is executed or imported.
+
+## 56. Voir quels échantillons influencent un calcul
+
+**Ce que vous allez apprendre.** Distinguer les points choisis pour classer une hypothèse des points utilisés dans d’autres calculs.
+Le guide existe en [français](ECHANTILLONS-ORBITAUX.md) et en [anglais](en/ECHANTILLONS-ORBITAUX.md).
+Il utilise onze tableaux fixés avant leurs résultats, sans image, catalogue ou orbite réelle.
+
+![Schéma fictif bilingue : des points encadrent l’entrée et la sortie, tandis que deux voisins influencent la direction au point central](images/schema-echantillons-orbitaux.svg)
+
+**Lire sans image.** Neuf points inventés portent les indices 0 à 8.
+Les points 1 à 7 se trouvent dans le segment. Les points 0 et 8 peuvent encadrer son entrée ou sa sortie.
+Au point 4, la direction dépend des voisins 3 et 5 dans cet exemple.
+Un point exclu du classement peut donc encore contribuer ailleurs. Le dessin est explicatif, sans observation.
+
+Un **échantillon** rassemble ici un temps et une position inventés.
+Un **masque** choisit certains échantillons avec des oui/non.
+Le code déclaré, les valeurs finies, l’horizon et l’appartenance au segment restent des conditions différentes.
+Être hors du segment n’est pas automatiquement une erreur numérique.
+
+1. Préparer la variable de sortie avec le premier bloc du guide.
+2. Lancer le petit diagnostic avec le deuxième bloc.
+3. Lire ses cas, comparaisons et contributions avec le troisième bloc.
+
+**Résultat attendu.** Onze cas sont écrits dans un nouveau dossier local.
+Un point perturbé peut changer une borne temporelle ; un voisin perturbé peut changer la direction.
+Un autre point perturbé ne change aucun de ces résultats. Les trois constats restent conservés.
+Des valeurs non finies sont signalées et représentées par `null` dans le JSON, avec leurs emplacements.
+Les résultats numériques finis ne prouvent pas que toutes les conditions de calcul sont satisfaites.
+
+Le diagnostic rejoue une fonction d’intervalle isolée, avec les mêmes instructions que l’originale.
+Il ne lance ni recette orbitale, ni propagateur SGP4, ni recalage d’image.
+Il ne choisit pas de masque corrigé et ne change pas les trois correspondances historiques.
+Le guide cite les documentations techniques primaires de NumPy en UQAM-APA.
+L’effet sur les vraies données reste inconnu. Aucun objet, horloge ou résultat scientifique réel n’est validé par cet exercice.
+
+Si la sortie existe, choisir un nouveau nom et garder les preuves précédentes.
+Les sources historiques et la version `0.17.0-alpha.3` restent conservées.
+
+### English companion: trace sample influence
+
+The [English guide](en/ECHANTILLONS-ORBITAUX.md) uses eleven fixed invented cases without images, catalogues or real orbits.
+Nine samples carry indices 0 through 8. Samples outside the segment can bracket entry or exit; neighbours 3 and 5 influence direction at sample 4 in this example.
+The diagram shows these separate roles without observation data.
+
+Follow three blocks to select a fresh output, run the mathematical diagnostic and read its report.
+Expected result: eleven cases. A perturbed sample changes a time bound, a perturbed neighbour changes direction, and another perturbation changes neither.
+All outcomes are retained. Nonfinite values are explicitly recorded and written as JSON null with their locations.
+Finite numerical output does not establish that all calculation conditions hold.
+
+Declared error, finite coordinates, horizon and segment membership remain separate conditions. Exclusion from ranking does not mean unusable for every purpose.
+The isolated interval function retains the original instructions; no orbital recipe, SGP4 propagation or image registration runs.
+No replacement mask, historical match, qualified clock or real scientific result is selected or confirmed.
+The guide cites primary NumPy documentation in UQAM-APA style. Real-data impact remains unknown.
+Preserve earlier outputs and sources; the application stays at `0.17.0-alpha.3`.
+
+**Vérification du chapitre 56.** Depuis `112cea4`, 51 tests passent, dont 39 nouveaux. Les trois blocs exacts créent 11 cas et deux fichiers identiques à la première exécution. Les 155 sources originales restent intactes ; aucune entrée astronomique ou recette orbitale exécutée.
+
+**Chapter 56 verification.** At clean commit `112cea4`, 51 tests pass, including 39 new tests. The three exact blocks create 11 cases and two files identical to the first run. All 155 original sources stay intact; no astronomical input or orbital recipe is executed.
