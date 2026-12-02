@@ -3,7 +3,13 @@
 # GNU Astrophotography Recycle: local inventory reports and vector chart.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
-"""Report only; no access to original images or scientific conversions."""
+"""FR : Produire des vues de l'inventaire déjà calculé, sans ouvrir les images.
+Le JSON garde les déclarations d'origine ; CSV, Markdown et SVG les présentent.
+Compter une HDU ou un mot-clé ne valide ni ses pixels ni sa géométrie céleste.
+
+EN: Present an already computed inventory without opening image files.
+JSON retains original declarations; CSV, Markdown and SVG provide reading views.
+Counting an HDU or a keyword qualifies neither pixels nor celestial geometry."""
 from collections import Counter
 import csv
 from html import escape
@@ -12,6 +18,11 @@ from pathlib import Path
 
 
 def summarize(files, incidents):
+    """FR : Compter fichiers, HDU et incidents sans retirer les copies identiques.
+    Les catégories et mots-clés restent des indications, pas des mesures validées.
+
+    EN: Count files, HDUs and incidents without removing identical copies.
+    Categories and keyword presence remain indications, not validated measurements."""
     hdus = [hdu for file in files for hdu in file["hdus"]]
     return {"files": len(files), "hdus": len(hdus),
             "file_status": dict(Counter(file["status"] for file in files)),
@@ -26,6 +37,13 @@ def summarize(files, incidents):
 
 
 def chart(summary):
+    """FR : Dessiner les nombres de HDU par catégorie dans un SVG de consultation.
+    Les largeurs sont des proportions d'affichage, pas des unités astronomiques.
+    Échapper les noms empêche leurs délimiteurs de devenir du balisage SVG.
+
+    EN: Draw HDU-category counts as a reading chart.
+    Bar widths are display proportions, not astronomical units. Escape category
+    names so their delimiters cannot become SVG markup."""
     kinds = sorted(summary["kinds"].items()) or [("aucune HDU", 0)]
     height = 160 + 55 * len(kinds)
     maximum = max((value for _, value in kinds), default=1) or 1
@@ -45,14 +63,26 @@ def chart(summary):
 
 
 def csv_cell(value):
-    """Escape textual spreadsheet formulas; original values remain in JSON."""
+    """FR : Préfixer les textes pouvant être lus comme des formules de tableur.
+    Les nombres restent des nombres ; les valeurs brutes restent dans le JSON.
+
+    EN: Prefix text that a spreadsheet could interpret as a formula.
+    Numeric values remain numeric; unmodified source values remain in JSON."""
     if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
         return "'" + value
     return value
 
 
 def write_reports(output: Path, document):
-    """Never reuse an output directory or overwrite an existing report."""
+    """FR : Écrire dans un dossier neuf ; refuser de réutiliser un ancien rapport.
+    Le CSV garde une ligne par HDU, ou par fichier sans HDU lisible. Il est une
+    vue de consultation : ses protections de formules ne modifient pas le JSON.
+    Cette écriture ne refait aucune vérification des observations d'origine.
+
+    EN: Write into a new directory rather than reuse an earlier report.
+    CSV keeps one row per HDU, or per file with no readable HDU. Spreadsheet
+    formula protection affects that reading view, not JSON. Writing these files
+    does not repeat checks against the original observations."""
     output.mkdir(parents=True, exist_ok=False)
     summary = document["summary"]
     (output / "manifest.json").write_text(
@@ -64,6 +94,8 @@ def write_reports(output: Path, document):
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for file in document["files"]:
+            # FR : Une lecture sans HDU garde une ligne, pour ne pas perdre l'échec.
+            # EN: Keep a row when no HDU is readable so the failure remains visible.
             for hdu in file["hdus"] or [None]:
                 row = {"path": file["path"], "file_status": file["status"], "sha256": file["sha256"],
                        "duplicate_of": file["duplicate_of"], "error": file["error"]}

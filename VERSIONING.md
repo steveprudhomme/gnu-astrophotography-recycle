@@ -1,5 +1,12 @@
 # Versionnage du projet
 
+**Préversion `0.17.0-alpha.2`, équivalent Python `0.17.0a2`.**
+RC-F1 corrige la validation du registre privé ; le lot RC-BI-02 ajoute des explications FR/EN sans changer les calculs.
+La cible `0.17.0` reste la même ; le numéro de préversion augmente. Les anciennes valeurs et tags ne sont pas remplacés.
+Les nouvelles empreintes et version rendent une ancienne reprise incompatible, comme prévu par son contrat.
+Garder la version exacte des anciens essais et leurs rapports, ou choisir une nouvelle sortie. Aucun registre privé n'est modifié automatiquement.
+Les paragraphes C5 et R29-06 ci-dessous conservent l'historique de `alpha.1`.
+
 **Livraison R29-C5 : `0.17.0-alpha.1`, équivalent Python `0.17.0a1`.**
 Elle ajoute `archive-survey` et `archive-gallery` avec leur [contrat FR](docs/CONTRAT-FOUILLE-ARCHIVES.md) / [EN](docs/en/CONTRAT-FOUILLE-ARCHIVES.md).
 Ces commandes n'étaient pas livrées auparavant. Les commandes historiques restent compatibles.
@@ -36,7 +43,7 @@ Son branchement à la galerie inachevée reste local, avec patch ; aucune comman
 R29-C4 ajoute un diagnostic interne de couverture temporelle, son exemple et son guide FR/EN.
 Les profils et associations restent figés. Le nouveau champ préparatoire n'est pas encore un contrat public livré de `gar` ; version publique `0.16.0-alpha.1` conservée jusqu'à C5.
 
-Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique est dans [VERSION](VERSION) : **0.17.0-alpha.1**. Elle ajoute la fouille locale expérimentale, sans changer les moteurs historiques ni les anciens résultats scientifiques.
+Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique est dans [VERSION](VERSION) : **0.17.0-alpha.2**. La cible `0.17` ajoute la fouille locale expérimentale ; sa deuxième préversion corrige le registre et complète les explications sans changer les calculs historiques.
 
 ## Ce que la version décrit
 
@@ -56,7 +63,7 @@ Le projet garde deux écritures équivalentes, car les outils Python suivent [PE
 
 | Version publique et tag futur | Paquet Python |
 |---|---|
-| `0.17.0-alpha.1` / `v0.17.0-alpha.1` | `0.17.0a1` |
+| `0.17.0-alpha.2` / `v0.17.0-alpha.2` | `0.17.0a2` |
 | `1.2.3-beta.2` / `v1.2.3-beta.2` | `1.2.3b2` |
 | `1.2.3-rc.1` / `v1.2.3-rc.1` | `1.2.3rc1` |
 | `1.2.3` / `v1.2.3` | `1.2.3` |

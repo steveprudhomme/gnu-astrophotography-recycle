@@ -1,7 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
 # GNU GPL version 3 or later; WITHOUT ANY WARRANTY. See COPYING.
-"""Frozen-WCS empirical comparison to a local reference catalog; no fitting."""
+"""FR : Comparer des étoiles à un catalogue local, avec la WCS d'origine gelée.
+
+La WCS relie les pixels aux directions célestes. Les positions (x, y) commencent
+à zéro ; les tableaux d'image se lisent [y, x]. Les résidus Est/Nord sont des
+angles en secondes d'arc, pas des durées. Cette comparaison ne réajuste ni la
+WCS ni l'horloge et ne fournit pas un budget d'erreur absolue complet.
+
+EN: Compare stars with a local catalogue using the frozen original WCS, which
+maps pixels to sky directions. Positions are zero-based (x, y); image arrays use
+[y, x]. East/north residuals are angular arcseconds, not durations. No WCS or
+clock is fitted, and a complete absolute error budget is not established.
+"""
 from pathlib import Path
 import csv
 import hashlib
@@ -29,7 +40,16 @@ CRITERIA={'min_matches':30,'match_radius_arcsec':8.0,'median_max_arcsec':2.0,
 
 
 def local_path(path,base):
-    # Reject external paths lexically, before any filesystem probe of that path.
+    """FR : Confiner les entrées et sorties sous une racine locale sans lien.
+
+    La sortie peut ne pas encore exister. Refuser un chemin extérieur avant de
+    sonder ce chemin protège aussi les supports d'origine.
+    EN: Confine inputs and outputs beneath a local root without links. Outputs
+    need not exist yet. Reject external paths before probing them, including
+    paths that could otherwise reach an original observation device.
+    """
+    # FR : Vérifier d'abord le texte du chemin, puis les liens et sa résolution.
+    # EN: Check lexical containment before links and resolved containment.
     base=Path(os.path.abspath(base))
     path=Path(os.path.abspath(path))
     if base not in path.parents:raise ValueError('Tous les produits doivent rester dans local/.')
@@ -40,6 +60,16 @@ def local_path(path,base):
 
 
 def residual_statistics(x,y,dx,dy,width,height,*,min_matches=30):
+    """FR : Résumer les résidus et la répartition des associations retenues.
+
+    x/y et largeur/hauteur sont en pixels ; dx/dy sont en secondes d'arc.
+    Le RMS radial résume les distances ; P95 est leur 95e percentile. Le
+    bootstrap rééchantillonne les associations, sans modéliser tous leurs biais.
+    EN: Summarize residuals and spatial coverage of retained matches. x/y and
+    image dimensions use pixels; dx/dy use arcseconds. Radial RMS summarizes
+    distances; P95 is their 95th percentile. Bootstrap resamples the selected
+    matches and does not model every bias or establish absolute accuracy.
+    """
     n=len(x)
     r=np.hypot(dx,dy)
     cells=len(set(zip(np.minimum((np.asarray(x)*3/width).astype(int),2),
@@ -48,6 +78,8 @@ def residual_statistics(x,y,dx,dy,width,height,*,min_matches=30):
     median=float(np.median(r)) if n else None
     p95=float(np.percentile(r,95)) if n else None
     ci=None
+    # FR : L'intervalle dépend de cet échantillon sélectionné et de la graine fixe.
+    # EN: The interval is conditional on this selected sample and a fixed seed.
     if n>=2:
         rng=np.random.default_rng(20261116)
         medians=np.median(r[rng.integers(0,n,size=(500,n))],axis=1)
@@ -62,7 +94,16 @@ def residual_statistics(x,y,dx,dy,width,height,*,min_matches=30):
 
 
 def prepare_references(catalog,date_obs):
-    """Quality/epoch/isolation selection shared by frozen-model comparisons."""
+    """FR : Sélectionner qualité, époque et isolement des références locales.
+
+    RA/DEC sont en degrés ; pmra/pmdec en millisecondes d'arc par an. pmra inclut
+    le facteur cos(dec). La propagation emploie une époque calendaire TCB
+    approximative, sans distance ni vitesse radiale. Elle ne qualifie pas UTC.
+    EN: Select local reference quality, epoch and isolation. RA/DEC use degrees;
+    pmra/pmdec use milliarcseconds per year, with cos(dec) included in pmra.
+    Propagation uses an approximate calendar TCB epoch without distance or radial
+    velocity. It does not qualify the instrument's UTC timestamp.
+    """
     required=['source_id','ra','dec','pmra','pmdec','ref_epoch','phot_g_mean_mag','ruwe']
     if any(k not in catalog.colnames for k in required):raise ValueError('Colonnes Gaia requises manquantes.')
     ids=[str(value).strip() for value in catalog['source_id']]
@@ -73,7 +114,8 @@ def prepare_references(catalog,date_obs):
     cat=catalog[good]
     quality_references=len(cat)
     if len(cat)<2:raise ValueError('Références insuffisantes.')
-    # Calendar date only: epoch propagation does not qualify the instrument clock.
+    # FR : Midi TCB à la date déclarée : une approximation d'époque, pas d'horloge.
+    # EN: Noon TCB on the declared date approximates epoch, not instrument time.
     epoch=Time(str(date_obs)[:10]+'T12:00:00',format='isot',scale='tcb')
     coords=SkyCoord(ra=np.asarray(cat['ra'])*u.deg,dec=np.asarray(cat['dec'])*u.deg,
                     pm_ra_cosdec=np.asarray(cat['pmra'])*u.mas/u.yr,
@@ -90,6 +132,18 @@ def prepare_references(catalog,date_obs):
 
 
 def compare_stars(image,wcs,catalog,date_obs):
+    """FR : Mesurer les centres et comparer au ciel prévu sans régler la WCS.
+
+    Un cube est moyenné sur ses plans ; ce n'est pas une calibration de couleur.
+    Les centres isolés sont associés réciproquement dans un rayon fixé. Les
+    résidus sont mesuré moins référence, vers l'Est et le Nord. Le rayon borne
+    les erreurs observables ; les grands écarts hors rayon ne sont pas mesurés.
+    EN: Measure centroids and compare with predicted sky positions without WCS
+    fitting. Cubes are averaged over planes, not colour-calibrated. Isolated
+    centres require reciprocal matches within a fixed radius. Residuals point
+    from reference to measurement, east and north. The matching radius limits
+    observable errors; larger offsets outside that radius are not measured.
+    """
     image=np.asarray(image,dtype=float)
     if image.ndim==3:
         saturated=np.any(image>=65000,axis=0);plane=np.mean(image,axis=0)
@@ -119,6 +173,8 @@ def compare_stars(image,wcs,catalog,date_obs):
     coords=coords[inside];cat=cat[inside]
     if len(cat)==0:raise ValueError('Aucune référence isolée dans le champ.')
     measured=wcs.pixel_to_world(x,y).icrs
+    # FR : La réciprocité évite de retenir plusieurs centres pour une référence.
+    # EN: Reciprocal nearest matching avoids multiple retained centres per reference.
     index,separation,_=measured.match_to_catalog_sky(coords)
     reverse,_,_=coords.match_to_catalog_sky(measured)
     keep=(separation.arcsec<=8)&(reverse[index]==np.arange(len(x)))
@@ -147,6 +203,16 @@ def compare_stars(image,wcs,catalog,date_obs):
 
 
 def run_comparison(workset_path,file_index,catalog_path,output,base):
+    """FR : Vérifier une copie, comparer et écrire des produits locaux privés.
+
+    file_index commence à 1, contrairement aux coordonnées de pixels. Les
+    empreintes avant/après protègent les entrées ; une sortie existante est
+    refusée. Aucun catalogue n'est téléchargé ici et aucun original n'est réécrit.
+    EN: Verify a copy, compare it and write private local products. file_index
+    is one-based, unlike pixel coordinates. Before/after hashes protect inputs;
+    existing output is refused. No catalogue is downloaded and no original
+    observation is rewritten by this operation.
+    """
     wp=local_path(workset_path,base);cp=local_path(catalog_path,base);output=local_path(output,base)
     if output.exists():raise ValueError('La sortie existe déjà.')
     raw=wp.read_bytes();workset=json.loads(raw)
@@ -162,6 +228,8 @@ def run_comparison(workset_path,file_index,catalog_path,output,base):
     if provenance_path.exists():
         provenance=json.loads(local_path(provenance_path,base).read_text(encoding='utf-8'))
         if provenance.get('sha256')!=digest(cp):raise ValueError('Empreinte de catalogue incohérente avec sa provenance.')
+    # FR : Refuser une limite de lignes pouvant masquer une troncature du catalogue.
+    # EN: Refuse a row-limit case that may conceal catalogue truncation.
     if len(catalog)>=20000:raise ValueError('Catalogue possiblement tronqué : vérifier la requête.')
     with fits.open(copy,mode='readonly',memmap=False) as hdus:
         header=hdus[0].header

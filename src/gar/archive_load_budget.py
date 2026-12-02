@@ -1,12 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
-"""Pure preventive budget for decoded input arrays, not process-wide peak RAM.
+"""FR : Estimer le chargement des entrées, pas la mémoire totale du processus.
+
+Aucun FITS ou pixel n'est lu. Le modèle réserve huit octets par pixel décodé,
+une copie de la plus grande pose et une marge fixe. Recherche, bibliothèques,
+pression du système et décompression restent hors de cette estimation.
+
+EN: Pure preventive budget for decoded input arrays, not process-wide peak RAM.
 
 No FITS, pixels, filesystem or network is read by this internal component.
 Eight bytes/pixel covers the supported real decoded input types. The estimate
 adds one largest transient copy and a fixed reserve; library/interpreter/search
 workspace, operating-system pressure and compression are outside this model.
 """
+# FR : Les budgets sont en octets ; un Mio/MiB vaut 1 048 576 octets.
+# EN: Budgets use bytes; one MiB equals 1,048,576 bytes.
 MIB = 1024 * 1024
 DEFAULT_MAXIMUM_LOAD_BYTES = 256 * MIB
 RESERVE_BYTES = 16 * MIB
@@ -18,13 +26,26 @@ _DEFAULT_CAPABILITIES = dict(maximum_frames=8, maximum_native_pixels=20_000_000,
 
 
 def validate_budget(value):
+    """FR : Valider un entier positif d'octets, sans accepter un booléen.
+
+    EN: Validate a positive byte-count integer, explicitly excluding booleans.
+    Policy errors raise rather than pretending an image was searched and empty.
+    FR : Une erreur de politique n'est pas un résultat vide de recherche.
+    """
     if type(value) is not int or value <= 0:
         raise ValueError('Budget de chargement entier positif, en octets, requis.')
     return value
 
 
 def normalize_capabilities(capabilities=None):
-    """Copy and validate the processor's declared geometry/capacity contract."""
+    """FR : Copier les capacités déclarées sans relever les plafonds préparés.
+
+    Le processeur natif fournit ses contraintes ; les valeurs génériques
+    servent aussi aux processeurs fictifs. Les clés inconnues sont refusées.
+    EN: Copy and validate the processor's declared geometry/capacity contract.
+    Generic defaults also support synthetic callbacks. Unknown keys and values
+    beyond the prepared hard limits raise instead of silently changing policy.
+    """
     if capabilities is not None and not isinstance(capabilities, dict):
         raise ValueError('Capacités du processeur sous forme de dictionnaire requises.')
     supplied = capabilities or {}
@@ -50,6 +71,11 @@ def assess_window_load(descriptors, *, capabilities=None,
     BSCALE/BZERO do not lower the conservative 8-byte decoded-pixel allowance.
     Invalid metadata refuses; invalid policy raises. Integer arithmetic cannot
     wrap for very large declared dimensions, and no image array is allocated.
+
+    FR : Décrire chaque pose par hauteur, largeur, BITPIX et absence de compression.
+    La mise à l'échelle ne réduit pas la réserve de huit octets par pixel.
+    Une métadonnée invalide donne un refus ; une politique invalide lève une erreur.
+    Aucun tableau n'est alloué. Les entiers Python évitent le débordement du produit.
     """
     caps = normalize_capabilities(capabilities)
     budget = validate_budget(maximum_load_bytes)
@@ -87,6 +113,8 @@ def assess_window_load(descriptors, *, capabilities=None,
         shapes.append(tuple(shape))
     if caps['require_common_shape'] and len(set(shapes)) != 1:
         return decision | dict(reason='processor_common_shape')
+    # FR : Garder toutes les entrées et une copie transitoire de la plus grande.
+    # EN: Retain all inputs plus one largest-frame transient copy and reserve.
     decoded = sum(counts) * DECODED_BYTES_PER_PIXEL
     transient = max(counts) * DECODED_BYTES_PER_PIXEL
     estimated = decoded + transient + RESERVE_BYTES

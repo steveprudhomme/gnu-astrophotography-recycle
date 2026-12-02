@@ -12,6 +12,21 @@ from gar.cli import main
 from gar.workset import digest
 
 
+@pytest.mark.parametrize('command',['archive-survey','archive-gallery'])
+def test_bad_registry_is_reported_without_traceback(tmp_path,monkeypatch,capsys,command):
+    monkeypatch.chdir(tmp_path)
+    base=tmp_path/'local';base.mkdir()
+    extra=tmp_path/'extra'
+    (base/'private-workspaces.json').write_text('[]',encoding='utf-8')
+    arguments=[command,str(extra/'input.json'),'--output',str(extra/'output'),'--local-root',str(extra)]
+    if command=='archive-survey':
+        arguments+=['--workset',str(extra/'workset.json')]
+    assert main(arguments)==1
+    error=capsys.readouterr().err
+    assert 'registre' in error and 'Traceback' not in error
+    assert not (extra/'output').exists()
+
+
 def test_demo_uses_its_checkout_even_with_another_package_on_import_path(tmp_path):
     fake = tmp_path/'other-package'
     (fake/'gar').mkdir(parents=True)

@@ -1,7 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
 # GNU GPL version 3 or later; WITHOUT ANY WARRANTY. See COPYING.
-"""Compare pre-reserved frame detections to local Gaia with frozen models."""
+"""FR : Comparer à Gaia les étoiles réservées avant un recalage déjà gelé.
+
+Le catalogue reste local. Les positions (x, y) sont en pixels natifs, à partir
+de zéro ; les écarts Est/Nord sont en secondes d'arc. Les étoiles d'ajustement
+ne décident pas le verdict primaire. Aucun modèle, biais ou horloge n'est réglé
+par cette comparaison. Des références partagées ne prouvent pas l'indépendance.
+
+EN: Compare locally cached Gaia references with detections reserved before a
+frozen registration. Positions use zero-based native (x, y) pixels; east/north
+offsets use arcseconds. Training stars do not decide the primary verdict. No
+model, bias or clock is fitted. Shared references do not establish independence.
+"""
 import csv
 import json
 from itertools import combinations
@@ -22,7 +33,15 @@ CRITERIA = {'min_matches': 20, 'match_radius_arcsec': 8., 'median_max_arcsec': 2
 
 
 def verify_redetection(frame, points, reference):
-    """Check ordering, partition, saved centroids and transformation consistency."""
+    """FR : Vérifier que les centres et la partition reproduisent l'état conservé.
+
+    Les indices commencent à zéro et doivent correspondre au même ordre de
+    détection. Les résidus enregistrés doivent retrouver le modèle rigide donné.
+    Ce contrôle de cohérence ne recalcule pas une vérité céleste indépendante.
+    EN: Verify that centroid order, zero-based indices and the split reproduce
+    the saved state. Stored residuals must agree with the given rigid model.
+    This consistency check does not produce independent celestial ground truth.
+    """
     n = len(points)
     expected = np.sort(np.random.default_rng(20261116).permutation(n)[:max(1, n//4)])
     control = frame.get('control_detection_indices')
@@ -54,12 +73,28 @@ def verify_redetection(frame, points, reference):
 
 
 def inside(points, shape, margin=10):
+    """FR : Masquer les positions hors image et marge, en pixels natifs.
+
+    shape suit (hauteur, largeur), tandis que les points suivent (x, y).
+    EN: Mask positions outside the native image and margin. shape uses
+    (height, width), whereas points use (x, y).
+    """
     h, w = shape
     return np.isfinite(points).all(axis=1) & (points >= margin).all(axis=1) & (points < [w-margin, h-margin]).all(axis=1)
 
 
 def compare_frame(points, control_ids, frame, catalog, date_obs):
-    """No detector or fit here: fixed positions, fixed split, fixed model."""
+    """FR : Comparer des centres et modèles fixes, sans détection ni ajustement.
+
+    Le groupe control contient les détections réservées. all_diagnostic inclut
+    aussi les étoiles d'ajustement et ne donne qu'un bilan secondaire. Les
+    résidus vont de la référence vers la mesure, à l'Est et au Nord. Le rayon
+    d'association borne l'échantillon ; aucun grand biais n'est soustrait.
+    EN: Compare fixed centroids, split and model without detection or fitting.
+    control contains held-out detections; all_diagnostic also includes training
+    stars and is secondary only. Residuals point from reference to measurement,
+    east and north. Matching radius bounds the sample; no large bias is subtracted.
+    """
     cat, coords, reference_info = prepare_references(catalog, date_obs)
     wcs = WCS(fits.Header.fromstring(frame['reference_wcs_header'], sep='\n'), naxis=2, fix=False)
     rotation = np.asarray(frame['rotation_matrix'])
@@ -68,6 +103,8 @@ def compare_frame(points, control_ids, frame, catalog, date_obs):
     eligible = inside(points, frame['image_shape']) & inside(mapped, frame['reference_shape'])
     cx, cy = wcs.world_to_pixel(coords)
     reference_pixels = np.column_stack([cx, cy])
+    # FR : Exiger le recouvrement dans les deux images, par transformation inverse.
+    # EN: Require overlap in both images using the inverse rigid transformation.
     native_pixels = (reference_pixels-translation)@rotation
     keep = inside(reference_pixels, frame['reference_shape']) & inside(native_pixels, frame['image_shape'])
     cat, coords = cat[keep], coords[keep]
@@ -93,7 +130,8 @@ def compare_frame(points, control_ids, frame, catalog, date_obs):
         h, w = frame['image_shape']
         statistics = residual_statistics(x, y, dx, dy, w, h, min_matches=20)
         if label == 'all_diagnostic':
-            # This sample includes fit stars and cannot decide the primary verdict.
+            # FR : Ce groupe inclut l'ajustement ; il ne décide pas le verdict primaire.
+            # EN: This sample includes fit stars and cannot decide the primary verdict.
             statistics.pop('empirical_criteria_passed')
         scopes[label] = {'metrics': statistics, 'pairs': rows, 'detections_in_split': len(ids),
                          'detections_in_overlap': len(selected), 'unmatched_in_overlap': len(selected)-len(rows),
@@ -107,6 +145,18 @@ def compare_frame(points, control_ids, frame, catalog, date_obs):
 
 
 def run_gaia_frames(workset_path, registration_path, catalog_path, output, base):
+    """FR : Reproduire les entrées gelées et produire un bilan Gaia local privé.
+
+    Les indices de fichier commencent à 1, ceux des détections à 0. Les empreintes,
+    paramètres et centroïdes sont revérifiés avant comparaison. Un recalage
+    refusé conserve son refus. Le catalogue et ses références partagées ne
+    constituent ni une horloge indépendante ni un budget absolu complet.
+    EN: Reproduce frozen inputs and write a private local Gaia comparison. File
+    indices are one-based; detection indices are zero-based. Hashes, parameters
+    and centroids are rechecked. Refused registrations stay refused. The catalogue
+    and shared references establish neither an independent clock nor a complete
+    absolute error budget. No catalogue is downloaded by this operation.
+    """
     wp, rp, cp, output = [local_path(path, base) for path in [workset_path, registration_path, catalog_path, output]]
     if output.exists():
         raise ValueError('La sortie existe déjà.')
@@ -167,6 +217,8 @@ def run_gaia_frames(workset_path, registration_path, catalog_path, output, base)
         result = compare_frame(points, control, frame, catalog, date_obs)
         result['file_index'] = i
         results.append(result)
+    # FR : Conserver les références communes pour rendre visible leur dépendance.
+    # EN: Record common references so shared-reference dependence remains visible.
     shared = []
     for a, b in combinations(results, 2):
         ids_a = {p['source_id'] for p in a.get('control', {}).get('pairs', [])}

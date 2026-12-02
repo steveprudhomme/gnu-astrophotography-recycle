@@ -1,11 +1,26 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
 # GNU GPL version 3 or later; WITHOUT ANY WARRANTY. See COPYING.
-"""Maps from actual reserved-star residuals; no image or WCS is altered."""
+"""FR : Dessiner les résidus réservés face à Gaia sans changer image ou WCS.
+Les deux vues séparent position native et écart tangent Est/Nord.
+Un contrôle favorable ne qualifie pas l'horloge ni tout le budget absolu.
+
+EN: Draw held-out residuals against Gaia without changing images or WCS.
+The two views separate native position from East/North tangent residuals.
+Passing checks qualify neither the clock nor the full absolute error budget."""
 from html import escape
 
 
 def gaia_frames_svg(document):
+    """FR : Montrer les contrôles associés et les refus de chaque pose.
+    À gauche, les pixels natifs ont leur origine en haut à gauche. À droite,
+    les écarts sont en secondes d'arc : Est à droite, Nord vers le haut.
+    Les douze pixels SVG par seconde d'arc sont une échelle de dessin seulement.
+
+    EN: Show associated checks and failures for each frame.
+    Native pixels at left use an upper-left origin. Residuals at right are
+    arcseconds, East to the right and North upwards. Twelve SVG pixels per
+    arcsecond are a display scale only."""
     height = 90+280*len(document['frames'])
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="{height}" viewBox="0 0 1100 {height}">',
              '<rect width="100%" height="100%" fill="white"/>', '<g font-family="sans-serif" fill="#182433">',

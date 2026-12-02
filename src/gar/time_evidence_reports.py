@@ -1,13 +1,26 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
 # GNU GPL version 3 or later; WITHOUT ANY WARRANTY. See COPYING.
-"""Timing evidence reports: declarations never become clock measurements."""
+"""FR : Présenter les preuves à préparer, sans transformer une déclaration en mesure.
+Un en-tête et son commentaire ne constituent pas une référence indépendante.
+Le modèle de preuves reste un canevas à renseigner et faire revoir.
+
+EN: Present evidence still to prepare, without turning declarations into measurements.
+A header and its comment do not establish an independent reference.
+The evidence template remains a form to complete and submit for review."""
 import csv
 import json
 from html import escape
 
 
 def evidence_svg(result):
+    """FR : Comparer plusieurs comptes aux mêmes HDU candidates.
+    Les catégories peuvent se recouvrir. Le dénominateur évite une division par
+    zéro dans le dessin sans inventer une preuve pour un échantillon vide.
+
+    EN: Compare several counts against the same candidate HDUs.
+    Categories may overlap. A drawing denominator guard avoids division by zero;
+    it does not invent evidence for an empty sample."""
     summary = result['summary']
     n = summary['individual_exposure_candidates']
     rows = [('Date OBS lisible (déclaration)', summary['candidates_with_parsed_date_obs']),
@@ -32,6 +45,13 @@ def evidence_svg(result):
 
 
 def write_time_evidence_reports(output, result, template):
+    """FR : Écrire les déclarations et canevas dans la sortie préparée par l'appelant.
+    Le CSV conserve l'ordre des cartes ; seules ses cellules textuelles reçoivent
+    une protection de tableur. Le canevas produit n'est ni ingéré ni approuvé ici.
+
+    EN: Write declarations and templates into the caller-prepared output directory.
+    CSV preserves card order; only its textual cells receive spreadsheet protection.
+    The generated evidence template is neither ingested nor approved here."""
     (output/'time-evidence.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
     (output/'evidence-template.json').write_text(json.dumps(template, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
     (output/'time-evidence.svg').write_text(evidence_svg(result), encoding='utf-8')

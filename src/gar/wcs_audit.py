@@ -3,7 +3,17 @@
 # GNU Astrophotography Recycle: partial-manifest WCS diagnostics.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
-"""Inspect observed parameters, without constructing or certifying a sky WCS."""
+"""FR : Examiner les paramètres WCS observés dans un inventaire partiel.
+
+Un WCS décrit le lien entre pixels et coordonnées célestes. Ce module examine
+seulement certaines déclarations numériques. Il ne reconstruit pas ce lien,
+ne lit aucun pixel et ne certifie aucune précision astronomique.
+
+EN: Inspect observed parameters without constructing or certifying a sky WCS.
+A WCS relates pixels to celestial coordinates. This module checks only selected
+numeric declarations. It does not reconstruct that transform, read any pixels
+or certify astronomical accuracy.
+"""
 from collections import Counter
 import math
 import re
@@ -19,6 +29,11 @@ CD_KEYS = ('CD1_1','CD1_2','CD2_1','CD2_2')
 
 
 def finite_number(value):
+    """FR : Accepter int/float finis, sans booléen. EN: Accept finite numbers only.
+
+    FR : Un entier trop grand pour math.isfinite reste refusé, sans débordement.
+    EN: Integers too large for math.isfinite are refused without propagating overflow.
+    """
     try:
         return type(value) in (int,float) and math.isfinite(value)
     except OverflowError:
@@ -26,12 +41,24 @@ def finite_number(value):
 
 
 def _check_parameters(row, meta, dimensions, max_condition):
+    """FR : Décrire la cohérence numérique du bloc linéaire déclaré.
+
+    dimensions garde l'ordre FITS largeur/hauteur. max_condition borne le
+    conditionnement dans les unités brutes ; ce n'est pas une erreur angulaire.
+    EN: Describe numeric consistency of the declared linear block.
+    dimensions retains FITS width/height order. max_condition bounds numerical
+    conditioning in raw units; it is not an angular error tolerance.
+    """
     missing = [k for k in REFERENCE_KEYS + CD_KEYS if meta.get(k) is None]
     invalid = [k for k in REFERENCE_KEYS + CD_KEYS
                if meta.get(k) is not None and not finite_number(meta[k])]
     row['missing_parameters'] = missing
     row['invalid_parameters'] = invalid
     if missing:
+        # FR : PC/CDELT est une autre écriture possible, non évaluée ici.
+        # Ne pas la déclarer incorrecte parce que le bloc CD manque.
+        # EN: PC/CDELT is another possible representation, not evaluated here.
+        # Missing CD terms alone do not make that representation invalid.
         if any(meta.get(k) is not None for k in ('CDELT1','CDELT2','PC1_1','PC1_2','PC2_1','PC2_2')):
             row['flags'].append('other_linear_parameterization_not_evaluated')
         return 'parameters_incomplete'
@@ -40,12 +67,17 @@ def _check_parameters(row, meta, dimensions, max_condition):
     dec_axis = 1 if meta['CTYPE1'].startswith('DEC--') else 2
     unit = meta.get(f'CUNIT{dec_axis}')
     factors = {'deg':1.0,'rad':180/math.pi,'arcmin':1/60,'arcsec':1/3600}
+    # FR : Vérifier la déclinaison seulement avec une unité reconnue observée.
+    # EN: Check declination range only when a recognized unit was observed.
     if isinstance(unit,str) and unit in factors:
         if abs(meta[f'CRVAL{dec_axis}']*factors[unit])>90:
             row['invalid_parameters'].append(f'CRVAL{dec_axis}')
             row['flags'].append('declination_outside_range_in_observed_units')
             return 'parameters_invalid'
-    # A reference pixel outside the image is legal, so this is informational only.
+    # FR : CRPIX utilise l'origine FITS un. Sa position peut être hors image ;
+    # le signalement est informatif et ne suffit pas à refuser le modèle.
+    # EN: CRPIX uses FITS one-based coordinates. It may legally lie outside
+    # the image, so this flag alone does not invalidate the model.
     row['reference_pixel_outside_pixel_center_range'] = not (
         1 <= meta['CRPIX1'] <= dimensions[0] and 1 <= meta['CRPIX2'] <= dimensions[1])
     if row['reference_pixel_outside_pixel_center_range']:
@@ -56,9 +88,16 @@ def _check_parameters(row, meta, dimensions, max_condition):
     if scale == 0:
         row['matrix_nonsingular'] = False
         return 'linear_matrix_singular'
-    # Scaling avoids overflow without changing singularity or the condition number.
+    # FR : Diviser par la plus grande valeur évite certains débordements sans
+    # changer théoriquement la singularité ou le conditionnement.
+    # EN: Scaling avoids overflow without theoretically changing singularity
+    # or the condition number.
     scaled = matrix / scale
     if np.any((matrix != 0) & (scaled == 0)):
+        # FR : Une valeur perdue par sous-flux est une limite numérique,
+        # pas une preuve que la matrice d'origine est exactement singulière.
+        # EN: A value lost to underflow is a numerical limit, not proof
+        # that the original matrix is exactly singular.
         row['flags'].append('normalization_underflow_numerical_limit')
         return 'linear_matrix_ill_conditioned'
     try:
@@ -77,6 +116,14 @@ def _check_parameters(row, meta, dimensions, max_condition):
 
 
 def describe_wcs(hdu, max_condition):
+    """FR : Décrire les axes célestes et leurs paramètres, sans transformation.
+
+    Un pointage RA/DEC seul n'est pas un WCS. Les paramètres absents, unités
+    manquantes et distorsions non capturées restent explicitement inconnus.
+    EN: Describe celestial axes and parameters without computing a transform.
+    RA/DEC pointing alone is not a WCS. Missing parameters, absent units and
+    uncaptured distortions remain explicit limitations.
+    """
     meta = hdu['metadata']
     ctypes = [meta.get('CTYPE1'),meta.get('CTYPE2')]
     row = {'ctype_observed':ctypes,
@@ -115,6 +162,8 @@ def describe_wcs(hdu, max_condition):
         row['status']='projection_outside_audit_set'
         return row
     if axes[0].group(3):
+        # FR : Signaler SIP sans supprimer silencieusement cette distorsion.
+        # EN: Flag SIP rather than silently discarding its distortion context.
         row['flags'].append('sip_distortion_context_not_captured')
     if meta.get('CUNIT1') is None or meta.get('CUNIT2') is None:
         row['flags'].append('units_not_observed_no_angular_scale_computed')
@@ -125,6 +174,14 @@ def describe_wcs(hdu, max_condition):
 
 
 def audit_wcs(document, max_condition=1e8):
+    """FR : Résumer un manifeste validé par l'appelant, sans ouvrir les FITS.
+
+    Un fichier douteux ou une unité répétée reste consigné. Un bloc numérique
+    cohérent ne devient jamais une position céleste validée ou exportable.
+    EN: Summarize a caller-validated manifest without opening FITS files.
+    Unusable files and repeated HDUs stay recorded. A consistent numeric block
+    never becomes a validated celestial position or permission to export one.
+    """
     if not finite_number(max_condition) or max_condition<1:
         raise ValueError('Le seuil de conditionnement doit être fini et au moins égal à 1.')
     records, seen, file_events = [], set(), []
@@ -132,6 +189,8 @@ def audit_wcs(document, max_condition=1e8):
         if file['status']!='ok':
             file_events.append({'path':file['path'],'status':file['status']})
         for hdu in file['hdus']:
+            # FR : Garder une ligne par unité, même si elle ne peut pas servir.
+            # EN: Retain one record per HDU even when it is unusable.
             row=describe_wcs(hdu,max_condition)
             row.update(path=file['path'],hdu_index=hdu['hdu_index'],frame_id=hdu['frame_id'],kind=hdu['kind'])
             if file['status']!='ok':

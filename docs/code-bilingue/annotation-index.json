@@ -1,0 +1,48 @@
+{
+  "annotation_schema_version": "1.0",
+  "license": "GPL-3.0-or-later",
+  "copyright": "2026 Steve Prud'Homme",
+  "source_baseline_commit": "4c862909c0039800ff6454058a4f31ad101ffa7b",
+  "reason": {
+    "fr": "Préserver les empreintes historiques tout en expliquant le code.",
+    "en": "Preserve historical byte hashes while explaining the code."
+  },
+  "files": [
+    {
+      "runtime_source": "src/gar/registration.py",
+      "annotated_copy": "docs/code-bilingue/registration.py",
+      "runtime_sha256": "23828292730f324a4a06ba5b247187fd21aa1eeb01bd8e4dfda90c46d3d709da",
+      "annotated_sha256": "03381409d248b1747950349e1b0ccfc43a0c57d5c7f864293981df6948d7afdd",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "src/gar/moving.py",
+      "annotated_copy": "docs/code-bilingue/moving.py",
+      "runtime_sha256": "f492032e0188310484faaf372db4c96597fd7910ecd3821629edb8365f27be67",
+      "annotated_sha256": "b08f7aa1d926fea13a24324abe3be61208df79c7565a179dd81c302c4d574b00",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "src/gar/moving_reports.py",
+      "annotated_copy": "docs/code-bilingue/moving_reports.py",
+      "runtime_sha256": "b3b543591ad7cbe35dd0c08a92a8aee67b89888a1488f6b80fdbb354a0b6be0c",
+      "annotated_sha256": "8314f30103f8fbe44914729593d954732487333af1393b5da22b1de651a9dabb",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false
+    },
+    {
+      "runtime_source": "src/gar/slow_moving.py",
+      "annotated_copy": "docs/code-bilingue/slow_moving.py",
+      "runtime_sha256": "3882a2ded3a4faaa02f553520779c48a6301c3bef8e620ed49d2a01a15944846",
+      "annotated_sha256": "447182a2c777341a35565525077826d3e7ac5355465350db3c94ef6d4a8871fb",
+      "ast_equal_without_docstrings": true,
+      "runtime_bytes_restored_exactly": true,
+      "reading_copy_imported_by_application": false
+    }
+  ]
+}

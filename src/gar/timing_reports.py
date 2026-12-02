@@ -3,11 +3,25 @@
 # GNU Astrophotography Recycle: local timing audit reports.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
+"""FR : Présenter un diagnostic des heures déclarées, sans qualifier l'horloge.
+Les fichiers lisibles gardent les limites du diagnostic déjà calculé.
+Aucune conversion en heure physique ou milieu de pose n'est faite ici.
+
+EN: Present declared-time diagnostics without qualifying the clock.
+Readable outputs retain the limits of the existing diagnostic.
+No physical-time conversion or mid-exposure timestamp is computed here."""
 import csv
 import json
 
 
 def timing_chart(document):
+    """FR : Dessiner des contrôles dont les populations peuvent se recouvrir.
+    Ne pas additionner les barres pour compter les images. Le zéro de la ligne
+    qualifiée indique l'absence de qualification, pas une mesure d'erreur nulle.
+
+    EN: Draw checks whose populations may overlap.
+    Do not sum bars to count images. The qualified-time row's zero means no
+    qualification, not a measurement of zero clock error."""
     s = document['summary']
     values = [('HDU candidates',s['candidate_hdus']),('Retenues pour cadence',s['cadence_hdus']),
               ('Dates invalides/non prises en charge',sum(v for k,v in s['date_status_counts'].items() if k!='parsed_unqualified')),
@@ -30,6 +44,13 @@ def timing_chart(document):
 
 
 def write_timing_reports(output, document):
+    """FR : Exporter le diagnostic reçu sans rouvrir les observations.
+    Résolution écrite, régularité de cadence et exactitude sont différentes.
+    Les textes CSV protégés restent une vue ; les déclarations restent dans JSON.
+
+    EN: Export the supplied diagnostic without reopening observations.
+    Written resolution, cadence regularity and accuracy are distinct concepts.
+    Protected CSV text is a reading view; declarations remain in JSON."""
     output.mkdir(parents=True, exist_ok=False)
     (output/'timing.json').write_text(json.dumps(document,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
     fields=['path','hdu_index','frame_id','applicable','eligible_for_cadence','date_obs_raw',

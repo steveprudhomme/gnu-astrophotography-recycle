@@ -3,17 +3,36 @@
 # GNU Astrophotography Recycle: local reports for candidate sessions.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
+"""FR : Présenter les séances candidates sans regrouper de nouvelles images.
+Le document reçu contient déjà les membres, exclusions et durées déclarées.
+Le graphique résume une partie des groupes ; le JSON conserve le relevé reçu.
+
+EN: Present candidate sessions without grouping additional images.
+The supplied document already contains members, exclusions and declared times.
+The chart shows a subset of groups; JSON retains the supplied record."""
 import csv
 import json
 
 
 def _cell(value):
+    """FR : Protéger les cellules textuelles de consultation contre les formules.
+    Cette apostrophe de présentation ne remplace pas la valeur du JSON.
+
+    EN: Protect textual spreadsheet cells from formula interpretation.
+    This presentation apostrophe does not replace the JSON value."""
     if isinstance(value, str) and value.lstrip().startswith(('=', '+', '-', '@')):
         return "'" + value
     return value
 
 
 def session_chart(document):
+    """FR : Afficher les trente premiers groupes, dans l'ordre du document.
+    Les barres comptent des HDU, pas une durée d'observation ou une nuit certifiée.
+    Le nombre affiché est distinct du nombre total de groupes conservés.
+
+    EN: Display the first thirty groups in document order.
+    Bars count HDUs, not observing time or certified nights. The displayed count
+    is separate from the total number of retained groups."""
     sessions = document['sessions']
     visible = sessions[:30]
     height = 180 + len(visible) * 42
@@ -35,6 +54,13 @@ def session_chart(document):
 
 
 def write_session_reports(output, document):
+    """FR : Écrire les groupes déjà déterminés dans une sortie nouvelle.
+    La portée temporelle entre premier et dernier horodatages reste distincte de
+    la somme des expositions déclarées. Les durées inconnues restent inconnues.
+
+    EN: Write previously determined groups into a new output directory.
+    The span between first and last timestamps is separate from the sum of
+    reported exposure durations. Unknown durations remain unknown."""
     output.mkdir(parents=True, exist_ok=False)
     (output/'sessions.json').write_text(json.dumps(document, ensure_ascii=False, indent=2,
                                                   allow_nan=False), encoding='utf-8')

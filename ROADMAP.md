@@ -343,6 +343,50 @@ Copies locales seulement, aucun USB, catalogue externe, tag ou release.
 
 ## Projet bilingue français et anglais
 
+### Plan RC-F1 / RC-BI-02, lot 1 — corriger puis expliquer le code
+
+Plan du 2 décembre 2026, après l'inventaire intégré par la PR nº 25.
+Publier et vérifier avant les nouveaux tests, corrections et commentaires.
+Objectif : traiter le registre mal formé séparément, puis ajouter des explications utiles FR/EN aux modules existants.
+Les calculs, profils, seuils, modèles, recettes et résultats historiques restent conservés.
+
+- [x] **RC1-01 — Préserver.** Copier les 35 sources `src/gar/` et leurs empreintes dans un dossier local ignoré. Préserver les preuves précédentes. Aucun accès FITS réel, USB ou catalogue. Les anciennes signatures de reprise ne seront pas réécrites.
+- [x] **RC1-02 — Corriger RC-F1.** Coordinateur : `archive_privacy.py`, `tests/test_archive_privacy.py` et tests CLI ciblés. Valider objet JSON, liste de racines et chaînes non vides avant usage ; accepter UTF-8 avec ou sans BOM. Refuser proprement les valeurs invalides. Conserver les règles des destinations autorisées et la résolution relative existante, sans modification automatique du registre privé.
+- [x] **RC1-03 — Commenter à trois.** Agent moteur : `registration.py`, `astrometry.py`, `gaia_frames.py`, `moving.py`, `slow_moving.py`, `nearby_moving.py`. Agent pipeline : `inventory.py`, `workset.py`, `contracts.py`, `sessions.py`, `timing.py`, `wcs_audit.py`, `time_evidence.py`. Agent galerie : les neuf `*_reports.py`/`reports.py` existants et `archive_gallery.py`. Chacun modifie uniquement les commentaires/docstrings de ses fichiers ; aucune instruction, chaîne affichée, constante, branche, version, commit ou publication. Le coordinateur traite `cli.py`, `__init__.py`, `__main__.py` et les helpers de provenance, budget et déclarations de galerie. Les cinq modules récents déjà expliqués en FR/EN ne demandent pas d'ajouts mécaniques.
+- [x] **RC1-04 — Prouver la conservation.** Comparer les AST avant/après en retirant seulement les docstrings pour chaque fichier commenté. RC-F1 et les versions sont des changements intentionnels distincts ; garder leur preuve séparée. Les unités, valeurs et chaînes des rapports restent identiques. Relire la qualité des explications : rôle, étapes, hypothèses, erreurs et limites ; ne pas commenter chaque ligne par répétition.
+- [x] **RC1-05 — Vérifier et enseigner.** Tests fictifs rouges avant RC-F1, puis contrôles adaptés et suite complète après stabilisation des fichiers. Aucune édition des sources pendant les tests de reprise. Guide `docs/REVUE-CODE-BILINGUE.md` et miroir anglais, schéma fictif, tutoriel et Markdown concernés. Reproduction depuis commit propre ; aucun test de compréhension enfant ou conformité complète revendiqué.
+- [ ] **RC1-06 — Versionner et publier.** Nouvelle préversion de la cible existante : `0.17.0-alpha.2`, équivalent `0.17.0a2`, dans les trois valeurs canoniques. Correction compatible et explications bilingues, sans nouveau moteur ni changement de seuil. Les nouvelles empreintes et version refusent les anciennes reprises : conserver leur code et leurs résultats, ou créer une nouvelle sortie. Revue, PR, intégration et vérification distante/locale. Aucun tag ou release automatique.
+
+**Attributions détaillées galerie.** `reports.py`, `session_reports.py`, `timing_reports.py`, `wcs_reports.py`, `time_evidence_reports.py`, `registration_reports.py`, `gaia_frames_reports.py`, `astrometry_reports.py`, `moving_reports.py`, `archive_gallery.py`.
+**Helpers du coordinateur.** `archive_provenance.py`, `archive_load_budget.py`, `archive_gallery_integrity.py` ; `archive_privacy.py` porte seulement RC-F1 et ses explications utiles.
+**Critère de fin.** Erreurs de configuration maîtrisées, explications révisées dans les fichiers attribués, AST conservés pour commentaires seuls, tests adaptés réussis, sources et versions cohérentes. Le chantier des exemples/tests et la traduction de tous les MD restent distincts. Contrôler le quota entre étapes et s'arrêter au premier point sûr à 75 % restant ou moins.
+
+**Complément après vérification, publié avant adaptation.** La suite complète conserve son échec initial : 810 tests passent, 60 échouent et 205 montages échouent. Les recettes historiques vérifient les octets de `registration.py`, `moving.py`, `moving_reports.py` et `slow_moving.py`, pas seulement leurs instructions. Leurs empreintes ne seront pas remplacées pour faire passer les tests. Conserver les versions commentées dans `docs/code-bilingue/`, avec guide de lecture FR/EN et empreintes de correspondance ; restaurer exactement les quatre sources exécutées depuis la sauvegarde. Les copies expliquées ne sont pas importées par l'application. Vérifier AST des copies et octets des originaux, puis rejouer la suite. Le coordinateur conserve les preuves du premier essai et les anciens résultats. Cette exception documente des moteurs gelés ; elle ne prétend pas que tous les fichiers exécutés portent des commentaires bilingues.
+
+Le coordinateur ajoutera `tests/test_bilingual_annotations.py` avant la livraison : contrôler les empreintes et l'égalité des instructions des quatre copies, sans les importer. Les sources Python de lecture suivent aussi les fins de ligne LF du dépôt. Ce contrôle empêche une copie pédagogique de dériver des moteurs gelés.
+
+### Bilan RC-F1 / RC-BI-02, lot 1
+
+Plans préalables publiés `38a0990`, `0edea2c` et `3ccd853` ; code reproduit depuis `67ad1d1`.
+Correctif du registre séparé dans `f89b289` : seize tests ciblés échouent avant correction ; 36 tests du registre et de la CLI passent ensuite.
+La revue des 35 modules conserve 24 changements de commentaires seuls, un correctif du registre, un changement de version avec commentaires et neuf sources inchangées.
+Les docstrings des sources exécutées passent de 111 à 188 et leurs commentaires de 280 à 429 ; ces comptes ne prouvent pas leur qualité pédagogique.
+Les quatre copies de lecture contiennent 27 docstrings et 44 commentaires, sans remplacer leurs originaux gelés.
+Les instructions Python restent égales hors changements intentionnels déclarés. Les quatre sources historiques restent identiques octet par octet.
+La [preuve détaillée](docs/i18n/review-code-lot1.json) garde empreintes et portée ; elle ne démontre pas une équivalence observable totale des docstrings.
+
+Après restauration des moteurs gelés : 1 075 tests passent dans le dossier de travail.
+Depuis la copie propre `67ad1d1`, **1 079 tests passent en 349,85 s**, dont quatre nouveaux contrôles des copies annotées.
+Les quatre avertissements concernent les FITS fictifs tronqués des tests de refus.
+Le paquet hors ligne `0.17.0a2` contient les 35 sources attendues, identiques à celles vérifiées ; les copies de lecture restent hors du paquet exécuté.
+Les trois blocs PowerShell identiques des guides FR/EN sont exécutés avec le paquet installé dans un exercice neuf : version attendue, refus JSON maîtrisé, code 1 et aucune galerie créée.
+Une première lecture du paquet échoue sur les permissions locales du processus restreint ; l'exercice repris avec les droits du processus créateur réussit.
+
+Trois relectures internes : moteurs/empreintes, registre/provenance/ressources et guide FR/EN/liens. Aucun blocage relevé ; aucune validation scientifique indépendante ni essai de compréhension enfant revendiqué.
+Tutoriel chapitre 51, schéma fictif et guides FR/EN actualisés. Aucun accès USB, nouvelle observation, requête astronomique, seuil changé ou résultat réel publié.
+RC-BI-02 reste ouvert pour les exemples/tests ; BI-02 pour la traduction des pages existantes.
+La publication et l'intégration par PR terminent RC1-06 ; aucun tag ou release automatique.
+
 ### Plan BI-01 / RC-BI-01 — inventorier avant de traduire et commenter
 
 Plan du 2 décembre 2026. Publier et vérifier avant les nouveaux scripts et fichiers d'inventaire.
@@ -361,7 +405,7 @@ ROADMAP reste le suivi des tâches. L'inventaire est un état de repérage, pas 
 Les anciens rapports et sources scientifiques restent conservés. Les réserves de ressources et le quota sont contrôlés entre étapes.
 
 Constats à traiter dans des lots distincts, sans les corriger pendant cet inventaire :
-- [ ] **RC-F1 — Registre privé mal formé.** Valider le type du JSON et de la liste de racines avant leur lecture dans `private_root`, avec message maîtrisé et tests fictifs. Aucun élargissement des destinations autorisées.
+- [x] **RC-F1 — Registre privé mal formé.** Valider le type du JSON et de la liste de racines avant leur lecture dans `private_root`, avec message maîtrisé et tests fictifs. Aucun élargissement des destinations autorisées.
 - [ ] **BI-G1 — Harmoniser les termes existants.** Revoir notamment *exposure* utilisé pour « pose » dans les anciens guides anglais, selon le contexte. Le glossaire distingue `frame` et `exposure` sans changer commandes, données ou résultats.
 
 ### Bilan BI-01 / RC-BI-01 — premier inventaire et glossaire

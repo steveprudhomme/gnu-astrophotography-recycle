@@ -2,7 +2,7 @@
 
 **Donner une seconde vie scientifique aux archives du Seestar S50.**
 
-**Version de développement : [0.17.0-alpha.1](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.17.0a1`. Cette mise à jour ne crée pas de release.
+**Version de développement : [0.17.0-alpha.2](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.17.0a2`. Cette mise à jour ne crée pas de release.
 
 Les nouvelles pages et les sections révisées suivent le [guide de rédaction accessible](docs/REDACTION-ACCESSIBLE.md). Il réunit les références demandées par le mainteneur et les vérifications à faire. Une conformité complète et une compréhension dès 10 ans restent à vérifier avec les lecteurs.
 
@@ -14,7 +14,7 @@ Les [cinq médias initiaux](docs/images/reels/LICENCE.md), les [seize FITS des s
 L’autorisation supplémentaire du 18 novembre 2026 rend publics les dates et le site inscrits dans ces seize poses.
 Les autres archives restent privées. Le code conserve GPL-3.0-or-later.
 
-**Statut : développement expérimental, 0.17.0-alpha.1.** L'application contient l'inventaire, les contrôles stellaires, la préparation temporelle et la fouille locale par fenêtres. Les contrôles de provenance, chargement, galerie et couverture temporelle C1–C4 sont intégrés. L'horloge, les performances scientifiques sur mobiles réels, la photométrie et la distribution portable restent à qualifier ou développer.
+**Statut : développement expérimental, 0.17.0-alpha.2.** L'application contient l'inventaire, les contrôles stellaires, la préparation temporelle et la fouille locale par fenêtres. Les contrôles de provenance, chargement, galerie et couverture temporelle C1–C4 sont intégrés. L'horloge, les performances scientifiques sur mobiles réels, la photométrie et la distribution portable restent à qualifier ou développer.
 
 **Tu débutes ?** Suis [Construire l’application, pas à pas](docs/DEMARRER-DE-ZERO.md), un parcours illustré pour apprendre dès 10 ans : installer, récupérer tout le code, reconstruire l’application et reproduire chaque module sur de fausses images. Les commandes, résultats attendus et solutions aux erreurs y sont expliqués.
 
@@ -44,6 +44,8 @@ Le diagnostic des passages courts est expliqué en [français](docs/PASSAGES-COU
 Le chantier de traduction de tout le projet et de commentaires bilingues est suivi dans [ROADMAP.md](ROADMAP.md#projet-bilingue-français-et-anglais).
 Le [guide du bilinguisme FR](docs/BILINGUISME.md) / [EN](docs/en/BILINGUISME.md) fixe les chemins, le glossaire et les vérifications.
 Son inventaire prépare le travail ; il ne déclare pas tous les documents traduits ou tout le code révisé.
+Le premier lot de [révision du code FR](docs/REVUE-CODE-BILINGUE.md) / [EN](docs/en/REVUE-CODE-BILINGUE.md) ajoute des explications et corrige le registre privé.
+Quatre moteurs gelés restent exacts ; leurs [copies de lecture bilingues](docs/code-bilingue/README.md) préservent leurs empreintes historiques.
 
 Le [contrôle Gaia des poses](docs/CONTRAT-GAIA-POSES.md) est livré dans le [commit `9bcf431`](https://github.com/steveprudhomme/gnu-astrophotography-recycle/commit/9bcf4318fc1fd1f5ffe2afe4ef72d7c364626f6e). Le lot applicatif 0.8 a passé **197 tests** ; ce résultat ne certifie ni l’horloge ni un budget d’erreur absolue complet.
 

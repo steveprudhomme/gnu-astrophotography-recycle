@@ -2,6 +2,11 @@
 # Copyright (C) 2026 Steve Prud'Homme
 """FR : Décider la provenance déclarée sans ouvrir le support source.
 
+Les identifiants suivent la convention Windows du projet : casse ignorée et
+deux séparateurs possibles. Ce sont des étiquettes, jamais des chemins à sonder.
+Une correspondance déclarée ne prouve pas l'origine ; empreintes et provenance
+de l'inventaire gardent leurs contrôles séparés.
+
 EN: Pure source-identity decisions for the experimental archive survey.
 
 Identifiers follow the project's Windows inventory convention: case-insensitive,
@@ -20,8 +25,10 @@ def parse_source_map_json(text):
 
     EN: Parse a map without silently discarding duplicate JSON keys.
     Both literal duplicates and Windows-normalized aliases must refuse.
+    FR : Les clés répétées, littérales ou normalisées, doivent toutes être refusées.
     """
     def unique_object(pairs):
+        """FR : Garder les paires avant perte de doublon. EN: Reject duplicate pairs."""
         result = {}
         for key, value in pairs:
             if key in result:
@@ -35,7 +42,12 @@ def parse_source_map_json(text):
 
 
 def normalize_source(value):
-    """Normalize an identifier lexically, without filesystem access."""
+    """FR : Normaliser une étiquette sans accéder au système de fichiers.
+
+    EN: Normalize an identifier lexically, without filesystem access.
+    Dots and parent traversals refuse rather than acquiring filesystem meaning.
+    FR : Les segments . et .. sont refusés plutôt qu'interprétés comme chemins.
+    """
     if not isinstance(value, str) or not value.strip() or '\0' in value:
         raise ValueError('Identifiant source non vide attendu.')
     result = value.replace('\\', '/').rstrip('/').casefold()
@@ -45,7 +57,13 @@ def normalize_source(value):
 
 
 def normalize_source_map(source_map=None):
-    """Return a fresh canonical declaration; normalized duplicate keys refuse."""
+    """FR : Copier et trier la table ; refuser les clés normalisées répétées.
+
+    EN: Return a fresh canonical declaration; normalized duplicate keys refuse.
+    None denotes an omitted internal map; an explicit JSON null is rejected
+    earlier by parse_source_map_json instead of becoming an empty declaration.
+    FR : None signifie absence interne ; le JSON null explicite est refusé avant.
+    """
     if source_map is None:
         return {}
     if not isinstance(source_map, dict):
@@ -61,13 +79,18 @@ def normalize_source_map(source_map=None):
 
 
 class SourceResolver:
-    """Build the declared-source index once for a batch, without file access."""
+    """FR : Préparer une fois les identifiants disponibles, sans accès aux fichiers.
+
+    EN: Build the declared-source index once for a batch, without file access.
+    """
 
     def __init__(self, available_sources, source_map=None):
+        """FR : Copier la table et indexer les étiquettes. EN: Cache the source labels."""
         self._mapping = normalize_source_map(source_map)
         self._available = {normalize_source(source) for source in available_sources}
 
     def resolve(self, record):
+        """FR : Décider pour une ligne avec l'index figé. EN: Resolve one record."""
         return _resolve(record, self._available, self._mapping)
 
 
@@ -78,11 +101,23 @@ def resolve_copy_source(record, available_sources, source_map=None):
     An absolute legacy path is authoritative too. Neither can be overridden.
     A legacy relative path needs an exact relative identifier or an explicit map.
     The return value contains no file content and is JSON serializable.
+
+    FR : Un source_identifier présent est prioritaire, même vide ou invalide.
+    Un ancien chemin absolu l'est aussi. Aucune table ne peut les remplacer.
+    Un ancien chemin relatif demande une étiquette exacte ou une table explicite.
+    La décision ne contient aucun octet de fichier et reste sérialisable en JSON.
     """
     return SourceResolver(available_sources, source_map).resolve(record)
 
 
 def _resolve(record, available, mapping):
+    """FR : Garder motif, origine choisie et méthode, y compris lors d'un refus.
+
+    EN: Retain reason, chosen origin and match method for accepted and refused rows.
+    A suffix match is never attempted; unavailable differs from ambiguous or
+    incomplete declared provenance and must not become a zero-object result.
+    FR : Aucun suffixe n'est essayé ; une copie indisponible n'est pas un ciel vide.
+    """
     decision = dict(policy=POLICY, status='refused', reason='invalid_source_identifier',
                     source_identifier=None, match_kind=None)
     try:

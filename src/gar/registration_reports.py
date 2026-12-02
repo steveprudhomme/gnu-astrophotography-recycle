@@ -1,11 +1,26 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Steve Prud'Homme
 # GNU GPL version 3 or later; WITHOUT ANY WARRANTY. See COPYING.
-"""SVG of actual held-out registration residuals; no fabricated screenshot."""
+"""FR : Dessiner les résidus calculés sur les étoiles réservées au contrôle.
+Le dessin amplifie les vecteurs pour les lire ; il ne réajuste aucun modèle.
+Ce graphique calculé n'est pas une capture d'écran ou un contrôle indépendant.
+
+EN: Draw calculated residuals for held-out check stars.
+Vectors are enlarged for readability; no model is refitted.
+This computed chart is neither a screenshot nor an independent validation."""
 from html import escape
 
 
 def registration_svg(document):
+    """FR : Placer les contrôles dans le repère natif, origine en haut à gauche.
+    Les résidus sont en pixels natifs, amplifiés vingt fois dans le dessin.
+    Les mesures et refus reçus restent visibles ; l'erreur absolue dépend toujours
+    de la référence et ne devient pas nulle avec un bon recalage relatif.
+
+    EN: Place checks in native coordinates, with the origin at the upper left.
+    Residuals use native pixels and are enlarged twentyfold in the drawing.
+    Retain supplied measurements and failures. Absolute error still depends on
+    the reference, even when relative registration passes its checks."""
     height = 90+260*len(document['frames'])
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}">',
              '<rect width="100%" height="100%" fill="#fff"/>',
@@ -25,6 +40,10 @@ def registration_svg(document):
         parts.append(f'<rect x="{x0}" y="{y0}" width="{w*scale}" height="{h*scale}" fill="#f1f5f9" stroke="#8b98a6"/>')
         for k in [1, 2]:
             parts.append(f'<path d="M {x0+w*scale*k/3} {y0} v {h*scale} M {x0} {y0+h*scale*k/3} h {w*scale}" stroke="#cad4df" fill="none"/>')
+        # FR : Les positions sont natives à la pose ; dx/dy sont les résidus
+        # après transformation vers la référence, avec la même unité pixel.
+        # EN: Positions are native to this frame; dx/dy are residuals after
+        # mapping into the reference, expressed in the same pixel unit.
         for p in result['pairs']:
             if p['split'] != 'control':
                 continue

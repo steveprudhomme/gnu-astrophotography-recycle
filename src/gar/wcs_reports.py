@@ -3,12 +3,26 @@
 # GNU Astrophotography Recycle: reports for partial WCS diagnostics.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
+"""FR : Présenter les indices WCS d'un manifeste dont le contexte est partiel.
+WCS décrit la correspondance pixels-ciel ; sa présence ne la certifie pas.
+Ces sorties ne résolvent ni ne réajustent une transformation céleste.
+
+EN: Present WCS hints from an inventory with incomplete context.
+WCS describes pixel-to-sky mapping; its presence does not certify it.
+These outputs neither solve nor refit a celestial transformation."""
 import csv
 from html import escape
 import json
 
 
 def wcs_chart(document):
+    """FR : Afficher les statuts exclusifs déterminés par le diagnostic.
+    Les libellés sont échappés pour le SVG. Les longueurs des barres représentent
+    des comptes, sans précision angulaire ou validation de catalogue.
+
+    EN: Display the mutually exclusive states assigned by the diagnostic.
+    Escape SVG labels. Bar lengths represent counts, not angular precision
+    or a catalogue validation."""
     counts=sorted(document['summary']['status_counts'].items())
     height=180+45*len(counts)
     maximum=max((v for _,v in counts),default=1) or 1
@@ -28,6 +42,13 @@ def wcs_chart(document):
 
 
 def write_wcs_reports(output, document):
+    """FR : Garder le diagnostic et ses inconnues dans un dossier neuf.
+    Une matrice cohérente dans les unités brutes n'est pas une précision céleste.
+    Le CSV protège les textes de tableur ; il ne corrige aucune métadonnée FITS.
+
+    EN: Keep the diagnostic and its unknowns in a new directory.
+    A consistent matrix in raw units is not a celestial accuracy estimate.
+    CSV protects spreadsheet text; it does not correct any FITS metadata."""
     output.mkdir(parents=True,exist_ok=False)
     (output/'wcs.json').write_text(json.dumps(document,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
     fields=['path','hdu_index','frame_id','kind','status','pointing_values_present',

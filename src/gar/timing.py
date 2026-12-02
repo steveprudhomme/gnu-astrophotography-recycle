@@ -3,7 +3,17 @@
 # GNU Astrophotography Recycle: evidence-limited timestamp diagnostics.
 # This program is free software under the GNU GPL, version 3 or later.
 # It is distributed WITHOUT ANY WARRANTY. See COPYING for the full license.
-"""Audit declarations and relative cadence without qualifying the device clock."""
+"""FR : Examiner les heures déclarées et la cadence, sans qualifier l'horloge.
+
+La cadence décrit les intervalles entre poses. Une date lisible, des décimales
+ou une échelle déclarée ne prouvent pas l'exactitude du temps physique.
+Ce module utilise le manifeste en mémoire et n'ouvre aucun FITS.
+
+EN: Audit declarations and relative cadence without qualifying the device clock.
+Cadence describes intervals between exposures. A parseable date, decimal digits
+or a declared time scale do not establish physical timing accuracy.
+This module uses the in-memory manifest and opens no FITS files.
+"""
 from collections import Counter, defaultdict
 import hashlib
 import json
@@ -18,6 +28,14 @@ FITS_REFERENCE = 'https://fits.gsfc.nasa.gov/standard40/fits_standard40aa-le.pdf
 
 
 def date_status(value):
+    """FR : Nommer les dates absentes, invalides ou hors du format accepté.
+
+    Une seconde intercalaire et un suffixe de fuseau ne sont pas convertis.
+    parsed_unqualified signifie seulement « date analysable, non qualifiée ».
+    EN: Classify missing, invalid and unsupported date formats.
+    Leap seconds and timezone suffixes are not converted. parsed_unqualified
+    means parseable only, without establishing accuracy or a verified scale.
+    """
     if value is None or value == '':
         return 'missing'
     if not isinstance(value, str):
@@ -38,6 +56,10 @@ def date_status(value):
 
 
 def positive_duration(value):
+    """FR : Accepter une durée numérique positive finie, sinon garder None.
+
+    EN: Accept a finite positive numeric duration, otherwise retain None.
+    """
     try:
         if type(value) in (int, float) and math.isfinite(value) and value > 0:
             return value
@@ -47,6 +69,14 @@ def positive_duration(value):
 
 
 def comment_hint(comments):
+    """FR : Repérer un vocabulaire de début, milieu, fin ou création.
+
+    Ce repère textuel n'établit pas le lien réel avec l'exposition physique.
+    Des mots contradictoires restent ambigus au lieu de choisir une référence.
+    EN: Look for wording about start, midpoint, end or creation.
+    Wording does not establish the actual physical exposure event.
+    Conflicting terms remain ambiguous instead of selecting a reference event.
+    """
     text = ' '.join(comments).lower()
     if re.search(r'\b(created|creation|création)\b', text):
         return 'creation_wording_not_exposure_reference'
@@ -62,7 +92,15 @@ def comment_hint(comments):
 
 
 def audit_timing(document, grouped, gap_seconds=1800):
-    """CLI validates input and supplies grouping products; no FITS or I/O here."""
+    """FR : Diagnostiquer un manifeste validé et ses groupes déjà calculés.
+
+    Les différences sont en secondes du calendrier déclaré, sans conversion
+    UTC. gap_seconds signale un intervalle strictement plus grand que le seuil.
+    Aucun fichier n'est lu ici et aucun export temporel scientifique n'est permis.
+    EN: CLI validates input and supplies grouping products; no FITS or I/O here.
+    Differences use declared-calendar seconds without UTC conversion.
+    gap_seconds flags strictly larger intervals; scientific time export stays off.
+    """
     if type(gap_seconds) not in (int, float) or not math.isfinite(gap_seconds) or gap_seconds <= 0:
         raise ValueError('Le seuil temporel doit être positif et fini, en secondes.')
     exclusions = {(e['path'], e['hdu_index']): e['reason'] for e in grouped['excluded']}
@@ -83,13 +121,18 @@ def audit_timing(document, grouped, gap_seconds=1800):
                            else 'outside_supported_scale_set')
             duration = positive_duration(meta.get('EXPTIME'))
             alias_duration = positive_duration(meta.get('EXPOSURE'))
+            # FR : La tolérance de 1e-6 seconde compare deux nombres déclarés.
+            # Elle ne mesure pas l'incertitude ou l'exactitude de l'exposition.
+            # EN: The 1e-6-second tolerance compares two declared numbers.
+            # It does not measure exposure uncertainty or accuracy.
             conflict = duration is not None and alias_duration is not None and not math.isclose(
                 duration, alias_duration, rel_tol=0, abs_tol=1e-6)
             decimals = len(raw.split('.')[1]) if status == 'parsed_unqualified' and '.' in raw else (
                 0 if status == 'parsed_unqualified' else None)
             fits_hint = None
             if status == 'parsed_unqualified' and scale_class == 'missing':
-                # Normative hint only, never an assertion about the actual device clock.
+                # FR : Indication normative seulement ; l'horloge reste non vérifiée.
+                # EN: Normative hint only, never proof about the actual device clock.
                 fits_hint = 'UTC' if parse_declared_time(raw).year >= 1972 else 'UT_legacy_date_rule'
             flags = []
             if applicable:
@@ -108,6 +151,8 @@ def audit_timing(document, grouped, gap_seconds=1800):
                    'applicable':applicable, 'date_obs_raw':raw, 'date_parse_status':status,
                    'date_obs_comments':comments, 'comment_hint':comment_hint(comments),
                    'decimal_places_written':decimals,
+                   # FR : Ce quantum décrit l'écriture, pas une erreur mesurée.
+                   # EN: This quantum describes written resolution, not measured error.
                    'written_quantum_seconds':10.0**(-decimals) if decimals is not None else None,
                    'timesys_declared':scale, 'scale_status':scale_class,
                    'fits_scale_default_hint':fits_hint,
@@ -118,7 +163,10 @@ def audit_timing(document, grouped, gap_seconds=1800):
                    'time_validated':False, 'mid_exposure_utc':None}
             records.append(row)
             by_ref[ref] = row
-    # Reassemble same configuration/day across session gaps to actually report interruptions.
+    # FR : Réunir la même configuration et date au-delà des coupures, afin de
+    # conserver aussi les interruptions que le découpage séparait.
+    # EN: Reassemble the same configuration/day across session gaps so those
+    # interruptions are still reported.
     buckets = defaultdict(list)
     for session in grouped['sessions']:
         key = json.dumps(session['configuration'], sort_keys=True, ensure_ascii=False)
@@ -138,6 +186,8 @@ def audit_timing(document, grouped, gap_seconds=1800):
                               'above_gap_threshold':interrupted,
                               'shorter_than_previous_exptime':shorter, 'duplicate_timestamp':duplicate})
             row = by_ref[(second['path'], second['hdu_index'])]
+            # FR : Décrire les anomalies de cadence sans inventer leur cause.
+            # EN: Describe cadence anomalies without inventing their cause.
             if shorter:
                 row['flags'].append('delta_shorter_than_previous_exptime')
             if interrupted:
@@ -168,6 +218,8 @@ def audit_timing(document, grouped, gap_seconds=1800):
                'gap_count':sum(s['gap_count'] for s in sequences),
                'short_interval_count':sum(s['short_interval_count'] for s in sequences),
                'duplicate_timestamp_count':sum(s['duplicate_timestamp_count'] for s in sequences),
+               # FR : Cohérence des déclarations ne signifie pas qualification.
+               # EN: Consistent declarations do not imply qualified timing.
                'qualified_hdus':0, 'instrument_clock_status':'not_established',
                'scientific_time_export_allowed':False}
     return {'timing_schema_version':'1.0', 'parameters':{'gap_seconds':gap_seconds,
