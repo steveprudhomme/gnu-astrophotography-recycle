@@ -18,6 +18,27 @@ Identify checks that are still missing: a writing guide does not prove full comp
 4. **Wait**: allow time for review. Answer questions and provide missing information. Changes affecting measurements require scientific review.
 5. **Repeat**: correct the change, rerun useful checks and submit again.
 
+## Edit and publish the CLI manual
+
+The manual uses canonical [FR](docs/dita/fr/manual.ditamap) and [EN](docs/dita/en/manual.ditamap) DITA sources.
+Other Markdown and the tutorial remain separate. This pipeline does not change the scientific LaTeX article.
+
+1. Edit a topic and its mirror with the same facts, commands, units, examples and limits.
+2. Place public figures under `docs/images/`, with alternative text, description and a text equivalent for terminals.
+3. Prepare optional tools with the [publishing guide](docs/en/MANUEL-CLI.md#3-prepare-publishing-tools-if-needed).
+4. Build into a new output with this command.
+
+```powershell
+powershell -File .\scripts\build-cli-manual.ps1 -Output .\local\manuals-man4-01
+```
+
+**Expected result.** Each language has PDF, HTML5, thirteen man pages and Info, with reports and hashes kept locally.
+Incomplete output preserves errors and a nonzero final code.
+Validate sources, compare languages, then open each format with the [check matrix](docs/en/MANUEL-CLI.md#5-locate-outputs-and-preserve-refusals).
+Do not hand-edit PDF, HTML, roff, `.texi` or Info; they are generated from DITA.
+Record readers actually used, followed links and checks that remain open.
+Successful publication proves neither WCAG compliance, PDF/UA, formal ISO review nor a beginner trial.
+
 ## Version a delivery
 
 For upcoming deliveries, follow [SemVer and the project's procedure](VERSIONING.en.md).

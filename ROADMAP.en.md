@@ -21,7 +21,7 @@ S1 is integrated through PR #42, commit `5c48eb9`, with GitHub and local copies 
 
 ### Current MAN4 mandate — four-format DITA publication without LaTeX
 
-- [ ] **MAN4-09 — Preserve bytes in Git.** Before integration, add Git attributes for DITA sources and generated products. Preserve Info files exactly: their indexes use byte positions. Check that all 96 published files retain their hashes in Git objects. This check changes neither their content nor the scientific engine.
+- [x] **MAN4-09 — Preserve bytes in Git.** Before integration, add Git attributes for DITA sources and generated products. Preserve Info files exactly: their indexes use byte positions. Check that all 96 published files retain their hashes in Git objects. This check changes neither their content nor the scientific engine.
 
 The maintainer’s latest prompt replaces the manual DITA→TeX pipeline. Earlier plans below remain historical; PUB-02 through PUB-04 are not the requested final delivery. Complete DITA sources and their content checks remain preserved. The coordinator archived earlier manual trials and hashes, with a protection inventory for the scientific article.
 

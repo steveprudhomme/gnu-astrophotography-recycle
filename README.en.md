@@ -2,11 +2,14 @@
 
 [Version française](README.md).
 
-**Give Seestar S50 archives a second scientific life.**
+GNU Astrophotography Recycle helps reuse Seestar S50 archives to explore moving objects and prepare traceable measurements.
+It preserves originals and distinguishes synthetic trials from real observations.
 
-This free software helps amateur astronomers inventory their images, examine their quality and explore moving objects.
+**Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
+The GPL also permits commercial redistribution.
+
 A **frame** is an image taken during an exposure. The **FITS** format preserves pixels and their acquisition information.
-The project aims for traceable, reproducible measurements while preserving originals.
+The welcome page aims to provide an initial orientation in 30 seconds; this editorial goal has not been measured with readers.
 
 Beginners can follow an [illustrated path from age 10](docs/en/DEMARRER-DE-ZERO.md), with help preparing the tools.
 This goal is neither a verified school level, a child trial nor accessibility certification.
@@ -14,8 +17,9 @@ New pages follow the [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md)
 
 ## Current capabilities and limits
 
-**Development version: [0.17.0-alpha.4](VERSION)**, Python equivalent `0.17.0a4`.
-The project is experimental. Installation from source is available for Windows 11; no PyPI package or portable binary is published.
+**Development version: [0.17.0-alpha.5](VERSION)**, Python equivalent `0.17.0a5`.
+The project is experimental: no PyPI package or portable binary is published.
+Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed schedule.
 
 | Available capability | What to keep in mind |
 |---|---|
@@ -28,7 +32,8 @@ The project is experimental. Installation from source is available for Windows 1
 
 The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) provides the recipe and its synthetic exercise.
 Scientific criteria have not been met and milestone T1 remains open.
-Photometry, absolute error budgets, time qualification and real-moving-object performance remain to be developed or validated.
+**To develop or validate.** Guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
+The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.
 
 **Read states before counts.** An unrequested profile, unavailable processing, a partial result and a completed search are different.
@@ -36,6 +41,11 @@ Zero candidates does not demonstrate absence of an object. A GIF or target name 
 The [report-reading guide](docs/en/LIRE-BILAN-PILOTE.md) explains these distinctions.
 
 ## Start with synthetic data
+
+**Prerequisites.** Python **3.12 or later**, PowerShell, and installation from source on **Windows 11**.
+Follow the [installation guide](INSTALL.en.md) to prepare dependencies.
+Disk and memory needs depend on images, profile and output; the [loading budget](docs/en/BUDGET-CHARGEMENT.md) describes their checks.
+These estimates define neither a universal hardware minimum nor a guaranteed peak memory.
 
 1. Obtain a complete copy of the [public repository](https://github.com/steveprudhomme/gnu-astrophotography-recycle).
 2. Follow [Windows installation](INSTALL.en.md), then open PowerShell at the project root.
@@ -51,7 +61,19 @@ python -m venv .venv
 
 Installation may need Internet or packages prepared beforehand; the described analyses are local.
 Tested direct versions are listed in `requirements/dev-tested.txt`; this file is not a complete dependency lock.
-Check the version with `.\.venv\Scripts\gar.exe --version`.
+Check the version:
+
+```powershell
+.\.venv\Scripts\gar.exe --version
+```
+
+**Excerpt from real output**, version command checked on 3 December 2026 from alpha.5 sources:
+
+```text
+0.17.0a5
+```
+
+This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.5`; it is not a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -83,10 +105,10 @@ The [optional animation](docs/images/exemple-mobiles-animation.gif) and [beginne
 |---|---|
 | Learn and reproduce modules | [Beginner missions](docs/en/DEMARRER-DE-ZERO.md) · [Reference tutorial](docs/en/TUTORIEL.md) |
 | Prepare local exploration | [Local pilot](docs/en/PREPARER-PILOTE-LOCAL.md) · [Synthetic search workshop](docs/en/FOUILLE-ARCHIVES.md) · [Search contract](docs/en/CONTRAT-FOUILLE-ARCHIVES.md) |
-| Find a command or format | [Inventory contract](docs/en/CONTRAT-INVENTAIRE.md) · [Session contract](docs/en/CONTRAT-SEANCES.md) |
+| Find a command or format | [CLI manual: PDF, HTML, man, Info and DITA sources](docs/en/MANUEL-CLI.md) · [English PDF](docs/manual-cli/en/pdf/manual.pdf) · [offline English HTML](docs/manual-cli/en/html/index.html) · [English man](docs/manual-cli/en/man/man1/gar.1) · [English Info](docs/manual-cli/en/info/gar.info) · [French formats](docs/MANUEL-CLI.md#1-choisir-un-accès) · [Inventory contract](docs/en/CONTRAT-INVENTAIRE.md) · [Session contract](docs/en/CONTRAT-SEANCES.md) |
 | Understand safeguards and refusals | [Copy provenance](docs/en/PROVENANCE-COPIES.md) · [Loading budget](docs/en/BUDGET-CHARGEMENT.md) · [Consistent gallery](docs/en/GALERIE-COHERENTE.md) |
 | Solve a problem by its symptom | [Beginner-path troubleshooting](docs/en/DEMARRER-DE-ZERO.md#15-if-something-does-not-work) |
-| Examine measurements and their limits | [Synthetic robustness](docs/en/ROBUSTESSE-MESURE-LIGNE.md) · [Public-measurement check](docs/en/CONTROLE-MESURES-PUBLIEES.md) · [Pilot protocol](docs/en/VALIDATION-PILOTE.md) |
+| Examine measurements and their limits | [Synthetic robustness](docs/en/ROBUSTESSE-MESURE-LIGNE.md) · [Public-measurement check](docs/en/CONTROLE-MESURES-PUBLIEES.md) · [Guided-reference feasibility](docs/en/EXAMINER-REFERENCE-GUIDEE.md) · [Pilot protocol](docs/en/VALIDATION-PILOTE.md) |
 | Repeat the authorized targeted study | [Candidate journal](JOURNAL-CANDIDATS.en.md) · [Illustrated reproduction](docs/en/REPRODUIRE-SATELLITES.md) · [Manuscript and FR/EN abstracts](docs/en/article-satellites/README.md) |
 | Read contracts and code in both languages | [FR/EN navigation](docs/en/LIRE-EN-DEUX-LANGUES.md) · [Glossary](docs/en/BILINGUISME.md) · [Annotated reading copies](docs/en/code-bilingue/README.md) |
 | Find decisions, versions and references | [Roadmap](ROADMAP.en.md) · [Changes and dated reviews](CHANGELOG.en.md) · [Versioning](VERSIONING.en.md) · [Sources](docs/en/SOURCES.md) |
@@ -99,11 +121,13 @@ The manuscript has not been peer reviewed. No identity or clock is confirmed.
 
 Propose a limited objective, explain assumptions, produce a change, then request review.
 The [CONTRIBUTING](CONTRIBUTING.en.md) and [GOVERNANCE](GOVERNANCE.en.md) guides explain the process.
+Use the [public issue tracker](https://github.com/steveprudhomme/gnu-astrophotography-recycle/issues) to report a problem or discuss a proposal.
+Read the [changelog](CHANGELOG.en.md) for releases.
+No separate code-of-conduct file is tracked as of 3 December 2026; a dedicated policy remains to be defined in a future batch.
 Do not attach private data or paths to contributions; follow the [data policy](docs/en/DONNEES.md).
 Originals and source drives remain preserved; reports and new real media remain local.
 
-The software is free and distributed at no charge under **GNU GPL version 3 or later**: [full text](COPYING), [project notice](LICENSE-NOTICE.en.md).
-The GPL also permits commercial redistribution. [Third-party licences](docs/en/LICENCES-TIERCES.md) and catalogue rights remain separate.
+[Third-party licences](docs/en/LICENCES-TIERCES.md) and catalogue rights remain separate from the project’s GPL.
 
 **CC0-1.0** authorization covers precisely the [five original media](docs/en/images/reels/LICENCE.md), the [sixteen public FITS and their headers](examples/data/seestar-series34/README.en.md), and their [authorized figures](docs/en/images/satellites/LICENCE.md).
 It makes dates and the site recorded in these sixteen frames public without opening other archives.

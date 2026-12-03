@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/concept.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<concept id="manual-windows" xml:lang="en">
+<title>Read man pages on Windows or Unix</title><shortdesc>Choose a compatible reader without confusing the man page with PowerShell help.</shortdesc>
+<prolog><metadata><othermeta name="editorial-status" content="canonical-cli-manual"/><othermeta name="publication-plan" content="510ed1256a81f306cc88d6a4670c6c9058d75a4e"/><othermeta name="initial-editorial-tex-sha256" content="2acb0b6cb0d0f94ae88e1744859a687681409e556fbb8116573496ed85162a66"/><othermeta name="migration-plan" content="7d3d7351fcb981e83db719eced127ab88f9d1b74"/><othermeta name="initial-cli-baseline" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="migration-origin" content="docs/manual-cli/manual-en.tex, Read man pages on Windows or Unix"/></metadata></prolog>
+<conbody>
+<section id="manual-windows-s01"><title>Reading</title>
+<p>These roff sources are section 1 pages. They add no gar command. In PowerShell, man can be an alias for help: it is not a Unix manual reader. Read the Markdown guide without another tool. In an environment with a real reader, open the file with man -l. No automatic installation of man, groff, mandoc or these pages is provided. The PowerShell examples assume the prepared environment at the project root; paths and activation commands differ on Unix.</p>
+<p>The following commands need a real man reader in the chosen environment. Run them from the repository root; they are not application commands.</p>
+<codeblock>man -l local/manuals-man4-01/fr/man/man1/gar.1
+man -l local/manuals-man4-01/en/man/man1/gar.1</codeblock></section>
+</conbody>
+</concept>

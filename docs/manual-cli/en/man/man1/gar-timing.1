@@ -1,0 +1,73 @@
+." t
+.TH "GAR-TIMING" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "timing"
+.PP
+Diagnose declared times in a manifest; does not qualify the clock.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar timing manifest \-\-output OUTPUT [\-\-gap\-seconds GAP_SECONDS]
+.ft
+.fi
+.PP
+Diagnose declared times in a manifest; does not qualify the clock.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+Local inventory manifest.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New local private report directory.
+T}
+T{
+\f[CW]\-\-gap\-seconds GAP_SECONDS\f[]
+T}|T{
+Floating\-point number; default: 1800 seconds. Flag strictly greater gaps.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+2: diagnostic written, clock unqualified. This code is expected even when report production completes.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe timing local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/timing
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 2. The produced report is local/man4\-cli\-demo/timing/timing.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 2 is expected here. Read report reasons; do not turn it into qualification or a measured zero.
+

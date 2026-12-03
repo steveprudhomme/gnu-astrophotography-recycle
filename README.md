@@ -2,11 +2,14 @@
 
 [English version](README.en.md).
 
-**Donner une seconde vie scientifique aux archives du Seestar S50.**
+GNU Astrophotography Recycle aide à réutiliser les archives du Seestar S50 pour explorer des objets mobiles et préparer des mesures traçables.
+Il préserve les originaux et distingue les essais fictifs des observations réelles.
 
-Ce logiciel libre aide les astronomes amateurs à inventorier leurs images, examiner leur qualité et explorer des objets mobiles.
+**Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
+La GPL permet aussi la redistribution commerciale.
+
 Une **pose** est une image prise pendant une exposition. Le format **FITS** conserve les pixels et leurs renseignements d’acquisition.
-Le projet vise des mesures traçables et reproductibles, en préservant les originaux.
+L’accueil vise une première orientation en 30 secondes ; cet objectif éditorial n’a pas été mesuré auprès de lecteurs.
 
 Les personnes débutantes peuvent suivre un [parcours illustré dès 10 ans](docs/DEMARRER-DE-ZERO.md), avec de l’aide pour préparer les outils.
 Cet objectif ne constitue ni niveau scolaire vérifié, essai enfant ou certification d’accessibilité.
@@ -14,8 +17,9 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.4](VERSION)**, équivalent Python `0.17.0a4`.
-Le projet est expérimental. L’installation depuis les sources est disponible pour Windows 11 ; aucun paquet PyPI ou binaire portable n’est publié.
+**Version de développement : [0.17.0-alpha.5](VERSION)**, équivalent Python `0.17.0a5`.
+Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
+Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
 | Possibilité disponible | Ce qu’il faut garder en tête |
 |---|---|
@@ -28,7 +32,8 @@ Le projet est expérimental. L’installation depuis les sources est disponible 
 
 Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) fournit la recette et son exercice fictif.
 Les critères scientifiques ne sont pas franchis et le jalon T1 reste ouvert.
-La photométrie, les budgets d’erreur absolue, la qualification des heures et les performances sur mobiles réels restent à développer ou valider.
+**À développer ou valider.** La mesure guidée du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
+Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.
 
 **Lire les états avant les comptes.** Un profil non demandé, un traitement indisponible, un résultat partiel et une recherche terminée sont différents.
@@ -36,6 +41,11 @@ Zéro candidat ne démontre pas l’absence d’objet. Un GIF ou un nom de cible
 La [lecture d’un bilan](docs/LIRE-BILAN-PILOTE.md) explique ces distinctions.
 
 ## Démarrer avec des données fictives
+
+**Prérequis.** Python **3.12 ou plus récent**, PowerShell et une installation depuis les sources sous **Windows 11**.
+Suivre le [guide d’installation](INSTALL.md) pour préparer les dépendances.
+L’espace disque et la mémoire nécessaires dépendent des images, du profil et de la sortie ; le [budget de chargement](docs/BUDGET-CHARGEMENT.md) décrit leurs contrôles.
+Ces estimations ne définissent pas un minimum matériel universel ni un pic mémoire garanti.
 
 1. Récupérer une copie complète du [dépôt public](https://github.com/steveprudhomme/gnu-astrophotography-recycle).
 2. Suivre [l’installation Windows](INSTALL.md), puis ouvrir PowerShell à la racine du projet.
@@ -51,7 +61,19 @@ python -m venv .venv
 
 L’installation peut nécessiter Internet ou des paquets préparés à l’avance ; les analyses décrites sont locales.
 Les versions directes testées figurent dans `requirements/dev-tested.txt` ; ce fichier n’est pas un verrouillage complet des dépendances.
-Vérifier la version avec `.\.venv\Scripts\gar.exe --version`.
+Vérifier la version :
+
+```powershell
+.\.venv\Scripts\gar.exe --version
+```
+
+**Extrait de sortie réelle**, commande de version vérifiée le 3 décembre 2026 depuis les sources alpha.5 :
+
+```text
+0.17.0a5
+```
+
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.5` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -83,10 +105,10 @@ L’[animation facultative](docs/images/exemple-mobiles-animation.gif) et le [pa
 |---|---|
 | Apprendre et reproduire les modules | [Missions pour débuter](docs/DEMARRER-DE-ZERO.md) · [Tutoriel de référence](docs/TUTORIEL.md) |
 | Préparer une exploration locale | [Pilote local](docs/PREPARER-PILOTE-LOCAL.md) · [Atelier fictif de fouille](docs/FOUILLE-ARCHIVES.md) · [Contrat de fouille](docs/CONTRAT-FOUILLE-ARCHIVES.md) |
-| Trouver une commande ou un format | [Contrat d’inventaire](docs/CONTRAT-INVENTAIRE.md) · [Contrat des séances](docs/CONTRAT-SEANCES.md) |
+| Trouver une commande ou un format | [Manuel CLI : PDF, HTML, man, Info et sources DITA](docs/MANUEL-CLI.md) · [PDF français](docs/manual-cli/fr/pdf/manual.pdf) · [HTML hors ligne FR](docs/manual-cli/fr/html/index.html) · [man FR](docs/manual-cli/fr/man/man1/gar.1) · [Info FR](docs/manual-cli/fr/info/gar.info) · [formats anglais](docs/en/MANUEL-CLI.md#1-choose-an-entry-point) · [Contrat d’inventaire](docs/CONTRAT-INVENTAIRE.md) · [Contrat des séances](docs/CONTRAT-SEANCES.md) |
 | Comprendre les protections et refus | [Provenance des copies](docs/PROVENANCE-COPIES.md) · [Budget de chargement](docs/BUDGET-CHARGEMENT.md) · [Galerie cohérente](docs/GALERIE-COHERENTE.md) |
 | Résoudre un problème selon son symptôme | [Dépannage du parcours débutant](docs/DEMARRER-DE-ZERO.md#15-si-quelque-chose-ne-marche-pas) |
-| Examiner les mesures et leurs limites | [Robustesse fictive](docs/ROBUSTESSE-MESURE-LIGNE.md) · [Contrôle des mesures publiques](docs/CONTROLE-MESURES-PUBLIEES.md) · [Protocole pilote](docs/VALIDATION-PILOTE.md) |
+| Examiner les mesures et leurs limites | [Robustesse fictive](docs/ROBUSTESSE-MESURE-LIGNE.md) · [Contrôle des mesures publiques](docs/CONTROLE-MESURES-PUBLIEES.md) · [Faisabilité du repère guidé](docs/EXAMINER-REFERENCE-GUIDEE.md) · [Protocole pilote](docs/VALIDATION-PILOTE.md) |
 | Refaire l’étude ciblée autorisée | [Journal des candidats](JOURNAL-CANDIDATS.md) · [Reproduction illustrée](docs/REPRODUIRE-SATELLITES.md) · [Manuscrit et résumés FR/EN](docs/article-satellites/README.md) |
 | Lire les contrats et le code dans les deux langues | [Navigation FR/EN](docs/LIRE-EN-DEUX-LANGUES.md) · [Glossaire](docs/BILINGUISME.md) · [Copies de lecture commentées](docs/code-bilingue/README.md) |
 | Retrouver décisions, versions et références | [Feuille de route](ROADMAP.md) · [Changements et bilans datés](CHANGELOG.md) · [Versionnement](VERSIONING.md) · [Sources](docs/SOURCES.md) |
@@ -99,11 +121,13 @@ Le manuscrit n’a pas été évalué par les pairs. Aucune identité ou horloge
 
 Proposer un objectif limité, expliquer les hypothèses, produire un changement, puis demander une revue.
 Les guides [CONTRIBUTING](CONTRIBUTING.md) et [GOVERNANCE](GOVERNANCE.md) précisent la démarche.
+Utiliser le [traqueur de tickets public](https://github.com/steveprudhomme/gnu-astrophotography-recycle/issues) pour signaler un problème ou discuter une proposition.
+Consulter le [journal des changements](CHANGELOG.md) pour les livraisons.
+Aucun fichier distinct de code de conduite n’est versionné au 3 décembre 2026 ; une politique dédiée reste à définir dans un prochain lot.
 Ne pas joindre de données ou chemins privés aux contributions ; suivre la [politique des données](docs/DONNEES.md).
 Les originaux et supports sources restent préservés ; rapports et nouveaux médias réels restent locaux.
 
-Le logiciel est libre et distribué gratuitement sous **GNU GPL version 3 ou ultérieure** : [texte intégral](COPYING), [avis du projet](LICENSE-NOTICE.md).
-La GPL permet aussi la redistribution commerciale. Les [licences tierces](docs/LICENCES-TIERCES.md) et les droits des catalogues restent distincts.
+Les [licences tierces](docs/LICENCES-TIERCES.md) et les droits des catalogues restent distincts de la GPL du projet.
 
 L’autorisation **CC0-1.0** couvre précisément les [cinq médias initiaux](docs/images/reels/LICENCE.md), les [seize FITS publics et leurs en-têtes](examples/data/seestar-series34/README.md) et leurs [figures autorisées](docs/images/satellites/LICENCE.md).
 Elle rend publics les dates et le site inscrits dans ces seize poses, sans ouvrir les autres archives.

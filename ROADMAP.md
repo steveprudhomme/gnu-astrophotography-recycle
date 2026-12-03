@@ -20,7 +20,7 @@ S1 est intégré par la PR #42, commit `5c48eb9`, avec GitHub et les copies loca
 
 ### Mandat courant MAN4 — publication DITA sans LaTeX en quatre formats
 
-- [ ] **MAN4-09 — Préserver les octets dans Git.** Avant intégration, ajouter des attributs Git pour les sources DITA et les produits générés. Préserver exactement les fichiers Info : leurs index utilisent des positions en octets. Vérifier que les 96 fichiers publiés gardent leurs empreintes dans les objets Git. Le contrôle ne modifie ni leur contenu ni le moteur scientifique.
+- [x] **MAN4-09 — Préserver les octets dans Git.** Avant intégration, ajouter des attributs Git pour les sources DITA et les produits générés. Préserver exactement les fichiers Info : leurs index utilisent des positions en octets. Vérifier que les 96 fichiers publiés gardent leurs empreintes dans les objets Git. Le contrôle ne modifie ni leur contenu ni le moteur scientifique.
 
 Le dernier prompt du mainteneur remplace la chaîne DITA→TeX du manuel. Les plans antérieurs ci-dessous restent historiques ; PUB-02 à PUB-04 ne constituent pas la livraison finale demandée. Les sources DITA complètes et leur contrôle de contenu sont conservés. Le coordinateur a archivé les anciens essais du manuel et leurs empreintes, avec un relevé de protection de l’article scientifique.
 

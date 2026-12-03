@@ -1,0 +1,73 @@
+." t
+.TH "GAR-SESSIONS" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "sessions"
+.PP
+Regrouper les poses depuis un manifeste existant, sans reparcourir les archives.
+
+.SS "Syntaxe"
+.nf
+.ft CW
+gar sessions manifest \-\-output OUTPUT [\-\-gap\-seconds GAP_SECONDS]
+.ft
+.fi
+.PP
+Regrouper les poses depuis un manifeste existant, sans reparcourir les archives.
+
+.SS "Arguments et options"
+.PP
+Chaque commande accepte aussi \f[CW]\-h\f[] et \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Sens, défaut et condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+manifest.json issu de l’inventaire.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Nouveau dossier de rapports privés.
+T}
+T{
+\f[CW]\-\-gap\-seconds GAP_SECONDS\f[]
+T}|T{
+Nombre réel ; défaut : 1800 secondes. Séparer après un intervalle strictement supérieur.
+T}
+.TE
+.SS "Code propre à cette commande"
+.PP
+0 : bilan sans incident ; 2 : aucune séance, exclusion, incident, exposition inconnue ou heure dupliquée.
+
+.SS "Exemple fictif vérifié"
+.PP
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans le chapitre des exemples. Choisir une racine encore inexistante.
+
+.PP
+Préparation et ordre des appels (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/fr/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Exécuter cette commande sur l’atelier préparé.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe sessions local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/sessions
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Résultat observé dans l’essai fictif : code 2. Le rapport produit est local/man4\-cli\-demo/sessions/sessions.json.
+
+.PP
+Les arguments ont traversé le parseur CLI et les vrais calculs. Les données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni une validation scientifique.
+
+.PP
+Le code 2 reste attendu ici. Lire les raisons du rapport ; ne pas le transformer en qualification ou en zéro mesuré.
+

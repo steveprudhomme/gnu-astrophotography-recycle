@@ -14,6 +14,27 @@ Pour toute nouvelle page et toute section révisée, suivre le [guide de rédact
 4. **Wait** : laisser le temps de la revue ; répondre aux questions et fournir les éléments manquants. Les changements touchant les mesures demandent une revue scientifique.
 5. **Repeat** : corriger, relancer les contrôles utiles et soumettre à nouveau.
 
+## Modifier et publier le manuel CLI
+
+Le manuel utilise les sources canoniques [DITA FR](docs/dita/fr/manual.ditamap) et [DITA EN](docs/dita/en/manual.ditamap).
+Les autres Markdown et le tutoriel restent distincts. L’article scientifique LaTeX n’est pas modifié par cette chaîne.
+
+1. Modifier le sujet et son miroir avec les mêmes faits, commandes, unités, exemples et limites.
+2. Placer les figures publiques sous `docs/images/`, avec texte de remplacement, description et équivalent textuel pour le terminal.
+3. Préparer les outils facultatifs selon le [guide de publication](docs/MANUEL-CLI.md#3-préparer-les-outils-de-publication-si-nécessaire).
+4. Construire dans une sortie neuve avec la commande suivante.
+
+```powershell
+powershell -File .\scripts\build-cli-manual.ps1 -Output .\local\manuals-man4-01
+```
+
+**Résultat attendu.** Chaque langue possède PDF, HTML5, treize pages man et Info, avec des rapports et empreintes conservés localement.
+Une sortie incomplète conserve ses erreurs et un code final non nul.
+Valider les sources, comparer les deux langues, puis ouvrir chaque format selon la [matrice de contrôle](docs/MANUEL-CLI.md#5-repérer-les-produits-et-garder-les-refus).
+Ne pas modifier à la main PDF, HTML, roff, `.texi` ou Info ; ils sont générés depuis DITA.
+Consigner les lecteurs réellement utilisés, les liens suivis et les vérifications encore ouvertes.
+Une publication réussie ne démontre ni conformité WCAG, PDF/UA, revue ISO formelle ou essai débutant.
+
 ## Versionner une livraison
 
 Pour les prochaines livraisons, appliquer [SemVer et la procédure du projet](VERSIONING.md). Décrire les effets sur les commandes et contrats publics, choisir la progression appropriée, tenir [CHANGELOG.md](CHANGELOG.md) et son [miroir anglais](CHANGELOG.en.md) à jour et vérifier l'équivalence de `VERSION` avec les versions Python du paquet et de l'installation. Aucun tag/release ne doit être remplacé après publication ; les numéros de lots ne sont pas des versions applicatives.

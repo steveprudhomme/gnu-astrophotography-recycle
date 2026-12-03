@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/reference.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<reference id="manual-exit-codes" xml:lang="fr">
+<title>Lire les codes et conserver les refus</title><shortdesc>Lire le code propre à chaque commande, sans le confondre avec une validation scientifique.</shortdesc>
+<prolog><metadata><othermeta name="editorial-status" content="canonical-cli-manual"/><othermeta name="publication-plan" content="510ed1256a81f306cc88d6a4670c6c9058d75a4e"/><othermeta name="initial-editorial-tex-sha256" content="bd14fcfadfdbf22624f3c25a5fd8472f14feae3102160b17d2c154500f312b67"/><othermeta name="migration-plan" content="7d3d7351fcb981e83db719eced127ab88f9d1b74"/><othermeta name="initial-cli-baseline" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="migration-origin" content="docs/manual-cli/manuel-fr.tex, Lire les codes et conserver les refus"/></metadata></prolog>
+<refbody>
+<section id="manual-exit-codes-s01"><title>Lecture</title>
+<p>Une aide ou <codeph>--version</codeph> rend 0. Une erreur de syntaxe argparse rend 2, avant l’action demandée. Les erreurs globales prises en charge rendent généralement 1 ; des produits partiels peuvent subsister. Un échec non pris en charge peut aussi interrompre le programme : lire stderr. Aucun code de retour ne confirme une découverte, une identité ou une horloge UTC. Lire les rapports, les refus et les raisons, pas seulement le code.</p>
+<p>Petite vérification : le code 2 de timing signifie-t-il qu’aucun rapport n’existe ? Non : le diagnostic peut être écrit alors que l’horloge reste non qualifiée. Une valeur indisponible n’est pas un zéro mesuré ; lire les états et raisons.</p></section>
+</refbody>
+</reference>

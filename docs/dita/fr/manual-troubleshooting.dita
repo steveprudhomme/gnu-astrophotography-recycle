@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/concept.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<concept id="manual-troubleshooting" xml:lang="fr">
+<title>Résoudre un problème selon son symptôme</title><shortdesc>Partir du symptôme, conserver les preuves et vérifier la cause avant un nouvel essai.</shortdesc>
+<prolog><metadata><othermeta name="editorial-status" content="canonical-cli-manual"/><othermeta name="publication-plan" content="510ed1256a81f306cc88d6a4670c6c9058d75a4e"/><othermeta name="initial-editorial-tex-sha256" content="bd14fcfadfdbf22624f3c25a5fd8472f14feae3102160b17d2c154500f312b67"/><othermeta name="migration-plan" content="7d3d7351fcb981e83db719eced127ab88f9d1b74"/><othermeta name="initial-cli-baseline" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="migration-origin" content="docs/manual-cli/manuel-fr.tex, Résoudre un problème selon son symptôme"/></metadata></prolog>
+<conbody>
+<section id="manual-troubleshooting-s01"><title>La sortie existe déjà</title>
+<p>Conserver l’essai précédent. Choisir une nouvelle destination ; ne pas utiliser <codeph>--resume</codeph> hors de archive-survey.</p></section>
+<section id="manual-troubleshooting-s02"><title>Code 2 mais un rapport est présent</title>
+<p>Lire le sens de ce code pour la commande, puis les états et raisons du rapport. Ne pas annoncer un succès scientifique.</p></section>
+<section id="manual-troubleshooting-s03"><title>Chemin refusé ou copie modifiée</title>
+<p>Vérifier racine, provenance et empreintes. Garder le refus ; ne pas modifier un en-tête ou une empreinte pour faire passer le contrôle.</p></section>
+<section id="manual-troubleshooting-s04"><title>Budget dépassé ou média différé</title>
+<p>Lire l’estimation et la raison. Revoir les ressources dans un plan distinct ; ne pas relever un budget pour cacher un refus.</p></section>
+<section id="manual-troubleshooting-s05"><title>Module ou commande introuvable</title>
+<p>Vérifier l’environnement préparé et l’installation depuis les sources. Le manuel ne remplace pas la procédure d’installation.</p></section>
+</conbody>
+</concept>

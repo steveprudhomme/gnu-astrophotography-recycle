@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-labelledby="title desc" xml:lang="fr">
+<title id="title">Sources, sujets et référence / Sources, topics and reference</title>
+<desc id="desc">Schéma conceptuel. Les sources canoniques du manuel CLI sont des sujets et une map DITA. Valider puis produire PDF, HTML hors ligne, man et Info, et relire. Aucun résultat scientifique validé. Conceptual diagram. Canonical CLI manual sources are DITA topics and a map. Validate, then produce PDF, offline HTML, man and Info, and review. No scientific result validated.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#24435e"/></marker></defs>
+<rect width="1120" height="860" fill="#fff"/>
+<g fill="#102d44" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<text x="560" y="48" font-size="29" font-weight="bold">Un manuel, des rôles distincts</text>
+<text x="560" y="83" font-size="26" xml:lang="en">One manual, distinct roles</text>
+<rect x="175" y="112" width="770" height="116" rx="14" fill="#e9f2f8" stroke="#24435e" stroke-width="3"/>
+<text x="560" y="150" font-size="27" font-weight="bold">Manuel CLI en DITA / CLI manual in DITA</text>
+<text x="560" y="184" font-size="22">Source éditoriale canonique</text>
+<text x="560" y="213" font-size="22" xml:lang="en">Canonical editorial source</text>
+</g>
+<g fill="none" stroke="#24435e" stroke-width="4" marker-end="url(#arrow)"><path d="M360 228 L360 288"/><path d="M810 228 L810 288"/></g>
+<g fill="#102d44" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<rect x="65" y="298" width="585" height="340" rx="14" fill="#f4f7f9" stroke="#24435e" stroke-width="3"/>
+<text x="358" y="339" font-size="27" font-weight="bold">Sujets / Topics DITA</text>
+<text x="358" y="378" font-size="23">Map : ordre et liens / Order and links</text>
+<rect x="95" y="404" width="246" height="85" rx="8" fill="#fff" stroke="#24435e" stroke-width="2"/>
+<text x="218" y="431" font-size="23">Concept</text><text x="218" y="458" font-size="21">Comprendre</text><text x="218" y="482" font-size="21" xml:lang="en">Understand</text>
+<rect x="370" y="404" width="246" height="85" rx="8" fill="#fff" stroke="#24435e" stroke-width="2"/>
+<text x="493" y="439" font-size="22">Tâche / Task</text><text x="493" y="470" font-size="21">Agir / Act</text>
+<rect x="95" y="515" width="246" height="85" rx="8" fill="#fff" stroke="#24435e" stroke-width="2"/>
+<text x="218" y="540" font-size="22">Référence</text><text x="218" y="566" font-size="21" xml:lang="en">Reference</text><text x="218" y="590" font-size="18">Consulter / Look up</text>
+<rect x="370" y="515" width="246" height="85" rx="8" fill="#fff" stroke="#24435e" stroke-width="2"/>
+<text x="493" y="550" font-size="23">Dépannage</text><text x="493" y="581" font-size="21" xml:lang="en">Troubleshooting</text>
+<rect x="700" y="298" width="355" height="340" rx="14" fill="#f4f7f9" stroke="#24435e" stroke-width="3"/>
+<text x="877" y="345" font-size="27" font-weight="bold">Sorties / Outputs</text>
+<text x="877" y="400" font-size="23">PDF2 / FOP</text><text x="877" y="434" font-size="23" xml:lang="en">HTML5 hors ligne</text>
+<text x="877" y="489" font-size="22">Offline HTML5</text><text x="877" y="523" font-size="22" xml:lang="en">man / roff</text>
+<text x="877" y="578" font-size="22">GNU Info</text>
+</g>
+<g fill="none" stroke="#24435e" stroke-width="4" marker-end="url(#arrow)"><path d="M360 638 L360 692"/><path d="M877 638 L877 692"/></g>
+<g fill="#102d44" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<rect x="65" y="702" width="990" height="118" rx="14" fill="#e9f2f8" stroke="#24435e" stroke-width="3"/>
+<text x="560" y="743" font-size="25">Valider → publier → lire</text>
+<text x="560" y="778" font-size="24" xml:lang="en">Validate → publish → read</text>
+<text x="560" y="847" font-size="21">Aucune mesure scientifique validée / No scientific measurement validated</text>
+</g></svg>

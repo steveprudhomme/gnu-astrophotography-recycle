@@ -1,0 +1,2384 @@
+This is gar.info, produced by makeinfo version 7.1 from gar.texi.
+
+
+File: gar.info,  Node: Top,  Up: (dir)
+
+Manuel CLI de GNU Astrophotography Recycle
+******************************************
+
+* Menu:
+
+* manual-introduction:: Mission et lecture du manuel
+* manual-vocabulary:: Comprendre les mots et les unités
+* manual-preparation:: Préparer le terminal et lire l’aide
+* cmd-inventory:: inventory
+* cmd-archive-survey:: archive-survey
+* cmd-archive-gallery:: archive-gallery
+* cmd-sessions:: sessions
+* cmd-timing:: timing
+* cmd-wcs:: wcs
+* cmd-workset:: workset
+* cmd-astrometry:: astrometry
+* cmd-register:: register
+* cmd-gaia-frames:: gaia-frames
+* cmd-time-evidence:: time-evidence
+* cmd-moving-synthetic:: moving-synthetic
+* manual-exit-codes:: Lire les codes et conserver les refus
+* manual-safeguards:: Fichiers, protections et ressources
+* manual-examples:: Exemples entièrement fictifs
+* manual-troubleshooting:: Résoudre un problème selon son symptôme
+* manual-windows:: Lire les pages man sous Windows ou Unix
+* manual-publishing:: Publier le manuel DITA en quatre formats
+* manual-evidence:: Preuves, licences et contribution
+* manual-bibliography:: Références
+* inspection-vs-measurement:: Annexe S1 : inspection-vs-measurement
+* inspect-synthetic-session:: Annexe S1 : inspect-synthetic-session
+* observation-states:: Annexe S1 : observation-states
+* existing-output:: Annexe S1 : existing-output
+
+Source canonique du manuel CLI : douze commandes et leurs concepts,
+prérequis, codes, protections, exemples et dépannage ; annexe fictive S1
+distincte.
+
+
+File: gar.info,  Node: manual-introduction,  Next: manual-vocabulary,  Up: Top
+
+1 Mission et lecture du manuel
+******************************
+
+* Menu:
+
+* manual-offline-reading:: Lire hors ligne
+* manual-introduction-s01:: Lecture
+* manual-introduction-s02:: Choisir une ressource
+
+Trouver la commande utile sans confondre contrôle documentaire et
+résultat scientifique.
+
+
+File: gar.info,  Node: manual-offline-reading,  Next: manual-introduction-s01,  Up: manual-introduction
+
+1.1 Lire hors ligne
+===================
+
+Le manuel se lit hors ligne.  Les ressources externes facultatives
+demandent un réseau seulement si vous les suivez.
+
+
+File: gar.info,  Node: manual-introduction-s01,  Next: manual-introduction-s02,  Prev: manual-offline-reading,  Up: manual-introduction
+
+1.2 Lecture
+===========
+
+GNU Astrophotography Recycle aide à réutiliser les archives du Seestar
+S50 pour explorer des objets mobiles et préparer des mesures traçables.
+Il préserve les originaux et distingue essais fictifs et observations
+réelles.
+
+   Ce manuel couvre douze sous-commandes, options, prérequis, codes et
+dépannage.  Il ne confirme aucun objet, contrôle positif naturel,
+mouvement ou horloge.  Le tutoriel complet reste distinct, sans
+conversion intégrale annoncée.
+
+   PDF, HTML5, man et Info sont produits depuis DITA validé ; le manuel
+n’utilise plus LaTeX. Signets, liens et langue déclarée ne démontrent
+pas un PDF balisé, PDF/UA ou une conformité WCAG. Aucun essai débutant
+ou revue ISO formelle n’est annoncé.
+
+   Guide de navigation Markdown (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/MANUEL-CLI.md)
+; *note Repérer les pages man générées: manual-publishing-s04. ;
+Tutoriel complet distinct (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/TUTORIEL.md).
+
+   Les sujets DITA et cette map sont la source éditoriale canonique du
+manuel CLI. Les quatre formats sont générés depuis ces sources validées
+; ne pas les modifier à la main.  Le Markdown global et le tutoriel
+complet restent distincts.
+
+   L’objectif de tutoriel accompagné dès 10 ans reste distinct du repère
+rédactionnel de début du secondaire.  Ni âge de compréhension vérifié,
+certification d’accessibilité ou nouvelle permission de lire une archive
+n’est déduit de cette présentation.
+
+     Figure : Chaîne documentaire conceptuelle
+
+     Texte de remplacement : Schéma conceptuel bilingue : sources DITA
+     du manuel CLI, puis sorties PDF, HTML5, man et Info générées ; le
+     Markdown global reste distinct.
+
+     Description : Les sujets DITA canoniques regroupent concepts,
+     tâches, références et dépannage dans une map.  Leur validation
+     précède PDF2/FOP, HTML5, roff et Info, puis leur revue.  Le dessin
+     ne montre aucune observation ou mesure scientifique.
+
+   Description textuelle : la map organise concepts, tâches, références
+et dépannage.  Les sources DITA validées alimentent PDF2/FOP, HTML5, les
+pages man et Info, puis les contrôles de lecture.  Le Markdown global
+reste distinct ; les pages man sont aussi générées depuis ces sources.
+Ce dessin ne valide aucune mesure scientifique.
+
+
+File: gar.info,  Node: manual-introduction-s02,  Prev: manual-introduction-s01,  Up: manual-introduction
+
+1.3 Choisir une ressource
+=========================
+
+   • Apprendre avec aide (ressource externe facultative)
+     (https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/DEMARRER-DE-ZERO.md).
+   • Observer l’exercice fictif S1 (ressource externe facultative)
+     (https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md).
+   • Comprendre un budget et ses limites (ressource externe facultative)
+     (https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/BUDGET-CHARGEMENT.md).
+   • Distinguer dates déclarées et UTC qualifié (ressource externe
+     facultative)
+     (https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/CONTRAT-HORODATAGES.md).
+
+
+File: gar.info,  Node: manual-vocabulary,  Next: manual-preparation,  Prev: manual-introduction,  Up: Top
+
+2 Comprendre les mots et les unités
+***********************************
+
+* Menu:
+
+* manual-vocabulary-s01:: Mots utiles
+
+Des mots stables pour lire les mêmes contrôles dans les deux langues.
+
+
+File: gar.info,  Node: manual-vocabulary-s01,  Up: manual-vocabulary
+
+2.1 Mots utiles
+===============
+
+gar est l’interface en ligne de commande de GNU Astrophotography
+Recycle.  Une commande est une action nommée ; une option commence
+généralement par deux tirets.  Un manifeste est une liste structurée de
+fichiers.  Un workset est un lot de copies locales vérifiées.  Les
+messages applicatifs restent ceux du logiciel ; ce manuel ne les traduit
+pas silencieusement.
+
+Mot                                  Sens
+--------------------------------------------------------------------------
+CLI                                  Interface où écrire une commande
+                                     dans un terminal.
+Pose / frame                         Image individuelle prise pendant
+                                     une exposition.
+FITS                                 Format qui conserve les pixels et
+                                     leurs renseignements
+                                     d’acquisition.
+Manifeste / manifest                 Liste structurée de fichiers.
+Workset                              Lot de copies locales vérifiées et
+                                     leur provenance.
+SHA-256                              Empreinte du contenu ; son
+                                     intégrité n’établit pas sa
+                                     validité scientifique.
+Recalage / registration              Placement des étoiles dans un même
+                                     repère.
+WCS                                  Modèle annoncé reliant pixels et
+                                     ciel, sans qualification
+                                     implicite.
+Condensation                         Région lumineuse dont le centre et
+                                     le mouvement restent à mesurer.
+Mio / MiB                            1 048 576 octets ; budget estimé
+                                     distinct du pic du processus.
+DITA                                 Format qui organise des sujets XML
+                                     et leurs relations.
+Map DITA                             Liste organisée des sujets et de
+                                     leurs liens.
+XML                                  Texte dont des balises nommées
+                                     indiquent la structure.
+Grammaire XSD / XSD grammar          Règles qui vérifient la structure
+                                     attendue des documents.
+Cache                                Dossier local gardant des fichiers
+                                     réutilisables, comme les
+                                     grammaires.
+PDF2 / Apache FOP                    Chaîne DITA-OT qui transforme les
+                                     sujets en pages PDF.
+roff                                 Texte structuré utilisé pour
+                                     produire une page man.
+Texinfo / Info                       Texinfo est la source ; Info est
+                                     le manuel compilé pour lecture
+                                     avec des menus.
+Nœud Info / Info node                Partie nommée du manuel, reliée
+                                     par des menus et des renvois.
+CDN                                  Serveur externe de ressources ; le
+                                     manuel HTML local n’en dépend pas.
+
+
+File: gar.info,  Node: manual-preparation,  Next: cmd-inventory,  Prev: manual-vocabulary,  Up: Top
+
+3 Préparer le terminal et lire l’aide
+*************************************
+
+* Menu:
+
+* manual-preparation-s01:: Lecture
+
+Préparer les outils et consulter l’aide avant toute analyse.
+
+
+File: gar.info,  Node: manual-preparation-s01,  Up: manual-preparation
+
+3.1 Lecture
+===========
+
+Prérequis : Python 3.12 ou plus récent, PowerShell et installation
+depuis les sources sous Windows 11.  Les besoins de disque et mémoire
+varient selon les données et le profil ; consulter les contrôles de
+ressources avant analyse.
+
+   Préparer l’environnement depuis les sources selon le guide de
+démarrage.  Ouvrir le terminal à la racine de cette copie.  Lire le
+contrat de la commande avant de fournir des observations.  Les exemples
+ci-dessous utilisent seulement des données fictives et des dossiers
+neufs.
+
+   Installation depuis les sources (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/README.md).
+
+     .\.venv\Scripts\gar.exe --help
+     .\.venv\Scripts\gar.exe --version
+     .\.venv\Scripts\gar.exe inventory --help
+     $LASTEXITCODE
+
+   Résultat attendu : l’aide énumère les douze commandes, puis les
+arguments de inventory ; la version du paquet s’affiche.  L’aide et la
+version rendent 0, sans analyser de pose.  Le numéro installé peut
+différer de cette édition : vérifier VERSION et le guide de
+versionnement.
+
+   Les MAJUSCULES représentent une valeur à fournir, pas un nom imposé.
+Les crochets indiquent une option facultative ; les points indiquent
+plusieurs valeurs.  Chaque sous-commande accepte -h et ‘--help’.  Les
+noms de commandes, options et fichiers ne sont pas traduits.
+
+   Les indices de fichier et de pose dans astrometry et register
+commencent à 1.  Les coordonnées des pixels natifs commencent à 0 : ne
+pas les confondre.
+
+
+File: gar.info,  Node: cmd-inventory,  Next: cmd-archive-survey,  Prev: manual-preparation,  Up: Top
+
+4 inventory
+***********
+
+* Menu:
+
+* cmd-inventory-s01:: Syntaxe
+* cmd-inventory-s02:: Arguments et options
+* cmd-inventory-s03:: Code propre à cette commande
+* cmd-inventory-verified-example:: Exemple fictif vérifié
+
+Hacher les fichiers FITS et relever leurs en-têtes, sans charger leurs
+pixels.
+
+
+File: gar.info,  Node: cmd-inventory-s01,  Next: cmd-inventory-s02,  Up: cmd-inventory
+
+4.1 Syntaxe
+===========
+
+     gar inventory source --output OUTPUT
+
+   Hacher les fichiers FITS et relever leurs en-têtes, sans charger
+leurs pixels.
+
+
+File: gar.info,  Node: cmd-inventory-s02,  Next: cmd-inventory-s03,  Prev: cmd-inventory-s01,  Up: cmd-inventory
+
+4.2 Arguments et options
+========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘source’                             Dossier des archives originales ;
+                                     lecture seule.
+‘--output OUTPUT’                    Nouveau dossier de rapports hors
+                                     des archives.
+
+
+File: gar.info,  Node: cmd-inventory-s03,  Next: cmd-inventory-verified-example,  Prev: cmd-inventory-s02,  Up: cmd-inventory
+
+4.3 Code propre à cette commande
+================================
+
+0 : inventaire non vide sans incident ; 2 : vide, incident de parcours
+ou fichier dont le statut n’est pas ok.
+
+
+File: gar.info,  Node: cmd-inventory-verified-example,  Prev: cmd-inventory-s03,  Up: cmd-inventory
+
+4.4 Exemple fictif vérifié
+==========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe inventory local/man4-cli-demo/basic --output local/man4-cli-demo/inventory
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/inventory/manifest.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: cmd-archive-survey,  Next: cmd-archive-gallery,  Prev: cmd-inventory,  Up: Top
+
+5 archive-survey
+****************
+
+* Menu:
+
+* cmd-archive-survey-s01:: Syntaxe
+* cmd-archive-survey-s02:: Arguments et options
+* cmd-archive-survey-s03:: Code propre à cette commande
+* cmd-archive-survey-verified-example:: Exemple fictif vérifié
+
+Examiner les copies locales et rendre compte de chaque fichier
+inventorié.  Une couverture complète ne valide pas les candidats.
+
+
+File: gar.info,  Node: cmd-archive-survey-s01,  Next: cmd-archive-survey-s02,  Up: cmd-archive-survey
+
+5.1 Syntaxe
+===========
+
+     gar archive-survey inventory --workset WORKSET [WORKSET ...] --output OUTPUT [--local-root LOCAL_ROOT] [--resume] [--exploratory-registration] [--shift-stack] [--gallery GALLERY] [--references REFERENCES] [--source-map SOURCE_MAP] [--maximum-load-mib MAXIMUM_LOAD_MIB]
+
+   Examiner les copies locales et rendre compte de chaque fichier
+inventorié.  Une couverture complète ne valide pas les candidats.
+
+
+File: gar.info,  Node: cmd-archive-survey-s02,  Next: cmd-archive-survey-s03,  Prev: cmd-archive-survey-s01,  Up: cmd-archive-survey
+
+5.2 Arguments et options
+========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘inventory’                          Manifeste local d’inventaire.
+‘--workset WORKSET [WORKSET ...]’    Un ou plusieurs manifestes de
+                                     copies vérifiées ; obligatoire.
+‘--output OUTPUT’                    Dossier de rapports privés ;
+                                     nouveau, sauf reprise autorisée.
+‘--local-root LOCAL_ROOT’            Racine privée ; défaut : local/ du
+                                     dossier courant.  Une autre racine
+                                     exige son enregistrement explicite
+                                     existant.
+‘--resume’                           Reprendre seulement avec les mêmes
+                                     entrées et le même code ; ne force
+                                     aucun contrôle.
+‘--exploratory-registration’         Profil de recalage faible séparé ;
+                                     aucune qualification scientifique.
+‘--shift-stack’                      Recherche profonde sur une grille
+                                     bornée ; alertes non calibrées.
+‘--gallery GALLERY’                  Nouveau dossier de galerie privée
+                                     dans la racine locale.
+‘--references REFERENCES’            Fichier d’éphémérides locales
+                                     explicite ; aucune requête réseau.
+‘--source-map SOURCE_MAP’            Table JSON locale de provenance :
+                                     ancien chemin vers identifiant
+                                     complet.
+‘--maximum-load-mib                  Entier strictement positif ;
+MAXIMUM_LOAD_MIB’                    défaut : 256 Mio estimés de
+                                     chargement.
+
+
+File: gar.info,  Node: cmd-archive-survey-s03,  Next: cmd-archive-survey-verified-example,  Prev: cmd-archive-survey-s02,  Up: cmd-archive-survey
+
+5.3 Code propre à cette commande
+================================
+
+0 : archive_fully_analysed vrai ; 2 : couverture incomplète selon ce
+bilan.  Lire aussi chaque raison et chaque refus.
+
+
+File: gar.info,  Node: cmd-archive-survey-verified-example,  Prev: cmd-archive-survey-s03,  Up: cmd-archive-survey
+
+5.4 Exemple fictif vérifié
+==========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe archive-survey local/man4-cli-demo/archive/development/inventory.json --workset local/man4-cli-demo/archive/development/workset.json --output local/man4-cli-demo/archive-report
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/archive-report/survey.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: cmd-archive-gallery,  Next: cmd-sessions,  Prev: cmd-archive-survey,  Up: Top
+
+6 archive-gallery
+*****************
+
+* Menu:
+
+* cmd-archive-gallery-s01:: Syntaxe
+* cmd-archive-gallery-s02:: Arguments et options
+* cmd-archive-gallery-s03:: Code propre à cette commande
+* cmd-archive-gallery-verified-example:: Exemple fictif vérifié
+
+Créer les médias privés d’une fouille locale ou de candidats choisis.
+Un média différé reste distinct d’un candidat absent.
+
+
+File: gar.info,  Node: cmd-archive-gallery-s01,  Next: cmd-archive-gallery-s02,  Up: cmd-archive-gallery
+
+6.1 Syntaxe
+===========
+
+     gar archive-gallery survey --output OUTPUT [--candidate CANDIDATE [CANDIDATE ...]] [--media-limit MEDIA_LIMIT] [--local-root LOCAL_ROOT] [--maximum-load-mib MAXIMUM_LOAD_MIB]
+
+   Créer les médias privés d’une fouille locale ou de candidats choisis.
+Un média différé reste distinct d’un candidat absent.
+
+
+File: gar.info,  Node: cmd-archive-gallery-s02,  Next: cmd-archive-gallery-s03,  Prev: cmd-archive-gallery-s01,  Up: cmd-archive-gallery
+
+6.2 Arguments et options
+========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘survey’                             Rapport JSON local de fouille.
+‘--output OUTPUT’                    Nouveau dossier de galerie privée.
+‘--candidate CANDIDATE [CANDIDATE    Un ou plusieurs identifiants
+...]’                                exacts ; sans option, sélection
+                                     prévue par la galerie.
+‘--media-limit MEDIA_LIMIT’          Entier ; défaut : 12 médias.  Les
+                                     gardes de la galerie restent
+                                     applicables.
+‘--local-root LOCAL_ROOT’            Racine privée ; défaut : local/ du
+                                     dossier courant ; autre racine
+                                     explicitement enregistrée.
+‘--maximum-load-mib                  Entier strictement positif ;
+MAXIMUM_LOAD_MIB’                    défaut : 256 Mio estimés par pose.
+
+
+File: gar.info,  Node: cmd-archive-gallery-s03,  Next: cmd-archive-gallery-verified-example,  Prev: cmd-archive-gallery-s02,  Up: cmd-archive-gallery
+
+6.3 Code propre à cette commande
+================================
+
+0 : galerie écrite ; lire ses médias disponibles, différés et refusés.
+Ce code ne valide aucun candidat.
+
+
+File: gar.info,  Node: cmd-archive-gallery-verified-example,  Prev: cmd-archive-gallery-s03,  Up: cmd-archive-gallery
+
+6.4 Exemple fictif vérifié
+==========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe archive-gallery local/man4-cli-demo/archive-report/survey.json --output local/man4-cli-demo/archive-gallery --media-limit 1
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/archive-gallery/gallery.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: cmd-sessions,  Next: cmd-timing,  Prev: cmd-archive-gallery,  Up: Top
+
+7 sessions
+**********
+
+* Menu:
+
+* cmd-sessions-s01:: Syntaxe
+* cmd-sessions-s02:: Arguments et options
+* cmd-sessions-s03:: Code propre à cette commande
+* cmd-sessions-verified-example:: Exemple fictif vérifié
+
+Regrouper les poses depuis un manifeste existant, sans reparcourir les
+archives.
+
+
+File: gar.info,  Node: cmd-sessions-s01,  Next: cmd-sessions-s02,  Up: cmd-sessions
+
+7.1 Syntaxe
+===========
+
+     gar sessions manifest --output OUTPUT [--gap-seconds GAP_SECONDS]
+
+   Regrouper les poses depuis un manifeste existant, sans reparcourir
+les archives.
+
+
+File: gar.info,  Node: cmd-sessions-s02,  Next: cmd-sessions-s03,  Prev: cmd-sessions-s01,  Up: cmd-sessions
+
+7.2 Arguments et options
+========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘manifest’                           manifest.json issu de
+                                     l’inventaire.
+‘--output OUTPUT’                    Nouveau dossier de rapports
+                                     privés.
+‘--gap-seconds GAP_SECONDS’          Nombre réel ; défaut : 1800
+                                     secondes.  Séparer après un
+                                     intervalle strictement supérieur.
+
+
+File: gar.info,  Node: cmd-sessions-s03,  Next: cmd-sessions-verified-example,  Prev: cmd-sessions-s02,  Up: cmd-sessions
+
+7.3 Code propre à cette commande
+================================
+
+0 : bilan sans incident ; 2 : aucune séance, exclusion, incident,
+exposition inconnue ou heure dupliquée.
+
+
+File: gar.info,  Node: cmd-sessions-verified-example,  Prev: cmd-sessions-s03,  Up: cmd-sessions
+
+7.4 Exemple fictif vérifié
+==========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe sessions local/man4-cli-demo/inventory/manifest.json --output local/man4-cli-demo/sessions
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 2.  Le rapport produit
+est local/man4-cli-demo/sessions/sessions.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 2 reste attendu ici.  Lire les raisons du rapport ; ne pas le
+transformer en qualification ou en zéro mesuré.
+
+
+File: gar.info,  Node: cmd-timing,  Next: cmd-wcs,  Prev: cmd-sessions,  Up: Top
+
+8 timing
+********
+
+* Menu:
+
+* cmd-timing-s01:: Syntaxe
+* cmd-timing-s02:: Arguments et options
+* cmd-timing-s03:: Code propre à cette commande
+* cmd-timing-verified-example:: Exemple fictif vérifié
+
+Diagnostiquer les temps déclarés dans un manifeste ; ne pas qualifier
+l’horloge.
+
+
+File: gar.info,  Node: cmd-timing-s01,  Next: cmd-timing-s02,  Up: cmd-timing
+
+8.1 Syntaxe
+===========
+
+     gar timing manifest --output OUTPUT [--gap-seconds GAP_SECONDS]
+
+   Diagnostiquer les temps déclarés dans un manifeste ; ne pas qualifier
+l’horloge.
+
+
+File: gar.info,  Node: cmd-timing-s02,  Next: cmd-timing-s03,  Prev: cmd-timing-s01,  Up: cmd-timing
+
+8.2 Arguments et options
+========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘manifest’                           Manifeste local d’inventaire.
+‘--output OUTPUT’                    Nouveau dossier local de rapports
+                                     privés.
+‘--gap-seconds GAP_SECONDS’          Nombre réel ; défaut : 1800
+                                     secondes.  Signaler les
+                                     interruptions strictement
+                                     supérieures.
+
+
+File: gar.info,  Node: cmd-timing-s03,  Next: cmd-timing-verified-example,  Prev: cmd-timing-s02,  Up: cmd-timing
+
+8.3 Code propre à cette commande
+================================
+
+2 : diagnostic écrit, horloge non qualifiée.  Ce code est prévu même
+lorsque la production du rapport aboutit.
+
+
+File: gar.info,  Node: cmd-timing-verified-example,  Prev: cmd-timing-s03,  Up: cmd-timing
+
+8.4 Exemple fictif vérifié
+==========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe timing local/man4-cli-demo/inventory/manifest.json --output local/man4-cli-demo/timing
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 2.  Le rapport produit
+est local/man4-cli-demo/timing/timing.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 2 reste attendu ici.  Lire les raisons du rapport ; ne pas le
+transformer en qualification ou en zéro mesuré.
+
+
+File: gar.info,  Node: cmd-wcs,  Next: cmd-workset,  Prev: cmd-timing,  Up: Top
+
+9 wcs
+*****
+
+* Menu:
+
+* cmd-wcs-s01:: Syntaxe
+* cmd-wcs-s02:: Arguments et options
+* cmd-wcs-s03:: Code propre à cette commande
+* cmd-wcs-verified-example:: Exemple fictif vérifié
+
+Examiner les informations WCS du manifeste.  WCS décrit une relation
+annoncée entre pixels et ciel ; sa présence ne prouve pas sa justesse.
+
+
+File: gar.info,  Node: cmd-wcs-s01,  Next: cmd-wcs-s02,  Up: cmd-wcs
+
+9.1 Syntaxe
+===========
+
+     gar wcs manifest --output OUTPUT [--max-condition MAX_CONDITION]
+
+   Examiner les informations WCS du manifeste.  WCS décrit une relation
+annoncée entre pixels et ciel ; sa présence ne prouve pas sa justesse.
+
+
+File: gar.info,  Node: cmd-wcs-s02,  Next: cmd-wcs-s03,  Prev: cmd-wcs-s01,  Up: cmd-wcs
+
+9.2 Arguments et options
+========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘manifest’                           Manifeste local d’inventaire.
+‘--output OUTPUT’                    Nouveau dossier local de rapports
+                                     privés.
+‘--max-condition MAX_CONDITION’      Nombre réel ; défaut : 1e8.  Seuil
+                                     de conditionnement numérique du
+                                     bloc CD, sans unité de précision
+                                     astrométrique.
+
+
+File: gar.info,  Node: cmd-wcs-s03,  Next: cmd-wcs-verified-example,  Prev: cmd-wcs-s02,  Up: cmd-wcs
+
+9.3 Code propre à cette commande
+================================
+
+2 : diagnostic écrit, aucune WCS scientifiquement validée.
+
+
+File: gar.info,  Node: cmd-wcs-verified-example,  Prev: cmd-wcs-s03,  Up: cmd-wcs
+
+9.4 Exemple fictif vérifié
+==========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe wcs local/man4-cli-demo/inventory/manifest.json --output local/man4-cli-demo/wcs
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 2.  Le rapport produit
+est local/man4-cli-demo/wcs/wcs.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 2 reste attendu ici.  Lire les raisons du rapport ; ne pas le
+transformer en qualification ou en zéro mesuré.
+
+
+File: gar.info,  Node: cmd-workset,  Next: cmd-astrometry,  Prev: cmd-wcs,  Up: Top
+
+10 workset
+**********
+
+* Menu:
+
+* cmd-workset-s01:: Syntaxe
+* cmd-workset-s02:: Arguments et options
+* cmd-workset-s03:: Code propre à cette commande
+* cmd-workset-verified-example:: Exemple fictif vérifié
+
+Copier seulement une sélection explicite et conserver les en-têtes
+complets.  Cette capacité n’accorde aucune nouvelle permission de lire
+un support.
+
+
+File: gar.info,  Node: cmd-workset-s01,  Next: cmd-workset-s02,  Up: cmd-workset
+
+10.1 Syntaxe
+============
+
+     gar workset selection --output OUTPUT
+
+   Copier seulement une sélection explicite et conserver les en-têtes
+complets.  Cette capacité n’accorde aucune nouvelle permission de lire
+un support.
+
+
+File: gar.info,  Node: cmd-workset-s02,  Next: cmd-workset-s03,  Prev: cmd-workset-s01,  Up: cmd-workset
+
+10.2 Arguments et options
+=========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘selection’                          JSON local contenant les chemins
+                                     sources absolus autorisés.
+‘--output OUTPUT’                    Nouveau dossier sous local/ de la
+                                     copie source du projet.
+
+
+File: gar.info,  Node: cmd-workset-s03,  Next: cmd-workset-verified-example,  Prev: cmd-workset-s02,  Up: cmd-workset
+
+10.3 Code propre à cette commande
+=================================
+
+0 : copies et descriptif préparés ; ce n’est pas une validation
+scientifique.
+
+
+File: gar.info,  Node: cmd-workset-verified-example,  Prev: cmd-workset-s03,  Up: cmd-workset
+
+10.4 Exemple fictif vérifié
+===========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe workset local/man4-cli-demo/selection/selection.json --output local/man4-cli-demo/workset
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/workset/workset.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: cmd-astrometry,  Next: cmd-register,  Prev: cmd-workset,  Up: Top
+
+11 astrometry
+*************
+
+* Menu:
+
+* cmd-astrometry-s01:: Syntaxe
+* cmd-astrometry-s02:: Arguments et options
+* cmd-astrometry-s03:: Code propre à cette commande
+* cmd-astrometry-verified-example:: Exemple fictif vérifié
+
+Comparer hors ligne une copie WCS à un catalogue local fourni
+séparément.
+
+
+File: gar.info,  Node: cmd-astrometry-s01,  Next: cmd-astrometry-s02,  Up: cmd-astrometry
+
+11.1 Syntaxe
+============
+
+     gar astrometry workset --file-index FILE_INDEX --catalog CATALOG --output OUTPUT
+
+   Comparer hors ligne une copie WCS à un catalogue local fourni
+séparément.
+
+
+File: gar.info,  Node: cmd-astrometry-s02,  Next: cmd-astrometry-s03,  Prev: cmd-astrometry-s01,  Up: cmd-astrometry
+
+11.2 Arguments et options
+=========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘workset’                            Manifeste de copies locales
+                                     vérifiées.
+‘--file-index FILE_INDEX’            Entier obligatoire ; premier
+                                     fichier : 1.
+‘--catalog CATALOG’                  Catalogue local obligatoire ;
+                                     respecter sa provenance et ses
+                                     droits.
+‘--output OUTPUT’                    Nouveau dossier privé sous local/
+                                     de la copie source.
+
+
+File: gar.info,  Node: cmd-astrometry-s03,  Next: cmd-astrometry-verified-example,  Prev: cmd-astrometry-s02,  Up: cmd-astrometry
+
+11.3 Code propre à cette commande
+=================================
+
+0 : empirical_criteria_passed vrai ; 2 : critères empiriques non
+satisfaits.
+
+
+File: gar.info,  Node: cmd-astrometry-verified-example,  Prev: cmd-astrometry-s03,  Up: cmd-astrometry
+
+11.4 Exemple fictif vérifié
+===========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe astrometry local/man4-cli-demo/gaia/workset.json --file-index 4 --catalog local/man4-cli-demo/gaia/catalog.csv --output local/man4-cli-demo/astrometry
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/astrometry/astrometry.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: cmd-register,  Next: cmd-gaia-frames,  Prev: cmd-astrometry,  Up: Top
+
+12 register
+***********
+
+* Menu:
+
+* cmd-register-s01:: Syntaxe
+* cmd-register-s02:: Arguments et options
+* cmd-register-s03:: Code propre à cette commande
+* cmd-register-verified-example:: Exemple fictif vérifié
+
+Recaler des copies avec des étoiles de contrôle réservées.  Le recalage
+place les étoiles dans un même repère.
+
+
+File: gar.info,  Node: cmd-register-s01,  Next: cmd-register-s02,  Up: cmd-register
+
+12.1 Syntaxe
+============
+
+     gar register workset --reference-index REFERENCE_INDEX --frame-indices FRAME_INDICES [FRAME_INDICES ...] --output OUTPUT
+
+   Recaler des copies avec des étoiles de contrôle réservées.  Le
+recalage place les étoiles dans un même repère.
+
+
+File: gar.info,  Node: cmd-register-s02,  Next: cmd-register-s03,  Prev: cmd-register-s01,  Up: cmd-register
+
+12.2 Arguments et options
+=========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘workset’                            Manifeste de copies locales
+                                     vérifiées.
+‘--reference-index                   Entier obligatoire ; indices à
+REFERENCE_INDEX’                     partir de 1.
+‘--frame-indices FRAME_INDICES       Un ou plusieurs entiers distincts,
+[FRAME_INDICES ...]’                 à partir de 1, dans la liste du
+                                     workset ; respecter les refus du
+                                     contrat.
+‘--output OUTPUT’                    Nouveau dossier privé sous local/
+                                     de la copie source.
+
+
+File: gar.info,  Node: cmd-register-s03,  Next: cmd-register-verified-example,  Prev: cmd-register-s02,  Up: cmd-register
+
+12.3 Code propre à cette commande
+=================================
+
+0 : all_criteria_passed vrai ; 2 : au moins un contrôle non satisfait.
+
+
+File: gar.info,  Node: cmd-register-verified-example,  Prev: cmd-register-s03,  Up: cmd-register
+
+12.4 Exemple fictif vérifié
+===========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe register local/man4-cli-demo/gaia/workset.json --reference-index 4 --frame-indices 1 2 3 --output local/man4-cli-demo/registration
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/registration/registration.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: cmd-gaia-frames,  Next: cmd-time-evidence,  Prev: cmd-register,  Up: Top
+
+13 gaia-frames
+**************
+
+* Menu:
+
+* cmd-gaia-frames-s01:: Syntaxe
+* cmd-gaia-frames-s02:: Arguments et options
+* cmd-gaia-frames-s03:: Code propre à cette commande
+* cmd-gaia-frames-verified-example:: Exemple fictif vérifié
+
+Comparer hors ligne à Gaia les étoiles réservées des poses recalées,
+avec un catalogue local.
+
+
+File: gar.info,  Node: cmd-gaia-frames-s01,  Next: cmd-gaia-frames-s02,  Up: cmd-gaia-frames
+
+13.1 Syntaxe
+============
+
+     gar gaia-frames workset --registration REGISTRATION --catalog CATALOG --output OUTPUT
+
+   Comparer hors ligne à Gaia les étoiles réservées des poses recalées,
+avec un catalogue local.
+
+
+File: gar.info,  Node: cmd-gaia-frames-s02,  Next: cmd-gaia-frames-s03,  Prev: cmd-gaia-frames-s01,  Up: cmd-gaia-frames
+
+13.2 Arguments et options
+=========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘workset’                            Manifeste de copies locales
+                                     vérifiées.
+‘--registration REGISTRATION’        Rapport local de recalage
+                                     obligatoire.
+‘--catalog CATALOG’                  Catalogue local obligatoire ;
+                                     aucune récupération réseau.
+‘--output OUTPUT’                    Nouveau dossier privé sous local/
+                                     de la copie source.
+
+
+File: gar.info,  Node: cmd-gaia-frames-s03,  Next: cmd-gaia-frames-verified-example,  Prev: cmd-gaia-frames-s02,  Up: cmd-gaia-frames
+
+13.3 Code propre à cette commande
+=================================
+
+0 : all_criteria_passed vrai ; 2 : au moins un contrôle non satisfait.
+
+
+File: gar.info,  Node: cmd-gaia-frames-verified-example,  Prev: cmd-gaia-frames-s03,  Up: cmd-gaia-frames
+
+13.4 Exemple fictif vérifié
+===========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe gaia-frames local/man4-cli-demo/gaia/workset.json --registration local/man4-cli-demo/registration/registration.json --catalog local/man4-cli-demo/gaia/catalog.csv --output local/man4-cli-demo/gaia-report
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/gaia-report/gaia-frames.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: cmd-time-evidence,  Next: cmd-moving-synthetic,  Prev: cmd-gaia-frames,  Up: Top
+
+14 time-evidence
+****************
+
+* Menu:
+
+* cmd-time-evidence-s01:: Syntaxe
+* cmd-time-evidence-s02:: Arguments et options
+* cmd-time-evidence-s03:: Code propre à cette commande
+* cmd-time-evidence-verified-example:: Exemple fictif vérifié
+
+Préparer un dossier de preuves temporelles depuis les en-têtes des
+copies.  Produire un dossier ne mesure pas l’horloge.
+
+
+File: gar.info,  Node: cmd-time-evidence-s01,  Next: cmd-time-evidence-s02,  Up: cmd-time-evidence
+
+14.1 Syntaxe
+============
+
+     gar time-evidence workset --output OUTPUT
+
+   Préparer un dossier de preuves temporelles depuis les en-têtes des
+copies.  Produire un dossier ne mesure pas l’horloge.
+
+
+File: gar.info,  Node: cmd-time-evidence-s02,  Next: cmd-time-evidence-s03,  Prev: cmd-time-evidence-s01,  Up: cmd-time-evidence
+
+14.2 Arguments et options
+=========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘workset’                            Manifeste de copies locales
+                                     vérifiées.
+‘--output OUTPUT’                    Nouveau dossier privé sous local/
+                                     de la copie source.
+
+
+File: gar.info,  Node: cmd-time-evidence-s03,  Next: cmd-time-evidence-verified-example,  Prev: cmd-time-evidence-s02,  Up: cmd-time-evidence
+
+14.3 Code propre à cette commande
+=================================
+
+2 : dossier produit, horloge non qualifiée et export temporel
+scientifique refusé.
+
+
+File: gar.info,  Node: cmd-time-evidence-verified-example,  Prev: cmd-time-evidence-s03,  Up: cmd-time-evidence
+
+14.4 Exemple fictif vérifié
+===========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe time-evidence local/man4-cli-demo/workset/workset.json --output local/man4-cli-demo/time-evidence
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 2.  Le rapport produit
+est local/man4-cli-demo/time-evidence/time-evidence.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 2 reste attendu ici.  Lire les raisons du rapport ; ne pas le
+transformer en qualification ou en zéro mesuré.
+
+
+File: gar.info,  Node: cmd-moving-synthetic,  Next: manual-exit-codes,  Prev: cmd-time-evidence,  Up: Top
+
+15 moving-synthetic
+*******************
+
+* Menu:
+
+* cmd-moving-synthetic-s01:: Syntaxe
+* cmd-moving-synthetic-s02:: Arguments et options
+* cmd-moving-synthetic-s03:: Code propre à cette commande
+* cmd-moving-synthetic-verified-example:: Exemple fictif vérifié
+
+Tester des trajectoires sur images et temps fictifs uniquement.  Ne
+jamais étiqueter des observations réelles comme fictives pour franchir
+un contrôle.
+
+
+File: gar.info,  Node: cmd-moving-synthetic-s01,  Next: cmd-moving-synthetic-s02,  Up: cmd-moving-synthetic
+
+15.1 Syntaxe
+============
+
+     gar moving-synthetic manifest --truth TRUTH --output OUTPUT
+
+   Tester des trajectoires sur images et temps fictifs uniquement.  Ne
+jamais étiqueter des observations réelles comme fictives pour franchir
+un contrôle.
+
+
+File: gar.info,  Node: cmd-moving-synthetic-s02,  Next: cmd-moving-synthetic-s03,  Prev: cmd-moving-synthetic-s01,  Up: cmd-moving-synthetic
+
+15.2 Arguments et options
+=========================
+
+Chaque commande accepte aussi ‘-h’ et ‘--help’.
+
+Argument                             Sens, défaut et condition
+--------------------------------------------------------------------------
+‘manifest’                           Manifeste d’un exercice fictif
+                                     compatible.
+‘--truth TRUTH’                      Réponses connues de cet exercice
+                                     fictif ; obligatoire.
+‘--output OUTPUT’                    Nouveau dossier privé sous local/
+                                     de la copie source.
+
+
+File: gar.info,  Node: cmd-moving-synthetic-s03,  Next: cmd-moving-synthetic-verified-example,  Prev: cmd-moving-synthetic-s02,  Up: cmd-moving-synthetic
+
+15.3 Code propre à cette commande
+=================================
+
+0 : exploratory_criteria_passed vrai ; 2 : critères exploratoires non
+satisfaits.
+
+
+File: gar.info,  Node: cmd-moving-synthetic-verified-example,  Prev: cmd-moving-synthetic-s03,  Up: cmd-moving-synthetic
+
+15.4 Exemple fictif vérifié
+===========================
+
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans
+le chapitre des exemples.  Choisir une racine encore inexistante.
+
+   *note Préparation et ordre des appels: manual-examples.
+
+   Exécuter cette commande sur l’atelier préparé.
+
+     .\.venv\Scripts\gar.exe moving-synthetic local/man4-cli-demo/moving/manifest.json --truth local/man4-cli-demo/moving/truth.json --output local/man4-cli-demo/moving-report
+     $LASTEXITCODE
+
+   Résultat observé dans l’essai fictif : code 0.  Le rapport produit
+est local/man4-cli-demo/moving-report/moving.json.
+
+   Les arguments ont traversé le parseur CLI et les vrais calculs.  Les
+données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni
+une validation scientifique.
+
+   Le code 0 décrit l’achèvement ou les critères de cette commande.  Il
+ne confirme ni identité, horloge ou contrôle positif naturel.
+
+
+File: gar.info,  Node: manual-exit-codes,  Next: manual-safeguards,  Prev: cmd-moving-synthetic,  Up: Top
+
+16 Lire les codes et conserver les refus
+****************************************
+
+* Menu:
+
+* manual-exit-codes-s01:: Lecture
+
+Lire le code propre à chaque commande, sans le confondre avec une
+validation scientifique.
+
+
+File: gar.info,  Node: manual-exit-codes-s01,  Up: manual-exit-codes
+
+16.1 Lecture
+============
+
+Une aide ou ‘--version’ rend 0.  Une erreur de syntaxe argparse rend 2,
+avant l’action demandée.  Les erreurs globales prises en charge rendent
+généralement 1 ; des produits partiels peuvent subsister.  Un échec non
+pris en charge peut aussi interrompre le programme : lire stderr.  Aucun
+code de retour ne confirme une découverte, une identité ou une horloge
+UTC. Lire les rapports, les refus et les raisons, pas seulement le code.
+
+   Petite vérification : le code 2 de timing signifie-t-il qu’aucun
+rapport n’existe ?  Non : le diagnostic peut être écrit alors que
+l’horloge reste non qualifiée.  Une valeur indisponible n’est pas un
+zéro mesuré ; lire les états et raisons.
+
+
+File: gar.info,  Node: manual-safeguards,  Next: manual-examples,  Prev: manual-exit-codes,  Up: Top
+
+17 Fichiers, protections et ressources
+**************************************
+
+* Menu:
+
+* manual-safeguards-s01:: Lecture
+
+Choisir les chemins autorisés et lire les budgets sans les confondre
+avec un pic mémoire garanti.
+
+
+File: gar.info,  Node: manual-safeguards-s01,  Up: manual-safeguards
+
+17.1 Lecture
+============
+
+Les entrées et sorties privées restent sous local/ selon le contrat de
+chaque commande.  archive-survey et archive-gallery utilisent local/ du
+dossier courant par défaut.  Une autre racine doit déjà être enregistrée
+dans local/private-workspaces.json ; une option ne donne aucune nouvelle
+permission.  workset, astrometry, register, gaia-frames, time-evidence
+et moving-synthetic utilisent local/ de la copie source contenant le
+module.  Les diagnostics sur manifeste et inventory ont leurs propres
+contrôles de chemins.  Choisir des sorties neuves ; seule ‘--resume’ de
+archive-survey permet sa reprise contrôlée.  Les chemins qui
+franchissent le périmètre, les liens et jonctions sont refusés selon le
+contrat.  Ne pas contourner un refus en déplaçant ou renommant une
+archive.
+
+   Les valeurs par défaut sont 1800 secondes pour ‘--gap-seconds’, 1e8
+pour ‘--max-condition’, 12 pour ‘--media-limit’ et 256 Mio pour
+‘--maximum-load-mib’.  Le conditionnement du bloc CD n’est pas une
+précision astrométrique ; le budget n’est pas un pic mémoire garanti.
+
+   Une empreinte SHA-256 identique indique un contenu inchangé, pas sa
+validité scientifique.  Une absence de candidat n’est pas une preuve
+d’absence d’objet.  Une valeur indisponible n’est pas un zéro mesuré.
+Des temps déclarés ne sont pas une horloge UTC qualifiée.  Un budget de
+chargement est une estimation, pas le pic mémoire mesuré ou garanti du
+processus.  Un Mio vaut 1 048 576 octets.  Un recalage accepté ou une
+correspondance approximative n’identifie pas un objet.  Aucun contrôle
+positif naturel n’est validé par ce manuel.  Les trois associations
+historiques restent plausibles ; S04-01 reste douteux et non identifié.
+Les nouveaux rapports, chemins et médias réels restent privés.  Seuls
+les fichiers déjà expressément autorisés ont leur licence publique ; les
+catalogues tiers gardent leurs droits.
+
+
+File: gar.info,  Node: manual-examples,  Next: manual-troubleshooting,  Prev: manual-safeguards,  Up: Top
+
+18 Exemples entièrement fictifs
+*******************************
+
+* Menu:
+
+* manual-examples-s01:: Lecture
+* manual-examples-s02:: Observation fictive S1 et distinction inspection/mesure
+* manual-examples-cli-workshops:: Préparer les douze exemples vérifiés
+
+Reproduire un exemple fictif et garder visibles récupérations, manqués,
+faux candidats et limites.
+
+
+File: gar.info,  Node: manual-examples-s01,  Next: manual-examples-s02,  Up: manual-examples
+
+18.1 Lecture
+============
+
+Conditions : environnement préparé depuis les sources, racine du projet
+comme dossier courant, destinations neuves sous local/.  L’exercice
+ci-dessous est celui du README ; aucune donnée réelle n’est nécessaire.
+
+     .\.venv\Scripts\python.exe examples/make_moving_demo.py local/demo-mobiles-input
+     .\.venv\Scripts\gar.exe moving-synthetic local/demo-mobiles-input/manifest.json --truth local/demo-mobiles-input/truth.json --output local/demo-mobiles-report
+     $LASTEXITCODE
+
+   La première commande fabrique des images fictives et un fichier de
+réponses séparé.  La seconde conserve les candidats avant leur
+comparaison aux réponses.  Lire moving.json, candidates.csv et
+report.md.  Les récupérations, manqués et faux candidats restent
+visibles ; aucun score particulier n’est promis par ce manuel.
+
+   Dans les blocs longs, le retour à la ligne est visuel : il ne crée
+pas une nouvelle commande ni un caractère à ajouter.  Copier la ligne
+logique complète.  Les commandes ne sont pas traduites entre FR et EN.
+
+
+File: gar.info,  Node: manual-examples-s02,  Next: manual-examples-cli-workshops,  Prev: manual-examples-s01,  Up: manual-examples
+
+18.2 Observation fictive S1 et distinction inspection/mesure
+============================================================
+
+S1 est un script séparé sous examples/, pas une commande gar.  Son guide
+fabrique 24 FITS fictifs de 512 × 512 pixels, avec cadence inventée de
+120 secondes et aucun mobile ajouté.  Il inspecte huit époques
+préchoisies, conserve les refus et propose une planche fixe avec un GIF
+facultatif.  L’étiquette Z:/fictional-archive est lexicale ; elle ne
+fait visiter aucun disque Z:.
+
+   Les états sont reference_identity, strict_model_accepted,
+strict_model_refused et unavailable.  La première pose définit le
+repère, sans contrôle indépendant mesuré contre elle-même.  Un recalage
+accepté ne mesure pas le centre ou le mouvement d’une condensation.
+motion_measured, automatic_search_run et natural_positive_validated
+restent false dans cette inspection.
+
+   Recette S1 complète, prérequis, contrôles et preuves datées
+(ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md).
+
+
+File: gar.info,  Node: manual-examples-cli-workshops,  Prev: manual-examples-s02,  Up: manual-examples
+
+18.3 Préparer les douze exemples vérifiés
+=========================================
+
+Les cinq générateurs existants ci-dessous préparent les entrées des
+douze commandes.  Ils ne créent aucune observation astronomique.
+
+   Ouvrir PowerShell à la racine du projet, dans l’environnement
+préparé.  Garder la même fenêtre pour cette séquence.
+
+   Le préfixe local/man4-cli-demo représente un nouveau dossier.  S’il
+existe, conserver son contenu et choisir un autre préfixe partout dans
+les appels.
+
+  1. Fabriquer l’atelier 1 avec le générateur suivant.
+
+          .\.venv\Scripts\python.exe examples/make_demo.py local/man4-cli-demo/basic
+          $LASTEXITCODE
+
+     Résultat observé : code 0 ; l’atelier fictif est créé.
+
+  2. Fabriquer l’atelier 2 avec le générateur suivant.
+
+          .\.venv\Scripts\python.exe examples/make_workset_demo.py local/man4-cli-demo/selection
+          $LASTEXITCODE
+
+     Résultat observé : code 0 ; l’atelier fictif est créé.
+
+  3. Fabriquer l’atelier 3 avec le générateur suivant.
+
+          .\.venv\Scripts\python.exe examples/make_gaia_frames_demo.py local/man4-cli-demo/gaia
+          $LASTEXITCODE
+
+     Résultat observé : code 0 ; l’atelier fictif est créé.
+
+  4. Fabriquer l’atelier 4 avec le générateur suivant.
+
+          .\.venv\Scripts\python.exe examples/make_moving_demo.py local/man4-cli-demo/moving
+          $LASTEXITCODE
+
+     Résultat observé : code 0 ; l’atelier fictif est créé.
+
+  5. Fabriquer l’atelier 5 avec le générateur suivant.
+
+          .\.venv\Scripts\python.exe examples/make_archive_demo.py local/man4-cli-demo/archive
+          $LASTEXITCODE
+
+     Résultat observé : code 0 ; l’atelier fictif est créé.
+
+   Exécuter ensuite les références de commandes dans cet ordre.  Les
+rapports d’une étape servent parfois à la suivante.
+
+  1. *note inventory: cmd-inventory. — code observé 0.
+
+  2. *note sessions: cmd-sessions. — code observé 2.
+
+  3. *note timing: cmd-timing. — code observé 2.
+
+  4. *note wcs: cmd-wcs. — code observé 2.
+
+  5. *note workset: cmd-workset. — code observé 0.
+
+  6. *note astrometry: cmd-astrometry. — code observé 0.
+
+  7. *note register: cmd-register. — code observé 0.
+
+  8. *note gaia-frames: cmd-gaia-frames. — code observé 0.
+
+  9. *note time-evidence: cmd-time-evidence. — code observé 2.
+
+  10. *note moving-synthetic: cmd-moving-synthetic. — code observé 0.
+
+  11. *note archive-survey: cmd-archive-survey. — code observé 0.
+
+  12. *note archive-gallery: cmd-archive-gallery. — code observé 0.
+
+   La vérification a utilisé un dossier dédié neuf.  Seul le préfixe des
+chemins est adapté ici ; recettes, arguments et codes observés sont
+conservés.
+
+   Ces résultats sont fictifs.  Aucun score, compte de candidats ou taux
+de réussite n’est promis pour une nouvelle observation.
+
+
+File: gar.info,  Node: manual-troubleshooting,  Next: manual-windows,  Prev: manual-examples,  Up: Top
+
+19 Résoudre un problème selon son symptôme
+******************************************
+
+* Menu:
+
+* manual-troubleshooting-s01:: La sortie existe déjà
+* manual-troubleshooting-s02:: Code 2 mais un rapport est présent
+* manual-troubleshooting-s03:: Chemin refusé ou copie modifiée
+* manual-troubleshooting-s04:: Budget dépassé ou média différé
+* manual-troubleshooting-s05:: Module ou commande introuvable
+
+Partir du symptôme, conserver les preuves et vérifier la cause avant un
+nouvel essai.
+
+
+File: gar.info,  Node: manual-troubleshooting-s01,  Next: manual-troubleshooting-s02,  Up: manual-troubleshooting
+
+19.1 La sortie existe déjà
+==========================
+
+Conserver l’essai précédent.  Choisir une nouvelle destination ; ne pas
+utiliser ‘--resume’ hors de archive-survey.
+
+
+File: gar.info,  Node: manual-troubleshooting-s02,  Next: manual-troubleshooting-s03,  Prev: manual-troubleshooting-s01,  Up: manual-troubleshooting
+
+19.2 Code 2 mais un rapport est présent
+=======================================
+
+Lire le sens de ce code pour la commande, puis les états et raisons du
+rapport.  Ne pas annoncer un succès scientifique.
+
+
+File: gar.info,  Node: manual-troubleshooting-s03,  Next: manual-troubleshooting-s04,  Prev: manual-troubleshooting-s02,  Up: manual-troubleshooting
+
+19.3 Chemin refusé ou copie modifiée
+====================================
+
+Vérifier racine, provenance et empreintes.  Garder le refus ; ne pas
+modifier un en-tête ou une empreinte pour faire passer le contrôle.
+
+
+File: gar.info,  Node: manual-troubleshooting-s04,  Next: manual-troubleshooting-s05,  Prev: manual-troubleshooting-s03,  Up: manual-troubleshooting
+
+19.4 Budget dépassé ou média différé
+====================================
+
+Lire l’estimation et la raison.  Revoir les ressources dans un plan
+distinct ; ne pas relever un budget pour cacher un refus.
+
+
+File: gar.info,  Node: manual-troubleshooting-s05,  Prev: manual-troubleshooting-s04,  Up: manual-troubleshooting
+
+19.5 Module ou commande introuvable
+===================================
+
+Vérifier l’environnement préparé et l’installation depuis les sources.
+Le manuel ne remplace pas la procédure d’installation.
+
+
+File: gar.info,  Node: manual-windows,  Next: manual-publishing,  Prev: manual-troubleshooting,  Up: Top
+
+20 Lire les pages man sous Windows ou Unix
+******************************************
+
+* Menu:
+
+* manual-windows-s01:: Lecture
+
+Choisir un lecteur compatible sans confondre la page man avec l’aide
+PowerShell.
+
+
+File: gar.info,  Node: manual-windows-s01,  Up: manual-windows
+
+20.1 Lecture
+============
+
+Ces sources roff sont des pages de section 1.  Elles ne créent aucune
+commande gar supplémentaire.  Sous PowerShell, man peut être un alias de
+help : ce n’est pas un lecteur Unix.  Lire le guide Markdown sans outil
+supplémentaire.  Dans un environnement équipé d’un vrai lecteur, ouvrir
+le fichier avec man -l.  Aucune installation automatique de man, groff,
+mandoc ou de ces pages n’est fournie.  Les exemples PowerShell supposent
+l’environnement préparé à la racine du projet ; les chemins et commandes
+d’activation diffèrent sur Unix.
+
+   Les deux commandes suivantes exigent un vrai lecteur man dans
+l’environnement choisi.  Les exécuter depuis la racine du dépôt ; ce ne
+sont pas des commandes applicatives.
+
+     man -l local/manuals-man4-01/fr/man/man1/gar.1
+     man -l local/manuals-man4-01/en/man/man1/gar.1
+
+
+File: gar.info,  Node: manual-publishing,  Next: manual-evidence,  Prev: manual-windows,  Up: Top
+
+21 Publier le manuel DITA en quatre formats
+*******************************************
+
+* Menu:
+
+* manual-publishing-s01:: Comprendre la source commune
+* manual-publishing-s02:: Préparer les outils facultatifs
+* manual-publishing-s03:: Préparer une copie neuve reproductible
+* manual-publishing-s04:: Construire et repérer les produits
+* manual-publishing-s05:: Distinguer les preuves et les limites
+
+Une seule source éditoriale, avec des dérivés contrôlés.
+
+
+File: gar.info,  Node: manual-publishing-s01,  Next: manual-publishing-s02,  Up: manual-publishing
+
+21.1 Comprendre la source commune
+=================================
+
+Les deux maps et leurs sujets sont les seules sources éditoriales du
+manuel CLI. Les PDF, HTML, pages man, sources .texi et fichiers Info
+sont générés.
+
+   DITA-OT 4.4.2 produit PDF2 avec Apache FOP et HTML5.  Le même graphe
+alimente roff et Texinfo ; makeinfo/texi2any compile le fichier Info.
+
+   Texinfo est le format source de GNU Info ; ce n’est pas LaTeX. Ne pas
+modifier les sorties à la main.
+
+   Les quatre sujets S1 restent une annexe dérivée du guide Markdown au
+commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80.  Les autres documents
+restent distincts.
+
+
+File: gar.info,  Node: manual-publishing-s02,  Next: manual-publishing-s03,  Prev: manual-publishing-s01,  Up: manual-publishing
+
+21.2 Préparer les outils facultatifs
+====================================
+
+Lire les produits ne demande pas les outils de construction.  Préparer
+ceux-ci seulement pour reconstruire le manuel, avec un accompagnement si
+nécessaire.
+
+   Environnement de cette livraison : Windows 11, Python 3.12 ou plus
+récent, Java moderne portable, DITA-OT 4.4.2 et Apache FOP inclus.
+
+   DITA-OT demande Java 17 ou plus récent.  Utiliser un JRE Temurin 21
+portable.  Préparer les polices Noto Sans et Noto Sans Mono dans la
+configuration FOP locale.
+
+   GNU makeinfo/texi2any 7.1, GNU Info 7.1 et groff 1.23.0 sont
+disponibles sous WSL Ubuntu 24.04.1 dans l’environnement vérifié.
+
+   Cela ne prouve pas une lecture Info native sous Windows.  La présence
+d’un outil ne prouve pas la lecture du manuel livré.
+
+   DITA-OT 4.4.2 — téléchargement officiel externe facultatif
+(https://github.com/dita-ot/dita-ot/releases/tag/4.4.2).  Empreinte
+SHA-256 du ZIP officiel :
+‘9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3’.
+
+   Temurin 21 — préparation externe facultative
+(https://adoptium.net/temurin/releases/?version=21).  Choisir une
+archive portable et vérifier son empreinte officielle avant extraction.
+Aucun installateur système ou outil LaTeX n’est demandé par cette
+chaîne.
+
+   Les outils, caches et licences tierces restent locaux.  Ne pas
+exécuter le script du kit de 14 liens ; il n’est pas cette chaîne.
+
+
+File: gar.info,  Node: manual-publishing-s03,  Next: manual-publishing-s04,  Prev: manual-publishing-s02,  Up: manual-publishing
+
+21.3 Préparer une copie neuve reproductible
+===========================================
+
+Ces étapes visent une copie neuve sans local/doc-tools.  À la racine du
+projet, garder la même fenêtre PowerShell.
+
+   Les dix ressources et leurs destinations sont fixées dans
+requirements/manual-tools.lock.json.  Ne pas modifier leurs empreintes
+pour contourner un refus.
+
+   WSL Ubuntu et les outils GNU sont des prérequis existants ou à
+installer manuellement.  Cette recette ne les installe pas.
+
+   Seule cette préparation télécharge explicitement des outils
+documentaires publics.  La construction suivante reste hors réseau ;
+aucune donnée astronomique n’est transmise.
+
+  1. Si .venv est absent, créer l’environnement avec Python 3.12 ou plus
+     récent.
+
+          if (-not (Test-Path -LiteralPath '.venv/Scripts/python.exe')) {
+              python -m venv .venv
+              if ($LASTEXITCODE -ne 0) { throw 'Python environment creation failed.' }
+          }
+
+     Résultat attendu : .venv/Scripts/python.exe existe ; conserver
+     toute erreur avant de continuer.
+
+  2. Installer la dépendance documentaire dans cet environnement.
+
+          .\.venv\Scripts\python.exe -m pip install -r requirements/docs-tested.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Documentation dependency installation failed.' }
+
+     Résultat attendu : lxml est installé dans .venv ; aucune dépendance
+     scientifique supplémentaire n’est nécessaire pour cette
+     publication.
+
+  3. Télécharger les dix ressources du verrou vers un cache neuf.
+
+          $ErrorActionPreference = 'Stop'
+          $manualLock = Get-Content -LiteralPath 'requirements/manual-tools.lock.json' -Raw | ConvertFrom-Json
+          if (@($manualLock.resources).Count -ne 10) {
+              throw 'Unexpected manual resource list; preserve the lock file.'
+          }
+          $manualCache = 'local/doc-tools'
+          if (Test-Path -LiteralPath $manualCache) {
+              throw 'Documentation cache already exists; preserve its files and evidence.'
+          }
+          $manualDownloads = Join-Path $manualCache 'tool-downloads'
+          New-Item -ItemType Directory -Path $manualDownloads -Force | Out-Null
+          foreach ($resource in $manualLock.resources) {
+              $downloadedFile = Join-Path $manualDownloads $resource.filename
+              Invoke-WebRequest -Uri $resource.url -OutFile $downloadedFile -ErrorAction Stop
+          }
+
+     Résultat attendu : trois ZIP, six polices TTF et leur licence sont
+     téléchargés ; aucune archive n’est encore extraite.
+
+  4. Vérifier toutes les empreintes avant toute extraction.
+
+          foreach ($resource in $manualLock.resources) {
+              $downloadedFile = Join-Path $manualDownloads $resource.filename
+              $resourceSha = (Get-FileHash -LiteralPath $downloadedFile -Algorithm SHA256).Hash.ToLowerInvariant()
+              if ($resourceSha -ne $resource.sha256) {
+                  throw ('SHA-256 mismatch; stop before extraction: ' + $resource.filename)
+              }
+          }
+          'All 10 resource hashes match the lock.'
+
+     Résultat attendu : le message confirme dix empreintes conformes.
+     Sinon, arrêter et conserver fichiers et erreurs.
+
+  5. Si les empreintes concordent, extraire les archives et placer les
+     polices.
+
+          foreach ($resource in $manualLock.resources) {
+              $downloadedFile = Join-Path $manualDownloads $resource.filename
+              $resourceSha = (Get-FileHash -LiteralPath $downloadedFile -Algorithm SHA256).Hash.ToLowerInvariant()
+              if ($resourceSha -ne $resource.sha256) {
+                  throw ('Resource changed; stop before extraction: ' + $resource.filename)
+              }
+              if ($resource.PSObject.Properties.Name -contains 'extract_to') {
+                  Expand-Archive -LiteralPath $downloadedFile -DestinationPath $resource.extract_to -ErrorAction Stop
+              } else {
+                  New-Item -ItemType Directory -Path $resource.destination -Force | Out-Null
+                  $installedResource = Join-Path $resource.destination $resource.filename
+                  if (Test-Path -LiteralPath $installedResource) {
+                      throw ('Destination already exists; preserve it: ' + $installedResource)
+                  }
+                  Copy-Item -LiteralPath $downloadedFile -Destination $installedResource -ErrorAction Stop
+              }
+          }
+          Test-Path -LiteralPath 'local/doc-tools/dita-ot-4.4.2/bin/dita.bat'
+          Test-Path -LiteralPath 'local/doc-tools/dita-1.3/tech-content-grammars/catalog.xml'
+          Test-Path -LiteralPath 'local/doc-tools/fonts/NotoSans-Regular.ttf'
+
+     Résultat attendu : les trois tests affichent True.  DITA-OT, JRE,
+     grammaires et polices occupent les destinations du verrou.
+
+  6. Avec WSL Ubuntu déjà préparé, lire les versions des outils GNU.
+
+          wsl.exe -d Ubuntu --exec /usr/bin/makeinfo --version
+          wsl.exe -d Ubuntu --exec /usr/bin/info --version
+          wsl.exe -d Ubuntu --exec /usr/bin/groff --version
+
+     Résultat attendu dans l’environnement vérifié : makeinfo/Info 7.1
+     et groff 1.23.0.  Une erreur nécessite de revoir ce prérequis.
+
+  7. Générer la configuration locale avec le configurateur du projet.
+
+          .\.venv\Scripts\python.exe scripts/configure_manual_tools.py
+          $LASTEXITCODE
+
+     Résultat attendu : code 0 et local/doc-tools/manual-tools.json
+     produit.  dita-java.args et fop-fonts.xml sont aussi générés
+     localement.
+
+   Le configurateur vérifie les ressources déjà présentes.  Il ne
+télécharge ni n’installe rien et ne fait aucune analyse astronomique.
+Son fichier d’arguments transmet les bibliothèques à Java ; sa
+configuration FOP désigne les polices locales.  tools.example.json
+illustre le format avec des chemins fictifs : ne pas le copier comme
+configuration prête.
+
+   Si le cache ou la configuration existe déjà, conserver leurs fichiers
+et preuves.  Ne pas effacer une erreur pour forcer la construction.
+
+
+File: gar.info,  Node: manual-publishing-s04,  Next: manual-publishing-s05,  Prev: manual-publishing-s03,  Up: manual-publishing
+
+21.4 Construire et repérer les produits
+=======================================
+
+Avec les outils et la configuration prêts, choisir une sortie encore
+inexistante sous local/.
+
+     powershell -File .\scripts\build-cli-manual.ps1 -Output .\local\manuals-man4-01
+
+   Cette commande traite les deux langues.  Par défaut, elle utilise
+.venv/Scripts/python.exe et local/doc-tools/manual-tools.json.
+
+   Les options -Python et -ToolsConfig du wrapper choisissent des outils
+déjà préparés.  Elles ne sont pas des options gar.
+
+   La validation XSD officielle et les contrôles de liens précèdent les
+rendus.  Les étapes indépendantes restent contrôlées si un format
+échoue.
+
+   Une sortie incomplète conserve erreurs et journaux, avec un code
+final non nul.  Ne pas publier seulement les produits réussis comme un
+manuel complet.
+
+Produit                  Chemin sous la           Vérification utile
+                         destination
+---------------------------------------------------------------------------
+PDF                      ‘fr/pdf/manual.pdf’      Ouvrir les pages,
+                                                  sommaire, signets,
+                                                  accents et renvois
+HTML5                    ‘fr/html/index.html’     Ouvrir hors ligne et
+                                                  suivre les liens
+                                                  locaux
+man                      ‘fr/man/man1/’           Afficher gar.1 et les
+                                                  douze gar-*.1
+Info                     ‘fr/info/gar.info’       Ouvrir Top, un menu,
+                                                  un nœud et un renvoi
+   Les mêmes chemins commencent par en/ pour l’anglais.  Les sources
+.texi sont générées, jamais éditoriales.
+
+
+File: gar.info,  Node: manual-publishing-s05,  Prev: manual-publishing-s04,  Up: manual-publishing
+
+21.5 Distinguer les preuves et les limites
+==========================================
+
+Conserver les empreintes des sources, styles, images, outils et sorties.
+Comparer les libellés et commandes dans chaque langue et chaque format.
+
+   HTML5 utilise des ressources locales, sans CDN. Les liens externes
+sont facultatifs pour lire le manuel hors ligne.
+
+   En terminal, légende, texte de remplacement et description restituent
+les figures.  Ne pas réserver une instruction ou un résultat à l’image.
+
+   Vérifier clavier, focus, contraste et écran étroit selon le support.
+Un essai débutant reste ouvert tant qu’il n’a pas eu lieu.
+
+   DITA ou PDF2 ne démontrent pas automatiquement WCAG AA, le critère
+3.1.5 AAA ou PDF/UA. L’objectif accompagné dès 10 ans reste distinct.
+
+   Les anciens essais TeX du manuel restent historiques.  L’article
+scientifique LaTeX et sa chaîne propre restent distincts et intacts.
+
+   Aucun format documentaire ne confirme une identité, un mouvement, une
+horloge ou une validité scientifique.
+
+
+File: gar.info,  Node: manual-evidence,  Next: manual-bibliography,  Prev: manual-publishing,  Up: Top
+
+22 Preuves, licences et contribution
+************************************
+
+* Menu:
+
+* manual-evidence-s01:: Lecture
+
+Garder les preuves, droits et limites séparés.
+
+
+File: gar.info,  Node: manual-evidence-s01,  Up: manual-evidence
+
+22.1 Lecture
+============
+
+L’aide des douze commandes a été consultée sans analyser d’observation.
+Les anciennes pages man rédigées à la main ont été rendues par GNU groff
+1.23.0 sans diagnostic.  Cette preuve historique ne valide pas les
+treize nouvelles pages générées par langue.  Les sources DITA de la
+livraison sont validées avec les XSD officiels 1.3 et leur catalogue
+local avant projection.  L’ancien essai DTD a rencontré la limite
+d’amplification des entités du validateur ; ce n’était pas une
+validation DTD réussie.  Les preuves du premier prototype et des PDF TeX
+directs restent historiques, sans être présentées comme la preuve finale
+de cette chaîne.  Les preuves de l’exercice fictif restent datées dans
+leur guide.
+
+   Copyright (C) 2026 Steve Prud’Homme.  Contenu original :
+GPL-3.0-or-later ; voir COPYING et LICENSE-NOTICE.md.  Les références
+tierces conservent leurs droits.
+
+   Ne pas joindre de données ou chemins privés à une contribution.  Les
+exceptions CC0 concernent seulement leurs manifestes autorisés ; les
+autres archives restent privées.  Les catalogues et documents tiers
+conservent leurs droits.  Aucune requête astronomique ou lecture de
+support n’est autorisée par un exemple documentaire.
+
+   Règles de rédaction (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/REDACTION-ACCESSIBLE.md)
+Suivi de migration (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/BILINGUISME.md)
+Politique des données (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/DONNEES.md)
+Licences tierces (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/LICENCES-TIERCES.md)
+
+   Contrat de fouille des archives (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/CONTRAT-FOUILLE-ARCHIVES.md).
+
+
+File: gar.info,  Node: manual-bibliography,  Next: inspection-vs-measurement,  Prev: manual-evidence,  Up: Top
+
+23 Références
+*************
+
+* Menu:
+
+* manual-bibliography-s01:: Lecture
+
+Retrouver les références officielles et leur date de consultation.
+
+
+File: gar.info,  Node: manual-bibliography-s01,  Up: manual-bibliography
+
+23.1 Lecture
+============
+
+Anderson, R. D. et Eberlein, K. J. (dir.).  (2015, 17 décembre).
+_Darwin Information Typing Architecture (DITA) Version 1.3 Part 2:
+Technical Content Edition_.  OASIS.
+https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/dita-v1.3-os-part2-tech-content.html
+(https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/dita-v1.3-os-part2-tech-content.html)
+
+   DITA Open Toolkit project.  (2026, 14 novembre).  _DITA-OT 4.4.2_.
+Version officielle, ressource externe facultative
+(https://github.com/dita-ot/dita-ot/releases/tag/4.4.2).
+
+   GNU Project.  (s.  d.-a).  _groff_man(7) - GNU roff man macro
+package_.  Récupéré le 3 décembre 2026.
+https://man7.org/linux/man-pages/man7/man.7.html
+(https://man7.org/linux/man-pages/man7/man.7.html)
+
+   GNU Project.  (s.  d.-b).  _Texinfo: The GNU Documentation Format_.
+Récupéré le 3 décembre 2026.  Manuel officiel, ressource externe
+facultative
+(https://www.gnu.org/software/texinfo/manual/texinfo/texinfo.pdf).
+
+   Linux man-pages project.  (s.  d.).  _man-pages(7) - conventions for
+writing Linux man pages_.  Récupéré le 3 décembre 2026.
+https://man7.org/linux/man-pages/man7/man-pages.7.html
+(https://man7.org/linux/man-pages/man7/man-pages.7.html)
+
+   Références consultées le 3 décembre 2026.  Leurs notices et droits
+restent distincts de la licence du présent manuel.  Aucune lecture
+intégrale ou conformité globale à toutes les normes rédactionnelles
+n’est revendiquée.
+
+
+File: gar.info,  Node: inspection-vs-measurement,  Next: inspect-synthetic-session,  Prev: manual-bibliography,  Up: Top
+
+24 Distinguer inspection et mesure
+**********************************
+
+Une inspection rend visibles des contrôles ; elle ne mesure pas encore
+le mouvement d’une condensation.
+
+   Une pose est une image individuelle.  Un inventaire est la liste
+fournie des fichiers ; un workset contient leurs copies locales
+vérifiées.
+
+   Une séance complète est ici complète relativement à cet inventaire.
+Cela ne prouve pas que toutes les observations physiques de l’archive
+sont inventoriées.
+
+   L’inspection vérifie toutes les copies de la séance choisie, puis
+décode huit époques fixées avant les pixels.  Vérifier une copie ne
+signifie pas analyser tous ses pixels.
+
+   Le recalage place les étoiles dans un même repère.  La première pose
+est une référence identité : la comparer à elle-même ne mesure pas un
+contrôle indépendant.
+
+   Un contrôle accepté ne mesure ni centre, déplacement ou vitesse d’une
+condensation.  La région de la condensation n’est pas encore exclue du
+recalage.
+
+   Une tache visible et un nom de cible ne confirment pas une comète.
+Le contrôle positif naturel et la récupération automatique restent
+distincts et non validés par ces vues.
+
+   Les temps restent déclarés : ces images ne qualifient ni UTC,
+géométrie absolue ou photométrie.  Les rapports et médias réels restent
+privés.
+
+   Ce sujet est un prototype dérivé.  Le texte Markdown indiqué
+ci-dessous reste canonique ; aucune migration complète ou qualification
+scientifique n’est annoncée.
+
+Liens associés
+--------------
+
+Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#1-comprendre-les-mots)
+
+   Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#8-ce-que-cette-%C3%A9tape-permet-de-conclure)
+
+   *note Observer un exercice fictif: inspect-synthetic-session.
+
+
+File: gar.info,  Node: inspect-synthetic-session,  Next: observation-states,  Prev: inspection-vs-measurement,  Up: Top
+
+25 Observer une séance entièrement fictive
+******************************************
+
+Fabriquer 24 poses inventées, puis inspecter huit époques sans ajouter
+ni rechercher de mobile.
+
+Prérequis
+---------
+
+Préparer Python et les dépendances selon le guide canonique.  Ouvrir
+PowerShell à la racine de la copie du projet, avec son environnement
+préparé.
+
+   Les deux destinations ci-dessous doivent être nouvelles, sous local/.
+Conserver les essais antérieurs.  Les liens, jonctions et chemins
+sortant du périmètre sont refusés.
+
+   Les gardes exigent une estimation de huit plans float64 par pose au
+plus égale à 256 Mio ; une réserve disque de 3 Gio et une provision de
+sortie de 512 Mio ; une mémoire disponible couvrant l’estimation et une
+réserve de 1 Gio.  Une ressource inconnue est refusée.  Ce ne sont pas
+des garanties de pic mémoire.
+
+Contexte
+--------
+
+Il s’agit du script examples/inspect_natural_session.py, pas d’une
+sous-commande gar.  Aucun pixel ou chemin d’observation privée n’est
+nécessaire.
+
+  1. Fabriquer l’exercice fictif avec la commande suivante.
+
+          .\.venv\Scripts\python.exe examples/inspect_natural_session.py --make-demo local/seance-fictive
+          $LASTEXITCODE
+
+     Résultat attendu
+     ----------------
+
+     La sortie contient inventory.json, workset.json et 24 FITS fictifs
+     de 512 × 512 pixels, espacés de 120 secondes inventées.  Aucun
+     mobile n’est ajouté.  Le code attendu est 0.
+
+  2. Inspecter les copies fictives avec la commande suivante.
+
+          .\.venv\Scripts\python.exe examples/inspect_natural_session.py --inventory local/seance-fictive/inventory.json --workset local/seance-fictive/workset.json --source-root-label Z:/fictional-archive --output local/seance-fictive-observation
+          $LASTEXITCODE
+
+     Z:/fictional-archive est une étiquette lexicale : le programme
+     compare ce texte sans visiter de disque Z:.  Cela n’autorise aucune
+     lecture de support.
+
+     Résultat attendu
+     ----------------
+
+     La sortie conserve observation.json et epochs.csv.  Si le rendu
+     aboutit, elle contient first.png, contact-sheet.png et
+     comparison.gif.
+
+  3. Ouvrir observation.json et lire les états et les raisons de chaque
+     époque.
+
+     Les indices commencent à zéro : 0, 3, 7, 10, 13, 16, 20, 23.  La
+     première époque est reference_identity ; les autres peuvent être
+     acceptées, refusées ou indisponibles selon les contrôles.
+
+     Résultat attendu
+     ----------------
+
+     Les refus restent dans le rapport.  Une valeur indisponible n’est
+     pas un zéro mesuré.
+
+  4. Ouvrir first.png, puis contact-sheet.png si ces médias sont
+     disponibles.
+
+     La planche fixe conserve les huit époques ; un alignement refusé
+     garde son emplacement explicatif.  Le GIF facultatif comporte huit
+     vues de 600 ms, à vitesse artificielle.
+
+     Résultat attendu
+     ----------------
+
+     Le texte et la planche permettent la lecture sans animation.  Une
+     époque refusée n’est pas supprimée.
+
+Résultat
+--------
+
+Dans l’exercice de développement documenté au commit source, les deux
+appels rendent 0 ; le rapport indique complete, inspection_complete vrai
+et synthetic_fixture.  Les 24 copies et huit époques sont conservées ;
+les empreintes sont inchangées.  Les sept modèles après la référence
+sont strict_model_accepted dans cet exercice.
+
+   Ce résultat historique ne promet pas la même acceptation pour une
+observation réelle.  motion_measured, automatic_search_run et
+natural_positive_validated restent false.  Le code seul ne remplace pas
+les états ; un refus strict conservé peut rester dans une inspection
+complète.
+
+Après les étapes
+----------------
+
+Si la sortie est partielle, conserver les fichiers et lire les raisons
+avant un nouvel essai.  Ne pas forcer les contrôles ni modifier les
+en-têtes.  Revenir au guide canonique pour les limites et les résultats
+détaillés.
+
+Liens associés
+--------------
+
+Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#2-pr%C3%A9parer-les-outils-et-les-sorties)
+
+   Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#3-fabriquer-lexercice-enti%C3%A8rement-fictif)
+
+   Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#4-observer-la-s%C3%A9ance-invent%C3%A9e)
+
+   Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#9-v%C3%A9rifier-le-parcours)
+
+   *note Lire les états: observation-states.
+
+   *note Conserver une sortie existante: existing-output.
+
+
+File: gar.info,  Node: observation-states,  Next: existing-output,  Prev: inspect-synthetic-session,  Up: Top
+
+26 Lire les états de l’inspection S1
+************************************
+
+* Menu:
+
+* observation-states-s1:: États et codes
+* observation-states-s2:: Fichiers et preuves
+
+Consulter le rapport et les raisons ; ne pas déduire une mesure ou une
+identité d’un code.
+
+
+File: gar.info,  Node: observation-states-s1,  Next: observation-states-s2,  Up: observation-states
+
+26.1 États et codes
+===================
+
+Les codes ci-dessous concernent le script S1 ; ils ne remplacent pas
+ceux des douze commandes gar.
+
+Valeur                               Sens
+--------------------------------------------------------------------------
+‘reference_identity’                 Première pose comme repère ; aucun
+                                     contrôle indépendant mesuré contre
+                                     elle-même.
+‘strict_model_accepted’              Les six critères stricts du modèle
+                                     sont satisfaits ; cela ne mesure
+                                     pas une condensation.
+‘strict_model_refused’               Critères non satisfaits ; panneau
+                                     aligné indisponible, époque
+                                     conservée.
+‘unavailable’                        Une erreur ou un prérequis empêche
+                                     l’observation ; lire la raison.
+‘0’                                  Inspection complète selon la
+                                     recette ; un refus strict conservé
+                                     peut y figurer.
+‘2’                                  Inspection partielle ou refus
+                                     conservé ; une erreur argparse
+                                     peut aussi donner 2 avant
+                                     l’inspection.
+‘1’                                  Refus ou erreur globale ; des
+                                     produits partiels peuvent
+                                     subsister.
+‘motion_measured = false’            Aucun déplacement de condensation
+                                     mesuré.
+‘automatic_search_run = false’       Aucune recherche automatique de
+                                     mobile exécutée.
+‘natural_positive_validated =        Aucun contrôle positif naturel
+false’                               validé.
+
+
+File: gar.info,  Node: observation-states-s2,  Prev: observation-states-s1,  Up: observation-states
+
+26.2 Fichiers et preuves
+========================
+
+observation.json conserve couverture, provenance, contrôles et états.
+epochs.csv contient les huit époques.  source_profile conserve les
+sources réellement importées ; all_inputs_unchanged résume l’intégrité,
+à lire avec les détails par copie.  Les médias possibles sont first.png,
+contact-sheet.png et comparison.gif.
+
+   Complète signifie complète relativement à l’inventaire fourni.  Une
+inconnue n’est pas un zéro ; un refus n’est pas une absence d’objet.
+Les temps déclarés ne sont pas UTC qualifié.
+
+Liens associés
+--------------
+
+Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#7-garder-les-refus-et-les-inconnues)
+
+   Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#4-observer-la-s%C3%A9ance-invent%C3%A9e)
+
+   *note Limites de l’inspection: inspection-vs-measurement.
+
+
+File: gar.info,  Node: existing-output,  Prev: observation-states,  Up: Top
+
+27 La destination existe déjà
+*****************************
+
+Conserver les essais précédents et choisir une nouvelle sortie sans
+écraser de fichiers.
+
+Symptôme
+--------
+
+La fabrication ou l’inspection fictive refuse une destination déjà
+présente.  Des produits peuvent aussi rester après une erreur
+d’écriture.
+
+Cause
+-----
+
+Le script exige une nouvelle destination.  Il ne remplace pas un ancien
+essai et ne possède pas l’option de reprise archive-survey -resume.
+
+  1. Conserver le dossier existant et ses messages.
+
+     Résultat attendu
+     ----------------
+
+     Les preuves du précédent essai restent disponibles ; aucune
+     suppression n’est nécessaire.
+
+  2. Choisir un nom neuf sous local/ pour la sortie concernée.
+
+     Si la fabrication est refusée, adapter aussi ses chemins inventory
+     et workset dans l’appel d’inspection.  Si seule l’inspection est
+     relancée, garder les copies vérifiées et changer seulement sa
+     sortie.
+
+     Résultat attendu
+     ----------------
+
+     La nouvelle destination n’existe pas encore et reste dans le
+     périmètre autorisé.
+
+  3. Reprendre l’étape correspondante du guide canonique et lire le
+     nouveau code et le rapport.
+
+     Résultat attendu
+     ----------------
+
+     Un autre refus conserve sa raison.  Un code 0 n’établit aucune
+     identité astronomique.
+
+Liens associés
+--------------
+
+Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#7-garder-les-refus-et-les-inconnues)
+
+   Source Markdown canonique, état au commit
+5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)
+(https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/OBSERVER-SEANCE-COMPLETE.md#3-fabriquer-lexercice-enti%C3%A8rement-fictif)
+
+   *note Recette fictive: inspect-synthetic-session.
+
+
+
+Tag Table:
+Node: Top67
+Node: manual-introduction1582
+Node: manual-offline-reading1958
+Node: manual-introduction-s012225
+Node: manual-introduction-s024864
+Node: manual-vocabulary5757
+Node: manual-vocabulary-s016061
+Node: manual-preparation9498
+Node: manual-preparation-s019791
+Node: cmd-inventory11443
+Node: cmd-inventory-s0111848
+Node: cmd-inventory-s0212090
+Node: cmd-inventory-s0312706
+Node: cmd-inventory-verified-example13017
+Node: cmd-archive-survey14012
+Node: cmd-archive-survey-s0114499
+Node: cmd-archive-survey-s0215039
+Node: cmd-archive-survey-s0317211
+Node: cmd-archive-survey-verified-example17549
+Node: cmd-archive-gallery18664
+Node: cmd-archive-gallery-s0119159
+Node: cmd-archive-gallery-s0219611
+Node: cmd-archive-gallery-s0320897
+Node: cmd-archive-gallery-verified-example21229
+Node: cmd-sessions22296
+Node: cmd-sessions-s0122688
+Node: cmd-sessions-s0222957
+Node: cmd-sessions-s0323758
+Node: cmd-sessions-verified-example24060
+Node: cmd-timing25049
+Node: cmd-timing-s0125421
+Node: cmd-timing-s0225686
+Node: cmd-timing-s0326478
+Node: cmd-timing-verified-example26779
+Node: cmd-wcs27754
+Node: cmd-wcs-s0128165
+Node: cmd-wcs-s0228480
+Node: cmd-wcs-s0329287
+Node: cmd-wcs-verified-example29522
+Node: cmd-workset30476
+Node: cmd-workset-s0130929
+Node: cmd-workset-s0231243
+Node: cmd-workset-s0331876
+Node: cmd-workset-verified-example32150
+Node: cmd-astrometry33153
+Node: cmd-astrometry-s0133551
+Node: cmd-astrometry-s0233839
+Node: cmd-astrometry-s0334765
+Node: cmd-astrometry-verified-example35047
+Node: cmd-register36126
+Node: cmd-register-s0136557
+Node: cmd-register-s0236920
+Node: cmd-register-s0337919
+Node: cmd-register-verified-example38187
+Node: cmd-gaia-frames39244
+Node: cmd-gaia-frames-s0139677
+Node: cmd-gaia-frames-s0239995
+Node: cmd-gaia-frames-s0340877
+Node: cmd-gaia-frames-verified-example41157
+Node: cmd-time-evidence42294
+Node: cmd-time-evidence-s0142773
+Node: cmd-time-evidence-s0243079
+Node: cmd-time-evidence-s0343713
+Node: cmd-time-evidence-verified-example44014
+Node: cmd-moving-synthetic45037
+Node: cmd-moving-synthetic-s0145566
+Node: cmd-moving-synthetic-s0245929
+Node: cmd-moving-synthetic-s0346713
+Node: cmd-moving-synthetic-verified-example47024
+Node: manual-exit-codes48116
+Node: manual-exit-codes-s0148445
+Node: manual-safeguards49250
+Node: manual-safeguards-s0149578
+Node: manual-examples51623
+Node: manual-examples-s0152097
+Node: manual-examples-s0253264
+Node: manual-examples-cli-workshops54503
+Node: manual-troubleshooting57509
+Node: manual-troubleshooting-s0158121
+Node: manual-troubleshooting-s0258420
+Node: manual-troubleshooting-s0358778
+Node: manual-troubleshooting-s0459148
+Node: manual-troubleshooting-s0559509
+Node: manual-windows59836
+Node: manual-windows-s0160156
+Node: manual-publishing61093
+Node: manual-publishing-s0161662
+Node: manual-publishing-s0262408
+Node: manual-publishing-s0363989
+Node: manual-publishing-s0470229
+Node: manual-publishing-s0572198
+Node: manual-evidence73348
+Node: manual-evidence-s0173621
+Node: manual-bibliography75745
+Node: manual-bibliography-s0176006
+Node: inspection-vs-measurement77575
+Node: inspect-synthetic-session79843
+Node: observation-states85157
+Node: observation-states-s185542
+Node: observation-states-s287660
+Node: existing-output88973
+
+End Tag Table
+
+
+Local Variables:
+coding: utf-8
+End:

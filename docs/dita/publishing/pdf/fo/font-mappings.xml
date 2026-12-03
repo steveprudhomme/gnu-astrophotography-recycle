@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<!-- FR : Résoudre les familles logiques PDF2 vers les polices locales de FOP. -->
+<!-- EN: Resolve PDF2 logical families to FOP's explicitly configured local fonts. -->
+<font-mappings>
+  <font-table>
+    <aliases>
+      <alias name="sans-serif">Sans</alias>
+    </aliases>
+    <aliases>
+      <alias name="serif">Serif</alias>
+    </aliases>
+    <aliases>
+      <alias name="monospace">Monospaced</alias>
+    </aliases>
+    <aliases>
+      <alias name="Helvetica">Sans</alias>
+    </aliases>
+    <aliases>
+      <alias name="Arial">Sans</alias>
+    </aliases>
+    <aliases>
+      <alias name="Times">Serif</alias>
+    </aliases>
+    <aliases>
+      <alias name="Times New Roman">Serif</alias>
+    </aliases>
+    <aliases>
+      <alias name="Courier">Monospaced</alias>
+    </aliases>
+    <aliases>
+      <alias name="Courier New">Monospaced</alias>
+    </aliases>
+    <logical-font name="Noto Sans">
+      <physical-font char-set="default">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="Symbols">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SubmenuSymbol">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SymbolsSuperscript">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+    </logical-font>
+    <logical-font name="Noto Sans Mono">
+      <physical-font char-set="default">
+        <font-face>Noto Sans Mono</font-face>
+      </physical-font>
+      <physical-font char-set="Symbols">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SubmenuSymbol">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SymbolsSuperscript">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+    </logical-font>
+    <logical-font name="Sans">
+      <physical-font char-set="default">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="Symbols">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SubmenuSymbol">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SymbolsSuperscript">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+    </logical-font>
+    <logical-font name="Serif">
+      <physical-font char-set="default">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="Symbols">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SubmenuSymbol">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SymbolsSuperscript">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+    </logical-font>
+    <logical-font name="Monospaced">
+      <physical-font char-set="default">
+        <font-face>Noto Sans Mono</font-face>
+      </physical-font>
+      <physical-font char-set="Symbols">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SubmenuSymbol">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SymbolsSuperscript">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+    </logical-font>
+    <logical-font name="Normal">
+      <physical-font char-set="default">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="Symbols">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SubmenuSymbol">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+      <physical-font char-set="SymbolsSuperscript">
+        <font-face>Noto Sans</font-face>
+      </physical-font>
+    </logical-font>
+  </font-table>
+</font-mappings>

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "platform": "Windows x64; existing WSL Ubuntu for GNU Texinfo/Info",
+  "resources": [
+    {
+      "name": "DITA-OT",
+      "version": "4.4.2",
+      "url": "https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip",
+      "sha256": "9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3",
+      "filename": "dita-ot-4.4.2.zip",
+      "extract_to": "local/doc-tools"
+    },
+    {
+      "name": "Temurin JRE",
+      "version": "21.0.13.1+2",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+      "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1",
+      "filename": "OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+      "extract_to": "local/doc-tools"
+    },
+    {
+      "name": "OASIS DITA grammars",
+      "version": "1.3",
+      "url": "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/dita-v1.3-os-part2-tech-content-grammars.zip",
+      "sha256": "2189a73cdc8f1d10b9045418ad46c81c355eb52cad721116978a87a3006467dd",
+      "filename": "dita-v1.3-os-part2-tech-content-grammars.zip",
+      "extract_to": "local/doc-tools/dita-1.3"
+    },
+    {
+      "name": "NotoSans-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Regular.ttf",
+      "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+      "filename": "NotoSans-Regular.ttf",
+      "destination": "local/doc-tools/fonts"
+    },
+    {
+      "name": "NotoSans-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Bold.ttf",
+      "sha256": "c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a",
+      "filename": "NotoSans-Bold.ttf",
+      "destination": "local/doc-tools/fonts"
+    },
+    {
+      "name": "NotoSans-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Italic.ttf",
+      "sha256": "36cff144df01309dab648bea71baff9bb074026914afe63aeacc8bc90b67a28b",
+      "filename": "NotoSans-Italic.ttf",
+      "destination": "local/doc-tools/fonts"
+    },
+    {
+      "name": "NotoSans-BoldItalic.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-BoldItalic.ttf",
+      "sha256": "6edf4227ef0fa846aca70e86a307804ca4401741830f5b3af0f2554abe2b8466",
+      "filename": "NotoSans-BoldItalic.ttf",
+      "destination": "local/doc-tools/fonts"
+    },
+    {
+      "name": "NotoSansMono-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansMono/NotoSansMono-Regular.ttf",
+      "sha256": "d9e2b23d19f8230be7146f409a52b1d23117e635e28f2e2892cf91b7382f325b",
+      "filename": "NotoSansMono-Regular.ttf",
+      "destination": "local/doc-tools/fonts"
+    },
+    {
+      "name": "NotoSansMono-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansMono/NotoSansMono-Bold.ttf",
+      "sha256": "beb857bd799a114de7d5d90cc75cc69f4b6ee8d401f4ab20697e6f9719a66dfc",
+      "filename": "NotoSansMono-Bold.ttf",
+      "destination": "local/doc-tools/fonts"
+    },
+    {
+      "name": "LICENSE",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE",
+      "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+      "filename": "LICENSE",
+      "destination": "local/doc-tools/fonts"
+    }
+  ],
+  "font_source_commit": "ffebf8c1ee449e544955a7e813c54f9b73848eac",
+  "tested_system_readers": {
+    "GNU Texinfo": "7.1",
+    "GNU Info": "7.1",
+    "groff": "1.23.0"
+  },
+  "notes": {
+    "fr": [
+      "Télécharger séparément ces outils publics ; la publication reste hors ligne.",
+      "Le manuel ne demande pas LaTeX ; la chaîne de l’article scientifique reste intacte."
+    ],
+    "en": [
+      "Download these public documentation tools separately; publication itself stays offline.",
+      "No LaTeX dependency for the software manual; scientific article uses are unchanged."
+    ]
+  }
+}

@@ -1,0 +1,1968 @@
+." t
+.TH "GAR" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "GNU Astrophotography Recycle CLI manual"
+.PP
+Canonical CLI manual source: twelve commands with concepts, prerequisites, codes, safeguards, examples and troubleshooting; separate S1 synthetic appendix.
+
+.SH "Mission and use of the manual"
+.PP
+Find a useful command without confusing documentation checks with scientific results.
+
+.SS "Read offline"
+.PP
+The manual can be read offline. Optional external resources require a network only if you follow them.
+
+.SS "Reading"
+.PP
+GNU Astrophotography Recycle helps reuse Seestar S50 archives to explore moving objects and prepare traceable measurements. It preserves originals and distinguishes synthetic trials from real observations.
+
+.PP
+This manual covers twelve subcommands, options, prerequisites, codes and troubleshooting. It confirms no object, natural positive control, motion or clock. The complete tutorial remains separate, with no complete conversion claimed.
+
+.PP
+PDF, HTML5, man and Info are produced from validated DITA; the manual no longer uses LaTeX. Bookmarks, links and declared language establish neither a tagged PDF, PDF/UA nor WCAG compliance. No beginner trial or formal ISO review is claimed.
+
+.PP
+Markdown navigation guide (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/MANUEL\-CLI.md) ; Locate generated man pages (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-publishing.dita#manual\-publishing/manual\-publishing\-s04) ; Separate complete tutorial (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/TUTORIEL.md)\&.
+
+.PP
+DITA topics and this map are the canonical editorial source of the CLI manual. All four formats are generated from these validated sources; do not edit them by hand. Global Markdown and the complete tutorial remain separate.
+
+.PP
+The goal of an accompanied tutorial from age 10 remains distinct from the early\-secondary writing reference. This presentation establishes no verified reading age, accessibility certification or new archive\-reading permission.
+
+.RS
+Figure: Conceptual documentation chain
+
+Alternative text: Bilingual conceptual diagram: CLI manual DITA sources, then generated PDF, HTML5, man and Info outputs; global Markdown remains separate.
+
+Description: Canonical DITA topics group concepts, tasks, references and troubleshooting in a map. Validation precedes PDF2/FOP, HTML5, roff and Info, then their review. The drawing shows no observation or scientific measurement.
+
+.RE
+.PP
+Text description: the map organises concepts, tasks, references and troubleshooting. Validated DITA sources supply PDF2/FOP, HTML5, man pages and Info, then reading checks. Global Markdown remains separate; man pages are also generated from these sources. This drawing validates no scientific measurement.
+
+.SS "Choose a resource"
+.RS
+.IP \(bu 2
+Learn with help (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/DEMARRER\-DE\-ZERO.md)\&.
+.IP \(bu 2
+Observe the S1 synthetic exercise (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md)\&.
+.IP \(bu 2
+Understand a budget and its limits (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/BUDGET\-CHARGEMENT.md)\&.
+.IP \(bu 2
+Separate declared dates from qualified UTC (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/CONTRAT\-HORODATAGES.md)\&.
+.RE
+.SH "Understand words and units"
+.PP
+Consistent words for reading the same checks in both languages.
+
+.SS "Useful words"
+.PP
+gar is the command\-line interface of GNU Astrophotography Recycle. A command is a named action; an option usually starts with two hyphens. A manifest is a structured file list. A workset is a set of verified local copies. Application messages retain the software’s wording; this manual does not silently translate them.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Word
+T}|T{
+Meaning
+T}
+_
+T{
+CLI
+T}|T{
+Interface where you type a command in a terminal.
+T}
+T{
+Pose / frame
+T}|T{
+One image taken during an exposure.
+T}
+T{
+FITS
+T}|T{
+Format preserving pixels and their acquisition information.
+T}
+T{
+Manifeste / manifest
+T}|T{
+Structured file list.
+T}
+T{
+Workset
+T}|T{
+Set of verified local copies and their provenance.
+T}
+T{
+SHA\-256
+T}|T{
+Content hash; integrity does not establish scientific validity.
+T}
+T{
+Recalage / registration
+T}|T{
+Placement of stars in a common coordinate frame.
+T}
+T{
+WCS
+T}|T{
+Declared pixel\-to\-sky model, without implicit qualification.
+T}
+T{
+Condensation
+T}|T{
+Bright region whose centre and motion remain to be measured.
+T}
+T{
+Mio / MiB
+T}|T{
+1 048 576 bytes; estimated budget distinct from process peak.
+T}
+T{
+DITA
+T}|T{
+Format organising XML topics and their relationships.
+T}
+T{
+Map DITA
+T}|T{
+Organised list of topics and their links.
+T}
+T{
+XML
+T}|T{
+Text whose named tags indicate structure.
+T}
+T{
+Grammaire XSD / XSD grammar
+T}|T{
+Rules checking the expected document structure.
+T}
+T{
+Cache
+T}|T{
+Local directory retaining reusable files such as grammars.
+T}
+T{
+PDF2 / Apache FOP
+T}|T{
+DITA\-OT pipeline turning topics into PDF pages.
+T}
+T{
+roff
+T}|T{
+Structured text used to produce a man page.
+T}
+T{
+Texinfo / Info
+T}|T{
+Texinfo is the source; Info is the compiled manual read with menus.
+T}
+T{
+Nœud Info / Info node
+T}|T{
+Named manual part linked through menus and cross\-references.
+T}
+T{
+CDN
+T}|T{
+External resource server; the local HTML manual does not depend on one.
+T}
+.TE
+.SH "Prepare the terminal and read help"
+.PP
+Prepare tools and consult help before analysis.
+
+.SS "Reading"
+.PP
+Prerequisites: Python 3.12 or later, PowerShell and installation from source on Windows 11. Disk and memory needs vary with data and profile; read resource checks before analysis.
+
+.PP
+Prepare the environment from source with the startup guide. Open the terminal at the root of that checkout. Read the command’s contract before supplying observations. The examples below use only synthetic data and new output directories.
+
+.PP
+Installation from source (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/README.en.md)\&.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe \-\-help
+\&.\e.venv\eScripts\egar.exe \-\-version
+\&.\e.venv\eScripts\egar.exe inventory \-\-help
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Expected result: help lists the twelve commands, then inventory arguments; the package version is displayed. Help and version return 0 without analysing a frame. The installed number can differ from this edition: check VERSION and the versioning guide.
+
+.PP
+UPPERCASE words represent values to supply, not required names. Brackets mark optional arguments; dots mean multiple values. Every subcommand accepts \-h and \f[CW]\-\-help\f[]\&. Command names, options and filenames are not translated.
+
+.PP
+File and frame indices in astrometry and register start at 1. Native pixel coordinates start at 0: keep these numbering systems distinct.
+
+.SH "inventory"
+.PP
+Hash FITS files and record their headers without loading their pixels.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar inventory source \-\-output OUTPUT
+.ft
+.fi
+.PP
+Hash FITS files and record their headers without loading their pixels.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]source\f[]
+T}|T{
+Original archive directory; read only.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New report directory outside the archives.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: nonempty inventory without incidents; 2: empty inventory, traversal incident, or file whose status is not ok.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe inventory local/man4\-cli\-demo/basic \-\-output local/man4\-cli\-demo/inventory
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/inventory/manifest.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "archive\-survey"
+.PP
+Examine local copies and account for every inventoried file. Complete coverage does not validate candidates.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar archive\-survey inventory \-\-workset WORKSET [WORKSET ...] \-\-output OUTPUT [\-\-local\-root LOCAL_ROOT] [\-\-resume] [\-\-exploratory\-registration] [\-\-shift\-stack] [\-\-gallery GALLERY] [\-\-references REFERENCES] [\-\-source\-map SOURCE_MAP] [\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB]
+.ft
+.fi
+.PP
+Examine local copies and account for every inventoried file. Complete coverage does not validate candidates.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]inventory\f[]
+T}|T{
+Local inventory manifest.
+T}
+T{
+\f[CW]\-\-workset WORKSET [WORKSET ...]\f[]
+T}|T{
+One or more verified\-copy manifests; required.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Private report directory; new unless an allowed resume applies.
+T}
+T{
+\f[CW]\-\-local\-root LOCAL_ROOT\f[]
+T}|T{
+Private root; default: local/ in the current directory. Another root requires an existing explicit registration.
+T}
+T{
+\f[CW]\-\-resume\f[]
+T}|T{
+Resume only with identical inputs and code; bypasses no checks.
+T}
+T{
+\f[CW]\-\-exploratory\-registration\f[]
+T}|T{
+Separate weak registration profile; no scientific qualification.
+T}
+T{
+\f[CW]\-\-shift\-stack\f[]
+T}|T{
+Deep search on a bounded grid; uncalibrated alerts.
+T}
+T{
+\f[CW]\-\-gallery GALLERY\f[]
+T}|T{
+New private gallery directory inside the local root.
+T}
+T{
+\f[CW]\-\-references REFERENCES\f[]
+T}|T{
+Explicit local ephemeris file; no network request.
+T}
+T{
+\f[CW]\-\-source\-map SOURCE_MAP\f[]
+T}|T{
+Local JSON provenance map: old path to full identifier.
+T}
+T{
+\f[CW]\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB\f[]
+T}|T{
+Strictly positive integer; default: 256 MiB estimated loading budget.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: archive_fully_analysed is true; 2: incomplete coverage under that summary. Also read every reason and refusal.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe archive\-survey local/man4\-cli\-demo/archive/development/inventory.json \-\-workset local/man4\-cli\-demo/archive/development/workset.json \-\-output local/man4\-cli\-demo/archive\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/archive\-report/survey.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "archive\-gallery"
+.PP
+Create private media for a local survey or selected candidates. Deferred media remain distinct from an absent candidate.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar archive\-gallery survey \-\-output OUTPUT [\-\-candidate CANDIDATE [CANDIDATE ...]] [\-\-media\-limit MEDIA_LIMIT] [\-\-local\-root LOCAL_ROOT] [\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB]
+.ft
+.fi
+.PP
+Create private media for a local survey or selected candidates. Deferred media remain distinct from an absent candidate.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]survey\f[]
+T}|T{
+Local survey JSON report.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private gallery directory.
+T}
+T{
+\f[CW]\-\-candidate CANDIDATE [CANDIDATE ...]\f[]
+T}|T{
+One or more exact identifiers; without this option, use the gallery’s default selection.
+T}
+T{
+\f[CW]\-\-media\-limit MEDIA_LIMIT\f[]
+T}|T{
+Integer; default: 12 media items. Gallery checks still apply.
+T}
+T{
+\f[CW]\-\-local\-root LOCAL_ROOT\f[]
+T}|T{
+Private root; default: local/ in the current directory; another root must be explicitly registered.
+T}
+T{
+\f[CW]\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB\f[]
+T}|T{
+Strictly positive integer; default: 256 MiB estimated per frame.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: gallery written; read its available, deferred and refused media. This code validates no candidate.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe archive\-gallery local/man4\-cli\-demo/archive\-report/survey.json \-\-output local/man4\-cli\-demo/archive\-gallery \-\-media\-limit 1
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/archive\-gallery/gallery.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "sessions"
+.PP
+Group frames from an existing manifest without traversing the archives again.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar sessions manifest \-\-output OUTPUT [\-\-gap\-seconds GAP_SECONDS]
+.ft
+.fi
+.PP
+Group frames from an existing manifest without traversing the archives again.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+manifest.json from the inventory.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private report directory.
+T}
+T{
+\f[CW]\-\-gap\-seconds GAP_SECONDS\f[]
+T}|T{
+Floating\-point number; default: 1800 seconds. Split after a strictly greater gap.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: summary without incidents; 2: no session, exclusion, incident, unknown exposure, or duplicate timestamp.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe sessions local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/sessions
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 2. The produced report is local/man4\-cli\-demo/sessions/sessions.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 2 is expected here. Read report reasons; do not turn it into qualification or a measured zero.
+
+.SH "timing"
+.PP
+Diagnose declared times in a manifest; does not qualify the clock.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar timing manifest \-\-output OUTPUT [\-\-gap\-seconds GAP_SECONDS]
+.ft
+.fi
+.PP
+Diagnose declared times in a manifest; does not qualify the clock.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+Local inventory manifest.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New local private report directory.
+T}
+T{
+\f[CW]\-\-gap\-seconds GAP_SECONDS\f[]
+T}|T{
+Floating\-point number; default: 1800 seconds. Flag strictly greater gaps.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+2: diagnostic written, clock unqualified. This code is expected even when report production completes.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe timing local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/timing
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 2. The produced report is local/man4\-cli\-demo/timing/timing.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 2 is expected here. Read report reasons; do not turn it into qualification or a measured zero.
+
+.SH "wcs"
+.PP
+Examine WCS information in the manifest. WCS describes a declared pixel\-to\-sky relation; its presence does not prove accuracy.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar wcs manifest \-\-output OUTPUT [\-\-max\-condition MAX_CONDITION]
+.ft
+.fi
+.PP
+Examine WCS information in the manifest. WCS describes a declared pixel\-to\-sky relation; its presence does not prove accuracy.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+Local inventory manifest.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New local private report directory.
+T}
+T{
+\f[CW]\-\-max\-condition MAX_CONDITION\f[]
+T}|T{
+Floating\-point number; default: 1e8. Numerical conditioning threshold for the CD block, not an astrometric accuracy unit.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+2: diagnostic written, no scientifically validated WCS.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe wcs local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/wcs
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 2. The produced report is local/man4\-cli\-demo/wcs/wcs.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 2 is expected here. Read report reasons; do not turn it into qualification or a measured zero.
+
+.SH "workset"
+.PP
+Copy only an explicit selection and preserve full headers. This capability grants no new permission to read a drive.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar workset selection \-\-output OUTPUT
+.ft
+.fi
+.PP
+Copy only an explicit selection and preserve full headers. This capability grants no new permission to read a drive.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]selection\f[]
+T}|T{
+Local JSON containing authorized absolute source paths.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New directory under local/ in the project source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: copies and description prepared; this is not scientific validation.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe workset local/man4\-cli\-demo/selection/selection.json \-\-output local/man4\-cli\-demo/workset
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/workset/workset.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "astrometry"
+.PP
+Compare a WCS copy with a separately supplied local catalogue, offline.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar astrometry workset \-\-file\-index FILE_INDEX \-\-catalog CATALOG \-\-output OUTPUT
+.ft
+.fi
+.PP
+Compare a WCS copy with a separately supplied local catalogue, offline.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Verified local\-copy manifest.
+T}
+T{
+\f[CW]\-\-file\-index FILE_INDEX\f[]
+T}|T{
+Required integer; the first file is 1.
+T}
+T{
+\f[CW]\-\-catalog CATALOG\f[]
+T}|T{
+Required local catalogue; preserve its provenance and rights.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private directory under local/ in the source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: empirical_criteria_passed is true; 2: empirical criteria not met.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe astrometry local/man4\-cli\-demo/gaia/workset.json \-\-file\-index 4 \-\-catalog local/man4\-cli\-demo/gaia/catalog.csv \-\-output local/man4\-cli\-demo/astrometry
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/astrometry/astrometry.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "register"
+.PP
+Register copies using reserved control stars. Registration places stars in a common coordinate frame.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar register workset \-\-reference\-index REFERENCE_INDEX \-\-frame\-indices FRAME_INDICES [FRAME_INDICES ...] \-\-output OUTPUT
+.ft
+.fi
+.PP
+Register copies using reserved control stars. Registration places stars in a common coordinate frame.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Verified local\-copy manifest.
+T}
+T{
+\f[CW]\-\-reference\-index REFERENCE_INDEX\f[]
+T}|T{
+Required integer; indices start at 1.
+T}
+T{
+\f[CW]\-\-frame\-indices FRAME_INDICES [FRAME_INDICES ...]\f[]
+T}|T{
+One or more distinct integers, starting at 1, within the workset list; preserve contract refusals.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private directory under local/ in the source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: all_criteria_passed is true; 2: at least one check not met.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe register local/man4\-cli\-demo/gaia/workset.json \-\-reference\-index 4 \-\-frame\-indices 1 2 3 \-\-output local/man4\-cli\-demo/registration
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/registration/registration.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "gaia\-frames"
+.PP
+Compare reserved stars in registered frames with Gaia offline, using a local catalogue.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar gaia\-frames workset \-\-registration REGISTRATION \-\-catalog CATALOG \-\-output OUTPUT
+.ft
+.fi
+.PP
+Compare reserved stars in registered frames with Gaia offline, using a local catalogue.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Verified local\-copy manifest.
+T}
+T{
+\f[CW]\-\-registration REGISTRATION\f[]
+T}|T{
+Required local registration report.
+T}
+T{
+\f[CW]\-\-catalog CATALOG\f[]
+T}|T{
+Required local catalogue; no network retrieval.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private directory under local/ in the source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: all_criteria_passed is true; 2: at least one check not met.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe gaia\-frames local/man4\-cli\-demo/gaia/workset.json \-\-registration local/man4\-cli\-demo/registration/registration.json \-\-catalog local/man4\-cli\-demo/gaia/catalog.csv \-\-output local/man4\-cli\-demo/gaia\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/gaia\-report/gaia\-frames.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "time\-evidence"
+.PP
+Prepare a timing evidence folder from copy headers. Producing a folder does not measure the clock.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar time\-evidence workset \-\-output OUTPUT
+.ft
+.fi
+.PP
+Prepare a timing evidence folder from copy headers. Producing a folder does not measure the clock.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Verified local\-copy manifest.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private directory under local/ in the source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+2: folder produced, clock unqualified and scientific timing export refused.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe time\-evidence local/man4\-cli\-demo/workset/workset.json \-\-output local/man4\-cli\-demo/time\-evidence
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 2. The produced report is local/man4\-cli\-demo/time\-evidence/time\-evidence.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 2 is expected here. Read report reasons; do not turn it into qualification or a measured zero.
+
+.SH "moving\-synthetic"
+.PP
+Test tracks using synthetic images and fictional times only. Never label real observations as synthetic to bypass a check.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar moving\-synthetic manifest \-\-truth TRUTH \-\-output OUTPUT
+.ft
+.fi
+.PP
+Test tracks using synthetic images and fictional times only. Never label real observations as synthetic to bypass a check.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+Manifest of a compatible synthetic exercise.
+T}
+T{
+\f[CW]\-\-truth TRUTH\f[]
+T}|T{
+Known answers for that synthetic exercise; required.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private directory under local/ in the source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: exploratory_criteria_passed is true; 2: exploratory criteria not met.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe moving\-synthetic local/man4\-cli\-demo/moving/manifest.json \-\-truth local/man4\-cli\-demo/moving/truth.json \-\-output local/man4\-cli\-demo/moving\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/moving\-report/moving.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+
+.SH "Read codes and preserve refusals"
+.PP
+Read each command’s code without confusing it with scientific validation.
+
+.SS "Reading"
+.PP
+Help or \f[CW]\-\-version\f[] returns 0. An argparse syntax error returns 2 before the requested action. Handled global errors generally return 1; partial products may remain. An unhandled failure can also stop the program: read stderr. No exit code confirms a discovery, identity or qualified UTC clock. Read reports, refusals and reasons as well as the code.
+
+.PP
+Small check: does timing code 2 mean that no report exists? No: the diagnostic can be written while the clock remains unqualified. An unavailable value is not a measured zero; read states and reasons.
+
+.SH "Files, safeguards and resources"
+.PP
+Choose authorised paths and read budgets without confusing them with a guaranteed peak memory.
+
+.SS "Reading"
+.PP
+Private inputs and outputs stay under local/ as required by each command’s contract. archive\-survey and archive\-gallery default to local/ in the current directory. Another root must already be registered in local/private\-workspaces.json; an option grants no new permission. workset, astrometry, register, gaia\-frames, time\-evidence and moving\-synthetic use local/ in the source checkout containing the module. Manifest diagnostics and inventory have their own path checks. Choose new outputs; only archive\-survey \f[CW]\-\-resume\f[] allows its controlled continuation. Escaping paths, links and junctions are refused under the applicable contract. Do not move or rename an archive to bypass a refusal.
+
+.PP
+Defaults are 1800 seconds for \f[CW]\-\-gap\-seconds\f[], 1e8 for \f[CW]\-\-max\-condition\f[], 12 for \f[CW]\-\-media\-limit\f[] and 256 MiB for \f[CW]\-\-maximum\-load\-mib\f[]\&. CD block conditioning is not astrometric accuracy; the budget is not a guaranteed peak memory.
+
+.PP
+An unchanged SHA\-256 hash shows unchanged content, not scientific validity. No candidate is not proof that no object exists. An unavailable value is not a measured zero. Declared times do not establish a qualified UTC clock. A loading budget is an estimate, not the measured or guaranteed peak memory of the process. One MiB equals 1 048 576 bytes. Accepted registration or an approximate match does not identify an object. This manual validates no natural positive control. The three historical associations remain plausible; S04\-01 remains doubtful and unidentified. New real reports, paths and media stay private. Only expressly authorized files have their public licence; third\-party catalogues retain their rights.
+
+.SH "Entirely synthetic examples"
+.PP
+Reproduce a synthetic example while preserving recoveries, misses, false candidates and limits.
+
+.SS "Reading"
+.PP
+Conditions: an environment prepared from source, the project root as the current directory, new destinations under local/. The exercise below is the README exercise; no real data are needed.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/make_moving_demo.py local/demo\-mobiles\-input
+\&.\e.venv\eScripts\egar.exe moving\-synthetic local/demo\-mobiles\-input/manifest.json \-\-truth local/demo\-mobiles\-input/truth.json \-\-output local/demo\-mobiles\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+The first command generates synthetic images and a separate answer file. The second preserves candidates before comparing them with the answers. Read moving.json, candidates.csv and report.md. Recoveries, misses and false candidates stay visible; this manual promises no particular score.
+
+.PP
+In long blocks, line wrapping is visual: it adds no command or character. Copy the complete logical line. Commands are not translated between FR and EN.
+
+.SS "S1 synthetic observation and inspection/measurement distinction"
+.PP
+S1 is a separate script under examples/, not a gar command. Its guide generates 24 synthetic FITS of 512 × 512 pixels, with a fictional 120\-second cadence and no added moving object. It inspects eight preselected epochs, preserves refusals and offers a fixed sheet with an optional GIF. The Z:/fictional\-archive label is lexical; it visits no Z: drive.
+
+.PP
+States are reference_identity, strict_model_accepted, strict_model_refused and unavailable. The first frame defines the coordinate frame without an independent check against itself. Accepted registration does not measure a condensation’s centre or motion. motion_measured, automatic_search_run and natural_positive_validated remain false in this inspection.
+
+.PP
+Complete S1 recipe, prerequisites, checks and dated evidence (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md)\&.
+
+.SS "Prepare the twelve verified examples"
+.PP
+The five existing generators below prepare inputs for the twelve commands. They create no astronomical observation.
+
+.PP
+Open PowerShell at the project root, in the prepared environment. Keep the same window for this sequence.
+
+.PP
+The local/man4\-cli\-demo prefix represents a new directory. If it exists, preserve it and choose another prefix throughout the calls.
+
+.RS
+.IP \(bu 2
+.PP
+Create workshop 1 with this generator.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/make_demo.py local/man4\-cli\-demo/basic
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result: code 0; the synthetic workshop is created.
+
+
+.IP \(bu 2
+.PP
+Create workshop 2 with this generator.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/make_workset_demo.py local/man4\-cli\-demo/selection
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result: code 0; the synthetic workshop is created.
+
+
+.IP \(bu 2
+.PP
+Create workshop 3 with this generator.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/make_gaia_frames_demo.py local/man4\-cli\-demo/gaia
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result: code 0; the synthetic workshop is created.
+
+
+.IP \(bu 2
+.PP
+Create workshop 4 with this generator.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/make_moving_demo.py local/man4\-cli\-demo/moving
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result: code 0; the synthetic workshop is created.
+
+
+.IP \(bu 2
+.PP
+Create workshop 5 with this generator.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/make_archive_demo.py local/man4\-cli\-demo/archive
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result: code 0; the synthetic workshop is created.
+
+
+.RE
+.PP
+Then run the command references in this order. An earlier report is sometimes required by a later step.
+
+.RS
+.IP \(bu 2
+.PP
+inventory (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-inventory.dita#cmd\-inventory) — observed code 0.
+
+
+.IP \(bu 2
+.PP
+sessions (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-sessions.dita#cmd\-sessions) — observed code 2.
+
+
+.IP \(bu 2
+.PP
+timing (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-timing.dita#cmd\-timing) — observed code 2.
+
+
+.IP \(bu 2
+.PP
+wcs (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-wcs.dita#cmd\-wcs) — observed code 2.
+
+
+.IP \(bu 2
+.PP
+workset (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-workset.dita#cmd\-workset) — observed code 0.
+
+
+.IP \(bu 2
+.PP
+astrometry (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-astrometry.dita#cmd\-astrometry) — observed code 0.
+
+
+.IP \(bu 2
+.PP
+register (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-register.dita#cmd\-register) — observed code 0.
+
+
+.IP \(bu 2
+.PP
+gaia\-frames (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-gaia\-frames.dita#cmd\-gaia\-frames) — observed code 0.
+
+
+.IP \(bu 2
+.PP
+time\-evidence (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-time\-evidence.dita#cmd\-time\-evidence) — observed code 2.
+
+
+.IP \(bu 2
+.PP
+moving\-synthetic (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-moving\-synthetic.dita#cmd\-moving\-synthetic) — observed code 0.
+
+
+.IP \(bu 2
+.PP
+archive\-survey (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-archive\-survey.dita#cmd\-archive\-survey) — observed code 0.
+
+
+.IP \(bu 2
+.PP
+archive\-gallery (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/cmd\-archive\-gallery.dita#cmd\-archive\-gallery) — observed code 0.
+
+
+.RE
+.PP
+Verification used a dedicated new directory. Only the path prefix is adapted here; recipes, arguments and observed codes are preserved.
+
+.PP
+These results are synthetic. No score, candidate count or success rate is promised for a new observation.
+
+.SH "Solve a problem by its symptom"
+.PP
+Start with the symptom, preserve evidence and check the cause before another trial.
+
+.SS "The output already exists"
+.PP
+Keep the previous run. Choose a new destination; do not use \f[CW]\-\-resume\f[] outside archive\-survey.
+
+.SS "Code 2 but a report exists"
+.PP
+Read that command’s code definition, then the report states and reasons. Do not announce scientific success.
+
+.SS "A path is refused or a copy changed"
+.PP
+Check the root, provenance and hashes. Preserve the refusal; do not alter a header or hash to pass a check.
+
+.SS "The budget is exceeded or media are deferred"
+.PP
+Read the estimate and reason. Review resources in a separate plan; do not raise a budget to hide a refusal.
+
+.SS "A module or command cannot be found"
+.PP
+Check the prepared environment and source installation. The manual does not replace the installation procedure.
+
+.SH "Read man pages on Windows or Unix"
+.PP
+Choose a compatible reader without confusing the man page with PowerShell help.
+
+.SS "Reading"
+.PP
+These roff sources are section 1 pages. They add no gar command. In PowerShell, man can be an alias for help: it is not a Unix manual reader. Read the Markdown guide without another tool. In an environment with a real reader, open the file with man \-l. No automatic installation of man, groff, mandoc or these pages is provided. The PowerShell examples assume the prepared environment at the project root; paths and activation commands differ on Unix.
+
+.PP
+The following commands need a real man reader in the chosen environment. Run them from the repository root; they are not application commands.
+
+.nf
+.ft CW
+man \-l local/manuals\-man4\-01/fr/man/man1/gar.1
+man \-l local/manuals\-man4\-01/en/man/man1/gar.1
+.ft
+.fi
+.SH "Publish the DITA manual in four formats"
+.PP
+One editorial source, with checked derivatives.
+
+.SS "Understand the shared source"
+.PP
+Both maps and their topics are the CLI manual’s only editorial sources. PDF, HTML, man pages, .texi sources and Info files are generated.
+
+.PP
+DITA\-OT 4.4.2 produces PDF2 with Apache FOP and HTML5. The same graph supplies roff and Texinfo; makeinfo/texi2any compiles the Info file.
+
+.PP
+Texinfo is GNU Info’s source format; it is not LaTeX. Do not edit generated outputs by hand.
+
+.PP
+The four S1 topics remain an appendix derived from the Markdown guide at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80. Other documents remain separate.
+
+.SS "Prepare optional tools"
+.PP
+Reading outputs does not require build tools. Prepare them only to rebuild the manual, with assistance when needed.
+
+.PP
+This delivery’s environment: Windows 11, Python 3.12 or later, portable modern Java, DITA\-OT 4.4.2 and included Apache FOP.
+
+.PP
+DITA\-OT requires Java 17 or later. Use a portable Temurin 21 JRE. Prepare Noto Sans and Noto Sans Mono fonts in the local FOP configuration.
+
+.PP
+GNU makeinfo/texi2any 7.1, GNU Info 7.1 and groff 1.23.0 are available in WSL Ubuntu 24.04.1 in the checked environment.
+
+.PP
+This does not prove native Windows Info reading. An available tool does not prove that the delivered manual was read.
+
+.PP
+DITA\-OT 4.4.2 — optional external official download (https://github.com/dita\-ot/dita\-ot/releases/tag/4.4.2)\&. Official ZIP SHA\-256: \f[CW]9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3\f[]\&.
+
+.PP
+Temurin 21 — optional external preparation (https://adoptium.net/temurin/releases/?version=21)\&. Choose a portable archive and verify its official hash before extraction. This chain requires no system installer or LaTeX tool.
+
+.PP
+Tools, caches and third\-party licences stay local. Do not execute the 14\-link kit’s script; it is not this chain.
+
+.SS "Prepare a reproducible new checkout"
+.PP
+These steps target a new checkout without local/doc\-tools. At the project root, keep the same PowerShell window.
+
+.PP
+The ten resources and their destinations are pinned in requirements/manual\-tools.lock.json. Do not change their hashes to bypass a refusal.
+
+.PP
+WSL Ubuntu and GNU tools are existing prerequisites or require manual installation. This recipe does not install them.
+
+.PP
+Only this preparation explicitly downloads public documentation tools. The subsequent build stays offline; no astronomical data are transmitted.
+
+.RS
+.IP \(bu 2
+.PP
+If .venv is absent, create the environment with Python 3.12 or later.
+
+.nf
+.ft CW
+if (\-not (Test\-Path \-LiteralPath '.venv/Scripts/python.exe')) {
+    python \-m venv .venv
+    if ($LASTEXITCODE \-ne 0) { throw 'Python environment creation failed.' }
+}
+.ft
+.fi
+.PP
+Expected result: .venv/Scripts/python.exe exists; preserve any error before continuing.
+
+
+.IP \(bu 2
+.PP
+Install the documentation dependency in that environment.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe \-m pip install \-r requirements/docs\-tested.txt
+if ($LASTEXITCODE \-ne 0) { throw 'Documentation dependency installation failed.' }
+.ft
+.fi
+.PP
+Expected result: lxml is installed in .venv; this publication needs no additional scientific dependency.
+
+
+.IP \(bu 2
+.PP
+Download the ten locked resources into a new cache.
+
+.nf
+.ft CW
+$ErrorActionPreference = 'Stop'
+$manualLock = Get\-Content \-LiteralPath 'requirements/manual\-tools.lock.json' \-Raw | ConvertFrom\-Json
+if (@($manualLock.resources).Count \-ne 10) {
+    throw 'Unexpected manual resource list; preserve the lock file.'
+}
+$manualCache = 'local/doc\-tools'
+if (Test\-Path \-LiteralPath $manualCache) {
+    throw 'Documentation cache already exists; preserve its files and evidence.'
+}
+$manualDownloads = Join\-Path $manualCache 'tool\-downloads'
+New\-Item \-ItemType Directory \-Path $manualDownloads \-Force | Out\-Null
+foreach ($resource in $manualLock.resources) {
+    $downloadedFile = Join\-Path $manualDownloads $resource.filename
+    Invoke\-WebRequest \-Uri $resource.url \-OutFile $downloadedFile \-ErrorAction Stop
+}
+.ft
+.fi
+.PP
+Expected result: three ZIPs, six TTF fonts and their licence are downloaded; no archive is extracted yet.
+
+
+.IP \(bu 2
+.PP
+Check every hash before any extraction.
+
+.nf
+.ft CW
+foreach ($resource in $manualLock.resources) {
+    $downloadedFile = Join\-Path $manualDownloads $resource.filename
+    $resourceSha = (Get\-FileHash \-LiteralPath $downloadedFile \-Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($resourceSha \-ne $resource.sha256) {
+        throw ('SHA\-256 mismatch; stop before extraction: ' + $resource.filename)
+    }
+}
+\&'All 10 resource hashes match the lock.'
+.ft
+.fi
+.PP
+Expected result: the message confirms ten matching hashes. Otherwise stop and preserve files and errors.
+
+
+.IP \(bu 2
+.PP
+If hashes match, extract archives and place fonts.
+
+.nf
+.ft CW
+foreach ($resource in $manualLock.resources) {
+    $downloadedFile = Join\-Path $manualDownloads $resource.filename
+    $resourceSha = (Get\-FileHash \-LiteralPath $downloadedFile \-Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($resourceSha \-ne $resource.sha256) {
+        throw ('Resource changed; stop before extraction: ' + $resource.filename)
+    }
+    if ($resource.PSObject.Properties.Name \-contains 'extract_to') {
+        Expand\-Archive \-LiteralPath $downloadedFile \-DestinationPath $resource.extract_to \-ErrorAction Stop
+    } else {
+        New\-Item \-ItemType Directory \-Path $resource.destination \-Force | Out\-Null
+        $installedResource = Join\-Path $resource.destination $resource.filename
+        if (Test\-Path \-LiteralPath $installedResource) {
+            throw ('Destination already exists; preserve it: ' + $installedResource)
+        }
+        Copy\-Item \-LiteralPath $downloadedFile \-Destination $installedResource \-ErrorAction Stop
+    }
+}
+Test\-Path \-LiteralPath 'local/doc\-tools/dita\-ot\-4.4.2/bin/dita.bat'
+Test\-Path \-LiteralPath 'local/doc\-tools/dita\-1.3/tech\-content\-grammars/catalog.xml'
+Test\-Path \-LiteralPath 'local/doc\-tools/fonts/NotoSans\-Regular.ttf'
+.ft
+.fi
+.PP
+Expected result: all three tests display True. DITA\-OT, JRE, grammars and fonts occupy their locked destinations.
+
+
+.IP \(bu 2
+.PP
+With WSL Ubuntu already prepared, read GNU tool versions.
+
+.nf
+.ft CW
+wsl.exe \-d Ubuntu \-\-exec /usr/bin/makeinfo \-\-version
+wsl.exe \-d Ubuntu \-\-exec /usr/bin/info \-\-version
+wsl.exe \-d Ubuntu \-\-exec /usr/bin/groff \-\-version
+.ft
+.fi
+.PP
+Expected result in the checked environment: makeinfo/Info 7.1 and groff 1.23.0. An error requires reviewing this prerequisite.
+
+
+.IP \(bu 2
+.PP
+Generate the local configuration with the project configurator.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe scripts/configure_manual_tools.py
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Expected result: code 0 and local/doc\-tools/manual\-tools.json produced. dita\-java.args and fop\-fonts.xml are also generated locally.
+
+
+.RE
+.PP
+The configurator checks resources already present. It downloads and installs nothing and performs no astronomical analysis. Its argument file passes libraries to Java; its FOP configuration identifies local fonts. tools.example.json illustrates the format with fictional paths: do not copy it as a ready configuration.
+
+.PP
+If a cache or configuration already exists, preserve its files and evidence. Do not erase an error to force a build.
+
+.SS "Build and locate outputs"
+.PP
+With tools and configuration ready, choose an output that does not yet exist under local/.
+
+.nf
+.ft CW
+powershell \-File .\escripts\ebuild\-cli\-manual.ps1 \-Output .\elocal\emanuals\-man4\-01
+.ft
+.fi
+.PP
+This command handles both languages. It defaults to .venv/Scripts/python.exe and local/doc\-tools/manual\-tools.json.
+
+.PP
+The wrapper’s \-Python and \-ToolsConfig options select prepared tools. They are not gar options.
+
+.PP
+Official XSD validation and link checks precede rendering. Independent stages remain checked if one format fails.
+
+.PP
+Incomplete output retains errors and logs, with a nonzero final code. Do not publish only successful products as a complete manual.
+
+.TS
+allbox tab(|);
+l l l.
+T{
+Output
+T}|T{
+Path under the destination
+T}|T{
+Useful check
+T}
+_
+T{
+PDF
+T}|T{
+\f[CW]fr/pdf/manual.pdf\f[]
+T}|T{
+Open pages, contents, bookmarks, accents and cross\-references
+T}
+T{
+HTML5
+T}|T{
+\f[CW]fr/html/index.html\f[]
+T}|T{
+Open offline and follow local links
+T}
+T{
+man
+T}|T{
+\f[CW]fr/man/man1/\f[]
+T}|T{
+Display gar.1 and twelve gar\-*.1 pages
+T}
+T{
+Info
+T}|T{
+\f[CW]fr/info/gar.info\f[]
+T}|T{
+Open Top, a menu, a node and a cross\-reference
+T}
+.TE
+.PP
+The same paths start with en/ for English. The .texi sources are generated, never editorial.
+
+.SS "Separate evidence and limits"
+.PP
+Keep hashes of sources, styles, images, tools and outputs. Compare labels and commands in each language and format.
+
+.PP
+HTML5 uses local resources, without a CDN. External links are optional for reading the manual offline.
+
+.PP
+In a terminal, captions, alternative text and descriptions convey figures. Do not reserve an instruction or result for an image.
+
+.PP
+Check keyboard, focus, contrast and narrow\-screen reading for the material. A beginner trial stays open until performed.
+
+.PP
+DITA or PDF2 does not automatically establish WCAG AA, reading criterion 3.1.5 AAA or PDF/UA. The accompanied goal from age 10 remains separate.
+
+.PP
+Earlier manual TeX trials remain historical. The scientific LaTeX article and its own pipeline remain separate and intact.
+
+.PP
+No documentation format confirms an identity, motion, clock or scientific validity.
+
+.SH "Evidence, licences and contribution"
+.PP
+Keep evidence, rights and limits separate.
+
+.SS "Reading"
+.PP
+Help for the twelve commands was consulted without observation analysis. The earlier hand\-maintained man pages were rendered by GNU groff 1.23.0 without diagnostics. That historical evidence does not validate the thirteen new generated pages per language. Release DITA sources are validated against official 1.3 XSDs and their local catalogue before export. The earlier DTD attempt encountered the validator’s entity amplification limit; it was not a successful DTD validation. Evidence for the initial prototype and direct\-TeX PDFs remains historical, without being presented as final proof of this chain. Synthetic exercise evidence remains dated in its guide.
+
+.PP
+Copyright (C) 2026 Steve Prud’Homme. Original content: GPL\-3.0\-or\-later; see COPYING and LICENSE\-NOTICE.en.md. Third\-party references retain their rights.
+
+.PP
+Do not attach private data or paths to a contribution. CC0 exceptions apply only to their authorised manifests; other archives stay private. Third\-party catalogues and documents retain their rights. A documentation example authorises no astronomical request or drive reading.
+
+.PP
+Writing rules (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/REDACTION\-ACCESSIBLE.md)  Migration tracker (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/BILINGUISME.md)  Data policy (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/DONNEES.md)  Third\-party licences (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/LICENCES\-TIERCES.md) 
+
+.PP
+Archive search contract (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/CONTRAT\-FOUILLE\-ARCHIVES.md)\&.
+
+.SH "References"
+.PP
+Find official references and their consultation date.
+
+.SS "Reading"
+.PP
+Anderson, R. D. et Eberlein, K. J. (Eds.). (2015, December 17). \f[I]Darwin Information Typing Architecture (DITA) Version 1.3 Part 2: Technical Content Edition\f[]\&. OASIS. https://docs.oasis\-open.org/dita/dita/v1.3/os/part2\-tech\-content/dita\-v1.3\-os\-part2\-tech\-content.html (https://docs.oasis\-open.org/dita/dita/v1.3/os/part2\-tech\-content/dita\-v1.3\-os\-part2\-tech\-content.html)
+
+.PP
+DITA Open Toolkit project. (2026, November 14). \f[I]DITA\-OT 4.4.2\f[]\&. Official release, optional external resource (https://github.com/dita\-ot/dita\-ot/releases/tag/4.4.2)\&.
+
+.PP
+GNU Project. (n.d.\-a). \f[I]groff_man(7) \- GNU roff man macro package\f[]\&. Retrieved December 3, 2026. https://man7.org/linux/man\-pages/man7/man.7.html (https://man7.org/linux/man\-pages/man7/man.7.html)
+
+.PP
+GNU Project. (n.d.\-b). \f[I]Texinfo: The GNU Documentation Format\f[]\&. Retrieved December 3, 2026. Official manual, optional external resource (https://www.gnu.org/software/texinfo/manual/texinfo/texinfo.pdf)\&.
+
+.PP
+Linux man\-pages project. (n.d.). \f[I]man\-pages(7) \- conventions for writing Linux man pages\f[]\&. Retrieved December 3, 2026. https://man7.org/linux/man\-pages/man7/man\-pages.7.html (https://man7.org/linux/man\-pages/man7/man\-pages.7.html)
+
+.PP
+References consulted on 3 December 2026. Their notices and rights remain distinct from this manual’s licence. No complete reading or global compliance with all writing standards is claimed.
+
+.SH "Separate inspection from measurement"
+.PP
+S1 appendix: inspection\-vs\-measurement
+.PP
+An inspection makes checks visible; it does not yet measure the motion of a condensation.
+
+.PP
+A frame is one image. An inventory is the supplied file list; a workset contains their verified local copies.
+
+.PP
+A complete session here is complete relative to that inventory. This does not prove that all physical observations in the archive are inventoried.
+
+.PP
+Inspection checks every copy in the chosen session, then decodes eight epochs fixed before pixels. Checking a copy does not mean analysing all its pixels.
+
+.PP
+Registration places stars in a common coordinate frame. The first frame is an identity reference: comparison with itself does not measure an independent control.
+
+.PP
+An accepted check measures neither the centre, displacement nor speed of a condensation. The condensation region is not yet excluded from registration.
+
+.PP
+A visible patch and a target name do not confirm a comet. Natural positive control and automatic recovery remain separate and are not validated by these views.
+
+.PP
+Times remain declared: these images qualify neither UTC, absolute geometry nor photometry. Real reports and media stay private.
+
+.PP
+This topic is a derived prototype. The Markdown text linked below remains canonical; no complete migration or scientific qualification is claimed.
+
+.SS "Related links"
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#1\-understanding\-the\-words)
+
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#8\-what\-this\-stage\-allows\-us\-to\-conclude)
+
+Observe a synthetic exercise (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/inspect\-synthetic\-session.dita#inspect\-synthetic\-session)
+
+.SH "Inspect an entirely synthetic session"
+.PP
+S1 appendix: inspect\-synthetic\-session
+.PP
+Generate 24 invented frames, then inspect eight epochs without adding or searching for a moving object.
+
+.SS "Prerequisites"
+.PP
+Prepare Python and dependencies with the canonical guide. Open PowerShell at the checkout root, with its prepared environment.
+
+.PP
+Both destinations below must be new, under local/. Keep earlier runs. Links, junctions and paths outside the boundary are refused.
+
+.PP
+Checks require an eight\-float64\-plane estimate per frame of at most 256 MiB; a 3 GiB disk reserve and 512 MiB output allowance; available memory covering the estimate and a 1 GiB reserve. An unknown resource is refused. These are not peak\-memory guarantees.
+
+.SS "Context"
+.PP
+This uses the examples/inspect_natural_session.py script, not a gar subcommand. No private observation pixel or path is needed.
+
+.RS
+.IP \(bu 2
+.PP
+Generate the synthetic exercise with this command.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/inspect_natural_session.py \-\-make\-demo local/seance\-fictive
+$LASTEXITCODE
+.ft
+.fi
+.SS "Expected result"
+.PP
+The output contains inventory.json, workset.json and 24 synthetic FITS of 512 × 512 pixels, spaced by 120 fictional seconds. No moving object is added. The expected code is 0.
+
+
+.IP \(bu 2
+.PP
+Inspect the synthetic copies with this command.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\epython.exe examples/inspect_natural_session.py \-\-inventory local/seance\-fictive/inventory.json \-\-workset local/seance\-fictive/workset.json \-\-source\-root\-label Z:/fictional\-archive \-\-output local/seance\-fictive\-observation
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Z:/fictional\-archive is a lexical label: the program compares that text without visiting a Z: drive. This authorises no drive reading.
+
+.SS "Expected result"
+.PP
+The output preserves observation.json and epochs.csv. If rendering completes, it contains first.png, contact\-sheet.png and comparison.gif.
+
+
+.IP \(bu 2
+.PP
+Open observation.json and read each epoch’s states and reasons.
+
+.PP
+Indices start at zero: 0, 3, 7, 10, 13, 16, 20, 23. The first epoch is reference_identity; the others can be accepted, refused or unavailable under the checks.
+
+.SS "Expected result"
+.PP
+Refusals remain in the report. An unavailable value is not a measured zero.
+
+
+.IP \(bu 2
+.PP
+Open first.png, then contact\-sheet.png if those media are available.
+
+.PP
+The fixed sheet preserves eight epochs; refused alignment keeps its explanatory position. The optional GIF has eight views of 600 ms, at an artificial speed.
+
+.SS "Expected result"
+.PP
+The text and sheet allow reading without animation. A refused epoch is not removed.
+
+
+.RE
+.SS "Result"
+.PP
+In the development exercise documented at the source commit, both calls return 0; the report states complete, inspection_complete true and synthetic_fixture. The 24 copies and eight epochs are preserved; hashes are unchanged. The seven models after the reference are strict_model_accepted in that exercise.
+
+.PP
+This historical result promises no identical acceptance for a real observation. motion_measured, automatic_search_run and natural_positive_validated remain false. The code alone does not replace states; a preserved strict refusal can remain in a complete inspection.
+
+.SS "After the steps"
+.PP
+If the output is partial, keep the files and read the reasons before another run. Do not force checks or alter headers. Return to the canonical guide for limits and detailed results.
+
+.SS "Related links"
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#2\-preparing\-tools\-and\-outputs)
+
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#3\-making\-the\-entirely\-synthetic\-exercise)
+
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#4\-observing\-the\-invented\-session)
+
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#9\-checking\-the\-learning\-path)
+
+Read the states (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/observation\-states.dita#observation\-states)
+
+Preserve an existing output (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/existing\-output.dita#existing\-output)
+
+.SH "Read S1 inspection states"
+.PP
+S1 appendix: observation\-states
+.PP
+Read the report and reasons; do not infer a measurement or identity from a code.
+
+.SS "States and codes"
+.PP
+The codes below apply to the S1 script; they do not replace those of the twelve gar commands.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Value
+T}|T{
+Meaning
+T}
+_
+T{
+\f[CW]reference_identity\f[]
+T}|T{
+First frame as the reference; no independent control measured against itself.
+T}
+T{
+\f[CW]strict_model_accepted\f[]
+T}|T{
+The six strict model criteria are met; this does not measure a condensation.
+T}
+T{
+\f[CW]strict_model_refused\f[]
+T}|T{
+Criteria not met; aligned panel unavailable, epoch retained.
+T}
+T{
+\f[CW]unavailable\f[]
+T}|T{
+An error or prerequisite prevents observation; read the reason.
+T}
+T{
+\f[CW]0\f[]
+T}|T{
+Complete inspection under the recipe; it can include a preserved strict refusal.
+T}
+T{
+\f[CW]2\f[]
+T}|T{
+Partial inspection or preserved refusal; an argparse error can also return 2 before inspection.
+T}
+T{
+\f[CW]1\f[]
+T}|T{
+Global refusal or error; partial products can remain.
+T}
+T{
+\f[CW]motion_measured = false\f[]
+T}|T{
+No condensation displacement measured.
+T}
+T{
+\f[CW]automatic_search_run = false\f[]
+T}|T{
+No automatic moving\-object search run.
+T}
+T{
+\f[CW]natural_positive_validated = false\f[]
+T}|T{
+No natural positive control validated.
+T}
+.TE
+.SS "Files and evidence"
+.PP
+observation.json preserves coverage, provenance, checks and states. epochs.csv contains the eight epochs. source_profile preserves sources actually imported; all_inputs_unchanged summarises integrity and must be read with per\-copy details. Possible media are first.png, contact\-sheet.png and comparison.gif.
+
+.PP
+Complete means complete relative to the supplied inventory. An unknown is not zero; a refusal is not an absence of an object. Declared times are not qualified UTC.
+
+.SS "Related links"
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#7\-keeping\-refusals\-and\-unknowns)
+
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#4\-observing\-the\-invented\-session)
+
+Inspection limits (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/inspection\-vs\-measurement.dita#inspection\-vs\-measurement)
+
+.SH "The destination already exists"
+.PP
+S1 appendix: existing\-output
+.PP
+Preserve earlier runs and choose a new output without overwriting files.
+
+.SS "Symptom"
+.PP
+Synthetic generation or inspection refuses an existing destination. Products can also remain after a writing error.
+
+.SS "Cause"
+.PP
+The script requires a new destination. It does not replace an earlier run and has no archive\-survey \-\-resume option.
+
+.RS
+.IP \(bu 2
+.PP
+Keep the existing directory and its messages.
+
+.SS "Expected result"
+.PP
+Evidence from the earlier run remains available; no deletion is needed.
+
+
+.IP \(bu 2
+.PP
+Choose a new name under local/ for the affected output.
+
+.PP
+If generation is refused, also adapt its inventory and workset paths in the inspection call. If only inspection is repeated, keep verified copies and change only its output.
+
+.SS "Expected result"
+.PP
+The new destination does not yet exist and remains inside the authorised boundary.
+
+
+.IP \(bu 2
+.PP
+Return to the corresponding canonical guide step and read the new code and report.
+
+.SS "Expected result"
+.PP
+Another refusal retains its reason. Code 0 establishes no astronomical identity.
+
+
+.RE
+.SS "Related links"
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#7\-keeping\-refusals\-and\-unknowns)
+
+Canonical Markdown source, state at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (optional external resource) (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/en/OBSERVER\-SEANCE\-COMPLETE.md#3\-making\-the\-entirely\-synthetic\-exercise)
+
+Synthetic recipe (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/inspect\-synthetic\-session.dita#inspect\-synthetic\-session)
+

@@ -3266,3 +3266,74 @@ Points are prepared; fitting and independent controls remain to be done.
 **Software check.** All 129 S1/S2A tests pass together from clean code `4ac1f1e`, including 71 new synthetic cases.
 The 198 older Python files remain exact; only the version number changes in the older `__init__.py`.
 The prepared environment is reused, without qualifying a fresh Windows installation, child comprehension or natural-positive recovery.
+
+## 66. Build the same manual in four formats
+
+**Goal.** Edit an explanation once, then find it in all four editions of the manual.
+**DITA sources** are structured texts that tools read before they make documents.
+A **map** is their organised list. The manual has one French map and one English map.
+This chapter covers the twelve-command manual; the complete tutorial remains a separate document.
+
+### Prepare and build
+
+1. Open the [manual guide](MANUEL-CLI.md#3-prepare-publishing-tools-if-needed).
+2. Prepare the listed tools and their local configuration.
+3. Open PowerShell at the root of your project copy.
+4. If the following destination does not exist, run this command.
+
+```powershell
+powershell -File .\scripts\build-cli-manual.ps1 -Output .\local\manuals-man4-01
+$LASTEXITCODE
+```
+
+**Expected result.** Code `0` means that all four formats were generated in both languages.
+The `publication.json` report retains their states and file hashes.
+A hash helps check that a file's bytes have not changed.
+If a step fails, the final code is nonzero. Keep partial results and read the logs.
+If the destination already exists, choose another name; do not erase the previous trial.
+
+### Find the results
+
+| Format | French, below the destination | English, below the destination |
+|---|---|---|
+| Printable PDF | `fr/pdf/manual.pdf` | `en/pdf/manual.pdf` |
+| Offline HTML | `fr/html/index.html` | `en/html/index.html` |
+| Man pages for a compatible reader | `fr/man/man1/gar.1` and twelve command pages | `en/man/man1/gar.1` and twelve command pages |
+| GNU Info for a terminal | `fr/info/gar.info` | `en/info/gar.info` |
+
+The `.texi` file is a generated intermediate for GNU Info. It is not a LaTeX source to maintain.
+DITA-OT produces the PDF with Apache FOP. No LaTeX tool is required for this manual.
+The scientific article retains its separate LaTeX workflow.
+
+![Actual preview of page 5 in the generated English manual, with the complete diagram and its description](../images/apercu-manuel-dita-en.png)
+
+**Read without the image.** DITA topics pass validation, then supply PDF, HTML, man and Info.
+Each product then needs a reading check. The complete Markdown tutorial stays separate.
+This image is a rendering of the actual PDF page, with no astronomical observation.
+
+### Make a correction
+
+1. Open the relevant topic under `docs/dita/fr/`.
+2. Revise its mirror under `docs/dita/en/` with the same facts and commands.
+3. If a figure changes, preserve its caption, alternative text and description.
+4. Rebuild in a new destination.
+5. Open both editions and check the correction in each format.
+
+Do not edit generated products by hand. The guide explains prerequisites, styles and possible errors.
+Project writing rules still apply: plain language, short steps, defined terms and described images.
+
+### Understand what was checked
+
+The delivery uses 56 XML documents, checked separately for syntax and against official DITA 1.3 XSDs.
+All 41 publisher tests pass; a separate scenario genuinely executed the twelve commands on synthetic workshops.
+Both PDFs contain 33 pages, a table of contents, 28 bookmarks and embedded fonts.
+Pages were rendered for inspection; commands and accented characters were also checked.
+HTML was opened offline at an emulated width of 390 pixels, with keyboard navigation.
+All 26 man pages were rendered; 14 retain line-adjustment warnings for long links.
+GNU Info allowed a menu and then an internal cross-reference to be followed in each language.
+
+PDF link destinations were checked in their structure.
+Clicking inside the PDF remains to be checked: the reader interaction tool was unavailable.
+PDF running headers can name the next topic while a page continues the previous one; also read the content headings.
+The [detailed matrix](../manual-cli/VERIFICATION.en.md) separates completed and open checks.
+No child trial, complete WCAG audit, formal ISO review or PDF/UA compliance is claimed.

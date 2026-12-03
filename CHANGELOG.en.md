@@ -4,11 +4,12 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
-## 0.17.0-alpha.5 — guided reference and structured manual, in preparation
+## 0.17.0-alpha.5 — guided reference and four-format DITA manual
 
 - Separate experimental recipe to assess one native frame: fixed apertures, saturation and preparation of stellar references. This diagnostic validates no condensation centre, displacement or registration model.
 - S2A checks: 71 new synthetic cases, 129 S1/S2A tests passed together from a clean copy. FR/EN guide and chapter 65 with two synthetic figures; exercises and existing-output refusal reproduced. New real results stay private.
-- DITA 1.3 manual and FR/EN man pages planned; validation and findings will be recorded after execution.
+- FR/EN DITA 1.3 CLI manual: one command for PDF2/FOP, offline HTML5, thirteen man pages and GNU Info per language, without LaTeX. Useful content preserved and scientific article exact. All 56 XML documents validated against official XSDs; 41 lightweight tests and twelve actual synthetic CLI examples checked.
+- Restructured README, synchronised writing rules, illustrated tutorial 66 and dated reading matrix. Each PDF has 33 pages and embedded fonts; interactive PDF link activation remains open and 14 groff warnings are retained. No WCAG/PDF-UA audit or beginner trial claimed.
 - Consistent `0.17.0-alpha.5` and `0.17.0a5` numbers. Historical engines, thresholds, results and commands preserved; no automatic tag or release.
 
 ## 0.17.0-alpha.4 — inspect a complete session before moving-object measurement

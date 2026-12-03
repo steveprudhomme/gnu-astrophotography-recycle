@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/concept.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<concept id="inspection-vs-measurement" xml:lang="fr">
+<title>Distinguer inspection et mesure</title>
+<shortdesc>Une inspection rend visibles des contrôles ; elle ne mesure pas encore le mouvement d’une condensation.</shortdesc>
+<prolog><metadata><othermeta name="source-commit" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="canonical-source" content="../../OBSERVER-SEANCE-COMPLETE.md#1-comprendre-les-mots"/><othermeta name="derivation-status" content="prototype-derived-markdown-canonical"/></metadata></prolog>
+<conbody>
+<p>Une pose est une image individuelle. Un inventaire est la liste fournie des fichiers ; un workset contient leurs copies locales vérifiées.</p>
+<p>Une séance complète est ici complète relativement à cet inventaire. Cela ne prouve pas que toutes les observations physiques de l’archive sont inventoriées.</p>
+<p>L’inspection vérifie toutes les copies de la séance choisie, puis décode huit époques fixées avant les pixels. Vérifier une copie ne signifie pas analyser tous ses pixels.</p>
+<p>Le recalage place les étoiles dans un même repère. La première pose est une référence identité : la comparer à elle-même ne mesure pas un contrôle indépendant.</p>
+<p>Un contrôle accepté ne mesure ni centre, déplacement ou vitesse d’une condensation. La région de la condensation n’est pas encore exclue du recalage.</p>
+<p>Une tache visible et un nom de cible ne confirment pas une comète. Le contrôle positif naturel et la récupération automatique restent distincts et non validés par ces vues.</p>
+<p>Les temps restent déclarés : ces images ne qualifient ni UTC, géométrie absolue ou photométrie. Les rapports et médias réels restent privés.</p>
+<p>Ce sujet est un prototype dérivé. Le texte Markdown indiqué ci-dessous reste canonique ; aucune migration complète ou qualification scientifique n’est annoncée.</p>
+</conbody>
+<related-links><link href="../../OBSERVER-SEANCE-COMPLETE.md#1-comprendre-les-mots" format="markdown"><linktext>Source Markdown canonique, état au commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)</linktext></link><link href="../../OBSERVER-SEANCE-COMPLETE.md#8-ce-que-cette-étape-permet-de-conclure" format="markdown"><linktext>Source Markdown canonique, état au commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80 (ressource externe facultative)</linktext></link><link href="inspect-synthetic-session.dita#inspect-synthetic-session" format="dita"><linktext>Observer un exercice fictif</linktext></link></related-links>
+</concept>

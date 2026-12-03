@@ -1,0 +1,113 @@
+." t
+.TH "GAR-ARCHIVE-SURVEY" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "archive\-survey"
+.PP
+Examiner les copies locales et rendre compte de chaque fichier inventorié. Une couverture complète ne valide pas les candidats.
+
+.SS "Syntaxe"
+.nf
+.ft CW
+gar archive\-survey inventory \-\-workset WORKSET [WORKSET ...] \-\-output OUTPUT [\-\-local\-root LOCAL_ROOT] [\-\-resume] [\-\-exploratory\-registration] [\-\-shift\-stack] [\-\-gallery GALLERY] [\-\-references REFERENCES] [\-\-source\-map SOURCE_MAP] [\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB]
+.ft
+.fi
+.PP
+Examiner les copies locales et rendre compte de chaque fichier inventorié. Une couverture complète ne valide pas les candidats.
+
+.SS "Arguments et options"
+.PP
+Chaque commande accepte aussi \f[CW]\-h\f[] et \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Sens, défaut et condition
+T}
+_
+T{
+\f[CW]inventory\f[]
+T}|T{
+Manifeste local d’inventaire.
+T}
+T{
+\f[CW]\-\-workset WORKSET [WORKSET ...]\f[]
+T}|T{
+Un ou plusieurs manifestes de copies vérifiées ; obligatoire.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Dossier de rapports privés ; nouveau, sauf reprise autorisée.
+T}
+T{
+\f[CW]\-\-local\-root LOCAL_ROOT\f[]
+T}|T{
+Racine privée ; défaut : local/ du dossier courant. Une autre racine exige son enregistrement explicite existant.
+T}
+T{
+\f[CW]\-\-resume\f[]
+T}|T{
+Reprendre seulement avec les mêmes entrées et le même code ; ne force aucun contrôle.
+T}
+T{
+\f[CW]\-\-exploratory\-registration\f[]
+T}|T{
+Profil de recalage faible séparé ; aucune qualification scientifique.
+T}
+T{
+\f[CW]\-\-shift\-stack\f[]
+T}|T{
+Recherche profonde sur une grille bornée ; alertes non calibrées.
+T}
+T{
+\f[CW]\-\-gallery GALLERY\f[]
+T}|T{
+Nouveau dossier de galerie privée dans la racine locale.
+T}
+T{
+\f[CW]\-\-references REFERENCES\f[]
+T}|T{
+Fichier d’éphémérides locales explicite ; aucune requête réseau.
+T}
+T{
+\f[CW]\-\-source\-map SOURCE_MAP\f[]
+T}|T{
+Table JSON locale de provenance : ancien chemin vers identifiant complet.
+T}
+T{
+\f[CW]\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB\f[]
+T}|T{
+Entier strictement positif ; défaut : 256 Mio estimés de chargement.
+T}
+.TE
+.SS "Code propre à cette commande"
+.PP
+0 : archive_fully_analysed vrai ; 2 : couverture incomplète selon ce bilan. Lire aussi chaque raison et chaque refus.
+
+.SS "Exemple fictif vérifié"
+.PP
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans le chapitre des exemples. Choisir une racine encore inexistante.
+
+.PP
+Préparation et ordre des appels (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/fr/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Exécuter cette commande sur l’atelier préparé.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe archive\-survey local/man4\-cli\-demo/archive/development/inventory.json \-\-workset local/man4\-cli\-demo/archive/development/workset.json \-\-output local/man4\-cli\-demo/archive\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Résultat observé dans l’essai fictif : code 0. Le rapport produit est local/man4\-cli\-demo/archive\-report/survey.json.
+
+.PP
+Les arguments ont traversé le parseur CLI et les vrais calculs. Les données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni une validation scientifique.
+
+.PP
+Le code 0 décrit l’achèvement ou les critères de cette commande. Il ne confirme ni identité, horloge ou contrôle positif naturel.
+

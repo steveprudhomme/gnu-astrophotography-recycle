@@ -1,0 +1,4 @@
+# FR : Outils facultatifs de validation documentaire ; pas de dépendance de gar.
+# EN: Optional documentation validation tools; not a gar runtime dependency.
+# DITA 1.3 official grammars are retrieved separately and remain under local/.
+lxml==6.2.1

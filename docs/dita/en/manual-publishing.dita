@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/concept.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<concept id="manual-publishing" xml:lang="en">
+<title>Publish the DITA manual in four formats</title><shortdesc>One editorial source, with checked derivatives.</shortdesc>
+<prolog><metadata><othermeta name="editorial-status" content="canonical-cli-manual"/><othermeta name="publication-plan" content="510ed1256a81f306cc88d6a4670c6c9058d75a4e"/><othermeta name="initial-editorial-tex-sha256" content="2acb0b6cb0d0f94ae88e1744859a687681409e556fbb8116573496ed85162a66"/><othermeta name="migration-plan" content="7d3d7351fcb981e83db719eced127ab88f9d1b74"/><othermeta name="initial-cli-baseline" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="migration-origin" content="PUB-01 à PUB-04 / PUB-01 to PUB-04 @ 7d3d7351fcb981e83db719eced127ab88f9d1b74"/></metadata></prolog>
+<conbody>
+<section id="manual-publishing-s01"><title>Understand the shared source</title><p>Both maps and their topics are the CLI manual’s only editorial sources. PDF, HTML, man pages, .texi sources and Info files are generated.</p><p>DITA-OT 4.4.2 produces PDF2 with Apache FOP and HTML5. The same graph supplies roff and Texinfo; makeinfo/texi2any compiles the Info file.</p><p>Texinfo is GNU Info’s source format; it is not LaTeX. Do not edit generated outputs by hand.</p><p>The four S1 topics remain an appendix derived from the Markdown guide at commit 5c48eb95e887c4fbdec709b336a5170b0f1a8d80. Other documents remain separate.</p></section><section id="manual-publishing-s02"><title>Prepare optional tools</title><p>Reading outputs does not require build tools. Prepare them only to rebuild the manual, with assistance when needed.</p><p>This delivery’s environment: Windows 11, Python 3.12 or later, portable modern Java, DITA-OT 4.4.2 and included Apache FOP.</p><p>DITA-OT requires Java 17 or later. Use a portable Temurin 21 JRE. Prepare Noto Sans and Noto Sans Mono fonts in the local FOP configuration.</p><p>GNU makeinfo/texi2any 7.1, GNU Info 7.1 and groff 1.23.0 are available in WSL Ubuntu 24.04.1 in the checked environment.</p><p>This does not prove native Windows Info reading. An available tool does not prove that the delivered manual was read.</p><p><xref href="https://github.com/dita-ot/dita-ot/releases/tag/4.4.2" scope="external" format="html">DITA-OT 4.4.2 — optional external official download</xref>. Official ZIP SHA-256: <codeph>9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3</codeph>.</p><p><xref href="https://adoptium.net/temurin/releases/?version=21" scope="external" format="html">Temurin 21 — optional external preparation</xref>. Choose a portable archive and verify its official hash before extraction. This chain requires no system installer or LaTeX tool.</p><p>Tools, caches and third-party licences stay local. Do not execute the 14-link kit’s script; it is not this chain.</p></section><section id="manual-publishing-s03"><title>Prepare a reproducible new checkout</title><p>These steps target a new checkout without local/doc-tools. At the project root, keep the same PowerShell window.</p><p>The ten resources and their destinations are pinned in requirements/manual-tools.lock.json. Do not change their hashes to bypass a refusal.</p><p>WSL Ubuntu and GNU tools are existing prerequisites or require manual installation. This recipe does not install them.</p><p>Only this preparation explicitly downloads public documentation tools. The subsequent build stays offline; no astronomical data are transmitted.</p><ol><li><p>If .venv is absent, create the environment with Python 3.12 or later.</p><codeblock>if (-not (Test-Path -LiteralPath &#x27;.venv/Scripts/python.exe&#x27;)) {
+    python -m venv .venv
+    if ($LASTEXITCODE -ne 0) { throw &#x27;Python environment creation failed.&#x27; }
+}</codeblock><p>Expected result: .venv/Scripts/python.exe exists; preserve any error before continuing.</p></li><li><p>Install the documentation dependency in that environment.</p><codeblock>.\.venv\Scripts\python.exe -m pip install -r requirements/docs-tested.txt
+if ($LASTEXITCODE -ne 0) { throw &#x27;Documentation dependency installation failed.&#x27; }</codeblock><p>Expected result: lxml is installed in .venv; this publication needs no additional scientific dependency.</p></li><li><p>Download the ten locked resources into a new cache.</p><codeblock>$ErrorActionPreference = &#x27;Stop&#x27;
+$manualLock = Get-Content -LiteralPath &#x27;requirements/manual-tools.lock.json&#x27; -Raw | ConvertFrom-Json
+if (@($manualLock.resources).Count -ne 10) {
+    throw &#x27;Unexpected manual resource list; preserve the lock file.&#x27;
+}
+$manualCache = &#x27;local/doc-tools&#x27;
+if (Test-Path -LiteralPath $manualCache) {
+    throw &#x27;Documentation cache already exists; preserve its files and evidence.&#x27;
+}
+$manualDownloads = Join-Path $manualCache &#x27;tool-downloads&#x27;
+New-Item -ItemType Directory -Path $manualDownloads -Force | Out-Null
+foreach ($resource in $manualLock.resources) {
+    $downloadedFile = Join-Path $manualDownloads $resource.filename
+    Invoke-WebRequest -Uri $resource.url -OutFile $downloadedFile -ErrorAction Stop
+}</codeblock><p>Expected result: three ZIPs, six TTF fonts and their licence are downloaded; no archive is extracted yet.</p></li><li><p>Check every hash before any extraction.</p><codeblock>foreach ($resource in $manualLock.resources) {
+    $downloadedFile = Join-Path $manualDownloads $resource.filename
+    $resourceSha = (Get-FileHash -LiteralPath $downloadedFile -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($resourceSha -ne $resource.sha256) {
+        throw (&#x27;SHA-256 mismatch; stop before extraction: &#x27; + $resource.filename)
+    }
+}
+&#x27;All 10 resource hashes match the lock.&#x27;</codeblock><p>Expected result: the message confirms ten matching hashes. Otherwise stop and preserve files and errors.</p></li><li><p>If hashes match, extract archives and place fonts.</p><codeblock>foreach ($resource in $manualLock.resources) {
+    $downloadedFile = Join-Path $manualDownloads $resource.filename
+    $resourceSha = (Get-FileHash -LiteralPath $downloadedFile -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($resourceSha -ne $resource.sha256) {
+        throw (&#x27;Resource changed; stop before extraction: &#x27; + $resource.filename)
+    }
+    if ($resource.PSObject.Properties.Name -contains &#x27;extract_to&#x27;) {
+        Expand-Archive -LiteralPath $downloadedFile -DestinationPath $resource.extract_to -ErrorAction Stop
+    } else {
+        New-Item -ItemType Directory -Path $resource.destination -Force | Out-Null
+        $installedResource = Join-Path $resource.destination $resource.filename
+        if (Test-Path -LiteralPath $installedResource) {
+            throw (&#x27;Destination already exists; preserve it: &#x27; + $installedResource)
+        }
+        Copy-Item -LiteralPath $downloadedFile -Destination $installedResource -ErrorAction Stop
+    }
+}
+Test-Path -LiteralPath &#x27;local/doc-tools/dita-ot-4.4.2/bin/dita.bat&#x27;
+Test-Path -LiteralPath &#x27;local/doc-tools/dita-1.3/tech-content-grammars/catalog.xml&#x27;
+Test-Path -LiteralPath &#x27;local/doc-tools/fonts/NotoSans-Regular.ttf&#x27;</codeblock><p>Expected result: all three tests display True. DITA-OT, JRE, grammars and fonts occupy their locked destinations.</p></li><li><p>With WSL Ubuntu already prepared, read GNU tool versions.</p><codeblock>wsl.exe -d Ubuntu --exec /usr/bin/makeinfo --version
+wsl.exe -d Ubuntu --exec /usr/bin/info --version
+wsl.exe -d Ubuntu --exec /usr/bin/groff --version</codeblock><p>Expected result in the checked environment: makeinfo/Info 7.1 and groff 1.23.0. An error requires reviewing this prerequisite.</p></li><li><p>Generate the local configuration with the project configurator.</p><codeblock>.\.venv\Scripts\python.exe scripts/configure_manual_tools.py
+$LASTEXITCODE</codeblock><p>Expected result: code 0 and local/doc-tools/manual-tools.json produced. dita-java.args and fop-fonts.xml are also generated locally.</p></li></ol><p>The configurator checks resources already present. It downloads and installs nothing and performs no astronomical analysis. Its argument file passes libraries to Java; its FOP configuration identifies local fonts. tools.example.json illustrates the format with fictional paths: do not copy it as a ready configuration.</p><p>If a cache or configuration already exists, preserve its files and evidence. Do not erase an error to force a build.</p></section><section id="manual-publishing-s04"><title>Build and locate outputs</title><p>With tools and configuration ready, choose an output that does not yet exist under local/.</p><codeblock>powershell -File .\scripts\build-cli-manual.ps1 -Output .\local\manuals-man4-01</codeblock><p>This command handles both languages. It defaults to .venv/Scripts/python.exe and local/doc-tools/manual-tools.json.</p><p>The wrapper’s -Python and -ToolsConfig options select prepared tools. They are not gar options.</p><p>Official XSD validation and link checks precede rendering. Independent stages remain checked if one format fails.</p><p>Incomplete output retains errors and logs, with a nonzero final code. Do not publish only successful products as a complete manual.</p><simpletable><sthead><stentry>Output</stentry><stentry>Path under the destination</stentry><stentry>Useful check</stentry></sthead><strow><stentry>PDF</stentry><stentry><codeph>fr/pdf/manual.pdf</codeph></stentry><stentry>Open pages, contents, bookmarks, accents and cross-references</stentry></strow><strow><stentry>HTML5</stentry><stentry><codeph>fr/html/index.html</codeph></stentry><stentry>Open offline and follow local links</stentry></strow><strow><stentry>man</stentry><stentry><codeph>fr/man/man1/</codeph></stentry><stentry>Display gar.1 and twelve gar-*.1 pages</stentry></strow><strow><stentry>Info</stentry><stentry><codeph>fr/info/gar.info</codeph></stentry><stentry>Open Top, a menu, a node and a cross-reference</stentry></strow></simpletable><p>The same paths start with en/ for English. The .texi sources are generated, never editorial.</p></section><section id="manual-publishing-s05"><title>Separate evidence and limits</title><p>Keep hashes of sources, styles, images, tools and outputs. Compare labels and commands in each language and format.</p><p>HTML5 uses local resources, without a CDN. External links are optional for reading the manual offline.</p><p>In a terminal, captions, alternative text and descriptions convey figures. Do not reserve an instruction or result for an image.</p><p>Check keyboard, focus, contrast and narrow-screen reading for the material. A beginner trial stays open until performed.</p><p>DITA or PDF2 does not automatically establish WCAG AA, reading criterion 3.1.5 AAA or PDF/UA. The accompanied goal from age 10 remains separate.</p><p>Earlier manual TeX trials remain historical. The scientific LaTeX article and its own pipeline remain separate and intact.</p><p>No documentation format confirms an identity, motion, clock or scientific validity.</p></section>
+</conbody>
+</concept>

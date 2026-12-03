@@ -1,0 +1,68 @@
+." t
+.TH "GAR-TIME-EVIDENCE" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "time\-evidence"
+.PP
+Préparer un dossier de preuves temporelles depuis les en\-têtes des copies. Produire un dossier ne mesure pas l’horloge.
+
+.SS "Syntaxe"
+.nf
+.ft CW
+gar time\-evidence workset \-\-output OUTPUT
+.ft
+.fi
+.PP
+Préparer un dossier de preuves temporelles depuis les en\-têtes des copies. Produire un dossier ne mesure pas l’horloge.
+
+.SS "Arguments et options"
+.PP
+Chaque commande accepte aussi \f[CW]\-h\f[] et \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Sens, défaut et condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Manifeste de copies locales vérifiées.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Nouveau dossier privé sous local/ de la copie source.
+T}
+.TE
+.SS "Code propre à cette commande"
+.PP
+2 : dossier produit, horloge non qualifiée et export temporel scientifique refusé.
+
+.SS "Exemple fictif vérifié"
+.PP
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans le chapitre des exemples. Choisir une racine encore inexistante.
+
+.PP
+Préparation et ordre des appels (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/fr/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Exécuter cette commande sur l’atelier préparé.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe time\-evidence local/man4\-cli\-demo/workset/workset.json \-\-output local/man4\-cli\-demo/time\-evidence
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Résultat observé dans l’essai fictif : code 2. Le rapport produit est local/man4\-cli\-demo/time\-evidence/time\-evidence.json.
+
+.PP
+Les arguments ont traversé le parseur CLI et les vrais calculs. Les données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni une validation scientifique.
+
+.PP
+Le code 2 reste attendu ici. Lire les raisons du rapport ; ne pas le transformer en qualification ou en zéro mesuré.
+

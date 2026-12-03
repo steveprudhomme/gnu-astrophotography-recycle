@@ -1,0 +1,88 @@
+." t
+.TH "GAR-ARCHIVE-GALLERY" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "archive\-gallery"
+.PP
+Create private media for a local survey or selected candidates. Deferred media remain distinct from an absent candidate.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar archive\-gallery survey \-\-output OUTPUT [\-\-candidate CANDIDATE [CANDIDATE ...]] [\-\-media\-limit MEDIA_LIMIT] [\-\-local\-root LOCAL_ROOT] [\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB]
+.ft
+.fi
+.PP
+Create private media for a local survey or selected candidates. Deferred media remain distinct from an absent candidate.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]survey\f[]
+T}|T{
+Local survey JSON report.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private gallery directory.
+T}
+T{
+\f[CW]\-\-candidate CANDIDATE [CANDIDATE ...]\f[]
+T}|T{
+One or more exact identifiers; without this option, use the gallery’s default selection.
+T}
+T{
+\f[CW]\-\-media\-limit MEDIA_LIMIT\f[]
+T}|T{
+Integer; default: 12 media items. Gallery checks still apply.
+T}
+T{
+\f[CW]\-\-local\-root LOCAL_ROOT\f[]
+T}|T{
+Private root; default: local/ in the current directory; another root must be explicitly registered.
+T}
+T{
+\f[CW]\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB\f[]
+T}|T{
+Strictly positive integer; default: 256 MiB estimated per frame.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: gallery written; read its available, deferred and refused media. This code validates no candidate.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe archive\-gallery local/man4\-cli\-demo/archive\-report/survey.json \-\-output local/man4\-cli\-demo/archive\-gallery \-\-media\-limit 1
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/archive\-gallery/gallery.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+

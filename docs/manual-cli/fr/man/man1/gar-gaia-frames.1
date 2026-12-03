@@ -1,0 +1,78 @@
+." t
+.TH "GAR-GAIA-FRAMES" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "gaia\-frames"
+.PP
+Comparer hors ligne à Gaia les étoiles réservées des poses recalées, avec un catalogue local.
+
+.SS "Syntaxe"
+.nf
+.ft CW
+gar gaia\-frames workset \-\-registration REGISTRATION \-\-catalog CATALOG \-\-output OUTPUT
+.ft
+.fi
+.PP
+Comparer hors ligne à Gaia les étoiles réservées des poses recalées, avec un catalogue local.
+
+.SS "Arguments et options"
+.PP
+Chaque commande accepte aussi \f[CW]\-h\f[] et \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Sens, défaut et condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Manifeste de copies locales vérifiées.
+T}
+T{
+\f[CW]\-\-registration REGISTRATION\f[]
+T}|T{
+Rapport local de recalage obligatoire.
+T}
+T{
+\f[CW]\-\-catalog CATALOG\f[]
+T}|T{
+Catalogue local obligatoire ; aucune récupération réseau.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Nouveau dossier privé sous local/ de la copie source.
+T}
+.TE
+.SS "Code propre à cette commande"
+.PP
+0 : all_criteria_passed vrai ; 2 : au moins un contrôle non satisfait.
+
+.SS "Exemple fictif vérifié"
+.PP
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans le chapitre des exemples. Choisir une racine encore inexistante.
+
+.PP
+Préparation et ordre des appels (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/fr/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Exécuter cette commande sur l’atelier préparé.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe gaia\-frames local/man4\-cli\-demo/gaia/workset.json \-\-registration local/man4\-cli\-demo/registration/registration.json \-\-catalog local/man4\-cli\-demo/gaia/catalog.csv \-\-output local/man4\-cli\-demo/gaia\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Résultat observé dans l’essai fictif : code 0. Le rapport produit est local/man4\-cli\-demo/gaia\-report/gaia\-frames.json.
+
+.PP
+Les arguments ont traversé le parseur CLI et les vrais calculs. Les données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni une validation scientifique.
+
+.PP
+Le code 0 décrit l’achèvement ou les critères de cette commande. Il ne confirme ni identité, horloge ou contrôle positif naturel.
+

@@ -2,6 +2,25 @@
 
 [Version française](../LICENCES-TIERCES.md).
 
+## Optional DITA manual tools — 3 December 2026
+
+These tools build documentation; they are not dependencies of the scientific engine.
+Prepared archives and fonts remain in `local/`, with their notices.
+The [documentation lock](../../requirements/manual-tools.lock.json) lists official sources and hashes.
+
+| Item | Use | Notice read in the local distribution |
+|---|---|---|
+| lxml 6.2.1 | XML and XSD validation | Three-clause BSD for lxml; native libraries retain their own notices |
+| DITA-OT 4.4.2 and bundled Apache FOP | HTML5 and PDF2 | DITA-OT Apache 2.0 licence; also retain notices for bundled components |
+| Temurin JRE 21.0.13.1+2 | Run DITA-OT | GPL version 2, Classpath clarification and notices for the relevant components |
+| Noto Sans and Noto Sans Mono | PDF text and commands | SIL Open Font License 1.1; notices remain with cached fonts |
+| Installed GNU Texinfo/Info and groff | Info compilation and terminal reading | Existing system tools; their distributions and notices remain separate |
+
+The repository publishes original sources and generated manuals, not these third-party archives or executables.
+Fonts embedded in a PDF retain their rights; they do not change the licence of the original text.
+This inventory is not a complete audit of transitive dependencies or a future binary package.
+The scientific article's LaTeX workflow remains separate and preserved.
+
 ## Satellite recipe — 18 November 2026
 
 The optional recipe adds SGP4 2.27 and PyProj 3.8.0, declared MIT in installed distributions.
