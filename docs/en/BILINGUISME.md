@@ -7,6 +7,65 @@ This guide organises the work. It does not claim the entire project is already b
 The [writing guide](../REDACTION-ACCESSIBLE.md) applies to both versions, preserving the same results and limitations.
 The educational aim from age 10 remains separate from certification or testing with children.
 
+## Global editorial coverage — 3 December 2026
+
+The [common rules](REDACTION-ACCESSIBLE.md#common-rules-for-every-material--3-december-2026) now apply to every documentation material.
+The target is WCAG 2.2 AA with reading criterion 3.1.5 AAA; French and English preserve the same facts.
+The four Diátaxis needs and troubleshooting by symptom organize entry points.
+English uses ASD-STE100 Issue 9 as a reference; formal ISO/IEC/IEEE 26514:2022 review remains open.
+These goals confer no conformance status on earlier materials.
+
+### Reuse inventories without erasing their history
+
+The [preserved snapshots](../i18n/inventory.json), batch reports below and the [code table](code-bilingue/README.md) remain starting points.
+They list paths, correspondences and dated checks, rather than uniform writing quality.
+Batch F records a mirror path for the 76 Markdown sources in its scope; that count remains attached to that batch.
+New pages enter tracking without rewriting earlier inventories or the versions they observed.
+No inventory in this batch reads FITS pixels or new real media.
+
+| Family and entry point | Presence to distinguish | Review under the 3 December rules |
+|---|---|---|
+| Manual and tutorial: [main tutorial](TUTORIEL.md) | English mirror present; chapters have dated reports | Global batch review open; preserve historical commands and results |
+| How-to guides: [navigation by need](LIRE-EN-DEUX-LANGUES.md) and [complete session](OBSERVER-SEANCE-COMPLETE.md) | FR/EN guides present within delivered scopes | Prioritize paths supporting the next scientific stage; do not extend their results |
+| References: [sources](SOURCES.md) and contracts linked through navigation | Mirrors present; titles, versions and limits preserved | Check reference structure, provenance, units and version differences; global coverage open |
+| Entry pages: [README](../../README.en.md) | Both languages restructured in this batch | Text agreement and links checked; display and beginner trial open |
+| Versions: [changelog](../../CHANGELOG.en.md) and [versioning](../../VERSIONING.en.md) | FR/EN pairs present | Preserve every historical report; revise new announcements in both languages |
+| Forms: [issues](../../.github/ISSUE_TEMPLATE/bug.en.md) and [pull request](../../.github/pull_request_template.en.md) | English companions present; default French pull-request template preserved | Check matching fields, data protection and instructions; no issue submission needed to read a template |
+| Help: [command interface](../../src/gar/cli.py) | A source commented in two languages does not localize its display | Continue label and help-path inventory; application changes require a separate plan |
+| Errors, reports and galleries: [reading states](PROFILS-NON-DEMANDES.md) | FR/EN explanations present; application messages remain separate | Record symptoms and exact text; plan localization and display separately |
+| Figures and manuscript: [illustrated study](article-satellites/README.md) | English guide and abstracts present; full manuscript and inscriptions are not all translated | Check descriptions, reading without colour and static equivalents; fabricate no screenshot or new real medium |
+
+This matrix tracks work; it is neither an accessibility audit nor a declaration of complete bilingual coverage.
+Official licence text and data are not rewritten to satisfy a style preference.
+
+### Preserve five independent evidence states
+
+| State to record for a batch | Evidence to retain |
+|---|---|
+| Presence | Files, languages, links and observed version |
+| Editorial review | Reviewed sections, terms, facts, units, results, limits and remaining open points |
+| Path executed | Exact commands, synthetic or authorized inputs, environment, code actually loaded, outputs and exit codes |
+| Display | Intended format and screen, keyboard, focus, contrast, narrow screen and check limits |
+| Beginner trial | Proposed task, date, obstacles and the person's explanation; open if no trial took place |
+
+For each state, indicate “checked within this scope”, “partial”, “not performed” or “to revisit”, with the reason.
+Presence does not prove review. An executed path does not prove reader understanding.
+An XML, link or sentence check does not replace testing an actual display.
+Early secondary education remains a writing reference; the accompanied tutorial from age 10 remains to be evaluated separately.
+
+### Prepare subsequent batches
+
+- [ ] Assign materials from preserved inventories to a matrix family, without resetting their old reports.
+- [ ] First review pages supporting a scientific result and their getting-started links.
+- [ ] Organize manual entry points as tutorial, how-to guide, reference and explanation, with troubleshooting by symptom.
+- [ ] Review release notes and forms when they next change in FR/EN.
+- [ ] Inventory visible help and errors before any application-translation plan; preserve exact labels in examples.
+- [ ] Check keyboard, contrast and narrow screens separately; record a beginner trial when actually performed.
+- [ ] Study complete ISO/IEC/IEEE 26514:2022 requirements if the text becomes legally available, before any formal claim.
+
+[ROADMAP documentation tasks](../../ROADMAP.en.md) retain batch assignments, criteria and publication.
+This stage authorizes no new analysis, threshold change, general migration or rewriting of scientific results.
+
 ## 1. See what exists
 
 An **inventory** lists materials requiring review.

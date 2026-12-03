@@ -6,6 +6,9 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.4 — observer une séance complète avant la mesure de mobile
 
+- Accueil FR/EN raccourci et réorganisé par besoin. Règles de rédaction étendues à tous les supports : cible WCAG 2.2 AA + 3.1.5 AAA, anglais guidé par ASD-STE100 édition 9 et accès Diátaxis. La couverture des anciens supports et les vérifications restantes sont suivies ; aucune conformité globale annoncée.
+- Vérifications logicielles S1 : 184 tests ciblés, dont 58 nouveaux, et exercices fictifs reproduits depuis une copie propre avec dépendances préparées. Les moteurs historiques restent exacts ; les limites scientifiques et les essais Windows interrompus sont conservés.
+
 - Nouvelle recette expérimentale d’observation d’une séance locale complète relativement à son inventaire, avec étiquette source explicite, contrôles d’intégrité et ressources avant pixels.
 - Huit époques prédéfinies, vues natives et contrôles stellaires stricts ; refus conservés, référence identité distincte, aucune recherche ou mesure de mobile déduite du GIF.
 - Exercice public fictif, guide FR/EN et tutoriel illustré. Les nouveaux médias et résultats réels restent privés.

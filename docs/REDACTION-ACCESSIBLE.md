@@ -17,6 +17,104 @@ Garder une date de récupération lorsque la page évolue régulièrement et n�
 Source vérifiée : [UQAM-APA, règles par type de ressource, page Web](https://style-apa.uqam.ca/regles-par-type-ressource/), consultée le 2 décembre 2026.
 Une date de manuel et une version de bibliothèque exécutée restent deux informations distinctes.
 
+## Règles communes à tous les supports — 3 décembre 2026
+
+Le mandat du mainteneur étend ces règles au manuel, aux tutoriels, guides, références, README, notes de version et formulaires.
+Il couvre aussi l’aide, les messages d’erreur, les rapports, les galeries et les descriptions d’images.
+Appliquer les règles à toute nouvelle rédaction et à chaque section révisée.
+Les anciens supports sont repris par lots, avec leurs preuves et leurs limites, selon le [suivi global](BILINGUISME.md#couverture-rédactionnelle-globale--3-décembre-2026).
+Une présence dans l’inventaire ne signifie pas que cette reprise est terminée.
+
+Le [guide de GNU Rebuild The Sky](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/blob/main/docs/redaction/README.md) sert de référence, à la demande du mainteneur.
+Le texte a été lu le 3 décembre 2026 par le connecteur GitHub, blob `94aaf6b222680e3a252a071ea707773234305df2`.
+Les règles sont adaptées aux usages de GNU Astrophotography Recycle ; les scripts, équipements, termes propres et bilans d’un autre projet ne sont pas importés.
+Une référence documentaire ne donne aucune autorisation d’exécuter ses commandes.
+
+### Fixer les objectifs sans les déclarer atteints
+
+La cible est **WCAG 2.2 niveau AA**, avec le critère **3.1.5 de niveau AAA** pour la lecture.
+Appliquer ce critère supplémentaire ne constitue ni une conformité AAA complète, ni une conformité AA déjà démontrée.
+Le début du secondaire est un repère de rédaction, pas un niveau scolaire validé.
+Le tutoriel accompagné dès 10 ans reste un objectif distinct, à vérifier auprès des personnes concernées.
+
+Pour l’anglais, utiliser **ASD-STE100, édition 9 de janvier 2025**, comme référence de rédaction technique simplifiée.
+Le français conserve les références de langage clair et le glossaire du projet.
+Une phrase courte ne démontre ni l’emploi du dictionnaire STE ni une conformité intégrale à ce standard.
+Les libellés scientifiques et les chaînes exactes du logiciel ne sont pas modifiés pour satisfaire un indicateur de style.
+
+Le contenu du manuel vise les besoins couverts par **ISO/IEC/IEEE 26514:2022**.
+La fiche officielle et son résumé ont été consultés ; le texte intégral payant n’a pas été acquis.
+La revue formelle de ses exigences reste donc ouverte. Aucun audit ou certificat ISO n’est annoncé.
+
+### Donner quatre accès et un dépannage par symptôme
+
+L’approche [Diátaxis](https://diataxis.fr/) distingue quatre besoins documentaires.
+Le projet organise ses accès autour de ces besoins, avec un dépannage directement accessible.
+
+| Besoin du lecteur | Contenu à fournir | Point d’entrée actuel |
+|---|---|---|
+| Apprendre | Un tutoriel accompagné, avec étapes et résultats à vérifier | [Parcours débutant](DEMARRER-DE-ZERO.md) |
+| Réaliser une tâche | Un guide pratique avec prérequis, action et résultat précis | [Préparer un pilote local](PREPARER-PILOTE-LOCAL.md) |
+| Consulter une référence | Les commandes, arguments, unités, formats et états exacts | [Contrat d’inventaire](CONTRAT-INVENTAIRE.md) et [contrat de fouille](CONTRAT-FOUILLE-ARCHIVES.md) |
+| Comprendre | Une explication des choix, hypothèses et limites | [Budget de chargement](BUDGET-CHARGEMENT.md) |
+| Résoudre un problème | Le symptôme, les vérifications, l’action utile et le résultat attendu | [Dépannage du parcours](DEMARRER-DE-ZERO.md#15-si-quelque-chose-ne-marche-pas) |
+
+Ces accès existent ; leur organisation complète et leur évaluation auprès des lecteurs restent à poursuivre.
+Ne pas transformer un tutoriel en catalogue exhaustif d’options ou une référence en récit des anciens lots.
+Conserver les bilans datés dans leurs documents et les relier depuis les pages d’accueil.
+
+### Réviser le texte et ses deux langues ensemble
+
+1. Nommer la tâche, le public, les prérequis et le résultat attendu avant les actions.
+2. Si une condition change l’action, écrire cette condition en premier.
+3. Donner une action par étape ; choisir un verbe concret et garder le même terme pour le même usage.
+4. Définir les mots techniques au premier emploi ; proposer une explication simple avant les détails.
+5. Reprendre les commandes, messages, noms de fichiers et libellés exactement comme ils existent.
+6. Modifier le français et l’anglais dans le même lot, avec les mêmes exemples, unités, résultats et réserves.
+7. Comparer les deux parcours ; consigner les commandes réellement exécutées et les différences d’environnement.
+
+Les repères restent 20 mots par instruction et 25 mots par phrase explicative, sans les traiter comme une preuve de compréhension.
+Un message applicatif ne se traduit pas silencieusement dans un exemple : expliquer son sens et planifier sa modification séparément.
+Les interfaces, calculs, seuils et résultats ne changent pas dans une simple révision rédactionnelle.
+
+### Vérifier l’affichage et la compréhension
+
+- Indiquer la langue de la page et des passages lorsque le format le permet ; conserver les liens réciproques FR/EN.
+- Garder des titres descriptifs et ordonnés, des liens explicites et des libellés compréhensibles hors de leur paragraphe.
+- Donner une alternative et une description aux images utiles ; distinguer dessin, exemple calculé et observation réelle.
+- Prévoir un équivalent fixe et textuel aux animations ; ne pas réserver une information à la couleur.
+- Vérifier le parcours au clavier, la visibilité du focus, les contrastes et la lecture sur écran étroit dans l’affichage visé.
+- Proposer à une personne débutante de trouver une étape, l’expliquer avec ses mots et réaliser la tâche.
+- Dater chaque vérification, décrire sa portée et conserver les obstacles ; marquer les essais non effectués comme ouverts.
+
+Un contrôle de liens ou de longueur des phrases ne remplace ni un essai de lecture ni un audit d’accessibilité.
+La page GitHub, le Markdown, le PDF et une galerie locale peuvent demander des vérifications différentes.
+
+### Sources vérifiées pour cette extension
+
+Consultation le **3 décembre 2026**. Les dates d’édition ci-dessous restent distinctes de cette date de consultation.
+
+Aerospace, Security and Defence Industries Association of Europe. (2025, janvier). *ASD-STE100 Simplified Technical English* (Issue 9). [PDF officiel](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf).
+L’[accueil officiel](https://www.asd-ste100.org/) et la [FAQ](https://www.asd-ste100.org/STE_faq.html) identifient cette édition.
+L’identification officielle a été vérifiée dans les résultats du domaine de l’éditeur ; l’ouverture du PDF a échoué dans l’outil.
+Aucune lecture intégrale ou vérification complète du vocabulaire STE n’est revendiquée ; le document n’est pas redistribué.
+
+GNU Rebuild The Sky. (s. d.). *Rédiger pour les personnes qui explorent le ciel*. Récupéré le 3 décembre 2026 du [guide du projet](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/blob/main/docs/redaction/README.md).
+Le contenu lu ne donne pas de date d’édition ; le blob ci-dessus identifie le texte consulté.
+
+International Organization for Standardization. (2022). *Systems and software engineering — Design and development of information for users* (ISO/IEC/IEEE 26514:2022). [Fiche officielle et résumé](https://www.iso.org/standard/77451.html).
+La fiche indique 64 pages ; seul son résumé public a été lu, sans acquisition du texte intégral.
+
+Procida, D. (s. d.). *Diátaxis*. Récupéré le 3 décembre 2026 du [site officiel](https://diataxis.fr/).
+La présentation des quatre besoins a été lue ; elle sert ici de méthode d’organisation, pas de certification.
+
+World Wide Web Consortium. (2024, 12 décembre). *Règles pour l’accessibilité des contenus web (WCAG) 2.2* (traduction française agréée publiée le 22 septembre 2026). [Texte officiel](https://www.w3.org/Translations/WCAG22-fr-20260922/).
+Les niveaux et le critère 3.1.5 ont été consultés ; aucun audit complet du projet n’en est déduit.
+
+Le ZIP fourni contient un script, des inventaires, un LISEZ-MOI et 14 raccourcis URL, pas les textes normatifs eux-mêmes.
+Les liens et téléchargements historiques ci-dessous gardent leurs preuves datées distinctes.
+Le script du ZIP n’est pas exécuté pour cette extension ; une liste de ressources n’accorde aucun droit de redistribution.
+
 ## Préparer une explication
 
 1. Nommer ce que la personne va apprendre.

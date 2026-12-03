@@ -7,6 +7,65 @@ Ce guide organise le travail. Il ne déclare pas tout le projet déjà bilingue 
 Le [guide de rédaction](REDACTION-ACCESSIBLE.md) s'applique aux deux versions, avec les mêmes résultats et les mêmes limites.
 L'objectif pédagogique dès 10 ans reste distinct d'une certification ou d'un essai avec des enfants.
 
+## Couverture rédactionnelle globale — 3 décembre 2026
+
+Les [règles communes](REDACTION-ACCESSIBLE.md#règles-communes-à-tous-les-supports--3-décembre-2026) s’appliquent désormais à tous les supports documentaires.
+La cible est WCAG 2.2 AA avec le critère de lecture 3.1.5 AAA ; le français et l’anglais gardent les mêmes faits.
+Les quatre besoins Diátaxis et le dépannage par symptôme organisent les accès.
+L’anglais prend ASD-STE100 édition 9 comme référence ; la revue formelle ISO/IEC/IEEE 26514:2022 reste ouverte.
+Ces objectifs ne donnent aucun statut de conformité aux anciens supports.
+
+### Réutiliser les relevés sans effacer leur histoire
+
+Les [instantanés conservés](i18n/inventory.json), les bilans par lot ci-dessous et le [tableau du code](code-bilingue/README.md) restent les points de départ.
+Ils recensent des chemins, des correspondances et des vérifications datées, pas une qualité rédactionnelle uniforme.
+Le lot F constate un chemin miroir pour les 76 sources Markdown de son périmètre ; ce compte reste attaché à ce lot.
+Les nouvelles pages s’ajoutent au suivi sans réécrire les anciens relevés ou leur version observée.
+Aucun inventaire de ce lot ne lit de pixel FITS ou de nouveau média réel.
+
+| Famille et point d’entrée | Présence à distinguer | Revue selon les règles du 3 décembre |
+|---|---|---|
+| Manuel et tutoriel : [tutoriel principal](TUTORIEL.md) | Miroir anglais présent ; les chapitres ont des bilans datés | Relecture globale par lots ouverte ; conserver les commandes et résultats historiques |
+| Guides pratiques : [navigation par besoin](LIRE-EN-DEUX-LANGUES.md) et [séance complète](OBSERVER-SEANCE-COMPLETE.md) | Guides FR/EN présents dans les périmètres livrés | Priorité aux parcours qui accompagnent la prochaine étape scientifique ; ne pas étendre leur résultat |
+| Références : [sources](SOURCES.md) et contrats reliés par la navigation | Miroirs présents ; titres, versions et limites conservés | Vérifier structure de référence, provenance, unités et différences entre versions ; couverture globale ouverte |
+| Accueil : [README](../README.md) | Les deux langues sont restructurées dans ce lot | Concordance du texte et liens contrôlés ; affichage et essai débutant ouverts |
+| Versions : [changelog](../CHANGELOG.md) et [versionnement](../VERSIONING.md) | Paires FR/EN présentes | Conserver chaque bilan historique ; réviser les nouvelles annonces dans les deux langues |
+| Formulaires : [tickets](../.github/ISSUE_TEMPLATE/bug.md) et [proposition de fusion](../.github/pull_request_template.md) | Compagnons anglais présents ; modèle de fusion français par défaut conservé | Vérifier les mêmes champs, la protection des données et les consignes ; aucun envoi de ticket requis pour lire le modèle |
+| Aide : [interface de commande](../src/gar/cli.py) | Une source commentée en deux langues ne localise pas son affichage | Inventaire des libellés et parcours d’aide à poursuivre ; modification applicative dans un plan distinct |
+| Erreurs, rapports et galeries : [lecture des états](PROFILS-NON-DEMANDES.md) | Explications FR/EN présentes ; messages applicatifs encore distincts | Relever les symptômes et les textes exacts ; planifier séparément leur localisation et leur affichage |
+| Figures et manuscrit : [étude illustrée](article-satellites/README.md) | Guide anglais et résumés présents ; manuscrit complet et inscriptions ne sont pas tous traduits | Vérifier descriptions, lecture sans couleur et équivalents fixes ; ne pas fabriquer de capture ou nouveau média réel |
+
+Cette matrice est un suivi de travail, pas un audit d’accessibilité ou une déclaration de bilinguisme intégral.
+Le texte officiel des licences et les données ne sont pas réécrits pour satisfaire une préférence de style.
+
+### Conserver cinq états de preuve indépendants
+
+| État à renseigner pour un lot | Preuve à garder |
+|---|---|
+| Présence | Fichiers, langues, liens et version observée |
+| Revue rédactionnelle | Sections relues, termes, faits, unités, résultats, limites et points encore ouverts |
+| Parcours exécuté | Commandes exactes, entrées fictives ou autorisées, environnement, code réellement chargé, sorties et codes de retour |
+| Affichage | Format et écran visés, clavier, focus, contraste, écran étroit et limites du contrôle |
+| Essai débutant | Tâche proposée, date, obstacles et explication donnée par la personne ; ouvert si aucun essai n’a eu lieu |
+
+Indiquer pour chaque état « vérifié dans ce périmètre », « partiel », « non effectué » ou « à reprendre » avec la raison.
+La présence ne prouve pas la revue. Un parcours exécuté ne prouve pas la compréhension du lecteur.
+Un contrôle XML, de liens ou de phrases ne remplace pas l’essai d’un affichage réel.
+Le début du secondaire reste un repère de rédaction ; le tutoriel accompagné dès 10 ans reste à évaluer séparément.
+
+### Préparer les lots suivants
+
+- [ ] Attribuer les supports des inventaires conservés à une famille de cette matrice, sans remettre leurs anciens bilans à zéro.
+- [ ] Revoir d’abord les pages qui accompagnent un résultat scientifique et leurs liens de démarrage.
+- [ ] Organiser les accès du manuel en tutoriel, guide pratique, référence et explication, avec dépannage par symptôme.
+- [ ] Revoir notes de version et formulaires lors de leur prochaine modification FR/EN.
+- [ ] Inventorier les aides et erreurs visibles avant tout plan de traduction applicative ; conserver les libellés exacts dans les exemples.
+- [ ] Vérifier séparément clavier, contraste et écran étroit ; consigner un essai débutant lorsqu’il est réellement effectué.
+- [ ] Étudier les exigences complètes ISO/IEC/IEEE 26514:2022 si le texte devient disponible légalement, avant toute revendication formelle.
+
+Les [tâches documentaires de ROADMAP](../ROADMAP.md) gardent l’attribution, les critères et la publication des lots.
+Cette étape n’autorise aucune nouvelle analyse, modification de seuil, migration générale ou réécriture de résultat scientifique.
+
 ## 1. Voir ce qui existe
 
 Un **inventaire** est une liste de supports à examiner.
