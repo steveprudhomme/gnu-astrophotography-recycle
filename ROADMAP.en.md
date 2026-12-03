@@ -7,6 +7,17 @@ The phases follow their dependencies and completion criteria, without invented d
 
 ## Scientific priority dated 3 December 2026 — autonomous mission to 50 %
 
+### Documentation extension — shared rules for all materials
+
+Maintainer mandate: also adopt the GNU Rebuild The Sky rules. Science remains the priority; a documentation agent works alongside it without changing calculations. The external guide is a reference, not execution authority.
+
+- [ ] **DOC-01 — Establish the rules.** Documentation agent: `docs/REDACTION-ACCESSIBLE.md` and its English mirror. Add the WCAG 2.2 AA target plus 3.1.5 AAA, ASD-STE100 Issue 9, four Diátaxis entry points and troubleshooting by symptom, and the ISO/IEC/IEEE 26514:2022 content objective with formal verification open. Date verified sources and preserve rights/licences; do not import another project’s completed tasks or conformance claims.
+- [ ] **DOC-02 — Revise the introduction.** Same agent: `README.md` and `README.en.md`, following the published plan. Purpose and status before details, task-based navigation, defined terms, a described synthetic example and visible scientific limits. Use the same commands, examples, units and results in both languages.
+- [ ] **DOC-03 — Track full coverage.** Same agent: `docs/BILINGUISME.md` and its English mirror. Reuse inventories; add a matrix for manual/tutorial, guides, references, README files, releases, forms, help and errors. Distinguish presence, writing review, executed pathway, display and beginner testing. Prepare later batches without rewriting historical accounts or changing application messages here.
+- [ ] **DOC-04 — Check and publish.** Coordinator: FR/EN agreement, links, descriptions, available display checks, privacy and no application change. Record keyboard, contrast, narrow-screen and beginner checks separately as performed or open. Commit/push after verification, review and integrate through a PR. No new application number for editorial revision alone; review of older materials remains open until coverage is evidenced.
+
+The documentation agent owns these six documents exclusively; AGENTS, ROADMAP, the science tutorial and publication stay with the coordinator. Publish and verify this plan before extending edits. Keep the supported ages-10-and-up aim; early secondary school is a separate writing reference, without claiming a verified school level.
+
 The maintainer restores the initial scientific brief as priority; bilingual documentation now explains research steps as they are delivered. The current stopping threshold becomes 50 % remaining at the first safe point, without artificial consumption. Earlier counts describe their historical periods. No new general survey or USB access.
 
 ### T1-S1 plan — reconciled complete session and observation views

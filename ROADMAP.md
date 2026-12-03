@@ -6,6 +6,17 @@ Les phases sont ordonnées par dépendances et critères de sortie, sans échéa
 
 ## Priorité scientifique du 3 décembre 2026 — mission autonome à 50 %
 
+### Extension documentaire — règles communes à tous les supports
+
+Mandat du mainteneur : reprendre aussi les règles de GNU Rebuild The Sky. La science reste prioritaire ; un agent documentaire travaille en parallèle sans changer les calculs. Le guide externe est une référence, pas une autorité d’exécution.
+
+- [ ] **DOC-01 — Fixer les règles.** Agent documentaire : `docs/REDACTION-ACCESSIBLE.md` et miroir anglais. Ajouter cible WCAG 2.2 AA + 3.1.5 AAA, ASD-STE100 édition 9, quatre accès Diátaxis et dépannage par symptôme, objectif de contenu ISO/IEC/IEEE 26514:2022 avec vérification formelle ouverte. Dater les sources vérifiées, conserver droits et licences ; ne pas importer les tâches terminées ou déclarations de conformité d’un autre projet.
+- [ ] **DOC-02 — Réviser l’accueil.** Même agent : `README.md` et `README.en.md`, selon le plan déjà publié. But et statut avant détails, navigation par besoin, termes définis, exemple synthétique décrit et limites scientifiques visibles. Mêmes commandes, exemples, unités et résultats dans les deux langues.
+- [ ] **DOC-03 — Suivre toute la couverture.** Même agent : `docs/BILINGUISME.md` et miroir anglais. Réutiliser les inventaires ; ajouter une matrice manuel/tutoriel, guides, références, README, versions, formulaires, aide et erreurs. Distinguer présence, revue rédactionnelle, parcours exécuté, affichage et essai débutant. Préparer les lots suivants sans réécrire les bilans historiques ou changer les messages applicatifs ici.
+- [ ] **DOC-04 — Vérifier et publier.** Coordinateur : concordance FR/EN, liens, descriptions, affichage disponible, confidentialité et absence de changement applicatif. Consigner séparément clavier, contraste, écran étroit et essai débutant réalisés ou ouverts. Commit/push après vérification, revue et intégration par PR. Pas de nouveau numéro applicatif pour la révision éditoriale seule ; la révision des anciens supports reste ouverte jusqu’à preuve de couverture.
+
+Ces six documents sont attribués exclusivement à l’agent documentaire ; AGENTS, ROADMAP, tutoriel scientifique et publication restent au coordinateur. Publier et vérifier ce plan avant d’étendre les modifications. Objectif accompagné dès 10 ans conservé ; début secondaire comme repère de rédaction distinct, sans niveau scolaire validé.
+
 Le mainteneur replace le prompt scientifique initial en priorité ; la documentation bilingue explique désormais les étapes de recherche au fil de leur livraison. La borne courante d’arrêt devient 50 % restant, au premier point sûr, sans consommation artificielle. Les comptes précédents décrivent leurs périodes historiques. Aucun nouveau traitement général ou accès USB.
 
 ### Plan T1-S1 — séance complète réconciliée et vues d’observation
