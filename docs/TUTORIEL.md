@@ -3167,3 +3167,46 @@ Références de fonctionnement consultées le 2 décembre 2026, sans essai d’e
 - GitHub. (s. d.). *Creating a pull request template for your repository*. Consulté le 2 décembre 2026, à l’adresse du [guide officiel de création](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository).
 
 **Vérification du chapitre 63.** Depuis le commit propre `aabe06b`, le bloc exact rend 36 tests réussis en 0,48 s. Les 13 paires documentaires, 1519 liens/ancres, 197 Python et 128 médias sont contrôlés. Les modèles ont quatre noms de choix distincts, avec champs et cases conservés. Le relevé constate 76 sources Markdown avec chemin miroir ; cela ne certifie pas tout le logiciel bilingue. Dépendances préparées réutilisées ; aucune installation vierge qualifiée, recette astronomique ou interface d’envoi de ticket testée.
+
+## 64. Observer toute une séance avant de mesurer un mobile
+
+**Ce que vous allez apprendre.** Vérifier qu’une séance est complète dans sa liste, choisir huit époques avant les images et conserver les vues difficiles.
+Une **époque** est ici une pose choisie dans l’ordre des photos. Une **condensation** est une zone plus brillante dans une forme diffuse ; son centre apparent n’est pas nécessairement un noyau solide résolu.
+
+![Schéma bilingue fictif : 24 poses sont réconciliées, huit indices sont fixés, puis les vues et les refus restent visibles dans une planche et un GIF](images/schema-seance-complete.svg)
+
+**Lire sans image.** Le dessin utilise 24 poses inventées. Les poses 1, 4, 8, 11, 14, 17, 21 et 24 sont choisies à l’avance.
+La première définit le repère. Les sept autres reçoivent un contrôle strict de recalage ; un refus garde sa place.
+La planche fixe contient les mêmes époques que le GIF. Le schéma ne montre aucune observation privée.
+
+1. Lire le [guide d’observation complet](OBSERVER-SEANCE-COMPLETE.md), avec les outils préparés.
+2. Distinguer l’inventaire, les copies et l’étiquette source : l’étiquette est un texte, jamais un accès à un disque d’archive.
+3. Fabriquer une séance entièrement fictive dans un dossier neuf.
+4. Observer ses huit époques et ouvrir la première vue puis la planche.
+5. Lire les refus, les empreintes et les contrôles avant de regarder l’animation.
+
+Depuis PowerShell dans le projet :
+
+```powershell
+.\.venv\Scripts\python.exe examples/inspect_natural_session.py --make-demo local/seance-tutoriel-64
+$LASTEXITCODE
+```
+
+Puis, sur ces seules images inventées :
+
+```powershell
+.\.venv\Scripts\python.exe examples/inspect_natural_session.py --inventory local/seance-tutoriel-64/inventory.json --workset local/seance-tutoriel-64/workset.json --source-root-label Z:/fictional-archive --output local/seance-tutoriel-64-observation
+$LASTEXITCODE
+```
+
+**Résultat attendu.** Les codes sont 0 pour l’exercice décrit. `observation.json` et `epochs.csv` conservent les états et la provenance.
+Les médias sont `first.png`, `contact-sheet.png` et `comparison.gif`. Le GIF utilise huit vues de 600 ms, une cadence artificielle, avec palette commune et contraste fixe.
+Le guide explique le code 1 (entrée ou sortie refusée) et le code 2 (bilan partiel). Choisir un nouveau nom si la sortie existe déjà ; conserver l’ancien essai.
+
+La copie du code, ses versions et les entrées sont identifiées par des empreintes. Les réserves de ressources sont vérifiées avant les pixels.
+La vue alignée est interpolée seulement pour l’affichage. La future mesure utilisera les pixels natifs et des contrôles distincts.
+Une référence identité ne vérifie pas un recalage contre elle-même. Un modèle refusé ne devient pas une mesure de mouvement.
+
+**Petite vérification.** Une animation de huit vues suffit-elle à déclarer un contrôle positif naturel validé ? Réponse : non.
+Les champs `motion_measured`, `automatic_search_run` et `natural_positive_validated` restent `false` dans cette étape.
+La complétude est relative à l’inventaire fourni, pas à toutes les observations physiquement acquises. Les nouveaux comptes et médias réels restent privés.

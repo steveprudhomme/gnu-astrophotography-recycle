@@ -1,5 +1,7 @@
 # Project versioning
 
+**T1-S1 delivery: `0.17.0-alpha.4`, package `0.17.0a4`.** The new experimental recipe inspects a local session and preserves checks without changing `gar` commands, engines or historical results. The prerelease advances to identify this delivery and its evidence. Earlier resumptions keep their exact code; no published version is replaced. Alpha3 paragraphs below describe the previous state. No automatic tag/release.
+
 The RC-F3/R29-L2 check adds an experimental example for only the fixed public frames. It observes the historical function without modifying it.
 The `gar` surface, its contracts and `0.17.0-alpha.3` / `0.17.0a3` remain unchanged; new reports stay local. No tag or release.
 

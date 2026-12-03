@@ -1,5 +1,7 @@
 # GNU Astrophotography Recycle
 
+The [new complete-session observation](docs/en/OBSERVER-SEANCE-COMPLETE.md) reconciles copies and shows eight fixed epochs with strict stellar checks. This stage prepares motion measurement; its new real views stay private.
+
 [Version française / French version](README.md).
 
 The [bounded check of public measurements](docs/en/CONTROLE-MESURES-PUBLIEES.md) revisits the four previously selected lines through read-only access and local reports. Method and limits are bilingual; new real results stay private.
@@ -10,7 +12,7 @@ The [beginner missions](docs/en/DEMARRER-DE-ZERO.md) and [plausible-passage repr
 
 **Give Seestar S50 archives a second scientific life.**
 
-**Development version: [0.17.0-alpha.3](VERSION)**. See the [SemVer rules](VERSIONING.en.md) and [changelog](CHANGELOG.en.md). The Python package uses the equivalent number `0.17.0a3`. This update does not create a release.
+**Development version: [0.17.0-alpha.4](VERSION)**. See the [SemVer rules](VERSIONING.en.md) and [changelog](CHANGELOG.en.md). The Python package uses the equivalent number `0.17.0a4`. This update does not create a release.
 
 New pages and revised sections follow the [accessible writing guide](docs/en/REDACTION-ACCESSIBLE.md). It gathers the references requested by the maintainer and the checks to perform. Full conformance and comprehension from age 10 still need to be assessed with readers.
 
@@ -22,7 +24,7 @@ The [five original media files (French)](docs/images/reels/LICENCE.md), the [six
 The additional permission of 18 November 2026 makes the dates and site recorded in these sixteen frames public.
 Other archives remain private. The code retains GPL-3.0-or-later.
 
-**Status: experimental development, 0.17.0-alpha.3.** The application includes inventory, stellar checks, time-evidence preparation and local window-based archive searches. Provenance, loading, gallery and temporal-coverage checks C1–C4 are integrated. The clock, scientific performance on real moving objects, photometry and portable distribution still need qualification or development.
+**Status: experimental development, 0.17.0-alpha.4.** The application includes inventory, stellar checks, time-evidence preparation and local window-based archive searches. Provenance, loading, gallery and temporal-coverage checks C1–C4 are integrated. The clock, scientific performance on real moving objects, photometry and portable distribution still need qualification or development.
 
 **Getting started?** Follow [Build the application, step by step](docs/en/DEMARRER-DE-ZERO.md), an illustrated learning path intended for ages 10 and up. It covers installation, obtaining all the code, rebuilding the application and reproducing each module on synthetic images. Commands, expected results and solutions to errors are explained.
 

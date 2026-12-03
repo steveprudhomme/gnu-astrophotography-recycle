@@ -3171,3 +3171,46 @@ Operating references consulted on 2 December 2026, without an issue-submission t
 - GitHub. (n.d.). *Creating a pull request template for your repository*. Retrieved 2 December 2026, from the [official creation guide](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository).
 
 **Chapter 63 verification.** From clean commit `aabe06b`, the exact block gives 36 tests passed in 0.48 s. All 13 document pairs, 1519 links/anchors, 197 Python files and 128 media are checked. Templates have four distinct choice names, with fields and checkboxes preserved. The inventory finds 76 Markdown sources with mirror paths; this certifies no wholly bilingual software. Prepared dependencies reused; no fresh installation qualified, astronomical recipe or issue-submission interface tested.
+
+## 64. Observe a complete session before measuring a moving object
+
+**What you will learn.** Check that a session is complete in its list, choose eight epochs before images and retain difficult views.
+An **epoch** here is a frame selected in chronological order. A **condensation** is a brighter area within a diffuse shape; its apparent centre is not necessarily a resolved solid nucleus.
+
+![Synthetic bilingual diagram: reconcile 24 frames, freeze eight indices, then retain views and refusals in a fixed sheet and GIF](../images/schema-seance-complete.svg)
+
+**Read without the image.** The drawing uses 24 invented frames. Frames 1, 4, 8, 11, 14, 17, 21 and 24 are chosen beforehand.
+The first defines the reference. The seven others receive strict registration checks; a refusal keeps its place.
+The fixed sheet contains the same epochs as the GIF. This diagram shows no private observation.
+
+1. Read the [complete observation guide](OBSERVER-SEANCE-COMPLETE.md) after preparing the tools.
+2. Distinguish inventory, copies and source label: the label is text, never access to an archive drive.
+3. Create a wholly synthetic session in a new folder.
+4. Inspect its eight epochs and open the first view, then the sheet.
+5. Read refusals, hashes and checks before watching the animation.
+
+From PowerShell in the project:
+
+```powershell
+.\.venv\Scripts\python.exe examples/inspect_natural_session.py --make-demo local/seance-tutoriel-64
+$LASTEXITCODE
+```
+
+Then, using these invented images only:
+
+```powershell
+.\.venv\Scripts\python.exe examples/inspect_natural_session.py --inventory local/seance-tutoriel-64/inventory.json --workset local/seance-tutoriel-64/workset.json --source-root-label Z:/fictional-archive --output local/seance-tutoriel-64-observation
+$LASTEXITCODE
+```
+
+**Expected result.** Codes are 0 for the described exercise. `observation.json` and `epochs.csv` preserve states and provenance.
+Media are `first.png`, `contact-sheet.png` and `comparison.gif`. The GIF uses eight 600 ms views, an artificial cadence, with a shared palette and fixed contrast.
+The guide explains code 1 (refused input/output) and code 2 (partial report). Choose a new name if output exists; preserve the earlier trial.
+
+The checkout, its versions and inputs are identified by hashes. Resource reserves are checked before pixels.
+The aligned view is interpolated for display only. Future measurement will use native pixels and separate checks.
+An identity reference does not check registration against itself. A refused model does not become a motion measurement.
+
+**Short check.** Does an eight-view animation suffice to declare a validated natural positive control? Answer: no.
+Fields `motion_measured`, `automatic_search_run` and `natural_positive_validated` remain `false` in this stage.
+Completeness is relative to the supplied inventory, not all physically acquired observations. New real counts and media stay private.

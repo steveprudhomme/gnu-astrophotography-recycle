@@ -1,5 +1,7 @@
 # GNU Astrophotography Recycle
 
+La [nouvelle observation d’une séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) réconcilie les copies et montre huit époques fixées avec les contrôles stellaires stricts. Cette étape prépare la mesure du mouvement ; ses nouvelles vues réelles restent privées.
+
 [English version](README.en.md).
 
 Le [contrôle borné des mesures publiques](docs/CONTROLE-MESURES-PUBLIEES.md) reprend les quatre lignes déjà sélectionnées, avec une lecture seule et des rapports locaux. La méthode et ses limites sont bilingues ; les nouveaux résultats réels restent privés.
@@ -10,7 +12,7 @@ Les [missions pour débuter](docs/DEMARRER-DE-ZERO.md) et la [reproduction des p
 
 **Donner une seconde vie scientifique aux archives du Seestar S50.**
 
-**Version de développement : [0.17.0-alpha.3](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.17.0a3`. Cette mise à jour ne crée pas de release.
+**Version de développement : [0.17.0-alpha.4](VERSION)**. Voir les [règles SemVer](VERSIONING.md) et le [journal des changements](CHANGELOG.md). Le paquet Python porte le numéro équivalent `0.17.0a4`. Cette mise à jour ne crée pas de release.
 
 Les nouvelles pages et les sections révisées suivent le [guide de rédaction accessible](docs/REDACTION-ACCESSIBLE.md). Il réunit les références demandées par le mainteneur et les vérifications à faire. Une conformité complète et une compréhension dès 10 ans restent à vérifier avec les lecteurs.
 
@@ -22,7 +24,7 @@ Les [cinq médias initiaux](docs/images/reels/LICENCE.md), les [seize FITS des s
 L’autorisation supplémentaire du 18 novembre 2026 rend publics les dates et le site inscrits dans ces seize poses.
 Les autres archives restent privées. Le code conserve GPL-3.0-or-later.
 
-**Statut : développement expérimental, 0.17.0-alpha.3.** L'application contient l'inventaire, les contrôles stellaires, la préparation temporelle et la fouille locale par fenêtres. Les contrôles de provenance, chargement, galerie et couverture temporelle C1–C4 sont intégrés. L'horloge, les performances scientifiques sur mobiles réels, la photométrie et la distribution portable restent à qualifier ou développer.
+**Statut : développement expérimental, 0.17.0-alpha.4.** L'application contient l'inventaire, les contrôles stellaires, la préparation temporelle et la fouille locale par fenêtres. Les contrôles de provenance, chargement, galerie et couverture temporelle C1–C4 sont intégrés. L'horloge, les performances scientifiques sur mobiles réels, la photométrie et la distribution portable restent à qualifier ou développer.
 
 **Tu débutes ?** Suis [Construire l’application, pas à pas](docs/DEMARRER-DE-ZERO.md), un parcours illustré pour apprendre dès 10 ans : installer, récupérer tout le code, reconstruire l’application et reproduire chaque module sur de fausses images. Les commandes, résultats attendus et solutions aux erreurs y sont expliqués.
 
