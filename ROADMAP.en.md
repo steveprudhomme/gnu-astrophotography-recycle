@@ -19,6 +19,8 @@ S1 is integrated through PR #42, commit `5c48eb9`, with GitHub and local copies 
 
 ### Parallel documentation plan — DITA 1.3 manual and man reference
 
+**TS2A resource supplement fixed before geometry.** Above 80 eligible references, retain all points and refuse only geometric selection with its reason. Do not truncate or select a subset after results. This bound limits examined triangles to 82 160; it changes no brightness threshold or historical engine. The exclusion circle and its centre have separate position checks against the triangle, without claiming an already checked model.
+
 Explicit maintainer mandates. The documentation agent changes no calculation, science test or application message. The coordinator owns AGENTS, ROADMAP, version, CHANGELOG and TUTORIEL; agents neither commit nor publish.
 
 - [ ] **MAN-01 — Write the CLI reference.** Documentation agent: `docs/man/fr/man1/gar.1`, `docs/man/en/man1/gar.1`, `docs/MANUEL-CLI.md` guide and English mirror. Section 1 roff page for the twelve existing subcommands; exact syntax/options, defaults, indices, prerequisites, files, protections, synthetic examples, per-command codes and troubleshooting by symptom. Distinguish code 2 with a written report from failure before output; no code confirms a discovery. Example scripts are not `gar` commands. Windows: distinguish the PowerShell `man` alias from a man-page reader.

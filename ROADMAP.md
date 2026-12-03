@@ -18,6 +18,8 @@ S1 est intégré par la PR #42, commit `5c48eb9`, avec GitHub et les copies loca
 
 ### Plan documentaire parallèle — manuel DITA 1.3 et référence man
 
+**Complément de ressources TS2A fixé avant la géométrie.** Au-delà de 80 repères admissibles, conserver tous les points et refuser seulement la sélection géométrique avec sa raison. Ne pas tronquer ou choisir un sous-lot après résultat. Cette borne limite à 82 160 les triangles examinés ; elle ne modifie aucun seuil de luminosité ou moteur historique. Le cercle d’exclusion et son centre ont des tests de position distincts par rapport au triangle, sans prétendre à un modèle déjà contrôlé.
+
 Mandats explicites du mainteneur. L’agent documentaire ne modifie aucun calcul, test scientifique ou message applicatif. Le coordinateur garde AGENTS, ROADMAP, version, CHANGELOG et TUTORIEL ; les agents ne committent ni ne publient.
 
 - [ ] **MAN-01 — Écrire la référence CLI.** Agent documentaire : `docs/man/fr/man1/gar.1`, `docs/man/en/man1/gar.1`, guide `docs/MANUEL-CLI.md` et miroir anglais. Page roff section 1 pour les douze sous-commandes présentes ; syntaxes/options exactes, valeurs par défaut, indices, prérequis, fichiers, protections, exemples fictifs, codes par commande et dépannage par symptôme. Distinguer code 2 avec rapport produit et échec avant sortie ; aucun code ne confirme une découverte. Les scripts d’exemples ne sont pas des commandes `gar`. Windows : ne pas confondre l’alias PowerShell `man` avec un lecteur de pages man.
