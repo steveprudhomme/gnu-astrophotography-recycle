@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.4 — inspect a complete session before moving-object measurement
+
+- FR/EN introduction shortened and organised by need. Writing rules extended to all materials: WCAG 2.2 AA target plus 3.1.5 AAA, English guided by ASD-STE100 Issue 9, and Diátaxis entry points. Coverage of older materials and remaining checks are tracked; no global conformance claimed.
+- S1 software checks: 184 targeted tests, including 58 new cases, and synthetic exercises reproduced from a clean copy with prepared dependencies. Historical engines remain exact; scientific limits and interrupted Windows checks are preserved.
+
+- New experimental observation recipe for a local session complete relative to its inventory, with explicit source label, integrity and resource checks before pixels.
+- Eight predefined epochs, native views and strict stellar checks; refusals preserved, identity reference separate, no moving-object search or measurement inferred from the GIF.
+- Public synthetic exercise, FR/EN guide and illustrated tutorial. New real media and results stay private.
+- No engine, threshold, earlier result or `gar` command contract changed. Prerelease and Python package `0.17.0a4` consistent; no automatic release or tag.
+
 ## 0.17.0-alpha.3 — disabled profiles explicitly not requested
 
 BI-02 F addition: the three remaining syntheses and three GitHub templates have English mirrors. Issue-choice metadata translated, fields and clauses preserved, manual English PR companion. Illustrated chapter 63, navigation and dated snapshot after E; all 36 code copies and all Python files remain intact. Other materials continue separately, version unchanged.

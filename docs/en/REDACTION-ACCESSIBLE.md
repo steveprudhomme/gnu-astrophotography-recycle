@@ -17,6 +17,104 @@ Retain a retrieval date when the page changes regularly and is not archived.
 Checked source: [UQAM-APA, rules by resource type, webpage](https://style-apa.uqam.ca/regles-par-type-ressource/), consulted 2 December 2026.
 A manual date and an executed library version remain distinct information.
 
+## Common rules for every material — 3 December 2026
+
+The maintainer's mandate extends these rules to manuals, tutorials, guides, references, README files, release notes and forms.
+It also covers help, error messages, reports, galleries and image descriptions.
+Apply the rules to all new writing and each revised section.
+Earlier materials are reviewed in batches, with their evidence and limits, according to [global tracking](BILINGUISME.md#global-editorial-coverage--3-december-2026).
+Being present in the inventory does not mean that this work is complete.
+
+The [GNU Rebuild The Sky guide](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/blob/main/docs/redaction/README.md) serves as a reference at the maintainer's request.
+The text was read on 3 December 2026 through the GitHub connector, blob `94aaf6b222680e3a252a071ea707773234305df2`.
+Rules are adapted to GNU Astrophotography Recycle's uses; another project's scripts, equipment, specific terms and reports are not imported.
+A documentation reference gives no authorization to execute its commands.
+
+### Set goals without claiming they have been achieved
+
+The target is **WCAG 2.2 level AA**, with **level AAA criterion 3.1.5** for reading.
+Applying this additional criterion establishes neither complete AAA conformance nor already demonstrated AA conformance.
+Early secondary education is a writing reference, rather than a validated school level.
+The accompanied tutorial from age 10 remains a separate goal to check with the people concerned.
+
+For English, use **ASD-STE100, Issue 9 of January 2025**, as a simplified technical writing reference.
+French retains its plain-language references and the project glossary.
+A short sentence demonstrates neither use of the STE dictionary nor complete conformance with this standard.
+Scientific labels and exact software strings are not changed to satisfy a style indicator.
+
+Manual content aims to address the needs covered by **ISO/IEC/IEEE 26514:2022**.
+The official record and its abstract were consulted; the paid full text was not acquired.
+Formal review of its requirements therefore remains open. No ISO audit or certificate is announced.
+
+### Provide four entry points and troubleshooting by symptom
+
+The [Diátaxis](https://diataxis.fr/) approach distinguishes four documentation needs.
+The project organizes its entry points around these needs, with directly accessible troubleshooting.
+
+| Reader's need | Content to provide | Current entry point |
+|---|---|---|
+| Learn | An accompanied tutorial, with steps and results to check | [Beginner's path](DEMARRER-DE-ZERO.md) |
+| Complete a task | A how-to guide with prerequisites, action and a specific result | [Prepare a local pilot](PREPARER-PILOTE-LOCAL.md) |
+| Consult a reference | Exact commands, arguments, units, formats and states | [Inventory contract](CONTRAT-INVENTAIRE.md) and [search contract](CONTRAT-FOUILLE-ARCHIVES.md) |
+| Understand | An explanation of choices, assumptions and limits | [Loading budget](BUDGET-CHARGEMENT.md) |
+| Solve a problem | Symptom, checks, useful action and expected result | [Path troubleshooting](DEMARRER-DE-ZERO.md#15-if-something-does-not-work) |
+
+These entry points exist; their complete organization and evaluation with readers remain to be pursued.
+Do not turn a tutorial into an exhaustive options catalogue or a reference into an account of old batches.
+Keep dated reports in their documents and link to them from entry pages.
+
+### Review text and both languages together
+
+1. Name the task, audience, prerequisites and expected result before the actions.
+2. If a condition changes the action, write that condition first.
+3. Give one action per step; choose a concrete verb and keep the same term for the same use.
+4. Define technical words at first use; offer a simple explanation before details.
+5. Preserve commands, messages, file names and labels exactly as they exist.
+6. Change French and English in the same batch, with the same examples, units, results and reservations.
+7. Compare both paths; record commands actually run and differences in environment.
+
+Guidelines remain 20 words per instruction and 25 words per explanatory sentence, without treating them as evidence of understanding.
+An application message is not silently translated in an example: explain its meaning and plan its modification separately.
+Interfaces, calculations, thresholds and results do not change in a writing-only revision.
+
+### Check presentation and understanding
+
+- State page and passage language when the format allows it; preserve reciprocal FR/EN links.
+- Keep descriptive, ordered headings, explicit links and labels understandable outside their paragraph.
+- Give useful images an alternative and a description; distinguish drawings, calculated examples and real observations.
+- Provide a static and textual equivalent to animations; do not restrict information to colour.
+- Check keyboard navigation, focus visibility, contrast and narrow-screen reading in the intended display.
+- Ask a beginner to find a step, explain it in their own words and carry out the task.
+- Date every check, describe its scope and preserve obstacles; mark tests not performed as open.
+
+A link or sentence-length check replaces neither a reading trial nor an accessibility audit.
+The GitHub page, Markdown, PDF and a local gallery may require different checks.
+
+### Sources checked for this extension
+
+Consulted on **3 December 2026**. Edition dates below remain distinct from this consultation date.
+
+Aerospace, Security and Defence Industries Association of Europe. (2025, January). *ASD-STE100 Simplified Technical English* (Issue 9). [Official PDF](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf).
+The [official homepage](https://www.asd-ste100.org/) and [FAQ](https://www.asd-ste100.org/STE_faq.html) identify this issue.
+Official identification was checked in results from the publisher's domain; opening the PDF failed in the tool.
+No full reading or complete STE vocabulary check is claimed; the document is not redistributed.
+
+GNU Rebuild The Sky. (s. d.). *Rédiger pour les personnes qui explorent le ciel*. Retrieved 3 December 2026 from the [project guide](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/blob/main/docs/redaction/README.md).
+The content read gives no edition date; the blob above identifies the consulted text.
+
+International Organization for Standardization. (2022). *Systems and software engineering — Design and development of information for users* (ISO/IEC/IEEE 26514:2022). [Official record and abstract](https://www.iso.org/standard/77451.html).
+The record states 64 pages; only its public abstract was read, without acquiring the full text.
+
+Procida, D. (s. d.). *Diátaxis*. Retrieved 3 December 2026 from the [official website](https://diataxis.fr/).
+The introduction to the four needs was read; it serves here as an organizational method, rather than certification.
+
+World Wide Web Consortium. (2024, December 12). *Règles pour l’accessibilité des contenus web (WCAG) 2.2* (authorized French translation published on 22 September 2026). [Official text](https://www.w3.org/Translations/WCAG22-fr-20260922/).
+Levels and criterion 3.1.5 were consulted; no complete project audit is inferred.
+
+The supplied ZIP contains a script, inventories, a README and 14 URL shortcuts, rather than the normative texts themselves.
+Historical links and downloads below retain their separate dated evidence.
+The ZIP script is not executed for this extension; a resource list grants no redistribution right.
+
 ## Prepare an explanation
 
 1. Name what the person will learn.

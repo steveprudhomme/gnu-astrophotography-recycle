@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.4 — observer une séance complète avant la mesure de mobile
+
+- Accueil FR/EN raccourci et réorganisé par besoin. Règles de rédaction étendues à tous les supports : cible WCAG 2.2 AA + 3.1.5 AAA, anglais guidé par ASD-STE100 édition 9 et accès Diátaxis. La couverture des anciens supports et les vérifications restantes sont suivies ; aucune conformité globale annoncée.
+- Vérifications logicielles S1 : 184 tests ciblés, dont 58 nouveaux, et exercices fictifs reproduits depuis une copie propre avec dépendances préparées. Les moteurs historiques restent exacts ; les limites scientifiques et les essais Windows interrompus sont conservés.
+
+- Nouvelle recette expérimentale d’observation d’une séance locale complète relativement à son inventaire, avec étiquette source explicite, contrôles d’intégrité et ressources avant pixels.
+- Huit époques prédéfinies, vues natives et contrôles stellaires stricts ; refus conservés, référence identité distincte, aucune recherche ou mesure de mobile déduite du GIF.
+- Exercice public fictif, guide FR/EN et tutoriel illustré. Les nouveaux médias et résultats réels restent privés.
+- Aucun moteur, seuil, ancien résultat ou contrat de commande `gar` modifié. Préversion et paquet Python `0.17.0a4` cohérents ; aucune release ou tag automatique.
+
 ## 0.17.0-alpha.3 — profils désactivés explicitement non demandés
 
 Complément BI-02 F : les trois synthèses restantes et les trois modèles GitHub ont leur miroir anglais. Métadonnées des choix de ticket traduites, champs et clauses conservés, compagnon de PR anglais manuel. Chapitre 63 illustré, navigation et instantané daté après E ; les 36 copies de code et tous les Python restent intacts. Le chantier des autres supports continue, version inchangée.
