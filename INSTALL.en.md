@@ -9,7 +9,7 @@ These tools belong to the experimental recipe. The dependencies of the `gar` com
 
 ## What works today
 
-Development version [0.17.0-alpha.4](VERSION) includes inventory, grouping, diagnostics and verified copies.
+Development version [0.17.0-alpha.5](VERSION) includes inventory, grouping, diagnostics and verified copies.
 It also includes stellar checks, timing preparation and experimental moving-object profiles.
 Installation from source is available. The portable package and scientific performance on real moving objects still need validation.
 For a first workshop aimed at beginners aged 10 and up, follow the [illustrated learning path](docs/en/DEMARRER-DE-ZERO.md).
@@ -287,7 +287,7 @@ Outputs remain in new folders under `local/`.
 A score result can give code 2: the planned synthetic criterion was not met, even though computation finished.
 The guide explains the two observed failures, static images and optional animation.
 Allow space for 104 new working image planes per context and for each retained reproduction.
-The current package displays `0.17.0a4`, the Python equivalent of `0.17.0-alpha.4`.
+The current package displays `0.17.0a5`, the Python equivalent of `0.17.0-alpha.5`.
 The historical recipes above describe their original versions.
 To resume an earlier trial, keep its exact commit, sources and results. Do not replace its hashes.
 

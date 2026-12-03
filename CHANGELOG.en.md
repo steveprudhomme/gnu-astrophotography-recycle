@@ -4,6 +4,12 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.5 — guided reference and structured manual, in preparation
+
+- Separate experimental recipe to assess one native frame: fixed apertures, saturation and preparation of stellar references. This diagnostic validates no condensation centre, displacement or registration model.
+- DITA 1.3 manual and FR/EN man pages planned; validation and findings will be recorded after execution.
+- Consistent `0.17.0-alpha.5` and `0.17.0a5` numbers. Historical engines, thresholds, results and commands preserved; no automatic tag or release.
+
 ## 0.17.0-alpha.4 — inspect a complete session before moving-object measurement
 
 - FR/EN introduction shortened and organised by need. Writing rules extended to all materials: WCAG 2.2 AA target plus 3.1.5 AAA, English guided by ASD-STE100 Issue 9, and Diátaxis entry points. Coverage of older materials and remaining checks are tracked; no global conformance claimed.

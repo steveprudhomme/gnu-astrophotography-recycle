@@ -44,7 +44,7 @@ No delivery date is promised.
 9. Publish versions with corresponding source code, third-party notices and a changelog. Review the list of authorised people whenever someone joins or leaves.
 
 **Current status as of December 2, 2026.** The repository has been public since November 15.
-The development version is [0.17.0-alpha.4](VERSION), without creating a tag or release.
+The development version is [0.17.0-alpha.5](VERSION), without creating a tag or release.
 The [changelog](CHANGELOG.en.md) summarises changes.
 The [roadmap](ROADMAP.en.md) preserves historical plans and evidence.
 

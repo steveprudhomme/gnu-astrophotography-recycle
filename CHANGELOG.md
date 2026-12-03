@@ -4,6 +4,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.5 — référence guidée et manuel structuré, en préparation
+
+- Recette expérimentale séparée pour examiner une seule pose native : ouvertures fixées, saturation et préparation des repères stellaires. Aucun centre de condensation, déplacement ou modèle de recalage n’est validé par ce diagnostic.
+- Manuel DITA 1.3 et pages man FR/EN planifiés ; leur validation et leur bilan seront consignés après exécution.
+- Numéros `0.17.0-alpha.5` et `0.17.0a5` cohérents. Moteurs, seuils, résultats et commandes historiques conservés ; aucun tag ou release automatique.
+
 ## 0.17.0-alpha.4 — observer une séance complète avant la mesure de mobile
 
 - Accueil FR/EN raccourci et réorganisé par besoin. Règles de rédaction étendues à tous les supports : cible WCAG 2.2 AA + 3.1.5 AAA, anglais guidé par ASD-STE100 édition 9 et accès Diátaxis. La couverture des anciens supports et les vérifications restantes sont suivies ; aucune conformité globale annoncée.
