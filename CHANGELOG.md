@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.5 — référence guidée et manuel DITA en quatre formats
+
+- Recette expérimentale séparée pour examiner une seule pose native : ouvertures fixées, saturation et préparation des repères stellaires. Aucun centre de condensation, déplacement ou modèle de recalage n’est validé par ce diagnostic.
+- Vérification S2A : 71 nouveaux cas fictifs, 129 tests S1/S2A réussis ensemble depuis une copie propre. Guide FR/EN et chapitre 65 avec deux figures fictives ; exercices et refus de sortie existante reproduits. Les nouveaux résultats réels restent privés.
+- Manuel CLI DITA 1.3 FR/EN : commande unique pour PDF2/FOP, HTML5 hors ligne, treize pages man et GNU Info par langue, sans LaTeX. Sources utiles préservées et article scientifique exact. Les 56 XML sont validés avec les XSD officiels ; 41 tests légers et douze exemples CLI réels fictifs vérifiés.
+- README restructuré, règles de rédaction synchronisées, tutoriel 66 illustré et matrice de lecture datée. PDF de 33 pages avec polices intégrées ; activation interactive des liens PDF encore ouverte, 14 avertissements groff conservés. Aucun audit WCAG/PDF-UA ou essai débutant annoncé.
+- Numéros `0.17.0-alpha.5` et `0.17.0a5` cohérents. Moteurs, seuils, résultats et commandes historiques conservés ; aucun tag ou release automatique.
+
 ## 0.17.0-alpha.4 — observer une séance complète avant la mesure de mobile
 
 - Accueil FR/EN raccourci et réorganisé par besoin. Règles de rédaction étendues à tous les supports : cible WCAG 2.2 AA + 3.1.5 AAA, anglais guidé par ASD-STE100 édition 9 et accès Diátaxis. La couverture des anciens supports et les vérifications restantes sont suivies ; aucune conformité globale annoncée.

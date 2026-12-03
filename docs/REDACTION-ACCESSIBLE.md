@@ -2,6 +2,88 @@
 
 [English version](en/REDACTION-ACCESSIBLE.md).
 
+## Manuel structuré, DITA et pages man — 3 décembre 2026
+
+Le [guide du manuel CLI](MANUEL-CLI.md) relie ses sources et explique sa publication en quatre formats.
+Le mandat MAN4 remplace la chaîne LaTeX du manuel, sans modifier l’article scientifique ou ses outils.
+Les règles accessibles ci-dessous et les références communes restent actives dans chaque format.
+
+### Présenter le README progressivement
+
+Donner le nom, une mission de une ou deux phrases, puis le caractère libre, gratuit et GPL avec un lien immédiat vers la licence.
+Viser une première orientation en 30 secondes ; nommer cet objectif comme non mesuré tant qu’aucun essai ne l’établit.
+Distinguer les possibilités présentes, leurs limites et les objectifs prévus, sans réécrire la mission scientifique initiale.
+Donner les prérequis vérifiés, les liens d’installation, un démarrage court et un exemple fictif expliqué.
+Ne pas inventer un minimum matériel ; décrire les budgets variables et leurs contrôles.
+Identifier un extrait de sortie CLI réelle avec sa commande, sa date et sa portée ; ne pas fabriquer de capture.
+Nommer le statut alpha et ne pas promettre une cadence de publication.
+Relier contribution, changements, gouvernance et tickets publics, sans publier de contact personnel.
+Ne lier un code de conduite que s’il existe ; sinon consigner la lacune et planifier la politique, sans l’inventer.
+Conserver les mêmes commandes, exemples, unités, droits et limites en français et en anglais.
+
+### Garder une seule source éditoriale
+
+Pour le manuel CLI, les maps et sujets DITA FR/EN sont canoniques.
+Les autres Markdown et le tutoriel complet restent distincts ; les quatre sujets S1 gardent leur provenance Markdown datée.
+Le PDF2/FOP, HTML5, roff et GNU Info proviennent des mêmes sources validées.
+Le `.texi` est un intermédiaire généré pour Info, pas du LaTeX ou une source éditoriale parallèle.
+Ne pas maintenir séparément les pages man, HTML, PDF, `.texi` ou Info.
+Les anciens essais TeX restent historiques ; leur réussite ne prouve pas la nouvelle chaîne.
+
+### Choisir une structure et des mots utiles
+
+Diátaxis distingue tutoriel, guide pratique, référence et explication ; le dépannage part d’un symptôme.
+DITA 1.3 structure les sujets et leurs relations avec concept, tâche, référence et dépannage.
+Les maps organisent leur ordre ; un nom de fichier ne suffit pas à appliquer cette structure.
+
+1. Donner la tâche, le public, les prérequis et le résultat attendu avant les actions.
+2. Placer une condition avant l’action qu’elle change ; garder une action principale par étape.
+3. Définir les termes nouveaux et employer le même mot pour la même chose.
+4. Viser 20 mots par instruction et 25 par explication, sans prétendre mesurer la compréhension.
+5. Employer le langage clair, Simple French, les repères québécois et ASD-STE100 édition 9 pour l’anglais.
+6. Réviser FR/EN ensemble, avec mêmes commandes, unités, exemples, résultats et limites.
+7. Préserver les libellés exacts et les options en `codeph`, y compris leurs deux tirets.
+
+Les règles communes visent WCAG 2.2 AA avec le critère 3.1.5 AAA ; l’objectif accompagné dès 10 ans reste distinct.
+Les principes ISO/IEC/IEEE 26514:2022 guident le contenu ; la revue formelle reste ouverte sans le texte intégral et ses preuves.
+Les références gardent le style UQAM-APA, leurs noms officiels, dates et limites de consultation.
+
+### Valider puis lire chaque produit
+
+Valider chaque map et sujet avec les XSD officiels 1.3 et leur catalogue local hors réseau.
+Un XML bien formé ne suffit pas. Conserver les grammaires, leur empreinte et leurs avis dans le cache local.
+L’essai DTD antérieur dépassait une limite d’amplification des entités ; il n’était pas une validation DTD réussie.
+
+- **PDF2/FOP :** ouvrir toutes les pages ; vérifier accents, commandes, tableaux, sommaire, signets et renvois.
+- **HTML5 :** ouvrir l’entrée hors ligne ; suivre les liens locaux et contrôler ressources, clavier, focus, contraste et écran étroit.
+- **man :** produire `gar.1` et les douze pages de commandes ; vérifier noms, synopsis, options, codes et affichage roff.
+- **Info :** compiler le `.texi`, puis suivre Top, menus, nœuds et renvois dans GNU Info ou Emacs.
+- **Figures :** conserver légende, texte de remplacement, description et équivalent textuel pour le terminal.
+- **Exemples :** exercer les vrais traitements sur données fictives ; une aide seule ne prouve pas leur exécution.
+
+Un lien Markdown non embarqué devient une ressource externe explicite et facultative ; la lecture HTML hors ligne ne doit pas en dépendre.
+Les pages man ne sont pas installées automatiquement ; l’alias PowerShell `man` peut appeler `help`.
+L’environnement vérifié utilise WSL pour GNU Info ; aucune lecture Info native Windows n’est déduite de cette preuve.
+Consigner chaque langue, format, lecteur utilisé, lien suivi, échec et vérification encore ouverte.
+Un fichier produit et un fichier réellement lu sont des états différents.
+Le [bilan daté du manuel](MANUEL-CLI.md#5-repérer-les-produits-et-garder-les-refus) consigne les contrôles réalisés et les limites restantes.
+
+Ni DITA, PDF2, un CSS ou un contrôle de liens ne démontrent automatiquement WCAG, PDF/UA, conformité DITA globale ou compréhension enfant.
+L’essai débutant et les audits restent ouverts sans preuve. Les résultats scientifiques et les droits des données restent distincts.
+
+### Références primaires du lot
+
+Consultation le 3 décembre 2026 ; les spécifications et grammaires gardent leurs avis d’origine et ne sont pas redistribuées ici.
+
+Anderson, R. D. et Eberlein, K. J. (dir.). (2015, 17 décembre). *Darwin Information Typing Architecture (DITA) Version 1.3 Part 0: Overview*. OASIS. [Présentation officielle](https://docs.oasis-open.org/dita/dita/v1.3/os/part0-overview/dita-v1.3-os-part0-overview.html).
+
+Anderson, R. D. et Eberlein, K. J. (dir.). (2015, 17 décembre). *Darwin Information Typing Architecture (DITA) Version 1.3 Part 2: Technical Content Edition*. OASIS. [Spécification officielle](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/dita-v1.3-os-part2-tech-content.html).
+Les pages [concept](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-concept-topic.html), [tâche stricte](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-task-topic.html), [référence](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-reference-topic.html) et [map](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/base/definition-of-ditamaps.html) précisent leurs rôles.
+
+Linux man-pages project. (s. d.). *man-pages(7) — conventions for writing Linux man pages*. Récupéré le 3 décembre 2026 du [manuel officiel](https://man7.org/linux/man-pages/man7/man-pages.7.html).
+
+GNU Project. (s. d.). *groff_man(7) — GNU roff man macro package*. Récupéré le 3 décembre 2026 du [manuel du paquet de macros](https://man7.org/linux/man-pages/man7/man.7.html).
+
 **Références scientifiques, précision du 18 novembre 2026.** Utiliser le [style UQAM-APA officiel](https://style-apa.uqam.ca/).
 Vérifier auteurs, dates, titres et liens dans les sources primaires.
 Employer les citations auteur-date, les initiales et l’ordre alphabétique ; écrire « et » et mettre *et al.* en italique.

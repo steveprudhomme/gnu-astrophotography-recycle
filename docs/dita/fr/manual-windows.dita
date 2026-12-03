@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/concept.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<concept id="manual-windows" xml:lang="fr">
+<title>Lire les pages man sous Windows ou Unix</title><shortdesc>Choisir un lecteur compatible sans confondre la page man avec l’aide PowerShell.</shortdesc>
+<prolog><metadata><othermeta name="editorial-status" content="canonical-cli-manual"/><othermeta name="publication-plan" content="510ed1256a81f306cc88d6a4670c6c9058d75a4e"/><othermeta name="initial-editorial-tex-sha256" content="bd14fcfadfdbf22624f3c25a5fd8472f14feae3102160b17d2c154500f312b67"/><othermeta name="migration-plan" content="7d3d7351fcb981e83db719eced127ab88f9d1b74"/><othermeta name="initial-cli-baseline" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="migration-origin" content="docs/manual-cli/manuel-fr.tex, Lire les pages man sous Windows ou Unix"/></metadata></prolog>
+<conbody>
+<section id="manual-windows-s01"><title>Lecture</title>
+<p>Ces sources roff sont des pages de section 1. Elles ne créent aucune commande gar supplémentaire. Sous PowerShell, man peut être un alias de help : ce n’est pas un lecteur Unix. Lire le guide Markdown sans outil supplémentaire. Dans un environnement équipé d’un vrai lecteur, ouvrir le fichier avec man -l. Aucune installation automatique de man, groff, mandoc ou de ces pages n’est fournie. Les exemples PowerShell supposent l’environnement préparé à la racine du projet ; les chemins et commandes d’activation diffèrent sur Unix.</p>
+<p>Les deux commandes suivantes exigent un vrai lecteur man dans l’environnement choisi. Les exécuter depuis la racine du dépôt ; ce ne sont pas des commandes applicatives.</p>
+<codeblock>man -l local/manuals-man4-01/fr/man/man1/gar.1
+man -l local/manuals-man4-01/en/man/man1/gar.1</codeblock></section>
+</conbody>
+</concept>

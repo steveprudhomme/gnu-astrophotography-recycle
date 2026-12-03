@@ -3217,3 +3217,123 @@ Completeness is relative to the supplied inventory, not all physically acquired 
 
 
 **S1 batch checks.** Plan `7450b90`, supplement `af83be7` and checkpoint `9f95309` are published. A clean copy of commit `16cf48c` reproduces the exercises with prepared dependencies. All 184 targeted tests pass, including 58 new wholly synthetic cases. The two guide commands and two chapter 64 commands return code 0; the textual index formula is checked separately. The three media files from both exercises have identical hashes. The 196 older Python files remain exact; only the version number changes in the older `__init__.py`. The diagram is reviewed after rendering. A Windows refusal on pytest temporary paths is preserved; the retry uses a private directory-creation fixture without editing public tests. These internal checks qualify neither a fresh Windows installation, complete accessibility, beginner comprehension, clock nor real moving-object recovery. The private folder preserves local execution and limits. GitHub review and integration remain to be checked before closing TS1-07; T1 is unfinished.
+
+
+## 65. Assess a reference without measuring its motion yet
+
+**What you will learn.** Read one frame, recognise a refused aperture and distinguish prepared references from a checked model.
+An **aperture** is a disc of pixels. An **annulus** is a circular band around the same supplied centre.
+A pixel **saturated under the rule** reaches 65000 ADU here; an ADU is a decoded-image numerical value.
+These numbers do not establish calibrated brightness.
+
+![Wholly synthetic example: eight stars, F and C letters for future roles, an exclusion circle and a triangle without a fitted model](../images/exemple-reference-guidee.png)
+
+**Read without the image.** Stars and stationary condensation are invented.
+The circle comes from the plan. Three F points and two C points prepare distinct roles; nothing is fitted yet.
+Letters supplement colours. This calculated rendering is neither a screenshot, real observation nor discovery.
+
+1. Read the [guided-reference guide](EXAMINER-REFERENCE-GUIDEE.md) after preparing tools.
+2. Create a synthetic set under a new name.
+3. Check that its code is `0`.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --make-demo local/reference-tutoriel-65
+$LASTEXITCODE
+```
+
+1. Assess this copy using its plan.
+2. Read states before interpreting images.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --plan local/reference-tutoriel-65/plan.json --output local/reference-tutoriel-65-diagnostic
+$LASTEXITCODE
+```
+
+**Expected result.** The code is `0` for this exercise. The report retains hashes and refusals.
+Products are `reference.json`, `stars.csv`, `apertures.csv`, `reference.png` and `apertures.png`.
+The first view annotates references; the second shows six apertures and the background annulus.
+The guide explains each field, radii, resource reserves and errors.
+
+An assessment can be complete despite saturated apertures or too few references.
+A background accepted by its rules can still contain a tail or gradient.
+A region outside the triangle requires future extrapolation; the program retains that flag.
+Historical engines and thresholds stay unchanged. This batch calculates neither condensation centre, motion nor identity.
+New real data and counts stay private.
+
+**Short check.** Can `prepared_for_guided_stellar_fit` alone establish a successful model? Answer: no.
+Points are prepared; fitting and independent controls remain to be done.
+
+**Software check.** All 129 S1/S2A tests pass together from clean code `4ac1f1e`, including 71 new synthetic cases.
+The 198 older Python files remain exact; only the version number changes in the older `__init__.py`.
+The prepared environment is reused, without qualifying a fresh Windows installation, child comprehension or natural-positive recovery.
+
+## 66. Build the same manual in four formats
+
+**Goal.** Edit an explanation once, then find it in all four editions of the manual.
+**DITA sources** are structured texts that tools read before they make documents.
+A **map** is their organised list. The manual has one French map and one English map.
+This chapter covers the twelve-command manual; the complete tutorial remains a separate document.
+
+### Prepare and build
+
+1. Open the [manual guide](MANUEL-CLI.md#3-prepare-publishing-tools-if-needed).
+2. Prepare the listed tools and their local configuration.
+3. Open PowerShell at the root of your project copy.
+4. If the following destination does not exist, run this command.
+
+```powershell
+powershell -File .\scripts\build-cli-manual.ps1 -Output .\local\manuals-man4-01
+$LASTEXITCODE
+```
+
+**Expected result.** Code `0` means that all four formats were generated in both languages.
+The `publication.json` report retains their states and file hashes.
+A hash helps check that a file's bytes have not changed.
+If a step fails, the final code is nonzero. Keep partial results and read the logs.
+If the destination already exists, choose another name; do not erase the previous trial.
+
+### Find the results
+
+| Format | French, below the destination | English, below the destination |
+|---|---|---|
+| Printable PDF | `fr/pdf/manual.pdf` | `en/pdf/manual.pdf` |
+| Offline HTML | `fr/html/index.html` | `en/html/index.html` |
+| Man pages for a compatible reader | `fr/man/man1/gar.1` and twelve command pages | `en/man/man1/gar.1` and twelve command pages |
+| GNU Info for a terminal | `fr/info/gar.info` | `en/info/gar.info` |
+
+The `.texi` file is a generated intermediate for GNU Info. It is not a LaTeX source to maintain.
+DITA-OT produces the PDF with Apache FOP. No LaTeX tool is required for this manual.
+The scientific article retains its separate LaTeX workflow.
+
+![Actual preview of page 5 in the generated English manual, with the complete diagram and its description](../images/apercu-manuel-dita-en.png)
+
+**Read without the image.** DITA topics pass validation, then supply PDF, HTML, man and Info.
+Each product then needs a reading check. The complete Markdown tutorial stays separate.
+This image is a rendering of the actual PDF page, with no astronomical observation.
+
+### Make a correction
+
+1. Open the relevant topic under `docs/dita/fr/`.
+2. Revise its mirror under `docs/dita/en/` with the same facts and commands.
+3. If a figure changes, preserve its caption, alternative text and description.
+4. Rebuild in a new destination.
+5. Open both editions and check the correction in each format.
+
+Do not edit generated products by hand. The guide explains prerequisites, styles and possible errors.
+Project writing rules still apply: plain language, short steps, defined terms and described images.
+
+### Understand what was checked
+
+The delivery uses 56 XML documents, checked separately for syntax and against official DITA 1.3 XSDs.
+All 41 publisher tests pass; a separate scenario genuinely executed the twelve commands on synthetic workshops.
+Both PDFs contain 33 pages, a table of contents, 28 bookmarks and embedded fonts.
+Pages were rendered for inspection; commands and accented characters were also checked.
+HTML was opened offline at an emulated width of 390 pixels, with keyboard navigation.
+All 26 man pages were rendered; 14 retain line-adjustment warnings for long links.
+GNU Info allowed a menu and then an internal cross-reference to be followed in each language.
+
+PDF link destinations were checked in their structure.
+Clicking inside the PDF remains to be checked: the reader interaction tool was unavailable.
+PDF running headers can name the next topic while a page continues the previous one; also read the content headings.
+The [detailed matrix](../manual-cli/VERIFICATION.en.md) separates completed and open checks.
+No child trial, complete WCAG audit, formal ISO review or PDF/UA compliance is claimed.

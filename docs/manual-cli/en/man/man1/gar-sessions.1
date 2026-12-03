@@ -1,0 +1,73 @@
+." t
+.TH "GAR-SESSIONS" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "sessions"
+.PP
+Group frames from an existing manifest without traversing the archives again.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar sessions manifest \-\-output OUTPUT [\-\-gap\-seconds GAP_SECONDS]
+.ft
+.fi
+.PP
+Group frames from an existing manifest without traversing the archives again.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+manifest.json from the inventory.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private report directory.
+T}
+T{
+\f[CW]\-\-gap\-seconds GAP_SECONDS\f[]
+T}|T{
+Floating\-point number; default: 1800 seconds. Split after a strictly greater gap.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: summary without incidents; 2: no session, exclusion, incident, unknown exposure, or duplicate timestamp.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe sessions local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/sessions
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 2. The produced report is local/man4\-cli\-demo/sessions/sessions.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 2 is expected here. Read report reasons; do not turn it into qualification or a measured zero.
+

@@ -63,6 +63,25 @@ La recette recalage/mobiles du lot 13 réutilise les mêmes paquets et reste dan
 
 Le lot 14 de partition spatiale ne change pas les dépendances. Ses nouvelles sources et tests sont GPL-3.0-or-later avec titulaire ; schéma conceptuel, images et GIF sont des productions originales calculées localement. Aucun média d’observation, paquet binaire ou catalogue n’est publié. Le résultat expérimental ne remplace pas l’audit de redistribution du futur portable.
 
+## Outils facultatifs du manuel DITA — 3 décembre 2026
+
+Ces outils construisent la documentation ; ils ne deviennent pas des dépendances du moteur scientifique.
+Les archives et polices préparées restent dans `local/`, avec leurs notices.
+Le [verrou documentaire](../requirements/manual-tools.lock.json) donne les sources officielles et les empreintes.
+
+| Élément | Usage | Notice consultée dans la distribution locale |
+|---|---|---|
+| lxml 6.2.1 | Validation XML et XSD | BSD à trois clauses pour lxml ; les bibliothèques natives conservent leurs notices propres |
+| DITA-OT 4.4.2 et Apache FOP inclus | HTML5 et PDF2 | Licence Apache 2.0 de DITA-OT ; conserver aussi les notices des composants inclus |
+| Temurin JRE 21.0.13.1+2 | Exécution de DITA-OT | GPL version 2, précisions Classpath et notices propres aux composants concernés |
+| Noto Sans et Noto Sans Mono | Texte et commandes dans les PDF | SIL Open Font License 1.1 ; les notices restent avec les polices du cache |
+| GNU Texinfo/Info et groff installés | Compilation Info et lecture terminal | Outils système existants ; leurs distributions et notices restent distinctes |
+
+Le dépôt publie ses sources originales et les manuels générés, pas ces archives ou exécutables tiers.
+Les polices intégrées au PDF conservent leurs droits ; elles ne changent pas la licence du texte original.
+Cet inventaire ne constitue pas un audit exhaustif des dépendances transitives ou d’un futur paquet binaire.
+La chaîne LaTeX de l’article scientifique reste distincte et conservée.
+
 ## Images réelles du projet autorisées sous CC0
 
 Le mainteneur a expressément autorisé le 17 novembre 2026 la publication des deux PNG listés dans [images/reels/LICENCE.md](images/reels/LICENCE.md) sous **CC0 1.0 Universal**. Leur notice précise auteur de la mise à disposition, provenance et rendu, périmètre exact et empreintes des PNG, avec liens vers le [résumé CC0](https://creativecommons.org/publicdomain/zero/1.0/) et le [texte juridique](https://creativecommons.org/publicdomain/zero/1.0/legalcode). Les sources officielles distinguent CC0, dédicace par le titulaire, du Public Domain Mark, qui signale une œuvre déjà libre de droits connus.

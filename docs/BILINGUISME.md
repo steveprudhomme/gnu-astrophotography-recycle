@@ -2,6 +2,46 @@
 
 [English version](en/BILINGUISME.md).
 
+## Manuel DITA et référence man — 3 décembre 2026
+
+Le [manuel CLI](MANUEL-CLI.md) relie les quatre formats et leurs sources DITA canoniques dans les deux langues.
+**MAN4 : une source, quatre formats.** Les deux maps DITA et leurs sujets sont canoniques pour le manuel CLI seulement.
+Chaque langue couvre 23 sujets principaux, dont douze références de commandes, puis quatre sujets S1 en annexe.
+Le tutoriel complet et les autres Markdown restent distincts ; les annexes S1 conservent leur provenance datée.
+PDF2/FOP et HTML5 sont produits par DITA-OT 4.4.2 ; roff et Texinfo sont générés depuis le même graphe.
+Le `.texi` compilé en Info n’est jamais une source à maintenir séparément.
+
+| État | Preuve à conserver | Limite |
+|---|---|---|
+| Sources | Maps, sujets FR/EN, images, styles, version et empreintes | Aucune édition manuelle des quatre produits |
+| Structure | XML bien formé puis XSD officiel hors réseau ; liens et identifiants | XML bien formé seul ne suffit pas |
+| Exemples | Douze traitements réellement exécutés sur cinq ateliers fictifs ; codes et intégrité conservés | Une aide seule ou un résultat fictif ne valide aucune observation |
+| Production | Rapport distinct par langue et format, outils, erreurs et empreintes | Échec partiel conservé ; ne pas annoncer une sortie complète |
+| Lecture | PDF ouvert, HTML hors ligne parcouru, man affiché, menus et renvois Info suivis | Noter les lecteurs réellement utilisés, sans annoncer ceux non testés |
+| Accessibilité et public | Clavier, focus, contraste, écran étroit, équivalent texte et essai débutant | Ouverts sans preuve ; ni PDF/UA, audit global ou niveau scolaire inventé |
+
+Les [vérifications datées par format](MANUEL-CLI.md#5-repérer-les-produits-et-garder-les-refus) distinguent les lectures réalisées et les limites ouvertes.
+Les anciennes preuves TeX du manuel sont historiques ; elles ne démontrent pas la livraison en quatre formats.
+L’article scientifique et sa chaîne LaTeX restent intacts.
+
+### Continuer sans créer deux vérités
+
+1. Choisir le prochain besoin scientifique et ses paragraphes Markdown canoniques.
+2. Planifier les sujets FR/EN et leurs relations avant de convertir le contenu.
+3. Conserver commandes, nombres, unités, permissions et limites sans les traduire silencieusement.
+4. Reporter le commit source et les liens ; vérifier qu’aucune consigne dérivée ne contredit la source.
+5. Valider chaque sujet et chaque map avec les grammaires officielles figées.
+6. Contrôler le rendu et l’usage réel séparément de la seule validité XML.
+
+- [ ] Inventorier le tutoriel complet par besoin et type de sujet, sans convertir son historique d’un seul bloc.
+- [ ] Étendre la chaîne de génération et de synchronisation avant toute nouvelle migration au-delà du manuel CLI.
+- [ ] Étendre ensuite les références de formats et les dépannages utiles aux essais scientifiques.
+- [ ] Revoir l’aide et les erreurs dans un plan applicatif distinct ; la page man ne les localise pas.
+- [ ] Conserver ouverts l’essai débutant, l’audit d’accessibilité et la revue ISO formelle tant que leurs preuves manquent.
+
+Les [règles DITA et man](REDACTION-ACCESSIBLE.md#manuel-structuré-dita-et-pages-man--3-décembre-2026) fixent sources et limites.
+La validité des structures ne confirme aucune candidature, mesure ou horloge.
+
 **But.** Permettre de lire et de reconstruire le projet dans les deux langues.
 Ce guide organise le travail. Il ne déclare pas tout le projet déjà bilingue ou entièrement révisé.
 Le [guide de rédaction](REDACTION-ACCESSIBLE.md) s'applique aux deux versions, avec les mêmes résultats et les mêmes limites.

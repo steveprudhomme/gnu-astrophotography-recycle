@@ -1,0 +1,73 @@
+." t
+.TH "GAR-MOVING-SYNTHETIC" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "moving\-synthetic"
+.PP
+Tester des trajectoires sur images et temps fictifs uniquement. Ne jamais étiqueter des observations réelles comme fictives pour franchir un contrôle.
+
+.SS "Syntaxe"
+.nf
+.ft CW
+gar moving\-synthetic manifest \-\-truth TRUTH \-\-output OUTPUT
+.ft
+.fi
+.PP
+Tester des trajectoires sur images et temps fictifs uniquement. Ne jamais étiqueter des observations réelles comme fictives pour franchir un contrôle.
+
+.SS "Arguments et options"
+.PP
+Chaque commande accepte aussi \f[CW]\-h\f[] et \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Sens, défaut et condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+Manifeste d’un exercice fictif compatible.
+T}
+T{
+\f[CW]\-\-truth TRUTH\f[]
+T}|T{
+Réponses connues de cet exercice fictif ; obligatoire.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Nouveau dossier privé sous local/ de la copie source.
+T}
+.TE
+.SS "Code propre à cette commande"
+.PP
+0 : exploratory_criteria_passed vrai ; 2 : critères exploratoires non satisfaits.
+
+.SS "Exemple fictif vérifié"
+.PP
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans le chapitre des exemples. Choisir une racine encore inexistante.
+
+.PP
+Préparation et ordre des appels (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/fr/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Exécuter cette commande sur l’atelier préparé.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe moving\-synthetic local/man4\-cli\-demo/moving/manifest.json \-\-truth local/man4\-cli\-demo/moving/truth.json \-\-output local/man4\-cli\-demo/moving\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Résultat observé dans l’essai fictif : code 0. Le rapport produit est local/man4\-cli\-demo/moving\-report/moving.json.
+
+.PP
+Les arguments ont traversé le parseur CLI et les vrais calculs. Les données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni une validation scientifique.
+
+.PP
+Le code 0 décrit l’achèvement ou les critères de cette commande. Il ne confirme ni identité, horloge ou contrôle positif naturel.
+

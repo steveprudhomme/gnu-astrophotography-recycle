@@ -3213,3 +3213,123 @@ La complétude est relative à l’inventaire fourni, pas à toutes les observat
 
 
 **Vérifications du lot S1.** Le plan `7450b90`, son complément `af83be7` et le checkpoint `9f95309` sont publiés. Une copie propre du commit `16cf48c` reproduit les exercices avec les dépendances préparées. Les 184 tests ciblés passent, dont 58 nouveaux cas entièrement fictifs. Les deux commandes du guide et les deux du chapitre 64 rendent le code 0 ; la formule textuelle des indices est vérifiée séparément. Les trois médias des deux exercices sont identiques par empreinte. Les 196 anciens Python restent exacts ; seul le numéro de version change dans l’ancien `__init__.py`. Le schéma est relu après rendu. Un refus Windows sur les temporaires pytest est conservé ; la reprise emploie une fixture privée de création de dossier, sans modifier les tests publics. Ces contrôles internes ne qualifient ni installation Windows vierge, accessibilité complète, lecteur débutant, horloge ou récupération de mobile réel. Le dossier privé conserve l’exécution locale et ses limites. La revue et l’intégration GitHub restent à vérifier avant de clore TS1-07 ; T1 n’est pas terminé.
+
+
+## 65. Examiner une référence sans mesurer encore son mouvement
+
+**Ce que vous allez apprendre.** Lire une seule pose, reconnaître une ouverture refusée et distinguer repères préparés et modèle vérifié.
+Une **ouverture** est un disque de pixels. Un **anneau** est une bande circulaire autour du même centre fourni.
+Un pixel **saturé selon la règle** atteint ici 65000 ADU ; une ADU est une valeur numérique de l’image décodée.
+Ces nombres ne constituent pas une luminosité calibrée.
+
+![Exemple entièrement fictif : huit étoiles, lettres F et C pour de futurs rôles, cercle d’exclusion et triangle sans modèle ajusté](images/exemple-reference-guidee.png)
+
+**Lire sans image.** Les étoiles et la condensation immobile sont inventées.
+Le cercle vient du plan. Trois points F et deux points C préparent des rôles distincts ; rien n’a encore été ajusté.
+Les lettres complètent les couleurs. Ce rendu calculé n’est ni capture d’écran, observation ou découverte réelle.
+
+1. Lire le [guide de la référence guidée](EXAMINER-REFERENCE-GUIDEE.md) après préparation des outils.
+2. Créer un jeu fictif sous un nom neuf.
+3. Vérifier que son code vaut `0`.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --make-demo local/reference-tutoriel-65
+$LASTEXITCODE
+```
+
+1. Examiner cette copie avec son plan.
+2. Lire les états avant d’interpréter les images.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --plan local/reference-tutoriel-65/plan.json --output local/reference-tutoriel-65-diagnostic
+$LASTEXITCODE
+```
+
+**Résultat attendu.** Le code vaut `0` pour cet exercice. Le rapport conserve les empreintes et les refus.
+Les produits sont `reference.json`, `stars.csv`, `apertures.csv`, `reference.png` et `apertures.png`.
+La première vue annote les repères ; la seconde montre six ouvertures et l’anneau de fond.
+Le guide explique chaque champ, les rayons, les réserves de ressources et les erreurs.
+
+Un diagnostic peut être complet malgré des ouvertures saturées ou trop peu de repères.
+Un fond accepté par ses règles peut encore contenir une queue ou un gradient.
+Une région hors triangle nécessite une extrapolation future ; le programme garde ce signalement.
+Les moteurs et seuils historiques restent inchangés. Ce lot ne calcule ni centre de condensation, mouvement ou identité.
+Les nouvelles données réelles et leurs comptes restent privés.
+
+**Petite vérification.** Peut-on annoncer un modèle réussi grâce au seul champ `prepared_for_guided_stellar_fit` ? Réponse : non.
+Les points sont préparés ; l’ajustement et les contrôles indépendants restent à faire.
+
+**Vérification logicielle.** Les 129 tests S1/S2A passent ensemble depuis le code propre `4ac1f1e`, dont 71 nouveaux cas fictifs.
+Les 198 anciens Python restent exacts ; seul le numéro de version change dans l’ancien `__init__.py`.
+L’environnement préparé est réutilisé, sans qualification d’installation Windows vierge, de compréhension enfant ou de contrôle positif naturel.
+
+## 66. Construire le même manuel en quatre formats
+
+**But.** Modifier une explication une seule fois, puis la retrouver dans les quatre éditions du manuel.
+Les **sources DITA** sont les textes structurés que les outils lisent avant de fabriquer les documents.
+Une **map** est leur liste organisée. Le manuel possède une map française et une map anglaise.
+Ce chapitre concerne le manuel des douze commandes ; le tutoriel complet reste un document distinct.
+
+### Préparer puis construire
+
+1. Ouvrir le [guide du manuel](MANUEL-CLI.md#3-préparer-les-outils-de-publication-si-nécessaire).
+2. Préparer les outils indiqués et leur configuration locale.
+3. Ouvrir PowerShell à la racine de la copie du projet.
+4. Si la destination suivante n’existe pas, lancer cette commande.
+
+```powershell
+powershell -File .\scripts\build-cli-manual.ps1 -Output .\local\manuals-man4-01
+$LASTEXITCODE
+```
+
+**Résultat attendu.** Le code `0` signifie que les quatre formats ont été générés dans les deux langues.
+Le rapport `publication.json` conserve leur état et les empreintes des fichiers.
+Une empreinte permet de vérifier que les octets d’un fichier n’ont pas changé.
+Si une étape échoue, le code final est non nul. Garder les résultats partiels et lire les journaux.
+Si la sortie existe déjà, choisir un autre nom ; ne pas effacer l’essai précédent.
+
+### Trouver les résultats
+
+| Format | Français, sous la destination | Anglais, sous la destination |
+|---|---|---|
+| PDF imprimable | `fr/pdf/manual.pdf` | `en/pdf/manual.pdf` |
+| HTML hors ligne | `fr/html/index.html` | `en/html/index.html` |
+| Pages man pour un lecteur compatible | `fr/man/man1/gar.1` et douze pages de commande | `en/man/man1/gar.1` et douze pages de commande |
+| GNU Info pour le terminal | `fr/info/gar.info` | `en/info/gar.info` |
+
+Le fichier `.texi` est un intermédiaire généré pour GNU Info. Ce n’est pas une source LaTeX à maintenir.
+DITA-OT produit le PDF avec Apache FOP. Aucun outil LaTeX n’est nécessaire pour ce manuel.
+L’article scientifique conserve sa chaîne LaTeX séparée.
+
+![Aperçu réel de la page 5 du manuel français généré, avec le schéma entier et sa description](images/apercu-manuel-dita-fr.png)
+
+**Lire sans image.** Les sujets DITA passent par la validation, puis alimentent PDF, HTML, man et Info.
+Chaque produit demande ensuite une vérification de lecture. Le tutoriel Markdown complet reste distinct.
+Cette image est un rendu de la vraie page PDF, sans observation astronomique.
+
+### Faire une correction
+
+1. Ouvrir le sujet utile sous `docs/dita/fr/`.
+2. Réviser son miroir sous `docs/dita/en/` avec les mêmes faits et commandes.
+3. Si une figure change, conserver sa légende, son texte de remplacement et sa description.
+4. Reconstruire dans une destination neuve.
+5. Ouvrir les deux éditions et vérifier la correction dans chaque format.
+
+Ne pas modifier les produits générés à la main. Le guide explique les prérequis, les styles et les erreurs possibles.
+Les règles de rédaction restent celles du projet : langage clair, étapes courtes, termes définis et images décrites.
+
+### Comprendre ce qui a été vérifié
+
+La livraison utilise 56 XML validés séparément pour leur syntaxe puis contre les XSD officiels DITA 1.3.
+Les 41 tests du générateur passent ; un scénario distinct a réellement exécuté les douze commandes sur des ateliers fictifs.
+Les deux PDF comportent 33 pages, une table des matières, 28 signets et des polices intégrées.
+Les pages ont été rendues pour inspection ; les commandes et les accents ont aussi été contrôlés.
+HTML a été ouvert hors ligne sur un écran simulé de 390 pixels de largeur, avec navigation au clavier.
+Les 26 pages man ont été rendues ; 14 gardent des avertissements d’ajustement de ligne pour des liens longs.
+GNU Info a permis de suivre un menu puis un renvoi interne dans chaque langue.
+
+Les destinations des liens PDF ont été vérifiées dans leur structure.
+Le clic dans le PDF reste à contrôler : l’outil d’interaction avec le lecteur était indisponible.
+Les en-têtes PDF peuvent nommer le sujet suivant lorsqu’une page poursuit le sujet précédent ; lire aussi les titres du contenu.
+La [matrice détaillée](manual-cli/VERIFICATION.md) sépare les contrôles réalisés et ceux qui restent ouverts.
+Aucun essai avec un enfant, audit WCAG complet, revue ISO formelle ou conformité PDF/UA n’est annoncé.

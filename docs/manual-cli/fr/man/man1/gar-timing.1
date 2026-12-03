@@ -1,0 +1,73 @@
+." t
+.TH "GAR-TIMING" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "timing"
+.PP
+Diagnostiquer les temps déclarés dans un manifeste ; ne pas qualifier l’horloge.
+
+.SS "Syntaxe"
+.nf
+.ft CW
+gar timing manifest \-\-output OUTPUT [\-\-gap\-seconds GAP_SECONDS]
+.ft
+.fi
+.PP
+Diagnostiquer les temps déclarés dans un manifeste ; ne pas qualifier l’horloge.
+
+.SS "Arguments et options"
+.PP
+Chaque commande accepte aussi \f[CW]\-h\f[] et \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Sens, défaut et condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+Manifeste local d’inventaire.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Nouveau dossier local de rapports privés.
+T}
+T{
+\f[CW]\-\-gap\-seconds GAP_SECONDS\f[]
+T}|T{
+Nombre réel ; défaut : 1800 secondes. Signaler les interruptions strictement supérieures.
+T}
+.TE
+.SS "Code propre à cette commande"
+.PP
+2 : diagnostic écrit, horloge non qualifiée. Ce code est prévu même lorsque la production du rapport aboutit.
+
+.SS "Exemple fictif vérifié"
+.PP
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans le chapitre des exemples. Choisir une racine encore inexistante.
+
+.PP
+Préparation et ordre des appels (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/fr/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Exécuter cette commande sur l’atelier préparé.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe timing local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/timing
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Résultat observé dans l’essai fictif : code 2. Le rapport produit est local/man4\-cli\-demo/timing/timing.json.
+
+.PP
+Les arguments ont traversé le parseur CLI et les vrais calculs. Les données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni une validation scientifique.
+
+.PP
+Le code 2 reste attendu ici. Lire les raisons du rapport ; ne pas le transformer en qualification ou en zéro mesuré.
+

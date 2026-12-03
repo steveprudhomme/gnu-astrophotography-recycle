@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/concept.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<concept id="manual-introduction" xml:lang="en">
+<title>Mission and use of the manual</title><shortdesc>Find a useful command without confusing documentation checks with scientific results.</shortdesc>
+<prolog><metadata><othermeta name="editorial-status" content="canonical-cli-manual"/><othermeta name="publication-plan" content="510ed1256a81f306cc88d6a4670c6c9058d75a4e"/><othermeta name="initial-editorial-tex-sha256" content="2acb0b6cb0d0f94ae88e1744859a687681409e556fbb8116573496ed85162a66"/><othermeta name="migration-plan" content="7d3d7351fcb981e83db719eced127ab88f9d1b74"/><othermeta name="initial-cli-baseline" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="migration-origin" content="docs/manual-cli/manual-en.tex, introduction et sources / introduction and sources"/></metadata></prolog>
+<conbody>
+<section id="manual-offline-reading"><title>Read offline</title><p>The manual can be read offline. Optional external resources require a network only if you follow them.</p></section>
+<section id="manual-introduction-s01"><title>Reading</title>
+<p>GNU Astrophotography Recycle helps reuse Seestar S50 archives to explore moving objects and prepare traceable measurements. It preserves originals and distinguishes synthetic trials from real observations.</p>
+<p>This manual covers twelve subcommands, options, prerequisites, codes and troubleshooting. It confirms no object, natural positive control, motion or clock. The complete tutorial remains separate, with no complete conversion claimed.</p>
+<p>PDF, HTML5, man and Info are produced from validated DITA; the manual no longer uses LaTeX. Bookmarks, links and declared language establish neither a tagged PDF, PDF/UA nor WCAG compliance. No beginner trial or formal ISO review is claimed.</p>
+<p><xref href="https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/en/MANUEL-CLI.md" scope="external" format="html">Markdown navigation guide (optional external resource)</xref> ; <xref href="manual-publishing.dita#manual-publishing/manual-publishing-s04" format="dita">Locate generated man pages</xref> ; <xref href="https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/en/TUTORIEL.md" scope="external" format="html">Separate complete tutorial (optional external resource)</xref>.</p>
+<p>DITA topics and this map are the canonical editorial source of the CLI manual. All four formats are generated from these validated sources; do not edit them by hand. Global Markdown and the complete tutorial remain separate.</p>
+<p>The goal of an accompanied tutorial from age 10 remains distinct from the early-secondary writing reference. This presentation establishes no verified reading age, accessibility certification or new archive-reading permission.</p>
+<fig><title>Conceptual documentation chain</title><desc>Canonical DITA topics group concepts, tasks, references and troubleshooting in a map. Validation precedes PDF2/FOP, HTML5, roff and Info, then their review. The drawing shows no observation or scientific measurement.</desc><image href="../../images/schema-manuel-structure.png"><alt>Bilingual conceptual diagram: CLI manual DITA sources, then generated PDF, HTML5, man and Info outputs; global Markdown remains separate.</alt></image></fig>
+<p>Text description: the map organises concepts, tasks, references and troubleshooting. Validated DITA sources supply PDF2/FOP, HTML5, man pages and Info, then reading checks. Global Markdown remains separate; man pages are also generated from these sources. This drawing validates no scientific measurement.</p></section>
+<section id="manual-introduction-s02"><title>Choose a resource</title>
+<ul><li><xref href="https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/en/DEMARRER-DE-ZERO.md" scope="external" format="html">Learn with help (optional external resource)</xref>.</li>
+<li><xref href="https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/en/OBSERVER-SEANCE-COMPLETE.md" scope="external" format="html">Observe the S1 synthetic exercise (optional external resource)</xref>.</li>
+<li><xref href="https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/en/BUDGET-CHARGEMENT.md" scope="external" format="html">Understand a budget and its limits (optional external resource)</xref>.</li>
+<li><xref href="https://github.com/steveprudhomme/gnu-astrophotography-recycle/blob/main/docs/en/CONTRAT-HORODATAGES.md" scope="external" format="html">Separate declared dates from qualified UTC (optional external resource)</xref>.</li></ul></section>
+</conbody>
+</concept>

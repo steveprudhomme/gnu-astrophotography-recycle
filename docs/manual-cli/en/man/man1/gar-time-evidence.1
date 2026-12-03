@@ -1,0 +1,68 @@
+." t
+.TH "GAR-TIME-EVIDENCE" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "time\-evidence"
+.PP
+Prepare a timing evidence folder from copy headers. Producing a folder does not measure the clock.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar time\-evidence workset \-\-output OUTPUT
+.ft
+.fi
+.PP
+Prepare a timing evidence folder from copy headers. Producing a folder does not measure the clock.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Verified local\-copy manifest.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private directory under local/ in the source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+2: folder produced, clock unqualified and scientific timing export refused.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe time\-evidence local/man4\-cli\-demo/workset/workset.json \-\-output local/man4\-cli\-demo/time\-evidence
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 2. The produced report is local/man4\-cli\-demo/time\-evidence/time\-evidence.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 2 is expected here. Read report reasons; do not turn it into qualification or a measured zero.
+

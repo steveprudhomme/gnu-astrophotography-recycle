@@ -1,0 +1,113 @@
+." t
+.TH "GAR-ARCHIVE-SURVEY" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "archive\-survey"
+.PP
+Examine local copies and account for every inventoried file. Complete coverage does not validate candidates.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar archive\-survey inventory \-\-workset WORKSET [WORKSET ...] \-\-output OUTPUT [\-\-local\-root LOCAL_ROOT] [\-\-resume] [\-\-exploratory\-registration] [\-\-shift\-stack] [\-\-gallery GALLERY] [\-\-references REFERENCES] [\-\-source\-map SOURCE_MAP] [\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB]
+.ft
+.fi
+.PP
+Examine local copies and account for every inventoried file. Complete coverage does not validate candidates.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]inventory\f[]
+T}|T{
+Local inventory manifest.
+T}
+T{
+\f[CW]\-\-workset WORKSET [WORKSET ...]\f[]
+T}|T{
+One or more verified\-copy manifests; required.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Private report directory; new unless an allowed resume applies.
+T}
+T{
+\f[CW]\-\-local\-root LOCAL_ROOT\f[]
+T}|T{
+Private root; default: local/ in the current directory. Another root requires an existing explicit registration.
+T}
+T{
+\f[CW]\-\-resume\f[]
+T}|T{
+Resume only with identical inputs and code; bypasses no checks.
+T}
+T{
+\f[CW]\-\-exploratory\-registration\f[]
+T}|T{
+Separate weak registration profile; no scientific qualification.
+T}
+T{
+\f[CW]\-\-shift\-stack\f[]
+T}|T{
+Deep search on a bounded grid; uncalibrated alerts.
+T}
+T{
+\f[CW]\-\-gallery GALLERY\f[]
+T}|T{
+New private gallery directory inside the local root.
+T}
+T{
+\f[CW]\-\-references REFERENCES\f[]
+T}|T{
+Explicit local ephemeris file; no network request.
+T}
+T{
+\f[CW]\-\-source\-map SOURCE_MAP\f[]
+T}|T{
+Local JSON provenance map: old path to full identifier.
+T}
+T{
+\f[CW]\-\-maximum\-load\-mib MAXIMUM_LOAD_MIB\f[]
+T}|T{
+Strictly positive integer; default: 256 MiB estimated loading budget.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: archive_fully_analysed is true; 2: incomplete coverage under that summary. Also read every reason and refusal.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe archive\-survey local/man4\-cli\-demo/archive/development/inventory.json \-\-workset local/man4\-cli\-demo/archive/development/workset.json \-\-output local/man4\-cli\-demo/archive\-report
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/archive\-report/survey.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+

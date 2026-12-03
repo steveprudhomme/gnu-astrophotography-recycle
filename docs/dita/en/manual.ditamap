@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/tech-content-grammars/dtd/technicalContent/dtd/map.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<map id="manual-cli" xml:lang="en"><title>GNU Astrophotography Recycle CLI manual</title>
+<topicmeta><shortdesc>Canonical CLI manual source: twelve commands with concepts, prerequisites, codes, safeguards, examples and troubleshooting; separate S1 synthetic appendix.</shortdesc><metadata><othermeta name="editorial-status" content="canonical-cli-manual"/><othermeta name="publication-plan" content="510ed1256a81f306cc88d6a4670c6c9058d75a4e"/><othermeta name="migration-plan" content="7d3d7351fcb981e83db719eced127ab88f9d1b74"/><othermeta name="initial-cli-baseline" content="5c48eb95e887c4fbdec709b336a5170b0f1a8d80"/><othermeta name="version-source" content="../../../VERSION"/></metadata></topicmeta>
+<topicref href="manual-introduction.dita#manual-introduction" format="dita"/>
+<topicref href="manual-vocabulary.dita#manual-vocabulary" format="dita"/>
+<topicref href="manual-preparation.dita#manual-preparation" format="dita"/>
+<topicref href="cmd-inventory.dita#cmd-inventory" format="dita"/>
+<topicref href="cmd-archive-survey.dita#cmd-archive-survey" format="dita"/>
+<topicref href="cmd-archive-gallery.dita#cmd-archive-gallery" format="dita"/>
+<topicref href="cmd-sessions.dita#cmd-sessions" format="dita"/>
+<topicref href="cmd-timing.dita#cmd-timing" format="dita"/>
+<topicref href="cmd-wcs.dita#cmd-wcs" format="dita"/>
+<topicref href="cmd-workset.dita#cmd-workset" format="dita"/>
+<topicref href="cmd-astrometry.dita#cmd-astrometry" format="dita"/>
+<topicref href="cmd-register.dita#cmd-register" format="dita"/>
+<topicref href="cmd-gaia-frames.dita#cmd-gaia-frames" format="dita"/>
+<topicref href="cmd-time-evidence.dita#cmd-time-evidence" format="dita"/>
+<topicref href="cmd-moving-synthetic.dita#cmd-moving-synthetic" format="dita"/>
+<topicref href="manual-exit-codes.dita#manual-exit-codes" format="dita"/>
+<topicref href="manual-safeguards.dita#manual-safeguards" format="dita"/>
+<topicref href="manual-examples.dita#manual-examples" format="dita"/>
+<topicref href="manual-troubleshooting.dita#manual-troubleshooting" format="dita"/>
+<topicref href="manual-windows.dita#manual-windows" format="dita"/>
+<topicref href="manual-publishing.dita#manual-publishing" format="dita"/>
+<topicref href="manual-evidence.dita#manual-evidence" format="dita"/>
+<topicref href="manual-bibliography.dita#manual-bibliography" format="dita"/>
+<topicref href="inspection-vs-measurement.dita#inspection-vs-measurement" format="dita" navtitle="S1 appendix: inspection-vs-measurement"/>
+<topicref href="inspect-synthetic-session.dita#inspect-synthetic-session" format="dita" navtitle="S1 appendix: inspect-synthetic-session"/>
+<topicref href="observation-states.dita#observation-states" format="dita" navtitle="S1 appendix: observation-states"/>
+<topicref href="existing-output.dita#existing-output" format="dita" navtitle="S1 appendix: existing-output"/>
+</map>

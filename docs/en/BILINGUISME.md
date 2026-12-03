@@ -2,6 +2,46 @@
 
 [Version française](../BILINGUISME.md).
 
+## DITA manual and man reference — 3 December 2026
+
+The [CLI manual](MANUEL-CLI.md) links to both languages’ four formats and canonical DITA sources.
+**MAN4: one source, four formats.** Both DITA maps and their topics are canonical for the CLI manual alone.
+Each language covers 23 main topics, including twelve command references, then four S1 appendix topics.
+The complete tutorial and other Markdown remain separate; S1 appendices retain dated provenance.
+DITA-OT 4.4.2 produces PDF2/FOP and HTML5; roff and Texinfo are generated from the same graph.
+The `.texi` compiled into Info is never a separately maintained source.
+
+| State | Evidence to retain | Limit |
+|---|---|---|
+| Sources | Maps, FR/EN topics, images, styles, version and hashes | No manual editing of the four outputs |
+| Structure | Well-formed XML then official offline XSD; links and identifiers | Well-formed XML alone is insufficient |
+| Examples | Twelve genuinely executed treatments on five synthetic workshops; codes and integrity preserved | Help alone or a synthetic result validates no observation |
+| Production | Separate report per language and format, tools, errors and hashes | Preserve partial failure; claim no complete output |
+| Reading | PDF opened, offline HTML navigated, man displayed, Info menus and references followed | Record readers actually used without claiming untested ones |
+| Accessibility and readers | Keyboard, focus, contrast, narrow screen, text equivalent and beginner trial | Open without evidence; invent no PDF/UA, global audit or school level |
+
+The [dated checks by format](MANUEL-CLI.md#5-locate-outputs-and-preserve-refusals) distinguish completed reading checks from open limits.
+Earlier manual TeX evidence is historical; it does not prove the four-format delivery.
+The scientific article and its LaTeX pipeline remain intact.
+
+### Continue without creating two truths
+
+1. Select the next scientific need and its canonical Markdown paragraphs.
+2. Plan FR/EN topics and their relationships before converting content.
+3. Preserve commands, numbers, units, permissions and limits without silently translating them.
+4. Record the source commit and links; check that no derived instruction contradicts its source.
+5. Validate every topic and map with pinned official grammars.
+6. Check rendering and actual use separately from XML validity alone.
+
+- [ ] Inventory the complete tutorial by need and topic type, without converting all its history at once.
+- [ ] Extend generation and synchronisation before any migration beyond the CLI manual.
+- [ ] Then extend format references and troubleshooting useful for scientific trials.
+- [ ] Review help and errors in a separate application plan; the man page does not localise them.
+- [ ] Keep the beginner trial, accessibility audit and formal ISO review open while evidence is missing.
+
+The [DITA and man rules](REDACTION-ACCESSIBLE.md#structured-manual-dita-and-man-pages--3-december-2026) define sources and limits.
+Structural validity confirms no candidate, measurement or clock.
+
 **Goal.** Make the project readable and reproducible in both languages.
 This guide organises the work. It does not claim the entire project is already bilingual or fully reviewed.
 The [writing guide](../REDACTION-ACCESSIBLE.md) applies to both versions, preserving the same results and limitations.

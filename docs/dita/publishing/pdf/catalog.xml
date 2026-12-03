@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme -->
+<!-- FR : Seuls nos attributs PDF2 sont remplacés ; aucun catalogue distant. -->
+<!-- EN: Override only our PDF2 attributes; no remote catalogue. -->
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="system">
+  <uri name="cfg:fo/attrs/custom.xsl" uri="fo/attrs/custom.xsl"/>
+  <uri name="cfg:fo/font-mappings.xml" uri="fo/font-mappings.xml"/>
+</catalog>

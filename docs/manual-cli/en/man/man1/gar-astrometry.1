@@ -1,0 +1,78 @@
+." t
+.TH "GAR-ASTROMETRY" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "astrometry"
+.PP
+Compare a WCS copy with a separately supplied local catalogue, offline.
+
+.SS "Syntax"
+.nf
+.ft CW
+gar astrometry workset \-\-file\-index FILE_INDEX \-\-catalog CATALOG \-\-output OUTPUT
+.ft
+.fi
+.PP
+Compare a WCS copy with a separately supplied local catalogue, offline.
+
+.SS "Arguments and options"
+.PP
+Every command also accepts \f[CW]\-h\f[] and \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Meaning, default and condition
+T}
+_
+T{
+\f[CW]workset\f[]
+T}|T{
+Verified local\-copy manifest.
+T}
+T{
+\f[CW]\-\-file\-index FILE_INDEX\f[]
+T}|T{
+Required integer; the first file is 1.
+T}
+T{
+\f[CW]\-\-catalog CATALOG\f[]
+T}|T{
+Required local catalogue; preserve its provenance and rights.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+New private directory under local/ in the source checkout.
+T}
+.TE
+.SS "Command\-specific code"
+.PP
+0: empirical_criteria_passed is true; 2: empirical criteria not met.
+
+.SS "Verified synthetic example"
+.PP
+Prepare the five synthetic workshops and follow the sequence in the examples chapter. Choose a root that does not yet exist.
+
+.PP
+Preparation and call order (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/en/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Run this command on the prepared workshop.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe astrometry local/man4\-cli\-demo/gaia/workset.json \-\-file\-index 4 \-\-catalog local/man4\-cli\-demo/gaia/catalog.csv \-\-output local/man4\-cli\-demo/astrometry
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Observed result in the synthetic trial: code 0. The produced report is local/man4\-cli\-demo/astrometry/astrometry.json.
+
+.PP
+Arguments passed through the CLI parser and genuine calculations. Input data stayed unchanged; this is neither help alone nor scientific validation.
+
+.PP
+Code 0 describes completion or that command’s criteria. It confirms no identity, clock or natural positive control.
+

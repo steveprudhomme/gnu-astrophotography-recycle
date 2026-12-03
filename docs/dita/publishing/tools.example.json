@@ -1,0 +1,60 @@
+{
+  "publication_configuration_schema_version": "1.0",
+  "maps": {
+    "fr": "docs/dita/fr/manual.ditamap",
+    "en": "docs/dita/en/manual.ditamap"
+  },
+  "commands": {
+    "pdf": [
+      "C:/YOUR/PROJECT/local/doc-tools/jdk-21.0.13.1+2-jre/bin/java.exe",
+      "@C:/YOUR/PROJECT/local/doc-tools/dita-java.args",
+      "--input={map}",
+      "--format=pdf",
+      "--output={output}",
+      "--temp={temp}",
+      "-Dpdf.formatter=fop",
+      "-Dcustomization.dir={pdf_style}",
+      "-Dargs.fo.userconfig=C:/YOUR/PROJECT/local/doc-tools/fop-fonts.xml"
+    ],
+    "html": [
+      "C:/YOUR/PROJECT/local/doc-tools/jdk-21.0.13.1+2-jre/bin/java.exe",
+      "@C:/YOUR/PROJECT/local/doc-tools/dita-java.args",
+      "--input={map}",
+      "--format=html5",
+      "--output={output}",
+      "--temp={temp}",
+      "-Dnav-toc=full",
+      "-Dargs.copycss=yes",
+      "-Dargs.css={html_style}",
+      "-Dargs.csspath=css"
+    ],
+    "info": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--cd",
+      "{output}",
+      "--exec",
+      "/usr/bin/makeinfo",
+      "--info",
+      "--no-split",
+      "--output=gar.info",
+      "gar.texi"
+    ]
+  },
+  "path_styles": {
+    "pdf": "native",
+    "html": "native",
+    "info": "wsl"
+  },
+  "java_home": "C:/YOUR/PROJECT/local/doc-tools/jdk-21.0.13.1+2-jre",
+  "styles": {
+    "pdf": [
+      "docs/dita/publishing/pdf"
+    ],
+    "html": [
+      "docs/dita/publishing/manual.css"
+    ]
+  },
+  "timeout_seconds": 600
+}

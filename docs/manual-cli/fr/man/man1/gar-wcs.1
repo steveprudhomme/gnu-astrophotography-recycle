@@ -1,0 +1,73 @@
+." t
+.TH "GAR-WCS" "1" "" "GNU Astrophotography Recycle" "User Commands"
+.SH "wcs"
+.PP
+Examiner les informations WCS du manifeste. WCS décrit une relation annoncée entre pixels et ciel ; sa présence ne prouve pas sa justesse.
+
+.SS "Syntaxe"
+.nf
+.ft CW
+gar wcs manifest \-\-output OUTPUT [\-\-max\-condition MAX_CONDITION]
+.ft
+.fi
+.PP
+Examiner les informations WCS du manifeste. WCS décrit une relation annoncée entre pixels et ciel ; sa présence ne prouve pas sa justesse.
+
+.SS "Arguments et options"
+.PP
+Chaque commande accepte aussi \f[CW]\-h\f[] et \f[CW]\-\-help\f[]\&.
+
+.TS
+allbox tab(|);
+l l.
+T{
+Argument
+T}|T{
+Sens, défaut et condition
+T}
+_
+T{
+\f[CW]manifest\f[]
+T}|T{
+Manifeste local d’inventaire.
+T}
+T{
+\f[CW]\-\-output OUTPUT\f[]
+T}|T{
+Nouveau dossier local de rapports privés.
+T}
+T{
+\f[CW]\-\-max\-condition MAX_CONDITION\f[]
+T}|T{
+Nombre réel ; défaut : 1e8. Seuil de conditionnement numérique du bloc CD, sans unité de précision astrométrique.
+T}
+.TE
+.SS "Code propre à cette commande"
+.PP
+2 : diagnostic écrit, aucune WCS scientifiquement validée.
+
+.SS "Exemple fictif vérifié"
+.PP
+Préparer les cinq ateliers fictifs et suivre l’ordre de la séquence dans le chapitre des exemples. Choisir une racine encore inexistante.
+
+.PP
+Préparation et ordre des appels (https://github.com/steveprudhomme/gnu\-astrophotography\-recycle/blob/main/docs/dita/fr/manual\-examples.dita#manual\-examples)\&.
+
+.PP
+Exécuter cette commande sur l’atelier préparé.
+
+.nf
+.ft CW
+\&.\e.venv\eScripts\egar.exe wcs local/man4\-cli\-demo/inventory/manifest.json \-\-output local/man4\-cli\-demo/wcs
+$LASTEXITCODE
+.ft
+.fi
+.PP
+Résultat observé dans l’essai fictif : code 2. Le rapport produit est local/man4\-cli\-demo/wcs/wcs.json.
+
+.PP
+Les arguments ont traversé le parseur CLI et les vrais calculs. Les données d’entrée sont restées inchangées ; ce n’est ni une aide seule ni une validation scientifique.
+
+.PP
+Le code 2 reste attendu ici. Lire les raisons du rapport ; ne pas le transformer en qualification ou en zéro mesuré.
+
