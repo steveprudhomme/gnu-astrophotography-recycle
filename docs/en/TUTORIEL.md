@@ -3217,3 +3217,52 @@ Completeness is relative to the supplied inventory, not all physically acquired 
 
 
 **S1 batch checks.** Plan `7450b90`, supplement `af83be7` and checkpoint `9f95309` are published. A clean copy of commit `16cf48c` reproduces the exercises with prepared dependencies. All 184 targeted tests pass, including 58 new wholly synthetic cases. The two guide commands and two chapter 64 commands return code 0; the textual index formula is checked separately. The three media files from both exercises have identical hashes. The 196 older Python files remain exact; only the version number changes in the older `__init__.py`. The diagram is reviewed after rendering. A Windows refusal on pytest temporary paths is preserved; the retry uses a private directory-creation fixture without editing public tests. These internal checks qualify neither a fresh Windows installation, complete accessibility, beginner comprehension, clock nor real moving-object recovery. The private folder preserves local execution and limits. GitHub review and integration remain to be checked before closing TS1-07; T1 is unfinished.
+
+
+## 65. Assess a reference without measuring its motion yet
+
+**What you will learn.** Read one frame, recognise a refused aperture and distinguish prepared references from a checked model.
+An **aperture** is a disc of pixels. An **annulus** is a circular band around the same supplied centre.
+A pixel **saturated under the rule** reaches 65000 ADU here; an ADU is a decoded-image numerical value.
+These numbers do not establish calibrated brightness.
+
+![Wholly synthetic example: eight stars, F and C letters for future roles, an exclusion circle and a triangle without a fitted model](../images/exemple-reference-guidee.png)
+
+**Read without the image.** Stars and stationary condensation are invented.
+The circle comes from the plan. Three F points and two C points prepare distinct roles; nothing is fitted yet.
+Letters supplement colours. This calculated rendering is neither a screenshot, real observation nor discovery.
+
+1. Read the [guided-reference guide](EXAMINER-REFERENCE-GUIDEE.md) after preparing tools.
+2. Create a synthetic set under a new name.
+3. Check that its code is `0`.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --make-demo local/reference-tutoriel-65
+$LASTEXITCODE
+```
+
+1. Assess this copy using its plan.
+2. Read states before interpreting images.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --plan local/reference-tutoriel-65/plan.json --output local/reference-tutoriel-65-diagnostic
+$LASTEXITCODE
+```
+
+**Expected result.** The code is `0` for this exercise. The report retains hashes and refusals.
+Products are `reference.json`, `stars.csv`, `apertures.csv`, `reference.png` and `apertures.png`.
+The first view annotates references; the second shows six apertures and the background annulus.
+The guide explains each field, radii, resource reserves and errors.
+
+An assessment can be complete despite saturated apertures or too few references.
+A background accepted by its rules can still contain a tail or gradient.
+A region outside the triangle requires future extrapolation; the program retains that flag.
+Historical engines and thresholds stay unchanged. This batch calculates neither condensation centre, motion nor identity.
+New real data and counts stay private.
+
+**Short check.** Can `prepared_for_guided_stellar_fit` alone establish a successful model? Answer: no.
+Points are prepared; fitting and independent controls remain to be done.
+
+**Software check.** All 129 S1/S2A tests pass together from clean code `4ac1f1e`, including 71 new synthetic cases.
+The 198 older Python files remain exact; only the version number changes in the older `__init__.py`.
+The prepared environment is reused, without qualifying a fresh Windows installation, child comprehension or natural-positive recovery.

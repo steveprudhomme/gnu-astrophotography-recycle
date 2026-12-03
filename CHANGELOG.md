@@ -7,6 +7,7 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 ## 0.17.0-alpha.5 — référence guidée et manuel structuré, en préparation
 
 - Recette expérimentale séparée pour examiner une seule pose native : ouvertures fixées, saturation et préparation des repères stellaires. Aucun centre de condensation, déplacement ou modèle de recalage n’est validé par ce diagnostic.
+- Vérification S2A : 71 nouveaux cas fictifs, 129 tests S1/S2A réussis ensemble depuis une copie propre. Guide FR/EN et chapitre 65 avec deux figures fictives ; exercices et refus de sortie existante reproduits. Les nouveaux résultats réels restent privés.
 - Manuel DITA 1.3 et pages man FR/EN planifiés ; leur validation et leur bilan seront consignés après exécution.
 - Numéros `0.17.0-alpha.5` et `0.17.0a5` cohérents. Moteurs, seuils, résultats et commandes historiques conservés ; aucun tag ou release automatique.
 

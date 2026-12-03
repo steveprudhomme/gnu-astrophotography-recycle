@@ -7,6 +7,7 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 ## 0.17.0-alpha.5 — guided reference and structured manual, in preparation
 
 - Separate experimental recipe to assess one native frame: fixed apertures, saturation and preparation of stellar references. This diagnostic validates no condensation centre, displacement or registration model.
+- S2A checks: 71 new synthetic cases, 129 S1/S2A tests passed together from a clean copy. FR/EN guide and chapter 65 with two synthetic figures; exercises and existing-output refusal reproduced. New real results stay private.
 - DITA 1.3 manual and FR/EN man pages planned; validation and findings will be recorded after execution.
 - Consistent `0.17.0-alpha.5` and `0.17.0a5` numbers. Historical engines, thresholds, results and commands preserved; no automatic tag or release.
 

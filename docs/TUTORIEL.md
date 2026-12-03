@@ -3213,3 +3213,52 @@ La complétude est relative à l’inventaire fourni, pas à toutes les observat
 
 
 **Vérifications du lot S1.** Le plan `7450b90`, son complément `af83be7` et le checkpoint `9f95309` sont publiés. Une copie propre du commit `16cf48c` reproduit les exercices avec les dépendances préparées. Les 184 tests ciblés passent, dont 58 nouveaux cas entièrement fictifs. Les deux commandes du guide et les deux du chapitre 64 rendent le code 0 ; la formule textuelle des indices est vérifiée séparément. Les trois médias des deux exercices sont identiques par empreinte. Les 196 anciens Python restent exacts ; seul le numéro de version change dans l’ancien `__init__.py`. Le schéma est relu après rendu. Un refus Windows sur les temporaires pytest est conservé ; la reprise emploie une fixture privée de création de dossier, sans modifier les tests publics. Ces contrôles internes ne qualifient ni installation Windows vierge, accessibilité complète, lecteur débutant, horloge ou récupération de mobile réel. Le dossier privé conserve l’exécution locale et ses limites. La revue et l’intégration GitHub restent à vérifier avant de clore TS1-07 ; T1 n’est pas terminé.
+
+
+## 65. Examiner une référence sans mesurer encore son mouvement
+
+**Ce que vous allez apprendre.** Lire une seule pose, reconnaître une ouverture refusée et distinguer repères préparés et modèle vérifié.
+Une **ouverture** est un disque de pixels. Un **anneau** est une bande circulaire autour du même centre fourni.
+Un pixel **saturé selon la règle** atteint ici 65000 ADU ; une ADU est une valeur numérique de l’image décodée.
+Ces nombres ne constituent pas une luminosité calibrée.
+
+![Exemple entièrement fictif : huit étoiles, lettres F et C pour de futurs rôles, cercle d’exclusion et triangle sans modèle ajusté](images/exemple-reference-guidee.png)
+
+**Lire sans image.** Les étoiles et la condensation immobile sont inventées.
+Le cercle vient du plan. Trois points F et deux points C préparent des rôles distincts ; rien n’a encore été ajusté.
+Les lettres complètent les couleurs. Ce rendu calculé n’est ni capture d’écran, observation ou découverte réelle.
+
+1. Lire le [guide de la référence guidée](EXAMINER-REFERENCE-GUIDEE.md) après préparation des outils.
+2. Créer un jeu fictif sous un nom neuf.
+3. Vérifier que son code vaut `0`.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --make-demo local/reference-tutoriel-65
+$LASTEXITCODE
+```
+
+1. Examiner cette copie avec son plan.
+2. Lire les états avant d’interpréter les images.
+
+```powershell
+.\.venv\Scripts\python.exe examples/assess_guided_reference.py --plan local/reference-tutoriel-65/plan.json --output local/reference-tutoriel-65-diagnostic
+$LASTEXITCODE
+```
+
+**Résultat attendu.** Le code vaut `0` pour cet exercice. Le rapport conserve les empreintes et les refus.
+Les produits sont `reference.json`, `stars.csv`, `apertures.csv`, `reference.png` et `apertures.png`.
+La première vue annote les repères ; la seconde montre six ouvertures et l’anneau de fond.
+Le guide explique chaque champ, les rayons, les réserves de ressources et les erreurs.
+
+Un diagnostic peut être complet malgré des ouvertures saturées ou trop peu de repères.
+Un fond accepté par ses règles peut encore contenir une queue ou un gradient.
+Une région hors triangle nécessite une extrapolation future ; le programme garde ce signalement.
+Les moteurs et seuils historiques restent inchangés. Ce lot ne calcule ni centre de condensation, mouvement ou identité.
+Les nouvelles données réelles et leurs comptes restent privés.
+
+**Petite vérification.** Peut-on annoncer un modèle réussi grâce au seul champ `prepared_for_guided_stellar_fit` ? Réponse : non.
+Les points sont préparés ; l’ajustement et les contrôles indépendants restent à faire.
+
+**Vérification logicielle.** Les 129 tests S1/S2A passent ensemble depuis le code propre `4ac1f1e`, dont 71 nouveaux cas fictifs.
+Les 198 anciens Python restent exacts ; seul le numéro de version change dans l’ancien `__init__.py`.
+L’environnement préparé est réutilisé, sans qualification d’installation Windows vierge, de compréhension enfant ou de contrôle positif naturel.
