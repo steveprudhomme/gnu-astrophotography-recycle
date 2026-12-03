@@ -36,6 +36,14 @@ Aucun inventaire de ce lot ne lit de pixel FITS ou de nouveau média réel.
 | Figures et manuscrit : [étude illustrée](article-satellites/README.md) | Guide anglais et résumés présents ; manuscrit complet et inscriptions ne sont pas tous traduits | Vérifier descriptions, lecture sans couleur et équivalents fixes ; ne pas fabriquer de capture ou nouveau média réel |
 
 Cette matrice est un suivi de travail, pas un audit d’accessibilité ou une déclaration de bilinguisme intégral.
+
+**Affichage des README, vérification partielle du 3 décembre 2026.** Les deux versions du commit `bc68879` sont relues sur GitHub.
+À 390×844 pixels émulés, aucun débordement horizontal du contenu n’est détecté ; l’image et son texte de remplacement sont présents.
+Depuis le lien de langue, une pression réelle sur Tab atteint le parcours débutant avec un contour de focus visible.
+Les premiers textes et liens échantillonnés ont un contraste calculé d’environ 15,80:1 et 5,19:1 sur fond blanc.
+Ces contrôles ne couvrent ni toute la navigation, toutes les couleurs ou tous les supports.
+Le texte français hérite de la langue anglaise de la page GitHub : cette limite reste ouverte.
+Aucun essai débutant ou audit complet n’est annoncé.
 Le texte officiel des licences et les données ne sont pas réécrits pour satisfaire une préférence de style.
 
 ### Conserver cinq états de preuve indépendants

@@ -36,6 +36,14 @@ No inventory in this batch reads FITS pixels or new real media.
 | Figures and manuscript: [illustrated study](article-satellites/README.md) | English guide and abstracts present; full manuscript and inscriptions are not all translated | Check descriptions, reading without colour and static equivalents; fabricate no screenshot or new real medium |
 
 This matrix tracks work; it is neither an accessibility audit nor a declaration of complete bilingual coverage.
+
+**README display, partial check dated 3 December 2026.** Both versions at commit `bc68879` are reviewed on GitHub.
+At an emulated 390×844 pixels, no horizontal content overflow is detected; the image and its alternative text are present.
+From the language link, an actual Tab key reaches the beginner path with a visible focus outline.
+The first sampled text and links have calculated contrast of about 15.80:1 and 5.19:1 on white.
+These checks cover neither all navigation, all colours nor all materials.
+The French text inherits the GitHub page’s English language: this limitation remains open.
+No beginner trial or complete audit is claimed.
 Official licence text and data are not rewritten to satisfy a style preference.
 
 ### Preserve five independent evidence states
