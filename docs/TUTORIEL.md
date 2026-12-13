@@ -3333,3 +3333,110 @@ Le clic dans le PDF reste à contrôler : l’outil d’interaction avec le lect
 Les en-têtes PDF peuvent nommer le sujet suivant lorsqu’une page poursuit le sujet précédent ; lire aussi les titres du contenu.
 La [matrice détaillée](manual-cli/VERIFICATION.md) sépare les contrôles réalisés et ceux qui restent ouverts.
 Aucun essai avec un enfant, audit WCAG complet, revue ISO formelle ou conformité PDF/UA n’est annoncé.
+
+## 67. Mesurer un profil fictif et vérifier ses étoiles
+
+**But.** Suivre une forme lumineuse inventée dans huit poses, avec trois étoiles pour l’ajustement et deux pour son contrôle.
+Un **profil** est une forme mathématique décrivant la lumière.
+Son centre n’est pas automatiquement le noyau physique d’une comète.
+Le [guide complet du profil guidé](MESURER-PROFIL-GUIDE.md) explique les mots, les critères et les erreurs.
+
+### Préparer les outils
+
+Préparer l’environnement selon le [guide d’installation](../INSTALL.md), puis ouvrir PowerShell à la racine du projet.
+Les noms suivants doivent être neufs sous `local/` ; conserver les essais précédents.
+Si le guide a déjà été réalisé, garder ses sorties et choisir de nouveaux noms cohérents pour un nouvel essai.
+Les [réserves de disque et de mémoire](MESURER-PROFIL-GUIDE.md#2-préparer-les-outils-et-les-sorties) restent obligatoires.
+
+### Exécuter les quatre étapes
+
+1. Fabriquer huit poses entièrement fictives.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --make-demo local/profil-guide-demo
+$LASTEXITCODE
+```
+
+**Résultat attendu.** Code `0`, huit FITS inventés et leurs plans.
+Les réponses restent séparées dans `truth.json` ; la mesure ne les lit pas.
+
+2. Préparer les catalogues et les vues.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --prepare local/profil-guide-demo/prepare-plan.json --output local/profil-guide-preparation
+$LASTEXITCODE
+```
+
+**Résultat observé dans l’exercice.** Code `0`, `preparation.json`, `points.csv` et huit vues.
+Les indices `D0`, `D1` et suivants sont des rangs de catalogue, pas des identités d’étoiles.
+Un même rang peut désigner des étoiles différentes selon la pose.
+
+3. Sceller les choix fictifs avant l’ajustement.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --make-measurement-plan local/profil-guide-preparation/preparation.json --guidance local/profil-guide-demo/demo-guidance.json --output local/profil-guide-plan.json
+$LASTEXITCODE
+```
+
+**Résultat observé.** Code `0` et nouveau plan `local/profil-guide-plan.json`.
+Chaque époque possède trois étoiles `F`, deux étoiles `C` distinctes et une région guidée.
+L’aide n’utilise ni réponse de centre ni résidu d’ajustement pour choisir ces indices.
+Elle est réservée aux données fictives et refuse les observations réelles.
+
+4. Mesurer les profils avec le plan scellé.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --measure local/profil-guide-plan.json --output local/profil-guide-mesure
+$LASTEXITCODE
+```
+
+**Résultat observé.** Code `0`, rapport `measurement.json` et CSV des profils, étoiles et déplacements.
+Dans cet exercice précis, huit profils et huit contrôles stellaires sont admis.
+Le code `0` signale un traitement achevé ; il ne prouve pas un mouvement physique.
+
+### Lire le bilan avant l’animation
+
+5. Afficher les états du rapport.
+
+```powershell
+$bilan = Get-Content .\local\profil-guide-mesure\measurement.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, measurement_complete, all_inputs_unchanged, all_generated_products_invalidated, relative_profile_displacement_available, physical_nucleus_measured, motion_validated, natural_positive_validated
+$bilan.summary.trend | Select-Object epochs, span_declared_seconds, slope_pixels_per_declared_second, conditional_ols_standard_error_pixels_per_declared_second
+```
+
+**Résultat attendu.** `status` vaut `complete` ; les entrées sont inchangées et aucun produit n’est invalidé.
+La tendance utilise huit époques sur 420 secondes déclarées.
+`motion_validated`, `physical_nucleus_measured` et `natural_positive_validated` restent `false`.
+
+![Graphique calculé depuis les images entièrement fictives : huit centres E0 à E7 montent vers la droite dans le repère stellaire](images/profil-guide-exemple-deplacement.png)
+
+**Lire sans image.** Le dernier déplacement relatif vaut environ `(+3,973, −2,027)` pixels natifs.
+`x` augmente vers la droite ; `y` augmente vers le bas, donc sa variation négative indique le haut.
+Cette image est un rendu du parcours fictif réellement exécuté, pas une capture d’écran ou une découverte astronomique.
+Les pentes et leurs erreurs formelles sont détaillées dans le guide ; le budget d’erreur physique reste incomplet.
+
+Si `all_generated_products_invalidated` vaut `true`, garder tous les CSV, PNG et GIF comme preuves, sans interprétation admise.
+Le JSON désactive alors les déplacements et la tendance ; les anciens fichiers écrits ne deviennent pas fiables.
+Même avec un flag d’invalidation `false`, lire les refus de profil et de contrôle.
+Un code `2` sans nouveau rapport peut aussi indiquer une erreur de syntaxe ; lire le message `usage:`.
+
+### Comprendre le code ajouté
+
+| Fichier | Rôle à retrouver dans le code |
+|---|---|
+| [guided_profile_math.py](../examples/guided_profile_math.py) | Moyenner les blocs, masquer la saturation, ajuster les profils et comparer les positions |
+| [measure_guided_profile.py](../examples/measure_guided_profile.py) | Vérifier plans, copies, ressources et empreintes ; préparer les choix et écrire les produits |
+| [validate_guided_profile.py](../examples/validate_guided_profile.py) | Construire des cas fictifs distincts et comparer ensuite les estimations aux réponses |
+
+La moyenne de 2×2 pixels ne fabrique pas une image en couleurs.
+Le calcul principal et six comparaisons restent présents ; le programme ne garde pas seulement le résultat favorable.
+Les étoiles `C` ne servent pas à réajuster le modèle construit avec les étoiles `F`.
+Les cinq mêmes étoiles doivent être retrouvées ; cinq points quelconques ne suffisent pas.
+Si une correspondance manque, conserver le refus et arrêter ce parcours sans remplacer cette étoile.
+Un plan incomplet peut être refusé avant les pixels, sans qu’aucun ajustement de profil ait été tenté.
+Les moteurs et seuils historiques restent intacts.
+
+**Petite vérification.** Une tendance disponible suffit-elle à prouver le déplacement d’un noyau physique ? Réponse : non.
+La forme lumineuse peut changer et les erreurs communes ne sont pas toutes prises en compte.
+Le parcours a été exécuté depuis l’export propre `dc478a0`, avec dépendances préparées réutilisées, le 13 décembre 2026.
+Cela ne constitue ni installation Windows vierge, essai enfant, audit WCAG complet ou contrôle positif naturel validé.

@@ -3337,3 +3337,110 @@ Clicking inside the PDF remains to be checked: the reader interaction tool was u
 PDF running headers can name the next topic while a page continues the previous one; also read the content headings.
 The [detailed matrix](../manual-cli/VERIFICATION.en.md) separates completed and open checks.
 No child trial, complete WCAG audit, formal ISO review or PDF/UA compliance is claimed.
+
+## 67. Measure a synthetic profile and check its stars
+
+**Goal.** Follow an invented light distribution in eight frames, with three training stars and two control stars.
+A **profile** is a mathematical shape that describes light.
+Its centre is not automatically the physical nucleus of a comet.
+The [complete guided-profile guide](MESURER-PROFIL-GUIDE.md) explains terms, criteria and errors.
+
+### Prepare tools
+
+Prepare the environment according to the [installation guide](../../INSTALL.en.md), then open PowerShell at the project root.
+The following names must be new under `local/`; retain previous trials.
+If you already completed the guide, retain its outputs and choose new consistent names for another trial.
+[Disk and memory reserves](MESURER-PROFIL-GUIDE.md#2-prepare-tools-and-outputs) remain mandatory.
+
+### Run four steps
+
+1. Make eight fully synthetic frames.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --make-demo local/profil-guide-demo
+$LASTEXITCODE
+```
+
+**Expected result.** Code `0`, eight invented FITS files and their plans.
+Answers remain separate in `truth.json`; measurement does not read them.
+
+2. Prepare catalogues and views.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --prepare local/profil-guide-demo/prepare-plan.json --output local/profil-guide-preparation
+$LASTEXITCODE
+```
+
+**Observed result in this exercise.** Code `0`, `preparation.json`, `points.csv` and eight views.
+Indices `D0`, `D1` and onwards are catalogue ranks, not stellar identities.
+The same rank can designate different stars in different frames.
+
+3. Seal synthetic choices before fitting.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --make-measurement-plan local/profil-guide-preparation/preparation.json --guidance local/profil-guide-demo/demo-guidance.json --output local/profil-guide-plan.json
+$LASTEXITCODE
+```
+
+**Observed result.** Code `0` and new plan `local/profil-guide-plan.json`.
+Each epoch has three `F` stars, two distinct `C` stars and a guided region.
+The helper uses neither centre answers nor fit residuals to choose these indices.
+It is restricted to synthetic data and refuses real observations.
+
+4. Measure profiles with the sealed plan.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_profile.py --measure local/profil-guide-plan.json --output local/profil-guide-mesure
+$LASTEXITCODE
+```
+
+**Observed result.** Code `0`, `measurement.json` and CSV files for profiles, stars and displacements.
+In this specific exercise, eight profiles and eight stellar checks are admitted.
+Code `0` means that processing completed; it does not prove physical motion.
+
+### Read the report before animation
+
+5. Display report states.
+
+```powershell
+$bilan = Get-Content .\local\profil-guide-mesure\measurement.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, measurement_complete, all_inputs_unchanged, all_generated_products_invalidated, relative_profile_displacement_available, physical_nucleus_measured, motion_validated, natural_positive_validated
+$bilan.summary.trend | Select-Object epochs, span_declared_seconds, slope_pixels_per_declared_second, conditional_ols_standard_error_pixels_per_declared_second
+```
+
+**Expected result.** `status` is `complete`; inputs are unchanged and no product is invalidated.
+The trend uses eight epochs over 420 declared seconds.
+`motion_validated`, `physical_nucleus_measured` and `natural_positive_validated` remain `false`.
+
+![Plot calculated from fully invented images: eight centres E0 to E7 move upwards and rightwards in the stellar frame](../images/profil-guide-exemple-deplacement.png)
+
+**Read without the image.** The last relative displacement is about `(+3.973, −2.027)` native pixels.
+`x` increases rightwards; `y` increases downwards, so its negative change indicates upwards.
+This image renders an actual executed synthetic pathway, not a screenshot or astronomical discovery.
+The guide details slopes and formal errors; the physical error budget remains incomplete.
+
+If `all_generated_products_invalidated` is `true`, retain all CSV, PNG and GIF files as evidence, without admitted interpretation.
+JSON then disables displacements and trend; previously written files do not become reliable.
+Even with invalidation `false`, read profile and control refusals.
+Code `2` without a new report can also mean a syntax error; read the `usage:` message.
+
+### Understand the added code
+
+| File | Role to find in the code |
+|---|---|
+| [guided_profile_math.py](../../examples/guided_profile_math.py) | Average blocks, mask saturation, fit profiles and compare positions |
+| [measure_guided_profile.py](../../examples/measure_guided_profile.py) | Check plans, copies, resources and hashes; prepare choices and write products |
+| [validate_guided_profile.py](../../examples/validate_guided_profile.py) | Build distinct synthetic cases and then compare estimates with answers |
+
+A 2×2 pixel average does not make a colour image.
+The primary calculation and six comparisons remain present; the program does not keep only a favourable result.
+`C` stars do not refit the model built with `F` stars.
+The same five stars must be found; five arbitrary points are insufficient.
+If a correspondence is missing, retain the refusal and stop this pathway without replacing that star.
+An incomplete plan can be refused before pixels, without any profile fitting being attempted.
+Historical engines and thresholds remain intact.
+
+**Short check.** Does an available trend prove displacement of a physical nucleus? Answer: no.
+The light distribution can change and not all shared errors are included.
+This pathway was run from clean export `dc478a0`, reusing prepared dependencies, on 13 December 2026.
+It establishes neither a fresh Windows installation, child trial, complete WCAG audit nor validated natural positive control.

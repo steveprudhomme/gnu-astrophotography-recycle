@@ -1,6 +1,8 @@
 # Project versioning
 
-**Planned T1-S2A delivery: `0.17.0-alpha.5`, package `0.17.0a5`.** Experimental diagnostic and structured manual, without changing older calculations.
+**Planned T1-S2B delivery: `0.17.0-alpha.6`, package `0.17.0a6`.** New experimental guided profile and separate recipes. Historical `gar` commands, engines and thresholds remain intact. Preparation and measurement schemas separately use `1.0`. A profile centre validates no physical nucleus. No automatic tag or release.
+
+**T1-S2A delivery: `0.17.0-alpha.5`, package `0.17.0a5`.** Experimental diagnostic and structured manual, without changing older calculations.
 Earlier entries describe their preserved delivery; no automatic tag/release.
 
 **T1-S1 delivery: `0.17.0-alpha.4`, package `0.17.0a4`.** The new experimental recipe inspects a local session and preserves checks without changing `gar` commands, engines or historical results. The prerelease advances to identify this delivery and its evidence. Earlier resumptions keep their exact code; no published version is replaced. Alpha3 paragraphs below describe the previous state. No automatic tag/release.
