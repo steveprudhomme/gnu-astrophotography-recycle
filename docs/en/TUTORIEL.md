@@ -3745,3 +3745,232 @@ Prepared dependencies were reused; no fresh Windows installation, child trial or
 **Short check.** Is a numerically precise primitive enough to measure a centre in a real photo? Answer: no.
 A future estimator, noise model, fixed roles and separate contract are required before such trials.
 Historical engines, thresholds and results remain intact.
+
+## 71. Measure five guided stars and retain two controls
+
+**Goal.** Fit five stellar profiles, then check registration without using controls to correct it.
+The [stellar PRF guide](MESURER-ETOILES-PRF.md) explains terms, models, variants, refusals and limits.
+This public pathway uses only synthetic images; no real FITS or USB access is needed.
+
+**Final state: reserved qualification refused.** The total reaches `118/120` recoveries and `14/21` required registrations.
+No real image will be measured with this profile; the following open results do not lift that block.
+
+### Understand the five points before calculation
+
+Imagine two transparent sheets with five corresponding points.
+Three points place the second sheet; two others then check that position.
+Controls do not move the sheet to improve their own result.
+The first sheet provides the reference; comparing it with itself gives identity by definition.
+Its zero residuals are therefore not successful independent controls.
+
+A guide is an approximate position fixed before calculation.
+PRF integrates light over the pixel’s area; the model now searches for a centre around the guide.
+It distinguishes four Bayer parities without making a colour image.
+Each parity has a response and background; the primary model adds two common slopes.
+Those responses do not constitute photometric calibration.
+
+The background proxy is `max(1 ADU, 1.4826×MAD)` per parity, calculated once.
+MAD is the median of absolute distances of values from their median.
+Weights remain fixed for all nine variants of the same profile.
+Ratio `weighted RSS / degrees of freedom ≤ 5` is a guard specific to the new profile.
+RSS means the sum of squared weighted residuals; this guard is not a calibrated χ².
+
+### Repeat the synthetic exercise
+
+Prepare tools with the [beginner pathway](DEMARRER-DE-ZERO.md).
+Open PowerShell in the project folder and choose destinations that do not exist.
+Retain resource guards and previous trials.
+
+1. Create synthetic images and guides.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_stars.py --make-demo local/etoiles-prf-demo
+$LASTEXITCODE
+```
+
+**Check.** The workshop contains `inputs/`, `preparation/`, `diagnostic-plan.json`, `diagnostic/` and `plan.json`.
+The answer file is not used to choose their positions.
+Synthetic roles are `F={F1,F2,F3}` and `C={C1,C2}`; all those guides are supplied at all eight epochs.
+This new workshop retains earlier plans without changing them.
+
+2. Measure profiles from the supplied plan.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_stars.py --plan local/etoiles-prf-demo/plan.json --output local/etoiles-prf-mesures
+$LASTEXITCODE
+```
+
+**Check.** Output contains `measurement.json`, `stars.csv`, `registrations.csv`, eight views and `registration.png`.
+Files `progress-00.json` through `progress-07.json` retain progress; the final report then checks integrity.
+Their `interpretation_authorized=false` states do not yet constitute admitted results.
+A complete run can retain refused profiles; their states must remain visible.
+
+3. Display the report’s separate counts.
+
+```powershell
+$bilan = Get-Content .\local\etoiles-prf-mesures\measurement.json -Raw | ConvertFrom-Json
+$bilan | Select-Object execution_complete, accepted_star_count, accepted_nonreference_registration_count, reference_identity_accepted, all_inputs_unchanged, all_generated_products_invalidated, qualification_admitted, comet_fit_run, motion_validated, identities_confirmed, astrometry_qualified, clock_qualified, exit_code
+```
+
+Code `0` means a complete run, even with refused profiles; it does not guarantee 40 admitted centres.
+Reference self-comparison remains separate from checks at other epochs.
+If `all_generated_products_invalidated` is `true`, also retain CSV, images and progress files as invalidated evidence.
+Code `2` without a new report can signal a syntax error; read `usage:`.
+
+### Read this open exercise’s result
+
+Clean export `a78c181` finishes both commands with two `0` codes, on 13 December 2026.
+The report admits 40 profiles out of 40 and their 360 variants, then seven nonreference registrations.
+Identity `E0` is admitted separately; its zero residuals are not independent controls.
+Data and sources remain intact; no product is invalidated.
+`qualification_admitted` is `false` for this open plan; it presents no reserved receipt.
+Comet, motion, identity, clock and astrometry flags remain `false`.
+
+![Five entirely synthetic stars at E0: guide crosses and conditional admitted-centre circles for F1, F2, F3, C1 and C2](../images/etoiles-prf-exemple-epoque-0.png)
+
+**Read without the image.** All five stamps carry a conditional-centre admission circle and a guide cross.
+A refused centre would carry another cross; text supplements shapes and colours.
+Pixels are enlarged by nearest neighbour; each stamp sets contrast separately.
+White does not automatically demonstrate saturation.
+This image renders the executed synthetic pathway without modification; it is not a screenshot.
+
+### Read nine variants and their uncertainties
+
+The stamp covers 49×49 pixels; the mask excludes nonfinite values and those reaching 65000 ADU.
+The background annulus spans 16 through 24 pixels and requires at least 100 usable values per parity.
+The single starting point is the guide, with width 2 and `rho = 0`.
+Offsets remain within ±6 pixels, widths 0.5 through 4 and `rho` from -0.8 through +0.8.
+
+The primary uses radius 12.
+Sensitivities retain radii 10 and 14, dilated mask, constant backgrounds and then four separate parities.
+Full models have respectively 15 parameters, 13 for constant backgrounds and 6 per separate parity.
+Parity variants fix the primary shape; they are not four independent validations.
+If the primary is refused, the other eight states are `not_run_primary_refused`.
+Every launched variant must succeed and remain within 0.5 pixel of the primary centre.
+
+Covariance uses the full Jacobian, which describes residual changes with each parameter.
+It retains centre and background parameters in the same uncertainty calculation.
+The largest centre spread must remain at most 0.5 pixel.
+This uncertainty remains conditional on model and weights; it does not automatically cover physical defects.
+An admitted centre can therefore remain biased in a real image.
+
+### Separate stellar comparison from moving-object search
+
+The five current profiles and five reference profiles must be admitted.
+Registration uses only three stars; two controls remain separate.
+Triangle height must reach 20 pixels; RMS and each control residual remain at most 1.5 pixel.
+RMS is the quadratic mean of distances; the guide explains extrapolation limits.
+An individual centre covariance does not provide a complete registration covariance here.
+
+![Plot of two controls in eight synthetic frames: E0 identity squares and E1 through E7 admitted circles](../images/etoiles-prf-exemple-controles.png)
+
+**Read without the image.** Seven nonreference comparisons remain below the `1.5`-pixel limit.
+The maximum residual is about `0.004238` pixel; maximum three-star RMS is `0.001543` pixel.
+The plot caps residuals above 4 pixels; JSON retains exact values.
+`E0` squares designate identity by definition, circles admission and crosses refusal.
+Both controls lie outside the triangle in this exercise; that extrapolation remains declared.
+A refused reference makes dependent comparisons unavailable.
+Exchanging roles after results does not correct a bad control.
+
+The reserved benchmark is separate from this open exercise.
+Its predictions must be recorded and hashed before opening answers.
+Criteria require 120 nominal recoveries out of 120, zero accepted centres among 64 starless controls and 21 successful nonreference registrations.
+An admitted receipt is required before authorised real measurements; this benchmark’s verdict appears below.
+These criteria do not give a general archive recovery rate.
+
+### Find the benchmark’s generic commands
+
+This reference describes the steps actually used, with example paths under `local/`.
+The complete block was checked for syntax under PowerShell 7.6.9; it was not replayed after answers were read.
+Historical commands ran under private monitors, using local paths retained outside Git.
+This direct block does not reproduce those duration, resident-memory and Windows commit monitors.
+
+Before rendering, provide at least `3.5` GiB free, meaning 3 GiB plus 512 MiB, and the required memory reserve.
+Use a new destination, frozen sources and a prepared installation; keep the same PowerShell session.
+Windows prerequisites and configuration paths must work before launch; no fresh Windows installation is demonstrated.
+Integrated trials report an Astropy warning: `XDG_CONFIG_HOME` is not supported on Windows.
+The prepared environment remains reused; these blocks do not replace a configuration check.
+Retain interrupted folders; partial output must not be overwritten.
+The steps below provide a reproducibility record; no validation rerun is authorised here on already revealed answers.
+
+1. Seal the specification before producing arrays.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$python = '.\.venv\Scripts\python.exe'
+$base = 'local/etoiles-prf-reserve'
+if (Test-Path -LiteralPath $base) { throw 'Output exists. / Sortie existante.' }
+New-Item -ItemType Directory -Path $base -ErrorAction Stop | Out-Null
+& $python examples/validate_stellar_prf.py --prepare-reserved --seal-only --output "$base/spec"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Seal failed. / Arret apres echec du sceau.' }
+```
+
+**Check.** `specification.json` and `specification-seal.json` are written in subfolder `spec/`.
+
+2. Render arrays from the sealed specification.
+
+```powershell
+& $python examples/validate_stellar_prf.py --render-reserved "$base/spec/specification.json" --output "$base/rendered"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Render failed. / Arret apres echec du rendu.' }
+```
+
+**Check.** `rendered/manifest.json`, arrays and the answer file are created; do not open answers.
+
+3. Predict nine batches sequentially without consulting their answers.
+
+```powershell
+$scenes = @('A1','A2','A3','S1','S2','S3','S4','S5','negatives')
+foreach ($scene in $scenes) {
+    & $python examples/validate_stellar_prf.py --predict "$base/rendered/manifest.json" --scene $scene --output "$base/predictions-$scene"
+    $LASTEXITCODE
+    if ($LASTEXITCODE -ne 0) { throw "Prediction failed: $scene / Prediction interrompue." }
+}
+```
+
+**Check.** Every folder has `predictions.json` and `predictions-seal.json`.
+The loop waits for each process before the next; it launches no parallel calculations.
+During predictions, do not open `answers.json` or `specification.json` to select or correct a centre.
+
+4. Compare after retaining all nine prediction files.
+
+```powershell
+$predictions = @($scenes | ForEach-Object { "$base/predictions-$_/predictions.json" })
+& $python examples/validate_stellar_prf.py --compare "$base/rendered/manifest.json" --predictions $predictions --output "$base/comparison"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Stop: read comparison receipt. / Arret : lire le recu de comparaison.' }
+```
+
+**Check.** Folder `comparison/` retains `qualification-receipt.json` and `verdicts.json`.
+Comparison also seals the complete prediction set before reading answers.
+Code `0` means the stage completed with its required criteria; a complete prediction can retain refused profiles.
+Code `2` retains refused qualification or an incomplete state; code `1` means refusal or a global error.
+Any nonzero code stops these blocks; retain evidence and read the report before further action.
+In the present verdict, comparison returns `2`; the block’s intentional stop retains the failed receipt.
+A syntax error can also return `2` before any report; read `usage:`.
+
+A first reserved generation is interrupted after seven `A1` arrays, on a refused 2 MiB allocation.
+Its cause remains to be established; no predictions were produced and no answers were opened in that trial.
+That interrupted run produces no qualification receipt.
+A sequential retry with the same specification and generator then completes rendering with code `0`.
+The 128 synthetic arrays are produced in about `288.788` seconds, with sources and data intact.
+All nine prediction batches are sealed before opening answers for comparison.
+
+**Reserved verdict: qualification failed.** `A1` recovers `40/40` centres, `A2` `38/40` and `A3` `40/40`.
+The total is `118/120`, below the required 120 recoveries; a refusal counts as nonrecovery.
+The refused `A2` reference blocks seven comparisons; the report admits `14/21` nonreference registrations.
+The 118 admitted nominal centres have maximum error about `0.045114` pixel and vector median bias about `0.000151` pixel.
+The 64 starless controls give zero admitted centres; those figures do not compensate for failed criteria.
+In `S5`, two admitted profiles target the wrong star, about 20 pixels from the expected answer.
+Their comparisons are refused; a precise model centre does not confirm identity.
+The receipt retains `qualification_passed=false`, with data, sources and complete predictions intact.
+**No real image will be measured with this profile; there will be no tuning or rerun on these same answers.**
+Earlier figures remain those of the open exercise; they do not represent reserved qualification.
+Open creation takes about `2.964` seconds, then measurement `17.511` seconds in the prepared environment.
+Durations depend on the machine and do not predict an archive search.
+Dependencies are reused; no fresh Windows installation, child trial or complete WCAG audit is established.
+
+**Short check.** Do an admitted stellar centre and successful registration prove comet motion? Answer: no.
+This step measures no moving object; identities, UTC times and sky positions remain unconfirmed.
+Historical engines, thresholds, results and plans remain retained.
