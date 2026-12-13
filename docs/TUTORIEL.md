@@ -3970,3 +3970,213 @@ Les dépendances sont réutilisées ; aucun Windows neuf, essai enfant ou audit 
 **Petite vérification.** Un centre stellaire admis et un recalage réussi prouvent-ils un mouvement de comète ? Réponse : non.
 Cette étape ne mesure aucun mobile ; les identités, horaires UTC et positions célestes restent non confirmés.
 Les moteurs, seuils, résultats et plans historiques restent conservés.
+
+## 72. Essayer une largeur de départ plus grande
+
+**But.** Tester une seule hypothèse dans un nouveau profil, en conservant les anciens calculs et résultats.
+Le [guide du départ stellaire large](ESSAYER-DEPART-STELLAIRE-LARGE.md) donne les termes, commandes et critères.
+Le parcours ouvert est exécuté et le nouveau reçu réservé satisfait les critères du protocole.
+Cette qualification interne n’établit ni modèle physique du Seestar ni identité stellaire.
+**Passe réelle différée :** un import OpenBLAS échoue avant tout FITS réel ; la capacité machine doit être rétablie séparément.
+
+### Comprendre ce qui change
+
+Imagine un gabarit souple posé sur une tache lumineuse.
+Cette fois, il commence plus étalé avant que les mêmes règles l’ajustent.
+Le profil commence une seule fois ; il ne choisit pas après coup entre un départ étroit et un départ large.
+La position initiale reste le guide, c’est-à-dire l’endroit approximatif choisi avant le calcul.
+
+La nouvelle initialisation fixe `sigma_x=sigma_y=3.5` pixels natifs, au lieu de `2`.
+Sigma est un paramètre d’étalement de la forme gaussienne ; il ne désigne pas le rayon de recherche.
+La valeur finale reste libre dans les mêmes bornes `0.5` à `4` pixels.
+Les décalages du guide restent limités à `±6` pixels par coordonnée et `rho` commence encore à `0`.
+Les variantes de parité gardent la forme primaire et partent de son centre.
+Elles ne recommencent pas avec un autre profil de largeur `3.5`.
+
+Le profil précédent S2D-3 conserve son échec de `118/120` récupérations requises.
+Ses fichiers et son chapitre 71 restent intacts.
+Le nouveau profil utilise ses propres fichiers et un autre réservé ; il ne peut pas requalifier les anciennes réponses connues.
+
+### Refaire l’exercice ouvert
+
+Préparer les outils avec le [parcours débutant](DEMARRER-DE-ZERO.md).
+Ouvrir PowerShell dans le dossier du projet et choisir des sorties inexistantes.
+Prévoir `3.5` Gio libres et la réserve mémoire du guide ; conserver les essais précédents.
+
+1. Créer l’atelier fictif du nouveau profil.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_stars_wide_start.py --make-demo local/etoiles-prf-large-demo
+$LASTEXITCODE
+```
+
+**À vérifier.** L’atelier contient `inputs/`, `preparation/`, `diagnostic-plan.json`, `diagnostic/` et `plan.json`.
+Les cinq guides fictifs sont fournis ; aucun fichier de réponses ne sert à choisir leurs positions.
+
+2. Mesurer dans une sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_stars_wide_start.py --plan local/etoiles-prf-large-demo/plan.json --output local/etoiles-prf-large-mesures
+$LASTEXITCODE
+```
+
+**À vérifier.** Les noms des produits restent ceux du profil précédent, dont `measurement.json`, deux CSV et les figures.
+Les fichiers de progression restent non admis avant les contrôles finaux d’intégrité.
+
+3. Lire le profil et les états avant les comptes.
+
+```powershell
+$bilan = Get-Content .\local\etoiles-prf-large-mesures\measurement.json -Raw | ConvertFrom-Json
+$bilan | Select-Object profile_id, record_kind, execution_complete, accepted_star_count, accepted_nonreference_registration_count, reference_identity_accepted, all_inputs_unchanged, all_generated_products_invalidated, qualification_admitted, comet_fit_run, motion_validated, identities_confirmed, astrometry_qualified, clock_qualified, exit_code
+$bilan.parameters | Select-Object initial_sigma_pixels, initial_rho, sigma_bounds_pixels, centre_offset_bounds_pixels, rho_bounds
+```
+
+**À vérifier.** L’identité du profil est `guided_stellar_prf_wide_start_v1` et sa largeur initiale vaut `3.5`.
+Le code `0` décrit une exécution complète, sans garantir 40 centres admis.
+Les comparaisons hors référence restent séparées de `E0`, identité par définition.
+Un profil ou un contrôle refusé reste visible ; une intégrité rompue invalide tous les produits.
+
+### Lire le parcours ouvert effectivement exécuté
+
+L’export propre `9845646` termine les deux commandes avec deux codes `0`.
+Les contrôles intégrés donnent 402 réussites, dont 123 nouveaux tests, et deux sauts Windows, sans avertissement.
+Le rapport admet 40 profils, leurs 360 variantes et sept recalages hors référence.
+L’identité `E0` reste séparée ; les données et sources sont intactes, sans produit invalidé.
+`qualification_admitted` vaut `false` dans ce plan ouvert sans reçu ; le nouveau verdict réservé est présenté séparément ci-dessous.
+
+![Cinq étoiles entièrement fictives du profil à départ large : guides en croix et centres conditionnels admis en cercle](images/etoiles-prf-large-exemple-epoque-0.png)
+
+**Lire sans image.** Les cinq vignettes portent un cercle d’admission et une croix pour leur guide.
+Une autre croix indiquerait un refus ; le texte complète formes et couleurs.
+Les pixels sont agrandis par voisin proche ; le contraste individuel ne permet pas d’interpréter le blanc comme une saturation certaine.
+Cette image copie une sortie du parcours fictif, sans modification ; ce n’est pas une capture d’écran.
+
+![Deux contrôles pour huit poses fictives : carrés d’identité E0 et cercles admis E1 à E7 sous la limite 1.5 pixel](images/etoiles-prf-large-exemple-controles.png)
+
+**Lire sans image.** Le résidu maximal hors référence vaut environ `0.004238` pixel ; le RMS maximal vaut `0.001543` pixel.
+Les carrés `E0` représentent l’identité par définition, les cercles une admission et les croix un refus.
+Le graphique plafonne les valeurs au-delà de 4 pixels ; les nombres exacts restent dans le JSON.
+Ces figures ne constituent pas une mesure de précision physique ou une preuve d’amélioration sur le nouveau réservé.
+
+La création prend environ `2.598` secondes, puis la mesure `15.266` secondes dans l’environnement préparé.
+Les dépendances sont réutilisées ; configuration et cache Astropy sont redirigés par une API contextuelle.
+Cette interface règle temporairement leurs emplacements ; elle ne suppose pas que `XDG_CONFIG_HOME` fonctionne sous Windows.
+Le premier export incomplet reste conservé ; le calcul retenu vient des 745 fichiers vérifiés contre leurs octets Git publiés.
+Aucune installation Windows vierge, expérience enfant ou conformité WCAG globale n’est démontrée.
+Le parcours utilise seulement les FITS fictifs générés.
+
+### Garder les mêmes règles et un autre réservé
+
+Les neuf variantes, fenêtres 49×49, masques, fonds et solveurs restent ceux de S2D-3.
+Les covariances conditionnelles gardent les modèles complets de 15, 13 et 6 paramètres.
+Conditionnelle signifie que les poids, pixels et autres hypothèses restent fixés dans le calcul d’incertitude.
+Le garde `RSS pondéré/degrés de liberté ≤5` reste un proxy, sans χ² calibré.
+Les écarts de sensibilité restent limités à `0.5` pixel et les contrôles stellaires à `1.5` pixel.
+
+Les nouveaux jeux ouverts par intégrales `erf` utilisent la graine `2026121311`.
+Le nouvel ensemble réservé utilise `2026121310`, une autre constellation et de nouvelles données.
+Un écart entre deux réservés ne mesure donc pas à lui seul l’effet causal du nouveau départ.
+La graine fixe les choix du générateur ; elle ne représente pas une réponse observée.
+Le réservé exige encore `120/120` récupérations, zéro centre admis sur 64 témoins et `21/21` recalages nominaux hors référence.
+Les prédictions doivent être enregistrées et hachées avant ouverture des réponses.
+Un reçu refusé interdit les mesures réelles ; aucun réglage après réponses ne qualifie ce même réservé.
+
+### Lire le nouveau verdict réservé
+
+Les neuf prédictions et leur agrégat sont scellés avant comparaison aux réponses, avec données et sources intactes.
+Le reçu garde `qualification_passed=true` : `A1`, `A2` et `A3` récupèrent chacun `40/40` centres et `7/7` recalages hors référence.
+Le total atteint `120/120` centres, `21/21` recalages et zéro centre accepté sur 64 témoins.
+L’erreur nominale maximale est environ `0.041392` pixel ; la norme du biais médian vectoriel est `0.000285320` pixel.
+Les blocages prévus des références refusées et mauvaises associations sont vérifiés.
+Le rendu prend environ `281.302` secondes ; ce n’est pas un temps de fouille d’archives.
+
+Dans le stress `S3`, un centre admis reste biaisé d’environ `0.551683` pixel ; l’admission n’annule pas ce biais.
+Dans `S5`, deux centres admis visent une autre étoile, à environ 20 pixels ; les comparaisons concernées sont refusées.
+Un centre bien ajusté ne confirme donc pas une identité stellaire.
+L’ancien `118/120` reste vrai ; les nouveaux tableaux différents ne prouvent pas un effet causal de l’initialisation seule.
+La passe réelle exige le reçu courant revu et épinglé au plan ; son état reste consigné séparément.
+Aucun FITS réel n’a été ouvert ou mesuré.
+
+Un contrôle léger recompte le reçu et ses empreintes ; le moteur admet son garde exact avant pixels.
+Un autre import numérique échoue dans OpenBLAS avec `Memory allocation still failed after 10 retries`.
+OpenBLAS est une bibliothèque de calcul ; la cause exacte de son allocation refusée n’est pas établie.
+Le reçu mathématique reste admis, mais la porte opérationnelle des ressources bloque encore la mesure réelle.
+Après stabilisation, vérifier l’environnement, les imports, les empreintes et le plan sous les mêmes gardes.
+Reprendre seulement la passe autorisée sur huit copies ; ne pas rejouer les réponses ni modifier sources ou seuils.
+Jusque-là, conserver le statut réel différé et les preuves de l’incident.
+
+### Retracer le nouveau banc réservé
+
+Ces commandes génériques décrivent la procédure ; leur bloc complet n’a pas encore été exécuté dans cette forme documentaire.
+La syntaxe est vérifiée sous PowerShell 7.6.9, sans génération, prédiction ou comparaison.
+Les essais du coordinateur utilisent des moniteurs privés ; ces commandes directes n’en reproduisent pas les protections complètes.
+
+Prévoir `3.5` Gio de disque libre et la réserve mémoire, avec les prérequis Windows et chemins de configuration déjà vérifiés.
+Conserver la même session PowerShell et choisir un dossier inexistant.
+Les calculs restent séquentiels : aucun test lourd, rendu ou autre prédiction en parallèle.
+Le coordinateur doit publier et vérifier le gel des sources avant les prédictions.
+Ne pas ouvrir les réponses avant leur comparaison autorisée ; pendant les prédictions, ne lire ni réponses ni spécification pour choisir un centre.
+
+1. Sceller tous les paramètres avant de rendre les tableaux.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$python = '.\.venv\Scripts\python.exe'
+$base = 'local/etoiles-prf-large-reserve'
+if (Test-Path -LiteralPath $base) { throw 'Output exists. / Sortie existante.' }
+New-Item -ItemType Directory -Path $base -ErrorAction Stop | Out-Null
+& $python examples/validate_stellar_prf_wide_start.py --prepare-reserved --seal-only --output "$base/spec"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Seal failed. / Arret apres echec du sceau.' }
+```
+
+**À vérifier.** Le dossier `spec/` contient `specification.json` et `specification-seal.json`.
+
+2. Rendre les tableaux depuis cette spécification scellée.
+
+```powershell
+& $python examples/validate_stellar_prf_wide_start.py --render-reserved "$base/spec/specification.json" --output "$base/rendered"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Render failed. / Arret apres echec du rendu.' }
+```
+
+**À vérifier.** `rendered/manifest.json` décrit les tableaux produits ; le fichier `answers.json` reste fermé pour la prédiction.
+
+3. Prédire les neuf lots, un processus après l’autre.
+
+```powershell
+$scenes = @('A1','A2','A3','S1','S2','S3','S4','S5','negatives')
+foreach ($scene in $scenes) {
+    & $python examples/validate_stellar_prf_wide_start.py --predict "$base/rendered/manifest.json" --scene $scene --output "$base/predictions-$scene"
+    $LASTEXITCODE
+    if ($LASTEXITCODE -ne 0) { throw "Prediction failed: $scene / Prediction interrompue." }
+}
+```
+
+**À vérifier.** Chaque dossier conserve `predictions.json` et `predictions-seal.json` avant toute ouverture des réponses.
+
+4. Comparer les neuf prédictions conservées.
+
+```powershell
+$predictions = @($scenes | ForEach-Object { "$base/predictions-$_/predictions.json" })
+& $python examples/validate_stellar_prf_wide_start.py --compare "$base/rendered/manifest.json" --predictions $predictions --output "$base/comparison"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Stop: read comparison receipt. / Arret : lire le recu de comparaison.' }
+```
+
+**À vérifier.** `comparison/qualification-receipt.json` et `comparison/verdicts.json` conservent critères, verdict et intégrité.
+La comparaison hache aussi l’agrégat des prédictions avant la lecture des réponses.
+Le code `0` décrit une étape terminée avec ses critères ; une prédiction complète peut conserver des profils refusés.
+Le code `2` signale une qualification refusée ou un résultat partiel ; le code `1` signale un refus ou une erreur globale.
+Tout code non nul arrête ces blocs ; conserver les preuves et lire le bilan.
+Une erreur de syntaxe peut aussi rendre `2` avant tout rapport ; lire `usage:`.
+Un code de rendu réussi ne constitue pas un reçu de qualification.
+Conserver tout dossier interrompu, sans l’écraser ni attribuer une cause mémoire non démontrée.
+
+Les commandes publiques directes n’intègrent pas les moniteurs privés de durée, mémoire résidente et engagement Windows.
+Les conditions et contrôles réellement exécutés seront consignés avec les résultats.
+Un environnement préparé réutilisé ne constitue pas une installation Windows vierge.
+
+**Petite vérification.** Le nouveau départ prouve-t-il déjà une amélioration et corrige-t-il l’ancien échec ? Réponse : non.
+L’hypothèse doit être évaluée sur ses nouvelles données, en gardant l’ancien échec intact.
+Un centre conditionnel ne confirme ni identité, horloge UTC, astrométrie absolue ou mouvement de comète.

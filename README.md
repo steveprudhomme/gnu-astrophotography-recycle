@@ -17,7 +17,7 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.9](VERSION)**, équivalent Python `0.17.0a9`.
+**Version de développement : [0.17.0-alpha.10](VERSION)**, équivalent Python `0.17.0a10`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
@@ -36,8 +36,9 @@ Le [profil guidé illustré](docs/MESURER-PROFIL-GUIDE.md) mesure un déplacemen
 Son application réelle exige encore les correspondances stellaires ; aucun déplacement réel qualifié n’en découle.
 Le [diagnostic des repères](docs/EXAMINER-REPERES-GUIDES.md) décrit bords, saturation et fond, sans mesurer un centre.
 Le [guide de préparation des repères](docs/PREPARER-REPERES-COMMUNS.md) explique comment copier un plan sans perdre les choix précédents.
-Le [centrage stellaire guidé](docs/MESURER-ETOILES-PRF.md) reproduit 40 profils et sept recalages hors référence sur des images fictives.
-Son banc réservé récupère 118 centres stellaires sur 120 exigés ; les mesures réelles restent bloquées.
+Le [premier profil stellaire](docs/MESURER-ETOILES-PRF.md) conserve son résultat réservé de 118 centres sur 120.
+Le [départ stellaire plus large](docs/ESSAYER-DEPART-STELLAIRE-LARGE.md) passe un nouveau banc fictif : 120/120 centres et 21/21 recalages.
+Son essai sur copies réelles attend des ressources stables ; T1 reste ouvert.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.
@@ -73,13 +74,13 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 13 décembre 2026 depuis les sources alpha.9 :
+**Extrait de sortie réelle**, commande de version vérifiée le 13 décembre 2026 depuis les sources alpha.10 :
 
 ```text
-0.17.0a9
+0.17.0a10
 ```
 
-Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.9` ; ce n’est pas un résultat scientifique.
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.10` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
