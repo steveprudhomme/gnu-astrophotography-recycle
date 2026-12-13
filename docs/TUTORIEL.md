@@ -3642,3 +3642,102 @@ Il ne s’agit pas d’une installation Windows vierge ni d’un essai enfant ou
 Les rôles, identités et règles d’un futur estimateur demandent un plan distinct.
 Si une empreinte change, conserver les produits comme preuves invalidées sans interprétation admise.
 Les moteurs, seuils et plans historiques restent intacts.
+
+## 70. Vérifier la lumière calculée sur la surface d’un pixel
+
+**But.** Comparer un modèle de lumière intégré au pixel avec une méthode numérique indépendante.
+Le [guide de qualification PRF](QUALIFIER-PRF.md) définit les termes, les cas, les critères et les limites.
+Cet exercice utilise seulement des tableaux fictifs ouverts, sans FITS, observation Seestar ou accès USB.
+
+### Comprendre avant de lancer
+
+Imagine de la pluie qui tombe sur un quadrillage.
+Une case reçoit la pluie sur toute sa surface ; une lecture au milieu décrit une autre quantité.
+La PRF décrit ici la lumière intégrée sur toute la surface d’un pixel.
+Le modèle gaussien ressemble à une tache ronde ou ovale dont l’intensité diminue vers l’extérieur.
+Son flux total vaut `1` dans cet exercice, sans unité physique calibrée.
+
+La covariance décrit l’étalement et l’inclinaison de cette forme mathématique.
+Elle ne représente pas l’incertitude d’une position mesurée.
+Le programme reçoit un centre fixé ; aucun ajustement ne cherche le centre d’une étoile.
+Il utilise la primitive officielle `GaussianPRF` de Photutils `3.1.1`.
+
+La référence indépendante additionne directement les contributions avec une quadrature Gauss–Legendre `32×32`, puis `64×64`, dans chaque pixel.
+Une quadrature approche une intégrale avec des points et des poids choisis.
+Les deux précisions de la référence doivent d’abord converger avant que la comparaison puisse réussir.
+Cette indépendance concerne le calcul ; la revue reste interne au projet.
+
+### Refaire la qualification ouverte
+
+Préparer les outils avec le [parcours débutant](DEMARRER-DE-ZERO.md).
+Ouvrir PowerShell dans le dossier du projet et choisir une sortie inexistante.
+Conserver les réserves de ressources expliquées dans le guide.
+
+1. Exécuter la recette sur les tableaux fictifs.
+
+```powershell
+.\.venv\Scripts\python.exe examples/qualify_pixel_integrated_prf.py --output local/prf-qualification
+$LASTEXITCODE
+```
+
+**À vérifier.** La sortie contient `qualification.json`, `cases.csv`, `derivatives.csv`, `benchmark.csv` et `qualification.png`.
+Les tableaux conservent 32 cas, 320 comparaisons de dérivées et trois répétitions chronométrées.
+Ce banc contient 32 cas publics, connus pendant le développement.
+Il ne s’agit pas d’un banc réservé, aveugle ou de récupération d’un mobile.
+Huit formes sont croisées avec quatre phases, c’est-à-dire quatre positions fractionnaires dans le quadrillage.
+La comparaison utilise une grille 15×15 ; somme et positivité sont contrôlées séparément sur 81×81.
+Une somme limitée à une fenêtre finie n’est pas automatiquement le flux total du modèle entier.
+
+2. Afficher les états du rapport.
+
+```powershell
+$bilan = Get-Content .\local\prf-qualification\qualification.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, execution_complete, numerical_passed, timing_passed, qualification_passed, all_sources_unchanged, all_generated_products_invalidated, fits_files_opened, stellar_fit_run, measured_centroid_available, physical_model_validated, reserved_benchmark, exit_code
+$bilan.benchmark | Select-Object evaluation_count, durations_seconds, total_duration_seconds, masked_grid_max_abs_error, fitted_centres
+```
+
+`execution_complete` indique un traitement terminé ; `qualification_passed` exige aussi critères, temps et intégrité satisfaits.
+Le code `2` peut conserver un critère échoué ou un résultat partiel ; lire chaque contrôle séparément.
+Sans rapport nouveau, ce code peut aussi signaler une erreur de syntaxe ; lire `usage:`.
+
+### Regarder le résultat réellement obtenu
+
+Les 32 cas et 320 comparaisons de dérivées satisfont les critères ; le lancement termine avec le code `0`.
+Les contrôles d’exécution, numérique, durée, qualification et intégrité des sources valent `true`.
+Aucun produit n’est invalidé ; le nombre de FITS ouverts et de centres ajustés vaut `0`.
+Les indicateurs de modèle physique validé et de banc réservé restent `false`.
+
+![Graphique calculé sur 32 cas ouverts entièrement fictifs : les cercles admis restent sous la ligne de limite 5e-10](images/prf-qualification-ouverte.png)
+
+**Lire sans image.** L’erreur maximale des valeurs intégrées vaut environ `5.551e-16`, sous le critère `5e-10`.
+Un cercle indique tous les critères du cas admis ; une croix indiquerait un refus.
+L’axe vertical compare des puissances de dix, de `1e-16` à `1e-6`.
+Les erreurs inférieures sont regroupées en bas ; lire le JSON et les CSV pour les nombres exacts.
+La forme et le texte portent le statut, avec la couleur en complément.
+La figure provient du parcours fictif exécuté, sans modification ; ce n’est pas une capture d’écran.
+
+### Lire une erreur numérique et une durée
+
+Une erreur absolue est la distance entre deux valeurs calculées.
+Les limites restent `5e-11` pour la convergence de référence, `5e-10` pour les valeurs intégrées et `5e-7` pour les dérivées.
+Une dérivée décrit la variation d’un résultat après un petit changement de paramètre.
+Les deux pas `1e-4` et `5e-5` concernent les positions, les logarithmes des largeurs et `rho`.
+La variation logarithmique change les largeurs par multiplication ; les dérivées de position sont par pixel natif.
+Une réussite exige de garder aussi les contrôles de somme, positivité et coordonnées masquées.
+
+Le chronométrage parcourt 40 positions, neuf masques, deux modes d’évaluation et trois répétitions.
+Cela donne `40×9×2×3 = 2160` évaluations, avec un budget fixé à 120 secondes.
+Ces évaluations ne sont ni 40 ajustements convergés ni une analyse d’archives.
+Le dépassement du temps reste un résultat distinct des erreurs numériques.
+Une source modifiée pendant le calcul invalide les produits ; conserver les preuves et les refus.
+
+Dans cet essai, les 2160 évaluations prennent environ `1.176` seconde, avec 720 évaluations par répétition.
+Le lanceur complet prend `11.917` secondes, avec une initialisation du module de `0.986` seconde mesurée séparément.
+Ces durées sont arrondies et dépendent de la machine ; elles ne prédisent pas le temps d’un ajustement futur.
+Le parcours vient de l’export propre `908b0be`, après 72 tests réussis, le 13 décembre 2026.
+Un premier lancement technique local a précédé cet export ; aucun critère n’a changé et les preuves sont conservées.
+Les dépendances préparées ont été réutilisées ; aucune installation Windows vierge, expérience enfant ou conformité WCAG globale n’est établie.
+
+**Petite vérification.** Une primitive numériquement précise suffit-elle à mesurer un centre dans une vraie photo ? Réponse : non.
+Il faut un futur estimateur, un modèle de bruit, des rôles fixés et un contrat séparé avant de tels essais.
+Moteurs, seuils et résultats historiques restent intacts.

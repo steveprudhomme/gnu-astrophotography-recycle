@@ -1,6 +1,6 @@
 # Project versioning
 
-**Planned T1-S2D-2 delivery: `0.17.0-alpha.8`, package `0.17.0a8`.** New experimental primitive and open numerical qualification, outside the `gar` API. No stellar centre or motion is fitted. Historical calculations/schemas remain retained; the numerical report separately uses `1.0`. No automatic tag/release.
+**T1-S2D-2 delivery: `0.17.0-alpha.8`, package `0.17.0a8`.** New experimental primitive and open numerical qualification, outside the `gar` API. No stellar centre or motion is fitted. Historical calculations/schemas remain retained; the numerical report separately uses `1.0`. No automatic tag/release.
 
 **T1-S2C-1 delivery: `0.17.0-alpha.7`, package `0.17.0a7`.** Descriptive guided-reference diagnostic, without fitting or new detection. The experimental schema separately uses `1.0`. Historical `gar` commands, engines and thresholds stay unchanged. No automatic tag/release.
 

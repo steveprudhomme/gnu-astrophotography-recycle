@@ -4,10 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
-## 0.17.0-alpha.8 — intégration sur le pixel, en préparation
+## 0.17.0-alpha.8 — qualification ouverte de l’intégration sur le pixel, 13 décembre 2026
 
-- Adaptateur séparé de la PRF officielle, référence numérique indépendante et cas entièrement fictifs ouverts. Aucun FITS ou ajustement de centre.
-- Les résultats numériques, temps mesurés et limites seront consignés après vérification. FR/EN, tutoriel et statuts seront synchronisés.
+- Adaptateur séparé de `GaussianPRF` 3.1.1, conversion de covariance et référence indépendante GL32/64 en mémoire bornée. Aucun FITS ou ajustement stellaire.
+- Export propre : 72 tests réussis ; 32 cas et 320 comparaisons de dérivées passent. Erreur intégrée maximale `5.551e-16` par flux unitaire.
+- Chronométrage : 2160 évaluations en environ 1,176 seconde sur l’environnement mesuré. Cela ne représente pas des ajustements convergés ou une fouille.
+- Critères ratés conservés comme échecs valides ; source modifiée détectée après produits et tous résultats invalidés.
+- Guide FR/EN, figure fictive avec cercles/croix et tutoriel 70. `0.17.0-alpha.8` / `0.17.0a8` cohérentes ; anciens moteurs et seuils intacts, aucun tag/release.
 
 ## 0.17.0-alpha.7 — diagnostic descriptif des repères, 13 décembre 2026
 
