@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.8 — qualification ouverte de l’intégration sur le pixel, 13 décembre 2026
+
+- Adaptateur séparé de `GaussianPRF` 3.1.1, conversion de covariance et référence indépendante GL32/64 en mémoire bornée. Aucun FITS ou ajustement stellaire.
+- Export propre : 72 tests réussis ; 32 cas et 320 comparaisons de dérivées passent. Erreur intégrée maximale `5.551e-16` par flux unitaire.
+- Chronométrage : 2160 évaluations en environ 1,176 seconde sur l’environnement mesuré. Cela ne représente pas des ajustements convergés ou une fouille.
+- Critères ratés conservés comme échecs valides ; source modifiée détectée après produits et tous résultats invalidés.
+- Guide FR/EN, figure fictive avec cercles/croix et tutoriel 70. `0.17.0-alpha.8` / `0.17.0a8` cohérentes ; anciens moteurs et seuils intacts, aucun tag/release.
+
 ## 0.17.0-alpha.7 — diagnostic descriptif des repères, 13 décembre 2026
 
 Complément S2D-1 : nouveau plan de repères diagnostiqué sans changement de calcul. Guide FR/EN et tutoriel 69 illustré. Exemple fictif PowerShell vérifié dans 7.6.9 et 5.1.22621.6133, avec limite de chargement des modules conservée. Ancien plan préservé et écrasement refusé. Nouveaux rapports réels privés ; aucun centre ou mouvement qualifié. Version applicative inchangée.

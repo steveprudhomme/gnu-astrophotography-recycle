@@ -3646,3 +3646,102 @@ It establishes neither a fresh Windows installation nor a child trial or complet
 Roles, identities and rules for a future estimator require a separate plan.
 If a hash changes, retain products as invalidated evidence without admitted interpretation.
 Historical engines, thresholds and plans remain intact.
+
+## 70. Check light calculated over a pixel’s area
+
+**Goal.** Compare a pixel-integrated light model with an independent numerical method.
+The [PRF qualification guide](QUALIFIER-PRF.md) defines terms, cases, criteria and limits.
+This exercise uses only open synthetic arrays, without FITS, Seestar observations or USB access.
+
+### Understand before running
+
+Imagine rain falling on a grid.
+A square receives rain over its entire area; a reading at the middle describes a different quantity.
+PRF here describes light integrated over a pixel’s entire area.
+The Gaussian model resembles a round or oval spot whose intensity decreases outwards.
+Its total flux is `1` in this exercise, without a calibrated physical unit.
+
+Covariance describes the spread and tilt of this mathematical shape.
+It does not represent uncertainty in a measured position.
+The program receives a fixed centre; no fitting searches for a star’s centre.
+It uses the official `GaussianPRF` primitive from Photutils `3.1.1`.
+
+The independent reference directly sums contributions using `32×32`, then `64×64` Gauss–Legendre quadrature within each pixel.
+Quadrature approximates an integral using selected points and weights.
+The reference’s two precisions must converge first before comparison can succeed.
+This independence concerns calculation; review remains internal to the project.
+
+### Repeat the open qualification
+
+Prepare tools with the [beginner pathway](DEMARRER-DE-ZERO.md).
+Open PowerShell in the project folder and choose a destination that does not exist.
+Retain resource reserves explained in the guide.
+
+1. Run the recipe on synthetic arrays.
+
+```powershell
+.\.venv\Scripts\python.exe examples/qualify_pixel_integrated_prf.py --output local/prf-qualification
+$LASTEXITCODE
+```
+
+**Check.** Output contains `qualification.json`, `cases.csv`, `derivatives.csv`, `benchmark.csv` and `qualification.png`.
+Tables retain 32 cases, 320 derivative comparisons and three timed repetitions.
+This benchmark contains 32 public cases known during development.
+It is neither a reserved or blind benchmark nor a moving-object recovery test.
+Eight shapes are crossed with four phases, meaning four fractional positions within the grid.
+Comparison uses a 15×15 grid; sum and positivity are checked separately over 81×81.
+A sum limited to a finite window does not automatically equal the entire model’s total flux.
+
+2. Display report states.
+
+```powershell
+$bilan = Get-Content .\local\prf-qualification\qualification.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, execution_complete, numerical_passed, timing_passed, qualification_passed, all_sources_unchanged, all_generated_products_invalidated, fits_files_opened, stellar_fit_run, measured_centroid_available, physical_model_validated, reserved_benchmark, exit_code
+$bilan.benchmark | Select-Object evaluation_count, durations_seconds, total_duration_seconds, masked_grid_max_abs_error, fitted_centres
+```
+
+`execution_complete` indicates finished processing; `qualification_passed` also requires satisfied criteria, timing and integrity.
+Code `2` can retain a failed criterion or partial result; read each check separately.
+Without a new report, this code can also mean a syntax error; read `usage:`.
+
+### Examine the actual result
+
+The 32 cases and 320 derivative comparisons satisfy criteria; the run finishes with code `0`.
+Execution, numerical, timing, qualification and source-integrity checks are `true`.
+No product is invalidated; the number of opened FITS and fitted centres is `0`.
+Validated-physical-model and reserved-benchmark flags remain `false`.
+
+![Plot calculated on 32 entirely synthetic open cases: passing circles remain below the 5e-10 limit line](../images/prf-qualification-ouverte.png)
+
+**Read without the image.** Maximum integrated-value error is about `5.551e-16`, below criterion `5e-10`.
+A circle indicates all case criteria passed; a cross would indicate failure.
+The vertical axis compares powers of ten, from `1e-16` through `1e-6`.
+Lower errors are grouped at the bottom; read JSON and CSV files for exact numbers.
+Shape and text carry status, with colour as a supplement.
+The figure comes from the executed synthetic pathway without modification; it is not a screenshot.
+
+### Read a numerical error and a duration
+
+Absolute error is the distance between two calculated values.
+Limits remain `5e-11` for reference convergence, `5e-10` for integrated values and `5e-7` for derivatives.
+A derivative describes variation in a result after a small parameter change.
+The two steps `1e-4` and `5e-5` concern positions, logarithmic widths and `rho`.
+Logarithmic variation changes widths by multiplication; position derivatives are per native pixel.
+Success also requires retaining sum, positivity and masked-coordinate checks.
+
+Timing visits 40 positions, nine masks, two evaluation modes and three repetitions.
+This gives `40×9×2×3 = 2160` evaluations, with a fixed 120-second budget.
+These evaluations are neither 40 converged fits nor an archive analysis.
+Exceeding time remains a result separate from numerical errors.
+A source changed during calculation invalidates products; retain evidence and refusals.
+
+In this trial, the 2160 evaluations take about `1.176` seconds, with 720 evaluations per repetition.
+The full runner takes `11.917` seconds, with module initialisation of `0.986` seconds measured separately.
+Durations are rounded and depend on the machine; they do not predict a future fitting time.
+The pathway comes from clean export `908b0be`, after 72 passing tests, on 13 December 2026.
+A first local technical run preceded that export; no criterion changed and evidence is retained.
+Prepared dependencies were reused; no fresh Windows installation, child trial or global WCAG conformance is established.
+
+**Short check.** Is a numerically precise primitive enough to measure a centre in a real photo? Answer: no.
+A future estimator, noise model, fixed roles and separate contract are required before such trials.
+Historical engines, thresholds and results remain intact.

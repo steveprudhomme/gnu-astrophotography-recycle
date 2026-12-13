@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.8 — open pixel-integration qualification, 13 December 2026
+
+- Separate `GaussianPRF` 3.1.1 adapter, covariance conversion and bounded-memory independent GL32/64 reference. No FITS or stellar fitting.
+- Clean export: 72 passing tests; 32 cases and 320 derivative comparisons meet criteria. Maximum integrated error `5.551e-16` per unit flux.
+- Timing: 2160 evaluations in about 1.176 seconds on the measured environment. This represents neither converged fits nor archive searching.
+- Failed criteria retained as valid failures; late source changes detected after products and all results invalidated.
+- FR/EN guide, synthetic circle/cross figure and tutorial 70. Consistent `0.17.0-alpha.8` / `0.17.0a8`; historical engines/thresholds intact, no tag/release.
+
 ## 0.17.0-alpha.7 — descriptive reference diagnostic, 13 December 2026
 
 S2D-1 addition: new reference plan diagnosed without calculation changes. FR/EN guide and illustrated tutorial 69. Synthetic PowerShell example checked in 7.6.9 and 5.1.22621.6133, with module-loading limitation retained. Earlier plan preserved and overwrite refused. New real reports private; no qualified centre or motion. Application version unchanged.
