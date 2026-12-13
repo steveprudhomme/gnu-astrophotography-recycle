@@ -4,6 +4,11 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.10 — départ stellaire plus large, en préparation
+
+- Hypothèse séparée de largeur initiale 3,5 pixels. Anciens profils et tous les critères d’acceptation conservés.
+- Nouveau réservé de graine 2026121310 requis avant les copies réelles. Documentation bilingue et filiation accompagnent le bilan.
+
 ## 0.17.0-alpha.9 — profil stellaire guidé, qualification refusée, 13 décembre 2026
 
 - Ajustements PRF séparés sur pixels natifs, quatre réponses/fonds Bayer, covariance conditionnelle complète et neuf variantes obligatoires. Moteurs/seuils historiques intacts.

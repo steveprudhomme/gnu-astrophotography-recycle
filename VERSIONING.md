@@ -1,6 +1,8 @@
 # Versionnage du projet
 
-**Livraison T1-S2D-3 prévue : `0.17.0-alpha.9`, paquet `0.17.0a9`.** Nouveau profil stellaire guidé, hors API `gar`. Ancienne primitive PRF, moteurs, seuils et résultats conservés. Le banc réservé et les mesures conditionnelles seront consignés après leurs contrôles. Aucun mouvement de comète ou astrométrie absolue validé ; aucun tag/release.
+**S2D-4 prévu : `0.17.0-alpha.10` / `0.17.0a10`.** Profil séparé avec départ plus large, critères inchangés et nouveau réservé. Aucune qualification ou mesure réelle annoncée avant passage des critères. Aucun tag/release.
+
+**S2D-3 conservé : `0.17.0-alpha.9` / `0.17.0a9`, PR #48 (`2a0e10e`).** Banc réservé 118/120 ; qualification refusée, aucune mesure réelle. Sources/résultats historiques conservés.
 
 **Livraison T1-S2D-2 : `0.17.0-alpha.8`, paquet `0.17.0a8`.** Nouvelle primitive expérimentale et qualification numérique ouverte, hors API `gar`. Aucun centre stellaire ou mouvement n’est ajusté. Les anciens calculs et schémas restent conservés ; le rapport numérique porte séparément `1.0`. Aucun tag/release automatique.
 

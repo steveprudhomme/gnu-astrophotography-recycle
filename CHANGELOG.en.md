@@ -4,6 +4,11 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.10 — wider stellar start, in preparation
+
+- Separate 3.5-pixel initial width hypothesis. Earlier profiles and all acceptance criteria preserved.
+- Fresh reserved seed 2026121310 required before real copies. Bilingual documentation and provenance accompany the outcome.
+
 ## 0.17.0-alpha.9 — guided stellar profile, qualification refused, 13 December 2026
 
 - Separate native-pixel PRF fits, four Bayer responses/backgrounds, full conditional covariance and nine required variants. Historical engines/thresholds unchanged.
