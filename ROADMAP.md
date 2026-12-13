@@ -21,6 +21,8 @@ Départ : `329fad6`, version `0.17.0-alpha.5`. Moteurs, seuils, profils, scores 
 
 Attributions : moteur sur deux nouveaux fichiers ; vérification sur deux tests et son banc ; pédagogie sur guides, images et tutoriel. Le coordinateur garde manifestes privés, contrôles réels, versions, revue et publication. Les agents ne committent pas et ne changent pas de branche. Publier et vérifier ce plan avant le code.
 
+**Précision pédagogique avant son code.** Pour l’exercice fictif seulement, ajouter `--make-measurement-plan PREPARATION_JSON --guidance GUIDANCE_JSON --output NOUVEAU_PLAN_JSON` à la recette. La guidance contient cinq positions stellaires approximatives par époque et la région, séparées de `truth.json`. Le helper ne lit aucune réponse de déplacement. Associer chaque position à un point de catalogue unique dans 20 pixels au plus ; refuser ambiguïtés et indices réutilisés. Aucun ajustement ou résidu ne choisit ces identifiants. Refuser ce helper pour les observations privées. Garder les destinations neuves et les empreintes. Parcours public : `local/profil-guide-demo`, `local/profil-guide-preparation`, `local/profil-guide-mesure`.
+
 Références techniques consultées sans observation transmise : [centroïdes et masques Photutils](https://photutils.readthedocs.io/en/3.1.1/reference/centroids_api.html), [fond Photutils](https://photutils.readthedocs.io/en/3.1.1/user_guide/background.html), [moindres carrés SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html). Ces sources décrivent les outils ; les valeurs ci-dessus sont notre protocole expérimental.
 
 ## Priorité scientifique du 3 décembre 2026 — mission autonome à 50 %

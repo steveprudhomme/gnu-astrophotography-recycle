@@ -22,6 +22,8 @@ Baseline: `329fad6`, version `0.17.0-alpha.5`. Historical engines, thresholds, p
 
 Ownership: engine owns two new files; verification owns two tests and its benchmark; pedagogy owns guides, figures and tutorial. Coordinator retains private manifests, real checks, versions, review and publication. Agents neither commit nor change branches. Publish and verify this plan before code.
 
+**Teaching clarification before its code.** For the synthetic exercise only, add `--make-measurement-plan PREPARATION_JSON --guidance GUIDANCE_JSON --output NEW_PLAN_JSON` to the recipe. Guidance contains five approximate stellar positions per epoch and the region, separate from `truth.json`. The helper reads no displacement answer. Associate each position with a unique catalogue point within at most 20 pixels; refuse ambiguities and reused indices. No fitting or residual selects identifiers. Refuse this helper for private observations. Retain new destinations and hashes. Public paths: `local/profil-guide-demo`, `local/profil-guide-preparation`, `local/profil-guide-mesure`.
+
 Technical references consulted without transmitting observations: [Photutils centroids and masks](https://photutils.readthedocs.io/en/3.1.1/reference/centroids_api.html), [Photutils background](https://photutils.readthedocs.io/en/3.1.1/user_guide/background.html), [SciPy least squares](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html). These describe tools; numbers above are our experimental protocol.
 
 ## Scientific priority dated 3 December 2026 — autonomous mission to 50 %
