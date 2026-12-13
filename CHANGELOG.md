@@ -4,6 +4,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.6 — profil guidé, en préparation
+
+- Recettes expérimentales séparées pour préparer huit époques, figer trois repères et deux contrôles, puis estimer un profil non saturé. Les résultats et vérifications seront consignés après exécution.
+- Les sept variantes fixées distinguent fond, rayon et origine des blocs Bayer. Le centre de forme et ses erreurs formelles ne valident ni noyau physique, horloge ou identité.
+- Documentation FR/EN, tutoriel illustré et statut synchronisés dans la livraison ; aucun tag/release automatique.
+
 ## 0.17.0-alpha.5 — référence guidée et manuel DITA en quatre formats
 
 - Recette expérimentale séparée pour examiner une seule pose native : ouvertures fixées, saturation et préparation des repères stellaires. Aucun centre de condensation, déplacement ou modèle de recalage n’est validé par ce diagnostic.

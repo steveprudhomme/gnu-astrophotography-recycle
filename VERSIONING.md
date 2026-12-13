@@ -1,6 +1,8 @@
 # Versionnage du projet
 
-**Livraison T1-S2A prévue : `0.17.0-alpha.5`, paquet `0.17.0a5`.** Diagnostic expérimental et manuel structuré, sans modification des anciens calculs.
+**Livraison T1-S2B prévue : `0.17.0-alpha.6`, paquet `0.17.0a6`.** Nouveau profil guidé expérimental et recettes séparées. Les commandes `gar`, les moteurs et les seuils historiques restent intacts. Les schémas de préparation et mesure portent séparément `1.0`. Le centre du profil ne valide pas un noyau physique. Aucun tag ou release automatique.
+
+**Livraison T1-S2A : `0.17.0-alpha.5`, paquet `0.17.0a5`.** Diagnostic expérimental et manuel structuré, sans modification des anciens calculs.
 Les entrées précédentes décrivent leur livraison conservée ; aucun tag/release automatique.
 
 **Livraison T1-S1 : `0.17.0-alpha.4`, paquet `0.17.0a4`.** La nouvelle recette expérimentale observe une séance locale et conserve les contrôles, sans changer les commandes `gar`, les moteurs ou les résultats historiques. La préversion avance pour identifier cette livraison et ses preuves. Une ancienne reprise conserve son code exact ; aucune version publiée n’est remplacée. Les paragraphes alpha3 ci-dessous décrivent l’état précédent. Aucun tag/release automatique.

@@ -4,6 +4,12 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.6 — guided profile, in preparation
+
+- Separate experimental recipes to prepare eight epochs, fix three training references and two controls, then estimate an unsaturated profile. Results and checks will be recorded after execution.
+- Seven fixed variants separate background, radius and Bayer block origin. A shape centre and its formal errors validate no physical nucleus, clock or identity.
+- FR/EN documentation, illustrated tutorial and status synchronised in the delivery; no automatic tag/release.
+
 ## 0.17.0-alpha.5 — guided reference and four-format DITA manual
 
 - Separate experimental recipe to assess one native frame: fixed apertures, saturation and preparation of stellar references. This diagnostic validates no condensation centre, displacement or registration model.
