@@ -6,6 +6,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.7 — diagnostic descriptif des repères, 13 décembre 2026
 
+Complément S2D-1 : nouveau plan de repères diagnostiqué sans changement de calcul. Guide FR/EN et tutoriel 69 illustré. Exemple fictif PowerShell vérifié dans 7.6.9 et 5.1.22621.6133, avec limite de chargement des modules conservée. Ancien plan préservé et écrasement refusé. Nouveaux rapports réels privés ; aucun centre ou mouvement qualifié. Version applicative inchangée.
+
 - Nouvelle recette séparée : vignettes guidées, saturation, fond, parités Bayer et voisinage des catalogues conservés. Aucun centre ajusté, recalage ou déplacement.
 - Reproduction fictive propre : deux codes 0, 55 descriptions et un choix non fourni sur 56. Données et sources revérifiées après médias/CSV.
 - Vérification S2C : 46 réussites et un lien Windows ignoré. Contrôle intégré S2B/S2C propre : 152 réussites et deux liens ignorés, sans échec. Une erreur de lecture, média ou intégrité reste partielle.

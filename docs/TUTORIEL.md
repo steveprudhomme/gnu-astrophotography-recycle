@@ -3526,3 +3526,119 @@ Cela ne franchit pas la porte S2B, qui exige les cinq mêmes correspondances ste
 Un nouvel estimateur demande un prochain plan ; moteurs et seuils historiques restent intacts.
 Le parcours vient d’un export propre `32a3edf`, avec dépendances préparées réutilisées, le 13 décembre 2026.
 Aucune installation Windows vierge, qualification scientifique, expérience enfant ou conformité WCAG globale n’est établie par cet exercice.
+
+## 69. Ajouter un repère dans une copie du plan
+
+**But.** Garder un ancien plan intact et décrire une piste supplémentaire dans un nouveau plan fictif.
+Le [guide des repères communs](PREPARER-REPERES-COMMUNS.md) explique chaque partie du bloc PowerShell et les termes nouveaux.
+Ce parcours ne modifie aucune commande Python ; l’application reste à `0.17.0-alpha.7`.
+
+Imagine une liste de sept endroits à regarder sur huit cartes.
+Nous conservons cette liste, puis ajoutons `U3` à une copie pour garder la trace des choix précédents.
+Le nouveau nom ne confirme pas une identité stellaire et ne répare aucune ancienne correspondance.
+
+### Refaire la copie et le diagnostic
+
+Ouvrir PowerShell dans le dossier du projet, avec les outils du [parcours débutant](DEMARRER-DE-ZERO.md).
+Garder la même session pour les quatre étapes et choisir des destinations inexistantes.
+
+1. Créer un nouvel atelier fictif.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --make-demo local/reperes-communs-demo
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Preparation failed. / Preparation refusee.' }
+```
+
+**À vérifier.** `local/reperes-communs-demo` contient `inputs/`, `preparation/` et `plan.json`.
+Toutes les images sont inventées ; aucun FITS réel ou accès USB n’est nécessaire.
+
+2. Copier le plan en ajoutant seulement `U3`.
+
+```powershell
+$sourcePlan = '.\local\reperes-communs-demo\plan.json'
+$nouveauPlan = Join-Path (Get-Location).Path 'local/reperes-communs-plan.json'
+if (Test-Path -LiteralPath $nouveauPlan) { throw 'Plan exists. / Plan existant.' }
+$empreinteInitiale = (Get-FileHash -LiteralPath $sourcePlan -Algorithm SHA256).Hash
+$plan = Get-Content -LiteralPath $sourcePlan -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($plan.input_kind -ne 'synthetic') { throw 'Synthetic input required. / Donnees fictives requises.' }
+if (@($plan.labels).Count -ne 7 -or @($plan.epochs).Count -ne 8 -or @($plan.labels) -contains 'U3') {
+    throw 'Unexpected plan. / Plan inattendu.'
+}
+$plan.labels = @($plan.labels) + @('U3')
+foreach ($epoque in $plan.epochs) {
+    $ajout = [PSCustomObject]@{
+        label = 'U3'
+        position = [PSCustomObject]@{ x = 255; y = 50 }
+        reason = 'Approximate synthetic guide chosen before diagnostics; not a fitted centre.'
+    }
+    $epoque.choices = @($epoque.choices) + @($ajout)
+}
+$texte = $plan | ConvertTo-Json -Depth 100
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$octets = $utf8.GetBytes($texte + [Environment]::NewLine)
+$flux = [IO.File]::Open($nouveauPlan, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+try { $flux.Write($octets, 0, $octets.Length) } finally { $flux.Dispose() }
+if ((Get-FileHash -LiteralPath $sourcePlan -Algorithm SHA256).Hash -ne $empreinteInitiale) {
+    throw 'Original plan changed. / Ancien plan modifie.'
+}
+Get-FileHash -LiteralPath $sourcePlan, $nouveauPlan -Algorithm SHA256
+```
+
+**À vérifier.** Deux empreintes s’affichent ; le nouveau fichier est `local/reperes-communs-plan.json`.
+Les sept choix précédents et l’ancien plan restent conservés.
+`U3` possède le choix approximatif fixe `(255, 50)` aux huit époques, sans lecture de `truth.json`.
+Le générateur dessine une étoile près de `(256, 50)` ; ce choix ne mesure pas son centre.
+À l’époque `3`, `C1` reste volontairement non fourni.
+`CreateNew` refuse l’écrasement et l’écriture utilise UTF-8 sans marque BOM initiale.
+Si le bloc refuse une destination existante, conserver le fichier et choisir un nom neuf.
+
+3. Décrire les choix avec le diagnostic S2C inchangé.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --plan local/reperes-communs-plan.json --output local/reperes-communs-diagnostic
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Diagnostic failed. / Diagnostic refuse.' }
+```
+
+**À vérifier.** La sortie contient `diagnostic.json`, `spots.csv`, huit vues et une planche d’ensemble.
+Les supports restent 49×49 pixels, disque de rayon 8, anneau de 16 à 24 inclus et saturation à 65000 ADU.
+
+4. Afficher les états du traitement.
+
+```powershell
+$bilan = Get-Content .\local\reperes-communs-diagnostic\diagnostic.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, diagnostic_complete, spot_count, described_spot_count, absent_spot_count, unavailable_spot_count, data_inputs_unchanged, all_sources_unchanged, all_inputs_unchanged, all_generated_products_invalidated, measured_centroid_available, profile_fit_run, stellar_registration_run, motion_validated
+```
+
+### Lire le résultat sans confondre choix et mesure
+
+**Résultat observé.** Le parcours termine avec le code `0` et `diagnostic_complete` vaut `true`.
+Sur 64 emplacements, 63 positions sont décrites, 1 choix reste non fourni et 0 choix sont indisponibles.
+Les entrées et sources restent inchangées ; aucun produit n’est invalidé.
+Les indicateurs de centre, profil, recalage et mouvement restent `false`.
+
+![Planche fictive avec huit libellés : U3 s’ajoute aux sept anciens choix ; C1 reste non fourni à l’époque 3](images/reperes-communs-exemple-epoque-3.png)
+
+**Lire sans image.** `U3` occupe une nouvelle vignette après `R2` ; les sept emplacements précédents restent présents.
+Dans les huit poses, sa fenêtre possède 2401 cases présentes sur 2401 attendues.
+Son disque central conserve 197 valeurs finies et 0 pixel signalé saturé.
+Le contraste médian central moins fond varie de 61 à 69 ADU, sans devenir un rapport signal sur bruit.
+Une petite distance au catalogue conservé ne confirme ni centre ni identité.
+Cette figure est un rendu fictif réellement exécuté, pas une capture d’écran.
+Le blanc dépend du contraste de chaque vignette ; lire les comptes pour connaître la saturation.
+
+Le bloc de copie rejoué sur la même destination refuse l’écriture avec un code `1` dans l’essai séparé.
+Les deux plans gardent alors leurs empreintes ; aucun choix n’est écrasé.
+Le parcours vient de sources propres `c7595f9`, avec dépendances préparées réutilisées, le 13 décembre 2026.
+Le parcours canonique est vérifié sous PowerShell 7.6.9.
+Windows PowerShell 5.1.22621.6133 réussit aussi après préparation du chemin de modules dans son seul processus, sans changement système.
+Sa première tentative ne trouvait pas `Get-FileHash` ; si cet outil manque, utiliser le parcours PowerShell 7 vérifié.
+Seul le chemin de l’interpréteur Python a été adapté à cet environnement préparé.
+Il ne s’agit pas d’une installation Windows vierge ni d’un essai enfant ou audit WCAG complet.
+
+**Petite vérification.** Un diagnostic complet de `U3` autorise-t-il déjà un ajustement sur cinq étoiles communes ? Réponse : non.
+Les rôles, identités et règles d’un futur estimateur demandent un plan distinct.
+Si une empreinte change, conserver les produits comme preuves invalidées sans interprétation admise.
+Les moteurs, seuils et plans historiques restent intacts.

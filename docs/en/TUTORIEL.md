@@ -3530,3 +3530,119 @@ This does not pass the S2B gate, which requires the same five stellar correspond
 A new estimator requires a next plan; historical engines and thresholds remain intact.
 This pathway comes from clean export `32a3edf`, reusing prepared dependencies, on 13 December 2026.
 This exercise establishes no fresh Windows installation, scientific qualification, child trial or global WCAG conformance.
+
+## 69. Add a reference in a copy of the plan
+
+**Goal.** Retain an earlier plan intact and describe an extra lead in a new synthetic plan.
+The [common-reference guide](PREPARER-REPERES-COMMUNS.md) explains each part of the PowerShell block and new terms.
+This pathway changes no Python command; the application remains at `0.17.0-alpha.7`.
+
+Imagine a list of seven places to examine on eight maps.
+We retain that list and add `U3` to a copy to preserve earlier choices.
+The new name confirms no stellar identity and repairs no earlier correspondence.
+
+### Repeat the copy and diagnostic
+
+Open PowerShell in the project folder, with tools from the [beginner pathway](DEMARRER-DE-ZERO.md).
+Keep the same session for the four steps and choose destinations that do not exist.
+
+1. Create a new synthetic workshop.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --make-demo local/reperes-communs-demo
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Preparation failed. / Preparation refusee.' }
+```
+
+**Check.** `local/reperes-communs-demo` contains `inputs/`, `preparation/` and `plan.json`.
+All images are invented; no real FITS or USB access is needed.
+
+2. Copy the plan, adding only `U3`.
+
+```powershell
+$sourcePlan = '.\local\reperes-communs-demo\plan.json'
+$nouveauPlan = Join-Path (Get-Location).Path 'local/reperes-communs-plan.json'
+if (Test-Path -LiteralPath $nouveauPlan) { throw 'Plan exists. / Plan existant.' }
+$empreinteInitiale = (Get-FileHash -LiteralPath $sourcePlan -Algorithm SHA256).Hash
+$plan = Get-Content -LiteralPath $sourcePlan -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($plan.input_kind -ne 'synthetic') { throw 'Synthetic input required. / Donnees fictives requises.' }
+if (@($plan.labels).Count -ne 7 -or @($plan.epochs).Count -ne 8 -or @($plan.labels) -contains 'U3') {
+    throw 'Unexpected plan. / Plan inattendu.'
+}
+$plan.labels = @($plan.labels) + @('U3')
+foreach ($epoque in $plan.epochs) {
+    $ajout = [PSCustomObject]@{
+        label = 'U3'
+        position = [PSCustomObject]@{ x = 255; y = 50 }
+        reason = 'Approximate synthetic guide chosen before diagnostics; not a fitted centre.'
+    }
+    $epoque.choices = @($epoque.choices) + @($ajout)
+}
+$texte = $plan | ConvertTo-Json -Depth 100
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$octets = $utf8.GetBytes($texte + [Environment]::NewLine)
+$flux = [IO.File]::Open($nouveauPlan, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+try { $flux.Write($octets, 0, $octets.Length) } finally { $flux.Dispose() }
+if ((Get-FileHash -LiteralPath $sourcePlan -Algorithm SHA256).Hash -ne $empreinteInitiale) {
+    throw 'Original plan changed. / Ancien plan modifie.'
+}
+Get-FileHash -LiteralPath $sourcePlan, $nouveauPlan -Algorithm SHA256
+```
+
+**Check.** Two hashes appear; the new file is `local/reperes-communs-plan.json`.
+The seven earlier choices and the earlier plan remain retained.
+`U3` has the fixed approximate choice `(255, 50)` at all eight epochs, without reading `truth.json`.
+The generator draws a star near `(256, 50)`; this choice does not measure its centre.
+At epoch `3`, `C1` remains deliberately unprovided.
+`CreateNew` refuses overwriting, and writing uses UTF-8 without an initial BOM marker.
+If the block refuses an existing destination, retain the file and choose a new name.
+
+3. Describe choices with the unchanged S2C diagnostic.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --plan local/reperes-communs-plan.json --output local/reperes-communs-diagnostic
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Diagnostic failed. / Diagnostic refuse.' }
+```
+
+**Check.** Output contains `diagnostic.json`, `spots.csv`, eight views and a contact sheet.
+Supports remain 49×49 pixels, radius-8 disc, inclusive 16–24 annulus and saturation at 65000 ADU.
+
+4. Display processing states.
+
+```powershell
+$bilan = Get-Content .\local\reperes-communs-diagnostic\diagnostic.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, diagnostic_complete, spot_count, described_spot_count, absent_spot_count, unavailable_spot_count, data_inputs_unchanged, all_sources_unchanged, all_inputs_unchanged, all_generated_products_invalidated, measured_centroid_available, profile_fit_run, stellar_registration_run, motion_validated
+```
+
+### Read the result without confusing a choice with a measurement
+
+**Observed result.** The pathway finishes with code `0`, and `diagnostic_complete` is `true`.
+Of 64 slots, 63 positions are described, 1 choice remains unprovided and 0 choices are unavailable.
+Inputs and sources remain unchanged; no product is invalidated.
+Centre, profile, registration and motion flags remain `false`.
+
+![Synthetic sheet with eight labels: U3 joins the seven earlier choices; C1 remains unprovided at epoch 3](../images/reperes-communs-exemple-epoque-3.png)
+
+**Read without the image.** `U3` occupies a new stamp after `R2`; the seven earlier slots remain present.
+In all eight frames, its window has 2401 present squares out of 2401 expected squares.
+Its central disc retains 197 finite values and 0 pixels flagged as saturated.
+Central-minus-background median contrast ranges from 61 to 69 ADU, without becoming a signal-to-noise ratio.
+A small retained-catalogue distance confirms neither centre nor identity.
+This figure is an actual executed synthetic rendering, not a screenshot.
+White depends on each stamp’s contrast; read counts to determine saturation.
+
+Replaying the copy block with the same destination refuses writing with code `1` in the separate trial.
+Both plans then retain their hashes; no choice is overwritten.
+This pathway comes from clean sources `c7595f9`, reusing prepared dependencies, on 13 December 2026.
+The canonical pathway is checked under PowerShell 7.6.9.
+Windows PowerShell 5.1.22621.6133 also succeeds after preparing its process-only module path, without system changes.
+Its first attempt could not find `Get-FileHash`; if that tool is missing, use the checked PowerShell 7 pathway.
+Only the Python interpreter path was adapted to that prepared environment.
+It establishes neither a fresh Windows installation nor a child trial or complete WCAG audit.
+
+**Short check.** Does a complete `U3` diagnostic already permit fitting five common stars? Answer: no.
+Roles, identities and rules for a future estimator require a separate plan.
+If a hash changes, retain products as invalidated evidence without admitted interpretation.
+Historical engines, thresholds and plans remain intact.

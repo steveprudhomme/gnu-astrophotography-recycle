@@ -6,6 +6,8 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 ## 0.17.0-alpha.7 — descriptive reference diagnostic, 13 December 2026
 
+S2D-1 addition: new reference plan diagnosed without calculation changes. FR/EN guide and illustrated tutorial 69. Synthetic PowerShell example checked in 7.6.9 and 5.1.22621.6133, with module-loading limitation retained. Earlier plan preserved and overwrite refused. New real reports private; no qualified centre or motion. Application version unchanged.
+
 - Separate recipe: guided cutouts, saturation, background, Bayer parities and neighbourhood in retained catalogues. No fitted centre, registration or displacement.
 - Clean synthetic reproduction: two exit codes 0, 55 descriptions and one unprovided choice out of 56. Data and sources rechecked after media/CSV.
 - S2C verification: 46 passes and one Windows-link skip. Clean integrated S2B/S2C check: 152 passes and two link skips, without failure. Read, media or integrity errors remain partial.
