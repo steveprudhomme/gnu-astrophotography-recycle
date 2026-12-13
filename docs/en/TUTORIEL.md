@@ -3974,3 +3974,213 @@ Dependencies are reused; no fresh Windows installation, child trial or complete 
 **Short check.** Do an admitted stellar centre and successful registration prove comet motion? Answer: no.
 This step measures no moving object; identities, UTC times and sky positions remain unconfirmed.
 Historical engines, thresholds, results and plans remain retained.
+
+## 72. Try a larger starting width
+
+**Goal.** Test one hypothesis in a new profile while retaining earlier calculations and results.
+The [wider stellar-start guide](ESSAYER-DEPART-STELLAIRE-LARGE.md) gives terms, commands and criteria.
+The open pathway has run and the new reserved receipt satisfies protocol criteria.
+This internal qualification establishes neither a physical Seestar model nor stellar identity.
+**Real pass deferred:** an OpenBLAS import fails before any real FITS; machine capacity must be restored separately.
+
+### Understand the change
+
+Imagine a flexible template placed on a light spot.
+This time it starts more spread out before the same rules fit it.
+The profile starts once; it does not retrospectively choose between a narrow and a wide start.
+The initial position remains the guide, meaning the approximate place chosen before calculation.
+
+New initialisation sets `sigma_x=sigma_y=3.5` native pixels instead of `2`.
+Sigma is a Gaussian-shape spread parameter; it does not denote search radius.
+The final value remains free within the same `0.5` through `4`-pixel bounds.
+Guide offsets remain limited to `±6` pixels per coordinate and `rho` still starts at `0`.
+Parity variants retain the primary shape and start at its centre.
+They do not restart with another `3.5`-width profile.
+
+The earlier S2D-3 profile retains its failure of `118/120` required recoveries.
+Its files and chapter 71 remain intact.
+The new profile uses its own files and another reserved set; it cannot requalify earlier known answers.
+
+### Repeat the open exercise
+
+Prepare tools with the [beginner pathway](DEMARRER-DE-ZERO.md).
+Open PowerShell in the project folder and choose destinations that do not exist.
+Provide `3.5` GiB free and the guide’s memory reserve; retain earlier trials.
+
+1. Create the new profile’s synthetic workshop.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_stars_wide_start.py --make-demo local/etoiles-prf-large-demo
+$LASTEXITCODE
+```
+
+**Check.** The workshop contains `inputs/`, `preparation/`, `diagnostic-plan.json`, `diagnostic/` and `plan.json`.
+Five synthetic guides are supplied; no answer file is used to choose their positions.
+
+2. Measure into new output.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_guided_stars_wide_start.py --plan local/etoiles-prf-large-demo/plan.json --output local/etoiles-prf-large-mesures
+$LASTEXITCODE
+```
+
+**Check.** Product names remain those of the earlier profile, including `measurement.json`, two CSV files and figures.
+Progress files remain unadmitted before final integrity checks.
+
+3. Read profile and states before counts.
+
+```powershell
+$bilan = Get-Content .\local\etoiles-prf-large-mesures\measurement.json -Raw | ConvertFrom-Json
+$bilan | Select-Object profile_id, record_kind, execution_complete, accepted_star_count, accepted_nonreference_registration_count, reference_identity_accepted, all_inputs_unchanged, all_generated_products_invalidated, qualification_admitted, comet_fit_run, motion_validated, identities_confirmed, astrometry_qualified, clock_qualified, exit_code
+$bilan.parameters | Select-Object initial_sigma_pixels, initial_rho, sigma_bounds_pixels, centre_offset_bounds_pixels, rho_bounds
+```
+
+**Check.** Profile identity is `guided_stellar_prf_wide_start_v1` and its initial width is `3.5`.
+Code `0` describes a complete run without guaranteeing 40 admitted centres.
+Nonreference comparisons remain separate from `E0`, identity by definition.
+A refused profile or control remains visible; broken integrity invalidates every product.
+
+### Read the actually executed open pathway
+
+Clean export `9845646` finishes both commands with two `0` codes.
+Integrated checks give 402 passes, including 123 new tests, and two Windows skips, without warnings.
+The report admits 40 profiles, their 360 variants and seven nonreference registrations.
+Identity `E0` remains separate; data and sources are intact, without invalidated products.
+`qualification_admitted` is `false` in this open plan without a receipt; the new reserved verdict appears separately below.
+
+![Five entirely synthetic stars from the wider-start profile: guide crosses and admitted conditional-centre circles](../images/etoiles-prf-large-exemple-epoque-0.png)
+
+**Read without the image.** All five stamps have an admission circle and a guide cross.
+Another cross would indicate refusal; text supplements shapes and colours.
+Pixels are enlarged by nearest neighbour; individual contrast does not make white a definite saturation indication.
+This image copies a synthetic-pathway output without modification; it is not a screenshot.
+
+![Two controls for eight synthetic frames: E0 identity squares and admitted E1 through E7 circles below the 1.5-pixel limit](../images/etoiles-prf-large-exemple-controles.png)
+
+**Read without the image.** The maximum nonreference residual is about `0.004238` pixel; maximum RMS is `0.001543` pixel.
+`E0` squares represent identity by definition, circles admission and crosses refusal.
+The plot caps values above 4 pixels; exact numbers remain in JSON.
+These figures establish neither physical precision nor improvement on the new reserved set.
+
+Creation takes about `2.598` seconds, then measurement `15.266` seconds in the prepared environment.
+Dependencies are reused; Astropy configuration and cache are redirected through a context API.
+That interface temporarily sets their locations; it does not assume `XDG_CONFIG_HOME` works on Windows.
+The first incomplete export is retained; the retained calculation uses 745 files checked against their published Git bytes.
+No fresh Windows installation, child trial or global WCAG conformance is demonstrated.
+The pathway uses only generated synthetic FITS.
+
+### Retain the same rules and another reserved set
+
+Nine variants, 49×49 windows, masks, backgrounds and solvers remain those of S2D-3.
+Conditional covariances retain full models of 15, 13 and 6 parameters.
+Conditional means weights, pixels and other assumptions remain fixed in the uncertainty calculation.
+Guard `weighted RSS/degrees of freedom ≤5` remains a proxy, without calibrated χ².
+Sensitivity differences remain limited to `0.5` pixel and stellar controls to `1.5` pixel.
+
+New open tests using `erf` integrals use seed `2026121311`.
+The new reserved set uses `2026121310`, another constellation and new data.
+A difference between reserved sets therefore does not alone measure the new start’s causal effect.
+A seed fixes generator choices; it is not an observed answer.
+The reserved set still requires `120/120` recoveries, zero admitted centres among 64 starless controls and `21/21` nominal nonreference registrations.
+Predictions must be recorded and hashed before opening answers.
+A refused receipt prohibits real measurements; no post-answer tuning qualifies that same reserved set.
+
+### Read the new reserved verdict
+
+All nine predictions and their aggregate are sealed before answer comparison, with data and sources intact.
+The receipt retains `qualification_passed=true`: `A1`, `A2` and `A3` each recover `40/40` centres and `7/7` nonreference registrations.
+The total reaches `120/120` centres, `21/21` registrations and zero admitted centres among 64 starless controls.
+Maximum nominal error is about `0.041392` pixel; the vector median bias norm is `0.000285320` pixel.
+Planned blocking of refused references and wrong associations is verified.
+Rendering takes about `281.302` seconds; this is not archive-search time.
+
+In stress case `S3`, an admitted centre remains biased by about `0.551683` pixel; admission does not cancel that bias.
+In `S5`, two admitted centres target another star, about 20 pixels away; their comparisons are refused.
+A well-fitted centre therefore does not confirm stellar identity.
+The earlier `118/120` remains true; different new arrays do not prove a causal initialisation effect alone.
+A real pass requires the reviewed current receipt pinned to its plan; its state remains recorded separately.
+No real FITS has been opened or measured.
+
+A lightweight check recounts receipt and hashes; the engine admits its exact guard before pixels.
+Another numerical import fails in OpenBLAS with `Memory allocation still failed after 10 retries`.
+OpenBLAS is a calculation library; the exact cause of its refused allocation is not established.
+The mathematical receipt remains admitted, but the operational resource gate still blocks real measurement.
+After resources stabilise, check environment, imports, hashes and plan under the same guards.
+Resume only the authorised eight-copy pass; do not rerun answers or change sources or thresholds.
+Until then, retain deferred real status and incident evidence.
+
+### Trace the new reserved benchmark
+
+These generic commands describe the procedure; their complete block has not yet been executed in this documentation form.
+Syntax is checked under PowerShell 7.6.9 without generation, prediction or comparison.
+The coordinator’s trials use private monitors; these direct commands do not reproduce all their protections.
+
+Provide `3.5` GiB free disk and memory reserve, with Windows prerequisites and configuration paths already checked.
+Keep the same PowerShell session and choose a folder that does not exist.
+Calculations stay sequential: no heavy test, rendering or other prediction runs in parallel.
+The coordinator must publish and verify the source freeze before predictions.
+Do not open answers before authorised comparison; during prediction, read neither answers nor specification to choose a centre.
+
+1. Seal every parameter before rendering arrays.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$python = '.\.venv\Scripts\python.exe'
+$base = 'local/etoiles-prf-large-reserve'
+if (Test-Path -LiteralPath $base) { throw 'Output exists. / Sortie existante.' }
+New-Item -ItemType Directory -Path $base -ErrorAction Stop | Out-Null
+& $python examples/validate_stellar_prf_wide_start.py --prepare-reserved --seal-only --output "$base/spec"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Seal failed. / Arret apres echec du sceau.' }
+```
+
+**Check.** Folder `spec/` contains `specification.json` and `specification-seal.json`.
+
+2. Render arrays from that sealed specification.
+
+```powershell
+& $python examples/validate_stellar_prf_wide_start.py --render-reserved "$base/spec/specification.json" --output "$base/rendered"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Render failed. / Arret apres echec du rendu.' }
+```
+
+**Check.** `rendered/manifest.json` describes produced arrays; file `answers.json` remains closed for prediction.
+
+3. Predict nine batches, one process after another.
+
+```powershell
+$scenes = @('A1','A2','A3','S1','S2','S3','S4','S5','negatives')
+foreach ($scene in $scenes) {
+    & $python examples/validate_stellar_prf_wide_start.py --predict "$base/rendered/manifest.json" --scene $scene --output "$base/predictions-$scene"
+    $LASTEXITCODE
+    if ($LASTEXITCODE -ne 0) { throw "Prediction failed: $scene / Prediction interrompue." }
+}
+```
+
+**Check.** Each folder retains `predictions.json` and `predictions-seal.json` before any answer opening.
+
+4. Compare the nine retained predictions.
+
+```powershell
+$predictions = @($scenes | ForEach-Object { "$base/predictions-$_/predictions.json" })
+& $python examples/validate_stellar_prf_wide_start.py --compare "$base/rendered/manifest.json" --predictions $predictions --output "$base/comparison"
+$LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { throw 'Stop: read comparison receipt. / Arret : lire le recu de comparaison.' }
+```
+
+**Check.** `comparison/qualification-receipt.json` and `comparison/verdicts.json` retain criteria, verdict and integrity.
+Comparison also hashes the prediction aggregate before reading answers.
+Code `0` describes a completed stage with its criteria; a complete prediction can retain refused profiles.
+Code `2` signals refused qualification or a partial result; code `1` signals refusal or a global error.
+Every nonzero code stops these blocks; retain evidence and read the report.
+A syntax error can also return `2` before any report; read `usage:`.
+Successful rendering does not constitute a qualification receipt.
+Retain every interrupted folder without overwriting it or assigning an unproved memory cause.
+
+Direct public commands do not include private duration, resident-memory and Windows commit monitors.
+Conditions and checks actually executed will be recorded with results.
+A reused prepared environment is not a fresh Windows installation.
+
+**Short check.** Does the new start already prove improvement and correct earlier failure? Answer: no.
+The hypothesis must be evaluated on its new data while retaining the earlier failure intact.
+A conditional centre confirms neither identity, UTC clock, absolute astrometry nor comet motion.

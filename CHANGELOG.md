@@ -4,10 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
-## 0.17.0-alpha.10 — départ stellaire plus large, en préparation
+## 0.17.0-alpha.10 — départ large, qualification nominale, 13 décembre 2026
 
-- Hypothèse séparée de largeur initiale 3,5 pixels. Anciens profils et tous les critères d’acceptation conservés.
-- Nouveau réservé de graine 2026121310 requis avant les copies réelles. Documentation bilingue et filiation accompagnent le bilan.
+- Copies séparées des calculs gelés, avec sigma initial unique de 3,5 pixels natifs. Tous les anciens profils et critères conservés.
+- Reproduction propre : 402 réussites, dont 123 nouveaux tests ; deux sauts de liens Windows. Exercice ouvert : 40 profils et sept recalages hors référence admis.
+- Nouveau réservé passé : 120 centres sur 120, 21 recalages sur 21 et zéro centre sur 64 témoins. Erreur nominale maximale admise 0,041392 pixel. Prédictions scellées avant réponses ; sources/données intactes.
+- Limites de stress conservées : un mélange admis dépasse 0,5 pixel ; deux profils visant une mauvaise étoile sont bloqués au recalage. Aucune identité ou incertitude physique complète qualifiée.
+- Passe réelle différée avant pixels après un autre échec d’allocation OpenBLAS. Reçu exact et choix sauvegardés ; ressources à vérifier.
+- Guide FR/EN et tutoriel 72 illustrés. Publication GitHub et export vérifiés ; synchronisation C: en attente d’espace. Aucune nouvelle commande `gar`, image réelle, tag ou publication de version.
 
 ## 0.17.0-alpha.9 — profil stellaire guidé, qualification refusée, 13 décembre 2026
 

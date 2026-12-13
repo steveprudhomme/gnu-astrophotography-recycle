@@ -4,10 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
-## 0.17.0-alpha.10 — wider stellar start, in preparation
+## 0.17.0-alpha.10 — wider start, nominal qualification, 13 December 2026
 
-- Separate 3.5-pixel initial width hypothesis. Earlier profiles and all acceptance criteria preserved.
-- Fresh reserved seed 2026121310 required before real copies. Bilingual documentation and provenance accompany the outcome.
+- Separate frozen-source copies with one initial sigma of 3.5 native pixels. All previous profiles and acceptance criteria retained.
+- Clean reproduction: 402 passes, including 123 new tests; two Windows-link skips. Open exercise admits 40 profiles and seven nonreference registrations.
+- Fresh reserved benchmark passes 120/120 centres, 21/21 registrations and zero/64 witnesses. Maximum admitted nominal error 0.041392 pixel. Predictions sealed before answers; sources/data intact.
+- Stress limits retained: an admitted blend exceeds 0.5 pixel; two admitted profiles fit wrong stars, blocked at registration. No complete physical uncertainty or identity qualified.
+- Real pass deferred before pixels after a separate OpenBLAS allocation failure. Exact receipt and selected guides saved; resources require verification.
+- Illustrated FR/EN guide and tutorial 72. GitHub publication/evidence export verified; C: checkout synchronization awaits space. No new `gar` command, real media, tag or release.
 
 ## 0.17.0-alpha.9 — guided stellar profile, qualification refused, 13 December 2026
 

@@ -36,8 +36,9 @@ The [illustrated guided profile](docs/en/MESURER-PROFIL-GUIDE.md) measures relat
 Its real application still requires stellar correspondences; it establishes no qualified real displacement.
 The [reference diagnostic](docs/en/EXAMINER-REPERES-GUIDES.md) describes edges, saturation and background without measuring a centre.
 The [reference preparation guide](docs/en/PREPARER-REPERES-COMMUNS.md) explains copying a plan while retaining earlier choices.
-The [guided stellar example](docs/en/MESURER-ETOILES-PRF.md) reproduces 40 fitted profiles and seven nonreference registrations using synthetic images.
-Its reserved benchmark recovers 118 of 120 required stellar centres; real measurements remain blocked.
+The [earlier stellar profile](docs/en/MESURER-ETOILES-PRF.md) retains its reserved result of 118 centres out of 120.
+The [wider stellar start](docs/en/ESSAYER-DEPART-STELLAIRE-LARGE.md) passes a fresh synthetic benchmark: 120/120 centres and 21/21 registrations.
+Its real-copy pass awaits stable resources; milestone T1 remains open.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.
