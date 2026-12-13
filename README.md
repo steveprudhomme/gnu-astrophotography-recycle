@@ -17,7 +17,7 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.7](VERSION)**, équivalent Python `0.17.0a7`.
+**Version de développement : [0.17.0-alpha.8](VERSION)**, équivalent Python `0.17.0a8`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
@@ -71,13 +71,13 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 13 décembre 2026 depuis les sources alpha.7 :
+**Extrait de sortie réelle**, commande de version vérifiée le 13 décembre 2026 depuis les sources alpha.8 :
 
 ```text
-0.17.0a7
+0.17.0a8
 ```
 
-Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.7` ; ce n’est pas un résultat scientifique.
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.8` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

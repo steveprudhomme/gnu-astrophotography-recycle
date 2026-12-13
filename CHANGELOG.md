@@ -4,6 +4,11 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.8 — intégration sur le pixel, en préparation
+
+- Adaptateur séparé de la PRF officielle, référence numérique indépendante et cas entièrement fictifs ouverts. Aucun FITS ou ajustement de centre.
+- Les résultats numériques, temps mesurés et limites seront consignés après vérification. FR/EN, tutoriel et statuts seront synchronisés.
+
 ## 0.17.0-alpha.7 — diagnostic descriptif des repères, 13 décembre 2026
 
 Complément S2D-1 : nouveau plan de repères diagnostiqué sans changement de calcul. Guide FR/EN et tutoriel 69 illustré. Exemple fictif PowerShell vérifié dans 7.6.9 et 5.1.22621.6133, avec limite de chargement des modules conservée. Ancien plan préservé et écrasement refusé. Nouveaux rapports réels privés ; aucun centre ou mouvement qualifié. Version applicative inchangée.

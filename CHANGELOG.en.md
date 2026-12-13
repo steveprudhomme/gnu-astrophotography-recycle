@@ -4,6 +4,11 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.8 — pixel integration, in preparation
+
+- Separate official-PRF adapter, independent numerical reference and wholly synthetic open cases. No FITS or centre fitting.
+- Numerical results, measured times and limits will be recorded after checks. FR/EN, tutorial and statuses will be synchronised.
+
 ## 0.17.0-alpha.7 — descriptive reference diagnostic, 13 December 2026
 
 S2D-1 addition: new reference plan diagnosed without calculation changes. FR/EN guide and illustrated tutorial 69. Synthetic PowerShell example checked in 7.6.9 and 5.1.22621.6133, with module-loading limitation retained. Earlier plan preserved and overwrite refused. New real reports private; no qualified centre or motion. Application version unchanged.
