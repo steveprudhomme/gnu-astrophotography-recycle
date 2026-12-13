@@ -32,7 +32,9 @@ Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed 
 
 The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) provides the recipe and its synthetic exercise.
 Scientific criteria have not been met and milestone T1 remains open.
-**To develop or validate.** Guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
+The [illustrated guided profile](docs/en/MESURER-PROFIL-GUIDE.md) measures relative displacement in a synthetic exercise.
+Its real application still requires stellar correspondences; it establishes no qualified real displacement.
+**To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.
 

@@ -4,11 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
-## 0.17.0-alpha.6 — profil guidé, en préparation
+## 0.17.0-alpha.6 — profil guidé expérimental, 13 décembre 2026
 
-- Recettes expérimentales séparées pour préparer huit époques, figer trois repères et deux contrôles, puis estimer un profil non saturé. Les résultats et vérifications seront consignés après exécution.
-- Les sept variantes fixées distinguent fond, rayon et origine des blocs Bayer. Le centre de forme et ses erreurs formelles ne valident ni noyau physique, horloge ou identité.
-- Documentation FR/EN, tutoriel illustré et statut synchronisés dans la livraison ; aucun tag/release automatique.
+- Recettes séparées : préparer huit époques, fixer trois repères et deux contrôles, puis estimer un profil hors pixels saturés.
+- Sept variantes fixées examinent fond, rayon et origine des blocs Bayer. Les moteurs et seuils historiques restent intacts.
+- Reproduction fictive propre : quatre codes 0, huit profils et contrôles admis. Contrôles ciblés : 235 réussites et un saut Windows sur deux lancements, après correction d’un export incomplet.
+- Banc réservé : les trois cas gaussiens requis respectent les tolérances. Bruit photonique, asymétrie et contrôle faux restent des limites ; aucun mobile naturel validé.
+- Le parcours réel reste arrêté au prérequis de correspondances, avant ajustement de profil. T1 reste ouvert ; nouveaux rapports et médias réels privés.
+- Guide FR/EN, figure fictive calculée et tutoriel 67. Version `0.17.0-alpha.6` / `0.17.0a6` cohérente ; aucun tag/release automatique.
 
 ## 0.17.0-alpha.5 — référence guidée et manuel DITA en quatre formats
 

@@ -4,11 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
-## 0.17.0-alpha.6 — guided profile, in preparation
+## 0.17.0-alpha.6 — experimental guided profile, 13 December 2026
 
-- Separate experimental recipes to prepare eight epochs, fix three training references and two controls, then estimate an unsaturated profile. Results and checks will be recorded after execution.
-- Seven fixed variants separate background, radius and Bayer block origin. A shape centre and its formal errors validate no physical nucleus, clock or identity.
-- FR/EN documentation, illustrated tutorial and status synchronised in the delivery; no automatic tag/release.
+- Separate recipes: prepare eight epochs, fix three training references and two controls, then estimate a profile excluding saturated pixels.
+- Seven fixed variants examine background, radius and Bayer block origin. Historical engines and thresholds stay intact.
+- Clean synthetic reproduction: four exit codes 0, eight admitted profiles and stellar checks. Targeted checks: 235 passes and one Windows skip across two runs, after correcting an incomplete export.
+- Reserved benchmark: all three required Gaussian cases meet tolerances. Photon noise, asymmetry and incorrect controls remain limits; no natural mover is validated.
+- The real pathway stops at the correspondence prerequisite, before profile fitting. T1 remains open; new real reports and media stay private.
+- FR/EN guide, calculated synthetic figure and tutorial 67. Consistent `0.17.0-alpha.6` / `0.17.0a6`; no automatic tag/release.
 
 ## 0.17.0-alpha.5 — guided reference and four-format DITA manual
 

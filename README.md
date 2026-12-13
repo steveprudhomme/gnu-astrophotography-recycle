@@ -32,7 +32,9 @@ Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans 
 
 Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) fournit la recette et son exercice fictif.
 Les critères scientifiques ne sont pas franchis et le jalon T1 reste ouvert.
-**À développer ou valider.** La mesure guidée du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
+Le [profil guidé illustré](docs/MESURER-PROFIL-GUIDE.md) mesure un déplacement relatif sur un exercice fictif.
+Son application réelle exige encore les correspondances stellaires ; aucun déplacement réel qualifié n’en découle.
+**À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.
 
