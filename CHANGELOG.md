@@ -4,6 +4,11 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.7 — diagnostic des repères, en préparation
+
+- Nouvelle recette descriptive séparée : vignettes guidées, saturation, fond, parités Bayer et voisinage des catalogues conservés. Aucun centre ajusté, recalage ou déplacement calculé.
+- Résultats et vérifications seront consignés après exécution ; FR/EN, tutoriel et statuts seront synchronisés.
+
 ## 0.17.0-alpha.6 — profil guidé expérimental, 13 décembre 2026
 
 - Recettes séparées : préparer huit époques, fixer trois repères et deux contrôles, puis estimer un profil hors pixels saturés.

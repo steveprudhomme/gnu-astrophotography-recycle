@@ -4,6 +4,11 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.7 — reference-point diagnostic, in preparation
+
+- Separate descriptive recipe: guided cutouts, saturation, background, Bayer parities and neighbourhood in retained catalogues. No fitted centre, registration or displacement calculated.
+- Results and checks will be recorded after execution; FR/EN, tutorial and statuses will be synchronised.
+
 ## 0.17.0-alpha.6 — experimental guided profile, 13 December 2026
 
 - Separate recipes: prepare eight epochs, fix three training references and two controls, then estimate a profile excluding saturated pixels.
