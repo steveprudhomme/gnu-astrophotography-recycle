@@ -4,6 +4,11 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.9 — guided stellar centring, in preparation
+
+- New guided PRF profile with Bayer responses/backgrounds, controls and refusals fixed before trials. Historical functions unchanged.
+- A distinct reserved benchmark is required before eight real copies; results, bilingual documentation and version will be checked together.
+
 ## 0.17.0-alpha.8 — open pixel-integration qualification, 13 December 2026
 
 - Separate `GaussianPRF` 3.1.1 adapter, covariance conversion and bounded-memory independent GL32/64 reference. No FITS or stellar fitting.

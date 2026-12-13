@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**Livraison T1-S2D-3 prévue : `0.17.0-alpha.9`, paquet `0.17.0a9`.** Nouveau profil stellaire guidé, hors API `gar`. Ancienne primitive PRF, moteurs, seuils et résultats conservés. Le banc réservé et les mesures conditionnelles seront consignés après leurs contrôles. Aucun mouvement de comète ou astrométrie absolue validé ; aucun tag/release.
+
 **Livraison T1-S2D-2 : `0.17.0-alpha.8`, paquet `0.17.0a8`.** Nouvelle primitive expérimentale et qualification numérique ouverte, hors API `gar`. Aucun centre stellaire ou mouvement n’est ajusté. Les anciens calculs et schémas restent conservés ; le rapport numérique porte séparément `1.0`. Aucun tag/release automatique.
 
 **Livraison T1-S2C-1 : `0.17.0-alpha.7`, paquet `0.17.0a7`.** Diagnostic descriptif de repères guidés, sans ajustement ni nouvelle détection. Le schéma expérimental porte séparément `1.0`. Les commandes `gar`, anciens moteurs et seuils restent inchangés. Aucun tag/release automatique.
