@@ -3440,3 +3440,89 @@ Les moteurs et seuils historiques restent intacts.
 La forme lumineuse peut changer et les erreurs communes ne sont pas toutes prises en compte.
 Le parcours a été exécuté depuis l’export propre `dc478a0`, avec dépendances préparées réutilisées, le 13 décembre 2026.
 Cela ne constitue ni installation Windows vierge, essai enfant, audit WCAG complet ou contrôle positif naturel validé.
+
+## 68. Décrire un repère sans inventer son centre
+
+**But.** Examiner les nombres autour de positions choisies, même si une position manque ou touche un bord.
+Le [guide des repères](EXAMINER-REPERES-GUIDES.md) explique les termes, supports, effectifs et erreurs.
+Ce chapitre décrit un atelier entièrement fictif, sans observation Seestar ou accès USB.
+Préparer les outils avec le [parcours débutant](DEMARRER-DE-ZERO.md).
+
+Imagine un carré de papier quadrillé qui dépasse une table.
+Les cases hors table ne deviennent pas des cases contenant zéro.
+Le diagnostic garde les cases attendues, les cases présentes et les raisons d’absence séparées.
+Il ne recherche pas de nouvelle étoile, ne mesure aucun centre et ne calcule aucun déplacement.
+
+### Construire l’atelier et décrire ses choix
+
+Ouvrir PowerShell dans le dossier du projet.
+Si les dossiers de sortie existent, conserver cet essai et choisir des noms neufs dans les commandes.
+
+1. Créer les huit poses fictives et leur plan.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --make-demo local/reperes-guides-demo
+$LASTEXITCODE
+```
+
+**À vérifier.** Le dossier contient `inputs/`, `preparation/` et `plan.json`.
+La préparation fictive utilise le détecteur historique ; le diagnostic suivant réutilise seulement son catalogue.
+`inputs/truth.json` contient des réponses de mouvement ; le diagnostic ne les lit pas.
+
+2. Décrire les positions fournies sans les modifier.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --plan local/reperes-guides-demo/plan.json --output local/reperes-guides-diagnostic
+$LASTEXITCODE
+```
+
+**À vérifier.** La sortie contient `diagnostic.json`, `spots.csv`, huit vues et une planche d’ensemble.
+Chaque pose garde sept libellés : `F1`, `F2`, `F3`, `C1`, `C2`, `R1` et `R2`.
+À l’époque `3`, `C1` est volontairement non fourni ; le programme n’a pas mesuré une absence d’étoile.
+`R1` décrit un bord ; `R2` décrit une condensation saturée fictive, sans identité stellaire.
+
+3. Afficher les états avant de regarder les images.
+
+```powershell
+$bilan = Get-Content .\local\reperes-guides-diagnostic\diagnostic.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, diagnostic_complete, spot_count, described_spot_count, absent_spot_count, unavailable_spot_count, data_inputs_unchanged, all_sources_unchanged, all_inputs_unchanged, all_generated_products_invalidated, measured_centroid_available, profile_fit_run, stellar_registration_run, motion_validated
+```
+
+### Comprendre ce que les nombres autorisent
+
+**Bilan réellement obtenu.** Les deux commandes terminent avec le code `0` ; `status` vaut `complete` et `diagnostic_complete` vaut `true`.
+Sur 56 emplacements, 55 positions sont décrites, 1 choix n’est pas fourni et 0 choix restent indisponibles.
+Les données et sources contrôlées restent inchangées ; `all_generated_products_invalidated` vaut `false`.
+Les indicateurs de centre, ajustement, recalage et mouvement restent `false`.
+
+![Rendu de la quatrième pose fictive : C1 non fourni, R1 au bord avec cases hors image, R2 saturé ; aucun ajustement](images/reperes-guides-exemple-epoque-3.png)
+
+**Lire sans image.** `C1` garde une place explicative, sans nouvelle coordonnée inventée.
+Pour `R1`, 930 cases sont présentes et 1471 sont hors image, sur 2401 cases attendues.
+Dans le disque central de `R2`, 123 pixels atteignent au moins 65000 ADU.
+Le rendu agrandit les pixels ; le magenta indique les cases hors image.
+Chaque vignette règle son contraste séparément : le blanc ne signifie pas automatiquement saturation.
+Cette figure provient du parcours fictif réellement exécuté ; ce n’est pas une capture d’écran.
+
+Une vignette couvre 49×49 pixels natifs autour de l’entier le plus proche du choix fourni.
+Le disque central possède un rayon de 8 pixels ; l’anneau du fond va de 16 à 24 pixels inclus.
+Le seuil de saturation reste 65000 ADU, sans suppression de ces valeurs dans les statistiques centrales finies.
+Le fond utilise les valeurs finies non saturées ; sa MAD reste brute, sans facteur `1.4826`.
+La MAD est la médiane des distances absolues des valeurs à leur médiane.
+Le contraste central moins fond n’est ni flux calibré ni rapport signal sur bruit.
+Les quatre parités natives du motif Bayer restent séparées, sans fabrication d’une image en couleurs.
+
+Une valeur `null` reste indisponible ; lire les effectifs et la raison, sans la remplacer par zéro.
+Une petite distance au catalogue conservé ne prouve ni identité ni correspondance entre deux poses.
+Le code `0` signifie un diagnostic descriptif achevé, même avec une position non fournie.
+Un code `2` accompagné d’un rapport partiel peut signaler une erreur de lecture, ressource, écriture ou intégrité.
+Sans nouveau rapport, il peut aussi signaler une erreur de syntaxe ; lire `usage:`.
+Si `all_generated_products_invalidated` vaut `true`, conserver tous les CSV et médias comme preuves invalidées.
+Même avec `false`, aucun centre, recalage ou mouvement n’est validé.
+
+**Petite vérification.** Un choix non fourni empêche-t-il toujours de terminer ce diagnostic ? Réponse : non.
+Le programme peut décrire cette absence de choix sans prétendre retrouver une étoile.
+Cela ne franchit pas la porte S2B, qui exige les cinq mêmes correspondances stellaires avant tout ajustement.
+Un nouvel estimateur demande un prochain plan ; moteurs et seuils historiques restent intacts.
+Le parcours vient d’un export propre `32a3edf`, avec dépendances préparées réutilisées, le 13 décembre 2026.
+Aucune installation Windows vierge, qualification scientifique, expérience enfant ou conformité WCAG globale n’est établie par cet exercice.

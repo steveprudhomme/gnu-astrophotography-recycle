@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.7 — descriptive reference diagnostic, 13 December 2026
+
+- Separate recipe: guided cutouts, saturation, background, Bayer parities and neighbourhood in retained catalogues. No fitted centre, registration or displacement.
+- Clean synthetic reproduction: two exit codes 0, 55 descriptions and one unprovided choice out of 56. Data and sources rechecked after media/CSV.
+- S2C verification: 46 passes and one Windows-link skip. Clean integrated S2B/S2C check: 152 passes and two link skips, without failure. Read, media or integrity errors remain partial.
+- Guarded descriptive real trial, with new reports and media private. This diagnostic validates no natural mover or identity.
+- FR/EN guide, calculated synthetic figure and tutorial 68. Consistent `0.17.0-alpha.7` / `0.17.0a7`; historical engines and thresholds intact.
+
 ## 0.17.0-alpha.6 — experimental guided profile, 13 December 2026
 
 - Separate recipes: prepare eight epochs, fix three training references and two controls, then estimate a profile excluding saturated pixels.

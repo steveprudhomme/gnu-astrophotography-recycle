@@ -3444,3 +3444,89 @@ Historical engines and thresholds remain intact.
 The light distribution can change and not all shared errors are included.
 This pathway was run from clean export `dc478a0`, reusing prepared dependencies, on 13 December 2026.
 It establishes neither a fresh Windows installation, child trial, complete WCAG audit nor validated natural positive control.
+
+## 68. Describe a reference without inventing its centre
+
+**Goal.** Examine numbers around chosen positions, even if a position is absent or touches an edge.
+The [reference guide](EXAMINER-REPERES-GUIDES.md) explains terms, supports, counts and errors.
+This chapter describes an entirely synthetic workshop, without Seestar observations or USB access.
+Prepare tools with the [beginner pathway](DEMARRER-DE-ZERO.md).
+
+Imagine a square of graph paper that extends beyond a table.
+Squares outside the table do not become squares containing zero.
+The diagnostic keeps expected squares, present squares and reasons for absence separate.
+It searches for no new star, measures no centre and calculates no displacement.
+
+### Build the workshop and describe its choices
+
+Open PowerShell in the project folder.
+If output folders exist, retain that trial and choose new names in the commands.
+
+1. Create the eight synthetic frames and their plan.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --make-demo local/reperes-guides-demo
+$LASTEXITCODE
+```
+
+**Check.** The folder contains `inputs/`, `preparation/` and `plan.json`.
+Synthetic preparation uses the historical detector; the following diagnostic only reuses its catalogue.
+`inputs/truth.json` contains movement answers; the diagnostic does not read them.
+
+2. Describe supplied positions without changing them.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_guided_stars.py --plan local/reperes-guides-demo/plan.json --output local/reperes-guides-diagnostic
+$LASTEXITCODE
+```
+
+**Check.** Output contains `diagnostic.json`, `spots.csv`, eight views and a contact sheet.
+Each frame retains seven labels: `F1`, `F2`, `F3`, `C1`, `C2`, `R1` and `R2`.
+At epoch `3`, `C1` is deliberately unprovided; the program did not measure a star’s absence.
+`R1` describes an edge; `R2` describes an invented saturated condensation, without a stellar identity.
+
+3. Display states before looking at images.
+
+```powershell
+$bilan = Get-Content .\local\reperes-guides-diagnostic\diagnostic.json -Raw | ConvertFrom-Json
+$bilan | Select-Object status, diagnostic_complete, spot_count, described_spot_count, absent_spot_count, unavailable_spot_count, data_inputs_unchanged, all_sources_unchanged, all_inputs_unchanged, all_generated_products_invalidated, measured_centroid_available, profile_fit_run, stellar_registration_run, motion_validated
+```
+
+### Understand what the numbers allow
+
+**Actual report.** Both commands finish with code `0`; `status` is `complete` and `diagnostic_complete` is `true`.
+Of 56 slots, 55 positions are described, 1 choice is unprovided and 0 choices remain unavailable.
+Checked data and sources remain unchanged; `all_generated_products_invalidated` is `false`.
+Centre, fitting, registration and motion flags remain `false`.
+
+![Rendering of the fourth synthetic frame: C1 unprovided, R1 at an edge with outside-image squares, R2 saturated; no fitting](../images/reperes-guides-exemple-epoque-3.png)
+
+**Read without the image.** `C1` retains an explanatory slot without an invented new coordinate.
+For `R1`, 930 squares are present and 1471 are outside the image, out of 2401 expected squares.
+In the central disc of `R2`, 123 pixels reach at least 65000 ADU.
+The rendering enlarges pixels; magenta indicates outside-image squares.
+Each stamp sets contrast separately: white does not automatically mean saturation.
+This figure comes from the actual executed synthetic pathway; it is not a screenshot.
+
+A stamp covers 49×49 native pixels around the nearest integer to the supplied choice.
+The central disc has radius 8 pixels; the background annulus extends from 16 through 24 pixels inclusive.
+The saturation threshold remains 65000 ADU, without excluding these values from finite central statistics.
+Background uses finite unsaturated values; its MAD remains raw, without factor `1.4826`.
+MAD is the median of absolute distances of values from their median.
+Central-minus-background contrast is neither calibrated flux nor signal-to-noise ratio.
+The four native Bayer-pattern parities remain separate, without making a colour image.
+
+A `null` value remains unavailable; read counts and reason without replacing it with zero.
+A small retained-catalogue distance proves neither identity nor correspondence between two frames.
+Code `0` means a completed descriptive diagnostic, even with an unprovided position.
+Code `2` with a partial report can mean a reading, resource, writing or integrity error.
+Without a new report, it can also mean a syntax error; read `usage:`.
+If `all_generated_products_invalidated` is `true`, retain all CSV and media as invalidated evidence.
+Even with `false`, no centre, registration or motion is validated.
+
+**Short check.** Does an unprovided choice always prevent this diagnostic from completing? Answer: no.
+The program can describe that absence of a choice without claiming to find a star.
+This does not pass the S2B gate, which requires the same five stellar correspondences before any fit.
+A new estimator requires a next plan; historical engines and thresholds remain intact.
+This pathway comes from clean export `32a3edf`, reusing prepared dependencies, on 13 December 2026.
+This exercise establishes no fresh Windows installation, scientific qualification, child trial or global WCAG conformance.

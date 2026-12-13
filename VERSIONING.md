@@ -1,6 +1,8 @@
 # Versionnage du projet
 
-**Livraison T1-S2B prévue : `0.17.0-alpha.6`, paquet `0.17.0a6`.** Nouveau profil guidé expérimental et recettes séparées. Les commandes `gar`, les moteurs et les seuils historiques restent intacts. Les schémas de préparation et mesure portent séparément `1.0`. Le centre du profil ne valide pas un noyau physique. Aucun tag ou release automatique.
+**Livraison T1-S2C-1 : `0.17.0-alpha.7`, paquet `0.17.0a7`.** Diagnostic descriptif de repères guidés, sans ajustement ni nouvelle détection. Le schéma expérimental porte séparément `1.0`. Les commandes `gar`, anciens moteurs et seuils restent inchangés. Aucun tag/release automatique.
+
+**Livraison T1-S2B : `0.17.0-alpha.6`, paquet `0.17.0a6`.** Nouveau profil guidé expérimental et recettes séparées. Les commandes `gar`, les moteurs et les seuils historiques restent intacts. Les schémas de préparation et mesure portent séparément `1.0`. Le centre du profil ne valide pas un noyau physique. Aucun tag ou release automatique.
 
 **Livraison T1-S2A : `0.17.0-alpha.5`, paquet `0.17.0a5`.** Diagnostic expérimental et manuel structuré, sans modification des anciens calculs.
 Les entrées précédentes décrivent leur livraison conservée ; aucun tag/release automatique.
