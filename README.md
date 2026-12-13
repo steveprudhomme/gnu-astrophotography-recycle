@@ -36,6 +36,8 @@ Le [profil guidé illustré](docs/MESURER-PROFIL-GUIDE.md) mesure un déplacemen
 Son application réelle exige encore les correspondances stellaires ; aucun déplacement réel qualifié n’en découle.
 Le [diagnostic des repères](docs/EXAMINER-REPERES-GUIDES.md) décrit bords, saturation et fond, sans mesurer un centre.
 Le [guide de préparation des repères](docs/PREPARER-REPERES-COMMUNS.md) explique comment copier un plan sans perdre les choix précédents.
+Le [centrage stellaire guidé](docs/MESURER-ETOILES-PRF.md) reproduit 40 profils et sept recalages hors référence sur des images fictives.
+Son banc réservé récupère 118 centres stellaires sur 120 exigés ; les mesures réelles restent bloquées.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.

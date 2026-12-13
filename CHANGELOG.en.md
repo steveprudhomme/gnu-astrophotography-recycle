@@ -4,10 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
-## 0.17.0-alpha.9 — guided stellar centring, in preparation
+## 0.17.0-alpha.9 — guided stellar profile, qualification refused, 13 December 2026
 
-- New guided PRF profile with Bayer responses/backgrounds, controls and refusals fixed before trials. Historical functions unchanged.
-- A distinct reserved benchmark is required before eight real copies; results, bilingual documentation and version will be checked together.
+- Separate native-pixel PRF fits, four Bayer responses/backgrounds, full conditional covariance and nine required variants. Historical engines/thresholds unchanged.
+- Clean checks: 279 passes, two Windows-link skips, including all 55 new tests. Open demonstration: 40 profiles and seven registrations admitted.
+- Distinct reserved benchmark: 118/120 required recoveries, 14/21 registrations, zero/64 star-free witnesses accepted. Qualification fails; no real measurement follows.
+- Two radius 10 fits stop at zero response; refused reference blocks seven comparisons. Wrong-star profiles in S5 preserve the identity limitation.
+- First rendering MemoryError retained; same protocol completes on a separate sequential attempt. Sources/data remain intact and all predictions are sealed before answers.
+- Illustrated FR/EN guide and tutorial 71 include reproduction, states, limits and failed gates. No new `gar` command, public real data, tag or release.
 
 ## 0.17.0-alpha.8 — open pixel-integration qualification, 13 December 2026
 

@@ -4,10 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
-## 0.17.0-alpha.9 — centrage stellaire guidé, en préparation
+## 0.17.0-alpha.9 — profil stellaire guidé, qualification refusée, 13 décembre 2026
 
-- Nouveau profil PRF guidé avec réponses/fonds Bayer, contrôles et refus fixés avant les essais. Anciennes fonctions inchangées.
-- Banc réservé distinct requis avant les huit copies réelles ; résultats, documentation bilingue et version seront vérifiés ensemble.
+- Ajustements PRF séparés sur pixels natifs, quatre réponses/fonds Bayer, covariance conditionnelle complète et neuf variantes obligatoires. Moteurs/seuils historiques intacts.
+- Contrôles propres : 279 réussites, deux sauts de liens Windows, incluant les 55 nouveaux tests. Démonstration ouverte : 40 profils et sept recalages admis.
+- Banc réservé distinct : 118 récupérations sur 120 exigées, 14 recalages sur 21 et zéro centre admis sur 64 témoins. Qualification refusée ; aucune mesure réelle ensuite.
+- Deux ajustements de rayon 10 restent à réponse nulle ; la référence refusée bloque sept comparaisons. Les profils S5 visant une autre étoile conservent la limite d’identité.
+- Première interruption MemoryError conservée ; même protocole terminé dans un autre essai séquentiel. Sources/données intactes, prédictions scellées avant réponses.
+- Guide FR/EN et tutoriel 71 illustrés : reproduction, états, limites et critères échoués. Aucune nouvelle commande `gar`, donnée réelle publique, `tag` ou publication de version.
 
 ## 0.17.0-alpha.8 — qualification ouverte de l’intégration sur le pixel, 13 décembre 2026
 
