@@ -34,6 +34,7 @@ Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) fournit la rec
 Les critères scientifiques ne sont pas franchis et le jalon T1 reste ouvert.
 Le [profil guidé illustré](docs/MESURER-PROFIL-GUIDE.md) mesure un déplacement relatif sur un exercice fictif.
 Son application réelle exige encore les correspondances stellaires ; aucun déplacement réel qualifié n’en découle.
+Le [diagnostic des repères](docs/EXAMINER-REPERES-GUIDES.md) décrit bords, saturation et fond, sans mesurer un centre.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.

@@ -4,10 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
-## 0.17.0-alpha.7 — diagnostic des repères, en préparation
+## 0.17.0-alpha.7 — diagnostic descriptif des repères, 13 décembre 2026
 
-- Nouvelle recette descriptive séparée : vignettes guidées, saturation, fond, parités Bayer et voisinage des catalogues conservés. Aucun centre ajusté, recalage ou déplacement calculé.
-- Résultats et vérifications seront consignés après exécution ; FR/EN, tutoriel et statuts seront synchronisés.
+- Nouvelle recette séparée : vignettes guidées, saturation, fond, parités Bayer et voisinage des catalogues conservés. Aucun centre ajusté, recalage ou déplacement.
+- Reproduction fictive propre : deux codes 0, 55 descriptions et un choix non fourni sur 56. Données et sources revérifiées après médias/CSV.
+- Vérification S2C : 46 réussites et un lien Windows ignoré. Contrôle intégré S2B/S2C propre : 152 réussites et deux liens ignorés, sans échec. Une erreur de lecture, média ou intégrité reste partielle.
+- Essai réel descriptif sous garde, nouveaux rapports et médias privés. Ce diagnostic ne valide aucun mobile naturel ou identité.
+- Guide FR/EN, figure fictive calculée et tutoriel 68. Versions `0.17.0-alpha.7` / `0.17.0a7` cohérentes ; moteurs et seuils historiques intacts.
 
 ## 0.17.0-alpha.6 — profil guidé expérimental, 13 décembre 2026
 
