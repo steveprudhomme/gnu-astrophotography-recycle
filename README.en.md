@@ -38,7 +38,7 @@ The [reference diagnostic](docs/en/EXAMINER-REPERES-GUIDES.md) describes edges, 
 The [reference preparation guide](docs/en/PREPARER-REPERES-COMMUNS.md) explains copying a plan while retaining earlier choices.
 The [earlier stellar profile](docs/en/MESURER-ETOILES-PRF.md) retains its reserved result of 118 centres out of 120.
 The [wider stellar start](docs/en/ESSAYER-DEPART-STELLAIRE-LARGE.md) passes a fresh synthetic benchmark: 120/120 centres and 21/21 registrations.
-Its real-copy pass awaits stable resources; milestone T1 remains open.
+The planned local pass is complete, but stellar acceptance criteria are not met; milestone T1 remains open.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.

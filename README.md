@@ -38,7 +38,7 @@ Le [diagnostic des repères](docs/EXAMINER-REPERES-GUIDES.md) décrit bords, sat
 Le [guide de préparation des repères](docs/PREPARER-REPERES-COMMUNS.md) explique comment copier un plan sans perdre les choix précédents.
 Le [premier profil stellaire](docs/MESURER-ETOILES-PRF.md) conserve son résultat réservé de 118 centres sur 120.
 Le [départ stellaire plus large](docs/ESSAYER-DEPART-STELLAIRE-LARGE.md) passe un nouveau banc fictif : 120/120 centres et 21/21 recalages.
-Son essai sur copies réelles attend des ressources stables ; T1 reste ouvert.
+La passe locale prévue est complète, mais les critères stellaires ne sont pas satisfaits ; T1 reste ouvert.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.

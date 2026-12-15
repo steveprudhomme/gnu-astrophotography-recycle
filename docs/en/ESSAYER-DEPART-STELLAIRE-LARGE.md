@@ -21,7 +21,9 @@ Integrated checks total 402 passes, including 123 new tests, with two Windows-li
 They run without warnings in the prepared environment.
 **New reserved benchmark: required criteria satisfied.** The receipt admits `120/120` nominal centres, `21/21` nonreference registrations and zero centres among 64 starless controls.
 This internal qualification concerns the declared protocol; it validates neither a physical model nor stellar identity.
-**Real pass deferred.** A numerical import fails in OpenBLAS before any real FITS; machine capacity remains a separate gate.
+**14 December 2026 resume.** The local pass completes with code `0` and verified final integrity.
+Stellar criteria are not satisfied; dependent comparisons remain unavailable and `T1` remains open.
+Detailed real measurements stay private.
 
 ## 1. Understand the change
 
@@ -29,6 +31,9 @@ This internal qualification concerns the declared protocol; it validates neither
 |---|---|
 | Guide | Approximate position fixed before calculation |
 | Initialisation | Values supplied to the model before its first fit |
+| Optimiser | Calculation that searches for model parameters |
+| Convergence | Numerical stopping condition reached; other profile criteria still apply |
+| Residual | Difference between a data value and its model value |
 | Sigma | Gaussian-shape spread parameter, expressed here in native pixels |
 | `rho` | Dimensionless parameter describing the link between the shape’s x and y directions |
 | Native pixel | Original image square before display enlargement |
@@ -222,6 +227,8 @@ No later tuning can qualify that same reserved set after its answers are read.
 | Existing destination | Retain the trial; choose a new name |
 | Zero response or refused variant | Read its cause; add no start or changed limit |
 | Refused control or reference | Retain unavailable or refused comparisons |
+| Convergence reported but profile refused | Read parity consistency and residual criteria; do not change their limits |
+| Comparison unavailable | Retain the unavailable state; do not invent a registration residual |
 | Refused memory allocation | Retain the trial; examine resources without assigning an unproved cause |
 | Admitted centre on wrong star | Retain the identity limitation; profile alone confirms no correspondence |
 
@@ -262,11 +269,12 @@ These results qualify no additional stress domain and confirm no identity.
 The new reserved success does not rewrite the earlier S2D-3 failure.
 Different data prevent attributing the change from `118/120` to `120/120` to initialisation alone.
 A real pass requires the reviewed current receipt pinned to its plan, with identical sources, parameters and libraries.
-The real report remains separate; no real FITS has been read or measured in this step.
+At the 13 December checkpoint, the real pass remained deferred before pixel decoding.
+Its report remains separate from the synthetic benchmark.
 
-### Separate a valid receipt from machine capacity
+### Retain the 13 December resource incident
 
-| Gate | Current state | Finding |
+| Gate | State on 13 December | Finding |
 |---|---|---|
 | Reserved numerical qualification | Admitted | Required criteria, predictions and hashes satisfied |
 | Numerical import and stable resources | Blocked | OpenBLAS failure during an import check |
@@ -288,7 +296,46 @@ This incident does not change the receipt’s mathematical verdict or create any
 
 **Check.** Controls remain admitted before any decoding; each frame then retains state and final integrity.
 Already sealed predictions and answers are not rerun; no threshold or source changes.
-Until recovery, retain deferred real status and all incident evidence.
+This table preserves the incident state on 13 December.
+Its allocation cause remains unproved, even when a later import works.
+
+### Resume on 14 December without changing the model
+
+The [published resume plan](../../ROADMAP.en.md#14-december-resume--complete-ts2d4-08-on-eight-local-copies) fixes the same eight copies and 40 guides.
+The active checkouts now match the published version; package and module report `0.17.0a10`.
+An image-free check imports the numerical libraries and admits the exact receipt.
+The check decodes no pixel and changes no parameter.
+
+Think of two checks before a trip: the route is prepared, and the vehicle must also be ready.
+Here, the receipt checks the declared synthetic protocol; resources allow the computer to run it.
+A working import alone establishes no real stellar centre.
+
+1. If resources are sufficient, verify frozen sources and receipt hashes.
+2. If every proof matches, admit the pinned plan before pixels.
+3. Run only the authorised eight-copy pass under the existing guards.
+4. Read final integrity and profile states before using a centre.
+
+**Check.** Each frame must retain five profile states or an explicit processing reason.
+Completion, admission and identity remain different findings.
+The bounded local pass completes with code `0` and verified final integrity.
+Stellar profiles do not satisfy their required criteria; dependent comparisons remain unavailable.
+Detailed counts, positions and real views remain private; milestone `T1` stays open.
+
+| Gate on 14 December | Finding |
+|---|---|
+| Resources and image-free imports | Checks admitted before pixels |
+| Exact reserved receipt | Admitted, with the same sources, parameters and libraries |
+| Local-pass execution | Complete, final integrity verified |
+| Stellar admission criteria | Not satisfied; dependent comparisons unavailable |
+| Comet, motion, identity, UTC and absolute astrometry | Not qualified |
+
+The [resume tutorial](TUTORIEL.md#73-resume-stellar-measurement-without-changing-the-rules) explains how to read those states.
+An optimiser can report convergence while the profile fails parity consistency or a residual criterion.
+This is a general distinction between a numerical stop and profile admission.
+A refused reference profile makes dependent comparisons unavailable.
+No registration residual is measured for an unavailable comparison.
+A separate diagnostic is needed before another experiment; the existing criteria remain fixed.
+No threshold, reference or guide is changed; the known reserved benchmark is not replayed.
 
 ### Find the generic procedure
 

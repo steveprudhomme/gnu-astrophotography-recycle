@@ -4184,3 +4184,114 @@ A reused prepared environment is not a fresh Windows installation.
 **Short check.** Does the new start already prove improvement and correct earlier failure? Answer: no.
 The hypothesis must be evaluated on its new data while retaining the earlier failure intact.
 A conditional centre confirms neither identity, UTC clock, absolute astrometry nor comet motion.
+
+
+## 73. Resume stellar measurement without changing the rules
+
+**Goal.** Understand the 14 December 2026 resume and distinguish completed execution from an admitted profile.
+An admitted profile passes every required check.
+A complete report can still retain refusals.
+Chapter 72 preserves its 13 December state; this chapter describes what follows.
+The [wider-start guide](ESSAYER-DEPART-STELLAIRE-LARGE.md) explains the model and its limits.
+
+Imagine an activity with two checks: the rules are prepared, then the equipment must work.
+The receipt checks the synthetic protocol criteria; resources let the program run it.
+A successful import loads calculation libraries; it measures no star yet.
+A library is a collection of functions used by the program.
+
+The published plan retains eight local copies and 40 guides chosen before calculation.
+A guide is an approximate position; a hash is a code used to compare file bytes.
+Resumption retains the qualified profile’s sources, masks, nine variants and criteria.
+The version remains `0.17.0-alpha.10`, written `0.17.0a10` for Python.
+New commits identify documentation steps; no earlier result is replaced.
+No USB, catalogue or new tuning is used in this resume.
+
+### Prepare an entirely synthetic reading exercise
+
+This exercise uses the report created in [chapter 72](#72-try-a-larger-starting-width).
+If that report is missing, first follow its open exercise in a new output folder.
+The following commands read files; they run no new fit.
+Open PowerShell at the project root.
+
+1. Read the public version from its file.
+
+```powershell
+Get-Content .\VERSION
+```
+
+**Check.** The file reports `0.17.0-alpha.10` for this resume.
+The coordinator also checks module version and installed-package metadata.
+Metadata is information that describes the package or an image.
+
+2. Display available space on the two drives.
+
+```powershell
+Get-PSDrive C,D | Select-Object Name,@{Name='Free_GiB';Expression={[math]::Round($_.Free/1GB,2)}}
+```
+
+**Check.** Column `Free_GiB` gives free space in GiB, rounded to two decimal places.
+In this PowerShell expression, `1GB` represents `1` GiB.
+Disk space stores files; available memory supports calculations in progress.
+A free-disk value alone does not verify memory allocation.
+
+3. Read synthetic-report states before its images.
+
+```powershell
+$bilan = Get-Content .\local\etoiles-prf-large-mesures\measurement.json -Raw | ConvertFrom-Json
+$bilan | Select-Object execution_complete, accepted_star_count, accepted_nonreference_registration_count, reference_identity_accepted, all_inputs_unchanged, qualification_admitted, comet_fit_run, motion_validated
+```
+
+Registration aligns stellar positions in two images with a shift and rotation, without resizing.
+An integrity check compares hashes before and after processing.
+
+| Field | Value in the retained synthetic exercise | Meaning |
+|---|---|---|
+| `execution_complete` | `true` | Required processing and checks completed |
+| `accepted_star_count` | `40` | Admitted profiles in this open exercise |
+| `accepted_nonreference_registration_count` | `7` | Admitted nonreference registrations |
+| `reference_identity_accepted` | `true` | Reference compared with itself, without an independent check |
+| `all_inputs_unchanged` | `true` | Checked inputs and sources intact |
+| `qualification_admitted` | `false` | This open exercise provides no reserved receipt |
+| `comet_fit_run`, `motion_validated` | `false` | Neither comet fitting nor validated motion |
+
+These values belong to chapter 72’s invented images.
+They are not the counts from the 14 December Seestar pass.
+Code `0` describes complete execution; admission states must still be read separately.
+A refused profile retains its cause; the program does not replace it with a favourable variant.
+
+![Retained entirely synthetic example: E0 identity squares and circles for the two controls at other epochs](../images/etoiles-prf-large-exemple-controles.png)
+
+**Read without the image.** Two controls are shown for each synthetic epoch.
+`E0` uses squares: this reference is compared with itself.
+Circles at other epochs identify admitted controls in this example.
+The line marks the `1.5`-pixel limit; text and shapes supplement colour.
+This previously checked figure illustrates the open exercise; the real report remains separate and private.
+
+### Read the public resume finding
+
+Disk resources are restored and five active repository checkouts are synchronized.
+The image-free check imports libraries and admits the exact receipt before pixels.
+The 13 December OpenBLAS incident remains preserved; its exact cause is not established.
+
+The local eight-copy pass completes with code `0` and verified final integrity.
+Its stellar criteria are not satisfied; dependent comparisons remain unavailable.
+A refusal describes model criteria; it does not establish that a star is absent.
+An optimiser searches for parameters that describe pixels.
+It can report convergence and still fail the profile’s required checks.
+Parity groups pixels by odd or even row and column indices.
+A residual is the difference between data and model values.
+Parity consistency and residual criteria remain required after numerical convergence.
+A refused reference profile makes dependent comparisons unavailable.
+An unavailable comparison has no measured registration residual.
+A separate diagnostic must explain refusals before another experiment, with criteria kept fixed.
+Detailed counts, positions, measurements and new real views remain in private reports.
+
+Milestone `T1` remains open.
+This resume qualifies neither a comet, motion, identity, UTC clock nor absolute astrometry.
+UTC is a time reference; astrometry relates image positions to sky positions.
+Sources and thresholds stay unchanged; the known reserved benchmark is not replayed.
+An interrupted attempt remains preserved before resumption in a new output folder.
+
+**Short check.** Does code `0` establish that all profiles are admitted? Answer: no.
+Read integrity, each state and its causes before interpreting a result.
+The accompanied age-10 goal is not a child trial, accessibility audit or scientific certification.

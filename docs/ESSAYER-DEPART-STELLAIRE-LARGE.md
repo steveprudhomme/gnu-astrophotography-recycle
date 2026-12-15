@@ -21,7 +21,9 @@ Les contrôles intégrés comptent 402 réussites, dont 123 nouveaux tests, avec
 Ils sont exécutés sans avertissement dans l’environnement préparé.
 **Nouveau réservé : critères requis satisfaits.** Le reçu admet `120/120` centres nominaux, `21/21` recalages hors référence et zéro centre sur 64 témoins.
 Cette qualification interne porte sur le protocole déclaré ; elle ne valide pas un modèle physique ou une identité stellaire.
-**Passe réelle différée.** Un import numérique échoue dans OpenBLAS avant tout FITS réel ; la capacité machine reste une porte séparée.
+**Reprise du 14 décembre 2026.** La passe locale s’achève avec le code `0` et une intégrité finale vérifiée.
+Les critères stellaires ne sont pas satisfaits ; les comparaisons dépendantes restent indisponibles et `T1` reste ouvert.
+Les mesures réelles détaillées restent privées.
 
 ## 1. Comprendre le changement
 
@@ -29,6 +31,9 @@ Cette qualification interne porte sur le protocole déclaré ; elle ne valide pa
 |---|---|
 | Guide | Position approximative fixée avant le calcul |
 | Initialisation | Valeurs données au modèle avant son premier ajustement |
+| Optimiseur | Calcul qui cherche les paramètres du modèle |
+| Convergence | Condition d’arrêt numérique atteinte ; les autres critères du profil restent requis |
+| Résidu | Différence entre une valeur des données et celle du modèle |
 | Sigma | Paramètre d’étalement de la forme gaussienne, exprimé ici en pixels natifs |
 | `rho` | Paramètre sans unité décrivant le lien entre les directions x et y de la forme |
 | Pixel natif | Case de l’image d’origine, avant agrandissement d’affichage |
@@ -222,6 +227,8 @@ Aucun réglage ultérieur ne peut qualifier ce même réservé après lecture de
 | Destination existante | Conserver l’essai ; choisir un nouveau nom |
 | Réponse nulle ou variante refusée | Lire sa cause ; ne pas ajouter un départ ou changer une limite |
 | Contrôle ou référence refusés | Conserver les comparaisons indisponibles ou refusées |
+| Convergence annoncée mais profil refusé | Lire cohérence entre parités et critère de résidu, sans changer leurs limites |
+| Comparaison indisponible | Garder cet état ; ne pas inventer de résidu de recalage |
 | Allocation mémoire refusée | Garder l’essai ; examiner les ressources sans attribuer une cause non prouvée |
 | Centre admis sur une mauvaise étoile | Garder la limite d’identité ; le profil seul ne confirme pas une correspondance |
 
@@ -262,11 +269,12 @@ Ces résultats ne qualifient aucun domaine de stress supplémentaire et ne confi
 Le succès du nouveau réservé ne réécrit pas l’ancien échec S2D-3.
 Les données différentes empêchent d’attribuer le passage de `118/120` à `120/120` à la seule initialisation.
 Une passe réelle exige le reçu courant revu et épinglé à son plan, avec sources, paramètres et bibliothèques identiques.
-Le bilan réel reste distinct ; aucun FITS réel n’a été lu ou mesuré dans cette étape.
+Au point de contrôle du 13 décembre, la passe réelle restait différée avant décodage des pixels.
+Son bilan reste distinct du banc fictif.
 
-### Distinguer le reçu valide de la capacité machine
+### Conserver l’incident de ressources du 13 décembre
 
-| Porte | État actuel | Constat |
+| Porte | État du 13 décembre | Constat |
 |---|---|---|
 | Qualification numérique réservée | Admise | Critères, prédictions et empreintes requis satisfaits |
 | Import numérique et ressources stables | Bloquée | Échec OpenBLAS lors d’un contrôle d’import |
@@ -288,7 +296,46 @@ Cet incident ne change pas le verdict mathématique du reçu et ne crée aucun r
 
 **À vérifier.** Les contrôles restent admis avant tout décodage ; chaque pose conserve ensuite état et intégrité finale.
 Les prédictions et réponses déjà scellées ne sont pas rejouées ; aucun seuil ou source n’est modifié.
-Jusqu’à cette reprise, conserver le statut réel différé et toutes les preuves de l’incident.
+Ce tableau conserve l’état de l’incident au 13 décembre.
+Sa cause d’allocation reste non démontrée, même lorsqu’un import ultérieur fonctionne.
+
+### Reprendre le 14 décembre sans changer le modèle
+
+Le [plan de reprise publié](../ROADMAP.md#reprise-du-14-décembre--terminer-ts2d4-08-sur-huit-copies-locales) fixe les mêmes huit copies et 40 guides.
+Les copies actives correspondent maintenant à la version publiée ; le paquet et le module affichent `0.17.0a10`.
+Un contrôle sans image importe les bibliothèques de calcul et admet le reçu exact.
+Ce contrôle ne décode aucun pixel et ne change aucun paramètre.
+
+Imagine deux vérifications avant un voyage : le trajet est préparé, et le véhicule doit aussi être prêt.
+Ici, le reçu vérifie le protocole fictif déclaré ; les ressources permettent au programme de fonctionner.
+Un import réussi ne mesure pas encore un centre stellaire réel.
+
+1. Si les ressources suffisent, vérifier les sources gelées et les empreintes du reçu.
+2. Si toutes les preuves concordent, admettre le plan épinglé avant pixels.
+3. Lancer seulement la passe autorisée sur huit copies sous les gardes existantes.
+4. Lire l’intégrité finale et les états des profils avant d’utiliser un centre.
+
+**À vérifier.** Chaque pose doit conserver cinq états de profil ou une raison de traitement explicite.
+Exécution terminée, admission et identité restent des constats différents.
+La passe locale bornée s’achève avec le code `0` et une intégrité finale vérifiée.
+Les profils stellaires ne satisfont pas les critères requis ; les comparaisons dépendantes restent indisponibles.
+Comptes détaillés, positions et vues réelles restent privés ; le jalon `T1` reste ouvert.
+
+| Porte du 14 décembre | Constat |
+|---|---|
+| Ressources et imports sans image | Contrôles admis avant pixels |
+| Reçu réservé exact | Admis, avec mêmes sources, paramètres et bibliothèques |
+| Exécution de la passe locale | Complète, intégrité finale vérifiée |
+| Critères d’admission stellaire | Non satisfaits ; comparaisons dépendantes indisponibles |
+| Comète, mouvement, identité, UTC et astrométrie absolue | Non qualifiés |
+
+Le [tutoriel de reprise](TUTORIEL.md#73-reprendre-la-mesure-stellaire-sans-changer-les-règles) explique la lecture de ces états.
+Un optimiseur peut annoncer une convergence tout en échouant à la cohérence entre parités ou à un critère de résidu.
+Cette règle distingue un arrêt numérique de l’admission du profil.
+Un profil de référence refusé rend les comparaisons dépendantes indisponibles.
+Aucun résidu de recalage n’est mesuré pour une comparaison indisponible.
+Un diagnostic distinct est nécessaire avant une autre expérience ; les critères existants restent fixés.
+Aucun seuil, référence ou guide ne change ; le réservé connu n’est pas rejoué.
 
 ### Retrouver la procédure générique
 

@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-4 : `0.17.0-alpha.10` / `0.17.0a10`.** Sigma initial séparé de 3,5 pixels ; critères inchangés et nouveau réservé passé. Essai réel en attente de ressources stables. Sources/résultats historiques conservés ; aucun tag/release.
+**S2D-4 : `0.17.0-alpha.10` / `0.17.0a10`.** Sigma initial séparé de 3,5 pixels ; critères inchangés et nouveau réservé passé. 14 décembre : passe locale bornée complète, critères stellaires non satisfaits. Exécution/documentation seules ; code gelé et version conservés. Sources/résultats historiques conservés ; aucun tag/release.
 
 **S2D-3 conservé : `0.17.0-alpha.9` / `0.17.0a9`, PR #48 (`2a0e10e`).** Banc réservé 118/120 ; qualification refusée, aucune mesure réelle. Sources/résultats historiques conservés.
 
