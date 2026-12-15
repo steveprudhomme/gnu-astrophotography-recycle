@@ -4597,3 +4597,229 @@ Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables en fran
 **Petite vérification.** Dans `C1`, le guide prouve-t-il un vrai centre commun ? Réponse : non.
 Il représente seulement une moyenne conventionnelle de centres déclarés séparés.
 Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.
+
+
+## 76. Mesurer quatre centres sans fabriquer un point global
+
+Version de cette livraison : `0.17.0-alpha.12`, écrite `0.17.0a12` pour Python.
+
+**But.** Décrire séparément chaque groupe de pixels dans un exercice entièrement fictif.
+Le [guide des parités indépendantes](MESURER-PARITES-INDEPENDANTES.md) donne le contrat complet, les valeurs et le dépannage.
+Le modèle est nouveau et séparé ; les anciens calculs, critères et résultats restent conservés.
+Il ne transforme pas l’ancien profil à neuf variantes en un profil déclaré corrigé.
+L’objectif accompagné dès 10 ans ne constitue pas un essai enfant ou un niveau scolaire vérifié.
+
+### Imaginer quatre taches lumineuses
+
+Une parité regroupe les pixels selon les indices pairs ou impairs des lignes et colonnes.
+Les indices commencent à zéro.
+Les noms `p00`, `p01`, `p10`, `p11` utilisent `(ligne modulo 2, colonne modulo 2)`.
+Modulo `2` donne le reste après division par deux : `0` pour pair, `1` pour impair.
+Ces groupes ne démontrent aucune couleur physique ou identité stellaire.
+
+Un profil décrit comment la lumière se répartit autour d’un centre.
+Sa forme décrit son étalement ; `sigma` est une largeur exprimée en pixels.
+Une variante est un ajustement de vérification prévu à l’avance.
+L’admission signifie que tous les critères requis sont satisfaits.
+
+![Schéma fictif : chaque groupe possède son centre, sa forme et cinq variantes, sans position globale](images/parites-independantes.svg)
+
+**Lire sans image.** Les quatre cadres représentent les groupes, séparés pour la lecture.
+Chacun montre sa propre forme et son propre centre.
+Les positions du dessin ne sont pas des positions observées.
+Les cinq emplacements sont : primaire, rayon `10`, rayon `14`, masque dilaté et fond constant.
+Ils ne portent aucune admission présumée.
+Quatre groupes multipliés par cinq variantes donnent vingt états ; aucun point ne les rassemble.
+Il s’agit d’un schéma, pas d’une capture d’application ou d’une photo.
+
+Chaque variante laisse son centre et sa forme libres.
+Les cinq variantes d’un groupe doivent passer pour l’admettre.
+Les quatre groupes doivent passer pour admettre le profil complet.
+Un primaire refusé bloque seulement les quatre autres variantes de son propre groupe.
+Les autres groupes restent examinés.
+Un état non exécuté ne devient pas une mesure nulle.
+Le résultat ne contient ni moyenne des centres, covariance entre groupes ou transformation de recalage.
+Un recalage rapproche les positions de plusieurs images ; ce chapitre n’en calcule aucun.
+
+### Connaître la recette avant le calcul
+
+L’exercice ouvert génère `32` tableaux neufs de `81 × 81` pixels, avec une source isolée chacun.
+Ouvert signifie ici que les facteurs et la fabrication des réponses sont connus.
+Les tableaux du chapitre 75 ne sont pas réutilisés.
+Le lot croise deux états de centre, deux formes, deux guides et quatre réalisations de bruit.
+
+| Facteur | Premier état | Second état |
+|---|---|---|
+| Centre `C` | `C0` : centres tous au guide `c0` | `C1` : x−1 pour `p00/p11`, x+1 pour `p01/p10` |
+| Forme `F` | `F0` : sigmas circulaires `2` partout | `F1` : sigmas `1,2,3,2` pour `p00,p01,p10,p11` |
+| Position `P` | `P0` : guide `(40.25,40.75)` | `P1` : guide `(41.60,41.10)` |
+
+Les coordonnées sont écrites `(x,y)` : colonne, puis ligne ; le point est le séparateur décimal.
+Le guide donne le départ de l’ajustement, sans devenir une position globale du résultat.
+Le fond constant vaut `8000` ADU ; ADU est l’unité numérique de l’image.
+Le coefficient de flux intégré vaut `200000` ADU par groupe, distinct de la somme des seuls pixels échantillonnés.
+Les formes générées sont circulaires, sans corrélation.
+`N0` est sans bruit ajouté ; `N1`, `N2`, `N3` ont un bruit gaussien d’écart type `250` ADU.
+Gaussien décrit une répartition en cloche ; son écart type décrit l’étalement des variations.
+Une réalisation est un tirage de ce bruit.
+La graine `2026121507 + 10 × P + N` permet de reproduire chaque tirage bruité.
+Le même tableau de bruit sert aux quatre combinaisons `C/F` de chaque couple `P/N`.
+Ce bruit apparié ne constitue pas quatre tirages indépendants.
+Le produit `2 × 2 × 2 × 4` donne `32` cas : huit sans bruit et 24 bruités.
+
+Le générateur additionne la lumière sur la surface de chaque pixel par une méthode indépendante.
+Il compare les ordres `32/64` de Gauss–Legendre, avec écart maximal `<=0.0001` ADU par pixel après flux.
+L’ordre `64` est conservé.
+Les réponses sont séparées du manifeste lu pour prédire.
+Un manifeste décrit les entrées ; un sceau conserve les empreintes liant les prédictions à leurs fichiers.
+Une empreinte est un code calculé sur les octets pour contrôler leur conservation.
+
+### Refaire les trois phases séparément
+
+**Prérequis.** Utiliser les dépendances de [l’installation](../INSTALL.md) et les sources de cette livraison.
+Ouvrir PowerShell à la racine du projet.
+Choisir une arborescence neuve sous `local/` ; conserver tout essai antérieur.
+Ne pas changer les sources ou dépendances entre les phases.
+Si `prepare` ou `predict` rend `2`, arrêter l’atelier.
+Conserver le message et les fichiers de cet incident.
+Si `compare` rend `2`, lire ses champs et son message pour distinguer un objectif échoué d’un incident technique.
+
+La passe surveillée garde dix minutes, un pic inférieur à `4` Gio et plus de `1` Gio de mémoire disponible.
+Elle conserve aussi plus de `3` Gio d’espace disque.
+Les commandes seules ne remplacent pas cette surveillance extérieure du processus réel de calcul.
+
+1. Déclarer la racine autorisée de cet atelier.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**À vérifier.** Cette variable concerne la session PowerShell et ses processus enfants.
+Les sorties suivantes restent dans le sous-dossier `local/` de cette racine.
+
+2. Préparer les tableaux fictifs dans une sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_prf_by_parity_open.py prepare local/parites-independantes-demo/inputs
+$LASTEXITCODE
+```
+
+**À vérifier.** La préparation réussie rend `0` et crée `specification.json`, `manifest.json`, `truth.json` et les tableaux dans `arrays/`.
+
+3. Produire les prédictions sans ouvrir les réponses.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_prf_by_parity_open.py predict local/parites-independantes-demo/inputs/manifest.json --output local/parites-independantes-demo/predictions
+$LASTEXITCODE
+```
+
+**À vérifier.** Une passe complète rend `0` et conserve `predictions.json`, `prediction-seal.json` et ses fichiers de progression.
+Les refus scientifiques restent dans ces fichiers ; ils ne deviennent pas des exécutions manquantes.
+
+4. Comparer les prédictions scellées aux réponses de chaque groupe.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_prf_by_parity_open.py compare local/parites-independantes-demo/inputs/manifest.json --predictions local/parites-independantes-demo/predictions/predictions.json --output local/parites-independantes-demo/comparison
+$LASTEXITCODE
+```
+
+**À vérifier.** Lire `comparison.json` avant de conclure à partir du code de retour.
+Un bilan complet peut rendre `2` lorsque `open_targets_passed=false`.
+Si `comparison.json` manque, conserver le message et les fichiers partiels avant toute lecture du bilan.
+
+5. Lire les états d’exécution, les objectifs et les limites.
+
+```powershell
+$comparaison = Get-Content .\local\parites-independantes-demo\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object complete, exit_code, open_targets_passed, case_count, group_count, variant_state_count | ConvertTo-Json
+$comparaison | Select-Object accepted, accepted_centres, maximum_accepted_centre_error_pixels, median_accepted_centre_bias_pixels, median_accepted_centre_bias_norm_pixels | ConvertTo-Json
+$comparaison | Select-Object common_centre_defined, intergroup_covariance_available, reserved_validation, real_images_authorized | ConvertTo-Json
+```
+
+**À vérifier.** Comparer les admissions aux objectifs, sans confondre nombre de profils, de groupes et d’états.
+Les valeurs de limite ne changent pas si un objectif échoue.
+
+6. Lire les quatre centres fictifs du premier profil.
+
+```powershell
+$predictions = Get-Content .\local\parites-independantes-demo\predictions\predictions.json -Raw | ConvertFrom-Json
+$profil = $predictions.results[0].profile
+$profil.groups | Select-Object group_id, accepted, centre_native_pixels | ConvertTo-Json -Depth 4
+($profil.PSObject.Properties.Name -contains 'centre_native_pixels') | ConvertTo-Json
+```
+
+**À vérifier.** Les identifiants JSON `parity_00`, `parity_01`, `parity_10`, `parity_11` correspondent aux groupes pédagogiques `p00`, `p01`, `p10`, `p11`.
+Les coordonnées de chaque groupe sont dans l’ordre `(x,y)`, en pixels natifs.
+Le dernier test rend `false` : aucun champ `centre_native_pixels` n’existe au niveau global du profil.
+Une valeur de groupe refusée ou absente ne doit pas être remplacée par zéro.
+
+
+### Résultat de l’exercice reproduit le 15 décembre 2026
+
+L’export propre reprend les sources figées au commit `e0c33658`.
+Ses `761` contenus Git sont vérifiés ; les `16` FITS publics sont exclus de cet export.
+Les `191` contrôles ciblés réussissent : `68` nouveaux et `123` du profil historique conservé.
+L’interpréteur préparé et ses dépendances sont réutilisés, sans installation neuve dans l’export.
+Les trois phases surveillées conservent sources et entrées intactes.
+La surveillance suit le processus réel de calcul, pas seulement le lanceur Windows.
+Les commandes montrent l’interpréteur habituel dans `.venv` ; l’export utilise le chemin de l’interpréteur préparé.
+Les mêmes phases et arguments ont été exercés avec ce chemin adapté.
+
+| Cas fictifs | Profils admis | Groupes admis |
+|---|---:|---:|
+| `C0/F0` | 8 / 8 | 32 / 32 |
+| `C1/F0` | 8 / 8 | 32 / 32 |
+| `C0/F1` | 8 / 8 | 32 / 32 |
+| `C1/F1` | 8 / 8 | 32 / 32 |
+
+Le bilan conserve `complete=true`, `open_targets_passed=true` et `exit_code=0`.
+Il compte `32` profils admis sur `32` et `128` centres admis sur `128`.
+L’erreur maximale des groupes admis vaut `0.313180` pixel.
+La norme de leur biais médian vaut `4.001489e-11` pixel.
+Si une statistique vaut `null`, aucune valeur numérique n’est disponible ; elle ne vaut pas zéro.
+La notation `e-11` signifie multiplier par dix à la puissance moins onze.
+Elle écrit un nombre très petit sans aligner beaucoup de zéros.
+Le biais agrégé mélange `32` centres sans bruit et `96` centres bruités dans cet exercice.
+Sa petite valeur ne signifie pas un biais physique nul et peut masquer des variations entre facteurs.
+Ces résumés portent sur les groupes admis, y compris ceux d’un profil complet refusé.
+Ils ne remplacent pas les états des groupes refusés et ne créent aucune position globale.
+
+Les `640` états comprennent `640` admissions, `0` refus et `0` états `not_run_primary_refused`.
+Une variante admise ne signifie pas que le groupe ou le profil complet est admis.
+Les positions des groupes restent séparées ; aucune moyenne n’est fabriquée pour l’ancien recalage.
+`common_centre_defined=false`, `intergroup_covariance_available=false` et `real_images_authorized=false` restent explicites.
+Les cibles ouvertes sont lues séparément de l’état complet ; aucun critère ne change après le résultat.
+Cet exercice ne constitue aucune qualification réservée ou démonstration de cause réelle.
+
+
+
+### Distinguer le bilan complet et les objectifs ouverts
+
+Les cibles fixées avant calcul sont `32` profils et `128` centres admis.
+Chaque centre est comparé à la réponse de son propre groupe, avec erreur `<=0.5` pixel.
+La norme du biais médian doit rester à `<=0.15` pixel.
+Ce biais réunit les médianes des erreurs `x` et `y` des groupes admis ; sa norme donne sa longueur.
+Il décrit des erreurs, sans créer un centre global ni des expériences indépendantes.
+
+`prepare` et `predict` rendent `0` si leur phase est complète et intègre, sinon `2`.
+`compare` peut garder `complete=true` et rendre `2` quand les cibles ouvertes ne sont pas satisfaites.
+Lire `open_targets_passed`, les champs du bilan et le message avant d’interpréter ce code.
+Le code `2` ne signifie donc pas toujours une interruption.
+Un lot incomplet ou une empreinte différente reste un incident à conserver.
+
+Le proxy de bruit est une approximation ; les poids peuvent changer entre images.
+Une baisse de résidu pondéré ne prouve pas seule un meilleur modèle.
+Un résidu est la différence entre une valeur de l’image et celle du modèle.
+Toute limite ou observation inattendue reste conservée, sans réglage pour faire passer les données connues.
+
+Un exercice ouvert n’est pas un réservé et ne donne aucun reçu autorisant le réel.
+Un réservé est un jeu d’évaluation distinct, avec réponses cachées jusqu’au gel des prédictions.
+Aucune image réelle, identité, astrométrie ou cause instrumentale n’est qualifiée.
+Le jalon `T1` reste ouvert.
+Un futur recalage par groupe demande ses propres repères, contrôles et qualification distincte.
+Aucun FITS réel, USB, catalogue ou réseau astronomique n’intervient.
+
+**Petite vérification.** Le modèle donne-t-il une moyenne des quatre centres pour l’ancien recalage ? Réponse : non.
+Il retourne quatre groupes documentés, sans point global.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables dans les deux langues.
+Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.
