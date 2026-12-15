@@ -42,6 +42,8 @@ The planned local pass is complete, but stellar acceptance criteria are not met;
 The [parity guide](docs/en/EXAMINER-GEOMETRIE-PARITES.md) distinguishes pixel indices, metadata and unknown geometry.
 The [synthetic common-centre diagnostic](docs/en/DIAGNOSTIQUER-CENTRE-PARITES.md) separates centre, width and noise effects.
 It accepts the eight aligned equal-width cases and refuses the 24 perturbed cases; this alone explains no real image.
+The [per-group model](docs/en/MESURER-PARITES-INDEPENDANTES.md) accepts 32 profiles and 128 centres in a fresh open exercise.
+Its four centres stay distinct; registration and reserved qualification remain to prepare before real images.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.

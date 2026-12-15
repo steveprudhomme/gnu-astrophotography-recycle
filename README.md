@@ -42,6 +42,8 @@ La passe locale prévue est complète, mais les critères stellaires ne sont pas
 Le [guide des parités](docs/EXAMINER-GEOMETRIE-PARITES.md) distingue les indices de pixels, les métadonnées et les inconnues géométriques.
 Le [diagnostic fictif du centre commun](docs/DIAGNOSTIQUER-CENTRE-PARITES.md) isole les effets du centre, de la largeur et du bruit.
 Il admet les huit cas alignés de même largeur et refuse les 24 cas perturbés ; cela n’explique aucune image réelle à lui seul.
+Le [modèle par groupe](docs/MESURER-PARITES-INDEPENDANTES.md) admet 32 profils et 128 centres dans un nouvel exercice ouvert.
+Ses quatre centres restent distincts ; le recalage et la qualification réservée restent à préparer avant le réel.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.

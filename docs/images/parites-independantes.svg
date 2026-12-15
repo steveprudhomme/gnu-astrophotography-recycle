@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img" aria-labelledby="title desc">
+<title id="title">Quatre groupes, quatre ajustements / Four groups, four fits</title>
+<desc id="desc">Schéma fictif de quatre cadres p00, p01, p10, p11. Chaque cadre contient son propre centre, sa forme et cinq emplacements de variantes, sans admission présumée. Aucun point global ni moyenne. Fictional diagram with four frames p00, p01, p10, p11. Each contains its own centre, shape and five variant slots without presumed admission. No global point or mean.</desc>
+<metadata>SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme. Fictional schematic, not an application screenshot.</metadata>
+<rect width="1000" height="800" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#17212c">
+<text x="30" y="38" font-size="28" text-anchor="start" font-weight="bold">Quatre groupes, quatre ajustements</text>
+<text x="30" y="70" font-size="24" text-anchor="start">Four groups, four fits</text>
+<text x="30" y="104" font-size="19" text-anchor="start">Schéma fictif : structure prévue, aucune mesure ou admission.</text>
+<text x="30" y="130" font-size="19" text-anchor="start">Fictional diagram: planned structure, no measurement or admission.</text>
+<rect x="30" y="155" width="455" height="220" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="48" y="190" font-size="26" text-anchor="start" font-weight="bold">p00</text>
+<ellipse cx="130" cy="253" rx="34" ry="22" fill="#dbe7ef" stroke="#17212c" stroke-width="2"/>
+<circle cx="130" cy="253" r="5" fill="#17212c"/>
+<text x="205" y="237" font-size="20" text-anchor="start">Son centre + sa forme</text>
+<text x="205" y="266" font-size="20" text-anchor="start">Own centre + shape</text>
+<rect x="48" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="85" y="325" font-size="18" text-anchor="middle">P</text>
+<rect x="134" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="171" y="325" font-size="18" text-anchor="middle">r10</text>
+<rect x="220" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="257" y="325" font-size="18" text-anchor="middle">r14</text>
+<rect x="306" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="343" y="325" font-size="18" text-anchor="middle">M</text>
+<rect x="392" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="429" y="325" font-size="18" text-anchor="middle">B</text>
+<text x="48" y="362" font-size="19" text-anchor="start">5 emplacements / 5 slots</text>
+<rect x="515" y="155" width="455" height="220" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="533" y="190" font-size="26" text-anchor="start" font-weight="bold">p01</text>
+<ellipse cx="615" cy="253" rx="45" ry="34" fill="#dbe7ef" stroke="#17212c" stroke-width="2"/>
+<circle cx="615" cy="253" r="5" fill="#17212c"/>
+<text x="690" y="237" font-size="20" text-anchor="start">Son centre + sa forme</text>
+<text x="690" y="266" font-size="20" text-anchor="start">Own centre + shape</text>
+<rect x="533" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="570" y="325" font-size="18" text-anchor="middle">P</text>
+<rect x="619" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="656" y="325" font-size="18" text-anchor="middle">r10</text>
+<rect x="705" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="742" y="325" font-size="18" text-anchor="middle">r14</text>
+<rect x="791" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="828" y="325" font-size="18" text-anchor="middle">M</text>
+<rect x="877" y="300" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="914" y="325" font-size="18" text-anchor="middle">B</text>
+<text x="533" y="362" font-size="19" text-anchor="start">5 emplacements / 5 slots</text>
+<rect x="30" y="400" width="455" height="220" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="48" y="435" font-size="26" text-anchor="start" font-weight="bold">p10</text>
+<ellipse cx="130" cy="498" rx="50" ry="29" fill="#dbe7ef" stroke="#17212c" stroke-width="2"/>
+<circle cx="130" cy="498" r="5" fill="#17212c"/>
+<text x="205" y="482" font-size="20" text-anchor="start">Son centre + sa forme</text>
+<text x="205" y="511" font-size="20" text-anchor="start">Own centre + shape</text>
+<rect x="48" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="85" y="570" font-size="18" text-anchor="middle">P</text>
+<rect x="134" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="171" y="570" font-size="18" text-anchor="middle">r10</text>
+<rect x="220" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="257" y="570" font-size="18" text-anchor="middle">r14</text>
+<rect x="306" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="343" y="570" font-size="18" text-anchor="middle">M</text>
+<rect x="392" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="429" y="570" font-size="18" text-anchor="middle">B</text>
+<text x="48" y="607" font-size="19" text-anchor="start">5 emplacements / 5 slots</text>
+<rect x="515" y="400" width="455" height="220" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="533" y="435" font-size="26" text-anchor="start" font-weight="bold">p11</text>
+<ellipse cx="615" cy="498" rx="27" ry="38" fill="#dbe7ef" stroke="#17212c" stroke-width="2"/>
+<circle cx="615" cy="498" r="5" fill="#17212c"/>
+<text x="690" y="482" font-size="20" text-anchor="start">Son centre + sa forme</text>
+<text x="690" y="511" font-size="20" text-anchor="start">Own centre + shape</text>
+<rect x="533" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="570" y="570" font-size="18" text-anchor="middle">P</text>
+<rect x="619" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="656" y="570" font-size="18" text-anchor="middle">r10</text>
+<rect x="705" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="742" y="570" font-size="18" text-anchor="middle">r14</text>
+<rect x="791" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="828" y="570" font-size="18" text-anchor="middle">M</text>
+<rect x="877" y="545" width="74" height="36" rx="4" fill="#ffffff" stroke="#627386"/>
+<text x="914" y="570" font-size="18" text-anchor="middle">B</text>
+<text x="533" y="607" font-size="19" text-anchor="start">5 emplacements / 5 slots</text>
+<text x="30" y="659" font-size="19" text-anchor="start">P : primaire / primary  ·  r10, r14 : rayons / radii</text>
+<text x="30" y="686" font-size="19" text-anchor="start">M : masque dilaté / dilated mask  ·  B : fond constant / constant background</text>
+<text x="30" y="718" font-size="19" text-anchor="start">Cadres séparés pour lire ; positions et formes illustratives.</text>
+<text x="30" y="744" font-size="19" text-anchor="start">Frames separated for reading; positions and shapes are illustrative.</text>
+<text x="30" y="774" font-size="20" text-anchor="start" font-weight="bold">4 groupes × 5 variantes = 20 états ; aucun point global / no global point</text>
+</g></svg>

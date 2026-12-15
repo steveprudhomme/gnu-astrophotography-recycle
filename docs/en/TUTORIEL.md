@@ -4601,3 +4601,229 @@ The [writing rules](REDACTION-ACCESSIBLE.md) still apply in French and English.
 **Short check.** In `C1`, does the guide establish a true shared centre? Answer: no.
 It represents only a conventional mean of separate declared centres.
 No accessibility audit, beginner trial or overall conformity is claimed.
+
+
+## 76. Measure four centres without inventing a global point
+
+Delivered version: `0.17.0-alpha.12`, written `0.17.0a12` for Python.
+
+**Goal.** Describe each pixel group independently in an entirely synthetic exercise.
+The [independent-parity guide](MESURER-PARITES-INDEPENDANTES.md) provides the complete contract, values and troubleshooting.
+The model is new and separate; historical calculations, criteria and results stay preserved.
+It does not turn the old nine-variant profile into a profile declared corrected.
+The accompanied age-10 goal is not a child trial or verified school level.
+
+### Imagine four light spots
+
+Parity groups pixels by even or odd row and column indices.
+Indices start at zero.
+Names `p00`, `p01`, `p10`, `p11` use `(row modulo 2, column modulo 2)`.
+Modulo `2` gives the remainder after division by two: `0` for even, `1` for odd.
+These groups establish no physical colour or stellar identity.
+
+A profile describes how light is distributed around a centre.
+Its shape describes its spread; `sigma` is a width expressed in pixels.
+A variant is a verification fit planned in advance.
+Admission means that all required criteria are satisfied.
+
+![Fictional diagram: each group has its own centre, shape and five variants, without a global position](../images/parites-independantes.svg)
+
+**Read without the image.** Four frames represent the groups, separated for reading.
+Each shows its own shape and centre.
+Drawing positions are not observed positions.
+The five slots are primary, radius `10`, radius `14`, dilated mask and constant background.
+They show no presumed admission.
+Four groups multiplied by five variants give twenty states; no point combines them.
+This is a diagram, not an application screenshot or photograph.
+
+Each variant leaves its centre and shape free.
+All five variants must pass to admit a group.
+All four groups must pass to admit the complete profile.
+A refused primary blocks only its own group’s other four variants.
+Other groups remain examined.
+A not-run state does not become a zero measurement.
+The result contains no mean of centres, cross-group covariance or registration transformation.
+Registration relates positions across images; this chapter calculates none.
+
+### Know the recipe before calculation
+
+The open exercise generates `32` fresh arrays of `81 × 81` pixels, with one isolated source each.
+Open means the factors and answer construction are known here.
+Chapter 75’s arrays are not reused.
+The set crosses two centre states, two shapes, two guides and four noise realizations.
+
+| Factor | First state | Second state |
+|---|---|---|
+| Centre `C` | `C0`: all centres at guide `c0` | `C1`: x−1 for `p00/p11`, x+1 for `p01/p10` |
+| Shape `F` | `F0`: circular sigmas `2` throughout | `F1`: sigmas `1,2,3,2` for `p00,p01,p10,p11` |
+| Position `P` | `P0`: guide `(40.25,40.75)` | `P1`: guide `(41.60,41.10)` |
+
+Coordinates are written `(x,y)`: column, then row; the point is the decimal separator.
+The guide supplies the fit’s start without becoming a global result position.
+The constant background is `8000` ADU; ADU is the image’s numerical unit.
+The integrated flux coefficient is `200000` ADU per group, distinct from the sum of its sampled pixels.
+Generated shapes are circular, with zero correlation.
+`N0` has no added noise; `N1`, `N2`, `N3` have Gaussian noise with standard deviation `250` ADU.
+Gaussian describes a bell-shaped distribution; standard deviation describes the spread of variations.
+A realization is one noise draw.
+Seed `2026121507 + 10 × P + N` makes each noisy draw reproducible.
+The same noise array serves four `C/F` combinations for each `P/N` pair.
+This paired noise does not constitute four independent draws.
+The product `2 × 2 × 2 × 4` gives `32` cases: eight noiseless and 24 noisy.
+
+The generator adds light over each pixel’s area with an independent method.
+It compares Gauss–Legendre orders `32/64`, with maximum difference `<=0.0001` ADU per pixel after flux scaling.
+Order `64` is retained.
+Answers stay separate from the manifest read for prediction.
+A manifest describes inputs; a seal retains hashes connecting predictions to their files.
+A hash is a code calculated from bytes to check their preservation.
+
+### Repeat the three phases separately
+
+**Prerequisites.** Use the [installation](../../INSTALL.en.md) dependencies and this delivery’s sources.
+Open PowerShell at the project root.
+Choose a new tree under `local/`; retain every earlier attempt.
+Do not change sources or dependencies between phases.
+If `prepare` or `predict` returns `2`, stop the workshop.
+Retain the message and files from that incident.
+If `compare` returns `2`, read its fields and message to distinguish a failed target from a technical incident.
+
+The monitored pass retains ten minutes, peak below `4` GiB and available memory above `1` GiB.
+It also retains more than `3` GiB of disk space.
+Commands alone do not replace that external monitoring of the actual calculation process.
+
+1. Declare this workshop’s permitted root.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**Check.** This variable applies to the PowerShell session and its child processes.
+Following outputs stay in the `local/` subfolder of that root.
+
+2. Prepare synthetic arrays in a new output.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_prf_by_parity_open.py prepare local/parites-independantes-demo/inputs
+$LASTEXITCODE
+```
+
+**Check.** Successful preparation returns `0` and creates `specification.json`, `manifest.json`, `truth.json` and arrays in `arrays/`.
+
+3. Produce predictions without opening answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_prf_by_parity_open.py predict local/parites-independantes-demo/inputs/manifest.json --output local/parites-independantes-demo/predictions
+$LASTEXITCODE
+```
+
+**Check.** A complete pass returns `0` and retains `predictions.json`, `prediction-seal.json` and its progress files.
+Scientific refusals remain in these files; they do not become missing executions.
+
+4. Compare sealed predictions with each group’s answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_prf_by_parity_open.py compare local/parites-independantes-demo/inputs/manifest.json --predictions local/parites-independantes-demo/predictions/predictions.json --output local/parites-independantes-demo/comparison
+$LASTEXITCODE
+```
+
+**Check.** Read `comparison.json` before drawing a conclusion from the exit code.
+A complete report can return `2` when `open_targets_passed=false`.
+If `comparison.json` is missing, retain the message and partial files before attempting to read the report.
+
+5. Read execution states, targets and limits.
+
+```powershell
+$comparaison = Get-Content .\local\parites-independantes-demo\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object complete, exit_code, open_targets_passed, case_count, group_count, variant_state_count | ConvertTo-Json
+$comparaison | Select-Object accepted, accepted_centres, maximum_accepted_centre_error_pixels, median_accepted_centre_bias_pixels, median_accepted_centre_bias_norm_pixels | ConvertTo-Json
+$comparaison | Select-Object common_centre_defined, intergroup_covariance_available, reserved_validation, real_images_authorized | ConvertTo-Json
+```
+
+**Check.** Compare admissions with targets without confusing counts of profiles, groups and states.
+Limit values do not change when a target fails.
+
+6. Read the first profile’s four synthetic centres.
+
+```powershell
+$predictions = Get-Content .\local\parites-independantes-demo\predictions\predictions.json -Raw | ConvertFrom-Json
+$profil = $predictions.results[0].profile
+$profil.groups | Select-Object group_id, accepted, centre_native_pixels | ConvertTo-Json -Depth 4
+($profil.PSObject.Properties.Name -contains 'centre_native_pixels') | ConvertTo-Json
+```
+
+**Check.** JSON identifiers `parity_00`, `parity_01`, `parity_10`, `parity_11` correspond to teaching groups `p00`, `p01`, `p10`, `p11`.
+Each group’s coordinates use order `(x,y)`, in native pixels.
+The final test returns `false`: no `centre_native_pixels` field exists at the profile’s global level.
+A refused or missing group value must not be replaced with zero.
+
+
+### Exercise result reproduced on 15 December 2026
+
+The clean export uses sources frozen at commit `e0c33658`.
+Its `761` Git contents are verified; the `16` public FITS files are excluded from this export.
+All `191` targeted checks pass: `68` new checks and `123` from the retained historical profile.
+The prepared interpreter and dependencies are reused, without a fresh installation in the export.
+The three monitored phases retain unchanged sources and inputs.
+Monitoring follows the actual calculation process, not only the Windows launcher.
+Commands show the usual interpreter in `.venv`; the export uses the prepared interpreter’s path.
+The same phases and arguments were exercised with that adapted path.
+
+| Synthetic cases | Admitted profiles | Admitted groups |
+|---|---:|---:|
+| `C0/F0` | 8 / 8 | 32 / 32 |
+| `C1/F0` | 8 / 8 | 32 / 32 |
+| `C0/F1` | 8 / 8 | 32 / 32 |
+| `C1/F1` | 8 / 8 | 32 / 32 |
+
+The report retains `complete=true`, `open_targets_passed=true` and `exit_code=0`.
+It counts `32` admitted profiles out of `32` and `128` admitted centres out of `128`.
+The maximum error for admitted groups is `0.313180` pixel.
+Their median-bias norm is `4.001489e-11` pixel.
+If a statistic is `null`, no numerical value is available; it is not zero.
+Notation `e-11` means multiply by ten to the power minus eleven.
+It writes a very small number without a long row of zeros.
+The pooled bias mixes `32` noiseless and `96` noisy centres in this exercise.
+Its small value does not mean zero physical bias and can hide differences between factors.
+These summaries cover admitted groups, including those within a refused complete profile.
+They do not replace refused-group states or create a global position.
+
+The `640` states include `640` admissions, `0` refusals and `0` `not_run_primary_refused` states.
+An admitted variant does not mean that its group or complete profile is admitted.
+Group positions remain separate; no mean is invented for the old registration.
+`common_centre_defined=false`, `intergroup_covariance_available=false` and `real_images_authorized=false` remain explicit.
+Open targets are read separately from completeness; no criterion changes after the result.
+This exercise is no reserved qualification or demonstration of a real cause.
+
+
+
+### Distinguish a complete report from open targets
+
+Targets fixed before calculation are `32` admitted profiles and `128` admitted centres.
+Each centre is compared with its own group’s answer, with error `<=0.5` pixel.
+The median-bias norm must stay within `<=0.15` pixel.
+This bias combines admitted groups’ median `x` and `y` errors; its norm gives its length.
+It describes errors without creating a global centre or independent experiments.
+
+`prepare` and `predict` return `0` if their phase is complete and intact, otherwise `2`.
+`compare` can retain `complete=true` and return `2` when open targets are not met.
+Read `open_targets_passed`, report fields and the message before interpreting that code.
+Code `2` therefore does not always mean interruption.
+An incomplete set or different hash remains an incident to retain.
+
+The noise proxy is an approximation; weights can change between images.
+A lower weighted residual does not, alone, establish a better model.
+A residual is the difference between an image value and the model value.
+Every limit or unexpected observation stays preserved, without tuning to make known inputs pass.
+
+An open exercise is not a reserved benchmark and grants no real-data receipt.
+A reserved benchmark is a separate evaluation set, with answers hidden until predictions are frozen.
+No real image, identity, astrometry or instrumental cause is qualified.
+Milestone `T1` stays open.
+Future per-group registration needs its own references, controls and separate qualification.
+No real FITS, USB, catalogue or astronomical network is involved.
+
+**Short check.** Does the model supply the mean of four centres for old registration? Answer: no.
+It returns four documented groups without a global point.
+The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
+No accessibility audit, beginner trial or overall conformity is claimed.

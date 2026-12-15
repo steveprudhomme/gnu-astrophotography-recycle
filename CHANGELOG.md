@@ -6,11 +6,12 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.12 — profils indépendants par groupe, 15 décembre 2026
 
-- Nouveau modèle expérimental séparé : quatre centres/formes et vingt états, sans centre global ni recalage. Les anciens moteurs, critères et résultats restent intacts.
-- Cinq variantes libres par groupe, covariances complètes neuf/sept paramètres et contrôles numériques conservés. Le nouveau contrat ne reproduit pas les neuf variantes historiques à centre commun.
-- Nouvel exercice ouvert de 32 tableaux, avec guides et bruits distincts. Sources/entrées liées par empreintes et prédictions scellées avant comparaison ; réussite non présumée.
-- Les 68 nouveaux tests passent. Export propre, contrôles historiques et exercice complet restent à exécuter. Le lanceur privé conserve sa correction du périphérique nul et son avertissement XDG initial ; aucun réglage numérique.
-- Versions `0.17.0-alpha.12` / `0.17.0a12` cohérentes. Aucun FITS réel, nouveau reçu, USB, catalogue astronomique, tag/release ou changement de commande `gar`.
+- Nouveau modèle séparé : quatre centres/formes et vingt états, sans centre global ou recalage. Les anciens moteurs, critères et résultats restent intacts.
+- Cinq variantes libres par groupe, covariances complètes neuf/sept paramètres et contrôles numériques conservés. Ce contrat distinct ne reproduit pas les neuf variantes historiques à centre commun.
+- Export propre de 761 fichiers Git vérifiés, sans les 16 FITS. Les 191 contrôles réussissent, dont 68 nouveaux ; un avertissement de configuration Windows reste consigné. Aucun réglage numérique après résultats.
+- Nouvel exercice ouvert : 32 profils, 128 centres et 640 variantes admis. Erreur maximale 0,313180 pixel, sous la limite de 0,5. Biais médian global 4,001489e-11 pixel ; ce mélange de centres sans bruit et bruités ne démontre aucun biais physique nul.
+- Les trois phases terminent avec code 0, sources/entrées intactes et prédictions scellées avant réponses. Pic observé du vrai processus de prédiction : 129753088 octets. Travail neuf sur C: ; fichiers de D: conservés.
+- Guide FR/EN, schéma fictif et tutoriel 76. Versions `0.17.0-alpha.12` / `0.17.0a12` cohérentes ; aucun nouveau reçu, FITS réel, USB, catalogue astronomique, tag/release ou changement de commande `gar`. Recalage et nouveau réservé restent à préparer ; T1 reste ouvert.
 
 ## 0.17.0-alpha.11 — diagnostic fictif des parités, 14–15 décembre 2026
 
