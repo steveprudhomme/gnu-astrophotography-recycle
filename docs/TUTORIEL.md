@@ -4291,3 +4291,121 @@ Un essai interrompu reste conservé avant toute reprise dans une sortie neuve.
 **Petite vérification.** Le code `0` suffit-il pour conclure que tous les profils sont admis ? Réponse : non.
 Lire l’intégrité, chaque état et ses causes avant d’interpréter un résultat.
 L’objectif accompagné dès 10 ans ne constitue pas un essai enfant, un audit d’accessibilité ou une certification scientifique.
+
+
+## 74. Examiner les groupes pairs et impairs sans décoder les pixels
+
+**But.** Lire les déclarations géométriques sans modifier une image ou refaire un profil stellaire.
+Le diagnostic `T1-S2D-5` conserve les sources, les critères et la version `0.17.0-alpha.10`.
+Le [guide détaillé des parités](EXAMINER-GEOMETRIE-PARITES.md) donne le vocabulaire, le dépannage et la référence Siril.
+Cet atelier utilise uniquement les huit fichiers fictifs préparés au [chapitre 72](#72-essayer-une-largeur-de-départ-plus-grande).
+Les en-têtes, mesures et chemins réels restent privés.
+L’objectif accompagné dès 10 ans ne constitue pas un essai enfant ou un niveau scolaire vérifié.
+
+### Comprendre les cases avant les couleurs
+
+Imagine un cahier quadrillé.
+Un indice est le numéro d’une ligne ou d’une colonne ; ici, il commence à zéro.
+Les indices pairs sont `0`, `2`, `4` ; les indices impairs sont `1`, `3`, `5`.
+Une parité regroupe les cases selon le caractère pair ou impair de ces deux indices.
+Modulo `2` est le reste de la division par deux.
+La paire `(ligne modulo 2, colonne modulo 2)` donne donc quatre groupes.
+L’origine est la case choisie pour commencer les indices ; un décalage situe le début du motif par rapport à cette origine.
+
+![Schéma fictif de seize cases : quatre paires de parité répétées, avec indices de ligne et de colonne](images/parites-geometrie.svg)
+
+**Lire sans image.** Le dessin choisit une origine en haut à gauche, des colonnes vers la droite et des lignes vers le bas.
+La ligne `0` alterne `(0,0)` et `(0,1)` ; la ligne `1` alterne `(1,0)` et `(1,1)`.
+Les lignes `2` et `3` répètent les mêmes groupes.
+Chaque case porte ses indices et sa paire ; les couleurs complètent ces textes.
+Ce dessin ne déduit aucune orientation du capteur, du ciel ou d’un fichier réel.
+
+Un motif Bayer déclare l’agencement des filtres d’une mosaïque de couleur.
+Ses lettres ne mesurent pas la réponse physique du dispositif à la lumière.
+L’origine, le sens de lecture et les décalages restent nécessaires pour interpréter cette déclaration.
+Une inconnue ne doit pas être remplacée par zéro.
+
+### Préparer la lecture du manifeste fictif
+
+**Prérequis.** Utiliser l’environnement de [l’installation](../INSTALL.md) et les fichiers fictifs du chapitre 72.
+Ouvrir PowerShell à la racine du projet.
+Un manifeste est un fichier décrivant les entrées et les états du traitement.
+Une HDU est une unité FITS possédant son propre en-tête et ses données.
+Une carte est une entrée d’en-tête avec un mot-clé et une valeur éventuelle.
+Une empreinte est un code calculé sur les octets pour contrôler la conservation du fichier.
+
+Si la sortie existe déjà, la conserver et passer à sa lecture.
+Sinon, choisir une sortie inexistante hors du dossier des entrées fictives.
+Ne pas substituer une archive personnelle à cet exercice.
+
+1. Inventorier le dossier fictif préparé.
+
+```powershell
+.\.venv\Scripts\gar.exe inventory local/etoiles-prf-large-demo/inputs/copies --output local/parites-geometrie-inventaire
+$LASTEXITCODE
+```
+
+**À vérifier.** L’essai exécuté rend `0` et produit `local/parites-geometrie-inventaire/manifest.json`.
+Il réutilise les dépendances préparées et une copie de travail modifiée, marquée `working_tree_dirty=true`.
+Les sources du lecteur et du contrat restent figées.
+Ce résultat ne démontre ni une installation neuve ni une reproduction depuis un export propre.
+
+2. Lire les états de ce manifeste.
+
+```powershell
+$inventaire = Get-Content .\local\parites-geometrie-inventaire\manifest.json -Raw | ConvertFrom-Json
+$inventaire | Select-Object program_version, read_mode, pixels_loaded
+$inventaire.summary | Select-Object files, hdus, duplicates
+```
+
+**À vérifier.** L’exemple indique `0.17.0a10`, `readonly`, `pixels_loaded=false`, `files=8`, `hdus=8` et `duplicates=0`.
+Ces comptes décrivent exclusivement les fichiers fictifs.
+`pixels_loaded=false` est une déclaration de la commande.
+Un contrôle dynamique distinct de `inspect_file` vérifie l’absence d’appel au décodeur ; il ne couvre pas toute la CLI.
+Le calcul de l’empreinte lit tous les octets, y compris la zone des pixels, sans les décoder en tableau d’image.
+
+3. Lire le résumé de la première HDU fictive.
+
+```powershell
+$hdu = $inventaire.files[0].hdus[0]
+$hdu.dimensions_fits_order
+$hdu.metadata | Select-Object BAYERPAT, XBAYROFF, YBAYROFF | ConvertTo-Json
+```
+
+| Champ de cet exemple fictif | Résultat observé | Interprétation limitée |
+|---|---|---|
+| `dimensions_fits_order` | `512`, `512` | Dimensions dans l’ordre FITS |
+| `BAYERPAT` | `RGGB` | Motif déclaré |
+| `XBAYROFF`, `YBAYROFF` | `null`, `null` | Aucune valeur fournie dans ce résumé |
+
+`null` signifie ici qu’aucune valeur n’est fournie ; il ne signifie pas un décalage mesuré de zéro.
+Les tableaux `metadata` et `raw_cards` sont filtrés ; aucun n’est l’en-tête complet.
+Pour chaque HDU, utiliser ses propres cartes.
+
+4. Vérifier si le résumé expose le sens des lignes.
+
+```powershell
+$hdu.metadata.PSObject.Properties.Name -contains 'ROWORDER'
+```
+
+**À vérifier.** L’exemple rend `False` : le lecteur ne reprend pas `ROWORDER` dans sa liste actuelle.
+Ce résultat ne démontre pas l’absence de cette carte dans l’en-tête complet.
+
+### Garder les conclusions à la portée de la preuve
+
+| Symptôme | Réponse à conserver |
+|---|---|
+| Décalage absent ou `null` | Inconnu ; ne pas écrire zéro |
+| Clé non exposée | Portée du résumé ; absence complète non établie |
+| Origine ou sens inconnu | Correspondance de couleur conditionnelle |
+| Empreinte différente | Incident à conserver avant toute interprétation |
+
+Cette lecture n’exécute aucun retournement, dématriçage ou nouvel ajustement.
+Le dématriçage reconstruit une image couleur depuis la mosaïque.
+Une déclaration géométrique n’établit aucune cause atmosphérique, anomalie du capteur ou erreur logicielle.
+Elle ne qualifie ni mouvement, heure UTC ou astrométrie.
+Le jalon `T1` reste ouvert ; une autre hypothèse demande un plan distinct avant son essai.
+
+**Petite vérification.** Une lettre `G` prouve-t-elle une sensibilité mesurée au vert ? Réponse : non.
+Elle appartient à une déclaration ; la réponse physique demande une autre preuve.
+Le schéma complète le texte ; aucune conformité d’accessibilité ou vérification par un débutant n’est annoncée.

@@ -4295,3 +4295,121 @@ An interrupted attempt remains preserved before resumption in a new output folde
 **Short check.** Does code `0` establish that all profiles are admitted? Answer: no.
 Read integrity, each state and its causes before interpreting a result.
 The accompanied age-10 goal is not a child trial, accessibility audit or scientific certification.
+
+
+## 74. Examine even and odd groups without decoding pixels
+
+**Goal.** Read geometry declarations without changing an image or repeating a stellar fit.
+Diagnostic `T1-S2D-5` retains sources, criteria and version `0.17.0-alpha.10`.
+The [detailed parity guide](EXAMINER-GEOMETRIE-PARITES.md) supplies vocabulary, troubleshooting and the Siril reference.
+This workshop uses only the eight synthetic files prepared in [chapter 72](#72-try-a-larger-starting-width).
+Real headers, measurements and paths remain private.
+The accompanied age-10 goal is not a child trial or verified school level.
+
+### Understand cells before colours
+
+Imagine a squared notebook.
+An index is a row or column number; here, it starts at zero.
+Even indices are `0`, `2`, `4`; odd indices are `1`, `3`, `5`.
+Parity groups cells by the even or odd state of these two indices.
+Modulo `2` is the remainder after division by two.
+Pair `(row modulo 2, column modulo 2)` therefore gives four groups.
+The origin is the cell chosen to start indices; an offset locates the pattern’s start relative to that origin.
+
+![Fictional sixteen-cell diagram: four repeated parity pairs with row and column indices](../images/parites-geometrie.svg)
+
+**Read without the image.** The drawing chooses a top-left origin, columns rightward and rows downward.
+Row `0` alternates `(0,0)` and `(0,1)`; row `1` alternates `(1,0)` and `(1,1)`.
+Rows `2` and `3` repeat the same groups.
+Each cell states its indices and pair; colours supplement these texts.
+This drawing establishes no sensor, sky or real-file orientation.
+
+A Bayer pattern declares the arrangement of filters in a colour mosaic.
+Its letters do not measure the device’s physical response to light.
+Origin, reading direction and offsets remain necessary to interpret this declaration.
+An unknown must not be replaced with zero.
+
+### Prepare to read the synthetic manifest
+
+**Prerequisites.** Use the [installation](../../INSTALL.en.md) environment and chapter 72’s synthetic files.
+Open PowerShell at the project root.
+A manifest is a file describing processing inputs and states.
+An HDU is a FITS unit with its own header and data.
+A card is a header entry with a keyword and possible value.
+A hash is a code calculated from bytes to check file preservation.
+
+If the output already exists, retain it and proceed to reading it.
+Otherwise, choose an unused output outside the synthetic inputs’ directory.
+Do not substitute a personal archive for this exercise.
+
+1. Inventory the prepared synthetic folder.
+
+```powershell
+.\.venv\Scripts\gar.exe inventory local/etoiles-prf-large-demo/inputs/copies --output local/parites-geometrie-inventaire
+$LASTEXITCODE
+```
+
+**Check.** The executed attempt returns `0` and creates `local/parites-geometrie-inventaire/manifest.json`.
+It reuses prepared dependencies and a modified working checkout, marked `working_tree_dirty=true`.
+Reader and contract sources remain frozen.
+This result demonstrates neither a fresh installation nor reproduction from a clean export.
+
+2. Read this manifest’s states.
+
+```powershell
+$inventaire = Get-Content .\local\parites-geometrie-inventaire\manifest.json -Raw | ConvertFrom-Json
+$inventaire | Select-Object program_version, read_mode, pixels_loaded
+$inventaire.summary | Select-Object files, hdus, duplicates
+```
+
+**Check.** The example reports `0.17.0a10`, `readonly`, `pixels_loaded=false`, `files=8`, `hdus=8` and `duplicates=0`.
+These counts describe only the synthetic files.
+`pixels_loaded=false` is a declaration from the command.
+A separate dynamic check of `inspect_file` verifies no decoder call; it does not cover the entire CLI.
+Hash calculation reads all bytes, including the pixel area, without decoding them into an image array.
+
+3. Read the first synthetic HDU’s summary.
+
+```powershell
+$hdu = $inventaire.files[0].hdus[0]
+$hdu.dimensions_fits_order
+$hdu.metadata | Select-Object BAYERPAT, XBAYROFF, YBAYROFF | ConvertTo-Json
+```
+
+| Field in this synthetic example | Observed result | Limited interpretation |
+|---|---|---|
+| `dimensions_fits_order` | `512`, `512` | Dimensions in FITS order |
+| `BAYERPAT` | `RGGB` | Declared pattern |
+| `XBAYROFF`, `YBAYROFF` | `null`, `null` | No value supplied in this summary |
+
+`null` means that no value is supplied here; it does not mean a measured zero offset.
+Both `metadata` and `raw_cards` are filtered; neither is the complete header.
+Use each HDU’s own cards.
+
+4. Check whether the summary exposes row order.
+
+```powershell
+$hdu.metadata.PSObject.Properties.Name -contains 'ROWORDER'
+```
+
+**Check.** The example returns `False`: the reader omits `ROWORDER` from its current list.
+This result does not establish that the complete header lacks this card.
+
+### Keep conclusions within the evidence
+
+| Symptom | Response to retain |
+|---|---|
+| Offset absent or `null` | Unknown; do not write zero |
+| Key not exposed | Summary scope; full absence not established |
+| Origin or direction unknown | Conditional colour correspondence |
+| Different hash | Retain the incident before interpretation |
+
+This reading performs no flip, demosaicing or new fit.
+Demosaicing reconstructs a colour image from the mosaic.
+A geometry declaration establishes no atmospheric cause, sensor anomaly or software error.
+It qualifies neither motion, UTC time nor astrometry.
+Milestone `T1` stays open; another hypothesis needs a separate plan before its test.
+
+**Short check.** Does letter `G` prove measured sensitivity to green? Answer: no.
+It belongs to a declaration; physical response requires other evidence.
+The diagram supplements the text; no accessibility conformity or beginner verification is claimed.

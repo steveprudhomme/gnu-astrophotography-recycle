@@ -15,6 +15,8 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 **Complément du 14 décembre.** Espace restauré, copies propres synchronisées, version installée vérifiée et reçu admis sans image. La passe locale sous garde termine, copies/sources intactes et ressources respectées. Les critères stellaires ne sont pas satisfaits ; les comparaisons de référence restent indisponibles. Résultats réels détaillés privés. Aucune source scientifique, aucun seuil, guide, référence ou numéro applicatif modifié. Guide FR/EN et tutoriel 73 illustré distinguent exécution et admission ; T1 reste ouvert.
 
+**Diagnostic géométrique du 14 décembre.** En-têtes des copies sélectionnées relus sans décodage de pixels ; captures historiques liées par empreinte. Aucune orientation ou réponse physique établie par les seules déclarations. Guide FR/EN, grille fictive et tutoriel 74 ; lecteur, calculs, résultats, critères et version conservés. T1 reste ouvert.
+
 ## 0.17.0-alpha.9 — profil stellaire guidé, qualification refusée, 13 décembre 2026
 
 - Ajustements PRF séparés sur pixels natifs, quatre réponses/fonds Bayer, covariance conditionnelle complète et neuf variantes obligatoires. Moteurs/seuils historiques intacts.

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="640" viewBox="0 0 920 640" role="img" aria-labelledby="title desc">
+<title id="title">Grille fictive de parités / Fictional parity grid</title>
+<desc id="desc">FR : Une grille de quatre lignes et quatre colonnes commence au zéro choisi en haut à gauche. Chaque case indique sa paire de parités et ses indices. Les quatre groupes se répètent. Cette orientation appartient au dessin et ne décrit aucun capteur. EN: Four rows and columns start at a chosen top-left zero. Each cell shows its parity pair and indices. Four groups repeat. This drawing's orientation describes no sensor.</desc>
+<metadata>SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 Steve Prud'Homme. Entirely fictional explanatory diagram; no real photo or observation metadata.</metadata>
+<rect width="920" height="640" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif" fill="#17212c">
+<text x="24" y="35" font-size="24" font-weight="700">Grille fictive / Fictional grid</text>
+<text x="24" y="66" font-size="18">Groupe = (parité de ligne, parité de colonne)</text>
+<text x="24" y="91" font-size="18">Group = (row parity, column parity)</text>
+<text x="156" y="127" font-size="18">Colonne / column x →</text>
+<text x="24" y="151" font-size="16">Ligne / row y ↓</text>
+
+<text x="190" y="155" text-anchor="middle" font-size="20">x=0</text>
+<text x="290" y="155" text-anchor="middle" font-size="20">x=1</text>
+<text x="390" y="155" text-anchor="middle" font-size="20">x=2</text>
+<text x="490" y="155" text-anchor="middle" font-size="20">x=3</text>
+<text x="99" y="209" text-anchor="middle" font-size="20">y=0</text>
+<rect x="140" y="172" width="100" height="72" fill="#eef2f6" stroke="#17212c" stroke-width="2"/>
+<text x="190" y="203" text-anchor="middle" font-size="23" font-weight="700">(0,0)</text>
+<text x="190" y="227" text-anchor="middle" font-size="14">y=0, x=0</text>
+<rect x="240" y="172" width="100" height="72" fill="#dbeafe" stroke="#17212c" stroke-width="2"/>
+<text x="290" y="203" text-anchor="middle" font-size="23" font-weight="700">(0,1)</text>
+<text x="290" y="227" text-anchor="middle" font-size="14">y=0, x=1</text>
+<rect x="340" y="172" width="100" height="72" fill="#eef2f6" stroke="#17212c" stroke-width="2"/>
+<text x="390" y="203" text-anchor="middle" font-size="23" font-weight="700">(0,0)</text>
+<text x="390" y="227" text-anchor="middle" font-size="14">y=0, x=2</text>
+<rect x="440" y="172" width="100" height="72" fill="#dbeafe" stroke="#17212c" stroke-width="2"/>
+<text x="490" y="203" text-anchor="middle" font-size="23" font-weight="700">(0,1)</text>
+<text x="490" y="227" text-anchor="middle" font-size="14">y=0, x=3</text>
+<text x="99" y="281" text-anchor="middle" font-size="20">y=1</text>
+<rect x="140" y="244" width="100" height="72" fill="#dcfce7" stroke="#17212c" stroke-width="2"/>
+<text x="190" y="275" text-anchor="middle" font-size="23" font-weight="700">(1,0)</text>
+<text x="190" y="299" text-anchor="middle" font-size="14">y=1, x=0</text>
+<rect x="240" y="244" width="100" height="72" fill="#f3e8ff" stroke="#17212c" stroke-width="2"/>
+<text x="290" y="275" text-anchor="middle" font-size="23" font-weight="700">(1,1)</text>
+<text x="290" y="299" text-anchor="middle" font-size="14">y=1, x=1</text>
+<rect x="340" y="244" width="100" height="72" fill="#dcfce7" stroke="#17212c" stroke-width="2"/>
+<text x="390" y="275" text-anchor="middle" font-size="23" font-weight="700">(1,0)</text>
+<text x="390" y="299" text-anchor="middle" font-size="14">y=1, x=2</text>
+<rect x="440" y="244" width="100" height="72" fill="#f3e8ff" stroke="#17212c" stroke-width="2"/>
+<text x="490" y="275" text-anchor="middle" font-size="23" font-weight="700">(1,1)</text>
+<text x="490" y="299" text-anchor="middle" font-size="14">y=1, x=3</text>
+<text x="99" y="353" text-anchor="middle" font-size="20">y=2</text>
+<rect x="140" y="316" width="100" height="72" fill="#eef2f6" stroke="#17212c" stroke-width="2"/>
+<text x="190" y="347" text-anchor="middle" font-size="23" font-weight="700">(0,0)</text>
+<text x="190" y="371" text-anchor="middle" font-size="14">y=2, x=0</text>
+<rect x="240" y="316" width="100" height="72" fill="#dbeafe" stroke="#17212c" stroke-width="2"/>
+<text x="290" y="347" text-anchor="middle" font-size="23" font-weight="700">(0,1)</text>
+<text x="290" y="371" text-anchor="middle" font-size="14">y=2, x=1</text>
+<rect x="340" y="316" width="100" height="72" fill="#eef2f6" stroke="#17212c" stroke-width="2"/>
+<text x="390" y="347" text-anchor="middle" font-size="23" font-weight="700">(0,0)</text>
+<text x="390" y="371" text-anchor="middle" font-size="14">y=2, x=2</text>
+<rect x="440" y="316" width="100" height="72" fill="#dbeafe" stroke="#17212c" stroke-width="2"/>
+<text x="490" y="347" text-anchor="middle" font-size="23" font-weight="700">(0,1)</text>
+<text x="490" y="371" text-anchor="middle" font-size="14">y=2, x=3</text>
+<text x="99" y="425" text-anchor="middle" font-size="20">y=3</text>
+<rect x="140" y="388" width="100" height="72" fill="#dcfce7" stroke="#17212c" stroke-width="2"/>
+<text x="190" y="419" text-anchor="middle" font-size="23" font-weight="700">(1,0)</text>
+<text x="190" y="443" text-anchor="middle" font-size="14">y=3, x=0</text>
+<rect x="240" y="388" width="100" height="72" fill="#f3e8ff" stroke="#17212c" stroke-width="2"/>
+<text x="290" y="419" text-anchor="middle" font-size="23" font-weight="700">(1,1)</text>
+<text x="290" y="443" text-anchor="middle" font-size="14">y=3, x=1</text>
+<rect x="340" y="388" width="100" height="72" fill="#dcfce7" stroke="#17212c" stroke-width="2"/>
+<text x="390" y="419" text-anchor="middle" font-size="23" font-weight="700">(1,0)</text>
+<text x="390" y="443" text-anchor="middle" font-size="14">y=3, x=2</text>
+<rect x="440" y="388" width="100" height="72" fill="#f3e8ff" stroke="#17212c" stroke-width="2"/>
+<text x="490" y="419" text-anchor="middle" font-size="23" font-weight="700">(1,1)</text>
+<text x="490" y="443" text-anchor="middle" font-size="14">y=3, x=3</text>
+<rect x="579" y="181" width="32" height="32" fill="#eef2f6" stroke="#17212c" stroke-width="2"/>
+<text x="626" y="204" font-size="20" font-weight="700">(0,0)</text>
+<text x="626" y="229" font-size="15" font-weight="400">ligne paire, colonne paire</text>
+<text x="626" y="250" font-size="15" font-weight="400">even row, even column</text>
+<rect x="579" y="259" width="32" height="32" fill="#dbeafe" stroke="#17212c" stroke-width="2"/>
+<text x="626" y="282" font-size="20" font-weight="700">(0,1)</text>
+<text x="626" y="307" font-size="15" font-weight="400">ligne paire, colonne impaire</text>
+<text x="626" y="328" font-size="15" font-weight="400">even row, odd column</text>
+<rect x="579" y="337" width="32" height="32" fill="#dcfce7" stroke="#17212c" stroke-width="2"/>
+<text x="626" y="360" font-size="20" font-weight="700">(1,0)</text>
+<text x="626" y="385" font-size="15" font-weight="400">ligne impaire, colonne paire</text>
+<text x="626" y="406" font-size="15" font-weight="400">odd row, even column</text>
+<rect x="579" y="415" width="32" height="32" fill="#f3e8ff" stroke="#17212c" stroke-width="2"/>
+<text x="626" y="438" font-size="20" font-weight="700">(1,1)</text>
+<text x="626" y="463" font-size="15" font-weight="400">ligne impaire, colonne impaire</text>
+<text x="626" y="484" font-size="15" font-weight="400">odd row, odd column</text>
+<text x="24" y="515" font-size="18">Origine (0,0) choisie dans ce dessin : haut gauche.</text>
+<text x="24" y="541" font-size="18">Origin (0,0) chosen for this drawing: top left.</text>
+<text x="24" y="577" font-size="18">Les lettres de couleur et la réponse physique ne sont pas déduites.</text>
+<text x="24" y="603" font-size="18">Colour letters and physical response are not inferred.</text>
+</g></svg>
