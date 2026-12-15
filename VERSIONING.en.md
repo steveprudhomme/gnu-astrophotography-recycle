@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-4: `0.17.0-alpha.10` / `0.17.0a10`.** Separate 3.5-pixel initial sigma; unchanged criteria and fresh reserved benchmark passed. Real-copy execution awaits stable resources. Historical sources/results preserved; no tag/release.
+**S2D-4: `0.17.0-alpha.10` / `0.17.0a10`.** Separate 3.5-pixel initial sigma; unchanged criteria and fresh reserved benchmark passed. 14 December: bounded local pass complete, stellar criteria not met. Execution/documentation only; frozen code and version retained. Historical sources/results preserved; no tag/release.
 
 **S2D-3 retained: `0.17.0-alpha.9` / `0.17.0a9`, PR #48 (`2a0e10e`).** Reserved result 118/120; qualification refused and no real measurement. Historical sources/results preserved.
 

@@ -4180,3 +4180,114 @@ Un environnement préparé réutilisé ne constitue pas une installation Windows
 **Petite vérification.** Le nouveau départ prouve-t-il déjà une amélioration et corrige-t-il l’ancien échec ? Réponse : non.
 L’hypothèse doit être évaluée sur ses nouvelles données, en gardant l’ancien échec intact.
 Un centre conditionnel ne confirme ni identité, horloge UTC, astrométrie absolue ou mouvement de comète.
+
+
+## 73. Reprendre la mesure stellaire sans changer les règles
+
+**But.** Comprendre la reprise du 14 décembre 2026 et distinguer une exécution terminée d’un profil admis.
+Un profil admis réussit tous les contrôles requis.
+Un bilan complet peut pourtant conserver des refus.
+Le chapitre 72 conserve son état du 13 décembre ; ce chapitre décrit la suite.
+Le [guide du départ plus large](ESSAYER-DEPART-STELLAIRE-LARGE.md) explique le modèle et ses limites.
+
+Imagine une activité avec deux vérifications : la règle du jeu est prête, puis le matériel doit fonctionner.
+Le reçu vérifie les critères du protocole fictif ; les ressources permettent au programme de l’exécuter.
+Un import réussi charge les bibliothèques de calcul ; il ne mesure encore aucune étoile.
+Une bibliothèque est un ensemble de fonctions utilisé par le programme.
+
+Le plan publié conserve huit copies locales et 40 guides choisis avant le calcul.
+Un guide est une position approximative ; une empreinte est un code qui permet de comparer les octets d’un fichier.
+La reprise conserve les sources, les masques, les neuf variantes et les critères du profil qualifié.
+La version reste `0.17.0-alpha.10`, écrite `0.17.0a10` pour Python.
+Les nouveaux commits identifient les étapes documentaires ; aucun ancien résultat n’est remplacé.
+Aucun USB, catalogue ou nouveau réglage n’intervient dans cette reprise.
+
+### Préparer un atelier de lecture entièrement fictif
+
+Cet atelier utilise le bilan créé au [chapitre 72](#72-essayer-une-largeur-de-départ-plus-grande).
+Si ce bilan manque, suivre d’abord son exercice ouvert dans une sortie neuve.
+Les commandes ci-dessous lisent des fichiers ; elles ne lancent aucun nouvel ajustement.
+Ouvrir PowerShell à la racine du projet.
+
+1. Lire la version publique dans son fichier.
+
+```powershell
+Get-Content .\VERSION
+```
+
+**À vérifier.** Le fichier indique `0.17.0-alpha.10` pour cette reprise.
+Le coordinateur vérifie aussi la version du module et les métadonnées du paquet installé.
+Une métadonnée est un renseignement décrivant le paquet ou une image.
+
+2. Afficher l’espace disponible sur les deux disques.
+
+```powershell
+Get-PSDrive C,D | Select-Object Name,@{Name='Free_GiB';Expression={[math]::Round($_.Free/1GB,2)}}
+```
+
+**À vérifier.** La colonne `Free_GiB` donne l’espace libre en Gio, arrondi à deux décimales.
+Dans cette expression PowerShell, `1GB` représente `1` Gio.
+L’espace disque conserve les fichiers ; la mémoire disponible sert aux calculs en cours.
+Une valeur de disque libre ne suffit donc pas à vérifier une allocation de mémoire.
+
+3. Lire les états du bilan fictif avant ses images.
+
+```powershell
+$bilan = Get-Content .\local\etoiles-prf-large-mesures\measurement.json -Raw | ConvertFrom-Json
+$bilan | Select-Object execution_complete, accepted_star_count, accepted_nonreference_registration_count, reference_identity_accepted, all_inputs_unchanged, qualification_admitted, comet_fit_run, motion_validated
+```
+
+Un recalage rapproche les positions stellaires de deux images par déplacement et rotation, sans redimensionnement.
+Un contrôle d’intégrité compare les empreintes avant et après le traitement.
+
+| Champ | Valeur de l’exercice fictif conservé | Sens |
+|---|---|---|
+| `execution_complete` | `true` | Traitements et contrôles requis terminés |
+| `accepted_star_count` | `40` | Profils admis dans cet exercice ouvert |
+| `accepted_nonreference_registration_count` | `7` | Recalages admis hors référence |
+| `reference_identity_accepted` | `true` | Référence comparée à elle-même, sans contrôle indépendant |
+| `all_inputs_unchanged` | `true` | Entrées et sources contrôlées intactes |
+| `qualification_admitted` | `false` | Cet exercice ouvert ne fournit pas de reçu réservé |
+| `comet_fit_run`, `motion_validated` | `false` | Ni ajustement de comète ni mouvement validé |
+
+Ces valeurs appartiennent aux images inventées du chapitre 72.
+Elles ne sont pas les comptes de la passe Seestar du 14 décembre.
+Le code `0` décrit une exécution complète ; les états d’admission restent à lire séparément.
+Un profil refusé conserve sa cause ; le programme ne choisit pas une variante favorable pour le remplacer.
+
+![Exemple entièrement fictif conservé : carrés E0 d’identité et cercles des deux contrôles pour les autres époques](images/etoiles-prf-large-exemple-controles.png)
+
+**Lire sans image.** Deux contrôles sont représentés pour chaque époque fictive.
+`E0` porte des carrés : cette référence est comparée à elle-même.
+Les cercles des autres époques indiquent les contrôles admis dans cet exemple.
+La ligne fixe la limite de `1.5` pixel ; le texte et les formes complètent la couleur.
+Cette figure déjà vérifiée illustre l’exercice ouvert ; le bilan réel reste distinct et privé.
+
+### Lire le constat public de la reprise
+
+Les ressources disque sont restaurées et les cinq copies actives du dépôt sont synchronisées.
+Le contrôle sans image importe les bibliothèques et admet le reçu exact avant pixels.
+L’incident OpenBLAS du 13 décembre reste conservé ; sa cause exacte n’est pas établie.
+
+La passe locale sur les huit copies s’achève avec le code `0` et une intégrité finale vérifiée.
+Ses critères stellaires ne sont toutefois pas satisfaits ; les comparaisons dépendantes restent indisponibles.
+Un refus décrit les critères du modèle ; il ne prouve pas qu’une étoile est absente.
+Un optimiseur cherche des paramètres qui décrivent les pixels.
+Il peut annoncer une convergence et échouer encore aux contrôles requis du profil.
+Les parités groupent les pixels selon les indices pairs ou impairs des lignes et colonnes.
+Un résidu est la différence entre une valeur des données et celle du modèle.
+Cohérence entre parités et critères de résidu restent requis après la convergence numérique.
+Un profil de référence refusé rend les comparaisons dépendantes indisponibles.
+Une comparaison indisponible ne possède aucun résidu de recalage mesuré.
+Un diagnostic distinct doit expliquer les refus avant une autre expérience, en gardant les critères fixés.
+Les comptes détaillés, les positions, les mesures et les nouvelles vues réelles restent dans les rapports privés.
+
+Le jalon `T1` reste ouvert.
+Cette reprise ne qualifie ni comète, mouvement, identité, horloge UTC ou astrométrie absolue.
+UTC est une référence de temps ; l’astrométrie relie les positions de l’image à celles du ciel.
+Les sources et seuils restent inchangés ; le réservé connu n’est pas rejoué.
+Un essai interrompu reste conservé avant toute reprise dans une sortie neuve.
+
+**Petite vérification.** Le code `0` suffit-il pour conclure que tous les profils sont admis ? Réponse : non.
+Lire l’intégrité, chaque état et ses causes avant d’interpréter un résultat.
+L’objectif accompagné dès 10 ans ne constitue pas un essai enfant, un audit d’accessibilité ou une certification scientifique.
