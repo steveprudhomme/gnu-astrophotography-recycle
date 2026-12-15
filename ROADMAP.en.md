@@ -5,6 +5,20 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## 14 December resume — complete TS2D4-08 on eight local copies
+
+PR #49 is merged at `0367685`. Disk resources are restored. Five active checkouts are synchronized; the installed package reports `0.17.0a10`. Imports work and exact receipt `7c6672a2` is admitted before pixels. This check opened no image.
+
+This resumes the published protocol. No scientific source, value, mask, guide, reference or criterion changes. Keep `0.17.0-alpha.10`; new commits identify execution and documentation. No known reserved replay, USB, catalogue, astronomical network or general survey. New real results and media stay private.
+
+- [x] **RS4-01 — Restore and verify.** Coordinator: synchronize without overwriting, check versions, known disk/memory resources and image-free imports. Preserve former allocation failures as historical evidence without an invented cause.
+- [ ] **RS4-02 — Verify evidence before pixels.** Coordinator: hash the receipt, frozen sources, libraries, five parents, manifests and reserved arrays without decoding. Check eight copies, their local originals and 40 sealed guides. No new choice or original storage access.
+- [ ] **RS4-03 — Run one bounded pass.** Coordinator only: prepared private guard, new `local/s2d4-real-first` output, one decode per frame and five profiles. Unchanged S1 guards: ten minutes, peak below 4 GiB, available memory above 1 GiB and loading/disk reserves. Retain progress, refusals and interruptions. No comet fit, motion, UTC or absolute-astrometry qualification.
+- [ ] **RS4-04 — Review without refitting.** Diagnostic agent: only private `local/s2d4-resume-2026-12-14/diagnostic-review.md`. Verification agent: `verification-review.md` in that same directory. Read JSON/CSV, resources and hashes; no new FITS, fit, tuning or choice. Distinguish complete execution, admitted profiles and E0 identity by construction. Internal review is not independent scientific certification.
+- [ ] **RS4-05 — Explain and publish.** Dedicated documentation agent: `docs/ESSAYER-DEPART-STELLAIRE-LARGE.md`, English mirror and tutorial 73 in both languages. Preserve the 72 historical chapters. Use previously verified synthetic figures with descriptions; no invented screenshot or new public real image. Explain commands, verifiable outcomes, refusals and resumption under project writing rules. Coordinator: README, CHANGELOG, VERSIONING and affected status, privacy/evidence checks, commit, push and PR integration.
+
+Agents do not commit, branch or change parameters. Heavy work remains sequential. The coordinator checks shared quota between steps; stop safely at 50% remaining without artificial consumption. Publish this addition before real execution.
+
 ## T1-S2D-4 — try a wider stellar start with a new reserved benchmark
 
 Baseline: PR #48 merged into `main`, commit `2a0e10e`, version `0.17.0-alpha.9`. S2D-3 recovers 118 of 120 required centres. Two radius-10 cases stay at their guide with zero responses. Their full numerical cause remains open; the now-known reserved set cannot qualify a tuned replacement.

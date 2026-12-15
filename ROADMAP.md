@@ -4,6 +4,20 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## Reprise du 14 décembre — terminer TS2D4-08 sur huit copies locales
+
+La PR #49 est intégrée, commit `0367685`. Les ressources disque sont restaurées. Les cinq copies actives sont synchronisées ; le paquet installé affiche `0.17.0a10`. Le contrôle d’import fonctionne et le reçu exact `7c6672a2` est admis avant pixels. Ce contrôle n’a ouvert aucune image.
+
+Cette reprise exécute le protocole déjà publié. Aucune source scientifique, valeur, masque, guide, référence ou critère n’est modifié. La version `0.17.0-alpha.10` est conservée ; les nouveaux commits identifient l’exécution et sa documentation. Aucun rejeu du réservé connu, USB, catalogue, réseau astronomique ou traitement général. Les résultats et images réels restent privés.
+
+- [x] **RS4-01 — Restaurer et vérifier.** Coordinateur : synchronisation sans écrasement, versions cohérentes, ressources disque/mémoire connues et contrôle d’import sans image. Conserver les anciennes erreurs d’allocation comme faits historiques, sans cause inventée.
+- [ ] **RS4-02 — Vérifier les preuves avant pixels.** Coordinateur : reçu, source figée, bibliothèques, cinq parents, manifestes et tableaux réservés contrôlés par empreinte seulement. Vérifier les huit copies, leurs originaux locaux et les 40 guides scellés. Aucun nouveau choix ou accès au support d’origine.
+- [ ] **RS4-03 — Exécuter une passe bornée.** Coordinateur seulement : garde privé déjà préparé, sortie neuve `local/s2d4-real-first`, une lecture par pose et cinq profils. Gardes S1 inchangées : dix minutes, pic inférieur à 4 Gio, mémoire disponible supérieure à 1 Gio et réserves de chargement/disque. Conserver progression, refus et toute interruption. Aucun ajustement de comète, mouvement ou qualification UTC/astrométrique.
+- [ ] **RS4-04 — Relire sans refaire les calculs.** Agent diagnostic : seul rapport privé `local/s2d4-resume-2026-12-14/diagnostic-review.md`. Agent vérification : `verification-review.md` dans ce même dossier. Lire JSON/CSV, ressources et empreintes ; aucun nouveau FITS, ajustement, réglage ou choix. Distinguer exécution complète, profils admis et référence E0 définie par construction. Une revue interne ne constitue pas une certification scientifique indépendante.
+- [ ] **RS4-05 — Expliquer et publier.** Agent documentaire dédié : `docs/ESSAYER-DEPART-STELLAIRE-LARGE.md`, miroir anglais et ajout du tutoriel 73 FR/EN. Garder les 72 chapitres historiques intacts. Utiliser les figures fictives déjà vérifiées avec leur description ; aucune capture inventée ou nouvelle image réelle publique. Expliquer commandes, résultat vérifiable, refus et reprise dans les deux langues selon les normes du projet. Coordinateur : README, CHANGELOG, VERSIONING et statuts concernés, contrôle final des preuves privées, commit, publication et intégration par PR.
+
+Les agents ne committent pas et ne changent ni branche ni paramètres. Les calculs lourds restent séquentiels. Le coordinateur contrôle le quota entre étapes ; arrêt au premier point sûr à 50 % restant, sans consommation artificielle. Publier ce complément avant la passe réelle.
+
 ## T1-S2D-4 — essayer un départ stellaire plus large, avec un autre réservé
 
 Départ : PR #48 intégrée dans `main`, commit `2a0e10e`, version `0.17.0-alpha.9`. S2D-3 récupère 118 centres sur 120 exigés. Deux variantes de rayon 10 restent au guide avec réponses nulles. Leur cause numérique complète reste à établir ; aucun réglage ne peut qualifier ce réservé désormais connu.
