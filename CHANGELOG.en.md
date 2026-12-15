@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.12 — independent group profiles, 15 December 2026
+
+- Separate experimental model: four centres/shapes and twenty states, without a global centre or registration. Historical engines, criteria and results remain intact.
+- Five free-shape variants per group, full nine/seven-parameter covariance and retained numerical controls. This distinct contract does not reproduce the historical nine shared-centre variants.
+- Fresh 32-array open exercise with different guides/noise. Source/input hashes and sealed predictions precede comparison; success is not presumed.
+- All 68 new tests pass. Clean export, historical checks and complete exercise remain to run. The private launcher retains its null-device correction and initial XDG warning; no numerical tuning.
+- Coherent `0.17.0-alpha.12` / `0.17.0a12`. No real FITS, new receipt, USB, astronomical catalogue, tag/release or `gar` command change.
+
 ## 0.17.0-alpha.11 — synthetic parity diagnostic, 14–15 December 2026
 
 - Separate tool: 32 open cases cross centres, shapes, index origin and noise. Independent GL32/64 integration; wide_start model and all its thresholds retained.
