@@ -40,6 +40,8 @@ Le [premier profil stellaire](docs/MESURER-ETOILES-PRF.md) conserve son résulta
 Le [départ stellaire plus large](docs/ESSAYER-DEPART-STELLAIRE-LARGE.md) passe un nouveau banc fictif : 120/120 centres et 21/21 recalages.
 La passe locale prévue est complète, mais les critères stellaires ne sont pas satisfaits ; T1 reste ouvert.
 Le [guide des parités](docs/EXAMINER-GEOMETRIE-PARITES.md) distingue les indices de pixels, les métadonnées et les inconnues géométriques.
+Le [diagnostic fictif du centre commun](docs/DIAGNOSTIQUER-CENTRE-PARITES.md) isole les effets du centre, de la largeur et du bruit.
+Il admet les huit cas alignés de même largeur et refuse les 24 cas perturbés ; cela n’explique aucune image réelle à lui seul.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.

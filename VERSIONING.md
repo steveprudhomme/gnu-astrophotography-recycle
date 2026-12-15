@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-6 : `0.17.0-alpha.11` / `0.17.0a11`.** Nouveau diagnostic fictif ouvert, séparé des modèles et critères conservés. Il observe les hypothèses de centre et de forme ; il ne qualifie aucun profil réel. Les versions et sources des anciens reçus restent leurs références historiques. Aucun changement de commande `gar` ou tag/release.
+**S2D-6 : `0.17.0-alpha.11` / `0.17.0a11`.** Nouveau diagnostic fictif ouvert, séparé des modèles et critères conservés. Il observe les hypothèses de centre et de forme ; il ne qualifie aucun profil réel. Les versions et sources des anciens reçus restent leurs références historiques. Aucun changement de commande `gar` ou tag/release. Le diagnostic propre fournit 32 résultats, dont huit admis ; il ne remplace aucun reçu historique.
 
 **S2D-4 : `0.17.0-alpha.10` / `0.17.0a10`.** Sigma initial séparé de 3,5 pixels ; critères inchangés et nouveau réservé passé. 14 décembre : passe locale bornée complète, critères stellaires non satisfaits. Exécution/documentation seules ; code gelé et version conservés. Sources/résultats historiques conservés ; aucun tag/release.
 

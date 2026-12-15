@@ -40,6 +40,8 @@ The [earlier stellar profile](docs/en/MESURER-ETOILES-PRF.md) retains its reserv
 The [wider stellar start](docs/en/ESSAYER-DEPART-STELLAIRE-LARGE.md) passes a fresh synthetic benchmark: 120/120 centres and 21/21 registrations.
 The planned local pass is complete, but stellar acceptance criteria are not met; milestone T1 remains open.
 The [parity guide](docs/en/EXAMINER-GEOMETRIE-PARITES.md) distinguishes pixel indices, metadata and unknown geometry.
+The [synthetic common-centre diagnostic](docs/en/DIAGNOSTIQUER-CENTRE-PARITES.md) separates centre, width and noise effects.
+It accepts the eight aligned equal-width cases and refuses the 24 perturbed cases; this alone explains no real image.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.

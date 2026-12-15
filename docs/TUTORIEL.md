@@ -4409,3 +4409,191 @@ Le jalon `T1` reste ouvert ; une autre hypothèse demande un plan distinct avant
 **Petite vérification.** Une lettre `G` prouve-t-elle une sensibilité mesurée au vert ? Réponse : non.
 Elle appartient à une déclaration ; la réponse physique demande une autre preuve.
 Le schéma complète le texte ; aucune conformité d’accessibilité ou vérification par un débutant n’est annoncée.
+
+
+## 75. Tester un centre commun avec des images inventées
+
+**But.** Comprendre ce que le modèle suppose lorsque plusieurs groupes de pixels partagent un seul centre.
+Le [guide du diagnostic de centre](DIAGNOSTIQUER-CENTRE-PARITES.md) fournit la recette complète, les commandes et le dépannage.
+La version de cette livraison est `0.17.0-alpha.11` / `0.17.0a11`.
+Les 32 images de ce chapitre sont entièrement fictives.
+Aucune photo réelle, archive USB ou requête astronomique n’intervient.
+Le modèle historique, ses seuils et ses résultats restent inchangés.
+L’atelier est ouvert : les facteurs sont connus ; ce n’est pas un nouveau réservé.
+Un réservé est un jeu d’évaluation distinct, avec réponses cachées jusqu’au gel des prédictions.
+Le but accompagné dès 10 ans ne constitue pas un essai enfant ou un niveau scolaire vérifié.
+
+### Poser une question que l’on peut vérifier
+
+Une parité regroupe les cases selon les indices pairs ou impairs des lignes et colonnes.
+Les indices commencent à zéro.
+Les groupes `p00`, `p01`, `p10`, `p11` utilisent `(ligne modulo 2, colonne modulo 2)`.
+Modulo `2` désigne le reste de la division par deux : `0` pour pair, `1` pour impair.
+Ces groupes ne portent aucun nom de couleur physique démontrée.
+
+Un profil décrit comment la lumière se répartit autour d’un centre.
+La largeur `sigma` décrit son étalement, en pixels.
+Un facteur est une propriété dont on compare plusieurs états connus.
+Un plan factoriel croise tous ces états selon une recette fixée.
+
+| Facteur | État `0` | État `1` |
+|---|---|---|
+| Centre `C` | Centres tous égaux à `c0` | `p00/p11` à `−1` pixel horizontal, `p01/p10` à `+1` |
+| Forme `F` | Sigmas tous égaux à `2` | Sigmas `1,2,3,2` pour `p00,p01,p10,p11` |
+| Position `P` | `c0=(40,40)` | `c0=(41,41)` |
+
+Les coordonnées sont écrites `(x,y)` : colonne, puis ligne.
+Le guide reste `c0` avant chaque ajustement.
+Dans `C1`, les quatre centres déclarés occupent deux positions distinctes.
+`c0` est alors seulement une moyenne conventionnelle, sans vrai centre commun à mesurer.
+Une distance à `c0` ne devient donc pas une erreur physique envers un centre commun.
+
+![Schéma entièrement fictif du centre partagé C0, des centres séparés C1 et des largeurs F0/F1](images/diagnostic-centre-parites.svg)
+
+**Lire sans image.** Les quatre groupes de `C0` restent sur la verticale du guide.
+Dans `C1`, `p00/p11` sont un pixel à gauche ; `p01/p10` sont un pixel à droite.
+Le trait central désigne uniquement la moyenne conventionnelle dans `C1`.
+Les lignes sont séparées pour la lecture ; leur hauteur ne représente pas la coordonnée `y`.
+Les largeurs sont toutes `2` dans `F0` et `1,2,3,2` dans `F1`.
+Les libellés complètent les formes ; aucune couleur physique n’est attribuée.
+Ce schéma décrit la recette ; il n’est pas une capture d’application ou une image observée.
+
+### Comprendre ce qui reste identique
+
+Chaque tableau mesure `81 × 81` pixels et contient une source isolée.
+Le fond vaut `8000` ADU ; ADU est l’unité numérique de l’image.
+Le coefficient de flux intégré vaut `200000` ADU par groupe, sans être la somme des seuls pixels échantillonnés.
+Toutes les formes sont circulaires, sans corrélation.
+Aucune pente, saturation, valeur manquante ou coupure n’est ajoutée.
+
+`N0` est sans bruit ajouté.
+`N1`, `N2`, `N3` emploient un bruit gaussien d’écart type `250` ADU.
+Le bruit est une variation ajoutée ; son écart type décrit l’étalement de ces variations.
+Une réalisation est un tirage particulier de ce bruit.
+Le même tableau de bruit sert aux quatre combinaisons `C/F` de chaque couple `P/N`.
+Ce bruit apparié facilite la comparaison, sans constituer quatre tirages indépendants.
+La graine `2026121406 + 10 × P + N` permet de reproduire chaque tirage bruité.
+Les facteurs `2 × 2 × 2 × 4` donnent `32` cas : huit sans bruit et 24 bruités.
+
+### Refaire les trois opérations séparément
+
+**Prérequis.** Utiliser les dépendances de [l’installation](../INSTALL.md) et la version livrée avec ce diagnostic.
+Ouvrir PowerShell à la racine du projet.
+Vérifier les ressources disponibles avant les calculs ; le temps nécessaire dépend de l’ordinateur.
+La passe surveillée garde dix minutes, un pic inférieur à `4` Gio et plus de `1` Gio de mémoire disponible.
+Les commandes seules ne remplacent pas cette surveillance extérieure.
+Choisir une arborescence neuve sous `local/` ; conserver tout essai antérieur.
+Ne pas changer les sources ou dépendances entre les trois opérations.
+Si une étape rend `2`, arrêter l’atelier et conserver son message avant la suite.
+
+1. Déclarer la racine autorisée de cet atelier.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**À vérifier.** Cette variable ne vaut que pour la session PowerShell et ses processus enfants.
+Les sorties suivantes restent dans le sous-dossier `local/` de cette racine.
+
+2. Préparer les tableaux fictifs dans une sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_parity_model.py prepare local/parites-centre-demo/inputs
+$LASTEXITCODE
+```
+
+**À vérifier.** La préparation réussie produit `manifest.json`, `truth.json` et les tableaux dans `arrays/`.
+Les réponses restent séparées du manifeste lu pour prédire.
+
+3. Produire les prédictions sans ouvrir les réponses.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_parity_model.py predict local/parites-centre-demo/inputs/manifest.json --output local/parites-centre-demo/predictions
+$LASTEXITCODE
+```
+
+**À vérifier.** Une passe complète produit `predictions.json` et `prediction-seal.json`.
+Le sceau doit exister avant la comparaison.
+
+4. Comparer les prédictions scellées aux réponses.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_parity_model.py compare local/parites-centre-demo/inputs/manifest.json --predictions local/parites-centre-demo/predictions/predictions.json --output local/parites-centre-demo/comparison
+$LASTEXITCODE
+```
+
+**À vérifier.** La comparaison réussie produit `comparison.json` et rend `0`.
+Un refus scientifique peut appartenir à une exécution complète de code `0`.
+Un lot incomplet ou une intégrité refusée rend `2` ; conserver son message et ses fichiers.
+
+5. Lire les états du bilan fictif.
+
+```powershell
+$comparaison = Get-Content .\local\parites-centre-demo\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object complete, exit_code, case_count, accepted, reserved_validation, real_physical_cause_demonstrated | ConvertTo-Json
+$comparaison.aligned_noiseless_controls | Select-Object case_id, accepted, common_centre_error_pixels | ConvertTo-Json -Depth 4
+```
+
+**À vérifier.** Lire les admissions séparément de l’état d’exécution complète.
+Les deux témoins correspondent à `C0/F0/N0`, aux deux positions.
+Leur admission ne qualifie aucune image réelle.
+
+
+### Résultat fictif reproduit le 15 décembre 2026
+
+L’export propre reprend les sources figées au commit `7e9ad2f`.
+Ses `754` contenus Git sont vérifiés ; les `16` FITS publics sont exclus de cet export.
+Les `166` contrôles ciblés réussissent : `43` pour le nouvel outil et `123` pour le profil conservé.
+L’interpréteur préparé et ses dépendances sont réutilisés, sans installation neuve dans l’export.
+Les trois phases surveillées se terminent avec le code `0` ; sources et entrées restent intactes.
+La surveillance du benchmark suit le processus réel de calcul, pas seulement son lanceur.
+Les commandes ci-dessus montrent l’interpréteur habituel dans `.venv` ; l’export utilise le chemin de l’interpréteur préparé.
+Les mêmes phases et arguments ont été exercés avec ce chemin adapté.
+
+| Cas fictifs | Admis sans bruit, sur 2 | Admis avec bruit, sur 6 | Refusés, sur 8 |
+|---|---:|---:|---:|
+| `C0/F0` | 2 | 6 | 0 |
+| `C1/F0` | 0 | 0 | 8 |
+| `C0/F1` | 0 | 0 | 8 |
+| `C1/F1` | 0 | 0 | 8 |
+
+Les deux témoins `C0/F0/N0` sont admis.
+Le bruit seul n’empêche pas l’admission des six cas `C0/F0` bruités de ce lot.
+Les cas à centres séparés ou largeurs différentes sont refusés dans cette recette.
+L’erreur maximale envers le centre commun vaut `0.065499` pixel parmi les huit cas `C0/F0` admis.
+Cette valeur est conditionnelle à leur admission ; elle ne décrit pas les cas refusés ou `C1`.
+Dans `C1`, `common_centre_error_pixels` reste `null` : aucun vrai centre commun n’est défini.
+
+Les `288` états comprennent `120` états admis, `48` refusés et `120` états `not_run_primary_refused`.
+Un état de variante admis ne signifie pas que le profil complet est admis.
+Le lot conserve `56` contrastes appariés descriptifs, sans indépendance statistique supposée.
+Un contraste est ici la différence entre deux cas reliés par un facteur prévu.
+Il ne fournit pas une nouvelle preuve physique.
+`reserved_validation=false` et `real_physical_cause_demonstrated=false` restent explicites.
+Aucun taux de refus n’était imposé ; ces résultats ne relâchent aucun critère.
+
+
+
+### Lire les limites avant de conclure
+
+Un optimiseur cherche des paramètres pour décrire une image.
+Sa convergence signifie que la recherche s’arrête selon ses règles ; elle ne garantit pas l’admission du profil.
+Un résidu est la différence entre une valeur de l’image et sa prédiction.
+Une variante est un ajustement de vérification prévu à l’avance.
+Les neuf variantes, les refus et les états non exécutés restent dans les résultats.
+Un état non exécuté ne vaut pas une mesure nulle.
+
+Comparer d’abord les deux témoins `C0/F0/N0`, puis le bruit, les centres, les formes et leur combinaison.
+Si les deux témoins échouent, examiner génération et conventions sans relâcher les seuils.
+Les statistiques des cas admis restent conditionnelles à leur admission.
+Dans `C1`, décrire un écart à la moyenne conventionnelle, sans inventer une erreur physique commune.
+Tout résultat inattendu reste conservé.
+
+Cette expérience n’est ni une calibration, un taux de faux positifs ou une recherche de mobiles.
+Une sensibilité sur du fictif ne démontre aucune cause réelle.
+Le jalon `T1` reste ouvert ; un autre profil demande un plan et une qualification distincts.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables en français et en anglais.
+
+**Petite vérification.** Dans `C1`, le guide prouve-t-il un vrai centre commun ? Réponse : non.
+Il représente seulement une moyenne conventionnelle de centres déclarés séparés.
+Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.

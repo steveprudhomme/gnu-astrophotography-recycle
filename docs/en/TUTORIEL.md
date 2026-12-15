@@ -4413,3 +4413,191 @@ Milestone `T1` stays open; another hypothesis needs a separate plan before its t
 **Short check.** Does letter `G` prove measured sensitivity to green? Answer: no.
 It belongs to a declaration; physical response requires other evidence.
 The diagram supplements the text; no accessibility conformity or beginner verification is claimed.
+
+
+## 75. Test a shared centre with invented images
+
+**Goal.** Understand what the model assumes when several pixel groups share one centre.
+The [centre-diagnostic guide](DIAGNOSTIQUER-CENTRE-PARITES.md) provides the complete recipe, commands and troubleshooting.
+The delivered version is `0.17.0-alpha.11` / `0.17.0a11`.
+The 32 images in this chapter are entirely synthetic.
+No real photograph, USB archive or astronomical request is involved.
+The historical model, its thresholds and results stay unchanged.
+This is an open diagnostic with known factors, not a new reserved benchmark.
+A reserved benchmark is a separate evaluation set, with answers hidden until predictions are frozen.
+The accompanied age-10 goal is not a child trial or verified school level.
+
+### Ask a question that can be checked
+
+Parity groups cells by even or odd row and column indices.
+Indices start at zero.
+Groups `p00`, `p01`, `p10`, `p11` use `(row modulo 2, column modulo 2)`.
+Modulo `2` means the remainder after division by two: `0` for even, `1` for odd.
+These groups have no demonstrated physical colour name.
+
+A profile describes how light is distributed around a centre.
+Width `sigma` describes its spread, in pixels.
+A factor is a property whose known states are compared.
+A factorial design crosses all those states according to a fixed recipe.
+
+| Factor | State `0` | State `1` |
+|---|---|---|
+| Centre `C` | All centres equal `c0` | `p00/p11` at horizontal `−1` pixel, `p01/p10` at `+1` |
+| Shape `F` | All sigmas equal `2` | Sigmas `1,2,3,2` for `p00,p01,p10,p11` |
+| Position `P` | `c0=(40,40)` | `c0=(41,41)` |
+
+Coordinates are written `(x,y)`: column, then row.
+The guide stays `c0` before every fit.
+In `C1`, the four declared centres occupy two distinct positions.
+Here, `c0` is only a conventional mean, with no true shared centre to measure.
+A distance to `c0` therefore does not become a physical error relative to a shared centre.
+
+![Entirely synthetic diagram of shared centre C0, separate centres C1 and F0/F1 widths](../images/diagnostic-centre-parites.svg)
+
+**Read without the image.** The four `C0` groups stay on the guide’s vertical line.
+In `C1`, `p00/p11` are one pixel left; `p01/p10` are one pixel right.
+The central line identifies only the conventional mean in `C1`.
+Rows are separated for reading; their height does not represent coordinate `y`.
+Widths all equal `2` in `F0` and `1,2,3,2` in `F1`.
+Labels supplement shapes; no physical colour is assigned.
+This diagram describes the recipe; it is not an application screenshot or observed image.
+
+### Understand what stays identical
+
+Each array measures `81 × 81` pixels and contains one isolated source.
+The background is `8000` ADU; ADU is the image’s numerical unit.
+The integrated flux coefficient is `200000` ADU per group, not the sum of its sampled pixels.
+All shapes are circular, with zero correlation.
+No slope, saturation, missing value or clipping is added.
+
+`N0` has no added noise.
+`N1`, `N2`, `N3` use Gaussian noise with standard deviation `250` ADU.
+Noise is added variation; its standard deviation describes that variation’s spread.
+A realization is one particular noise draw.
+The same noise array serves four `C/F` combinations for each `P/N` pair.
+This paired noise helps comparison, without constituting four independent draws.
+Seed `2026121406 + 10 × P + N` makes each noisy draw reproducible.
+Factors `2 × 2 × 2 × 4` give `32` cases: eight noiseless and 24 noisy.
+
+### Repeat the three operations separately
+
+**Prerequisites.** Use the [installation](../../INSTALL.en.md) dependencies and the version delivered with this diagnostic.
+Open PowerShell at the project root.
+Check available resources before calculation; required time depends on the computer.
+The monitored pass retains ten minutes, peak below `4` GiB and available memory above `1` GiB.
+Commands alone do not replace that external monitoring.
+Choose a new tree under `local/`; retain every earlier attempt.
+Do not change sources or dependencies between the three operations.
+If a step returns `2`, stop the workshop and retain its message before proceeding.
+
+1. Declare this workshop’s permitted root.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**Check.** This variable applies only to this PowerShell session and its child processes.
+Following outputs stay in the `local/` subfolder of that root.
+
+2. Prepare synthetic arrays in a new output.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_parity_model.py prepare local/parites-centre-demo/inputs
+$LASTEXITCODE
+```
+
+**Check.** Successful preparation creates `manifest.json`, `truth.json` and arrays in `arrays/`.
+Answers remain separate from the manifest read for prediction.
+
+3. Produce predictions without opening answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_parity_model.py predict local/parites-centre-demo/inputs/manifest.json --output local/parites-centre-demo/predictions
+$LASTEXITCODE
+```
+
+**Check.** A complete pass creates `predictions.json` and `prediction-seal.json`.
+The seal must exist before comparison.
+
+4. Compare sealed predictions with answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_parity_model.py compare local/parites-centre-demo/inputs/manifest.json --predictions local/parites-centre-demo/predictions/predictions.json --output local/parites-centre-demo/comparison
+$LASTEXITCODE
+```
+
+**Check.** Successful comparison creates `comparison.json` and returns `0`.
+A scientific refusal can belong to a complete execution with code `0`.
+An incomplete set or failed integrity returns `2`; retain its message and files.
+
+5. Read the synthetic report’s states.
+
+```powershell
+$comparaison = Get-Content .\local\parites-centre-demo\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object complete, exit_code, case_count, accepted, reserved_validation, real_physical_cause_demonstrated | ConvertTo-Json
+$comparaison.aligned_noiseless_controls | Select-Object case_id, accepted, common_centre_error_pixels | ConvertTo-Json -Depth 4
+```
+
+**Check.** Read admission separately from the complete-execution state.
+The two controls correspond to `C0/F0/N0`, at both positions.
+Their admission qualifies no real image.
+
+
+### Synthetic result reproduced on 15 December 2026
+
+The clean export uses sources frozen at commit `7e9ad2f`.
+Its `754` Git contents are verified; the `16` public FITS files are excluded from this export.
+All `166` targeted checks pass: `43` for the new tool and `123` for the retained profile.
+The prepared interpreter and dependencies are reused, without a fresh installation in the export.
+The three monitored phases finish with code `0`; sources and inputs remain unchanged.
+Benchmark monitoring follows the actual calculation process, not only its launcher.
+Commands above show the usual interpreter in `.venv`; the export uses the prepared interpreter’s path.
+The same phases and arguments were exercised with that adapted path.
+
+| Synthetic cases | Admitted noiseless, out of 2 | Admitted noisy, out of 6 | Refused, out of 8 |
+|---|---:|---:|---:|
+| `C0/F0` | 2 | 6 | 0 |
+| `C1/F0` | 0 | 0 | 8 |
+| `C0/F1` | 0 | 0 | 8 |
+| `C1/F1` | 0 | 0 | 8 |
+
+Both `C0/F0/N0` controls are admitted.
+Noise alone does not prevent admission of this set’s six noisy `C0/F0` cases.
+Cases with separate centres or different widths are refused in this recipe.
+The maximum error relative to the shared centre is `0.065499` pixel among eight admitted `C0/F0` cases.
+This value is conditional on their admission; it describes neither refused cases nor `C1`.
+In `C1`, `common_centre_error_pixels` stays `null`: no true shared centre is defined.
+
+The `288` states include `120` admitted, `48` refused and `120` `not_run_primary_refused` states.
+An admitted variant state does not mean that the complete profile is admitted.
+The set retains `56` descriptive paired contrasts, without assumed statistical independence.
+A contrast is the difference between two cases connected by a planned factor here.
+It supplies no new physical evidence.
+`reserved_validation=false` and `real_physical_cause_demonstrated=false` remain explicit.
+No refusal rate was required; these results relax no criterion.
+
+
+
+### Read limits before drawing conclusions
+
+An optimiser searches for parameters to describe an image.
+Convergence means its search stops according to its rules; it does not guarantee profile admission.
+A residual is the difference between an image value and its prediction.
+A variant is a verification fit planned in advance.
+The nine variants, refusals and not-run states remain in results.
+A not-run state is not a zero measurement.
+
+Compare the two `C0/F0/N0` controls first, then noise, centres, shapes and their combination.
+If both controls fail, examine generation and conventions without relaxing thresholds.
+Statistics for admitted cases remain conditional on their admission.
+In `C1`, describe an offset from the conventional mean, without inventing a shared physical error.
+Every unexpected result remains preserved.
+
+This experiment is neither calibration, a false-positive rate nor a moving-object search.
+Sensitivity on synthetic inputs demonstrates no real cause.
+Milestone `T1` stays open; another profile needs a separate plan and qualification.
+The [writing rules](REDACTION-ACCESSIBLE.md) still apply in French and English.
+
+**Short check.** In `C1`, does the guide establish a true shared centre? Answer: no.
+It represents only a conventional mean of separate declared centres.
+No accessibility audit, beginner trial or overall conformity is claimed.
