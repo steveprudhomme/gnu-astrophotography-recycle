@@ -5,6 +5,20 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-5 — examine the declared geometry of parity groups
+
+Baseline: resume merged by PR #50, commit `e33debb`. Local execution is complete but stellar criteria are not met. Detailed diagnosis stays private. Before choosing another model, check what the metadata can name in the mosaic.
+
+A parity group uses even/odd row and column indices. A declared colour is not a measured physical response. No calculation, threshold, guide, reference or result changes. Keep `0.17.0-alpha.10`; commits trace commands/documents. No new profile or displacement is calculated.
+
+- [ ] **TS2D5-01 — Seal inputs.** Coordinator: pin the S2D-4 report, sources and eight already selected copies. Agents may only reread JSON/code. Do not traverse archives to create another session.
+- [ ] **TS2D5-02 — Reread headers only.** Coordinator: use unchanged `gar.inventory.inspect_file` on eight explicit manifest paths. No recursive traversal or image decoding. Keep files read-only and reject image-decoder calls. Check sources/copies before and after. Full headers/raw cards stay private. Examine only dimensions, BAYERPAT, XBAYROFF, YBAYROFF and availability of useful geometry information; absence remains unknown. No USB, catalogue or astronomical network.
+- [ ] **TS2D5-03 — Examine conditional interpretations.** Diagnostic agent: private `local/s2d5-control/diagnostic-review.md`. Compare recorded parity groups with declared pattern without refitting centres. Colour mapping requires known reading direction and origin. Do not turn a missing offset into zero. This comparison confirms neither atmosphere, sensor behaviour nor software error.
+- [ ] **TS2D5-04 — Verify without new measurement.** Verification agent: `local/s2d5-control/verification-review.md`. Check eight paths, hashes, read-only access, zero decodes, no network and retained results. Reuse an existing synthetic example to teach the same reader without another fit or injection. Inventory is descriptive, not astrometric qualification.
+- [ ] **TS2D5-05 — Explain and decide.** Documentation agent: `docs/EXAMINER-GEOMETRIE-PARITES.md`, English mirror and tutorial 74 FR/EN. Preserve 73 previous chapters and historical guides. Illustrate with a fictional grid and text descriptions; no new public real data/media. Coordinator: affected status, established/unknown metadata facts, separate next hypotheses, review and PR. Keep project FR/EN standards and limits; no physical or causal qualification claimed.
+
+Publish/verify this plan before additional reads. Private writes/results stay in the authorized D: base. Agents do not Git/publish, change code or read pixels. Coordinator owns commands, checks and publication.
+
 ## 14 December resume — complete TS2D4-08 on eight local copies
 
 PR #49 is merged at `0367685`. Disk resources are restored. Five active checkouts are synchronized; the installed package reports `0.17.0a10`. Imports work and exact receipt `7c6672a2` is admitted before pixels. This check opened no image.
@@ -15,7 +29,7 @@ This resumes the published protocol. No scientific source, value, mask, guide, r
 - [x] **RS4-02 — Verify evidence before pixels.** Coordinator: hash the receipt, frozen sources, libraries, five parents, manifests and reserved arrays without decoding. Check eight copies, their local originals and 40 sealed guides. No new choice or original storage access.
 - [x] **RS4-03 — Run one bounded pass.** Coordinator only: prepared private guard, new `local/s2d4-real-first` output, one decode per frame and five profiles. Unchanged S1 guards: ten minutes, peak below 4 GiB, available memory above 1 GiB and loading/disk reserves. Retain progress, refusals and interruptions. No comet fit, motion, UTC or absolute-astrometry qualification.
 - [x] **RS4-04 — Review without refitting.** Diagnostic agent: only private `local/s2d4-resume-2026-12-14/diagnostic-review.md`. Verification agent: `verification-review.md` in that same directory. Read JSON/CSV, resources and hashes; no new FITS, fit, tuning or choice. Distinguish complete execution, admitted profiles and E0 identity by construction. Internal review is not independent scientific certification.
-- [ ] **RS4-05 — Explain and publish.** Dedicated documentation agent: `docs/ESSAYER-DEPART-STELLAIRE-LARGE.md`, English mirror and tutorial 73 in both languages. Preserve the 72 historical chapters. Use previously verified synthetic figures with descriptions; no invented screenshot or new public real image. Explain commands, verifiable outcomes, refusals and resumption under project writing rules. Coordinator: README, CHANGELOG, VERSIONING and affected status, privacy/evidence checks, commit, push and PR integration.
+- [x] **RS4-05 — Explain and publish.** Dedicated documentation agent: `docs/ESSAYER-DEPART-STELLAIRE-LARGE.md`, English mirror and tutorial 73 in both languages. Preserve the 72 historical chapters. Use previously verified synthetic figures with descriptions; no invented screenshot or new public real image. Explain commands, verifiable outcomes, refusals and resumption under project writing rules. Coordinator: README, CHANGELOG, VERSIONING and affected status, privacy/evidence checks, commit, push and PR integration.
 
 Agents do not commit, branch or change parameters. Heavy work remains sequential. The coordinator checks shared quota between steps; stop safely at 50% remaining without artificial consumption. Publish this addition before real execution.
 
