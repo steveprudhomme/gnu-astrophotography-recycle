@@ -2,6 +2,8 @@
 
 **S2D-4: `0.17.0-alpha.10` / `0.17.0a10`.** Separate 3.5-pixel initial sigma; unchanged criteria and fresh reserved benchmark passed. 14 December: bounded local pass complete, stellar criteria not met. Execution/documentation only; frozen code and version retained. Historical sources/results preserved; no tag/release.
 
+**S2D-5: version retained.** Existing-reader diagnostic and bilingual documentation only; no new calculation, profile or application contract. Commits identify evidence and guide. No tag/release.
+
 **S2D-3 retained: `0.17.0-alpha.9` / `0.17.0a9`, PR #48 (`2a0e10e`).** Reserved result 118/120; qualification refused and no real measurement. Historical sources/results preserved.
 
 **T1-S2D-2 delivery: `0.17.0-alpha.8`, package `0.17.0a8`.** New experimental primitive and open numerical qualification, outside the `gar` API. No stellar centre or motion is fitted. Historical calculations/schemas remain retained; the numerical report separately uses `1.0`. No automatic tag/release.

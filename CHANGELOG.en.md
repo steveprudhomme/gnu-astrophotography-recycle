@@ -15,6 +15,8 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 **14 December continuation.** Restored disk capacity, clean checkout synchronization, installed-version check and image-free receipt admission. The guarded local pass completes with intact copies/sources and resource limits respected. Stellar criteria are not met; reference comparisons stay unavailable. Detailed real results remain private. No fit, threshold, guide, reference or application version changes. FR/EN guide and illustrated tutorial 73 distinguish completion from acceptance; T1 remains open.
 
+**14 December geometry diagnostic.** Selected-copy headers reread without pixel decoding; historical captures linked by hash. Declarations alone establish no physical orientation or response. FR/EN guide, fictional grid and tutorial 74; reader, calculations, results, criteria and version retained. T1 remains open.
+
 ## 0.17.0-alpha.9 — guided stellar profile, qualification refused, 13 December 2026
 
 - Separate native-pixel PRF fits, four Bayer responses/backgrounds, full conditional covariance and nine required variants. Historical engines/thresholds unchanged.

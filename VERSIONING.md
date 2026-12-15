@@ -2,6 +2,8 @@
 
 **S2D-4 : `0.17.0-alpha.10` / `0.17.0a10`.** Sigma initial séparé de 3,5 pixels ; critères inchangés et nouveau réservé passé. 14 décembre : passe locale bornée complète, critères stellaires non satisfaits. Exécution/documentation seules ; code gelé et version conservés. Sources/résultats historiques conservés ; aucun tag/release.
 
+**S2D-5 : version conservée.** Diagnostic par le lecteur existant et documentation bilingue seulement ; aucun nouveau calcul, profil ou contrat applicatif. Les commits identifient les preuves et le guide. Aucun tag/release.
+
 **S2D-3 conservé : `0.17.0-alpha.9` / `0.17.0a9`, PR #48 (`2a0e10e`).** Banc réservé 118/120 ; qualification refusée, aucune mesure réelle. Sources/résultats historiques conservés.
 
 **Livraison T1-S2D-2 : `0.17.0-alpha.8`, paquet `0.17.0a8`.** Nouvelle primitive expérimentale et qualification numérique ouverte, hors API `gar`. Aucun centre stellaire ou mouvement n’est ajusté. Les anciens calculs et schémas restent conservés ; le rapport numérique porte séparément `1.0`. Aucun tag/release automatique.
