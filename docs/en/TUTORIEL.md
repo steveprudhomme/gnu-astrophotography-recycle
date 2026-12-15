@@ -4358,8 +4358,8 @@ This result demonstrates neither a fresh installation nor reproduction from a cl
 
 ```powershell
 $inventaire = Get-Content .\local\parites-geometrie-inventaire\manifest.json -Raw | ConvertFrom-Json
-$inventaire | Select-Object program_version, read_mode, pixels_loaded
-$inventaire.summary | Select-Object files, hdus, duplicates
+$inventaire | Select-Object program_version, read_mode, pixels_loaded | ConvertTo-Json
+$inventaire.summary | Select-Object files, hdus, duplicates | ConvertTo-Json
 ```
 
 **Check.** The example reports `0.17.0a10`, `readonly`, `pixels_loaded=false`, `files=8`, `hdus=8` and `duplicates=0`.

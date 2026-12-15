@@ -112,8 +112,8 @@ La commande publique ne reproduit pas toutes les gardes privées du diagnostic c
 
 ```powershell
 $inventaire = Get-Content .\local\parites-geometrie-inventaire\manifest.json -Raw | ConvertFrom-Json
-$inventaire | Select-Object program_version, read_mode, pixels_loaded
-$inventaire.summary | Select-Object files, hdus, duplicates
+$inventaire | Select-Object program_version, read_mode, pixels_loaded | ConvertTo-Json
+$inventaire.summary | Select-Object files, hdus, duplicates | ConvertTo-Json
 ```
 
 **À vérifier.** Le programme indique `0.17.0a10`, le mode `readonly` et `pixels_loaded=false`.
