@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-6: `0.17.0-alpha.11` / `0.17.0a11`.** New open synthetic diagnostic, separate from retained models and criteria. It observes centre/shape assumptions and qualifies no real profile. Historical receipts retain their original source/version references. No `gar` command change or tag/release.
+
 **S2D-4: `0.17.0-alpha.10` / `0.17.0a10`.** Separate 3.5-pixel initial sigma; unchanged criteria and fresh reserved benchmark passed. 14 December: bounded local pass complete, stellar criteria not met. Execution/documentation only; frozen code and version retained. Historical sources/results preserved; no tag/release.
 
 **S2D-5: version retained.** Existing-reader diagnostic and bilingual documentation only; no new calculation, profile or application contract. Commits identify evidence and guide. No tag/release.

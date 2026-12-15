@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.11 — synthetic parity diagnostic, 14 December 2026
+
+- Separate experimental tool: 32 open cases cross centres, shapes, index origin and noise. Independent GL32/64 integration; wide_start model and all its thresholds retained.
+- Separate preparation, prediction and comparison, before/after hashes and a complete ledger sealed before answers. Refusals and interruptions remain distinct; differing-centre cases have no imposed true shared centre.
+- Development checks: 160 passes on the first launch; six historical checks then pass with the corrected launcher base directory. No historical code changed. Clean export and full diagnostic remain to run before the outcome.
+- Coherent `0.17.0-alpha.11` / `0.17.0a11`. No new `gar` command, real data, moving-object search, physical qualification, tag or release.
+
 ## 0.17.0-alpha.10 — wider start, nominal qualification, 13 December 2026
 
 - Separate frozen-source copies with one initial sigma of 3.5 native pixels. All previous profiles and acceptance criteria retained.

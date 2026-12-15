@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.11 — diagnostic fictif des parités, 14 décembre 2026
+
+- Nouvel outil expérimental séparé : 32 cas ouverts croisent centres, formes, origine des indices et bruit. Intégration GL32/64 indépendante ; modèle wide_start et tous ses seuils conservés.
+- Préparation, prédiction et comparaison séparées, empreintes avant/après et liste scellée avant réponses. Refus et interruptions restent distincts ; aucun centre commun physique imposé aux cas dont les centres diffèrent.
+- Développement vérifié : 160 contrôles réussis au premier lancement, six anciens contrôles ensuite réussis avec la base de dossier corrigée. Aucun code historique modifié. Export propre et diagnostic complet restent à exécuter avant le bilan.
+- Versions `0.17.0-alpha.11` / `0.17.0a11` cohérentes. Aucune nouvelle commande `gar`, donnée réelle, recherche de mobile, qualification physique, tag ou release.
+
 ## 0.17.0-alpha.10 — départ large, qualification nominale, 13 décembre 2026
 
 - Copies séparées des calculs gelés, avec sigma initial unique de 3,5 pixels natifs. Tous les anciens profils et critères conservés.
