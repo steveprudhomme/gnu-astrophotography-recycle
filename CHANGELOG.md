@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.11 — diagnostic fictif des parités, 14–15 décembre 2026
+
+- Nouvel outil séparé : 32 cas ouverts croisent centres, formes, origine des indices et bruit. Intégration GL32/64 indépendante ; modèle wide_start et tous ses seuils conservés.
+- Export propre de 754 fichiers vérifiés, 16 FITS exclus. Les 166 contrôles passent, dont 43 nouveaux. Six échecs initiaux de base de lancement sont conservés puis résolus sans changement historique.
+- Trois phases terminent avec code 0 : 32 résultats, 288 états de variantes et 56 contrastes descriptifs. Prédictions scellées avant réponses ; sources et entrées intactes. Pic observé du calcul de prédiction : 127856640 octets, selon le vrai PID.
+- Huit cas à centre et largeur communs admis ; les 24 cas aux centres ou largeurs différents refusés. Deux témoins alignés sans bruit admis. Aucun taux de refus exigé ; ces résultats ne démontrent aucune cause réelle ou couverture scientifique.
+- Guide FR/EN, figure fictive et tutoriel 75. Versions `0.17.0-alpha.11` / `0.17.0a11` cohérentes ; aucune nouvelle commande `gar`, donnée réelle, recherche de mobile, qualification physique, tag ou release. T1 reste ouvert.
+
 ## 0.17.0-alpha.10 — départ large, qualification nominale, 13 décembre 2026
 
 - Copies séparées des calculs gelés, avec sigma initial unique de 3,5 pixels natifs. Tous les anciens profils et critères conservés.

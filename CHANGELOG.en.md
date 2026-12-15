@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.11 — synthetic parity diagnostic, 14–15 December 2026
+
+- Separate tool: 32 open cases cross centres, shapes, index origin and noise. Independent GL32/64 integration; wide_start model and all its thresholds retained.
+- Clean export of 754 verified files, excluding 16 FITS. All 166 checks pass, including 43 new checks. Six initial launcher-base failures are retained and resolved without changing historical files.
+- Three stages finish with code 0: 32 results, 288 variant states and 56 descriptive contrasts. Predictions sealed before answers; sources and inputs intact. Prediction computation peak observed for the actual PID: 127856640 bytes.
+- Eight common-centre/equal-width cases accepted; 24 differing-centre or differing-width cases refused. Two aligned noiseless controls accepted. No rejection rate required; these results establish no real cause or scientific coverage.
+- FR/EN guide, fictional figure and tutorial 75. Coherent `0.17.0-alpha.11` / `0.17.0a11`; no new `gar` command, real data, moving-object search, physical qualification, tag or release. T1 stays open.
+
 ## 0.17.0-alpha.10 — wider start, nominal qualification, 13 December 2026
 
 - Separate frozen-source copies with one initial sigma of 3.5 native pixels. All previous profiles and acceptance criteria retained.

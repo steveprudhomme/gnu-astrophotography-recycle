@@ -17,7 +17,7 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.10](VERSION)**, équivalent Python `0.17.0a10`.
+**Version de développement : [0.17.0-alpha.11](VERSION)**, équivalent Python `0.17.0a11`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
@@ -40,6 +40,8 @@ Le [premier profil stellaire](docs/MESURER-ETOILES-PRF.md) conserve son résulta
 Le [départ stellaire plus large](docs/ESSAYER-DEPART-STELLAIRE-LARGE.md) passe un nouveau banc fictif : 120/120 centres et 21/21 recalages.
 La passe locale prévue est complète, mais les critères stellaires ne sont pas satisfaits ; T1 reste ouvert.
 Le [guide des parités](docs/EXAMINER-GEOMETRIE-PARITES.md) distingue les indices de pixels, les métadonnées et les inconnues géométriques.
+Le [diagnostic fictif du centre commun](docs/DIAGNOSTIQUER-CENTRE-PARITES.md) isole les effets du centre, de la largeur et du bruit.
+Il admet les huit cas alignés de même largeur et refuse les 24 cas perturbés ; cela n’explique aucune image réelle à lui seul.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.
@@ -75,13 +77,13 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 13 décembre 2026 depuis les sources alpha.10 :
+**Extrait de sortie réelle**, commande de version vérifiée le 14 décembre 2026 depuis les sources alpha.11 :
 
 ```text
-0.17.0a10
+0.17.0a11
 ```
 
-Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.10` ; ce n’est pas un résultat scientifique.
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.11` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

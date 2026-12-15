@@ -17,7 +17,7 @@ New pages follow the [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md)
 
 ## Current capabilities and limits
 
-**Development version: [0.17.0-alpha.10](VERSION)**, Python equivalent `0.17.0a10`.
+**Development version: [0.17.0-alpha.11](VERSION)**, Python equivalent `0.17.0a11`.
 The project is experimental: no PyPI package or portable binary is published.
 Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed schedule.
 
@@ -40,6 +40,8 @@ The [earlier stellar profile](docs/en/MESURER-ETOILES-PRF.md) retains its reserv
 The [wider stellar start](docs/en/ESSAYER-DEPART-STELLAIRE-LARGE.md) passes a fresh synthetic benchmark: 120/120 centres and 21/21 registrations.
 The planned local pass is complete, but stellar acceptance criteria are not met; milestone T1 remains open.
 The [parity guide](docs/en/EXAMINER-GEOMETRIE-PARITES.md) distinguishes pixel indices, metadata and unknown geometry.
+The [synthetic common-centre diagnostic](docs/en/DIAGNOSTIQUER-CENTRE-PARITES.md) separates centre, width and noise effects.
+It accepts the eight aligned equal-width cases and refuses the 24 perturbed cases; this alone explains no real image.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.
@@ -75,13 +77,13 @@ Check the version:
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Excerpt from real output**, version command checked on 13 December 2026 from alpha.10 sources:
+**Excerpt from real output**, version command checked on 14 December 2026 from alpha.11 sources:
 
 ```text
-0.17.0a10
+0.17.0a11
 ```
 
-This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.10`; it is not a scientific result.
+This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.11`; it is not a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
