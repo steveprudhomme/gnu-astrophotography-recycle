@@ -43,7 +43,9 @@ Le [guide des parités](docs/EXAMINER-GEOMETRIE-PARITES.md) distingue les indice
 Le [diagnostic fictif du centre commun](docs/DIAGNOSTIQUER-CENTRE-PARITES.md) isole les effets du centre, de la largeur et du bruit.
 Il admet les huit cas alignés de même largeur et refuse les 24 cas perturbés ; cela n’explique aucune image réelle à lui seul.
 Le [modèle par groupe](docs/MESURER-PARITES-INDEPENDANTES.md) admet 32 profils et 128 centres dans un nouvel exercice ouvert.
-Ses quatre centres restent distincts ; le recalage et la qualification réservée restent à préparer avant le réel.
+Ses quatre centres restent distincts ; la qualification de toute la chaîne sur images reste à préparer avant le réel.
+Le [recalage par groupe](docs/RECALER-PAR-GROUPE.md) passe un réservé interne de coordonnées : 28 recalages nominaux hors référence sur 28.
+Les défauts prévus sont bloqués ; cela ne qualifie pas la chaîne de traitement des images.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.

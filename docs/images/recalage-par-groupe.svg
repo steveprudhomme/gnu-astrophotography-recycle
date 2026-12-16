@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img" aria-labelledby="title desc">
+<title id="title">Trois repères et deux contrôles / Three training points and two controls</title>
+<desc id="desc">Schéma fictif distinct des données réservées : F1,F2,F3 sont des carrés aux sommets d'un triangle. C1 est un cercle intérieur et C2 un losange extérieur. Seuls F calculent R/T, C vérifient. Quatre cadres gardent R/T par groupe, sans moyenne. Fictional diagram distinct from reserved inputs: training squares F1,F2,F3 form a triangle. Control C1 is an interior circle and C2 an exterior diamond. Only F fit R/T; C check it. Four frames retain per-group R/T without averaging.</desc>
+<metadata>SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme. Illustrative drawing, not reserved data, observations or application screenshot.</metadata>
+<rect width="1000" height="800" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#17212c">
+<text x="30" y="40" font-size="26" text-anchor="start" font-weight="bold">Trois repères calculent ; deux contrôles vérifient</text>
+<text x="30" y="74" font-size="23" text-anchor="start">Three training points fit; two controls check</text>
+<text x="30" y="108" font-size="18" text-anchor="start">Schéma fictif, distinct des données réservées / Fictional drawing, not reserved inputs</text>
+<rect x="30" y="140" width="585" height="435" rx="10" fill="#f5f8fa" stroke="#627386"/>
+<text x="50" y="175" font-size="21" text-anchor="start" font-weight="bold">Rôles illustrés pour un groupe</text>
+<text x="50" y="202" font-size="20" text-anchor="start">Roles shown for one group</text>
+<polygon points="100,255 440,255 260,515" fill="#e0eaf3" stroke="#35506b" stroke-width="2"/>
+<rect x="93" y="248" width="14" height="14" fill="#17212c"/>
+<text x="73" y="239" font-size="22" text-anchor="start" font-weight="bold">F1</text>
+<rect x="433" y="248" width="14" height="14" fill="#17212c"/>
+<text x="445" y="239" font-size="22" text-anchor="start" font-weight="bold">F2</text>
+<rect x="253" y="508" width="14" height="14" fill="#17212c"/>
+<text x="275" y="534" font-size="22" text-anchor="start" font-weight="bold">F3</text>
+<circle cx="255" cy="350" r="11" fill="#ffffff" stroke="#17212c" stroke-width="3"/>
+<text x="274" y="357" font-size="22" text-anchor="start" font-weight="bold">C1</text>
+<text x="201" y="392" font-size="18" text-anchor="start">intérieur / inside</text>
+<polygon points="510,412 523,425 510,438 497,425" fill="#ffffff" stroke="#17212c" stroke-width="3"/>
+<text x="530" y="433" font-size="22" text-anchor="start" font-weight="bold">C2</text>
+<text x="426" y="470" font-size="18" text-anchor="start">extérieur / outside</text>
+<text x="50" y="560" font-size="18" text-anchor="start">C1/C2 ne calculent pas R/T / C1/C2 do not fit R/T</text>
+<rect x="650" y="140" width="320" height="95" rx="9" fill="#eef3f8" stroke="#627386"/>
+<text x="670" y="173" font-size="22" text-anchor="start" font-weight="bold">parity_00</text>
+<text x="670" y="208" font-size="20" text-anchor="start">R + T propres / own R + T</text>
+<rect x="650" y="250" width="320" height="95" rx="9" fill="#eef3f8" stroke="#627386"/>
+<text x="670" y="283" font-size="22" text-anchor="start" font-weight="bold">parity_01</text>
+<text x="670" y="318" font-size="20" text-anchor="start">R + T propres / own R + T</text>
+<rect x="650" y="360" width="320" height="95" rx="9" fill="#eef3f8" stroke="#627386"/>
+<text x="670" y="393" font-size="22" text-anchor="start" font-weight="bold">parity_10</text>
+<text x="670" y="428" font-size="20" text-anchor="start">R + T propres / own R + T</text>
+<rect x="650" y="470" width="320" height="95" rx="9" fill="#eef3f8" stroke="#627386"/>
+<text x="670" y="503" font-size="22" text-anchor="start" font-weight="bold">parity_11</text>
+<text x="670" y="538" font-size="20" text-anchor="start">R + T propres / own R + T</text>
+<text x="650" y="608" font-size="20" text-anchor="start" font-weight="bold">4 groupes, 4 transformations</text>
+<text x="650" y="636" font-size="20" text-anchor="start">4 groups, 4 transforms</text>
+<text x="30" y="615" font-size="20" text-anchor="start">F : carrés / squares</text>
+<text x="30" y="646" font-size="19" text-anchor="start">C1 : cercle / circle ; C2 : losange / diamond</text>
+<text x="30" y="688" font-size="20" text-anchor="start">C2 extérieur : marqueur descriptif, pas un nouveau seuil.</text>
+<text x="30" y="717" font-size="20" text-anchor="start">Outside C2: descriptive marker, not a new threshold.</text>
+<text x="30" y="757" font-size="21" text-anchor="start" font-weight="bold">Aucune moyenne de R/T ; aucune admission présumée.</text>
+<text x="30" y="786" font-size="21" text-anchor="start" font-weight="bold">No mean R/T; no presumed admission.</text>
+</g></svg>

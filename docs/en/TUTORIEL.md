@@ -4827,3 +4827,247 @@ No real FITS, USB, catalogue or astronomical network is involved.
 It returns four documented groups without a global point.
 The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
 No accessibility audit, beginner trial or overall conformity is claimed.
+
+
+## 77. Register four groups with three training points and two controls
+
+Version: `0.17.0-alpha.13`, written `0.17.0a13` for Python.
+
+**Goal.** Check four transforms from declared coordinates without calculating a centre from an image.
+The [per-group registration guide](RECALER-PAR-GROUPE.md) supplies the complete contract and troubleshooting.
+This chapter loads no pixel or FITS and fits no star.
+Historical calculations, thresholds and results stay preserved.
+The accompanied age-10 goal is not a child trial or verified school level.
+
+### Imagine two transparent sheets
+
+On each sheet, five points have names `F1`, `F2`, `F3`, `C1`, `C2`.
+Rigid registration relates sheets by rotation and displacement without changing size or shape.
+Three training points `F1/F2/F3` calculate that movement.
+Controls `C1/C2` then check it without participating in its calculation.
+Names and roles are fixed before analysis.
+A label establishes no real object’s identity.
+
+Four groups `parity_00`, `parity_01`, `parity_10`, `parity_11` stay separate.
+They use even or odd row and column indices, starting at zero.
+Each group obtains its rotation `R` and translation `T`.
+`R` is a four-number matrix; `T` is a two-number vector.
+The formula is `reference = R × current + T`.
+It maps current coordinates into the reference frame, in pixels.
+Calculation uses the three training points’ centroid within each group, on current and reference sides.
+A centroid is the mean of those three points’ coordinates here.
+This internal mean does not mix groups.
+No mean of centres or transforms across groups is invented.
+
+![Fictional diagram: F1/F2/F3 form a triangle, C1 stays inside, C2 outside; four R/T remain separate](../images/recalage-par-groupe.svg)
+
+**Read without the image.** Squares represent the three training points of the calculation triangle.
+Circle `C1` is inside; diamond `C2` is outside.
+Controls check the result without changing the calculated rotation or displacement.
+Four frames then carry their own `R/T`; no global point replaces them.
+Positions are illustrative, distinct from reserved coordinates and observations.
+This drawing represents no successful measurement or application screenshot.
+
+### Read conditions and special cases
+
+An epoch is a set of measurements compared with the reference.
+Each group requires five current and five reference measurements declared accepted.
+Field `accepted=true` represents that declaration without demonstrating valid pixel fitting.
+Both current and reference training triples must form triangles with minimum height `20` pixels.
+A residual is the distance between a transformed point and its reference.
+Training RMS is the square root of the mean squared training residuals.
+RMS must stay within `<=1.5` pixel, as must each control residual.
+A complete epoch requires four accepted groups.
+
+A refused group does not remove other groups’ diagnostics.
+A refused reference blocks its group at every epoch without usable `R/T`.
+Degenerate geometry means training points too nearly aligned to supply the required triangle.
+It also makes the group unavailable.
+A group refused for excessive residuals retains diagnostic `R/T` without being admitted.
+A missing value is not replaced with zero.
+
+`E0` is the reference compared with itself.
+The program first requires identical measurements before imposing identity, which changes no coordinate.
+This identity is constructed; zero residuals are not an independent check.
+A refused reference or invalid geometry does not become accepted at `E0`.
+
+A control outside the triangle receives an extrapolation marker.
+This marker describes its position; it does not become a new refusal threshold.
+The control retains its residual criterion.
+
+### Understand what is reserved
+
+Internal benchmark coordinates are generated only after stabilized sources are published.
+Generation parameters are known; no external certification or generator blindness is claimed.
+Predictions and their complete ledger are sealed before comparison with separate answers.
+A seal retains hashes; a hash is a code calculated from bytes to check their preservation.
+The benchmark contains four scenarios with eight epochs and four groups: `32` epochs and `128` states.
+These `128` registration states are not chapter 76’s `128` centres.
+Gaussian noise with standard deviation `0.03` pixel is added to coordinates following the fixed recipe.
+Gaussian describes a bell-shaped distribution; standard deviation describes the spread of variations.
+These different group motions are invented software tests.
+They are not a physical Seestar model.
+
+| Planned scenario | What the software must examine |
+|---|---|
+| `A` | Nominal case: `28` registrations and `7` epochs outside `E0`; mapping error `<=0.5` pixel |
+| `B` | Bad `C2` control at `parity_01/E3`, declared accepted; retain other groups |
+| `C` | Refused reference `F2` in `parity_10`; group blocked at eight epochs |
+| `D` | Defective reference triangle in `parity_11`; group blocked at eight epochs |
+
+Mapping error compares transformed true positions with true reference positions.
+It does not measure fitted-pixel error or sky-astrometry accuracy.
+These targets are fixed before calculation; no success is presumed.
+
+### Repeat the three phases, then read their states
+
+**Prerequisites.** Use the [installation](../../INSTALL.en.md) dependencies and this delivery’s sources.
+Open PowerShell at the project root.
+Choose a new output under `local/`; retain every previous attempt.
+Do not change sources or dependencies between phases.
+Generate the benchmark after publishing the source freeze, not during development.
+
+Monitoring retains ten minutes, peak below `4` GiB and available memory above `1` GiB.
+It retains more than `3` GiB of disk space and follows the actual calculation process.
+Commands alone do not replace this external monitoring.
+If `prepare` or `predict` returns `2`, stop the workshop.
+Retain its message and partial files.
+For `compare`, distinguish a failed target from a technical incident using fields and the message.
+
+1. Declare this workshop’s permitted root.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**Check.** This variable applies to the session and its child processes; outputs stay in its `local/` subfolder.
+
+2. Prepare coordinates only in a new output.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_registration.py prepare local/recalage-groupes-demo/inputs
+$LASTEXITCODE
+```
+
+**Check.** Successful preparation returns `0` and creates `manifest.json`, separate answers and inputs in `cases/`.
+No NPY or FITS is generated.
+
+3. Predict states without opening answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_registration.py predict local/recalage-groupes-demo/inputs/manifest.json --output local/recalage-groupes-demo/predictions
+$LASTEXITCODE
+```
+
+**Check.** A complete pass returns `0` and retains `predictions.json`, `prediction-seal.json` and progress files.
+The seal must exist before comparison with answers.
+
+4. Compare sealed predictions with answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_registration.py compare local/recalage-groupes-demo/inputs/manifest.json --predictions local/recalage-groupes-demo/predictions/predictions.json --output local/recalage-groupes-demo/comparison
+$LASTEXITCODE
+```
+
+**Check.** Read `comparison.json` before interpreting the exit code.
+A complete report can return `2` when coordinate targets fail.
+If that file is missing, retain the message and partial files before attempting a read.
+
+5. Read completeness, targets and limits.
+
+```powershell
+$comparaison = Get-Content .\local\recalage-groupes-demo\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object complete, exit_code, coordinate_targets_passed, case_count, group_state_count | ConvertTo-Json
+$comparaison | Select-Object A_nonreference_accepted_groups, A_nonreference_accepted_epochs, A_true_probe_count, A_maximum_true_probe_error_pixels | ConvertTo-Json
+$comparaison | Select-Object coordinate_contract_only, pixel_pipeline_qualified, real_images_authorized, global_transform_defined | ConvertTo-Json
+```
+
+**Check.** Counts concern epochs and group states, not measured centres or qualified images.
+`coordinate_contract_only=true` stays distinct from pixel or real-image authorizations.
+
+6. Read A-E1’s four separate transforms.
+
+```powershell
+$epoque = $comparaison.results | Where-Object case_id -eq 'A-E1'
+$epoque.groups | Select-Object group_id, accepted, R, T | ConvertTo-Json -Depth 5
+[pscustomobject]@{R_global_present=($epoque.PSObject.Properties.Name -contains 'R'); T_global_present=($epoque.PSObject.Properties.Name -contains 'T')} | ConvertTo-Json
+```
+
+**Check.** Each group retains its own `R/T`.
+Both `R_global_present` and `T_global_present` return `false`; no global pair is produced.
+
+7. Check E0 markers and A-E1 controls.
+
+```powershell
+$reference = $comparaison.results | Where-Object case_id -eq 'A-E0'
+$reference.groups | Select-Object group_id, reference_identity_by_definition, independent_control_test_performed | ConvertTo-Json
+$epoque.groups[0].controls | Select-Object label, extrapolated, independent_test, residual_pixels | ConvertTo-Json
+```
+
+**Check.** Accepted `A-E0` identities are constructed and non-independent.
+In `A-E1`, control `C1` is inside and `C2` extrapolated.
+An extrapolation marker does not replace reading the residual.
+
+
+
+### Coordinate-benchmark result reproduced on 16 December 2026
+
+The clean export uses sources frozen at commit `6e629e15`.
+Its `768` Git contents are verified; the `16` public FITS files are excluded from this export.
+All `60` targeted checks pass before generating the coordinate-only reserved benchmark.
+The prepared interpreter and dependencies are reused, without a fresh installation in the export.
+The three monitored phases retain unchanged sources and inputs.
+Monitoring follows the actual calculation process, not only the Windows launcher.
+Commands show the usual interpreter in `.venv`; the export uses the prepared interpreter’s path.
+The same phases and arguments were exercised with that adapted path.
+
+| Scenario | Admitted epochs | Admitted groups | Refused groups with diagnostics | Unavailable groups |
+|---|---:|---:|---:|---:|
+| `A` | 8 / 8 | 32 / 32 | 0 | 0 |
+| `B` | 7 / 8 | 31 / 32 | 1 | 0 |
+| `C` | 0 / 8 | 24 / 32 | 0 | 8 |
+| `D` | 0 / 8 | 24 / 32 | 0 | 8 |
+
+The report retains `complete=true`, `coordinate_targets_passed=true` and `exit_code=0`.
+An expected-refusal target can pass; passing this benchmark does not mean admitting every state.
+For `A` outside `E0`, `28` groups out of `28` and `7` epochs out of `7` are admitted.
+Maximum mapping error is `0.087358` pixel across `140` invented true positions.
+These positions belong to five points per nominal nonreference group.
+This error measures neither sky accuracy nor pixel-based centring.
+
+The report retains `111` admitted, `1` refused and `16` unavailable states.
+These counts describe imposed defects; they are not an image-performance rate.
+The `14` admitted `E0` identities remain constructed and non-independent.
+At `B-E3`, `parity_01` is refused; `C2`’s residual is `7.178130` pixels, above `1.5`.
+Its diagnostic `R/T` remain retained; the other three groups are admitted.
+In `C`, `parity_10` is unavailable at eight epochs because its reference was refused.
+In `D`, `parity_11` is unavailable at eight epochs because its reference triangle is defective.
+Unavailable states have no `R/T`, including at `E0`.
+A refused group’s diagnostic transforms are not admitted transforms.
+Outside controls retain their descriptive marker without a new refusal threshold.
+`pixel_pipeline_qualified=false`, `real_images_authorized=false` and `global_transform_defined=false` remain explicit.
+No real-image receipt is produced.
+Reproducing this now-known benchmark is not a new independent reserved exercise.
+
+
+
+### Keep conclusions within the evidence
+
+`prepare` and `predict` return `0` if their phase is complete and intact, otherwise `2`.
+`compare` can retain `complete=true` and return `2` when `coordinate_targets_passed=false`.
+Read fields and the message before confusing a scientific target failure with interruption.
+No failure triggers tuning of the generator or thresholds.
+
+`pixel_pipeline_qualified=false` and `real_images_authorized=false` remain explicit even if all coordinate targets pass.
+No real-data receipt is issued.
+The pixel pipeline, stellar recovery, identity, astrometry and moving-object detection are not qualified.
+Astrometry relates image positions to sky coordinates.
+Milestone `T1` stays open.
+A fresh image-based reserved exercise must check the complete measurement/registration chain before any real use.
+Its training points and controls must be fixed before analysis.
+No USB, FITS, catalogue or astronomical network is involved here.
+
+**Short check.** Do zero residuals at `E0` establish precision at other epochs? Answer: no.
+The `E0` identity is constructed without an independent check.
+The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
+No accessibility audit, beginner trial or overall conformity is claimed.

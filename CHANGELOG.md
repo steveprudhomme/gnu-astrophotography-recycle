@@ -7,10 +7,11 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 ## 0.17.0-alpha.13 — recalage de coordonnées par groupe, 16 décembre 2026
 
 - Nouveau contrat séparé : quatre transformations rigides, trois repères et deux contrôles exclus du calcul. Formule SVD historique exacte et limites numériques conservées.
-- Adaptateur du format S2D-7, référence E0 vérifiée avant identité et refus conservés par groupe. Aucun R/T global ou recalage de pixels.
-- Les 56 nouveaux tests passent sur d’autres coordonnées et des doubles explicites. Le générateur réservé est interdit dans ces tests. Un incident de publication du PID avant collecte est conservé ; seul le lanceur privé a été corrigé.
-- Sources à figer puis exporter proprement avant la génération des 32 cas réservés de coordonnées. Aucun résultat du réservé présumé, image réelle, reçu réel, USB, catalogue, nouvelle commande `gar`, tag ou release.
-- Versions `0.17.0-alpha.13` / `0.17.0a13` cohérentes ; anciens modèles et résultats intacts.
+- Adaptateur S2D-7, référence E0 vérifiée avant identité et refus conservés par groupe. Aucun R/T global, covariance de recalage ou traitement de pixels.
+- Export propre : 768 contenus Git vérifiés, sans les 16 FITS. Les 60 tests ciblés passent, dont 56 nouveaux ; générateur réservé interdit dans les tests de développement. Incident initial de publication du PID conservé, corrigé seulement dans le lanceur privé.
+- Réservé interne de coordonnées généré après le gel publié : 28/28 recalages nominaux hors E0 et 7/7 époques. Erreur maximale 0,087358 pixel sur 140 sondes vraies. Les 14 identités E0 ne sont pas des contrôles indépendants.
+- Cas défectueux conformes : 1 contrôle refusé, 16 états indisponibles liés à la référence ou au triangle dégénéré ; autres groupes préservés. Total 111 états admis sur 128, avec refus attendus. Les trois phases rendent 0, sources/entrées intactes et prédictions scellées avant réponses.
+- Guide FR/EN, schéma fictif et tutoriel 77. Versions `0.17.0-alpha.13` / `0.17.0a13` cohérentes. Aucun reçu réel, pixel, USB, catalogue, nouvelle commande `gar`, tag ou release. Un réservé sur images fictives de toute la chaîne reste nécessaire ; T1 ouvert.
 
 ## 0.17.0-alpha.12 — profils indépendants par groupe, 15 décembre 2026
 
