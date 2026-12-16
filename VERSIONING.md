@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-8 : `0.17.0-alpha.13` / `0.17.0a13`.** Nouveau recalage de coordonnées par groupe et adaptateur S2D-7. Les anciens contrats et seuils restent conservés. Le réservé prévu qualifie seulement des coordonnées déclarées, jamais la chaîne de pixels ou le réel. Aucun tag/release ou commande `gar` ajoutée.
+
 **S2D-7 : `0.17.0-alpha.12` / `0.17.0a12`.** Nouveau modèle indépendant par groupe et exercice ouvert distinct. Vingt états, aucun centre global, recalage ou reçu réel. Les anciens neuf états, nombres et sources gardent leur contrat ; ce nouveau modèle ne les remplace pas. Aucun tag/release ou commande `gar` ajoutée. Exercice propre : 32 profils, 128 centres et 640 variantes admis ; maximum 0,313180 pixel. Aucun reçu pour le réel.
 
 **S2D-6 : `0.17.0-alpha.11` / `0.17.0a11`.** Nouveau diagnostic fictif ouvert, séparé des modèles et critères conservés. Il observe les hypothèses de centre et de forme ; il ne qualifie aucun profil réel. Les versions et sources des anciens reçus restent leurs références historiques. Aucun changement de commande `gar` ou tag/release. Le diagnostic propre fournit 32 résultats, dont huit admis ; il ne remplace aucun reçu historique.

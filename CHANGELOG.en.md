@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.13 — per-group coordinate registration, 16 December 2026
+
+- Separate contract: four rigid transforms, three training references and two excluded controls. Exact historical SVD formula and retained numeric limits.
+- S2D-7 adapter, E0 measurements checked before identity, and per-group refusals retained. No global R/T or pixel registration.
+- All 56 new tests pass on different coordinates and explicit doubles. Reserved generation is forbidden in these tests. A pre-collection PID publication race is retained; only the private launcher was corrected.
+- Freeze sources and export cleanly before generating 32 reserved coordinate cases. No presumed reserved outcome, real image, real-data receipt, USB, catalogue, new `gar` command, tag or release.
+- Coherent `0.17.0-alpha.13` / `0.17.0a13`; historical models and results intact.
+
 ## 0.17.0-alpha.12 — independent group profiles, 15 December 2026
 
 - Separate model: four centres/shapes and twenty states, without a global centre or registration. Historical engines, criteria and results remain intact.

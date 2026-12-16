@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.13 — recalage de coordonnées par groupe, 16 décembre 2026
+
+- Nouveau contrat séparé : quatre transformations rigides, trois repères et deux contrôles exclus du calcul. Formule SVD historique exacte et limites numériques conservées.
+- Adaptateur du format S2D-7, référence E0 vérifiée avant identité et refus conservés par groupe. Aucun R/T global ou recalage de pixels.
+- Les 56 nouveaux tests passent sur d’autres coordonnées et des doubles explicites. Le générateur réservé est interdit dans ces tests. Un incident de publication du PID avant collecte est conservé ; seul le lanceur privé a été corrigé.
+- Sources à figer puis exporter proprement avant la génération des 32 cas réservés de coordonnées. Aucun résultat du réservé présumé, image réelle, reçu réel, USB, catalogue, nouvelle commande `gar`, tag ou release.
+- Versions `0.17.0-alpha.13` / `0.17.0a13` cohérentes ; anciens modèles et résultats intacts.
+
 ## 0.17.0-alpha.12 — profils indépendants par groupe, 15 décembre 2026
 
 - Nouveau modèle séparé : quatre centres/formes et vingt états, sans centre global ou recalage. Les anciens moteurs, critères et résultats restent intacts.
