@@ -4823,3 +4823,247 @@ Aucun FITS réel, USB, catalogue ou réseau astronomique n’intervient.
 Il retourne quatre groupes documentés, sans point global.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables dans les deux langues.
 Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.
+
+
+## 77. Recaler quatre groupes avec trois repères et deux contrôles
+
+Version : `0.17.0-alpha.13`, écrite `0.17.0a13` pour Python.
+
+**But.** Vérifier quatre transformations à partir de coordonnées déclarées, sans calculer de centre depuis une image.
+Le [guide du recalage par groupe](RECALER-PAR-GROUPE.md) fournit le contrat complet et le dépannage.
+Ce chapitre ne charge aucun pixel ou FITS et n’ajuste aucune étoile.
+Les anciens calculs, seuils et résultats restent conservés.
+L’objectif accompagné dès 10 ans ne constitue pas un essai enfant ou un niveau scolaire vérifié.
+
+### Imaginer deux feuilles transparentes
+
+Sur chaque feuille, cinq points portent les noms `F1`, `F2`, `F3`, `C1`, `C2`.
+Un recalage rigide rapproche les feuilles par rotation et déplacement, sans changer leur taille ou leur forme.
+Les trois repères `F1/F2/F3` calculent ce mouvement.
+Les contrôles `C1/C2` le vérifient ensuite, sans participer à son calcul.
+Les noms et les rôles sont fixés avant l’analyse.
+Une étiquette ne prouve pas l’identité d’un objet réel.
+
+Les quatre groupes `parity_00`, `parity_01`, `parity_10`, `parity_11` restent séparés.
+Ils sont définis par les indices pairs ou impairs de ligne et de colonne, en commençant à zéro.
+Chaque groupe obtient sa rotation `R` et sa translation `T`.
+`R` est une matrice de quatre nombres ; `T` est un vecteur de deux nombres.
+La formule est `référence = R × courant + T`.
+Elle transforme les coordonnées courantes vers le repère de référence, en pixels.
+Le calcul utilise le centroïde des trois repères de chaque groupe, côté courant et référence.
+Un centroïde est ici la moyenne des coordonnées de ces trois points.
+Cette moyenne interne ne mélange pas les groupes.
+Aucune moyenne des centres ou des transformations entre groupes n’est fabriquée.
+
+![Schéma fictif : F1/F2/F3 forment un triangle, C1 reste dedans, C2 dehors ; quatre R/T restent distincts](images/recalage-par-groupe.svg)
+
+**Lire sans image.** Les carrés représentent les trois repères du triangle de calcul.
+Le cercle `C1` se trouve à l’intérieur ; le losange `C2` se trouve à l’extérieur.
+Les contrôles vérifient le résultat, sans modifier la rotation ou le déplacement calculé.
+Quatre cadres portent ensuite leur propre `R/T` ; aucun point global ne les remplace.
+Les positions sont illustratives, distinctes des coordonnées réservées et des observations.
+Ce dessin ne représente pas une mesure réussie ou une capture d’application.
+
+### Lire les conditions et les cas particuliers
+
+Une époque est un ensemble de mesures comparé à la référence.
+Chaque groupe exige cinq mesures courantes et cinq mesures de référence déclarées admises.
+Le champ `accepted=true` représente cette déclaration, sans démontrer un ajustement de pixels valide.
+Dans le courant et la référence, les trois repères doivent former un triangle de hauteur minimale `20` pixels.
+Un résidu est la distance entre un point transformé et sa référence.
+Le RMS des repères est la racine de la moyenne des carrés de leurs résidus.
+Le RMS doit rester à `<=1.5` pixel, ainsi que chaque résidu de contrôle.
+L’époque complète exige quatre groupes admis.
+
+Un groupe refusé ne fait pas disparaître les diagnostics des autres groupes.
+Une référence refusée bloque son groupe à toutes les époques, sans `R/T` utilisable.
+Une géométrie dégénérée désigne des repères trop proches d’un alignement pour fournir le triangle requis.
+Elle rend aussi le groupe indisponible.
+Un groupe refusé pour résidu excessif conserve des `R/T` diagnostiques, sans être admis.
+Une valeur absente n’est pas remplacée par zéro.
+
+`E0` est la référence comparée à elle-même.
+Le programme exige d’abord des mesures identiques avant d’imposer l’identité, qui ne change aucune coordonnée.
+Cette identité est construite ; ses résidus nuls ne sont pas un contrôle indépendant.
+Une référence refusée ou une géométrie invalide ne devient pas admise à `E0`.
+
+Un contrôle extérieur au triangle reçoit un marqueur d’extrapolation.
+Ce marqueur décrit sa position ; il ne devient pas un nouveau seuil de refus.
+Le contrôle reste soumis à son critère de résidu.
+
+### Comprendre ce qui est réservé
+
+Les coordonnées du banc interne sont générées seulement après publication des sources stabilisées.
+Les paramètres de fabrication sont connus ; aucune certification externe ou cécité du générateur n’est revendiquée.
+Les prédictions et leur liste complète sont scellées avant comparaison avec les réponses séparées.
+Un sceau conserve des empreintes ; une empreinte est un code calculé sur les octets pour vérifier leur conservation.
+Le banc contient quatre scénarios de huit époques et quatre groupes : `32` époques et `128` états.
+Ces `128` états de recalage ne sont pas les `128` centres du chapitre 76.
+Un bruit gaussien d’écart type `0.03` pixel est ajouté aux coordonnées selon la recette fixée.
+Gaussien décrit une répartition en cloche ; l’écart type décrit l’étalement des variations.
+Ces mouvements différents par groupe sont inventés pour tester le logiciel.
+Ils ne sont pas un modèle physique du Seestar.
+
+| Scénario prévu | Ce que le logiciel doit examiner |
+|---|---|
+| `A` | Cas nominal : `28` recalages et `7` époques hors `E0` ; erreur de transformation `<=0.5` pixel |
+| `B` | Mauvais contrôle `C2` de `parity_01/E3`, déclaré admis ; autres groupes conservés |
+| `C` | Référence `F2` de `parity_10` refusée ; groupe bloqué aux huit époques |
+| `D` | Triangle de référence défectueux dans `parity_11` ; groupe bloqué aux huit époques |
+
+L’erreur de transformation compare les positions vraies transformées aux positions vraies de référence.
+Elle ne mesure pas une erreur de pixel ajusté ou une précision astrométrique du ciel.
+Ces cibles sont fixées avant le calcul ; aucun succès n’est présumé.
+
+### Refaire les trois phases, puis lire leurs états
+
+**Prérequis.** Utiliser les dépendances de [l’installation](../INSTALL.md) et les sources de cette livraison.
+Ouvrir PowerShell à la racine du projet.
+Choisir une sortie neuve sous `local/` ; conserver tout essai précédent.
+Ne pas changer les sources ou dépendances entre les phases.
+La génération du banc suit la publication du gel des sources, pas le développement.
+
+La surveillance garde dix minutes, un pic inférieur à `4` Gio et plus de `1` Gio de mémoire disponible.
+Elle conserve plus de `3` Gio de disque et suit le processus réel de calcul.
+Les commandes seules ne remplacent pas cette surveillance extérieure.
+Si `prepare` ou `predict` rend `2`, arrêter l’atelier.
+Conserver le message et les fichiers partiels.
+Pour `compare`, distinguer un objectif échoué d’un incident technique grâce aux champs et au message.
+
+1. Déclarer la racine autorisée de cet atelier.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**À vérifier.** Cette variable concerne la session et ses processus enfants ; les sorties restent dans son sous-dossier `local/`.
+
+2. Préparer les seules coordonnées dans une sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_registration.py prepare local/recalage-groupes-demo/inputs
+$LASTEXITCODE
+```
+
+**À vérifier.** Une préparation réussie rend `0` et produit `manifest.json`, les réponses séparées et les entrées dans `cases/`.
+Aucun NPY ou FITS n’est généré.
+
+3. Prédire les états sans ouvrir les réponses.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_registration.py predict local/recalage-groupes-demo/inputs/manifest.json --output local/recalage-groupes-demo/predictions
+$LASTEXITCODE
+```
+
+**À vérifier.** Une passe complète rend `0` et conserve `predictions.json`, `prediction-seal.json` et ses fichiers de progression.
+Le sceau doit exister avant comparaison aux réponses.
+
+4. Comparer les prédictions scellées aux réponses.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_registration.py compare local/recalage-groupes-demo/inputs/manifest.json --predictions local/recalage-groupes-demo/predictions/predictions.json --output local/recalage-groupes-demo/comparison
+$LASTEXITCODE
+```
+
+**À vérifier.** Lire `comparison.json` avant d’interpréter le code de retour.
+Un bilan complet peut rendre `2` si les cibles de coordonnées échouent.
+Si ce fichier manque, conserver le message et les fichiers partiels avant toute lecture.
+
+5. Lire l’état complet, les cibles et les limites.
+
+```powershell
+$comparaison = Get-Content .\local\recalage-groupes-demo\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object complete, exit_code, coordinate_targets_passed, case_count, group_state_count | ConvertTo-Json
+$comparaison | Select-Object A_nonreference_accepted_groups, A_nonreference_accepted_epochs, A_true_probe_count, A_maximum_true_probe_error_pixels | ConvertTo-Json
+$comparaison | Select-Object coordinate_contract_only, pixel_pipeline_qualified, real_images_authorized, global_transform_defined | ConvertTo-Json
+```
+
+**À vérifier.** Les comptes concernent des époques et des états de groupe, pas des centres mesurés ou des images qualifiées.
+`coordinate_contract_only=true` reste distinct des autorisations de pixels ou d’images réelles.
+
+6. Lire les quatre transformations séparées de A-E1.
+
+```powershell
+$epoque = $comparaison.results | Where-Object case_id -eq 'A-E1'
+$epoque.groups | Select-Object group_id, accepted, R, T | ConvertTo-Json -Depth 5
+[pscustomobject]@{R_global_present=($epoque.PSObject.Properties.Name -contains 'R'); T_global_present=($epoque.PSObject.Properties.Name -contains 'T')} | ConvertTo-Json
+```
+
+**À vérifier.** Chaque groupe conserve son propre `R/T`.
+Les deux champs `R_global_present` et `T_global_present` rendent `false` ; aucun couple global n’est produit.
+
+7. Vérifier les marqueurs E0 et les contrôles de A-E1.
+
+```powershell
+$reference = $comparaison.results | Where-Object case_id -eq 'A-E0'
+$reference.groups | Select-Object group_id, reference_identity_by_definition, independent_control_test_performed | ConvertTo-Json
+$epoque.groups[0].controls | Select-Object label, extrapolated, independent_test, residual_pixels | ConvertTo-Json
+```
+
+**À vérifier.** Les identités admises de `A-E0` sont construites et non indépendantes.
+Dans `A-E1`, le contrôle `C1` est intérieur et `C2` extrapolé.
+Un marqueur d’extrapolation ne remplace pas la lecture du résidu.
+
+
+
+### Résultat du banc de coordonnées reproduit le 16 décembre 2026
+
+L’export propre reprend les sources figées au commit `6e629e15`.
+Ses `768` contenus Git sont vérifiés ; les `16` FITS publics sont exclus de cet export.
+Les `60` contrôles ciblés réussissent avant la génération du réservé de coordonnées.
+L’interpréteur préparé et ses dépendances sont réutilisés, sans installation neuve dans l’export.
+Les trois phases surveillées conservent sources et entrées intactes.
+Le suivi vise le processus réel de calcul, pas seulement le lanceur Windows.
+Les commandes montrent l’interpréteur habituel dans `.venv` ; l’export utilise le chemin de l’interpréteur préparé.
+Les mêmes phases et arguments ont été exercés avec ce chemin adapté.
+
+| Scénario | Époques admises | Groupes admis | Groupes refusés avec diagnostic | Groupes indisponibles |
+|---|---:|---:|---:|---:|
+| `A` | 8 / 8 | 32 / 32 | 0 | 0 |
+| `B` | 7 / 8 | 31 / 32 | 1 | 0 |
+| `C` | 0 / 8 | 24 / 32 | 0 | 8 |
+| `D` | 0 / 8 | 24 / 32 | 0 | 8 |
+
+Le bilan conserve `complete=true`, `coordinate_targets_passed=true` et `exit_code=0`.
+Une cible de refus attendu peut être satisfaite ; réussir ce banc ne signifie pas admettre tous les états.
+Pour `A`, hors `E0`, `28` groupes sur `28` et `7` époques sur `7` sont admis.
+L’erreur maximale de transformation vaut `0.087358` pixel sur `140` positions vraies inventées.
+Ces positions appartiennent aux cinq points de chaque groupe nominal hors référence.
+Cette erreur ne mesure ni une précision de ciel, ni un centrage depuis des pixels.
+
+Le bilan conserve `111` états admis, `1` refusé et `16` indisponibles.
+Ces comptes décrivent des défauts imposés ; ils ne constituent pas un taux de performance sur images.
+Les `14` identités `E0` admises restent construites et non indépendantes.
+À `B-E3`, `parity_01` est refusé ; le résidu de `C2` vaut `7.178130` pixels, au-dessus de `1.5`.
+Ses `R/T` diagnostiques restent conservés ; les trois autres groupes sont admis.
+Dans `C`, `parity_10` est indisponible aux huit époques à cause de sa référence refusée.
+Dans `D`, `parity_11` est indisponible aux huit époques à cause du triangle de référence défectueux.
+Les états indisponibles ne possèdent aucun `R/T`, y compris à `E0`.
+Les transformations diagnostiques d’un groupe refusé ne sont pas des transformations admises.
+Les contrôles extérieurs conservent leur marqueur descriptif, sans nouveau seuil de rejet.
+`pixel_pipeline_qualified=false`, `real_images_authorized=false` et `global_transform_defined=false` restent explicites.
+Aucun reçu autorisant le réel n’est produit.
+Une reproduction de ce banc maintenant connu n’est pas une nouvelle réserve indépendante.
+
+
+
+### Garder les conclusions à la portée de la preuve
+
+`prepare` et `predict` rendent `0` si leur phase est complète et intègre, sinon `2`.
+`compare` peut conserver `complete=true` et rendre `2` lorsque `coordinate_targets_passed=false`.
+Lire les champs et le message avant de confondre un échec scientifique avec une interruption.
+Aucun échec ne provoque un réglage du générateur ou des seuils.
+
+`pixel_pipeline_qualified=false` et `real_images_authorized=false` restent explicites, même si toutes les cibles de coordonnées passent.
+Aucun reçu réel n’est émis.
+La chaîne de pixels, la récupération d’étoiles, l’identité, l’astrométrie ou la détection de mobiles ne sont pas qualifiées.
+L’astrométrie relie des positions d’image aux coordonnées du ciel.
+Le jalon `T1` reste ouvert.
+Un nouveau réservé sur images doit vérifier la chaîne complète de mesure et recalage avant toute utilisation réelle.
+Ses repères et contrôles doivent être fixés avant analyse.
+Aucun USB, FITS, catalogue ou réseau astronomique n’intervient ici.
+
+**Petite vérification.** Des résidus nuls à `E0` prouvent-ils la précision aux autres époques ? Réponse : non.
+L’identité `E0` est construite, sans contrôle indépendant.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables dans les deux langues.
+Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.
