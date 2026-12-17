@@ -6547,7 +6547,7 @@ Cette revue ne constitue ni essai clavier du lecteur GitHub, audit global d’ac
 **But.** Examiner une compensation entre centre, forme et fond sur quatre bases fictives connues.
 Ce parcours accompagne `0.17.0-alpha.20`, équivalent de paquet `0.17.0a20`.
 Le [guide illustré](PROFILER-INFORMATION-CENTRE-T1.md) détaille H2, les calculs locaux et les portes d’arrêt.
-**État des exécutions : en attente.** Les charges ci-dessous décrivent le plan, sans résultat présumé.
+**État des exécutions : complet sur le banc fictif connu.** Le bilan est distingué de la charge prévue.
 
 Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
 Ce but reste distinct du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -6616,6 +6616,7 @@ Aucune admission D7 n’est recalculée ; les seuils, moteurs et anciens résult
 ### Préparer, vérifier les zéros, profiler et assembler
 
 **Conditions supplémentaires.** Utiliser PowerShell à la racine, avec l’interpréteur `.venv` et l’environnement scellé prévus.
+Pour reproduire H2, utiliser une copie propre du gel `53c980ed6355e2b2472bc7ad41a01906a669239f`, version `0.17.0-alpha.20`.
 Publier et sceller les sources et tests avant de traiter les quatre bases choisies.
 Les versions fixées restent Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` et Photutils `3.1.1`.
 Garder les empreintes des bibliothèques, de l’interpréteur et des sources, avec la configuration numérique.
@@ -6719,12 +6720,15 @@ Le code `0` indique un produit complet, sans qualification scientifique implicit
 
 ```powershell
 $comparaison = Get-Content .\local\profil-centre\comparison\comparison.json -Raw | ConvertFrom-Json
-$comparaison | Select-Object schema, complete, exit_code | ConvertTo-Json
+$comparaison | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, zero_gate_passed, truth_opened, truth_hashed, native_modules_imported_by_compare | ConvertTo-Json
+$comparaison | Select-Object new_covariance_computed, historical_decisions_changed, best_cell_selected, warm_starts_used, physical_cause_inferred, real_images_authorized, exact_nonlinear_hessian, global_nuisance_minimum_verified | ConvertTo-Json
 $comparaison.counts | ConvertTo-Json -Depth 12
+$comparaison.algebra_controls | Select-Object control_id, answers_match, numerical_fit_performed, physical_uncertainty_inferred | ConvertTo-Json
 Get-Content .\local\profil-centre\comparison\report.md
 ```
 
 **À vérifier.** Séparer `computed`, `not_executable` et `failed` : calculé, non exécutable et échoué.
+Le schéma attendu est `gar-stellar-centre-information-comparison-1` ; `counts.free_centre_fits` vaut `0`.
 Les absences et prédictions inconnues ne deviennent jamais zéro.
 
 ### Lire une approximation locale sans conclure à une cause
@@ -6754,3 +6758,53 @@ Un futur H2 réel exige un autre plan publié ; T1 et la grande fouille restent 
 **Petite vérification.** Les seize zéros font partie des quatre cents cellules.
 Le centre de la grille est le centre ajusté conservé, jamais la vérité.
 Une approximation locale n’est pas le Hessien exact.
+
+### Bilan observé sur les quatre bases fictives
+
+Le gel `53c980ed6355e2b2472bc7ad41a01906a669239f` a précédé les exécutions réservées.
+Le programme scientifique est resté inchangé depuis sa publication initiale `0f29751`.
+Une première passe donnait `28` tests réussis et une fixture en échec.
+Après correction de cette fixture, les `29` tests réussissent dans la copie propre, sans contrôle sauté.
+La préparation, les zéros, les quatre profils et l’assemblage rendent tous `0`, dans cet ordre.
+
+| Objet constaté dans `comparison.json` | Nombre |
+|---|---:|
+| Images / problèmes | `4 / 16` |
+| Zéros inclus / autres cellules | `16 / 384` |
+| Total des cellules / ajustements de nuisance | `400 / 400` |
+| Cellules calculées / non exécutables / échouées | `400 / 0 / 0` |
+| Ajustements libres du centre | `0` |
+| Prédictions quadratiques inconnues | `0` |
+
+Les seize origines passent la porte ; aucune cellule n’a de borne active dans ce relevé.
+La revue interne en lecture seule confirme ces comptes et les témoins, sans nouvelle optimisation.
+De petites différences signées sont conservées au zéro, avec contrôle réussi ; aucune cause ne leur est attribuée ici.
+Les deux témoins algébriques réussissent, avec `answers_match=true` et `numerical_fit_performed=false`.
+Ils vérifient leurs expressions déclarées, sans devenir une validation des images ou d’un instrument.
+
+`complete`, `products_valid`, `sources_unchanged`, `inputs_unchanged` et `zero_gate_passed` valent `true` au dernier contrôle d’intégrité.
+`truth_opened`, `truth_hashed` et `native_modules_imported_by_compare` valent `false`.
+Les phases H2 n’ont ni lu ni haché la vérité ; le comparateur n’a importé aucun module numérique natif.
+`new_covariance_computed`, `historical_decisions_changed`, `best_cell_selected`, `warm_starts_used` et `physical_cause_inferred` valent `false`.
+`real_images_authorized`, `exact_nonlinear_hessian` et `global_nuisance_minimum_verified` valent également `false`.
+
+Ce registre conserve des profils locaux de nuisance, pas des minima globaux démontrés.
+Dans `19` cellules non nulles sans bruit, `Q_final=Q_initial_projection` et la forme reste inchangée, malgré une convergence déclarée.
+Ces cellules ne sont pas `19` échecs techniques supplémentaires.
+Les détails expliquant pourquoi le calcul s’est arrêté n’ont pas été conservés.
+Il manque notamment `optimality`, une mesure numérique liée au gradient, la variation locale de l’objectif selon les paramètres.
+Le solveur l’utilise dans un critère d’arrêt ; elle ne donne ni intervalle de confiance ni garantie globale.
+La cause de ces arrêts reste inconnue.
+La prochaine étape doit tracer ces arrêts sur les seules données fictives, avant toute interprétation réelle de H2.
+La recette de S16 reste inchangée après le réservé.
+Les écarts à Gauss–Newton restent descriptifs ; ils ne vérifient pas un Hessien non linéaire exact.
+Les conditions `c0/c7` changent simultanément phase, largeur et coefficient ; elles ne séparent pas ces trois effets.
+Les comparaisons restent propres à chaque base, sans intervalle de confiance, précision absolue, nouvelle admission ou cause physique.
+Ces résultats fictifs ne valident aucune observation réelle ; un futur H2 réel exige un plan distinct.
+
+Les lectures PowerShell des seuls `comparison.json` et `report.md` synthétiques ont été vérifiées, sans relancer les calculs.
+Les `84` chapitres précédents sont conservés octet par octet ; les huit blocs PowerShell restent identiques dans les quatre supports.
+Les douze cibles locales des guides et leurs ancres ont été vérifiées.
+Le SVG conceptuel reste distinct d’une surface calculée ; ses rendus locaux large et étroit ont été inspectés.
+Les preuves documentaires restent dans `local/s2d16-control/docs/`, avec le résumé `local/s2d16-control/docs-source-review.json`.
+Cette revue n’est ni un audit global d’accessibilité, un essai clavier du lecteur GitHub ou un essai débutant.

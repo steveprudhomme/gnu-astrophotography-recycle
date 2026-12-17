@@ -6551,7 +6551,7 @@ This review is not a GitHub reader keyboard trial, global accessibility audit or
 **Purpose.** Examine compensation between centre, shape and background on four known fictional bases.
 This path accompanies `0.17.0-alpha.20`, package equivalent `0.17.0a20`.
 The [illustrated guide](PROFILER-INFORMATION-CENTRE-T1.md) details H2, local calculations and stop gates.
-**Execution status: pending.** Workloads below describe the plan, without assumed results.
+**Execution status: complete on the known fictional bank.** Observed results are separated from the planned workload.
 
 The path is intended for a beginner, from age 10 with support.
 This goal stays separate from the lower secondary school reference; no school level or beginner trial is verified.
@@ -6620,6 +6620,7 @@ No D7 admission is reevaluated; thresholds, engines and earlier results stay ret
 ### Prepare, check zeros, profile and assemble
 
 **Additional conditions.** Use PowerShell at the root, with the specified `.venv` interpreter and sealed environment.
+To reproduce H2, use a clean copy of freeze `53c980ed6355e2b2472bc7ad41a01906a669239f`, version `0.17.0-alpha.20`.
 Publish and seal sources and tests before processing the four selected bases.
 Fixed versions remain Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` and Photutils `3.1.1`.
 Retain fingerprints of libraries, interpreter and sources, with numerical configuration.
@@ -6723,12 +6724,15 @@ Code `0` indicates a complete product, without implicit scientific qualification
 
 ```powershell
 $comparaison = Get-Content .\local\profil-centre\comparison\comparison.json -Raw | ConvertFrom-Json
-$comparaison | Select-Object schema, complete, exit_code | ConvertTo-Json
+$comparaison | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, zero_gate_passed, truth_opened, truth_hashed, native_modules_imported_by_compare | ConvertTo-Json
+$comparaison | Select-Object new_covariance_computed, historical_decisions_changed, best_cell_selected, warm_starts_used, physical_cause_inferred, real_images_authorized, exact_nonlinear_hessian, global_nuisance_minimum_verified | ConvertTo-Json
 $comparaison.counts | ConvertTo-Json -Depth 12
+$comparaison.algebra_controls | Select-Object control_id, answers_match, numerical_fit_performed, physical_uncertainty_inferred | ConvertTo-Json
 Get-Content .\local\profil-centre\comparison\report.md
 ```
 
 **Check.** Separate `computed`, `not_executable` and `failed`.
+The expected schema is `gar-stellar-centre-information-comparison-1`; `counts.free_centre_fits` is `0`.
 Absences and unknown predictions never become zero.
 
 ### Read a local approximation without inferring a cause
@@ -6758,3 +6762,53 @@ A future real H2 requires another published plan; T1 and the archive survey stay
 **Short check.** Sixteen zeros belong to the four hundred cells.
 The grid centre is the retained fitted centre, never truth.
 A local approximation is not the exact Hessian.
+
+### Results observed on the four fictional bases
+
+Freeze `53c980ed6355e2b2472bc7ad41a01906a669239f` preceded reserved execution.
+The scientific program remained unchanged since initial publication `0f29751`.
+An initial run gave `28` passing tests and one failing fixture.
+After correcting that fixture, all `29` tests pass in the clean copy, with no skipped check.
+Preparation, zeros, four profiles and assembly all return `0`, in this order.
+
+| Item observed in `comparison.json` | Count |
+|---|---:|
+| Images / problems | `4 / 16` |
+| Included zeros / other cells | `16 / 384` |
+| Total cells / nuisance fits | `400 / 400` |
+| Computed / not executable / failed cells | `400 / 0 / 0` |
+| Free-centre fits | `0` |
+| Unknown quadratic predictions | `0` |
+
+All sixteen origins pass the gate; no cell has an active bound in this record.
+Read-only internal review confirms these counts and controls, without a new optimization.
+Small signed differences are retained at zero, with the check passed; no cause is assigned to them here.
+Both algebraic controls pass, with `answers_match=true` and `numerical_fit_performed=false`.
+They verify their declared expressions, without becoming validation of images or an instrument.
+
+`complete`, `products_valid`, `sources_unchanged`, `inputs_unchanged` and `zero_gate_passed` are `true` at the final integrity check.
+`truth_opened`, `truth_hashed` and `native_modules_imported_by_compare` are `false`.
+H2 phases neither read nor hashed truth; the comparator imported no native numerical module.
+`new_covariance_computed`, `historical_decisions_changed`, `best_cell_selected`, `warm_starts_used` and `physical_cause_inferred` are `false`.
+`real_images_authorized`, `exact_nonlinear_hessian` and `global_nuisance_minimum_verified` are also `false`.
+
+This ledger retains local nuisance profiles, not demonstrated global minima.
+In `19` noiseless nonzero cells, `Q_final=Q_initial_projection` and shape stays unchanged, despite reported convergence.
+These cells are not `19` additional technical failures.
+Details explaining why the calculation stopped were not retained.
+This includes `optimality`, a numerical measure related to the gradient: how the objective changes locally with parameters.
+The solver uses it in a stopping criterion; it gives neither a confidence interval nor a global guarantee.
+The cause of these stops remains unknown.
+The next step must trace these stops on fictional data only, before any real H2 interpretation.
+The S16 recipe stays unchanged after reserved execution.
+Deviations from Gauss–Newton remain descriptive; they do not verify an exact nonlinear Hessian.
+Conditions `c0/c7` change phase, width and coefficient together; they do not separate these three effects.
+Comparisons stay within each base, without a confidence interval, absolute precision, new admission or physical cause.
+These fictional results validate no real observation; future real H2 requires a separate plan.
+
+PowerShell reads of only synthetic `comparison.json` and `report.md` were checked, without rerunning calculations.
+The previous `84` chapters are retained byte for byte; all eight PowerShell blocks stay identical across all four supports.
+All twelve local guide targets and their anchors were checked.
+The conceptual SVG stays separate from a calculated surface; its local wide and narrow renders were inspected.
+Document evidence stays in `local/s2d16-control/docs/`, with summary `local/s2d16-control/docs-source-review.json`.
+This review is not a global accessibility audit, GitHub reader keyboard trial or beginner trial.

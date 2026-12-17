@@ -57,11 +57,11 @@ Algebraic controls: `Q=1+(x-u)^2+y²+0.01u²`, profile `1+x²/101+y²`, block `d
 These controls are neither photos nor probabilities of a real cause.
 
 - [x] TS2D16-01 — Coordinator: published/checked plan, private JSON selection, source/environment hashes.
-- [ ] TS2D16-02 — Scientific agent: only `examples/profile_stellar_centre_information.py`, GPL and useful FR/EN comments/docstrings.
-- [ ] TS2D16-03 — Verification agent: only `tests/test_stellar_centre_information.py`, off-selection fictional fixtures, independent review/private evidence.
-- [ ] TS2D16-04 — Documentation agent: `docs/PROFILER-INFORMATION-CENTRE-T1.md`, EN mirror, chapter 85 FR/EN, described fictional `docs/images/profil-information-centre-t1.svg`. Preserve 84 chapters and project writing rules.
-- [ ] TS2D16-05 — Coordinator: publish/freeze source/environment; clean Git copy without FITS, tests, JSON preparation, sixteen-zero gate, four sequential batches and assembly.
-- [ ] TS2D16-06 — Coordinator: FR/EN outcomes, affected Markdown, SemVer `0.17.0-alpha.20` / `0.17.0a20`, review, PR, merge and synchronized checkouts. No tag/release or changed `gar` command.
+- [x] TS2D16-02 — Scientific agent: only `examples/profile_stellar_centre_information.py`, GPL and useful FR/EN comments/docstrings.
+- [x] TS2D16-03 — Verification agent: only `tests/test_stellar_centre_information.py`, off-selection fictional fixtures, independent review/private evidence.
+- [x] TS2D16-04 — Documentation agent: `docs/PROFILER-INFORMATION-CENTRE-T1.md`, EN mirror, chapter 85 FR/EN, described fictional `docs/images/profil-information-centre-t1.svg`. Preserve 84 chapters and project writing rules.
+- [x] TS2D16-05 — Coordinator: publish/freeze source/environment; clean Git copy without FITS, tests, JSON preparation, sixteen-zero gate, four sequential batches and assembly.
+- [x] TS2D16-06 — Coordinator: FR/EN outcomes, affected Markdown, SemVer `0.17.0-alpha.20` / `0.17.0a20`, review, PR, merge and synchronized checkouts. No tag/release or changed `gar` command.
 
 Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
 Monitor the actual numerical process; verify each dependent phase has finished before starting the next.
@@ -69,6 +69,13 @@ Tests use other fictional parameters; do not execute four selected bases before 
 Never tune after analysis to repair a failed gate: retain evidence and prepare a separate decision.
 A future real H2 on the two S15 cases requires another published plan; no real reads are included here.
 UTC, identity, absolute accuracy, motion, readmission and general survey remain outside scope.
+
+**Outcome, 16 December 2026.** Frozen sources `53c980e`, tool `610b0e47`; 29 tests passed in a clean Git copy after correcting a test-example type. Sixteen included zeros reproduce baselines; 384 other cells and assembly complete 400 calculations. No failure, out-of-bounds cell, active bound or unknown Gauss–Newton prediction. Both algebraic controls pass. Small signed zero differences are retained without replacing a baseline. Eight sequential monitored phases respect reserves; no truth or real image opened. Historical sources, thresholds and decisions retained; 84 chapter prefixes preserved. The profile remains local and fictional, without physical-cause, accuracy, identity or motion qualification.
+
+**Limit to examine next.** In 19 nonzero noiseless cells, objective and shape remain identical after the solver despite declared convergence.
+These are not 19 new technical failures; stopping messages and the `optimality` measure were not retained.
+Trace these stops in a separate fictional stage, reproducing S16 results first, before interpreting H2 on real images.
+Do not change recipes, thresholds or results to obtain an improvement.
 
 ## T1-S2D-15 — check H1 on two preselected real primary cases
 

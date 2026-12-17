@@ -56,11 +56,11 @@ Témoins algébriques : `Q=1+(x-u)^2+y²+0.01u²`, profil `1+x²/101+y²`, bloc 
 Ces témoins ne sont ni des photos, ni une probabilité de cause réelle.
 
 - [x] TS2D16-01 — Coordinateur : plan publié et vérifié, sélection JSON privée, empreintes des sources et environnement.
-- [ ] TS2D16-02 — Agent scientifique : seul `examples/profile_stellar_centre_information.py`, GPL, commentaires/docstrings utiles FR/EN.
-- [ ] TS2D16-03 — Agent vérification : seul `tests/test_stellar_centre_information.py`, bancs fictifs hors sélection, revue indépendante et preuves privées.
-- [ ] TS2D16-04 — Agent documentaire : `docs/PROFILER-INFORMATION-CENTRE-T1.md`, miroir EN, chapitre 85 FR/EN, `docs/images/profil-information-centre-t1.svg` fictif décrit. Préserver les 84 chapitres et appliquer les règles de rédaction.
-- [ ] TS2D16-05 — Coordinateur : geler/publier les sources et l’environnement ; copie Git propre sans FITS, tests, préparation JSON, porte des seize zéros, quatre lots séquentiels et assemblage.
-- [ ] TS2D16-06 — Coordinateur : bilans FR/EN, MD concernés, SemVer `0.17.0-alpha.20` / `0.17.0a20`, revue, PR, intégration et copies synchronisées. Aucun tag/release ou changement de commande `gar`.
+- [x] TS2D16-02 — Agent scientifique : seul `examples/profile_stellar_centre_information.py`, GPL, commentaires/docstrings utiles FR/EN.
+- [x] TS2D16-03 — Agent vérification : seul `tests/test_stellar_centre_information.py`, bancs fictifs hors sélection, revue indépendante et preuves privées.
+- [x] TS2D16-04 — Agent documentaire : `docs/PROFILER-INFORMATION-CENTRE-T1.md`, miroir EN, chapitre 85 FR/EN, `docs/images/profil-information-centre-t1.svg` fictif décrit. Préserver les 84 chapitres et appliquer les règles de rédaction.
+- [x] TS2D16-05 — Coordinateur : geler/publier les sources et l’environnement ; copie Git propre sans FITS, tests, préparation JSON, porte des seize zéros, quatre lots séquentiels et assemblage.
+- [x] TS2D16-06 — Coordinateur : bilans FR/EN, MD concernés, SemVer `0.17.0-alpha.20` / `0.17.0a20`, revue, PR, intégration et copies synchronisées. Aucun tag/release ou changement de commande `gar`.
 
 Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
 Surveiller le véritable processus numérique ; ne pas commencer une phase dépendante avant la fin vérifiée de la précédente.
@@ -68,6 +68,13 @@ Les tests emploient d’autres paramètres fictifs ; ne pas exécuter les quatre
 Une erreur de porte ne doit jamais être corrigée par un réglage après analyse : conserver la preuve et préparer une décision distincte.
 Un futur H2 réel sur les deux cas S15 demanderait un autre plan publié ; aucune lecture réelle n’est incluse ici.
 UTC, identité, précision absolue, mouvement, réadmission et grande fouille restent hors périmètre.
+
+**Bilan, 16 décembre 2026.** Sources gelées `53c980e`, outil `610b0e47` ; 29 tests réussis dans une copie Git propre, après correction du type d’un exemple de test. Les seize zéros inclus reproduisent les baselines ; 384 autres cellules puis assemblage terminent les 400 calculs. Aucun échec, cellule hors bornes, borne active ou prédiction Gauss–Newton inconnue. Les deux témoins algébriques réussissent. Petites différences signées conservées au zéro, sans remplacement de baseline. Huit phases séquentielles surveillées, réserves respectées ; aucune vérité ou image réelle ouverte. Sources, seuils et décisions historiques conservés, 84 préfixes de chapitres préservés. Le profil demeure local et fictif, sans qualification de cause physique, précision, identité ou mouvement.
+
+**Limite à examiner ensuite.** Dans 19 cellules non nulles sans bruit, objectif et forme restent identiques après le solveur, malgré une convergence déclarée.
+Ce ne sont pas 19 nouveaux échecs techniques ; les messages d’arrêt et la mesure `optimality` n’ont pas été conservés.
+Tracer ces arrêts dans un lot fictif distinct, avec reproduction préalable des résultats S16, avant d’interpréter H2 sur les images réelles.
+Ne pas modifier les recettes, seuils ou résultats pour obtenir une amélioration.
 
 ## T1-S2D-15 — vérifier H1 sur deux primaires réels préchoisis
 
