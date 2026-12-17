@@ -90,6 +90,7 @@ Test zero rho, bounds, nonfinite fields, pre-pixel provenance refusals and retai
 - [ ] TS2D18-04 — Documentation agent: `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, `docs/en/` mirror, chapter 87 FR/EN and described `docs/images/derivees-nuisances-t1.svg`. Preserve 86 chapters/writing rules.
 - [ ] TS2D18-05 — Coordinator: publish/freeze code/environment, clean copy without FITS; sequential tests, JSON preparation, audit and summary. Reserved work only after source/tests are published/checked.
 - [ ] TS2D18-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.22` / `0.17.0a22`, review/PR/merge/clean copies. No added `gar` command, admission, tag or release.
+- [ ] TS2D18-07 — Documentation agent, second priority: restructure `README.md` and `README.en.md` using the prepared private review. Bring mission, GPL, real CLI preview, quick start and limitations forward; replace the long chronology with links to existing outcomes. Keep verified capabilities/requirements, matching FR/EN examples and useful entry points. No new index, invented channel or global-conformance claim; coordinator reviews/publishes.
 
 Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
 Monitor the actual process; finish/check each phase before the next.

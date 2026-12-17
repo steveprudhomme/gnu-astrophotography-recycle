@@ -89,6 +89,7 @@ Tester rho nul, bornes, champs non finis, filiation erronée avant pixels et con
 - [ ] TS2D18-04 — Agent documentaire : `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 87 FR/EN et `docs/images/derivees-nuisances-t1.svg` décrit. Préserver 86 chapitres et les règles de rédaction.
 - [ ] TS2D18-05 — Coordinateur : publier/sceller code et environnement, copie propre sans FITS ; tests, préparation JSON, audit et synthèse séquentiels. Réservé seulement après code/tests publiés et vérifiés.
 - [ ] TS2D18-06 — Coordinateur : bilan FR/EN, MD et SemVer `0.17.0-alpha.22` / `0.17.0a22`, revue, PR, intégration et copies propres. Aucune commande `gar`, admission, tag ou release ajoutés.
+- [ ] TS2D18-07 — Agent documentaire, seconde priorité : restructurer `README.md` et `README.en.md` selon la revue privée préparée. Rapprocher mission, GPL, aperçu CLI réel, démarrage et limites ; remplacer la longue chronologie par les liens aux bilans existants. Garder capacités/prérequis vérifiés, mêmes exemples FR/EN et tous les accès utiles. Aucun nouvel index, canal inventé ou conformité globale annoncée ; coordinateur pour revue et publication.
 
 Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
 Surveiller le vrai processus ; terminer et vérifier chaque phase avant la suivante.
