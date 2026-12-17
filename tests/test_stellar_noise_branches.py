@@ -398,11 +398,12 @@ class NoiseBranchTests(unittest.TestCase):
     def test_non_json_argument_is_rejected_before_any_body_read(self):
         """FR : Le suffixe doit bloquer la lecture, y compris le hachage.
         EN: The suffix must block reading, including any preliminary hashing.
-        No image is made: the bait files contain only an ASCII sentinel.
+        Image/array baits do not exist; only the ordinary .bin sentinel is made.
         """
         for suffix in ('.fit', '.npy', '.bin'):
             bait = self.base / 'local' / ('never-read' + suffix)
-            bait.write_bytes(b'not an image; do not read')
+            if suffix == '.bin':
+                bait.write_bytes(b'not an image; do not read')
             original_open, original_io = builtins.open, io.open
 
             def guard(original):
@@ -415,7 +416,7 @@ class NoiseBranchTests(unittest.TestCase):
             with self.subTest(suffix=suffix), \
                     mock.patch('builtins.open', side_effect=guard(original_open)), \
                     mock.patch('io.open', side_effect=guard(original_io)), \
-                    self.assertRaises((ValueError, OSError)):
+                    self.assertRaises(ValueError):
                 self.driver.audit(bait, expected_sha='0' * 64,
                                   output=self.base / 'local' / ('suffix-' + uuid.uuid4().hex))
 
