@@ -75,7 +75,7 @@ Cette phase utilise seulement la bibliothèque standard, sans moteur numérique,
 Elle conserve les vingt cas et leurs statuts ; elle ne sélectionne aucun meilleur point ou résultat à réadmettre.
 Une corrélation entre trace et cas connus reste descriptive, sans probabilité, précision absolue ou validation réelle.
 
-- [ ] TS2D17-01 — Coordinateur : publier/vérifier le plan, sélection JSON et pins, réserves et environnement.
+- [x] TS2D17-01 — Coordinateur : publier/vérifier le plan, sélection JSON et pins, réserves et environnement.
 - [ ] TS2D17-02 — Agent scientifique : seul `examples/trace_stellar_nuisance_stops.py`, GPL, commentaires/docstrings utiles FR/EN.
 - [ ] TS2D17-03 — Agent vérification : seul `tests/test_stellar_nuisance_stops.py`, fixtures hors sélection, relais exact, porte globale et arrêts avant pixels ; preuves privées.
 - [ ] TS2D17-04 — Agent documentaire : `docs/TRACER-ARRETS-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 86 FR/EN et `docs/images/arrets-nuisances-t1.svg` fictif décrit. Préserver les 85 chapitres et les règles de rédaction.

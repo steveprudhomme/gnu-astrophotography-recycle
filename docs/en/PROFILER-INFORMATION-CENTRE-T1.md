@@ -2,6 +2,9 @@
 
 [Version française](../PROFILER-INFORMATION-CENTRE-T1.md).
 
+**Separate next stage.** The [stopping trace](TRACER-ARRETS-NUISANCES-T1.md) examines nineteen retained cases and one control.
+It keeps these outcomes and verifies their reproduction before reading stopping conditions.
+
 **Purpose.** Examine how shape and background can compensate for an imposed centre displacement.
 This path accompanies `0.17.0-alpha.20`, package equivalent `0.17.0a20`.
 It examines H2 from the [prepared protocol](PROTOCOLE-HYPOTHESES-T1.md#6-h2--profile-the-centre-with-free-nuisance-parameters).

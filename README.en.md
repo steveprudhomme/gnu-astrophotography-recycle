@@ -17,7 +17,7 @@ New pages follow the [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md)
 
 ## Current capabilities and limits
 
-**Development version: [0.17.0-alpha.20](VERSION)**, Python equivalent `0.17.0a20`.
+**Development version: [0.17.0-alpha.21](VERSION)**, Python equivalent `0.17.0a21`.
 The project is experimental: no PyPI package or portable binary is published.
 Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed schedule.
 
@@ -59,6 +59,8 @@ A [limited real H1 trial](docs/en/DEPARTS-REELS-LIMITES-T1.md) is complete; its 
 The public guide reproduces a separate synthetic workshop without new admission.
 The [H2 centre profile](docs/en/PROFILER-INFORMATION-CENTRE-T1.md) explores shape/background compensation on four retained fictional images.
 This local profile qualifies neither a real cause nor a new measurement.
+The [H2 stopping trace](docs/en/TRACER-ARRETS-NUISANCES-T1.md) checks twenty identical replays before reading their stopping conditions.
+It retains prior results and changes no settings.
 The [noise-branch audit](docs/en/BRANCHES-BRUIT-T1.md) reads JSON reports and checks conditional algebraic factors.
 Fictional and real audits are complete without new measurement, readmission or experimental H3 validation.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
@@ -96,13 +98,13 @@ Check the version:
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Excerpt from real output**, version command checked on 16 December 2026 from the sources of the displayed version:
+**Excerpt from real output**, version command checked on 17 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a20
+0.17.0a21
 ```
 
-This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.20`; it is not a scientific result.
+This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.21`; it is not a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

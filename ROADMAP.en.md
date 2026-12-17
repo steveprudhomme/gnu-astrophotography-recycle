@@ -76,7 +76,7 @@ This phase uses standard libraries only, without numerical engines, pixels, trut
 Retain twenty cases/statuses; select no best point or result for readmission.
 Associations between traces and known cases remain descriptive, without probability, absolute accuracy or real-data validation.
 
-- [ ] TS2D17-01 — Coordinator: publish/check plan, JSON selection/pins, reserves/environment.
+- [x] TS2D17-01 — Coordinator: publish/check plan, JSON selection/pins, reserves/environment.
 - [ ] TS2D17-02 — Scientific agent: only `examples/trace_stellar_nuisance_stops.py`, GPL and useful FR/EN comments/docstrings.
 - [ ] TS2D17-03 — Verification agent: only `tests/test_stellar_nuisance_stops.py`, off-selection fixtures, exact forwarding/global gate/pre-pixel stops; private evidence.
 - [ ] TS2D17-04 — Documentation agent: `docs/TRACER-ARRETS-NUISANCES-T1.md`, `docs/en/` mirror, chapter 86 FR/EN and described fictional `docs/images/arrets-nuisances-t1.svg`. Preserve 85 chapters and writing rules.

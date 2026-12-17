@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1260" viewBox="0 0 760 1260" role="img" aria-labelledby="title desc">
+  <title id="title">Observer l’arrêt, garder le calcul — Observe the stop, retain the calculation</title>
+  <desc id="desc">Schéma conceptuel fictif, sans résultat mesuré. Une sélection connue contient dix-neuf cellules et un premier témoin à gain, sur trois images fictives. Un relais transmet le même appel au solveur et garde l’objet retourné sans évaluation supplémentaire du modèle. Les vingt résultats complets doivent reproduire S16 avant lecture des champs d’arrêt. Une porte échouée bloque les diagnostics. Après vingt équivalences, les champs conservés décrivent trois nuisances, pas une covariance de centre. Un message de réussite ne prouve pas le minimum global. Fictional conceptual diagram, without a measured result. A known selection contains nineteen cells and the first gain control, on three fictional images. A relay passes the same solver call and retains the returned object without an extra model evaluation. All twenty complete results must reproduce S16 before stopping fields are read. A failed gate blocks diagnostics. After twenty equivalences, retained fields describe three nuisances, not a centre covariance. A success message does not establish a global minimum.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#183b56"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#142d43;font-size:23px}
+      .heading {font-size:29px;font-weight:bold}
+      .label {font-weight:bold}
+      .en {font-size:21px}
+      .card {fill:#fff;stroke:#183b56;stroke-width:3}
+      .flow {fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="1260" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Observer l’arrêt, garder le calcul</text>
+  <text x="36" y="81" class="en">Observe the stop, retain the calculation</text>
+  <rect x="36" y="115" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="156" class="label">Sélection connue / Known selection</text>
+  <text x="58" y="196">19 cellules + 1 témoin / 19 cells + 1 control</text>
+  <text x="58" y="230" class="en">3 images fictives / 3 fictional images</text>
+  <path d="M380,253 V286" class="flow"/>
+  <rect x="36" y="299" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="340" class="label">Relais : même appel / Relay: same call</text>
+  <text x="58" y="380">Garder l’objet retourné, sans diagnostic</text>
+  <text x="58" y="414" class="en">Retain the returned object, without diagnostics</text>
+  <path d="M380,437 V470" class="flow"/>
+  <rect x="36" y="483" width="688" height="168" rx="12" class="card"/>
+  <text x="58" y="524" class="label">20 équivalences complètes d’abord</text>
+  <text x="58" y="557" class="en">20 complete equivalences first</text>
+  <text x="58" y="597">Une erreur : arrêt sans diagnostics</text>
+  <text x="58" y="631" class="en">One failure: stop without diagnostics</text>
+  <path d="M380,652 V685" class="flow"/>
+  <rect x="36" y="698" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="739" class="label">Après 20 portes / After 20 gates</text>
+  <text x="58" y="779">Lire status, message, optimality, jac, grad…</text>
+  <text x="58" y="813" class="en">Read status, message, optimality, jac, grad…</text>
+  <path d="M380,836 V869" class="flow"/>
+  <rect x="36" y="882" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="923" class="label">Gradient et Jacobien : 3 nuisances</text>
+  <text x="58" y="956" class="en">Gradient and Jacobian: 3 nuisances</text>
+  <text x="58" y="995" class="en">Aucune covariance de centre / No centre covariance</text>
+  <rect x="36" y="1050" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="1091" class="label">Aucun appel supplémentaire au modèle</text>
+  <text x="58" y="1124" class="en">No additional model call</text>
+  <text x="58" y="1163" class="en">Pas de preuve de minimum global / No global minimum proof</text>
+  <text x="36" y="1231" class="en">Schéma fictif, sans résultat mesuré / Fictional diagram</text>
+</svg>
