@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.23 — rho-step intervention, 17 December 2026
+
+- Add an isolated experiment with twenty reproduction controls before twenty changes to the rho step only.
+- Preserve held centres, original starts, log-column rules, solver settings, thresholds and historical sources.
+- Cache only actually computed f0 without suppressing a call or adding an implicit evaluation.
+- Tests/results pending; illustrated FR/EN tutorial 88 preserves 87 chapters. No adopted recipe, added `gar` command, admission, tag or release.
+
 ## 0.17.0-alpha.22 — fixed-point derivatives, 17 December 2026
 
 - Prepare an audit of the original S16 residual closure, without nonlinear optimization or a fabricated converged result.

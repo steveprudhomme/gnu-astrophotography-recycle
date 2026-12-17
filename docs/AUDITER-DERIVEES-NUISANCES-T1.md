@@ -2,6 +2,9 @@
 
 [English version](en/AUDITER-DERIVEES-NUISANCES-T1.md).
 
+**Suite distincte.** L’[essai du pas de rho](ESSAYER-PAS-RHO-T1.md) teste une intervention après des témoins de reproduction.
+Les résultats de cet audit restent conservés ; aucune recette n’est adoptée ici.
+
 **But.** Comparer plusieurs pas de différence finie aux vingt points exacts conservés par S17.
 Ce parcours accompagne `0.17.0-alpha.22`, équivalent de paquet `0.17.0a22`.
 Le [plan S2D-18](../ROADMAP.md#t1-s2d-18--auditer-les-dérivées-aux-vingt-points-fixes-sans-trf) fixe les appels et les portes.

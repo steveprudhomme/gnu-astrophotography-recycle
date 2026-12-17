@@ -2,6 +2,9 @@
 
 [Version française](../AUDITER-DERIVEES-NUISANCES-T1.md).
 
+**Separate next stage.** The [trial of the rho step](ESSAYER-PAS-RHO-T1.md) tests an intervention after reproduction controls.
+These audit results remain unchanged; no recipe is adopted here.
+
 **Purpose.** Compare several finite-difference steps at the twenty exact points retained by S17.
 This path accompanies `0.17.0-alpha.22`, package equivalent `0.17.0a22`.
 The [S2D-18 plan](../../ROADMAP.en.md#t1-s2d-18--audit-derivatives-at-twenty-fixed-points-without-trf) fixes calls and gates.
