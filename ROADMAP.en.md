@@ -78,18 +78,31 @@ Test real f0 caching without hidden calls, missing/wrong-point refusals, log-col
 Check six calls/Jacobian, a small independent native control, unchanged parent, twentieth-case gate and retained failures.
 Test nonconverged/missing diagnostics without replacing them with zero, and the two separate numerical markers.
 
-- [ ] TS2D19-01 — Coordinator: publish/check plan, JSON selection, pins and budgets.
-- [ ] TS2D19-02 — Scientific agent: only `examples/probe_stellar_rho_step.py`, GPL, useful FR/EN comments/docstrings and separate experimental contract.
-- [ ] TS2D19-03 — Verification agent: only `tests/test_stellar_rho_step.py`, off-selection controls and private evidence.
-- [ ] TS2D19-04 — Documentation agent: `docs/ESSAYER-PAS-RHO-T1.md`, `docs/en/` mirror, chapter 88 FR/EN and described `docs/images/pas-rho-t1.svg`. Preserve 87 chapters/writing rules and concise README.
-- [ ] TS2D19-05 — Coordinator: publish/freeze source/environment; clean copy without FITS, sequential tests/preparation/controls/intervention/summary. No tuning after reserved start.
-- [ ] TS2D19-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.23` / `0.17.0a23`, review/publication/PR/clean copies. No added `gar` command, admission, tag or release.
+- [x] TS2D19-01 — Coordinator: publish/check plan, JSON selection, pins and budgets.
+- [x] TS2D19-02 — Scientific agent: only `examples/probe_stellar_rho_step.py`, GPL, useful FR/EN comments/docstrings and separate experimental contract.
+- [x] TS2D19-03 — Verification agent: only `tests/test_stellar_rho_step.py`, off-selection controls and private evidence.
+- [x] TS2D19-04 — Documentation agent: `docs/ESSAYER-PAS-RHO-T1.md`, `docs/en/` mirror, chapter 88 FR/EN and described `docs/images/pas-rho-t1.svg`. Preserve 87 chapters/writing rules and concise README.
+- [x] TS2D19-05 — Coordinator: publish/freeze source/environment; clean copy without FITS, sequential tests/preparation/controls/intervention/summary. No tuning after reserved start.
+- [x] TS2D19-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.23` / `0.17.0a23`, review/publication/PR/clean copies. No added `gar` command, admission, tag or release.
 
 Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB and free C: above 3 GiB.
 Monitor the actual process; verify each completion before a dependent phase.
 Code 0 means complete ledger, not every case converged or scientific validation; code 2 means failed gate/incident/incomplete output.
 Preserve stderr before directories, then progress/failure and blocked work.
 Additional nonlinear optimizer calls are only the forty planned maximum; no retry to consume quota or obtain improvement.
+
+**S19 outcome, 17 December 2026.** Plan published as `5077441`, then source/tests frozen as `e1cbed4` before forty fits.
+All 37 tests pass first, then in the clean source copy; no correction after testing.
+Twenty fully identical historical results precede twenty interventions: 40 TRF calls and 1102 residual/BVLS calls.
+Controls total 439 residuals and 24 Jacobians; treatments total 663 residuals and 89 Jacobians.
+Nineteen known cases have lower costs beyond the `1e-6` relative marker; the control agrees within that marker.
+No increase, failure, active bound or missing diagnostic; held centres and original starts stay unchanged.
+All nineteen shape points move; twenty treatments stop through `ftol`, with `gtol` unmet.
+The nineteen old solutions therefore are not global minima at their held centres.
+This establishes neither new global minima nor a physical cause.
+Five monitored phases finish with code 0 and no guard incident; no FITS, USB or truth read.
+The [illustrated bilingual guide](docs/en/ESSAYER-PAS-RHO-T1.md) and chapter 88 preserve the limits and preceding 87 chapters.
+Generalization requires a new bank declared before analysis; no real-data recipe or readmission is adopted.
 
 ## T1-S2D-18 — audit derivatives at twenty fixed points without TRF
 

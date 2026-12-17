@@ -40,7 +40,7 @@
   <text x="58" y="1192">Repère des coûts : 1e-6 / Cost marker: 1e-6</text>
   <text x="58" y="1230">Sans meilleur pas ni admission</text>
   <text x="58" y="1264" class="en">Without best-step selection or admission</text>
-  <text x="36" y="1333">Au plus 40 ajustements prévus / At most 40 planned fits</text>
+  <text x="36" y="1333">40 ajustements distincts / 40 separate fits</text>
   <text x="36" y="1370" class="en">Cas fictifs connus / Known fictional cases</text>
   <text x="36" y="1405" class="en">Schéma conceptuel / Conceptual diagram</text>
 </svg>

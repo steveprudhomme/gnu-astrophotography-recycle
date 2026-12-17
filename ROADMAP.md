@@ -77,18 +77,31 @@ Vérifier cache réel sans appel caché, absence/point erroné bloquants, règle
 Vérifier six appels par Jacobien, reproduction d’un petit témoin natif indépendant, parent inchangé, porte au vingtième cas et conservation des échecs.
 Tester les diagnostics non convergés ou absents sans les transformer en zéro, et les deux marqueurs numériques distincts.
 
-- [ ] TS2D19-01 — Coordinateur : publier/vérifier le plan, sélection JSON, pins et budgets.
-- [ ] TS2D19-02 — Agent scientifique : seul `examples/probe_stellar_rho_step.py`, GPL, commentaires/docstrings utiles FR/EN et contrat expérimental séparé.
-- [ ] TS2D19-03 — Agent vérification : seul `tests/test_stellar_rho_step.py`, contrôles hors sélection et preuves privées.
-- [ ] TS2D19-04 — Agent documentaire : `docs/ESSAYER-PAS-RHO-T1.md`, miroir `docs/en/`, chapitre 88 FR/EN et `docs/images/pas-rho-t1.svg` décrit. Préserver 87 chapitres et les règles de rédaction ; README concis conservé.
-- [ ] TS2D19-05 — Coordinateur : publier/sceller code et environnement ; copie propre sans FITS, tests, préparation, témoins puis interventions/synthèse séquentiels. Aucun réglage après début du réservé.
-- [ ] TS2D19-06 — Coordinateur : bilan et MD FR/EN, SemVer `0.17.0-alpha.23` / `0.17.0a23`, revue, publication, PR et copies propres. Aucune commande `gar`, admission, tag ou release ajoutés.
+- [x] TS2D19-01 — Coordinateur : publier/vérifier le plan, sélection JSON, pins et budgets.
+- [x] TS2D19-02 — Agent scientifique : seul `examples/probe_stellar_rho_step.py`, GPL, commentaires/docstrings utiles FR/EN et contrat expérimental séparé.
+- [x] TS2D19-03 — Agent vérification : seul `tests/test_stellar_rho_step.py`, contrôles hors sélection et preuves privées.
+- [x] TS2D19-04 — Agent documentaire : `docs/ESSAYER-PAS-RHO-T1.md`, miroir `docs/en/`, chapitre 88 FR/EN et `docs/images/pas-rho-t1.svg` décrit. Préserver 87 chapitres et les règles de rédaction ; README concis conservé.
+- [x] TS2D19-05 — Coordinateur : publier/sceller code et environnement ; copie propre sans FITS, tests, préparation, témoins puis interventions/synthèse séquentiels. Aucun réglage après début du réservé.
+- [x] TS2D19-06 — Coordinateur : bilan et MD FR/EN, SemVer `0.17.0-alpha.23` / `0.17.0a23`, revue, publication, PR et copies propres. Aucune commande `gar`, admission, tag ou release ajoutés.
 
 Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio et C: libre supérieur à 3 Gio.
 Surveiller le véritable processus ; vérifier chaque fin avant la phase dépendante.
 Code 0 signifie registre complet, pas convergence de tous les cas ou validation scientifique ; code 2 signale porte/incident/produit incomplet.
 Garder stderr avant création de dossier, puis progress/failure et tous les traitements bloqués.
 Les appels supplémentaires à l’optimiseur sont uniquement les quarante prévus au maximum ; aucun retry pour consommer du quota ou obtenir une baisse.
+
+**Bilan S19, 17 décembre 2026.** Plan publié `5077441`, puis code et tests gelés `e1cbed4` avant les quarante ajustements.
+Les 37 tests réussissent au premier passage, puis dans la copie propre ; aucune correction après essai.
+Vingt résultats complets reproduits exactement précèdent vingt interventions, soit 40 TRF et 1102 résidus/BVLS.
+Les témoins totalisent 439 résidus et 24 Jacobiennes ; les variantes, 663 résidus et 89 Jacobiennes.
+Les dix-neuf cas connus obtiennent un coût plus faible au-delà du repère relatif `1e-6` ; le témoin reste dans ce repère.
+Aucune hausse, défaillance, borne active ou absence de diagnostic ; centres imposés et départs conservés.
+Les dix-neuf formes évoluent ; les vingt variantes s’arrêtent par `ftol`, avec critère `gtol` non atteint.
+Les dix-neuf anciennes solutions ne sont donc pas des minima globaux aux centres imposés.
+Ce constat ne prouve aucun nouveau minimum ou cause physique.
+Les cinq phases terminent avec code 0, sans incident de garde ; aucun FITS, USB ou vérité lus.
+Le [guide bilingue illustré](docs/ESSAYER-PAS-RHO-T1.md) et le chapitre 88 conservent les limites et les 87 chapitres précédents.
+Une généralisation demande un banc nouveau déclaré avant analyse ; aucune recette réelle ou réadmission n’est adoptée.
 
 ## T1-S2D-18 — auditer les dérivées aux vingt points fixes, sans TRF
 

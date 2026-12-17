@@ -9,7 +9,9 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Ajouter une expérience isolée, avec vingt témoins de reproduction avant vingt changements du seul pas rho.
 - Conserver centres imposés, nuisances initiales, règles des log-colonnes, paramètres du solveur, seuils et sources anciennes.
 - Le cache conserve le f0 réellement calculé, sans remplacer un appel ou en ajouter un implicitement.
-- Tests et résultats en attente ; tutoriel 88 illustré FR/EN et 87 chapitres préservés. Aucune recette adoptée, commande `gar`, admission, tag ou release ajoutés.
+- 37 tests réussis au premier passage et dans la copie propre ; vingt témoins complets identiques avant vingt interventions.
+- 19 coûts plus faibles au-delà du repère `1e-6`, un accord ; 40 TRF, 1102 résidus/BVLS. Les vingt variantes s’arrêtent par `ftol`, sans satisfaire `gtol`.
+- Tutoriel 88 illustré FR/EN et 87 chapitres préservés. Aucun nouveau minimum global, cause physique, recette adoptée, commande `gar`, admission, tag ou release.
 
 ## 0.17.0-alpha.22 — dérivées à points fixes, 17 décembre 2026
 

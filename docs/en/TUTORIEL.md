@@ -7286,7 +7286,7 @@ No historical result or fitted point is replaced.
 **Purpose.** Compare twenty adapter controls with twenty interventions on the `rho` step alone.
 This path accompanies `0.17.0-alpha.23`, package equivalent `0.17.0a23`.
 The [S2D-19 plan](../../ROADMAP.en.md#t1-s2d-19--change-only-the-rho-step-in-a-separate-trial) fixes the domain before calculations.
-**Execution status: pending.** Announced counts describe the plan, without assumed results.
+**Execution status: complete on the twenty known fictional cases.** Observed results remain separate from the planned workload.
 
 The path is intended for a beginner, from age 10 with support.
 An adult can explain the two identical starts before preparing the tools.
@@ -7480,3 +7480,49 @@ Real H2 and the broad search remain deferred; no corrective recipe is adopted au
 **Short check.** Both variants restart from initial S16, never from the control result.
 The cache replaces none of the six Jacobian evaluations.
 Marker `1e-10` checks reproduction; marker `1e-6` compares costs, without admission.
+
+### 88.6. Observed outcome on 17 December 2026
+
+The first pass and clean copy each pass `37` tests.
+Phases `prepare`, `controls`, `intervene` and `summarize` finish with exit code `0`.
+Sources and inputs stay unchanged; summarizing imports no numerical engine.
+The published freeze is `e1cbed41740ca2fdfe5cb385b700bf00b901d7a3`.
+The tool retains SHA-256 `b6564f90cd401f83c09a422b94730428c119a3d680048738ecf43f130e3529a0`.
+This freeze precedes the forty fits, without a recipe change after they begin.
+
+All twenty controls reproduce the full S16 dictionaries before the global seal and twenty interventions.
+Both branches restart from S16 initial nuisance parameters; imposed centres stay identical.
+All forty diagnostics are complete; no numerical failure or active bound is recorded.
+
+| Observed count | Controls | Interventions |
+|---|---:|---:|
+| TRF fits | `20` | `20` |
+| Total residuals, including S16 preparation and final reevaluation | `439` | `663` |
+| Callable Jacobians | `24` | `89` |
+| Complete diagnostics | `20` | `20` |
+
+The total is `40` TRF calls; every Jacobian retains its six residual evaluations.
+
+| Cost comparison at marker `1e-6` | Count |
+|---|---:|
+| Decrease beyond the marker | `19` |
+| Agreement within the marker, including equality | `1` |
+| Increase beyond the marker | `0` |
+| Failure / missing cost | `0 / 0` |
+
+All twenty interventions stop on `ftol`, the cost-variation criterion, with status `2`.
+The number `optimality` is a numerical measure related to the gradient, used by the solver for stopping.
+It exceeds `1e-8` for all twenty interventions; it is neither centre error nor precision in pixels.
+These stopping conditions prove no new global minimum.
+Cost-variation and gradient criteria are distinct; an `ftol` stop does not guarantee a small gradient.
+
+Decreases are observed in the nineteen known cases; they do not validate a fresh independent bank.
+These numerical counterexamples show that the nineteen old solutions are not global within this model.
+Old receipts already recorded `global_nuisance_minimum_verified=false`; they certified no global minimum.
+The review confirms these decreases and the agreement, without certifying a new minimum.
+Lower cost means reduced overall model-image differences at the same imposed centre.
+It does not mean a newly detected object and demonstrates no physical cause or real-data qualification.
+The next recommended check concerns the fictional H2 map with this separate profile, without another setting change.
+It is not executed in this stage.
+No best step, new centre, covariance, readmission or corrective setting is adopted.
+Real H2 and the broad search remain deferred.

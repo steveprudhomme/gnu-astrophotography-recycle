@@ -5,7 +5,7 @@
 **But.** Comparer vingt témoins d’adaptateur à vingt interventions sur le seul pas de `rho`.
 Ce parcours accompagne `0.17.0-alpha.23`, équivalent de paquet `0.17.0a23`.
 Le [plan S2D-19](../ROADMAP.md#t1-s2d-19--changer-seulement-le-pas-de-rho-dans-un-essai-séparé) fixe le domaine avant les calculs.
-**État des exécutions : en attente.** Les nombres annoncés décrivent le plan, sans résultat présumé.
+**État des exécutions : complet sur les vingt cas fictifs connus.** Le bilan observé reste distinct de la charge prévue.
 
 Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
 Un adulte peut expliquer les deux départs identiques avant de préparer les outils.
@@ -199,3 +199,49 @@ H2 réel et la grande fouille restent différés ; aucune recette corrective n�
 **Petite vérification.** Les deux variantes repartent de S16 initial, jamais du résultat du témoin.
 Le cache ne remplace aucune des six évaluations du Jacobien.
 Le repère `1e-10` reproduit ; le repère `1e-6` compare les coûts, sans admission.
+
+## 6. Bilan observé le 17 décembre 2026
+
+La première passe et la copie propre passent chacune `37` tests.
+Les phases `prepare`, `controls`, `intervene` et `summarize` se terminent avec le code `0`.
+Les sources et entrées restent inchangées ; la synthèse n’importe aucun moteur numérique.
+Le gel publié est `e1cbed41740ca2fdfe5cb385b700bf00b901d7a3`.
+L’outil conserve SHA-256 `b6564f90cd401f83c09a422b94730428c119a3d680048738ecf43f130e3529a0`.
+Ce gel précède les quarante ajustements, sans changement de recette après leur début.
+
+Les vingt témoins reproduisent les dictionnaires complets S16 avant le sceau global et les vingt interventions.
+Les deux branches repartent des nuisances initiales S16 ; les centres imposés restent identiques.
+Les quarante diagnostics sont complets ; aucun échec numérique ou borne active n’est enregistré.
+
+| Compte observé | Témoins | Interventions |
+|---|---:|---:|
+| Ajustements TRF | `20` | `20` |
+| Résidus totaux, avec préparation et réévaluation finale S16 | `439` | `663` |
+| Jacobiennes callables | `24` | `89` |
+| Diagnostics complets | `20` | `20` |
+
+Le total atteint `40` appels TRF ; chaque Jacobien conserve ses six évaluations résiduelles.
+
+| Comparaison des coûts au repère `1e-6` | Nombre |
+|---|---:|
+| Baisse au-delà du repère | `19` |
+| Accord dans le repère, égalité incluse | `1` |
+| Hausse au-delà du repère | `0` |
+| Échec / coût absent | `0 / 0` |
+
+Les vingt interventions s’arrêtent sur `ftol`, critère de variation du coût, avec le statut `2`.
+Le nombre `optimality` est une mesure numérique liée au gradient, utilisée par le solveur pour son arrêt.
+Il dépasse `1e-8` pour les vingt interventions ; ce n’est ni une erreur de centre ni une précision en pixels.
+Ces arrêts ne prouvent aucun nouveau minimum global.
+Les critères de variation du coût et de gradient sont distincts ; un arrêt `ftol` ne garantit pas un petit gradient.
+
+Les baisses sont observées dans les dix-neuf cas connus ; elles ne valident pas un nouveau banc indépendant.
+Ces contre-exemples numériques montrent que les dix-neuf anciennes solutions ne sont pas globales dans ce modèle.
+Les anciens reçus indiquaient déjà `global_nuisance_minimum_verified=false` ; ils ne certifiaient aucun minimum global.
+La revue confirme ces baisses et l’accord, sans certifier de nouveau minimum.
+Un coût plus faible signifie des écarts modèle-image globalement réduits au même centre imposé.
+Il ne correspond pas à un objet nouvellement détecté et ne démontre aucune cause physique ou qualification réelle.
+Le prochain contrôle recommandé concerne la carte H2 fictive avec ce profil séparé, sans autre réglage.
+Il n’est pas exécuté dans ce lot.
+Aucun meilleur pas, nouveau centre, covariance, réadmission ou réglage correctif n’est adopté.
+H2 réel et la grande fouille restent différés.

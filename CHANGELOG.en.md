@@ -9,7 +9,9 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 - Add an isolated experiment with twenty reproduction controls before twenty changes to the rho step only.
 - Preserve held centres, original starts, log-column rules, solver settings, thresholds and historical sources.
 - Cache only actually computed f0 without suppressing a call or adding an implicit evaluation.
-- Tests/results pending; illustrated FR/EN tutorial 88 preserves 87 chapters. No adopted recipe, added `gar` command, admission, tag or release.
+- All 37 tests pass initially and in the clean source copy; twenty fully identical historical controls precede twenty interventions.
+- 19 lower costs beyond the `1e-6` marker and one agreement; 40 TRF calls, 1102 residual/BVLS calls. Twenty treatments stop through `ftol`, with `gtol` unmet.
+- Illustrated FR/EN tutorial 88 preserves 87 chapters. No new global minimum, physical cause, adopted recipe, added `gar` command, admission, tag or release.
 
 ## 0.17.0-alpha.22 — fixed-point derivatives, 17 December 2026
 
