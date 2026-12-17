@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1430" viewBox="0 0 760 1430" role="img" aria-labelledby="title desc">
+  <title id="title">Changer le pas, garder la référence — Change the step, retain the reference</title>
+  <desc id="desc">Schéma conceptuel fictif, sans dérivée mesurée. Vingt vecteurs x reçus par S17 restent les références fixes, sur trois images fictives. Capturer le résidu S16 sans lancer TRF ; le solveur linéaire BVLS reste utilisé. Pour chaque cas, deux bases doivent être identiques et le Jacobien relatif reproduit. Les vingt portes sont scellées avant les quatre pas absolus 1e-8, 1e-6, 1e-4, 1e-3. Aucun meilleur pas n’est choisi. Charge prévue : 33 résidus par cas, 660 résidus et BVLS, plus 20 PRF fixes, soit 680 PRF. Conserver 640 vecteurs après capture ; vingt préparations n’ont pas de vecteur retenu, sans appel pour combler cette absence. Fictional conceptual diagram, without a measured derivative. Twenty vectors x received by S17 stay fixed references, on three fictional images. Capture the S16 residual without launching TRF; linear solver BVLS remains used. For every case, two bases must be identical and the relative Jacobian reproduced. All twenty gates are sealed before absolute steps 1e-8, 1e-6, 1e-4, 1e-3. No best step is selected. Planned workload: 33 residuals per case, 660 residuals and BVLS solves, plus 20 fixed PRFs, totalling 680 PRFs. Retain 640 vectors after capture; twenty preparations have no retained vector, without another call to fill this absence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#183b56"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#142d43;font-size:23px}
+      .heading {font-size:29px;font-weight:bold}
+      .label {font-weight:bold}
+      .en {font-size:21px}
+      .card {fill:#fff;stroke:#183b56;stroke-width:3}
+      .flow {fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="1430" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Changer le pas, garder la référence</text>
+  <text x="36" y="81" class="en">Change the step, retain the reference</text>
+  <rect x="36" y="115" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="156" class="label">20 points x reçus par S17</text>
+  <text x="58" y="190" class="en">20 points x received by S17</text>
+  <text x="58" y="230">Références fixes / Fixed references</text>
+  <path d="M380,253 V286" class="flow"/>
+  <rect x="36" y="299" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="340" class="label">Résidu S16 capturé / S16 residual captured</text>
+  <text x="58" y="380">Zéro TRF, mais BVLS conservé</text>
+  <text x="58" y="414" class="en">Zero TRF, with BVLS retained</text>
+  <path d="M380,437 V470" class="flow"/>
+  <rect x="36" y="483" width="688" height="175" rx="12" class="card"/>
+  <text x="58" y="524" class="label">20 portes avant les pas absolus</text>
+  <text x="58" y="558" class="en">20 gates before absolute steps</text>
+  <text x="58" y="598">Deux bases identiques + Jacobien relatif</text>
+  <text x="58" y="632" class="en">Two identical bases + relative Jacobian</text>
+  <path d="M380,659 V692" class="flow"/>
+  <rect x="36" y="705" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="746" class="label">Pas absolus / Absolute steps</text>
+  <text x="58" y="786">1e-8 · 1e-6 · 1e-4 · 1e-3</text>
+  <text x="58" y="820" class="en">Aucun meilleur pas / No best step</text>
+  <path d="M380,843 V876" class="flow"/>
+  <rect x="36" y="889" width="688" height="175" rx="12" class="card"/>
+  <text x="58" y="930" class="label">Charge prévue / Planned workload</text>
+  <text x="58" y="970">33 résidus par cas / 33 residuals per case</text>
+  <text x="58" y="1006">660 BVLS + 20 PRF fixes = 680 PRF</text>
+  <text x="58" y="1040" class="en">0 TRF · Pas de nouveau centre / No new centre</text>
+  <path d="M380,1065 V1098" class="flow"/>
+  <rect x="36" y="1111" width="688" height="175" rx="12" class="card"/>
+  <text x="58" y="1152" class="label">640 vecteurs après capture</text>
+  <text x="58" y="1186" class="en">640 vectors after capture</text>
+  <text x="58" y="1226">20 préparations sans vecteur retenu</text>
+  <text x="58" y="1260" class="en">20 preparations without a retained vector</text>
+  <text x="36" y="1333">Absence conservée, sans appel pour la combler</text>
+  <text x="36" y="1366" class="en">Absence retained, without a call to fill it</text>
+  <text x="36" y="1405" class="en">Schéma fictif, sans résultat mesuré / Fictional diagram</text>
+</svg>

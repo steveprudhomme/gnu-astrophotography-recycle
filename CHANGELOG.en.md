@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.22 — fixed-point derivatives, 17 December 2026
+
+- Prepare an audit of the original S16 residual closure, without nonlinear optimization or a fabricated converged result.
+- Fix twenty S17 points, three fictional images and four absolute steps; retain solver, thresholds and historical results.
+- Plan at most 660 residual/BVLS calls plus 20 fixed PRFs; the initially unretained vector stays explicitly absent without a replacement call.
+- Tests/results pending; illustrated FR/EN tutorial 87 preserves 86 earlier chapters, unchanged `gar` interface. No tag or release.
+
 ## 0.17.0-alpha.21 — stopping trace, 17 December 2026
 
 - Add an isolated solver wrapper for twenty known fictional cells, without changing its call or adding a model evaluation.

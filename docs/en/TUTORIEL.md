@@ -7042,3 +7042,202 @@ All ten local guide targets and their anchors were checked.
 The public conceptual diagram stays separate from the calculated summary; its wide and narrow renders were inspected.
 Evidence stays in `local/s2d17-control/docs/`.
 This review is not a global accessibility audit, GitHub reader keyboard trial or beginner trial.
+
+## 87. Compare derivative steps without changing the fitted point
+
+**Purpose.** Examine derivatives at twenty exact points received by S17, without adopting a new point or correcting settings.
+This path accompanies `0.17.0-alpha.22`, package equivalent `0.17.0a22`.
+The [illustrated guide](AUDITER-DERIVEES-NUISANCES-T1.md) details calls, gates and descriptive scope.
+**Execution status: pending.** Counts below describe the plan, without assumed results.
+
+The path is intended for a beginner, from age 10 with support.
+This goal stays separate from the lower secondary school reference; no school level or beginner trial is verified.
+Both languages follow the [writing rules](REDACTION-ACCESSIBLE.md).
+The S17 plan and complete trace must already be retained, with intact S16/H14 lineage.
+No generation, real image, truth, FITS, USB archive, astronomical request or D: write is involved.
+This known selection stays exploratory, without blindness or general performance measurement.
+
+### Understand a local slope
+
+To estimate a slope, compare nearby values.
+Here, changes concern log-widths and `rho`, not a centre displacement in pixels.
+A residual is a weighted difference between model and retained data.
+A Jacobian column describes its variation when only one parameter changes.
+The central-difference principle is `(r(x+h)-r(x-h))/(2h)`.
+A stencil is the set of points used; `h` names the step and `r` the residual vector.
+A relative step depends on the parameter; an absolute step directly fixes its size in these coordinates.
+Actually evaluated points and floating-point separations stay retained, without assuming an exactly represented step.
+
+All twenty references remain the vectors `x` received by S17, including the control’s final point.
+Neighbouring evaluations are diagnostic; no point is refitted and no best step is selected.
+
+![Fictional conceptual diagram: fixed points and twenty gates before absolute steps; BVLS retained, zero TRF](../images/derivees-nuisances-t1.svg)
+
+**Read without the image.** Twenty retained points use three existing fictional images.
+The S16 residual is captured without launching TRF; BVLS still solves its linear coefficients.
+Two bases and three relative columns are checked for each case.
+All twenty gates precede absolute steps `1e-8`, `1e-6`, `1e-4`, `1e-3`.
+The planned workload totals `660` residuals/BVLS solves and `20` fixed PRFs, totalling `680` PRFs.
+`640` vectors can be retained after capture; twenty preparations retain their missing vector, without a call to fill it.
+This diagram contains no measured derivative, stability classification or application screenshot.
+
+### Capture the same function and pass gates
+
+S16/S17/H14/D7/PRF sources, imposed centre, guide, radius, mask, pixels, median, proxy, bounds and parameters stay unchanged.
+The PRF describes the response of a light point within pixels.
+Only `least_squares` is intercepted in a copied engine namespace.
+Interception retains the residual function and its context, then interrupts the call before the original optimizer.
+It uses a private exception distinct from classes caught by S16, without a fake result or success.
+An absent or different closure stops the batch, without a parallel residual version.
+
+S16 has already evaluated a fixed PRF and a linearly projected residual before capture.
+S16 did not retain this initial preparation’s vector.
+Available point, objective, coefficients, bounds and counter are retained, with the vector-absence reason.
+Do not replay or instrument this call to fill the absence.
+The retained linear solver BVLS remains used at every residual; nonlinear TRF is never launched.
+
+At the received point, two base evaluations must reproduce float64 vectors, coefficients and bounds bit for bit.
+Bits are the `0` and `1` used to represent numbers in the computer.
+This determinism gate is not a binary derivative-stability threshold.
+Residual, cost and coefficients also match S17 fields under `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`, including equality.
+Types, structures, counters and absences stay exact; no absence or nonfinite value becomes zero.
+
+The relative Jacobian reproduces three columns with step `1e-4`, identical bounds and pinned SciPy `1.18.1`.
+`scipy.optimize._numdiff.approx_derivative` receives the base residual as `f0`; no new implicit base call is allowed.
+Nonrepresentable-step replacements and historical bound adjustments stay retained.
+Six new calls are required; every element must match the S17 Jacobian under the same `1e-10` relative marker.
+One failed gate blocks the `80` planned absolute Jacobians and retains evidence.
+After twenty reproductions, `relative-gate.json` is written and sealed; closures remain in the same process.
+
+Absolute steps follow `[1e-8,1e-6,1e-4,1e-3]`, then columns log-width x, log-width y, `rho`.
+Every Jacobian uses six calls and the same `f0`.
+Both central stencil points must fit within original bounds.
+Otherwise, retain the nonexecutable refusal, without clipping, relocation or an absolute one-sided replacement.
+Retain points, vectors, coefficients and constraints; a different constraint makes smooth-derivative interpretation inconclusive.
+
+### Count without promising missing data
+
+| Per case, if all four steps are executable | Residuals / BVLS solves |
+|---|---:|
+| S16 preparation before capture | `1` |
+| Two bases at the received point | `2` |
+| Relative columns | `6` |
+| Four absolute Jacobians | `24` |
+| Total | `33` |
+
+| Planned total workload | Count |
+|---|---:|
+| Residuals / BVLS projections | `660 / 660` |
+| Fixed PRFs / total PRFs | `20 / 680` |
+| TRF calls / new free centres | `0 / 0` |
+| Residuals before gate / afterward, maximum | `180 / 480` |
+| Vectors after capture / preparations without vector | `640 / 20` |
+
+Twenty preparations retain an explicit absence; do not promise `660` stored vectors.
+An incident or refused stencil reduces workload; these limits are not consumption targets.
+Historical results stay separate from new diagnostic evaluations.
+### Prepare, audit and summarize
+
+**Additional conditions.** Publish and seal code, tests and environment before the twenty reserved calculations.
+Use PowerShell at the root, with the `.venv` interpreter and fixed numerical dependencies.
+Versions are Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` and Photutils `3.1.1`.
+Retain source, library and interpreter fingerprints, with numerical configuration.
+Choose new outputs under `local/`, without symbolic links or reparse points; retain previous outputs.
+Variables request one calculation thread, without guaranteeing its application.
+
+Each phase is sequential, with the real process monitored and a `600`-second limit.
+Keep peak memory below `4` GiB.
+Keep more than `1` GiB available memory and more than `3` GiB free on C:.
+Confirm each phase has ended before the next; commands do not replace this external monitoring.
+
+1. Prepare the plan from retained S17 JSON.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$planS17 = 'local/arrets-nuisances/plan/plan.json'
+$traceS17 = 'local/arrets-nuisances/trace/trace.json'
+$empreinteS17 = (Get-FileHash $planS17 -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinteTrace = (Get-FileHash $traceS17 -Algorithm SHA256).Hash.ToLowerInvariant()
+.\.venv\Scripts\python.exe examples/audit_stellar_nuisance_derivatives.py prepare $planS17 --expected-plan-sha $empreinteS17 --trace $traceS17 --expected-trace-sha $empreinteTrace --output local/derivees-nuisances/plan
+$LASTEXITCODE
+```
+
+**Check.** Complete preparation returns `0` and creates `plan.json`, from JSON only.
+It pins twenty points and lineage, without pixels or truth.
+
+2. Calculate the fingerprint of the only prepared audit plan.
+
+```powershell
+$empreintePlan = (Get-FileHash .\local\derivees-nuisances\plan\plan.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreintePlan
+```
+
+**Check.** SHA-256 supplies `64` hexadecimal characters linked to bytes, without scientific qualification.
+
+3. Audit fixed points, then absolute steps after the global gate.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_nuisance_derivatives.py audit local/derivees-nuisances/plan/plan.json --expected-plan-sha $empreintePlan --output local/derivees-nuisances/audit
+$LASTEXITCODE
+```
+
+**Check.** A complete audit returns `0` and retains `audit.json`, `relative-gate.json`, its seal and `progress.jsonl`.
+Absolute steps begin within that same process, only after all twenty gates pass.
+Code `2` retains the incident, partial results and unexecuted evaluations, without another tuned attempt.
+
+4. Calculate the fingerprint of the only final audit receipt.
+
+```powershell
+$empreinteAudit = (Get-FileHash .\local\derivees-nuisances\audit\audit.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinteAudit
+```
+
+**Check.** An incomplete file does not become interpretable because its fingerprint can be calculated.
+
+5. Summarize without a numerical engine or pixels.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_nuisance_derivatives.py summarize local/derivees-nuisances/audit/audit.json --expected-audit-sha $empreinteAudit --output local/derivees-nuisances/summary
+$LASTEXITCODE
+```
+
+**Check.** Complete summarizing returns `0` and writes `summary.json`, bilingual `report.md` and described `derivatives.svg`.
+It uses only the standard library and final receipt, without truth or new model evaluation.
+
+6. Read retained counts and report.
+
+```powershell
+$synthese = Get-Content .\local\derivees-nuisances\summary\summary.json -Raw | ConvertFrom-Json
+$synthese | Select-Object schema, complete, exit_code | ConvertTo-Json
+$synthese.counts | ConvertTo-Json -Depth 12
+Get-Content .\local\derivees-nuisances\summary\report.md
+```
+
+**Check.** The expected schema is `gar-stellar-nuisance-derivative-summary-1`.
+Plan and audit schemas are `gar-stellar-nuisance-derivative-plan-1` and `gar-stellar-nuisance-derivative-audit-1`.
+Absences and refusals stay explicit, without an invented vector or zero substitution.
+
+### Read differences without adopting a step
+
+Each case presents one relative Jacobian and four absolute Jacobians.
+Column differences are normalized by `max(1,norme(a),norme(b))`.
+Here, `norme` means Euclidean vector length.
+All six pairs between absolute steps and their four comparisons with relative remain retained for every column.
+No binary stability threshold or best-step selection is added.
+Binary base repetition is a separate reproduction gate, without stable/unstable derivative classification.
+
+Agreement between steps does not supply an exact derivative.
+Disagreement does not separate PRF, conversion, arithmetic and BVLS effects.
+Analytic controls `r(u)=u` and `r(u)=1000+u`, at point `(0.37,-0.21,1e-11)`, have the identity as exact Jacobian.
+They examine representation and stencil; they calibrate neither a PRF nor an instrument.
+
+Recalculate no global gradient, covariance, new minimum or instrumental precision.
+No old receipt is requalified; no new point, step or result is adopted.
+Real H2 and readmission stay deferred; no physical cause or real-data validation is inferred.
+Retain incidents, constraints, missing fields and gate evidence, without tuning the recipe after audit begins.
+
+**Short check.** Zero TRF does not mean zero solvers: BVLS remains used.
+The fixed point stays the one received by S17, even when the step changes.
+Preparations without vectors retain that absence, without another call to fill it.

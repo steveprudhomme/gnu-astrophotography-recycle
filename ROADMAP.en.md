@@ -84,7 +84,7 @@ Their exact Jacobian is identity: controls examine representation/stencils, not 
 Test capture without TRF/fake result, binary repetition, unchanged source, no implicit f0 call and a twentieth-case blocking gate.
 Test zero rho, bounds, nonfinite fields, pre-pixel provenance refusals and retained unexecuted evaluations.
 
-- [ ] TS2D18-01 — Coordinator: publish/check plan, selection pins, budgets/environment.
+- [x] TS2D18-01 — Coordinator: publish/check plan, selection pins, budgets/environment.
 - [ ] TS2D18-02 — Scientific agent: only `examples/audit_stellar_nuisance_derivatives.py`, GPL and useful FR/EN comments/docstrings.
 - [ ] TS2D18-03 — Verification agent: only `tests/test_stellar_nuisance_derivatives.py`, off-selection controls and private evidence.
 - [ ] TS2D18-04 — Documentation agent: `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, `docs/en/` mirror, chapter 87 FR/EN and described `docs/images/derivees-nuisances-t1.svg`. Preserve 86 chapters/writing rules.

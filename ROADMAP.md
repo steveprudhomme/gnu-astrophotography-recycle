@@ -83,7 +83,7 @@ Leur Jacobien exact est l’identité : ces témoins examinent représentation e
 Tester capture sans TRF/faux résultat, répétition binaire, source inchangée, compteur sans appel implicite de f0 et gate bloquante au vingtième cas.
 Tester rho nul, bornes, champs non finis, filiation erronée avant pixels et conservation des évaluations non exécutées.
 
-- [ ] TS2D18-01 — Coordinateur : publier/vérifier le plan, pins de sélection, budgets et environnement.
+- [x] TS2D18-01 — Coordinateur : publier/vérifier le plan, pins de sélection, budgets et environnement.
 - [ ] TS2D18-02 — Agent scientifique : seul `examples/audit_stellar_nuisance_derivatives.py`, GPL et commentaires/docstrings utiles FR/EN.
 - [ ] TS2D18-03 — Agent vérification : seul `tests/test_stellar_nuisance_derivatives.py`, contrôles hors sélection et preuves privées.
 - [ ] TS2D18-04 — Agent documentaire : `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 87 FR/EN et `docs/images/derivees-nuisances-t1.svg` décrit. Préserver 86 chapitres et les règles de rédaction.

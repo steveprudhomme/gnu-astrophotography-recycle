@@ -7038,3 +7038,202 @@ Les dix cibles locales des guides et leurs ancres ont été vérifiées.
 Le schéma conceptuel public reste distinct de la synthèse calculée ; ses rendus large et étroit ont été inspectés.
 Les preuves restent dans `local/s2d17-control/docs/`.
 Cette revue n’est ni un audit global d’accessibilité, un essai clavier du lecteur GitHub ou un essai débutant.
+
+## 87. Comparer les pas de dérivée sans changer le point ajusté
+
+**But.** Examiner les dérivées à vingt points exacts reçus par S17, sans nouveau point adopté ou réglage corrigé.
+Ce parcours accompagne `0.17.0-alpha.22`, équivalent de paquet `0.17.0a22`.
+Le [guide illustré](AUDITER-DERIVEES-NUISANCES-T1.md) détaille les appels, les portes et la portée descriptive.
+**État des exécutions : en attente.** Les nombres ci-dessous décrivent le plan, sans résultat présumé.
+
+Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
+Ce but reste distinct du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
+Les deux langues suivent les [règles de rédaction](REDACTION-ACCESSIBLE.md).
+Le plan et la trace complète S17 doivent déjà être conservés, avec leur filiation S16/H14 intacte.
+Aucune génération, image réelle, vérité, FITS, archive USB, requête astronomique ou écriture D: n’intervient.
+La sélection connue reste exploratoire, sans aveugle ou mesure de performance générale.
+
+### Comprendre une pente locale
+
+Pour estimer une pente, on compare des valeurs proches.
+Ici, les variations concernent les log-largeurs et `rho`, pas un déplacement du centre en pixels.
+Un résidu est un écart pondéré entre modèle et données retenues.
+Une colonne du Jacobien décrit sa variation lorsqu’un seul paramètre change.
+Le principe de différence centrale est `(r(x+h)-r(x-h))/(2h)`.
+Un stencil est l’ensemble des points utilisés ; `h` désigne le pas et `r` le vecteur résiduel.
+Le pas relatif dépend du paramètre ; le pas absolu fixe directement sa taille dans ces coordonnées.
+Les points réellement évalués et leurs séparations flottantes restent conservés, sans supposer un pas exactement représenté.
+
+Les vingt références restent les vecteurs `x` reçus par S17, y compris le point final du témoin.
+Les évaluations voisines sont diagnostiques ; aucun point n’est réajusté et aucun meilleur pas n’est choisi.
+
+![Schéma conceptuel fictif : points fixes et vingt portes avant les pas absolus ; BVLS conservé, zéro TRF](images/derivees-nuisances-t1.svg)
+
+**Lire sans image.** Vingt points conservés utilisent trois images fictives existantes.
+Le résidu S16 est capturé sans lancer TRF ; BVLS résout encore ses coefficients linéaires.
+Deux bases et trois colonnes relatives sont contrôlées pour chaque cas.
+Les vingt portes précèdent les pas absolus `1e-8`, `1e-6`, `1e-4`, `1e-3`.
+La charge prévue totalise `660` résidus/BVLS et `20` PRF fixes, soit `680` PRF.
+`640` vecteurs sont conservables après capture ; vingt préparations gardent leur absence de vecteur, sans appel pour la combler.
+Ce dessin ne contient ni dérivée mesurée, classement de stabilité ou capture d’application.
+
+### Capturer la même fonction et passer les portes
+
+Les sources S16/S17/H14/D7/PRF, centre imposé, guide, rayon, masque, pixels, médiane, proxy, bornes et paramètres restent inchangés.
+La PRF décrit la réponse d’un point lumineux dans les pixels.
+Seul `least_squares` est intercepté dans un espace de noms moteur copié.
+L’interception garde la fonction résiduelle et son contexte, puis interrompt l’appel avant l’optimiseur original.
+Elle utilise une exception privée distincte des classes interceptées par S16, sans faux résultat ou succès.
+Une fermeture absente ou différente arrête le lot, sans version parallèle du résidu.
+
+S16 a déjà évalué une PRF fixe et un résidu avec projection linéaire avant la capture.
+Le vecteur de cette préparation initiale n’était pas retenu par S16.
+Point, objectif, coefficients, bornes et compteur disponibles sont conservés, avec la raison de l’absence du vecteur.
+Ne pas rejouer ou instrumenter cet appel pour combler l’absence.
+BVLS, le solveur linéaire conservé, reste utilisé à chaque résidu ; TRF non linéaire n’est jamais lancé.
+
+Au point reçu, deux évaluations de base doivent reproduire vecteurs float64, coefficients et bornes bit par bit.
+Les bits sont les `0` et `1` utilisés pour représenter les nombres dans l’ordinateur.
+Cette porte de déterminisme n’est pas un seuil binaire de stabilité des dérivées.
+Résidu, coût et coefficients correspondent aussi aux champs S17 avec `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`, égalité incluse.
+Types, structures, compteurs et absences restent exacts ; aucun absent ou non-fini ne devient zéro.
+
+Le Jacobien relatif reproduit trois colonnes avec le pas `1e-4`, les mêmes bornes et SciPy `1.18.1` épinglé.
+`scipy.optimize._numdiff.approx_derivative` reçoit le résidu de base comme `f0` ; aucun nouvel appel implicite de base n’est permis.
+Les remplacements de pas non représentables et les ajustements historiques aux bornes restent conservés.
+Six nouveaux appels sont requis ; tous les éléments doivent correspondre au Jacobien S17 selon le même repère relatif `1e-10`.
+Une seule porte échouée bloque les `80` Jacobiennes absolues prévues et garde ses preuves.
+Après vingt reproductions, `relative-gate.json` est écrit et scellé ; les fermetures restent dans le même processus.
+
+Les pas absolus suivent `[1e-8,1e-6,1e-4,1e-3]`, puis les colonnes log-largeur x, log-largeur y, `rho`.
+Chaque Jacobien emploie six appels et le même `f0`.
+Les deux points du stencil central doivent tenir dans les bornes originales.
+Sinon, garder le refus non exécutable, sans clipping, déplacement ou remplacement unilatéral absolu.
+Conserver points, vecteurs, coefficients et contraintes ; une contrainte différente rend la lecture d’une dérivée lisse indécidable.
+
+### Compter sans promettre des données absentes
+
+| Par cas, si les quatre pas sont exécutables | Résidus / BVLS |
+|---|---:|
+| Préparation S16 avant capture | `1` |
+| Deux bases au point reçu | `2` |
+| Colonnes relatives | `6` |
+| Quatre Jacobiennes absolues | `24` |
+| Total | `33` |
+
+| Charge totale prévue | Nombre |
+|---|---:|
+| Résidus / projections BVLS | `660 / 660` |
+| PRF fixes / total PRF | `20 / 680` |
+| Appels TRF / nouveaux centres libres | `0 / 0` |
+| Résidus avant porte / après, au maximum | `180 / 480` |
+| Vecteurs après capture / préparations sans vecteur | `640 / 20` |
+
+Les vingt préparations gardent une absence explicite ; ne pas promettre `660` vecteurs stockés.
+Un incident ou stencil refusé réduit la charge ; ces plafonds ne sont pas des objectifs de consommation.
+Les résultats historiques restent distincts des nouvelles évaluations diagnostiques.
+### Préparer, auditer et résumer
+
+**Conditions supplémentaires.** Publier et sceller le code, les tests et l’environnement avant les vingt calculs réservés.
+Utiliser PowerShell à la racine, avec l’interpréteur `.venv` et les dépendances numériques fixées.
+Les versions sont Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` et Photutils `3.1.1`.
+Garder les empreintes des sources, bibliothèques et interpréteur, avec la configuration numérique.
+Choisir des sorties neuves sous `local/`, sans lien symbolique ou point de réanalyse ; conserver les anciennes sorties.
+Les variables demandent un fil de calcul, sans garantir son application.
+
+Chaque phase est séquentielle, avec vrai processus surveillé et limite de `600` secondes.
+Garder un pic mémoire inférieur à `4` Gio.
+Garder plus de `1` Gio de mémoire disponible et plus de `3` Gio libres sur C:.
+Vérifier la fin de chaque phase avant la suivante ; les commandes ne remplacent pas cette surveillance extérieure.
+
+1. Préparer le plan depuis les JSON S17 conservés.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$planS17 = 'local/arrets-nuisances/plan/plan.json'
+$traceS17 = 'local/arrets-nuisances/trace/trace.json'
+$empreinteS17 = (Get-FileHash $planS17 -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinteTrace = (Get-FileHash $traceS17 -Algorithm SHA256).Hash.ToLowerInvariant()
+.\.venv\Scripts\python.exe examples/audit_stellar_nuisance_derivatives.py prepare $planS17 --expected-plan-sha $empreinteS17 --trace $traceS17 --expected-trace-sha $empreinteTrace --output local/derivees-nuisances/plan
+$LASTEXITCODE
+```
+
+**À vérifier.** Une préparation complète rend `0` et crée `plan.json`, depuis les seuls JSON.
+Elle épingle les vingt points et leur filiation, sans pixels ou vérité.
+
+2. Calculer l’empreinte du seul plan d’audit préparé.
+
+```powershell
+$empreintePlan = (Get-FileHash .\local\derivees-nuisances\plan\plan.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreintePlan
+```
+
+**À vérifier.** SHA-256 fournit `64` caractères hexadécimaux liés aux octets, sans qualification scientifique.
+
+3. Auditer les points fixes, puis les pas absolus après la porte globale.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_nuisance_derivatives.py audit local/derivees-nuisances/plan/plan.json --expected-plan-sha $empreintePlan --output local/derivees-nuisances/audit
+$LASTEXITCODE
+```
+
+**À vérifier.** Un audit complet rend `0` et conserve `audit.json`, `relative-gate.json`, son sceau et `progress.jsonl`.
+Les pas absolus commencent dans ce même processus, après les vingt portes réussies seulement.
+Un code `2` garde l’incident, les résultats partiels et les évaluations non exécutées, sans nouvel essai réglé.
+
+4. Calculer l’empreinte du seul reçu d’audit final.
+
+```powershell
+$empreinteAudit = (Get-FileHash .\local\derivees-nuisances\audit\audit.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinteAudit
+```
+
+**À vérifier.** Un fichier incomplet ne devient pas interprétable parce que son empreinte est calculable.
+
+5. Résumer sans moteur numérique ou pixels.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_nuisance_derivatives.py summarize local/derivees-nuisances/audit/audit.json --expected-audit-sha $empreinteAudit --output local/derivees-nuisances/summary
+$LASTEXITCODE
+```
+
+**À vérifier.** Une synthèse complète rend `0` et écrit `summary.json`, `report.md` bilingue et `derivatives.svg` décrit.
+Elle utilise seulement la bibliothèque standard et le reçu final, sans vérité ou nouveau calcul du modèle.
+
+6. Lire les comptes et le rapport conservés.
+
+```powershell
+$synthese = Get-Content .\local\derivees-nuisances\summary\summary.json -Raw | ConvertFrom-Json
+$synthese | Select-Object schema, complete, exit_code | ConvertTo-Json
+$synthese.counts | ConvertTo-Json -Depth 12
+Get-Content .\local\derivees-nuisances\summary\report.md
+```
+
+**À vérifier.** Le schéma attendu est `gar-stellar-nuisance-derivative-summary-1`.
+Les schémas du plan et de l’audit sont `gar-stellar-nuisance-derivative-plan-1` et `gar-stellar-nuisance-derivative-audit-1`.
+Les absences et refus restent explicites, sans vecteur inventé ou valeur remplacée par zéro.
+
+### Lire les différences sans adopter un pas
+
+Chaque cas présente un Jacobien relatif et quatre Jacobiennes absolues.
+Les différences de colonnes sont normalisées par `max(1,norme(a),norme(b))`.
+La norme est ici la longueur euclidienne du vecteur.
+Les six paires entre pas absolus et leurs quatre comparaisons au relatif restent conservées pour chaque colonne.
+Aucun seuil binaire de stabilité ou choix du meilleur pas n’est ajouté.
+La répétition binaire de la base est une porte de reproduction distincte, sans classement stable/instable des dérivées.
+
+Un accord entre pas ne fournit pas une dérivée exacte.
+Un désaccord ne sépare pas les effets de PRF, conversion, arithmétique et BVLS.
+Les témoins analytiques `r(u)=u` et `r(u)=1000+u`, au point `(0.37,-0.21,1e-11)`, ont pour Jacobien exact l’identité.
+Ils examinent représentation et stencil ; ils ne calibrent pas une PRF ou un instrument.
+
+Ne recalculer aucun gradient global, covariance, nouveau minimum ou précision instrumentale.
+Aucun ancien reçu n’est requalifié ; aucun nouveau point, pas ou résultat n’est adopté.
+H2 réel et la réadmission restent différés ; aucune cause physique ou validation réelle n’est déduite.
+Garder les incidents, contraintes, champs absents et preuves de porte, sans régler la recette après le début de l’audit.
+
+**Petite vérification.** Zéro TRF ne signifie pas zéro solveur : BVLS reste utilisé.
+Le point fixé reste celui reçu par S17, même quand le pas change.
+Les préparations sans vecteur gardent leur absence, sans appel pour la combler.

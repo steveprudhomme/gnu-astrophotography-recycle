@@ -2,6 +2,9 @@
 
 [Version française](../TRACER-ARRETS-NUISANCES-T1.md).
 
+**Separate next stage.** The [derivative audit](AUDITER-DERIVEES-NUISANCES-T1.md) compares changes around the received fixed points.
+It preserves these trace results and runs no new nonlinear optimization.
+
 **Purpose.** Recover stopping information missing from S16, after full reproduction of retained results.
 This path accompanies `0.17.0-alpha.21`, package equivalent `0.17.0a21`.
 The [S2D-17 plan](../../ROADMAP.en.md#t1-s2d-17--trace-twenty-solver-stops-without-changing-the-calculation) fixes twenty replays and their order.

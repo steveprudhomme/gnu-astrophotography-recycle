@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.22 — dérivées à points fixes, 17 décembre 2026
+
+- Préparer un audit de la fermeture résiduelle S16 originale, sans optimisation non linéaire ni faux résultat convergé.
+- Fixer vingt points S17, trois images fictives et quatre pas absolus ; garder le solveur, les seuils et les anciens résultats.
+- Prévoir 660 résidus/BVLS et 20 PRF fixes au maximum ; le premier vecteur déjà non retenu reste explicitement absent, sans appel de remplacement.
+- Tests et résultats en attente ; tutoriel 87 illustré FR/EN,86 chapitres précédents conservés, interface `gar` inchangée. Aucun tag ou release.
+
 ## 0.17.0-alpha.21 — trace des arrêts, 17 décembre 2026
 
 - Ajouter un relais isolé du solveur pour vingt cellules fictives connues, sans changer l’appel ou ajouter une évaluation du modèle.
