@@ -17,7 +17,7 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.14](VERSION)**, équivalent Python `0.17.0a14`.
+**Version de développement : [0.17.0-alpha.15](VERSION)**, équivalent Python `0.17.0a15`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
@@ -48,6 +48,8 @@ Le [recalage par groupe](docs/RECALER-PAR-GROUPE.md) passe un réservé interne 
 Les défauts prévus sont bloqués ; cela ne qualifie pas la chaîne de traitement des images.
 La [chaîne guidée sur images fictives](docs/VALIDER-CHAINE-PAR-GROUPE.md) atteint ses cibles sur 24 images nouvelles.
 Ses 56 recalages nominaux hors référence réussissent ; le lecteur FITS et les images réelles restent à qualifier.
+Le [raccord FITS guidé](docs/ESSAI-FITS-PAR-GROUPE.md) est vérifié sur des fichiers fictifs.
+Un essai limité sur copies réelles est terminé ; ses nouveaux résultats restent privés et non qualifiés scientifiquement.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.
@@ -86,10 +88,10 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 16 décembre 2026 depuis les sources alpha.13 :
 
 ```text
-0.17.0a14
+0.17.0a15
 ```
 
-Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.14` ; ce n’est pas un résultat scientifique.
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.15` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.15 — guided trial on FITS copies, 16 December 2026
+
+- Separate S1 FITS → D7 profiles → D8 registration connection, retaining parents and thresholds. Plan published before code; guides and role aliases sealed.
+- Stabilized sources `0baa5b93` published before execution. Clean export: 778 verified Git contents, excluding 16 public FITS. Tests: 36 new passes; 127 passes and one symbolic-link skip in the clean copy.
+- Reader: four fabricated patterns and native parities checked, BSCALE/BZERO applied once, axes retained. Synthetic workshop: 8 frames, 40 profiles, 160 groups, 800 variants and 32 registrations accepted; E0 remains constructed.
+- Limited real trial completed. New results, acceptance counts, coordinates, headers and cutouts remain private. Sources, copies and evidence retained; no identity, instrument accuracy or motion qualified.
+- Initial disk-space pause resolved before tests. Two private-runner blocks before fitting retained and corrected without changing software or thresholds.
+- Illustrated FR/EN guide and tutorial79; 78 chapters preserved. Versions `0.17.0-alpha.15` / `0.17.0a15`. No USB, catalogue, tag/release or added `gar` command. T1 stays open.
+
 ## 0.17.0-alpha.14 — guided synthetic-image pipeline, 16 December 2026
 
 - Separate benchmark connects unchanged S2D-7 measurement, profile adaptation and S2D-8 registration on fresh synthetic NPY images.

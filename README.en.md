@@ -17,7 +17,7 @@ New pages follow the [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md)
 
 ## Current capabilities and limits
 
-**Development version: [0.17.0-alpha.14](VERSION)**, Python equivalent `0.17.0a14`.
+**Development version: [0.17.0-alpha.15](VERSION)**, Python equivalent `0.17.0a15`.
 The project is experimental: no PyPI package or portable binary is published.
 Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed schedule.
 
@@ -48,6 +48,8 @@ Its four centres stay distinct.
 Planned faults are blocked; this does not qualify the image-processing pipeline.
 The [guided synthetic-image pipeline](docs/en/VALIDER-CHAINE-PAR-GROUPE.md) meets its targets on 24 fresh images.
 All 56 nominal nonreference registrations pass; FITS reading and real images remain unqualified.
+The [guided FITS connection](docs/en/ESSAI-FITS-PAR-GROUPE.md) is checked on synthetic files.
+A limited real-copy trial is complete; its new results remain private and scientifically unqualified.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.
@@ -86,10 +88,10 @@ Check the version:
 **Excerpt from real output**, version command checked on 16 December 2026 from alpha.13 sources:
 
 ```text
-0.17.0a14
+0.17.0a15
 ```
 
-This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.14`; it is not a scientific result.
+This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.15`; it is not a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

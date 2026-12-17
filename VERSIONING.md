@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-10 : `0.17.0-alpha.15` / `0.17.0a15`.** Nouveau raccord FITS et essai limité explicitement autorisé. Les moteurs et seuils restent conservés. Le contrôle du lecteur reste distinct de la qualification des images réelles. Aucun tag/release ou changement de commande `gar`. Contrat du lecteur et atelier fictif vérifiés ; essai réel limité complet, nouveaux résultats privés et non qualifiés scientifiquement.
+
 **S2D-9 : `0.17.0-alpha.14` / `0.17.0a14`.** Nouveau banc guidé de toute la chaîne sur images fictives NPY. Aucun parent ou seuil modifié. La qualification éventuelle porte seulement sur le domaine synthétique déclaré. Aucun reçu réel ou changement de commande `gar`, tag ou release. Réservé passé sur 24 images fictives : 56/56 recalages nominaux hors E0, défaut de référence isolé ; 91 tests réussis et un ignoré.
 
 **S2D-8 : `0.17.0-alpha.13` / `0.17.0a13`.** Nouveau recalage de coordonnées par groupe et adaptateur S2D-7. Les anciens contrats et seuils restent conservés. Le réservé exécuté vérifie seulement des coordonnées déclarées ; la chaîne de pixels et le réel restent à qualifier. Aucun tag/release ou commande `gar` ajoutée. Réservé de coordonnées passé : 28/28 recalages nominaux hors E0, défauts bloqués. La chaîne de pixels reste non qualifiée.

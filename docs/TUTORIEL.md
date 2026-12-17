@@ -5339,3 +5339,271 @@ Le jalon `T1` et la grande fouille restent ouverts.
 Les premiers concernent des étoiles ; les seconds concernent des époques et plusieurs étoiles.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables dans les deux langues.
 Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.
+
+
+## 79. Vérifier une lecture FITS avant de mesurer un atelier fictif
+
+**But.** Vérifier les cases et valeurs du lecteur, puis suivre les mesures par groupe sur huit fichiers inventés.
+Le [guide de l’essai FITS par groupe](ESSAI-FITS-PAR-GROUPE.md) donne les détails du contrat et le dépannage.
+La procédure publique utilise uniquement les fichiers créés par `qualify-reader` et `demo`.
+Aucun FITS personnel, accès USB ou service astronomique n’est nécessaire.
+Les nouveaux résultats réels restent privés ; leur exécution limitée est une opération distincte.
+Le parcours accompagné dès 10 ans n’est pas un essai enfant ou un niveau scolaire vérifié.
+Le début du secondaire reste un repère de rédaction distinct, sans niveau validé.
+
+### Imaginer une feuille quadrillée dans une enveloppe
+
+Un fichier FITS contient un en-tête et des données.
+L’en-tête décrit le fichier ; les données contiennent ici les nombres représentant les pixels.
+Avant de mesurer une tache lumineuse, il faut vérifier que la lecture conserve ses cases et ses valeurs.
+La prélecture examine la structure avant les pixels.
+Le lecteur effectue ensuite une lecture de pixels par pose, en lecture seule.
+Astropy applique `BSCALE/BZERO` une seule fois ; le raccord copie ensuite les valeurs en `float64`.
+Astropy est une bibliothèque Python d’astronomie ; `float64` représente des nombres à virgule flottante sur 64 bits.
+
+| Convention | Sens |
+|---|---|
+| `x` | Colonne, avec indices commençant à zéro |
+| `y` | Ligne, avec indices commençant à zéro |
+| Forme NumPy | `[NAXIS2,NAXIS1]`, lignes puis colonnes |
+| Valeur décodée | `BSCALE × valeur stockée + BZERO`, sans seconde application |
+
+Il n’y a ni retournement, transposition, interpolation, rotation ou conversion de couleur.
+Transposer échange lignes et colonnes ; dématricer reconstruit une image couleur depuis une mosaïque.
+Le raccord n’exécute aucun dématriçage.
+Les parités utilisent les indices natifs, pas une orientation physique déduite de l’en-tête.
+
+![Schéma fictif : quatre contrôles du lecteur, lecture native, atelier ouvert et groupes séparés ; résultats réels privés](images/essai-fits-par-groupe.svg)
+
+**Lire sans image.** Les quatre contrôles vérifient entier signé, entier avec échelle, flottant et entier non signé.
+La lecture garde `x=colonne`, `y=ligne` et applique l’échelle une fois.
+L’atelier fournit ensuite huit FITS fictifs et des guides.
+Chaque étoile conserve quatre centres ; chaque pose conserve quatre recalages séparés.
+La branche réelle ne montre aucun résultat ; son statut public reste séparé de son bilan privé.
+Ce dessin est explicatif, sans photo ou capture d’application inventée.
+
+### Distinguer les preuves avant de commencer
+
+Le bilan du chapitre 78 conserve son domaine guidé NPY fictif.
+NPY est un format NumPy stockant un tableau de nombres ; son bilan ne devient pas un reçu réel.
+Le nouveau rapport du lecteur vérifie quatre cas FITS avec les sources et dépendances courantes.
+Le plan de l’atelier décrit les fichiers, leurs empreintes, les guides et les rôles.
+Une empreinte est un code calculé sur les octets pour contrôler leur conservation.
+Ces trois preuves restent distinctes et doivent être intactes.
+L’autorisation limitée d’un essai sur copies réelles ne modifie pas cette distinction.
+
+Les quatre contrôles du lecteur ont `64` lignes et `80` colonnes.
+Le motif asymétrique `3*x+181*y-5000` distingue lignes et colonnes.
+Avec l’échelle `(1,0)`, il reste inchangé ; avec `(2,100)`, il devient deux fois le motif plus `100`.
+Le contrôle flottant utilise `3*x+181*y+0.125`.
+Le contrôle non signé sur 16 bits utilise `3*x+181*y+32768`, sans appliquer le décalage une deuxième fois.
+Les valeurs choisies sont exactement représentables ; les dimensions, axes, parités et descripteurs doivent rester cohérents.
+Un descripteur rassemble les renseignements de structure utilisés pour vérifier la lecture.
+Ces contrôles logiciels ne qualifient pas toutes les variantes FITS ou la physique d’un instrument.
+
+### Comprendre l’atelier ouvert et ses comptes
+
+`demo` crée huit FITS fictifs de `288 × 288` pixels, avec cinq étoiles et des guides fournis.
+Un guide est une position de départ fixée avant l’ajustement.
+Le fond vaut `7000` ADU ; ADU est l’unité numérique de l’image, sans conversion directe en photons.
+Le coefficient de flux intégré vaut `230000` ADU, distinct de la somme des seuls pixels échantillonnés.
+La largeur gaussienne vaut `2.2` pixels et le bruit normal a un écart type de `150` ADU.
+Gaussien, ou normal, décrit une forme en cloche ; l’écart type décrit son étalement.
+La recette emploie une intégrale par `erf`, une fonction mathématique, indépendante du modèle de production.
+Cet exemple est ouvert, pas un nouveau réservé indépendant.
+Ses résultats doivent être mesurés ; aucune admission n’est présumée.
+
+| Objet du périmètre | Calcul | Nombre prévu |
+|---|---|---:|
+| Poses | `8` fichiers | `8` |
+| Profils | `8 × 5` étoiles | `40` |
+| Groupes de mesure | `40 × 4` | `160` |
+| États de variante | `160 × 5` | `800` |
+| États de recalage | `8 × 4` | `32` |
+
+Ces nombres décrivent la taille du traitement, pas le nombre de résultats admis.
+Un profil décrit une étoile dans une pose.
+Chaque profil contient quatre groupes, nommés `parity_00`, `parity_01`, `parity_10`, `parity_11`.
+Ils regroupent les indices pairs ou impairs de ligne et de colonne ; ils ne démontrent aucune couleur physique.
+Chaque groupe garde son centre, sa forme et cinq variantes de vérification.
+Un état non exécuté n’est pas une mesure nulle.
+
+Les fonctions parentales restent figées : mesure, adaptation des groupes, puis recalage.
+Les trois repères `F1/F2/F3` calculent chaque rotation et déplacement `R/T`.
+Les contrôles `C1/C2` le vérifient sans participer au calcul.
+Un recalage rapproche des coordonnées sans changer leur échelle.
+Il exige un triangle de hauteur `>=20` pixels, un RMS `<=1.5` pixel et chaque contrôle `<=1.5` pixel.
+RMS est la racine de la moyenne des carrés des résidus des repères.
+Un résidu est la distance entre un point transformé et sa référence.
+Chaque groupe garde son propre `R/T`, sans moyenne entre groupes.
+Le centroïde des trois repères reste une moyenne interne au groupe, sans point global entre groupes.
+
+Un alias est un autre nom pour une même mesure.
+La table des alias du plan conserve les guides et les rôles historiques, sans choisir de remplaçant.
+Le raccord ne modifie pas les variables globales des parents pour changer leurs étiquettes.
+Une référence refusée bloque son groupe aux huit époques, sans remplacement après résultat.
+`E0` réutilise ses propres mesures ; son identité est construite, sans contrôle indépendant.
+L’extrapolation d’un contrôle est un marqueur descriptif, pas un nouveau seuil.
+
+### Exécuter les trois phases sur des fichiers fictifs
+
+**Conditions.** Ouvrir PowerShell à la racine du projet, avec l’interpréteur préparé et ses dépendances.
+Le [chapitre 78](TUTORIEL.md#78-vérifier-ensemble-les-mesures-et-le-recalage-sur-des-images-inventées) décrit le bilan NPY requis.
+Utiliser un bilan complet, positif et lié aux mêmes parents et dépendances.
+Ce bilan ne devient pas un reçu autorisant des images réelles.
+Choisir des sorties neuves ; conserver les essais précédents.
+Geler les sources avant de créer les contrôles ou l’atelier.
+Ne pas changer les sources, dépendances, guides ou seuils entre les phases.
+
+Une surveillance extérieure suit le processus réel de calcul, pas seulement son lanceur Windows.
+Chaque phase est limitée à `600` secondes, avec un pic inférieur à `4` Gio et plus de `1` Gio de RAM disponible.
+Les contrôles S1 exigent aussi au moins `3` Gio + `512` Mio d’espace disque libre.
+La mémoire disponible doit couvrir l’estimation S1 plus `1` Gio.
+Les commandes ci-dessous ne remplacent pas cette surveillance.
+Si une limite ou un contrôle technique échoue, arrêter et conserver l’incident.
+
+1. Déclarer la racine autorisée de l’atelier.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**À vérifier.** Les sorties de cette session restent sous `local/`, dans des dossiers nouveaux.
+
+2. Vérifier les quatre cas fictifs du lecteur.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_stellar_parity_fits.py qualify-reader local/fits-par-groupe-demo/reader
+$LASTEXITCODE
+```
+
+**À vérifier.** Un contrôle complet rend `0` et crée `reader-report.json` dans la sortie indiquée.
+Si le code vaut `2`, arrêter avant `demo` et garder le message ainsi que les fichiers partiels.
+
+3. Créer l’atelier ouvert dans une sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_stellar_parity_fits.py demo local/fits-par-groupe-demo/demo
+$LASTEXITCODE
+```
+
+**À vérifier.** Une génération complète rend `0` et crée `plan.json` avec les huit FITS fictifs et leurs guides.
+Ces images ne contiennent aucune observation réelle.
+
+4. Mesurer l’atelier avec les deux preuves distinctes.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_stellar_parity_fits.py measure local/fits-par-groupe-demo/demo/plan.json --reader-report local/fits-par-groupe-demo/reader/reader-report.json --qualification local/chaine-groupes-demo/comparison/comparison.json --output local/fits-par-groupe-demo/measurement
+$LASTEXITCODE
+```
+
+**À vérifier.** Une exécution complète rend `0` et produit `measurement.json` dans la sortie indiquée.
+Lire ses refus scientifiques ; le code `0` ne signifie pas que chaque groupe est admis.
+Un code `2` signale un incident technique ou une sortie incomplète ; conserver les preuves et arrêter.
+
+5. Lire le bilan des quatre contrôles du lecteur.
+
+```powershell
+$lecture = Get-Content .\local\fits-par-groupe-demo\reader\reader-report.json -Raw | ConvertFrom-Json
+$lecture | Select-Object complete, reader_contract_passed, exit_code, sources_unchanged | ConvertTo-Json
+$lecture.fixtures | Select-Object name, passed, inputs_unchanged, parity_checks | ConvertTo-Json -Depth 4
+```
+
+**À vérifier.** Les quatre cas et leurs parités doivent passer ; la portée reste celle des motifs fictifs décrits.
+
+6. Lire l’exécution et les quantités réellement produites.
+
+```powershell
+$mesure = Get-Content .\local\fits-par-groupe-demo\measurement\measurement.json -Raw | ConvertFrom-Json
+$mesure | Select-Object complete, execution_complete, products_valid, exit_code, input_kind, inputs_unchanged, sources_unchanged, evidence_unchanged | ConvertTo-Json
+$mesure.actual_counts | ConvertTo-Json
+$mesure | Select-Object common_centre_defined, global_transform_defined, reference_identity_independent, real_scientific_qualification, identities_confirmed, motion_validated | ConvertTo-Json
+```
+
+**À vérifier.** Distinguer les quantités produites des admissions ; les marqueurs de qualification scientifique réelle restent `false`.
+
+7. Examiner un profil et les recalages de référence.
+
+```powershell
+$pose = $mesure.frames | Where-Object epoch -eq 0
+$pose.profiles.F1.groups | Select-Object group_id, accepted, status, refusal_reasons | ConvertTo-Json -Depth 4
+$pose.profiles.F1.groups[0].cases | Select-Object case_id, accepted, status, refusal_reasons | ConvertTo-Json -Depth 4
+$pose.registration.groups | Select-Object group_id, accepted, status, refusal_reasons, reference_identity_by_definition, independent_control_test_performed | ConvertTo-Json -Depth 4
+```
+
+**À vérifier.** Les groupes restent séparés ; une identité `E0` construite n’est pas un contrôle indépendant.
+Pour un refus, lire les raisons de son groupe et de ses variantes.
+Ne pas remplacer un état non exécuté par zéro.
+
+#### Résultats fictifs vérifiés le 16 décembre 2026
+
+Les sources stabilisées `0baa5b93` ont été publiées avant les trois phases.
+L’export propre vérifie `778` contenus Git ; il exclut les `16` FITS publics historiques.
+Les tests ciblés donnent `36` réussites ; la copie propre donne `127` réussites et un contrôle sauté.
+Ce contrôle nécessite un lien symbolique indisponible dans cet environnement Windows.
+Ces contrôles utilisent des données fictives ; aucun test d’inventaire ne devient une validation scientifique.
+Les trois phases surveillées rendent `0`, avec sources, entrées et preuves conservées.
+Le suivi vise le vrai processus de calcul ; les commandes seules ne fournissent pas cette garde.
+Les exemples utilisent l’interpréteur de `.venv` ; l’export propre utilise son chemin préparé avec les mêmes phases et arguments.
+
+| Contrôle ou résultat fictif | Bilan constaté |
+|---|---:|
+| Cas du lecteur admis | `4 / 4` |
+| Vérifications de parité du lecteur admises | `16 / 16` |
+| Poses traitées | `8 / 8` |
+| Profils admis | `40 / 40` |
+| Groupes de mesure admis | `160 / 160` |
+| Variantes admises | `800 / 800` |
+| Recalages de groupe admis, dont référence | `32 / 32` |
+| Identités de référence `E0` construites | `4`, sans contrôle indépendant |
+
+Le rapport indique `input_kind="synthetic"`, `complete=true`, `execution_complete=true`, `products_valid=true` et `exit_code=0`.
+`inputs_unchanged`, `sources_unchanged` et `evidence_unchanged` sont `true`.
+Les `32` recalages comprennent `28` états hors `E0` et les `4` identités construites.
+Aucun centre commun, transformation globale, identité confirmée ou mouvement validé n’est produit.
+`real_scientific_qualification=false` reste explicite.
+Ces admissions sur atelier ouvert ne prouvent ni précision instrumentale, ni performance sur observations réelles.
+Les réponses connues ne créent pas un nouveau réservé indépendant.
+
+Une pause de ressources a précédé les contrôles ; l’exécution a repris après rétablissement d’espace disponible.
+Deux incidents du lanceur privé sont conservés localement.
+Leurs corrections concernent les dossiers de sortie et la liste exacte des fichiers surveillés.
+Aucun moteur ou seuil n’a changé.
+
+**Statut public de l’essai limité réel.** L’essai autorisé est exécuté et complet.
+Les sources, copies et preuves sont intactes.
+Le bilan, les refus et les nouvelles vignettes restent privés.
+Aucune qualification scientifique réelle, identité ou mouvement n’est établi.
+Le jalon `T1` reste ouvert.
+
+
+
+
+
+
+### Arrêter sur incident et lire les limites
+
+Si `qualify-reader`, `demo` ou `measure` rend `2`, arrêter l’atelier et conserver le message et les fichiers partiels.
+Un incident technique invalide les produits.
+Les poses restantes conservent leur raison de non-traitement, sans faux profil ajouté.
+Un bilan complet peut rendre `0` avec des refus scientifiques.
+Le code `0` ne garantit donc ni admission de tous les profils, ni qualification physique.
+Lire les causes et les états de chaque groupe avant d’interpréter le bilan.
+Ne pas changer les guides, la référence ou les seuils pour améliorer le résultat.
+
+La procédure et les résultats de l’atelier fictif sont publics.
+Les nouveaux nombres d’admission réels, vignettes, en-têtes, coordonnées et chemins personnels restent privés.
+Le bilan public de l’exécution limitée réelle reste un statut autorisé, avec résultats privés.
+Les anciennes exceptions de fichiers publics ne publient pas ces nouveaux produits.
+
+Les résidus sont des contrôles internes, pas des erreurs absolues sur le ciel.
+Les heures restent déclarées ; UTC, le milieu d’exposition et la vitesse ne sont pas qualifiés.
+UTC est une référence de temps ; une heure déclarée ne prouve pas une horloge qualifiée.
+Aucune identité, nouvelle candidature, comète, trajectoire, WCS ou photométrie n’est qualifiée.
+WCS relie les pixels au ciel ; la photométrie mesure la lumière.
+Le jalon `T1` et la grande fouille restent ouverts.
+
+**Petite vérification.** Un bilan complet de code `0` signifie-t-il que chaque groupe est admis ? Réponse : non.
+Un refus scientifique reste un résultat utile, distinct d’un incident technique.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables dans les deux langues.
+Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.
