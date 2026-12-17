@@ -55,10 +55,10 @@ H2 réel et la grande fouille restent différés ; toute généralisation exige 
 
 **Attributions et critères.** Publier et vérifier ce plan avant le code.
 
-- [ ] TS2D20-01 — Coordinateur : sélection JSON, pins, budgets, publication et vérification du plan.
-- [ ] TS2D20-02 — Agent scientifique : seul `examples/profile_stellar_rho_information.py`, GPL et explications utiles FR/EN.
-- [ ] TS2D20-03 — Agent vérification : seul `tests/test_stellar_rho_information.py`, fixtures hors sélection, porte bilatérale et échecs conservés.
-- [ ] TS2D20-04 — Agent documentaire : `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, miroir anglais, chapitre 89 FR/EN et `docs/images/carte-centre-rho-t1.svg` décrit.
+- [x] TS2D20-01 — Coordinateur : sélection JSON, pins, budgets, publication et vérification du plan.
+- [x] TS2D20-02 — Agent scientifique : seul `examples/profile_stellar_rho_information.py`, GPL et explications utiles FR/EN.
+- [x] TS2D20-03 — Agent vérification : seul `tests/test_stellar_rho_information.py`, fixtures hors sélection, porte bilatérale et échecs conservés.
+- [x] TS2D20-04 — Agent documentaire : `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, miroir anglais, chapitre 89 FR/EN et `docs/images/carte-centre-rho-t1.svg` décrit.
 - [ ] TS2D20-05 — Coordinateur : gel publié, copie propre sans FITS, tests puis phases séquentielles, revue et preuves privées.
 - [ ] TS2D20-06 — Coordinateur : MD FR/EN, version 0.17.0-alpha.24 / 0.17.0a24, publication et PR après revue.
 
@@ -84,6 +84,20 @@ Le coordinateur prépare uniquement le parent de sortie local explicitement pré
 Un lanceur privé distinct et une révision de gel publiée utiliseront des journaux neufs ; les anciens helpers restent intacts.
 Sources, paramètres, entrées, budgets et seize zéros restent inchangés ; aucune répétition d’un ajustement scientifique.
 Vérifier le quota avant la reprise ; si la limite est atteinte, publier ce point de reprise sans lancer les 384 cellules.
+
+**Point de reprise S20, 17 décembre 2026.** Les sources et tests sont gelés au commit `9ceeee5`.
+La copie propre passe 14 tests après ajout du champ manquant d’un exemple de test, sans modification du code scientifique.
+La première passe comptait huit réussites et six erreurs du même exemple ; les six tests ciblés réussissent ensuite.
+La préparation et les seize zéros terminent avec code 0 : 256 résidus, seize diagnostics complets, accords bilatéraux.
+L’écart normalisé maximal des zéros vaut environ `1.4390475e-10`, sous le repère `1e-6`.
+Le premier lot s’arrête avec code 2 avant pixels et ajustements, lors de la création du parent de sortie non préparé.
+Cette erreur de coordination et son journal restent conservés ; aucune cellule non nulle n’a été calculée ou rejouée.
+Le parent est préparé et un lanceur privé distinct est scellé après la clarification `20f7ec5`, sans élargissement des droits.
+Ce lanceur corrigé n’a pas été exécuté : le compteur atteint 50 % restant au point sûr.
+Les 384 cellules et la synthèse restent non exécutées ; chacune conserve sa raison dans le registre privé de reprise.
+Le [guide illustré](docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md) distingue les opérations vérifiées et les commandes encore prévues.
+La version `0.17.0-alpha.24` reste sur une branche de travail avec demande d’intégration en brouillon ; `main` conserve `0.17.0-alpha.23`.
+Les tâches 05 et 06 restent ouvertes ; aucune carte complète, généralisation, nouvelle covariance ou qualification réelle n’est annoncée.
 
 ## T1-S2D-19 — changer seulement le pas de rho dans un essai séparé
 

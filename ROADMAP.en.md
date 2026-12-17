@@ -56,10 +56,10 @@ Real H2 and the broad search remain deferred; any generalization requires a new 
 
 **Assignments and criteria.** Publish and verify this plan before code.
 
-- [ ] TS2D20-01 — Coordinator: JSON selection, pins, budgets, plan publication and verification.
-- [ ] TS2D20-02 — Scientific agent: only `examples/profile_stellar_rho_information.py`, GPL and useful FR/EN explanations.
-- [ ] TS2D20-03 — Verification agent: only `tests/test_stellar_rho_information.py`, fixtures outside selection, two-sided gate and retained failures.
-- [ ] TS2D20-04 — Documentation agent: `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, English mirror, chapter 89 FR/EN and described `docs/images/carte-centre-rho-t1.svg`.
+- [x] TS2D20-01 — Coordinator: JSON selection, pins, budgets, plan publication and verification.
+- [x] TS2D20-02 — Scientific agent: only `examples/profile_stellar_rho_information.py`, GPL and useful FR/EN explanations.
+- [x] TS2D20-03 — Verification agent: only `tests/test_stellar_rho_information.py`, fixtures outside selection, two-sided gate and retained failures.
+- [x] TS2D20-04 — Documentation agent: `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, English mirror, chapter 89 FR/EN and described `docs/images/carte-centre-rho-t1.svg`.
 - [ ] TS2D20-05 — Coordinator: published freeze, clean copy without FITS, tests then sequential phases, review and private evidence.
 - [ ] TS2D20-06 — Coordinator: FR/EN MD, version 0.17.0-alpha.24 / 0.17.0a24, publication and PR after review.
 
@@ -85,6 +85,20 @@ The coordinator prepares only the explicitly planned local output parent, withou
 A separate private launcher and published freeze revision will use fresh logs; old execution helpers remain unchanged.
 Source, settings, inputs, budgets and sixteen zeros stay unchanged; no scientific fit is repeated.
 Check quota before resuming; if the limit is reached, publish this checkpoint without starting the 384 cells.
+
+**S20 checkpoint, 17 December 2026.** Source and tests are frozen at commit `9ceeee5`.
+The clean copy passes 14 tests after adding a missing fixture field, without changing scientific code.
+The initial pass had eight passes and six errors from one fixture; the six targeted tests then pass.
+Preparation and sixteen zeros finish with code 0: 256 residuals, sixteen complete diagnostics and two-sided agreement.
+The largest normalized zero difference is about `1.4390475e-10`, below the `1e-6` marker.
+The first batch stops with code 2 before pixels or fits while creating its unprepared output parent.
+This coordination error and its log remain preserved; no nonzero cell was computed or repeated.
+The parent is prepared and a separate private launcher is sealed after clarification `20f7ec5`, without widening worker permissions.
+The corrected launcher was not executed: the counter reached 50% remaining at this safe point.
+The 384 cells and summary remain unexecuted; each cell retains its reason in the private recovery ledger.
+The [illustrated guide](docs/en/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md) separates verified operations from commands still planned.
+Version `0.17.0-alpha.24` remains on a working branch with a draft pull request; `main` retains `0.17.0-alpha.23`.
+Tasks 05 and 06 stay open; no complete map, generalization, new covariance or real qualification is claimed.
 
 ## T1-S2D-19 — change only the rho step in a separate trial
 

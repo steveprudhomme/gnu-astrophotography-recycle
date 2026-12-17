@@ -7532,7 +7532,7 @@ Real H2 and the broad search remain deferred.
 **Purpose.** Examine sixteen fictional H2 surfaces with the S19 `rho` step rule, without another setting change.
 This path accompanies `0.17.0-alpha.24`, package equivalent `0.17.0a24`.
 The [S2D-20 plan](../../ROADMAP.en.md#t1-s2d-20--map-the-fictional-centre-with-the-separate-rho-profile) fixes selection, gate and limits before calculations.
-**Execution status: pending.** Counts below describe a planned workload, without assumed results.
+**Execution status: partial.** Sixteen zeros are computed; the `384` nonzero cells and summary remain unexecuted.
 
 The path is intended for a beginner, from age 10 with support.
 An adult can explain the grid and gate before preparing the tools.
@@ -7618,6 +7618,10 @@ Exit code `0` describes a complete register, without guaranteeing convergence of
 
 ### 89.4. Prepare, check zeros and compute the four batches
 
+**Planned recipe, not verified end to end.** Commands remain steps to check, without assumed success.
+In this stage, only `prepare` and `zero` complete on private control paths.
+The first `profile` is blocked before pixels and fits; its prepared retry remains unexecuted.
+None of the four nonzero batches or the summary has a verified result.
 **Additional conditions.** Publish and seal code, tests and environment before the `400` planned cells.
 Use PowerShell at the project root, with the `.venv` interpreter and pinned dependencies.
 Versions: Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` and Photutils `3.1.1`.
@@ -7675,7 +7679,7 @@ A decrease beyond the marker also blocks further work; do not replace the baseli
 $LASTEXITCODE
 ```
 
-**Check.** A complete register returns `0` and writes `profile.json` with `profile-seal.json` under `image-0`.
+**Expected result, not verified.** A complete register returns `0` and writes `profile.json` with `profile-seal.json` under `image-0`.
 
 5. Compute the `96` nonzero cells for image `1`.
 
@@ -7684,7 +7688,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Check.** A complete register returns `0` and retains both files under `image-1`.
+**Expected result, not verified.** A complete register returns `0` and retains both files under `image-1`.
 
 6. Compute the `96` nonzero cells for image `2`.
 
@@ -7693,7 +7697,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Check.** A complete register returns `0` and retains both files under `image-2`.
+**Expected result, not verified.** A complete register returns `0` and retains both files under `image-2`.
 
 7. Compute the `96` nonzero cells for image `3`.
 
@@ -7702,7 +7706,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Check.** A complete register returns `0` and retains both files under `image-3`.
+**Expected result, not verified.** A complete register returns `0` and retains both files under `image-3`.
 
 8. Assemble sealed receipts without a numerical engine or pixels.
 
@@ -7711,7 +7715,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Check.** Complete summarizing returns `0` and retains `summary.json`, `report.md` and described `surface.svg`.
+**Expected result, not executed.** Complete summarizing returns `0` and retains `summary.json`, `report.md` and described `surface.svg`.
 
 9. Read retained states and counts.
 
@@ -7755,3 +7759,42 @@ A complete summary can include declared numerical failures; it does not become s
 **Short check.** The sixteen zeros are included in the four hundred cells.
 A decrease beyond the marker fails the gate, as an increase does.
 The fitted zero does not become the start for neighbouring cells.
+
+### 89.6. Partial outcome and stop at the first safe point
+
+The first attempt records `8` successful tests and `6` fixture errors involving the `group_order` field.
+After correcting this fixture, the `6` targeted tests pass, then all `14` pass in the clean copy.
+Scientific code stays unchanged; the first pass was not fully successful.
+The published freeze is `9ceeee5b4d20c5079b7ced18bcb496640d906678`.
+The tool retains SHA-256 `ba3d5bf45d052b9ff31e49a1525db82c8d1625b5606c0b5805174ad5e525ee0a`.
+
+Preparation and all sixteen zeros finish with exit code `0`.
+Review confirms the two-sided `1e-6` gate, with a maximum relative difference of approximately `1.4390475e-10`.
+No new baseline is adopted.
+
+| Recorded item | State or count |
+|---|---:|
+| Computed zeros / nuisance fits | `16 / 16` |
+| Residuals, including preparation and final reevaluation | `256` |
+| Complete diagnostics | `16` |
+| Computed nonzero cells | `0 / 384` |
+| Summary and assembled surfaces | unexecuted |
+
+The eight noisy origins stop on `ftol`, status `2`, the cost-variation criterion.
+The eight noiseless origins stop on `xtol`, status `3`, the small-step criterion.
+These stopping conditions certify no global minimum.
+
+The first image-`0` `profile` returns exit code `2` before reading pixels or fitting.
+The guard refuses a parent folder that the coordinator had not prepared; this coordination incident remains recorded.
+Guards are therefore not described as universally empty.
+The coordinator then creates this parent and prepares a separate private `v2` launcher, without changing old helpers or expanding their permissions.
+Clarification is published in `20f7ec5`; this `v2` launcher remains unexecuted.
+
+The quota threshold of `50%` remaining is observed; no further scientific calculation runs.
+All `384` cells and summarizing remain unexecuted; the `400` cells are not reported as computed.
+The PR stays draft and `main` retains `0.17.0-alpha.23` at this stop.
+The planned commands above do not constitute a verified complete reproduction.
+
+No new map, covariance, best position, admission or generalization follows from the zeros alone.
+Real H2 and the broad search remain deferred; historical results stay retained.
+Resuming requires following the plan and this stop's evidence, without tuning after results.

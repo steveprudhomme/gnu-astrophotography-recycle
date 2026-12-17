@@ -7528,7 +7528,7 @@ H2 réel et la grande fouille restent différés.
 **But.** Examiner seize surfaces H2 fictives avec la règle de pas `rho` S19, sans autre réglage.
 Ce parcours accompagne `0.17.0-alpha.24`, équivalent de paquet `0.17.0a24`.
 Le [plan S2D-20](../ROADMAP.md#t1-s2d-20--cartographier-le-centre-fictif-avec-le-profil-rho-séparé) fixe sélection, porte et limites avant les calculs.
-**État des exécutions : en attente.** Les nombres ci-dessous décrivent une charge prévue, sans résultat présumé.
+**État des exécutions : partiel.** Seize zéros sont calculés ; les `384` cellules non nulles et la synthèse ne sont pas exécutées.
 
 Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
 Un adulte peut expliquer la grille et la porte avant de préparer les outils.
@@ -7614,6 +7614,10 @@ Un code `0` décrit un registre complet, sans garantir convergence de toutes les
 
 ### 89.4. Préparer, vérifier les zéros et calculer les quatre lots
 
+**Recette prévue, non vérifiée de bout en bout.** Les commandes restent des étapes à contrôler, sans réussite présumée.
+Dans ce lot, seules les phases `prepare` et `zero` aboutissent sur les chemins de contrôle privés.
+Le premier `profile` est bloqué avant pixels et ajustements ; la reprise préparée n’est pas exécutée.
+Aucun des quatre lots non nuls ni la synthèse n’a de résultat vérifié.
 **Conditions supplémentaires.** Publier et sceller code, tests et environnement avant les `400` cellules prévues.
 Utiliser PowerShell à la racine, avec l’interpréteur `.venv` et les dépendances fixées.
 Versions : Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` et Photutils `3.1.1`.
@@ -7671,7 +7675,7 @@ Une baisse hors repère bloque aussi la suite ; ne pas remplacer la baseline.
 $LASTEXITCODE
 ```
 
-**À vérifier.** Un registre complet rend `0` et écrit `profile.json` avec `profile-seal.json` dans `image-0`.
+**Résultat prévu, non vérifié.** Un registre complet rend `0` et écrit `profile.json` avec `profile-seal.json` dans `image-0`.
 
 5. Calculer les `96` cellules non nulles de l’image `1`.
 
@@ -7680,7 +7684,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**À vérifier.** Un registre complet rend `0` et garde les deux fichiers dans `image-1`.
+**Résultat prévu, non vérifié.** Un registre complet rend `0` et garde les deux fichiers dans `image-1`.
 
 6. Calculer les `96` cellules non nulles de l’image `2`.
 
@@ -7689,7 +7693,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**À vérifier.** Un registre complet rend `0` et garde les deux fichiers dans `image-2`.
+**Résultat prévu, non vérifié.** Un registre complet rend `0` et garde les deux fichiers dans `image-2`.
 
 7. Calculer les `96` cellules non nulles de l’image `3`.
 
@@ -7698,7 +7702,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**À vérifier.** Un registre complet rend `0` et garde les deux fichiers dans `image-3`.
+**Résultat prévu, non vérifié.** Un registre complet rend `0` et garde les deux fichiers dans `image-3`.
 
 8. Assembler les reçus scellés sans moteur numérique ou pixels.
 
@@ -7707,7 +7711,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**À vérifier.** La synthèse complète rend `0` et conserve `summary.json`, `report.md` et `surface.svg` décrit.
+**Résultat prévu, non exécuté.** La synthèse complète rend `0` et conserve `summary.json`, `report.md` et `surface.svg` décrit.
 
 9. Lire les états et les comptes conservés.
 
@@ -7751,3 +7755,42 @@ Une synthèse complète peut inclure des échecs numériques déclarés ; elle n
 **Petite vérification.** Les seize zéros sont inclus dans les quatre cents cellules.
 Une baisse hors repère échoue à la porte, comme une hausse.
 Le zéro ajusté ne devient pas le départ des cellules voisines.
+
+### 89.6. Bilan partiel et arrêt au premier point sûr
+
+Le premier essai compte `8` tests réussis et `6` erreurs de fixture liées au champ `group_order`.
+Après correction de cette fixture, les `6` tests ciblés passent, puis les `14` passent dans la copie propre.
+Le code scientifique reste inchangé ; la première passe n’était pas entièrement réussie.
+Le gel publié est `9ceeee5b4d20c5079b7ced18bcb496640d906678`.
+L’outil conserve SHA-256 `ba3d5bf45d052b9ff31e49a1525db82c8d1625b5606c0b5805174ad5e525ee0a`.
+
+La préparation et les seize zéros se terminent avec le code `0`.
+La revue confirme la porte bilatérale `1e-6`, avec un écart relatif maximal d’environ `1,4390475e-10`.
+Aucune nouvelle baseline n’est adoptée.
+
+| Objet constaté | État ou nombre |
+|---|---:|
+| Zéros calculés / ajustements de nuisances | `16 / 16` |
+| Résidus, préparation et réévaluation finale incluses | `256` |
+| Diagnostics complets | `16` |
+| Cellules non nulles calculées | `0 / 384` |
+| Synthèse et surfaces assemblées | non exécutées |
+
+Les huit origines bruitées s’arrêtent sur `ftol`, statut `2`, critère de variation du coût.
+Les huit sans bruit s’arrêtent sur `xtol`, statut `3`, critère de petit pas.
+Ces arrêts ne certifient aucun minimum global.
+
+Le premier `profile` de l’image `0` rend le code `2` avant lecture des pixels ou ajustement.
+La garde refuse un dossier parent que le coordinateur n’avait pas préparé ; c’est un incident de coordination conservé.
+Les gardes ne sont donc pas présentées comme globalement vides.
+Le coordinateur crée ensuite ce parent et prépare un lanceur privé `v2` distinct, sans modifier les anciens helpers ou élargir leurs droits.
+La clarification est publiée dans `20f7ec5` ; ce lanceur `v2` n’est pas exécuté.
+
+Le seuil de quota de `50 %` restant est observé ; aucun autre calcul scientifique n’est lancé.
+Les `384` cellules et la synthèse restent non exécutées ; les `400` cellules ne sont pas déclarées calculées.
+La PR reste en brouillon et `main` conserve `0.17.0-alpha.23` à cet arrêt.
+Les commandes prévues ci-dessus ne constituent pas une reproduction complète vérifiée.
+
+Aucune carte nouvelle, covariance, meilleure position, admission ou généralisation n’est déduite des seuls zéros.
+H2 réel et la grande fouille restent différés ; les résultats historiques sont conservés.
+La reprise exige de suivre le plan et les preuves de cet arrêt, sans réglage après résultat.

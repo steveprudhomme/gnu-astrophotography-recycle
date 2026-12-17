@@ -9,7 +9,10 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Préparer un profil H2 distinct avec l’adaptateur rho S19 épinglé, sans changer les anciennes sources ou recettes.
 - Prévoir seize zéros bilatéraux avant quatre lots de 96 cellules ; toute baisse hors repère bloque aussi les autres cellules.
 - Conserver les nuisances initiales, centres imposés, paramètres historiques, prédiction locale et covariance de référence.
-- Tests et résultats en attente ; tutoriel 89 illustré FR/EN et 88 chapitres préservés. Aucune qualification réelle, admission, commande `gar`, tag ou release.
+- 14 tests réussis dans la copie propre après complément d’un exemple de test ; code scientifique inchangé.
+- 16 zéros reproduits et 256 résidus conservés ; premier lancement de lot bloqué avant pixels et ajustements par un parent non préparé.
+- Reprise d’orchestration préparée, non exécutée au seuil de 50 % restant ; 384 cellules et synthèse restent à faire.
+- Tutoriel 89 illustré FR/EN et 88 chapitres préservés. Branche en brouillon, sans carte complète, qualification réelle, admission, commande `gar`, tag ou release.
 
 ## 0.17.0-alpha.23 — intervention sur le pas de rho, 17 décembre 2026
 
