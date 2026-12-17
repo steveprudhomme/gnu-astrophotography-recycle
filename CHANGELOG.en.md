@@ -4,6 +4,17 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.14 — guided synthetic-image pipeline, 16 December 2026
+
+- Separate benchmark connects unchanged S2D-7 measurement, profile adaptation and S2D-8 registration on fresh synthetic NPY images.
+- Plan published before code; stabilized sources `e4ee982a` published before generation. Clean export: 773 verified Git contents, excluding 16 FITS.
+- Clean tests: 91 passed, including 48 new and 43 historical tests; one symbolic-link test skipped because creation is unavailable.
+- Both nominal scenes accept 80 profiles, 320 measurement groups and 1600 variants. All 56 non-E0 registrations and 14 epochs pass. Maximum centre error: 0.317870 pixel; maximum stratum median-bias norm: 0.026101 pixel. Maximum mapping error: 0.310254 pixel on 280 true probes.
+- The declared annulus mask refuses one reference measurement group in C. Its four sensitivities do not run. This group blocks eight registrations without R/T while other groups remain accepted.
+- Totals: 119 accepted profiles and 479 measurement groups; 2395 accepted variants, 1 refused and 4 not run; 88 accepted registrations and 8 unavailable. Eleven E0 identities are constructed and not independent. These counts are not a detection rate.
+- All three phases return 0 with unchanged sources/inputs, predictions sealed before answers and monitored resources. Prediction took 141.71 seconds.
+- FR/EN guide, described diagram and tutorial 78; 77 earlier chapters preserved. Consistent `0.17.0-alpha.14` / `0.17.0a14`. Qualification covers this guided synthetic domain only: no FITS reader, automatic detector, moving object or real image qualified. No real receipt, USB, catalogue, tag, release or added `gar` command. T1 stays open.
+
 ## 0.17.0-alpha.13 — per-group coordinate registration, 16 December 2026
 
 - Separate contract: four rigid transforms, three training references and two excluded controls. Exact historical SVD formula and retained numeric limits.

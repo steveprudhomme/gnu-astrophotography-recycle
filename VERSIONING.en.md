@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-9: `0.17.0-alpha.14` / `0.17.0a14`.** New guided whole-pipeline benchmark on synthetic NPY images. No parent or threshold changes. Any qualification covers the declared synthetic domain only. No real receipt, changed `gar` command, tag or release. Reserved targets pass on 24 synthetic images: 56/56 nominal non-E0 registrations, isolated reference fault; 91 tests passed and one skipped.
+
 **S2D-8: `0.17.0-alpha.13` / `0.17.0a13`.** New group-coordinate registration and S2D-7 adapter. Historical contracts and thresholds retained. The completed reserved exercise checks declared coordinates only; the pixel pipeline and real data remain unqualified. No tag/release or added `gar` command. Coordinate-only reserved targets pass: 28/28 nominal non-E0 registrations and blocked faults. The pixel pipeline remains unqualified.
 
 **S2D-7: `0.17.0-alpha.12` / `0.17.0a12`.** Independent group model with a separate open exercise. Twenty states, no global centre, registration or real-data receipt. Historical nine-state sources/numbers retain their own contract; this model does not replace them. No tag/release or added `gar` command. Clean open exercise: 32 profiles, 128 centres and 640 variants accepted; maximum 0.313180 pixel. No real-image receipt.
