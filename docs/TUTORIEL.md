@@ -6754,4 +6754,3 @@ Un futur H2 réel exige un autre plan publié ; T1 et la grande fouille restent 
 **Petite vérification.** Les seize zéros font partie des quatre cents cellules.
 Le centre de la grille est le centre ajusté conservé, jamais la vérité.
 Une approximation locale n’est pas le Hessien exact.
-

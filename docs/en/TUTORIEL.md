@@ -6758,4 +6758,3 @@ A future real H2 requires another published plan; T1 and the archive survey stay
 **Short check.** Sixteen zeros belong to the four hundred cells.
 The grid centre is the retained fitted centre, never truth.
 A local approximation is not the exact Hessian.
-
