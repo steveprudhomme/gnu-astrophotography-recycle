@@ -17,7 +17,7 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.20](VERSION)**, équivalent Python `0.17.0a20`.
+**Version de développement : [0.17.0-alpha.21](VERSION)**, équivalent Python `0.17.0a21`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
@@ -59,6 +59,8 @@ Un [essai H1 réel limité](docs/DEPARTS-REELS-LIMITES-T1.md) est terminé ; ses
 Le guide public reproduit un atelier fictif distinct, sans nouvelle admission.
 Le [profilage H2 du centre](docs/PROFILER-INFORMATION-CENTRE-T1.md) explore la compensation par la forme et le fond sur quatre images fictives conservées.
 Ce profil local ne qualifie pas une cause réelle ou une nouvelle mesure.
+La [trace des arrêts H2](docs/TRACER-ARRETS-NUISANCES-T1.md) examine vingt rejeux identiques avant de lire leurs conditions d’arrêt.
+Elle conserve les résultats précédents et ne corrige aucun réglage.
 L’[audit des branches de bruit](docs/BRANCHES-BRUIT-T1.md) lit les rapports JSON et vérifie des facteurs algébriques conditionnels.
 Les audits fictif et réel sont complets, sans nouvelle mesure, réadmission ou validation expérimentale de H3.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
@@ -96,13 +98,13 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 16 décembre 2026 depuis les sources de la version affichée :
+**Extrait de sortie réelle**, commande de version vérifiée le 17 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a20
+0.17.0a21
 ```
 
-Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.20` ; ce n’est pas un résultat scientifique.
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.21` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

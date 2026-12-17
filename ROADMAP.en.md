@@ -5,6 +5,93 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-17 — trace twenty solver stops without changing the calculation
+
+Continue useful autonomous work to the first safe point at 50% remaining quota.
+Baseline: PR #62 (`8972330`), version `0.17.0-alpha.20`. Publish/check this plan before code.
+S16 completed 400 fictional cells. Nineteen retain initial objective/physical shape despite declared convergence.
+The exact TRF vector and stopping conditions are unavailable; presume no cause.
+Defer real H2; preserve 400 results, engines, thresholds, guides, weights, masks and original nuisances.
+
+**Known fixed selection.** Nineteen observed cells and one gain control, selected as the first case in S16 order.
+This diagnostic selection is exploratory, not blind or a general-performance measurement.
+Only twenty nuisance replays; three existing fictional NPY files: `c0-r0`, `c0-noiseless`, `c7-noiseless`.
+No new free centre, reoptimized zero, offset, image, generation, covariance or alternative optimization.
+No truth read/hash, FITS, real data, USB, catalogue or D: write.
+Identifiers fix image, group and grid indices in this order:
+
+```text
+0/parity_00/0/0
+1/parity_00/3/3
+1/parity_01/0/4
+1/parity_01/1/2
+1/parity_01/1/3
+1/parity_10/0/0
+1/parity_10/2/3
+1/parity_10/3/2
+1/parity_10/3/4
+1/parity_10/4/3
+1/parity_11/1/4
+1/parity_11/2/1
+1/parity_11/3/0
+3/parity_00/3/3
+3/parity_01/1/1
+3/parity_01/3/0
+3/parity_01/3/1
+3/parity_11/3/0
+3/parity_11/4/1
+3/parity_11/4/3
+```
+
+**Separate tool.** Add `examples/trace_stellar_nuisance_stops.py`; do not change S16 or D7.
+`prepare S16_PLAN --expected-plan-sha HEX --zero ZERO --profiles P0 P1 P2 P3 --comparison JSON --expected-comparison-sha HEX --output OUT` prepares selection from JSON only.
+Check the S16 plan, five sealed phases and complete 400-cell assembly, with all available pins.
+Equivalence results come from original S16 phase JSON, never enriched comparator rows.
+Pin twenty complete results, baselines, three descriptors and retained parameters before pixels.
+Check comparison/phase/plan provenance too; inconsistency blocks the new plan.
+Keep absences/refusals explicit; no substitution, historical edit or drive exploration.
+
+`trace PLAN --expected-plan-sha HEX --output OUT` executes twenty replays in that order.
+Load pinned S16/H14/D7/PRF sources/environment, with unchanged pixels and reconstructed proxies.
+Pass S16 `_fit_profile_cell` a copied engine namespace; change no parent global.
+Only `least_squares` becomes a forwarding wrapper, passing the identical call and retaining the returned result object.
+The wrapper adds no residual, Jacobian, gradient, solver, callback or model evaluation.
+S16 keeps its usual final reevaluation and counters; remove none to compensate for tracing.
+Retain solver-result references without reading diagnostic fields before the global gate.
+
+**Reproduction gate.** Compare twenty complete dictionaries with S16 phases before reading stopping fields.
+For finite floating-point values, use `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`, equality included.
+Types, structures, integer counts, statuses, reasons and absences stay exact; no projection or average.
+A mismatch interrupts the stage, preserving reason, produced results and unprocessed cases.
+Do not extract partial diagnostics, try another start or repair the recipe to pass this gate.
+Only after twenty equivalences, transcribe `status`, `message`, `optimality`, `njev`, `jac`, `grad`, `x`, `fun`, `cost`, `nfev`, `active_mask`, `success`.
+These describe three nonlinear nuisances after projecting four coefficients, not a nine-parameter centre covariance.
+Missing/nonfinite required fields cause explicit incomplete output, never a replacement zero.
+Check cost, dimension and count relations against reproduced results without another model evaluation.
+Stopping messages describe numerical criteria, not global-minimum or physical-cause proofs.
+Retained physical shape does not establish bitwise identity of the unrecorded historical TRF vector.
+
+`summarize TRACE --expected-trace-sha HEX --output OUT` reads the final receipt and creates a described report/diagram.
+This phase uses standard libraries only, without numerical engines, pixels, truth or covariance diagnostics.
+Retain twenty cases/statuses; select no best point or result for readmission.
+Associations between traces and known cases remain descriptive, without probability, absolute accuracy or real-data validation.
+
+- [x] TS2D17-01 — Coordinator: publish/check plan, JSON selection/pins, reserves/environment.
+- [x] TS2D17-02 — Scientific agent: only `examples/trace_stellar_nuisance_stops.py`, GPL and useful FR/EN comments/docstrings.
+- [x] TS2D17-03 — Verification agent: only `tests/test_stellar_nuisance_stops.py`, off-selection fixtures, exact forwarding/global gate/pre-pixel stops; private evidence.
+- [x] TS2D17-04 — Documentation agent: `docs/TRACER-ARRETS-NUISANCES-T1.md`, `docs/en/` mirror, chapter 86 FR/EN and described fictional `docs/images/arrets-nuisances-t1.svg`. Preserve 85 chapters and writing rules.
+- [x] TS2D17-05 — Coordinator: publish/freeze source/environment; clean copy without FITS, tests, JSON preparation, twenty replays and sequential summary. No tuning after replay start.
+- [x] TS2D17-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.21` / `0.17.0a21`, review/publication/PR/synchronized copies. No added `gar` command, admission, tag or release.
+
+Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
+Monitor the actual process; finish/check each phase before the next.
+Code 0 means complete output, not scientific qualification; code 2 means incident, failed gate or incomplete output.
+Preserve stderr/failure code for pre-directory refusals; keep progress/failure after directory creation.
+Tests use other fictional cases; no selected replay before source/tests are published/frozen.
+Real H2, readmission, clock, identity, motion and general survey remain outside this stage.
+
+**Outcome, 17 December 2026.** Published freeze `204269c`, tool `5c3fd7bd`; 54 tests passed in a clean copy. The first pass had 53 successes and one off-grid test example, corrected before freeze. Twenty replays reproduce complete S16 dictionaries before twenty diagnostics are read. Three fictional images, no model call added to the original calculation; historical sources, pixels, proxies, thresholds and results retained. Nineteen known cases report `xtol`; the control reports `ftol`. These are numerical stopping criteria, not global-minimum or physical-cause proofs. Four monitored phases finish without resource incident or FITS/truth/USB access. Illustrated FR/EN tutorial 86 preserves 85 prefixes. Examine derivatives/numerical scale under another plan before real-data interpretation, without changing retained recipes.
+
 ## T1-S2D-16 — profile centre information on four fictional bases
 
 Continue useful autonomous work to the first safe point at 50% remaining quota, without artificial consumption.

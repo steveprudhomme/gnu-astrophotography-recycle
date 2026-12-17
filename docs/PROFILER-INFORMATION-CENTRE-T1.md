@@ -2,6 +2,9 @@
 
 [English version](en/PROFILER-INFORMATION-CENTRE-T1.md).
 
+**Suite distincte.** La [trace des arrêts](TRACER-ARRETS-NUISANCES-T1.md) examine les dix-neuf cas conservés et un témoin.
+Elle garde les résultats de ce bilan et vérifie leur reproduction avant de lire les conditions d’arrêt.
+
 **But.** Examiner comment la forme et le fond peuvent compenser un déplacement imposé du centre.
 Ce parcours accompagne `0.17.0-alpha.20`, équivalent de paquet `0.17.0a20`.
 Il examine H2 du [protocole préparé](PROTOCOLE-HYPOTHESES-T1.md#6-h2--profiler-le-centre-avec-les-nuisances-libres).

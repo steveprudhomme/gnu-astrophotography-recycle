@@ -4,6 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.21 — trace des arrêts, 17 décembre 2026
+
+- Ajouter un relais isolé du solveur pour vingt cellules fictives connues, sans changer l’appel ou ajouter une évaluation du modèle.
+- Prévoir une porte globale de reproduction complète avant de transcrire les champs de terminaison.
+- 54 tests réussis dans une copie propre, après correction d’un déplacement hors grille dans un exemple de test.
+- Vingt résultats complets reproduits avant vingt diagnostics ; 19 messages `xtol`, un message `ftol`. Aucun appel supplémentaire au modèle ou changement de recette.
+- Les messages décrivent des critères numériques ; aucune covariance de centre, preuve de minimum global, cause physique ou interprétation réelle ajoutée.
+- Tutoriel 86 illustré FR/EN et MD synchronisés ; interface `gar` inchangée, aucun tag ou release.
+
 ## 0.17.0-alpha.20 — information du centre, 17 décembre 2026
 
 - Ajouter un diagnostic distinct des nuisances : seize problèmes fictifs conservés, grille fixée avant analyse, 400 cellules dont seize zéros de reproduction.

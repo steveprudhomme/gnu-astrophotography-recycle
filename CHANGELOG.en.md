@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.21 — stopping trace, 17 December 2026
+
+- Add an isolated solver wrapper for twenty known fictional cells, without changing its call or adding a model evaluation.
+- Require a global complete-reproduction gate before transcribing stopping fields.
+- 54 tests passed in a clean copy after correcting an off-grid test-example offset.
+- Twenty complete results reproduced before twenty diagnostics; 19 `xtol` messages and one `ftol` message. No added model call or changed recipe.
+- Messages describe numerical criteria; no added centre covariance, global-minimum proof, physical cause or real-data interpretation.
+- Illustrated FR/EN tutorial 86 and synchronized Markdown; unchanged `gar` interface, no tag or release.
+
 ## 0.17.0-alpha.20 — centre information, 17 December 2026
 
 - Add a separate nuisance diagnostic: sixteen retained fictional problems, grid fixed before analysis, 400 cells including sixteen reproduction zeros.

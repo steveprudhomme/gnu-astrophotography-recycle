@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-17: `0.17.0-alpha.21` / `0.17.0a21`.** Separate stopping diagnostic: twenty identical replays, with complete equivalence before opening stopping fields. 54 tests passed in a clean copy after correcting a test-example grid offset. Twenty complete results reproduced before reading diagnostics: 19 `xtol` stops and one `ftol` stop. Historical sources, parameters, thresholds and results retained; no global-minimum or physical-cause proof. No added `gar` command, admission, tag or release.
+
 **S2D-16: `0.17.0-alpha.20` / `0.17.0a20`.** Separate H2 diagnostic: fixed centre, refitted shape/background and local Gauss–Newton prediction. Known fictional bank, without truth reads or new free-centre fit. 29 tests passed in a clean copy after correcting a test-example type. Sixteen zeros reproduce and 400 cells are computed, without failure, active bound or unknown prediction. No free-centre fit, added `gar` command, admission, tag or release.
 
 **S2D-15: `0.17.0-alpha.19` / `0.17.0a19`.** Separate native diagnostic for two preselected primaries; 33 tests passed, limited synthetic workshop and real trial complete. Sources/thresholds retained, in-memory proof of version-only historical difference; no old receipt requalified. Real data private; no readmission, added `gar` command, tag or release.

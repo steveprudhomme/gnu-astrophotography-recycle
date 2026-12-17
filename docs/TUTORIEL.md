@@ -6808,3 +6808,233 @@ Les douze cibles locales des guides et leurs ancres ont été vérifiées.
 Le SVG conceptuel reste distinct d’une surface calculée ; ses rendus locaux large et étroit ont été inspectés.
 Les preuves documentaires restent dans `local/s2d16-control/docs/`, avec le résumé `local/s2d16-control/docs-source-review.json`.
 Cette revue n’est ni un audit global d’accessibilité, un essai clavier du lecteur GitHub ou un essai débutant.
+
+## 86. Tracer pourquoi un calcul s’arrête sans changer son résultat
+
+**But.** Récupérer les détails d’arrêt manquants après vingt reproductions complètes des résultats S16.
+Ce parcours accompagne `0.17.0-alpha.21`, équivalent de paquet `0.17.0a21`.
+Le [guide illustré](TRACER-ARRETS-NUISANCES-T1.md) détaille le contrat et l’ordre fixé des contrôles.
+**État des exécutions : complet sur les vingt cas fictifs retenus.** Le bilan est distingué du contrat prévu.
+
+Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
+Ce but reste distinct du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
+Les deux langues suivent les [règles de rédaction](REDACTION-ACCESSIBLE.md).
+Le plan, les cinq phases scellées et l’assemblage S16 doivent déjà être conservés ; leur reconstruction reste distincte.
+Aucune image, génération, donnée réelle, vérité, FITS, archive USB ou requête astronomique n’est ajoutée.
+Les sources, seuils, masques, guides, poids, nuisances initiales et `400` résultats S16 restent conservés.
+
+### Comprendre une réussite déclarée
+
+Un solveur recherche des paramètres selon des règles numériques.
+Son message de réussite indique une condition d’arrêt satisfaite, pas la preuve qu’aucune amélioration n’est possible.
+S16 contient dix-neuf cellules dont objectif et forme physique n’ont pas changé malgré une convergence déclarée.
+Le vecteur interne TRF exact et les détails d’arrêt historiques manquent ; aucune cause n’est présumée.
+Une forme physique identique ne démontre pas l’identité des bits du vecteur interne ancien.
+Les bits sont les `0` et `1` utilisés pour représenter les nombres dans l’ordinateur.
+Le témoin à gain est le premier cas dans l’ordre S16, sans choisir le plus grand gain.
+Cette sélection connue reste exploratoire, sans aveugle ou mesure de performance générale.
+
+| Charge prévue | Nombre |
+|---|---:|
+| Cellules connues sans changement / témoin à gain | `19 / 1` |
+| Rejeux de nuisance / résultats complets à reproduire | `20 / 20` |
+| Images fictives existantes | `3` |
+| Nouveau centre libre / appel supplémentaire au modèle | `0 / 0` |
+
+Les trois images sont `c0-r0`, `c0-noiseless`, `c7-noiseless` ; l’ordre des vingt identifiants reste celui du plan publié.
+Aucun autre départ, zéro réoptimisé, meilleur résultat, covariance ou optimisation alternative n’est ajouté.
+
+![Schéma conceptuel fictif : vingt rejeux inchangés, vingt reproductions avant lecture des diagnostics d’arrêt](images/arrets-nuisances-t1.svg)
+
+**Lire sans image.** Une sélection connue réunit dix-neuf cellules et un témoin à gain sur trois images fictives conservées.
+Un relais transmet le même appel au solveur et garde son objet retourné.
+Les vingt dictionnaires complets doivent reproduire S16 avant lecture des champs d’arrêt.
+Une seule porte échouée bloque leur libération ; résultats et raisons restent conservés.
+Après vingt équivalences, les diagnostics sont transcrits sans appel supplémentaire au modèle.
+Ce dessin ne montre ni image, résultat mesuré ou capture d’application.
+
+### Garder le calcul et vérifier la porte globale
+
+Le relais remplace seulement `least_squares` dans un espace de noms moteur copié, sans modifier un global du parent.
+Cet espace de noms réunit les fonctions et paramètres accessibles au calcul.
+Il transmet exactement l’appel original et garde une référence vers le résultat.
+Il n’ajoute aucun appel résiduel, Jacobien, gradient, solveur, callback ou évaluation de modèle.
+Un callback est une fonction appelée pendant un calcul ; aucun nouveau callback n’est installé.
+S16 garde sa réévaluation finale habituelle et ses compteurs, sans en supprimer une pour compenser une trace.
+Les références des résultats ne sont pas lues pour leurs diagnostics avant la porte globale.
+
+Les références d’équivalence viennent des JSON de phase originaux, pas des lignes enrichies du comparateur.
+Les types, structures, compteurs entiers, statuts, raisons et absences doivent correspondre exactement.
+Les flottants finis utilisent `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`, égalité incluse.
+Aucun champ gênant n’est retiré ; aucune moyenne ne simplifie le contrôle.
+Un désaccord arrête le lot et conserve sa raison, les cas produits et les cas non traités.
+Ne pas extraire de diagnostics partiels ou régler le calcul pour passer la porte.
+
+Après vingt équivalences seulement, le reçu transcrit `status`, `message`, `optimality`, `njev`, `jac`, `grad`, `x`, `fun`, `cost`, `nfev`, `active_mask`, `success`.
+`optimality` est une mesure numérique liée au gradient, utilisée dans un critère d’arrêt.
+Le gradient décrit la variation locale de l’objectif ; le Jacobien décrit celle des résidus.
+Ils concernent trois nuisances non linéaires après projection de quatre coefficients, pas une covariance du centre.
+`optimality` ne donne ni intervalle de confiance ni garantie de minimum global.
+Les relations de coût, dimensions et compteurs sont vérifiées sans réévaluer le modèle.
+Tout champ requis absent ou non fini garde un état incomplet, sans remplacement par zéro.
+### Préparer, tracer et résumer
+
+**Conditions supplémentaires.** Publier et sceller le code, les tests et l’environnement avant les vingt rejeux retenus.
+Pour reproduire cet outil, utiliser une copie propre du gel `204269c375b51078e69e48e234381bbb52c1efba`, version `0.17.0-alpha.21`.
+Utiliser PowerShell à la racine, avec l’interpréteur `.venv` et les dépendances numériques fixées pour S16.
+Ces versions sont Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` et Photutils `3.1.1`.
+Garder les empreintes des sources, bibliothèques et interpréteur, avec la configuration numérique.
+Choisir des sorties neuves sous `local/`, sans lien symbolique ou point de réanalyse ; conserver les anciennes sorties.
+Les variables de fil demandent un fil de calcul, sans garantir son application.
+
+Chaque phase est séquentielle, avec vrai processus surveillé et limite de `600` secondes.
+Garder un pic mémoire inférieur à `4` Gio.
+Garder plus de `1` Gio de mémoire disponible et plus de `3` Gio libres sur C:.
+Vérifier la fin de chaque phase avant la suivante ; les commandes ne remplacent pas cette surveillance extérieure.
+
+1. Préparer la sélection depuis les JSON S16 conservés.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$planS16 = 'local/profil-centre/plan/plan.json'
+$comparaisonS16 = 'local/profil-centre/comparison/comparison.json'
+$empreinteS16 = (Get-FileHash $planS16 -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinteComparaison = (Get-FileHash $comparaisonS16 -Algorithm SHA256).Hash.ToLowerInvariant()
+$profils = @(0..3 | ForEach-Object { "local/profil-centre/profile-$_" })
+.\.venv\Scripts\python.exe examples/trace_stellar_nuisance_stops.py prepare $planS16 --expected-plan-sha $empreinteS16 --zero local/profil-centre/zero --profiles $profils --comparison $comparaisonS16 --expected-comparison-sha $empreinteComparaison --output local/arrets-nuisances/plan
+$LASTEXITCODE
+```
+
+**À vérifier.** Une préparation complète rend `0` et écrit `plan.json`, depuis les seuls JSON et leurs sceaux.
+Elle fixe les vingt cas, sans lire pixels ou vérité et sans suivre un chemin arbitraire.
+Une empreinte SHA-256 identifie les octets du fichier ; elle ne lui donne pas une qualité scientifique.
+
+2. Calculer l’empreinte du seul plan de trace préparé.
+
+```powershell
+$empreintePlan = (Get-FileHash .\local\arrets-nuisances\plan\plan.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreintePlan
+```
+
+**À vérifier.** L’empreinte contient `64` caractères hexadécimaux liés aux octets du plan.
+
+3. Rejouer les vingt cas sans changer leur calcul.
+
+```powershell
+.\.venv\Scripts\python.exe examples/trace_stellar_nuisance_stops.py trace local/arrets-nuisances/plan/plan.json --expected-plan-sha $empreintePlan --output local/arrets-nuisances/trace
+$LASTEXITCODE
+```
+
+**À vérifier.** Une trace complète rend `0` et écrit `trace.json` avec son journal `progress.jsonl`.
+Les diagnostics ne sont libérés qu’après les vingt reproductions complètes.
+Un code `2` signale incident, porte échouée ou produit incomplet ; conserver messages et produits partiels.
+
+4. Calculer l’empreinte du seul reçu final à résumer.
+
+```powershell
+$empreinteTrace = (Get-FileHash .\local\arrets-nuisances\trace\trace.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinteTrace
+```
+
+**À vérifier.** Un reçu incomplet ne devient pas une trace interprétable parce que son empreinte est calculable.
+
+5. Résumer la trace sans moteur numérique ou pixels.
+
+```powershell
+.\.venv\Scripts\python.exe examples/trace_stellar_nuisance_stops.py summarize local/arrets-nuisances/trace/trace.json --expected-trace-sha $empreinteTrace --output local/arrets-nuisances/summary
+$LASTEXITCODE
+```
+
+**À vérifier.** Une synthèse complète rend `0` et crée `summary.json`, `report.md` bilingue et `stops.svg` décrit.
+Cette phase utilise la bibliothèque standard ; elle ne lit ni pixels ni vérité et ne produit aucune covariance.
+
+6. Lire les comptes et les portes du reçu final.
+
+```powershell
+$synthese = Get-Content .\local\arrets-nuisances\summary\summary.json -Raw | ConvertFrom-Json
+$synthese | Select-Object schema, complete, products_valid, exit_code, equivalence_gate_passed, diagnostics_released, diagnostics_complete, sources_unchanged, inputs_unchanged, native_modules_imported_by_summarize, truth_opened, truth_hashed | ConvertTo-Json
+$synthese | Select-Object best_cell_selected, historical_decisions_changed, new_covariance_computed, physical_cause_inferred, real_images_authorized, global_minimum_verified, old_receipts_requalified | ConvertTo-Json
+$synthese.counts | ConvertTo-Json -Depth 12
+Get-Content .\local\arrets-nuisances\summary\report.md
+```
+
+**À vérifier.** Le schéma attendu est `gar-stellar-nuisance-stop-summary-1`.
+Les schémas du plan et de la trace sont `gar-stellar-nuisance-stop-plan-1` et `gar-stellar-nuisance-stop-trace-1`.
+Un produit complet conserve vingt cas, correspondances et diagnostics, sans centre libre ou évaluation supplémentaire du modèle.
+Un champ absent reste absent, jamais zéro.
+
+### Garder les limites du diagnostic
+
+Une réussite du solveur ne démontre pas l’absence d’une amélioration possible.
+Une relation entre un arrêt et les cas connus reste descriptive, sans probabilité de cause ou validation réelle.
+La trace ne sélectionne aucun meilleur point et ne réadmet aucun résultat.
+Elle ne crée aucun nouveau centre, intervalle, diagnostic de covariance ou réglage alternatif.
+Une reproduction des sorties conservées ne reconstitue pas les bits d’un ancien vecteur TRF non enregistré.
+
+| Incident | Action utile |
+|---|---|
+| Empreinte, filiation, phase ou résultat conservé différent | Arrêter la préparation ; garder la différence, sans substitution. |
+| Une reproduction complète échoue | Arrêter ; conserver raisons, cas produits et cas non traités, sans extraire les diagnostics. |
+| Champ d’arrêt requis absent ou non fini | Garder l’état incomplet ; ne pas inventer une valeur. |
+| Refus avant création de dossier | Conserver `stderr` et le code d’échec. |
+| Incident après création de dossier | Garder le journal, `failure.json` éventuel et les produits partiels. |
+
+Aucun réglage n’est autorisé après le début des rejeux.
+H2 réel, réadmission, horloge, identité, mouvement et grande fouille restent hors de ce lot.
+
+**Petite vérification.** Les vingt portes précèdent la lecture des vingt diagnostics.
+Un appel d’observation ne doit pas ajouter une évaluation au modèle.
+Un message de réussite n’est pas une preuve de minimum global.
+
+### Bilan du 17 décembre 2026
+
+Le gel `204269c375b51078e69e48e234381bbb52c1efba` a précédé les rejeux ; aucun code scientifique n’a changé après ce gel.
+L’outil conserve le SHA-256 `5c3fd7bd2847dfbbac51d9a96322f7c355dbf59574476590c72ceeead44e76ae`.
+Une première passe comptait `53` tests réussis et un échec sur la grille d’un exemple de test.
+Cette grille a été corrigée, puis le contrôle ciblé repris ; les `54` tests réussissent dans la copie propre.
+La préparation, la trace et la synthèse sont complètes et rendent toutes `0`, dans cet ordre.
+
+| Objet constaté dans les reçus | Nombre |
+|---|---:|
+| Images fictives conservées | `3` |
+| Rejeux de nuisance / reproductions complètes | `20 / 20` |
+| Diagnostics libérés après la porte globale | `20` |
+| Ajustements libres du centre | `0` |
+| Évaluations supplémentaires de modèle / résidu / Jacobien / gradient | `0 / 0 / 0 / 0` |
+
+La revue interne a confirmé les vingt dictionnaires complets et les diagnostics, sans réévaluation du modèle.
+Aucune borne active n’est relevée dans ces cas.
+Les évaluations habituelles nécessaires aux vingt rejeux restent comptées ; le relais n’en ajoute aucune.
+Les références des résultats n’ont été lues pour leurs diagnostics qu’après les vingt correspondances complètes.
+
+| Groupe de cas conservé | Nombre | `status` du solveur | Arrêt indiqué | `nfev / njev` |
+|---|---:|---:|---|---|
+| Cas connus sans changement | `19` | `3` | `xtol`, critère de petit pas | `11–14 / 1` |
+| Premier témoin à gain | `1` | `2` | `ftol`, critère de variation du coût | `5 / 5` |
+
+Ces statuts internes du solveur sont distincts du code de retour des commandes, ici `0`.
+Les compteurs du solveur ne remplacent pas le compteur S16 des appels résiduels.
+`success=true` décrit un critère d’arrêt satisfait, sans garantir un petit gradient ou un minimum.
+Les valeurs rapportées d’`optimality` dépassent `gtol=1e-8` pour les vingt cas.
+Ce nombre n’est ni une erreur de centre ni une précision en pixels.
+Les messages expliquent un arrêt numérique ; aucune cause physique ou qualification réelle n’en découle.
+
+`complete`, `products_valid`, `equivalence_gate_passed`, `diagnostics_released` et `diagnostics_complete` valent `true` au dernier contrôle d’intégrité.
+`sources_unchanged` et `inputs_unchanged` valent aussi `true`.
+`truth_opened`, `truth_hashed` et `native_modules_imported_by_summarize` valent `false`.
+`best_cell_selected`, `historical_decisions_changed`, `new_covariance_computed`, `physical_cause_inferred`, `real_images_authorized`, `global_minimum_verified` et `old_receipts_requalified` valent `false`.
+La trace décrit trois nuisances après projection de quatre coefficients ; aucune covariance de centre ou nouvelle admission n’est produite.
+La sélection connue reste exploratoire ; elle ne donne ni probabilité, performance générale ou validation de H2 réel.
+Le nouveau vecteur `x` est conservé dans ce rejeu.
+Le vecteur TRF exact de S16 n’avait pas été enregistré ; ses bits restent inconnus.
+Aucune nouvelle position n’est adoptée ; la cause de ces arrêts reste inconnue.
+Un futur contrôle des dérivées et de l’échelle numérique reste à préparer dans un plan distinct.
+
+Les lectures des seuls reçus JSON et du rapport synthétique autorisés ont été vérifiées, sans commande scientifique supplémentaire.
+Les `85` chapitres précédents sont conservés octet par octet ; les six blocs PowerShell restent identiques dans les quatre textes.
+Les dix cibles locales des guides et leurs ancres ont été vérifiées.
+Le schéma conceptuel public reste distinct de la synthèse calculée ; ses rendus large et étroit ont été inspectés.
+Les preuves restent dans `local/s2d17-control/docs/`.
+Cette revue n’est ni un audit global d’accessibilité, un essai clavier du lecteur GitHub ou un essai débutant.
