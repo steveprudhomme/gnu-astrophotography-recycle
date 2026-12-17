@@ -52,6 +52,13 @@ Failures and partial products keep code 2; code 0 means complete audit, not scie
 Check shared quota after each stage; never burn it artificially or request a reset.
 H1/H2/H4/H5 and any real pixel read await separately published lots.
 
+**Format clarification after technical stop, before reader correction.** Preserved D7 code serialises `linear_active_bounds` flags using its library's numeric type.
+The reader accepts flags exactly equal to `-1`, `0` or `1` as integers or finite floating-point numbers.
+Reject Booleans, strings, fractions and other values; retain recorded values without rounding or converting a measurement.
+This correction affects only the new audit reader; no bound, decision or D7 source changes.
+Retain the earlier technical stop; publish the fix and tests before a new freeze and replay.
+Fields `degrees_of_freedom`, `full_parameter_count` and `full_jacobian_rank` keep their integer contract.
+
 ## T1-S2D-12 — prepare testable hypotheses without executing them
 
 **Documentation delivery, 16 December 2026.** The protocol is prepared; all five trials remain `not_executed`.

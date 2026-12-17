@@ -51,6 +51,13 @@ Avant chaque phase : RAM libre supérieure à 1 Gio, disque C: supérieur à 3 G
 Après chaque étape, vérifier le quota partagé ; ne pas le consommer artificiellement ou demander une remise à zéro.
 H1/H2/H4/H5 et toute lecture réelle de pixels attendent leurs lots distincts publiés.
 
+**Clarification de format après arrêt technique, avant correction du lecteur.** Le code D7 conservé sérialise ses indicateurs `linear_active_bounds` avec le type numérique de sa bibliothèque.
+Un indicateur exactement égal à `-1`, `0` ou `1` est admissible au lecteur sous forme entière ou flottante finie.
+Refuser booléens, chaînes, fractions et toute autre valeur ; conserver la valeur enregistrée, sans arrondi ni conversion de mesure.
+Cette correction concerne uniquement la lecture du nouvel audit ; aucune borne, décision ou source D7 ne change.
+Garder l’arrêt technique précédent ; publier le correctif et ses tests avant un nouveau gel et le rejeu.
+Les champs `degrees_of_freedom`, `full_parameter_count` et `full_jacobian_rank` gardent leur contrat entier.
+
 ## T1-S2D-12 — préparer des hypothèses vérifiables, sans les exécuter
 
 **Livraison documentaire du 16 décembre 2026.** Le protocole est préparé ; les cinq essais restent `not_executed`.
