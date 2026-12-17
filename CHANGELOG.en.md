@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.24 — fictional H2 map with separate rho step, 17 December 2026
+
+- Prepare a separate H2 profile with the pinned S19 rho adapter, preserving historical source and recipes.
+- Plan sixteen two-sided zero checks before four batches of 96 cells; a decrease beyond the marker also blocks remaining cells.
+- Retain original nuisance starts, held centres, historical settings, local prediction and reference covariance.
+- Tests/results pending; illustrated FR/EN tutorial 89 preserves 88 chapters. No real-data qualification, admission, added `gar` command, tag or release.
+
 ## 0.17.0-alpha.23 — rho-step intervention, 17 December 2026
 
 - Add an isolated experiment with twenty reproduction controls before twenty changes to the rho step only.

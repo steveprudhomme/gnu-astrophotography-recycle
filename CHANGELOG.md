@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.24 — carte H2 fictive au pas rho séparé, 17 décembre 2026
+
+- Préparer un profil H2 distinct avec l’adaptateur rho S19 épinglé, sans changer les anciennes sources ou recettes.
+- Prévoir seize zéros bilatéraux avant quatre lots de 96 cellules ; toute baisse hors repère bloque aussi les autres cellules.
+- Conserver les nuisances initiales, centres imposés, paramètres historiques, prédiction locale et covariance de référence.
+- Tests et résultats en attente ; tutoriel 89 illustré FR/EN et 88 chapitres préservés. Aucune qualification réelle, admission, commande `gar`, tag ou release.
+
 ## 0.17.0-alpha.23 — intervention sur le pas de rho, 17 décembre 2026
 
 - Ajouter une expérience isolée, avec vingt témoins de reproduction avant vingt changements du seul pas rho.

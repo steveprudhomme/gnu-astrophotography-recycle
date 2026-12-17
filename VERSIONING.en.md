@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-20: `0.17.0-alpha.24` / `0.17.0a24`.** Separate fictional H2 map with the S19 rho adapter only. Sixteen two-sided zero checks precede 384 other cells; improvement beyond the marker also blocks further work. Historical source, thresholds, baselines and covariance remain preserved. Tests/results pending; no new `gar` command, real-data qualification, admission, tag or release.
+
 **S2D-19: `0.17.0-alpha.23` / `0.17.0a23`.** Separate rho-step experiment: twenty adapter controls before twenty interventions. Retain original starts, models, thresholds and historical sources. All 37 tests pass initially and in the clean copy. Twenty fully identical historical controls precede twenty interventions: 19 lower costs and one agreement at the `1e-6` marker. No new global minimum, physical cause, adopted recipe, added `gar` command, admission, tag or release.
 
 **S2D-18: `0.17.0-alpha.22` / `0.17.0a22`.** Separate derivative audit at twenty retained S17 points. No TRF; linear BVLS projections remain S16’s. Reproduction gates precede four absolute steps without best-step selection. 34 tests passed initially and in the clean copy. Twenty gates precede 80 absolute matrices: 660 BVLS projections and 20 fixed PRFs, without TRF. Descriptive rho contrast, without a demonstrated cause or best step. Historical sources retained; no added `gar` command, admission, tag or release.
