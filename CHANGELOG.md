@@ -6,10 +6,12 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.15 — essai guidé sur copies FITS, 16 décembre 2026
 
-- Nouveau raccord séparé du lecteur FITS S1 aux mesures D7 et recalages D8, avec parents et seuils conservés.
-- Plan publié avant code ; sélection et alias de rôles fixés avant pixels. Qualification du lecteur et atelier sur FITS fictifs avant la passe limitée.
-- Résultats à mesurer, sans admission réelle présumée. Nouvelles données et figures réelles privées ; aucun USB, catalogue, mobile confirmé ou reçu scientifique.
-- Équivalent Python `0.17.0a15`, sans tag/release ou nouvelle commande `gar`.
+- Nouveau raccord FITS S1 → profils D7 → recalages D8, avec parents et seuils conservés. Plan publié avant code ; alias et guides scellés.
+- Sources stabilisées `0baa5b93` publiées avant exécution. Export propre : 778 contenus Git vérifiés, 16 FITS publics exclus. Tests : 36 nouveaux réussis ; 127 réussis et un lien symbolique ignoré dans la copie propre.
+- Lecteur : quatre motifs fictifs et leurs parités vérifiés, BSCALE/BZERO appliqués une fois, axes natifs conservés. Atelier fictif : 8 poses, 40 profils, 160 groupes, 800 variantes et 32 recalages admis ; E0 reste construit.
+- Essai réel limité exécuté et complet. Les nouveaux résultats, comptes d’admission, coordonnées, en-têtes et vignettes restent privés. Sources, copies et preuves conservées ; aucune identité, précision instrumentale ou mobilité qualifiée.
+- Pause initiale pour espace insuffisant, résolue avant tests. Deux blocages du lanceur privé avant ajustement conservés et corrigés sans changement du logiciel ou des seuils.
+- Guide et tutoriel 79 FR/EN illustrés ; 78 chapitres conservés. Versions `0.17.0-alpha.15` / `0.17.0a15`. Aucun USB, catalogue, tag/release ou nouvelle commande `gar`. T1 reste ouvert.
 
 ## 0.17.0-alpha.14 — chaîne guidée sur images fictives, 16 décembre 2026
 

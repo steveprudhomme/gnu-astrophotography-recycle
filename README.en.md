@@ -48,6 +48,8 @@ Its four centres stay distinct.
 Planned faults are blocked; this does not qualify the image-processing pipeline.
 The [guided synthetic-image pipeline](docs/en/VALIDER-CHAINE-PAR-GROUPE.md) meets its targets on 24 fresh images.
 All 56 nominal nonreference registrations pass; FITS reading and real images remain unqualified.
+The [guided FITS connection](docs/en/ESSAI-FITS-PAR-GROUPE.md) is checked on synthetic files.
+A limited real-copy trial is complete; its new results remain private and scientifically unqualified.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.

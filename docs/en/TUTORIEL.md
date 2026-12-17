@@ -5343,3 +5343,271 @@ Milestone `T1` and the archive survey remain open.
 The former concerns stars; the latter concerns epochs and several stars.
 The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
 No accessibility audit, beginner trial or overall conformity is claimed.
+
+
+## 79. Check FITS reading before measuring a synthetic workshop
+
+**Goal.** Check the reader’s cells and values, then follow per-group measurements on eight invented files.
+The [per-group FITS-trial guide](ESSAI-FITS-PAR-GROUPE.md) gives contract details and troubleshooting.
+The public procedure uses only files created by `qualify-reader` and `demo`.
+No personal FITS, USB access or astronomical service is needed.
+New real results stay private; the limited real execution is a separate operation.
+The accompanied age-10 pathway is not a child trial or verified school level.
+Early secondary school remains a separate writing reference, without a verified reading level.
+
+### Imagine a squared sheet in an envelope
+
+A FITS file contains a header and data.
+The header describes the file; data contain numbers representing pixels here.
+Before measuring a light spot, check that reading preserves its cells and values.
+Preflight examines structure before pixels.
+The reader then performs one readonly pixel read per frame.
+Astropy applies `BSCALE/BZERO` once; the connection then copies values to `float64`.
+Astropy is a Python astronomy library; `float64` represents 64-bit floating-point numbers.
+
+| Convention | Meaning |
+|---|---|
+| `x` | Column, with indices starting at zero |
+| `y` | Row, with indices starting at zero |
+| NumPy shape | `[NAXIS2,NAXIS1]`, rows then columns |
+| Decoded value | `BSCALE × stored value + BZERO`, without applying it twice |
+
+There is no flip, transpose, interpolation, rotation or colour conversion.
+Transposing exchanges rows and columns; demosaicing reconstructs a colour image from a mosaic.
+The connection performs no demosaicing.
+Parities use native indices, not physical orientation inferred from the header.
+
+![Fictional diagram: four reader checks, native reading, open workshop and separate groups; real results stay private](../images/essai-fits-par-groupe.svg)
+
+**Read without the image.** Four checks examine signed integer, scaled integer, floating-point and unsigned integer.
+Reading keeps `x=column`, `y=row` and applies scaling once.
+The workshop then supplies eight synthetic FITS and guides.
+Each star retains four centres; each frame retains four separate registrations.
+The real branch shows no result; its public status stays separate from its private report.
+This is an explanatory drawing without an invented photograph or application screenshot.
+
+### Distinguish evidence before starting
+
+Chapter 78’s report retains its guided synthetic NPY domain.
+NPY is a NumPy numerical-array format; its report does not become a real-data receipt.
+The new reader report checks four FITS cases with current sources and dependencies.
+The workshop plan describes files, hashes, guides and roles.
+A hash is a code calculated from bytes to check preservation.
+These three proofs stay separate and must remain intact.
+Limited authorization for a real-copy trial does not change that distinction.
+
+Four reader checks have `64` rows and `80` columns.
+Asymmetric pattern `3*x+181*y-5000` distinguishes rows and columns.
+With scaling `(1,0)`, it stays unchanged; with `(2,100)`, it becomes twice the pattern plus `100`.
+The floating-point check uses `3*x+181*y+0.125`.
+The unsigned 16-bit check uses `3*x+181*y+32768` without applying the offset twice.
+Chosen values are exactly representable; dimensions, axes, parities and descriptors must stay consistent.
+A descriptor collects structure information used to check reading.
+These software checks qualify neither every FITS variant nor an instrument’s physics.
+
+### Understand the open workshop and its counts
+
+`demo` creates eight synthetic `288 × 288` FITS with five stars and supplied guides.
+A guide is a starting position fixed before fitting.
+Background is `7000` ADU; ADU is the image’s numerical unit without direct photon conversion.
+The integrated flux coefficient is `230000` ADU, distinct from the sum of sampled pixels alone.
+Gaussian width is `2.2` pixels; normal noise has standard deviation `150` ADU.
+Gaussian, or normal, describes a bell-shaped form; standard deviation describes its spread.
+The recipe uses an `erf` integral, a mathematical function, independent of the production model.
+This example is open, not a new independent reserved exercise.
+Its results must be measured; no admission is presumed.
+
+| Scope object | Calculation | Planned count |
+|---|---|---:|
+| Frames | `8` files | `8` |
+| Profiles | `8 × 5` stars | `40` |
+| Measurement groups | `40 × 4` | `160` |
+| Variant states | `160 × 5` | `800` |
+| Registration states | `8 × 4` | `32` |
+
+These numbers describe processing size, not admitted-result counts.
+A profile describes one star in one frame.
+Each profile contains four groups named `parity_00`, `parity_01`, `parity_10`, `parity_11`.
+They group even or odd row and column indices; they establish no physical colour.
+Each group retains its centre, shape and five verification variants.
+A not-run state is not a zero measurement.
+
+Parent functions stay frozen: measurement, group adaptation, then registration.
+Three training points `F1/F2/F3` fit each rotation and displacement `R/T`.
+Controls `C1/C2` check it without participating in calculation.
+Registration relates coordinates without changing their scale.
+It requires triangle height `>=20` pixels, RMS `<=1.5` pixel and each control `<=1.5` pixel.
+RMS is the square root of mean squared training residuals.
+A residual is the distance between a transformed point and its reference.
+Each group keeps its own `R/T`, without averaging across groups.
+The three training points’ centroid remains an internal group mean, without a global point across groups.
+
+An alias is another name for the same measurement.
+The plan’s alias table retains guides and historical roles without selecting substitutes.
+The connection does not modify parent globals to change their labels.
+A refused reference blocks its group at eight epochs without replacement after results.
+`E0` reuses its own measurements; its identity is constructed without an independent check.
+A control’s extrapolation is descriptive, not a new threshold.
+
+### Run three phases on synthetic files
+
+**Conditions.** Open PowerShell at the project root with the prepared interpreter and dependencies.
+[Chapter 78](TUTORIEL.md#78-check-measurements-and-registration-together-on-invented-images) describes the required NPY report.
+Use a complete positive report tied to the same parents and dependencies.
+This report does not become a receipt authorizing real images.
+Choose new outputs; retain earlier runs.
+Freeze sources before creating reader cases or workshop files.
+Do not change sources, dependencies, guides or thresholds between phases.
+
+External monitoring follows the actual calculation process, not only its Windows launcher.
+Each phase is limited to `600` seconds, with a peak below `4` GiB and more than `1` GiB available RAM.
+S1 checks also require at least `3` GiB + `512` MiB free disk space.
+Available memory must cover the S1 estimate plus `1` GiB.
+Commands below do not replace that monitoring.
+If a limit or technical check fails, stop and retain the incident.
+
+1. Declare the workshop’s authorized root.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**Check.** This session’s outputs stay under `local/`, in new folders.
+
+2. Check the reader’s four synthetic cases.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_stellar_parity_fits.py qualify-reader local/fits-par-groupe-demo/reader
+$LASTEXITCODE
+```
+
+**Check.** A complete check returns `0` and creates `reader-report.json` in the specified output.
+If code is `2`, stop before `demo` and retain the message and partial files.
+
+3. Create the open workshop in a new output.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_stellar_parity_fits.py demo local/fits-par-groupe-demo/demo
+$LASTEXITCODE
+```
+
+**Check.** Complete generation returns `0` and creates `plan.json` with eight synthetic FITS files and their guides.
+These images contain no real observation.
+
+4. Measure the workshop with the two separate proofs.
+
+```powershell
+.\.venv\Scripts\python.exe examples/measure_stellar_parity_fits.py measure local/fits-par-groupe-demo/demo/plan.json --reader-report local/fits-par-groupe-demo/reader/reader-report.json --qualification local/chaine-groupes-demo/comparison/comparison.json --output local/fits-par-groupe-demo/measurement
+$LASTEXITCODE
+```
+
+**Check.** A complete execution returns `0` and produces `measurement.json` in the specified output.
+Read scientific refusals; code `0` does not mean every group was accepted.
+Code `2` indicates a technical incident or incomplete output; retain evidence and stop.
+
+5. Read the report for the reader’s four checks.
+
+```powershell
+$lecture = Get-Content .\local\fits-par-groupe-demo\reader\reader-report.json -Raw | ConvertFrom-Json
+$lecture | Select-Object complete, reader_contract_passed, exit_code, sources_unchanged | ConvertTo-Json
+$lecture.fixtures | Select-Object name, passed, inputs_unchanged, parity_checks | ConvertTo-Json -Depth 4
+```
+
+**Check.** All four cases and their parities must pass; scope stays limited to the synthetic patterns described.
+
+6. Read execution status and quantities actually produced.
+
+```powershell
+$mesure = Get-Content .\local\fits-par-groupe-demo\measurement\measurement.json -Raw | ConvertFrom-Json
+$mesure | Select-Object complete, execution_complete, products_valid, exit_code, input_kind, inputs_unchanged, sources_unchanged, evidence_unchanged | ConvertTo-Json
+$mesure.actual_counts | ConvertTo-Json
+$mesure | Select-Object common_centre_defined, global_transform_defined, reference_identity_independent, real_scientific_qualification, identities_confirmed, motion_validated | ConvertTo-Json
+```
+
+**Check.** Distinguish produced quantities from admissions; real scientific qualification markers stay `false`.
+
+7. Examine one profile and reference registrations.
+
+```powershell
+$pose = $mesure.frames | Where-Object epoch -eq 0
+$pose.profiles.F1.groups | Select-Object group_id, accepted, status, refusal_reasons | ConvertTo-Json -Depth 4
+$pose.profiles.F1.groups[0].cases | Select-Object case_id, accepted, status, refusal_reasons | ConvertTo-Json -Depth 4
+$pose.registration.groups | Select-Object group_id, accepted, status, refusal_reasons, reference_identity_by_definition, independent_control_test_performed | ConvertTo-Json -Depth 4
+```
+
+**Check.** Groups stay separate; a constructed `E0` identity is not an independent check.
+For a refusal, read its group and variant reasons.
+Do not replace a not-run state with zero.
+
+#### Synthetic results checked on 16 December 2026
+
+Stabilized sources `0baa5b93` were published before the three phases.
+The clean export verifies `778` Git contents; it excludes the `16` historical public FITS files.
+Targeted tests give `36` passes; the clean copy gives `127` passes and one skipped check.
+That check requires a symbolic link unavailable in this Windows environment.
+These checks use synthetic data; no inventory test becomes scientific validation.
+All three monitored phases return `0`, with sources, inputs and evidence preserved.
+Monitoring follows the actual calculation process; commands alone do not provide that guard.
+Examples use the `.venv` interpreter; the clean export uses its prepared path with the same phases and arguments.
+
+| Synthetic check or result | Observed report |
+|---|---:|
+| Reader cases accepted | `4 / 4` |
+| Reader parity checks accepted | `16 / 16` |
+| Frames processed | `8 / 8` |
+| Profiles accepted | `40 / 40` |
+| Measurement groups accepted | `160 / 160` |
+| Variants accepted | `800 / 800` |
+| Group registrations accepted, including reference | `32 / 32` |
+| Constructed `E0` reference identities | `4`, without an independent check |
+
+The report gives `input_kind="synthetic"`, `complete=true`, `execution_complete=true`, `products_valid=true` and `exit_code=0`.
+`inputs_unchanged`, `sources_unchanged` and `evidence_unchanged` are `true`.
+The `32` registrations include `28` states outside `E0` and `4` constructed identities.
+No common centre, global transform, confirmed identity or validated motion is produced.
+`real_scientific_qualification=false` stays explicit.
+These open-workshop admissions establish neither instrumental precision nor performance on real observations.
+Known answers do not create a new independent reserve.
+
+A resource pause preceded checks; execution resumed after available disk space was restored.
+Two private-launcher incidents are retained locally.
+Their corrections concern output folders and the exact list of monitored files.
+No engine or threshold changed.
+
+**Public status of the limited real trial.** The authorized trial was executed and is complete.
+Sources, copies and evidence are intact.
+The report, refusals and new cutouts stay private.
+No real scientific qualification, identity or motion is established.
+Milestone `T1` stays open.
+
+
+
+
+
+
+### Stop on an incident and read limits
+
+If `qualify-reader`, `demo` or `measure` returns `2`, stop the workshop and retain the message and partial files.
+A technical incident invalidates products.
+Remaining frames retain their non-processing reason without fabricated profiles.
+A complete report can return `0` with scientific refusals.
+Code `0` therefore guarantees neither admission of every profile nor physical qualification.
+Read each group’s reasons and states before interpreting the report.
+Do not change guides, reference or thresholds to improve the result.
+
+The procedure and synthetic workshop results are public.
+New real admission counts, cutouts, headers, coordinates and personal paths stay private.
+The limited real execution receives only the authorized public status with a private report.
+Historical public-file exceptions do not publish these new products.
+
+Residuals are internal checks, not absolute sky errors.
+Times remain declared; UTC, exposure midpoint and speed are not qualified.
+UTC is a time reference; a declared time does not establish a qualified clock.
+No identity, new candidate, comet, track, WCS or photometry is qualified.
+WCS relates pixels to the sky; photometry measures light.
+Milestone `T1` and the archive survey stay open.
+
+**Short check.** Does a complete code-`0` report mean every group is admitted? Answer: no.
+A scientific refusal remains useful evidence, separate from a technical incident.
+The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
+No accessibility audit, beginner trial or overall conformity is claimed.

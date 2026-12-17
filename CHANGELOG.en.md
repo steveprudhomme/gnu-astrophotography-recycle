@@ -6,10 +6,12 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 ## 0.17.0-alpha.15 — guided trial on FITS copies, 16 December 2026
 
-- Separate connection from frozen S1 FITS reader to D7 measurements and D8 registration; parents and thresholds retained.
-- Plan published before code; fixed selection and role aliases before pixels. Reader check and synthetic FITS workshop precede the limited trial.
-- Outcomes remain to measure without presumed real acceptance. New real data/figures stay private; no USB, catalogue, confirmed moving object or scientific receipt.
-- Python equivalent `0.17.0a15`, without tag/release or added `gar` command.
+- Separate S1 FITS → D7 profiles → D8 registration connection, retaining parents and thresholds. Plan published before code; guides and role aliases sealed.
+- Stabilized sources `0baa5b93` published before execution. Clean export: 778 verified Git contents, excluding 16 public FITS. Tests: 36 new passes; 127 passes and one symbolic-link skip in the clean copy.
+- Reader: four fabricated patterns and native parities checked, BSCALE/BZERO applied once, axes retained. Synthetic workshop: 8 frames, 40 profiles, 160 groups, 800 variants and 32 registrations accepted; E0 remains constructed.
+- Limited real trial completed. New results, acceptance counts, coordinates, headers and cutouts remain private. Sources, copies and evidence retained; no identity, instrument accuracy or motion qualified.
+- Initial disk-space pause resolved before tests. Two private-runner blocks before fitting retained and corrected without changing software or thresholds.
+- Illustrated FR/EN guide and tutorial79; 78 chapters preserved. Versions `0.17.0-alpha.15` / `0.17.0a15`. No USB, catalogue, tag/release or added `gar` command. T1 stays open.
 
 ## 0.17.0-alpha.14 — guided synthetic-image pipeline, 16 December 2026
 
