@@ -5,6 +5,70 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-16 — profile centre information on four fictional bases
+
+Continue useful autonomous work to the first safe point at 50% remaining quota, without artificial consumption.
+Baseline: PR #61 (`22e0917`), version `0.17.0-alpha.19`. Publish/check this plan before code.
+H1 does not explain the two targeted cases within the tested grid. Examine H2 separately: compensation between centre, shape and background.
+This uses a known bank, not a blind trial or independent validation of these data.
+
+**Fixed selection.** Reuse only H14 fictional images `c0-r0`, `c0-noiseless`, `c7-r0`, `c7-noiseless`, in that order.
+Retain four native groups 00/01/10/11: sixteen problems, each anchored to its sealed H14 zero-start result.
+No new free-centre fit, best-start selection, regeneration, real image, FITS, USB, catalogue or D: write.
+Never read or hash generator truth, including during final assembly.
+Pin manifest, two prediction batches and seals before pixels; check their complete inputs/results.
+Fix each grid axis to `[-0.5,-0.25,0,0.25,0.5]` native pixel around the retained fitted centre.
+Plan 400 cells: first execute sixteen included zero cells, then four batches of 96 other cells.
+A cell outside historical `guide±6` bounds is not executable, with its reason; do not move or replace it.
+
+**Separate intervention.** `examples/profile_stellar_centre_information.py` provides `prepare`, `zero`, `profile` and `compare`.
+`prepare BANK --predictions P0 P7 --output OUT` prepares the plan from JSON only, without pixels or truth.
+`zero PLAN --expected-plan-sha HEX --output OUT` checks sixteen origins before any other profiling.
+`profile PLAN --expected-plan-sha HEX --zero ZERO --image-index I --output OUT` handles one image's 96 nonzero cells.
+`compare PLAN --expected-plan-sha HEX --zero ZERO --profiles P0 P1 P2 P3 --output OUT` assembles 400 cells without numerical imports.
+Commands create fresh directories and preserve failures, unrun cases, hashes and partial results.
+Code 0 means complete output; code 2 means incident, failed zero reproduction or incomplete output, not implicit scientific qualification.
+
+**Fixed model.** Pin H14, D7 and PRF; preserve their bytes, functions, parameters, thresholds and old results.
+Same guide, native window, radius 12, global indices, native mask before parity and background columns `1,x-guide_x,y-guide_y`.
+Reconstruct D7's median background and scalar proxy once per group from exact pixels.
+Do not replace this proxy with generator noise 250 ADU; no per-cell reweighting or mask changes.
+Fix each cell's centre, then fit only `log_sigma_x,log_sigma_y,rho`, with unchanged D7 bounds.
+At every residual, solve four linear coefficients using D7 BVLS: positive response, constant and two slopes.
+Same TRF solver, three-point Jacobian, `diff_step=1e-4`, `x_scale=jac`, linear loss, `1e-8` tolerances, 300 evaluations, 4000 residual calls.
+Every cell starts from the same historical shape, never a neighbouring cell or selected best result.
+Retain historical linear coefficients, but variable projection solves them again; they are not TRF starting parameters.
+Evaluate the residual at the final solution before recording coefficients; do not retain a perturbed derivative cache.
+
+**Checks and interpretation.** Reconstruct the full historical model; its Q must reproduce saved Q at `1e-6` relative tolerance.
+Each profiled zero must reproduce Q at `1e-6` relative tolerance; a larger improvement also fails the gate.
+Block all 384 other cells if any zero fails; never replace or recenter the baseline.
+Retain Q with fixed nuisances, Q after linear projection at initial shape, final Q, convergence, bounds, counts and parameters.
+A final increase above the first residual beyond `1e-6` relative tolerance is an explicit failure.
+Keep signed differences; do not clip negative improvements or select the best cell.
+Compare differences descriptively with local Gauss–Newton prediction `I × deltaᵀ Ccentre⁻¹ delta`.
+Keep historical degrees of freedom `N−9` and `I=max(1,Q0/(N−9))`, never `N−7`.
+The historical centre covariance block is marginal over other parameters; compute no new covariance or interval.
+An absent, singular or non-positive-definite block makes the prediction unknown, never zero.
+Gauss–Newton is not the exact nonlinear Hessian; disagreement proves neither a bug nor a physical cause.
+The numerical profile remains a local nuisance solution, without a global-minimum proof.
+Algebraic controls: `Q=1+(x-u)^2+y²+0.01u²`, profile `1+x²/101+y²`, block `diag(101,1)`; uncoupled control `1+x²+y²+u²`.
+These controls are neither photos nor probabilities of a real cause.
+
+- [ ] TS2D16-01 — Coordinator: published/checked plan, private JSON selection, source/environment hashes.
+- [ ] TS2D16-02 — Scientific agent: only `examples/profile_stellar_centre_information.py`, GPL and useful FR/EN comments/docstrings.
+- [ ] TS2D16-03 — Verification agent: only `tests/test_stellar_centre_information.py`, off-selection fictional fixtures, independent review/private evidence.
+- [ ] TS2D16-04 — Documentation agent: `docs/PROFILER-INFORMATION-CENTRE-T1.md`, EN mirror, chapter 85 FR/EN, described fictional `docs/images/profil-information-centre-t1.svg`. Preserve 84 chapters and project writing rules.
+- [ ] TS2D16-05 — Coordinator: publish/freeze source/environment; clean Git copy without FITS, tests, JSON preparation, sixteen-zero gate, four sequential batches and assembly.
+- [ ] TS2D16-06 — Coordinator: FR/EN outcomes, affected Markdown, SemVer `0.17.0-alpha.20` / `0.17.0a20`, review, PR, merge and synchronized checkouts. No tag/release or changed `gar` command.
+
+Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
+Monitor the actual numerical process; verify each dependent phase has finished before starting the next.
+Tests use other fictional parameters; do not execute four selected bases before publishing source/tests.
+Never tune after analysis to repair a failed gate: retain evidence and prepare a separate decision.
+A future real H2 on the two S15 cases requires another published plan; no real reads are included here.
+UTC, identity, absolute accuracy, motion, readmission and general survey remain outside scope.
+
 ## T1-S2D-15 — check H1 on two preselected real primary cases
 
 Continue autonomously to the first safe point at 50% remaining quota, without artificial consumption.
