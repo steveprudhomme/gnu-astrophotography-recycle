@@ -4,6 +4,12 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.16 — recorded-refusal diagnosis, 16 December 2026
+
+- Separate JSON diagnosis without images, numerical engines or changed decisions.
+- Plan published before code; historical thresholds/engines retained. Apply to pinned reports after testing and published freezing.
+- Declared public example without pixels/fitting; new real results private. Python `0.17.0a16`, no tag/release.
+
 ## 0.17.0-alpha.15 — guided trial on FITS copies, 16 December 2026
 
 - Separate S1 FITS → D7 profiles → D8 registration connection, retaining parents and thresholds. Plan published before code; guides and role aliases sealed.

@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-11: `0.17.0-alpha.16` / `0.17.0a16`.** New descriptive JSON report diagnosis without readmission, fitting or images. Engines/thresholds retained; no tag/release or added `gar` command.
+
 **S2D-10: `0.17.0-alpha.15` / `0.17.0a15`.** New FITS connection and explicitly authorized limited trial. Engines and thresholds retained. Reader checking remains distinct from real-image qualification. No tag/release or changed `gar` command. Reader contract and synthetic workshop checked; limited real trial complete, new results private and scientifically unqualified.
 
 **S2D-9: `0.17.0-alpha.14` / `0.17.0a14`.** New guided whole-pipeline benchmark on synthetic NPY images. No parent or threshold changes. Any qualification covers the declared synthetic domain only. No real receipt, changed `gar` command, tag or release. Reserved targets pass on 24 synthetic images: 56/56 nominal non-E0 registrations, isolated reference fault; 91 tests passed and one skipped.

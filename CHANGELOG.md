@@ -4,6 +4,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.16 — diagnostic des refus enregistrés, 16 décembre 2026
+
+- Nouveau diagnostic JSON séparé, sans images, calculateur ou modification de décision.
+- Plan publié avant code ; seuils et moteurs historiques conservés. Application aux rapports épinglés après tests et gel publié.
+- Exemple public déclaré, sans pixels ni ajustement ; résultats réels nouveaux privés. Python `0.17.0a16`, aucun tag/release.
+
 ## 0.17.0-alpha.15 — essai guidé sur copies FITS, 16 décembre 2026
 
 - Nouveau raccord FITS S1 → profils D7 → recalages D8, avec parents et seuils conservés. Plan publié avant code ; alias et guides scellés.

@@ -17,7 +17,7 @@ New pages follow the [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md)
 
 ## Current capabilities and limits
 
-**Development version: [0.17.0-alpha.15](VERSION)**, Python equivalent `0.17.0a15`.
+**Development version: [0.17.0-alpha.16](VERSION)**, Python equivalent `0.17.0a16`.
 The project is experimental: no PyPI package or portable binary is published.
 Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed schedule.
 
@@ -88,10 +88,10 @@ Check the version:
 **Excerpt from real output**, version command checked on 16 December 2026 from alpha.13 sources:
 
 ```text
-0.17.0a15
+0.17.0a16
 ```
 
-This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.15`; it is not a scientific result.
+This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.16`; it is not a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-11 : `0.17.0-alpha.16` / `0.17.0a16`.** Nouveau diagnostic descriptif des rapports JSON, sans réadmission, ajustement ou image. Moteurs et seuils conservés ; aucun tag/release ou commande `gar` ajoutée.
+
 **S2D-10 : `0.17.0-alpha.15` / `0.17.0a15`.** Nouveau raccord FITS et essai limité explicitement autorisé. Les moteurs et seuils restent conservés. Le contrôle du lecteur reste distinct de la qualification des images réelles. Aucun tag/release ou changement de commande `gar`. Contrat du lecteur et atelier fictif vérifiés ; essai réel limité complet, nouveaux résultats privés et non qualifiés scientifiquement.
 
 **S2D-9 : `0.17.0-alpha.14` / `0.17.0a14`.** Nouveau banc guidé de toute la chaîne sur images fictives NPY. Aucun parent ou seuil modifié. La qualification éventuelle porte seulement sur le domaine synthétique déclaré. Aucun reçu réel ou changement de commande `gar`, tag ou release. Réservé passé sur 24 images fictives : 56/56 recalages nominaux hors E0, défaut de référence isolé ; 91 tests réussis et un ignoré.
