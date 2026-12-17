@@ -8,72 +8,22 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-A **frame** is an image taken during an exposure. The **FITS** format preserves pixels and their acquisition information.
-The welcome page aims to provide an initial orientation in 30 seconds; this editorial goal has not been measured with readers.
-
-Beginners can follow an [illustrated path from age 10](docs/en/DEMARRER-DE-ZERO.md), with help preparing the tools.
-This goal is neither a verified school level, a child trial nor accessibility certification.
-New pages follow the [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md).
-
-## Current capabilities and limits
-
-**Development version: [0.17.0-alpha.21](VERSION)**, Python equivalent `0.17.0a21`.
+**Development version: [0.17.0-alpha.22](VERSION)**, Python equivalent `0.17.0a22`.
 The project is experimental: no PyPI package or portable binary is published.
-Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed schedule.
+Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
+The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
 
-| Available capability | What to keep in mind |
-|---|---|
-| Inventory FITS and group sessions from a local manifest | An inventory is a file list; a group does not prove a scientifically usable session |
-| Examine dates, headers and WCS, a model linking pixels to the sky | A declaration or constructed model qualifies neither the clock nor celestial positions |
-| Prepare verified copies, compare stars and register frames | Registration places stars in a common coordinate system; its checks remain exploratory |
-| Search with experimental point, diffuse-shape and streak profiles | A search is bounded by parameters and resources; some domains may remain unavailable or partial |
-| Produce local reports, records and galleries | A **candidate** is a proposal to check, rather than a discovery or confirmed identity |
-| Observe eight predefined epochs from a reconciled session | The T1-S1 recipe prepares a future measurement; it does not measure a condensation's displacement |
-
-The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) provides the recipe and its synthetic exercise.
-Scientific criteria have not been met and milestone T1 remains open.
-The [illustrated guided profile](docs/en/MESURER-PROFIL-GUIDE.md) measures relative displacement in a synthetic exercise.
-Its real application still requires stellar correspondences; it establishes no qualified real displacement.
-The [reference diagnostic](docs/en/EXAMINER-REPERES-GUIDES.md) describes edges, saturation and background without measuring a centre.
-The [reference preparation guide](docs/en/PREPARER-REPERES-COMMUNS.md) explains copying a plan while retaining earlier choices.
-The [earlier stellar profile](docs/en/MESURER-ETOILES-PRF.md) retains its reserved result of 118 centres out of 120.
-The [wider stellar start](docs/en/ESSAYER-DEPART-STELLAIRE-LARGE.md) passes a fresh synthetic benchmark: 120/120 centres and 21/21 registrations.
-The planned local pass is complete, but stellar acceptance criteria are not met; milestone T1 remains open.
-The [parity guide](docs/en/EXAMINER-GEOMETRIE-PARITES.md) distinguishes pixel indices, metadata and unknown geometry.
-The [synthetic common-centre diagnostic](docs/en/DIAGNOSTIQUER-CENTRE-PARITES.md) separates centre, width and noise effects.
-It accepts the eight aligned equal-width cases and refuses the 24 perturbed cases; this alone explains no real image.
-The [per-group model](docs/en/MESURER-PARITES-INDEPENDANTES.md) accepts 32 profiles and 128 centres in a fresh open exercise.
-Its four centres stay distinct.
-[Per-group registration](docs/en/RECALER-PAR-GROUPE.md) passes an internal coordinate-only exercise: 28 nominal nonreference registrations out of 28.
-Planned faults are blocked; this does not qualify the image-processing pipeline.
-The [guided synthetic-image pipeline](docs/en/VALIDER-CHAINE-PAR-GROUPE.md) meets its targets on 24 fresh images.
-All 56 nominal nonreference registrations pass; FITS reading and real images remain unqualified.
-The [guided FITS connection](docs/en/ESSAI-FITS-PAR-GROUPE.md) is checked on synthetic files.
-A limited real-copy trial is complete; its new results remain private and scientifically unqualified.
-The [recorded-refusal diagnosis](docs/en/EXPLIQUER-REFUS-PAR-GROUPE.md) explains blocks from JSON reports only.
-It preserves decisions and establishes no physical cause.
-The [T1 hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) prepares five mechanisms to distinguish.
-The [H1 start-point outcome](docs/en/DEPARTS-NUMERIQUES-T1.md) checks 2880 agreements on the prepared synthetic bank.
-Other prepared trials remain unexecuted; historical thresholds and decisions stay unchanged.
-A [limited real H1 trial](docs/en/DEPARTS-REELS-LIMITES-T1.md) is complete; its details stay private.
-The public guide reproduces a separate synthetic workshop without new admission.
-The [H2 centre profile](docs/en/PROFILER-INFORMATION-CENTRE-T1.md) explores shape/background compensation on four retained fictional images.
-This local profile qualifies neither a real cause nor a new measurement.
-The [H2 stopping trace](docs/en/TRACER-ARRETS-NUISANCES-T1.md) checks twenty identical replays before reading their stopping conditions.
-It retains prior results and changes no settings.
-The [noise-branch audit](docs/en/BRANCHES-BRUIT-T1.md) reads JSON reports and checks conditional algebraic factors.
-Fictional and real audits are complete without new measurement, readmission or experimental H3 validation.
-**To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
-The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
-No natural positive control is validated at this stage.
-
-**Read states before counts.** An unrequested profile, unavailable processing, a partial result and a completed search are different.
-Zero candidates does not demonstrate absence of an object. A GIF or target name does not confirm a comet.
-The [report-reading guide](docs/en/LIRE-BILAN-PILOTE.md) explains these distinctions.
+The welcome page aims to provide an initial orientation in 30 seconds; this editorial goal has not been measured with readers.
+A **frame** is an image taken during an exposure.
+The **FITS** format preserves pixels and their acquisition information.
+For a supported start from age 10, follow the [illustrated path](docs/en/DEMARRER-DE-ZERO.md).
+This goal is neither a verified school level, a child trial nor accessibility certification.
+The [writing rules](docs/en/REDACTION-ACCESSIBLE.md) guide new pages.
 
 ## Start with synthetic data
 
-**Prerequisites.** Python **3.12 or later**, PowerShell, and installation from source on **Windows 11**.
+**Declared prerequisites.** Python **3.12 or later**, PowerShell, and installation from source on **Windows 11**.
+The tested combination uses Python **3.13.6**; other combinations remain to be checked.
 Follow the [installation guide](INSTALL.en.md) to prepare dependencies.
 Disk and memory needs depend on images, profile and output; the [loading budget](docs/en/BUDGET-CHARGEMENT.md) describes their checks.
 These estimates define neither a universal hardware minimum nor a guaranteed peak memory.
@@ -101,10 +51,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 17 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a21
+0.17.0a22
 ```
 
-This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.21`; it is not a scientific result.
+This command returns `0` and reads no frame.
+The package version corresponds to `0.17.0-alpha.22`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -130,13 +81,38 @@ One sequence is at the lower left, the other higher on the right.
 This calculated image summarizes candidate displacement; it is neither a screenshot nor an astronomical discovery.
 The [optional animation](docs/images/exemple-mobiles-animation.gif) and [beginner's path](docs/en/DEMARRER-DE-ZERO.md) supplement this static reading.
 
+## Current capabilities and limits
+
+| Available capability | What to keep in mind |
+|---|---|
+| Inventory FITS and group sessions from a local manifest | An inventory is a file list; a group does not prove a scientifically usable session |
+| Examine dates, headers and WCS, a model linking pixels to the sky | A declaration or constructed model qualifies neither the clock nor celestial positions |
+| Prepare verified copies, compare stars and register frames | Registration places stars in a common coordinate system; its checks remain exploratory |
+| Search with experimental point, diffuse-shape and streak profiles | A search is bounded by parameters and resources; some domains may remain unavailable or partial |
+| Produce local reports, records and galleries | A **candidate** is a proposal to check, rather than a discovery or confirmed identity |
+| Observe eight predefined epochs from a reconciled session | The T1-S1 recipe prepares a future measurement; it does not measure a condensation's displacement |
+
+**To develop or validate.** Real guided measurement, automatic recovery over a complete session, photometry and absolute error budgets remain goals.
+Time qualification also remains to be established; no natural positive control is validated.
+Historical engines, thresholds and results stay unchanged.
+
+**Read states before counts.** An unrequested profile, unavailable processing, a partial result and a completed search are different.
+Zero candidates does not demonstrate absence of an object. A GIF or target name does not confirm a comet.
+The [report-reading guide](docs/en/LIRE-BILAN-PILOTE.md) explains these distinctions.
+
+Detailed recipes and outcomes remain in the [tutorial](docs/en/TUTORIEL.md), [roadmap](ROADMAP.en.md) and [dated changes](CHANGELOG.en.md).
+The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 work.
+The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
+The [H2 derivative audit](docs/en/AUDITER-DERIVEES-NUISANCES-T1.md) compares steps at fixed points without another optimization.
+These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
+
 ## Choose a resource
 
 | Need | Where to go |
 |---|---|
 | Learn and reproduce modules | [Beginner missions](docs/en/DEMARRER-DE-ZERO.md) · [Reference tutorial](docs/en/TUTORIEL.md) |
 | Prepare local exploration | [Local pilot](docs/en/PREPARER-PILOTE-LOCAL.md) · [Synthetic search workshop](docs/en/FOUILLE-ARCHIVES.md) · [Search contract](docs/en/CONTRAT-FOUILLE-ARCHIVES.md) |
-| Find a command or format | [CLI manual: PDF, HTML, man, Info and DITA sources](docs/en/MANUEL-CLI.md) · [English PDF](docs/manual-cli/en/pdf/manual.pdf) · [offline English HTML](docs/manual-cli/en/html/index.html) · [English man](docs/manual-cli/en/man/man1/gar.1) · [English Info](docs/manual-cli/en/info/gar.info) · [French formats](docs/MANUEL-CLI.md#1-choisir-un-accès) · [Inventory contract](docs/en/CONTRAT-INVENTAIRE.md) · [Session contract](docs/en/CONTRAT-SEANCES.md) |
+| Find a command or format | [CLI manual: PDF, HTML, man, Info and FR/EN DITA sources](docs/en/MANUEL-CLI.md) · [Inventory contract](docs/en/CONTRAT-INVENTAIRE.md) · [Session contract](docs/en/CONTRAT-SEANCES.md) |
 | Understand safeguards and refusals | [Copy provenance](docs/en/PROVENANCE-COPIES.md) · [Loading budget](docs/en/BUDGET-CHARGEMENT.md) · [Consistent gallery](docs/en/GALERIE-COHERENTE.md) |
 | Solve a problem by its symptom | [Beginner-path troubleshooting](docs/en/DEMARRER-DE-ZERO.md#15-if-something-does-not-work) |
 | Examine measurements and their limits | [Synthetic robustness](docs/en/ROBUSTESSE-MESURE-LIGNE.md) · [Public-measurement check](docs/en/CONTROLE-MESURES-PUBLIEES.md) · [Guided-reference feasibility](docs/en/EXAMINER-REFERENCE-GUIDEE.md) · [Pilot protocol](docs/en/VALIDATION-PILOTE.md) |

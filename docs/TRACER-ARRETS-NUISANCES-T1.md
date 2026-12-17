@@ -2,6 +2,9 @@
 
 [English version](en/TRACER-ARRETS-NUISANCES-T1.md).
 
+**Suite distincte.** L’[audit des dérivées](AUDITER-DERIVEES-NUISANCES-T1.md) compare les variations autour des points reçus.
+Il conserve les résultats de cette trace et ne lance pas de nouvelle optimisation non linéaire.
+
 **But.** Récupérer les informations d’arrêt absentes de S16, après reproduction complète des résultats conservés.
 Ce parcours accompagne `0.17.0-alpha.21`, équivalent de paquet `0.17.0a21`.
 Le [plan S2D-17](../ROADMAP.md#t1-s2d-17--tracer-vingt-arrêts-du-solveur-sans-changer-le-calcul) fixe vingt rejeux et leur ordre.

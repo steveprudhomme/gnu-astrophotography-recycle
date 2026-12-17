@@ -4,6 +4,101 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-18 — auditer les dérivées aux vingt points fixes, sans TRF
+
+Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.
+Départ : PR #63 (`fa08b4c`), version `0.17.0-alpha.21`. Publier et vérifier ce plan avant le code.
+Les vingt rejeux S17 concordent exactement avec S16 ; dix-neuf s’arrêtent par `xtol`, sans baisse acceptée.
+Le pas relatif nominal sur rho est proche de `1e-15` dans ces dix-neuf cas ; ce constat ne prouve aucune cause.
+Tester la sensibilité des dérivées sans changer le modèle, les anciens pas, solveurs, seuils ou résultats.
+
+**Domaine fixe.** Reprendre les vingt IDs S17 dans leur ordre et les trois seules bases fictives conservées.
+Utiliser pour chaque cas le vecteur exact `x` reçu par S17, y compris le point final du témoin.
+Centre imposé, guide, rayon, masque, sélection, médiane, proxy, BVLS et paramètres historiques restent identiques.
+Aucune optimisation non linéaire, nouveau centre libre, meilleur pas choisi, covariance, réadmission ou recette corrigée.
+Aucune génération, nouvelle image, lecture/empreinte de vérité, FITS, donnée réelle, USB, catalogue ou écriture D:.
+Ce diagnostic sur cas connus n’est ni aveugle ni une mesure de performance générale.
+
+**Source exacte du résidu.** Ajouter `examples/audit_stellar_nuisance_derivatives.py`, sans modifier S16/H14/D7/PRF ou S17.
+Charger S16 SHA `610b0e47142512d15c3dc0066f5ab71433691d9e4f5327dc4a98bd45fffe4e37` et S17 SHA `5c3fd7bd2847dfbbac51d9a96322f7c355dbf59574476590c72ceeead44e76ae`.
+Passer à S16 un namespace moteur copié ; seul `least_squares` devient une interception locale.
+Cette interception garde la fermeture résiduelle et ses arguments, puis lève une exception privée dérivée directement d’`Exception`.
+Elle est distincte des quatre classes interceptées par S16 ; l’optimiseur original n’est jamais appelé.
+Aucun faux `OptimizeResult`, succès, cas convergé ou reçu historique n’est fabriqué.
+S16 a déjà évalué une PRF à coefficients fixes et un résidu avec projection linéaire avant cette interception.
+Vérifier les arguments, bornes, nuisances initiales et objectifs de préparation contre les champs conservés, sans réévaluation ajoutée.
+Lire, sans modifier, les cellules locales attendues de la fermeture épinglée pour garder coefficients, bornes et comptes.
+Une fermeture absente ou différente arrête le lot ; aucune implémentation parallèle du résidu ou substitution.
+Précision préalable : S16 ne conserve pas le vecteur du premier résidu, déjà exécuté avant interception.
+Pour cet appel seul, garder point, Q, coefficients, bornes et compteur ; déclarer le vecteur non retenu avec sa raison.
+Les 32 appels après capture fournissent leurs vecteurs ; ne pas rejouer le premier appel ou ajouter une instrumentation PRF/BVLS.
+
+**Commandes.** `prepare S17_PLAN --expected-plan-sha HEX --trace TRACE --expected-trace-sha HEX --output OUT` lit seulement des JSON.
+Vérifier plan S17, trace complète, vingt références et toute filiation S16/H14 disponible, avec leurs empreintes.
+Épingler les vingt points, résidus `fun`, Jacobiennes `jac`, coefficients, contextes, trois descripteurs et paramètres avant pixels.
+Préserver les informations absentes et tous les anciens états ; aucune requalification d’un ancien reçu.
+
+`audit PLAN --expected-plan-sha HEX --output OUT` reconstruit trois contextes et capture vingt fermetures.
+Le résidu capturé reste celui de S16 : réponse positive et trois termes du fond résolus à chaque appel par le même BVLS.
+Au point fixe reçu, évaluer deux fois le résidu ; comparer vecteurs, coefficients et bornes entre ces deux appels.
+Exiger leur identité binaire en float64 et des bornes identiques ; ne pas attribuer un désaccord à un pas numérique.
+Comparer aussi résidu, coût et coefficients aux champs S17 conservés avec le repère relatif `1e-10`, égalité incluse.
+Types, structures, compteurs et absences restent exacts ; aucune valeur non finie ou absente ne devient zéro.
+
+Reproduire ensuite les trois colonnes du Jacobien S17 : différences à trois points, pas relatif `1e-4`, mêmes bornes.
+Réutiliser `scipy.optimize._numdiff.approx_derivative` de SciPy `1.18.1` épinglé, avec le résidu de base déjà calculé comme `f0`.
+Préserver son calcul de pas, remplacement éventuel d’un pas non représentable et ajustement historique aux bornes.
+Enregistrer les points réellement évalués et les séparations flottantes ; exiger six nouveaux appels par Jacobien.
+Comparer tous les éléments au Jacobien enregistré, avec `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Un désaccord conserve la preuve et bloque les nouveaux pas ; ne pas assouplir ce repère après résultat.
+
+Après les vingt reproductions seulement, écrire/sceller `relative-gate.json`, puis commencer les contrastes absolus dans le même processus.
+Conserver les vingt fermetures en mémoire évite une seconde préparation ou un nouveau calcul de référence.
+Fixer les pas absolus, dans cet ordre : `[1e-8,1e-6,1e-4,1e-3]`, sur chacune des trois nuisances.
+Ces paramètres sont les log-largeurs et rho ; les pas sont des facteurs diagnostiques, pas de nouveaux réglages du moteur.
+Pour chaque cas, parcourir ces quatre pas, puis les colonnes dans l’ordre log-sigma x, log-sigma y, rho.
+Employer les différences centrales à trois points, `abs_step=h` et le même `f0`, avec six appels par Jacobien.
+Si les deux points centraux dépassent les bornes originales, conserver un refus non exécutable ; aucun clipping ou remplacement unilatéral absolu.
+Garder tous les points, vecteurs, coefficients et bornes linéaires, même en cas de changement de contrainte.
+Une contrainte différente rend la lecture de dérivée lisse indécidable ; ne pas supprimer ces données.
+
+**Comptage fixé avant code.** Ajouter une seconde base au point fixe pour vérifier le déterminisme : cela précise les propositions privées antérieures.
+Par cas : 1 résidu initial S16 + 2 bases au point reçu + 6 perturbations relatives + 24 perturbations absolues = 33 résidus.
+Les vingt cas prévoient donc 660 résidus et projections BVLS, plus 20 PRF fixes, soit 680 appels PRF ; zéro TRF.
+Avant la porte globale : 180 résidus et 20 PRF fixes ; après : 480 résidus supplémentaires au maximum.
+Ne pas dire « aucun solveur » : le solveur linéaire BVLS reste utilisé à chaque résidu.
+Un incident interrompt la charge ; ces plafonds ne sont pas des objectifs de consommation.
+
+`summarize AUDIT --expected-audit-sha HEX --output OUT` utilise seulement la bibliothèque standard et le reçu final.
+Présenter les cinq Jacobiennes par cas et les différences de colonnes normalisées par `max(1,norme(a),norme(b))`.
+Conserver les six paires entre quatre pas absolus, puis leurs quatre comparaisons au relatif, pour chaque colonne.
+Aucun seuil binaire de stabilité ou choix du meilleur pas ; garder les différences numériques et les contraintes.
+Ne recalculer ni gradient global, covariance, nouveau minimum ou précision instrumentale.
+Un accord entre pas ne donne pas une dérivée exacte ; un désaccord ne sépare pas PRF, conversion, arithmétique et BVLS.
+H2 réel reste différé ; aucun nouveau point ou résultat n’est adopté.
+
+**Tests hors sélection.** Fixtures et paramètres distincts, sans aucun des vingt calculs réservés.
+Vérifier les résidus analytiques `r(u)=u` et `r(u)=1000+u` composante par composante au point `(0.37,-0.21,1e-11)`.
+Leur Jacobien exact est l’identité : ces témoins examinent représentation et stencil, sans calibrer la PRF.
+Tester capture sans TRF/faux résultat, répétition binaire, source inchangée, compteur sans appel implicite de f0 et gate bloquante au vingtième cas.
+Tester rho nul, bornes, champs non finis, filiation erronée avant pixels et conservation des évaluations non exécutées.
+
+- [x] TS2D18-01 — Coordinateur : publier/vérifier le plan, pins de sélection, budgets et environnement.
+- [x] TS2D18-02 — Agent scientifique : seul `examples/audit_stellar_nuisance_derivatives.py`, GPL et commentaires/docstrings utiles FR/EN.
+- [x] TS2D18-03 — Agent vérification : seul `tests/test_stellar_nuisance_derivatives.py`, contrôles hors sélection et preuves privées.
+- [x] TS2D18-04 — Agent documentaire : `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 87 FR/EN et `docs/images/derivees-nuisances-t1.svg` décrit. Préserver 86 chapitres et les règles de rédaction.
+- [x] TS2D18-05 — Coordinateur : publier/sceller code et environnement, copie propre sans FITS ; tests, préparation JSON, audit et synthèse séquentiels. Réservé seulement après code/tests publiés et vérifiés.
+- [x] TS2D18-06 — Coordinateur : bilan FR/EN, MD et SemVer `0.17.0-alpha.22` / `0.17.0a22`, revue, PR, intégration et copies propres. Aucune commande `gar`, admission, tag ou release ajoutés.
+- [x] TS2D18-07 — Agent documentaire, seconde priorité : restructurer `README.md` et `README.en.md` selon la revue privée préparée. Rapprocher mission, GPL, aperçu CLI réel, démarrage et limites ; remplacer la longue chronologie par les liens aux bilans existants. Garder capacités/prérequis vérifiés, mêmes exemples FR/EN et tous les accès utiles. Aucun nouvel index, canal inventé ou conformité globale annoncée ; coordinateur pour revue et publication.
+
+Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
+Surveiller le vrai processus ; terminer et vérifier chaque phase avant la suivante.
+Code 0 signifie produit complet, pas validation scientifique ; code 2 signale incident, gate échouée ou données incomplètes.
+Garder stderr pour refus avant dossier, puis progress/failure, cas non traités et les 80 Jacobiennes absolues bloquées après échec de porte.
+Aucun réglage après le début de l’audit ; les anciens cas et les nouvelles observations restent distincts.
+
+**Bilan, 17 décembre 2026.** Gel publié `e2f8a01`, outil `e848c177` ; 34 tests réussis sans correction puis dans la copie propre. Les vingt bases sont répétables en binaire et les vingt Jacobiennes relatives reproduisent S17. Leur porte scellée précède 80 matrices absolues : 660 résidus/BVLS, 20 PRF fixes, zéro TRF, 640 vecteurs et 20 absences initiales conservées. Les 600 distances et toutes les contraintes sont enregistrées ; aucun changement de contrainte observé. Les colonnes absolues restent proches dans ce domaine ; rho montre un contraste relatif/absolu dans les dix-neuf cas connus. Aucun meilleur pas, nouvelle covariance, cause xtol démontrée, précision ou qualification réelle. Anciennes sources/résultats conservés, aucun FITS/vérité/USB ; quatre phases surveillées conformes. Tutoriel 87 FR/EN et 86 préfixes conservés. README raccourcis et restructurés, avec 22 liens internes directs retirés par langue au profit des bilans existants ; aucun support supprimé. La suite doit tester une intervention distincte sur le seul pas rho, après un autre plan publié.
+
 ## T1-S2D-17 — tracer vingt arrêts du solveur sans changer le calcul
 
 Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.

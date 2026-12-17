@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-18: `0.17.0-alpha.22` / `0.17.0a22`.** Separate derivative audit at twenty retained S17 points. No TRF; linear BVLS projections remain S16’s. Reproduction gates precede four absolute steps without best-step selection. 34 tests passed initially and in the clean copy. Twenty gates precede 80 absolute matrices: 660 BVLS projections and 20 fixed PRFs, without TRF. Descriptive rho contrast, without a demonstrated cause or best step. Historical sources retained; no added `gar` command, admission, tag or release.
+
 **S2D-17: `0.17.0-alpha.21` / `0.17.0a21`.** Separate stopping diagnostic: twenty identical replays, with complete equivalence before opening stopping fields. 54 tests passed in a clean copy after correcting a test-example grid offset. Twenty complete results reproduced before reading diagnostics: 19 `xtol` stops and one `ftol` stop. Historical sources, parameters, thresholds and results retained; no global-minimum or physical-cause proof. No added `gar` command, admission, tag or release.
 
 **S2D-16: `0.17.0-alpha.20` / `0.17.0a20`.** Separate H2 diagnostic: fixed centre, refitted shape/background and local Gauss–Newton prediction. Known fictional bank, without truth reads or new free-centre fit. 29 tests passed in a clean copy after correcting a test-example type. Sixteen zeros reproduce and 400 cells are computed, without failure, active bound or unknown prediction. No free-centre fit, added `gar` command, admission, tag or release.
