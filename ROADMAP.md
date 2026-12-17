@@ -77,6 +77,14 @@ Vérifier aussi le plan S19, les vingt témoins scellés, les vingt intervention
 Une synthèse complète rend 0 même avec échecs numériques déclarés ; une porte ou publication incomplète rend 2.
 Aucun résultat ancien non validé ne devient une référence silencieuse.
 
+**Précision d’orchestration, avant les profils.** Les 16 zéros sont complets et scellés.
+Le premier lancement `profile-i0` s’arrête avant pixels et ajustements : la garde refuse la création du dossier parent non préparé.
+Conserver ce journal, son code 2 et l’unique refus d’écriture ; aucune cellule non nulle n’a été calculée.
+Le coordinateur prépare uniquement le parent de sortie local explicitement prévu, sans élargir les droits du processus de calcul.
+Un lanceur privé distinct et une révision de gel publiée utiliseront des journaux neufs ; les anciens helpers restent intacts.
+Sources, paramètres, entrées, budgets et seize zéros restent inchangés ; aucune répétition d’un ajustement scientifique.
+Vérifier le quota avant la reprise ; si la limite est atteinte, publier ce point de reprise sans lancer les 384 cellules.
+
 ## T1-S2D-19 — changer seulement le pas de rho dans un essai séparé
 
 Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.

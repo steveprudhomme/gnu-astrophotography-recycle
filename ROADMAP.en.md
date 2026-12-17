@@ -78,6 +78,14 @@ Also verify the S19 plan, twenty sealed controls, twenty interventions and their
 A complete summary returns 0 even with declared numerical failures; an incomplete gate or publication returns 2.
 No old unvalidated result silently becomes a reference.
 
+**Orchestration clarification before profiles.** All 16 zeros are complete and sealed.
+The first `profile-i0` launch stops before pixels or fits: the guard refuses an unprepared output parent directory.
+Keep that log, exit code 2 and its single write refusal; no nonzero cell was computed.
+The coordinator prepares only the explicitly planned local output parent, without widening worker write permissions.
+A separate private launcher and published freeze revision will use fresh logs; old execution helpers remain unchanged.
+Source, settings, inputs, budgets and sixteen zeros stay unchanged; no scientific fit is repeated.
+Check quota before resuming; if the limit is reached, publish this checkpoint without starting the 384 cells.
+
 ## T1-S2D-19 — change only the rho step in a separate trial
 
 Continue useful autonomous work to the first safe point at 50% remaining quota.
