@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-14: `0.17.0-alpha.18` / `0.17.0a18`.** Separate synthetic-image H1 diagnostic replaces only two initial coordinates in a checked AST clone. 32 tests passed; 1440 fits, 16 matching direct controls and 2880 agreeing pairs on this bank. No best-start selection, changed threshold, real measurement, changed `gar` command, tag or release.
+
 **S2D-13: `0.17.0-alpha.17` / `0.17.0a17`.** New JSON noise-branch audit and conditional algebraic factors. Historical sources and thresholds stay unchanged; no covariance recomputation, readmission, pixel read or added `gar` command. 28 tests passed, one skipped for symbolic-link privilege; fictional and real audits complete after numeric-flag reader correction. Real details stay private. No tag or release.
 
 **S2D-12 — documentary preparation.** Retain `0.17.0-alpha.16` / `0.17.0a16`. Executable contracts and all code sources remain unchanged. The descriptive protocol has its own schema `1.0` with unexecuted trials. No tag or release.

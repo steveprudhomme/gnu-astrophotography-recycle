@@ -63,18 +63,20 @@ Les distances à la vérité de chaque départ sont descriptives, sans nouveau s
 Négatif : cinq centres `(0,0)`, objectifs `1`. Positif : quatre centres `(0,0)` et un `(0.01,0)`, quatre objectifs `1` et un `2`.
 Les témoins vérifient le classement, pas plusieurs minima du solveur. Tester aussi limites exactes, objectif équivalent, non-convergence, bornes et champs absents.
 
-- [ ] TS2D14-01 — Coordinateur : publier/vérifier le plan et les empreintes ; mesurer espace et mémoire avant calcul.
-- [ ] TS2D14-02 — Agent scientifique : seul `examples/probe_stellar_start_points.py` ; génération indépendante, clone contrôlé, prédiction, scellement et comparaison. GPL, commentaires et docstrings FR/EN.
-- [ ] TS2D14-03 — Agent de vérification : seul `tests/test_stellar_start_points.py`, témoins indépendants et revue privée. Ne pas utiliser les 72 bases réservées pour ajuster le code ou choisir ses paramètres.
-- [ ] TS2D14-04 — Agent documentaire : `docs/DEPARTS-NUMERIQUES-T1.md`, miroir EN, chapitre 83 FR/EN et `docs/images/departs-numeriques-t1.svg`. Préserver 82 chapitres, expliquer dès 10 ans avec accompagnement et figure décrite ; règles de rédaction du projet.
-- [ ] TS2D14-05 — Coordinateur : publier/sceller le code et l’environnement ; copie Git propre sans FITS. Tests, préparation, huit prédictions séquentielles, scellement puis comparaison. Surveiller chaque vrai PID, conserver interruptions et inconnues.
-- [ ] TS2D14-06 — Coordinateur : revue interne, bilan réellement observé, MD FR/EN, SemVer `0.17.0-alpha.18` / `0.17.0a18`, commit/publication/PR, GitHub et copies propres vérifiés. Aucun tag/release ou commande `gar` ajoutée.
+- [x] TS2D14-01 — Coordinateur : publier/vérifier le plan et les empreintes ; mesurer espace et mémoire avant calcul.
+- [x] TS2D14-02 — Agent scientifique : seul `examples/probe_stellar_start_points.py` ; génération indépendante, clone contrôlé, prédiction, scellement et comparaison. GPL, commentaires et docstrings FR/EN.
+- [x] TS2D14-03 — Agent de vérification : seul `tests/test_stellar_start_points.py`, témoins indépendants et revue privée. Ne pas utiliser les 72 bases réservées pour ajuster le code ou choisir ses paramètres.
+- [x] TS2D14-04 — Agent documentaire : `docs/DEPARTS-NUMERIQUES-T1.md`, miroir EN, chapitre 83 FR/EN et `docs/images/departs-numeriques-t1.svg`. Préserver 82 chapitres, expliquer dès 10 ans avec accompagnement et figure décrite ; règles de rédaction du projet.
+- [x] TS2D14-05 — Coordinateur : publier/sceller le code et l’environnement ; copie Git propre sans FITS. Tests, préparation, huit prédictions séquentielles, scellement puis comparaison. Surveiller chaque vrai PID, conserver interruptions et inconnues.
+- [x] TS2D14-06 — Coordinateur : revue interne, bilan réellement observé, MD FR/EN, SemVer `0.17.0-alpha.18` / `0.17.0a18`, commit/publication/PR, GitHub et copies propres vérifiés. Aucun tag/release ou commande `gar` ajoutée.
 
 Budget : phases séquentielles de 600 secondes maximum, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, disque C: supérieur à 3 Gio.
 Les sources restent fixes entre les huit lots ; aucune modification après le début du réservé, hors incident technique documenté avec nouveau gel et limites explicites.
 Code 0 : registre techniquement complet ; H1 peut rester indécidable. Code 2 : incident ou produit incomplet.
 Un accord dans cette grille ne qualifie aucune image réelle, identité, orientation, horloge, mobilité ou astrométrie absolue.
 H2/H4 et H5 attendent leurs contrôles et plans distincts ; la grande fouille reste derrière ses critères de passage.
+
+**Bilan observé, 16 décembre 2026.** 32 tests réussis ; l’attendu des cinq catégories nulles a été corrigé après un premier bilan 31/1, sans changement du code scientifique. Sources `7c241e5` publiées et figées avant la préparation de 72 images fictives. Huit lots séquentiels complets, 1440 ajustements clonés, 16 contrôles directs concordants. Les 2880 paires concordent selon les marqueurs fixés. Les prédictions ont été scellées avant ouverture de la vérité. Cela affaiblit H1 dans ce domaine seulement, sans établir optimum global, unicité, précision instrumentale ou cause des blocages réels. Aucun FITS, USB, catalogue, meilleur départ ou réadmission. Les moteurs et seuils restent intacts ; tutoriel 83 FR/EN illustré et 82 chapitres précédents conservés. La suite requiert un plan distinct, notamment pour tout essai limité sur copies réelles.
 
 ## T1-S2D-13 — examiner les branches de bruit depuis les JSON conservés
 

@@ -64,18 +64,20 @@ Each start's truth distance is descriptive, with no new admission threshold.
 Negative: five `(0,0)` centres and objectives `1`. Positive: four `(0,0)` centres plus one `(0.01,0)`, four objectives `1` plus one `2`.
 Controls test classification, not multiple solver minima. Also test exact markers, equivalent objectives, nonconvergence, bounds and missing fields.
 
-- [ ] TS2D14-01 — Coordinator: publish/check plan and pins; measure disk and memory before calculation.
-- [ ] TS2D14-02 — Scientific agent: only `examples/probe_stellar_start_points.py`; independent generation, controlled clone, prediction, sealing and comparison. GPL notice, useful FR/EN comments/docstrings.
-- [ ] TS2D14-03 — Verification agent: only `tests/test_stellar_start_points.py`, independent controls and private review. Never use the 72 reserved bases to tune code or choose parameters.
-- [ ] TS2D14-04 — Documentation agent: `docs/DEPARTS-NUMERIQUES-T1.md`, EN mirror, chapter 83 FR/EN and `docs/images/departs-numeriques-t1.svg`. Preserve 82 chapters, supported age-10 explanation and described figure; project writing rules.
-- [ ] TS2D14-05 — Coordinator: publish/seal code and environment; clean Git copy without FITS. Tests, preparation, eight sequential predictions, sealing then comparison. Monitor each real PID; retain interruptions and unknowns.
-- [ ] TS2D14-06 — Coordinator: internal review, observed outcome, FR/EN Markdown, SemVer `0.17.0-alpha.18` / `0.17.0a18`, commit/publication/PR, GitHub and clean checkouts checked. No tag/release or added `gar` command.
+- [x] TS2D14-01 — Coordinator: publish/check plan and pins; measure disk and memory before calculation.
+- [x] TS2D14-02 — Scientific agent: only `examples/probe_stellar_start_points.py`; independent generation, controlled clone, prediction, sealing and comparison. GPL notice, useful FR/EN comments/docstrings.
+- [x] TS2D14-03 — Verification agent: only `tests/test_stellar_start_points.py`, independent controls and private review. Never use the 72 reserved bases to tune code or choose parameters.
+- [x] TS2D14-04 — Documentation agent: `docs/DEPARTS-NUMERIQUES-T1.md`, EN mirror, chapter 83 FR/EN and `docs/images/departs-numeriques-t1.svg`. Preserve 82 chapters, supported age-10 explanation and described figure; project writing rules.
+- [x] TS2D14-05 — Coordinator: publish/seal code and environment; clean Git copy without FITS. Tests, preparation, eight sequential predictions, sealing then comparison. Monitor each real PID; retain interruptions and unknowns.
+- [x] TS2D14-06 — Coordinator: internal review, observed outcome, FR/EN Markdown, SemVer `0.17.0-alpha.18` / `0.17.0a18`, commit/publication/PR, GitHub and clean checkouts checked. No tag/release or added `gar` command.
 
 Budget: sequential phases of at most 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB and free C: above 3 GiB.
 Keep sources fixed across eight batches; no change after reserve starts except a documented technical incident with a new freeze and explicit limits.
 Code 0 means technically complete ledger; H1 can remain indecisive. Code 2 means incident or incomplete product.
 Agreement in this grid qualifies no real image, identity, orientation, clock, motion or absolute astrometry.
 H2/H4 and H5 await their own controls and plans; general archive searching stays behind its gates.
+
+**Observed outcome, 16 December 2026.** 32 tests passed; expected five zero categories corrected after initial 31/1 result, without scientific-code changes. Sources `7c241e5` published/frozen before preparing 72 synthetic images. Eight complete sequential batches, 1440 cloned fits and 16 matching direct controls. All 2880 pairs agree within fixed markers. Predictions were sealed before truth was opened. This weakens H1 only in this domain, establishing no global optimum, uniqueness, instrumental precision or real-blockage cause. No FITS, USB, catalogue, best-start selection or readmission. Engines/thresholds unchanged; illustrated tutorial 83 FR/EN preserves 82 earlier chapters. Further work needs a separate plan, including any limited real-copy trial.
 
 ## T1-S2D-13 — inspect noise branches from retained JSON reports
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1160" viewBox="0 0 760 1160" role="img" aria-labelledby="title desc">
+  <title id="title">Cinq départs, toutes les paires — Five starts, every pair</title>
+  <desc id="desc">Schéma conceptuel, sans centre mesuré. Même guide, fenêtre, pixels, masque, poids et solveur. Dans l’ordre, cinq départs internes : (0,0), (-1,0), (1,0), (0,-1), (0,1) pixels. Conserver les cinq résultats et comparer les dix paires, sans choisir de gagnant. Accord, désaccord, échec et borne restent distincts, avec des limites possibles. Conceptual diagram, without a measured centre. Same guide, window, pixels, mask, weights and solver. In order, five internal starts: (0,0), (-1,0), (1,0), (0,-1), (0,1) pixels. Retain all five results and compare all ten pairs, without choosing a winner. Agreement, disagreement, failure and bounds stay separate, with possible limits.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#183b56"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#142d43;font-size:23px}
+      .heading {font-size:29px;font-weight:bold}
+      .label {font-weight:bold}
+      .en {font-size:21px}
+      .card {fill:#fff;stroke:#183b56;stroke-width:3}
+      .flow {fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}
+      .centre {text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="760" height="1160" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Cinq départs, toutes les paires</text>
+  <text x="36" y="81" class="en">Five starts, every pair</text>
+  <rect x="36" y="115" width="688" height="177" rx="12" class="card"/>
+  <text x="58" y="156" class="label">Guide et données fixes / Fixed guide and data</text>
+  <text x="58" y="194">Même fenêtre, masque et poids</text>
+  <text x="58" y="225" class="en">Same window, mask and weights</text>
+  <text x="58" y="265">Même solveur / Same solver</text>
+  <path d="M380,293 V318" class="flow"/>
+  <text x="36" y="350">Départs internes en pixels / Internal starts in pixels</text>
+  <rect x="46" y="377" width="124" height="116" rx="10" class="card"/>
+  <text x="108" y="418" class="centre label">1</text>
+  <text x="108" y="460" class="centre">(0,0)</text>
+  <rect x="182" y="377" width="124" height="116" rx="10" class="card"/>
+  <text x="244" y="418" class="centre label">2</text>
+  <text x="244" y="460" class="centre">(-1,0)</text>
+  <rect x="318" y="377" width="124" height="116" rx="10" class="card"/>
+  <text x="380" y="418" class="centre label">3</text>
+  <text x="380" y="460" class="centre">(1,0)</text>
+  <rect x="454" y="377" width="124" height="116" rx="10" class="card"/>
+  <text x="516" y="418" class="centre label">4</text>
+  <text x="516" y="460" class="centre">(0,-1)</text>
+  <rect x="590" y="377" width="124" height="116" rx="10" class="card"/>
+  <text x="652" y="418" class="centre label">5</text>
+  <text x="652" y="460" class="centre">(0,1)</text>
+  <path d="M108,494 V526 H652 V494 M244,494 V526 M516,494 V526 M380,494 V557" fill="none" stroke="#183b56" stroke-width="3"/>
+  <path d="M380,526 V557" class="flow"/>
+  <rect x="36" y="570" width="688" height="141" rx="12" class="card"/>
+  <text x="58" y="611" class="label">5 résultats conservés / 5 retained results</text>
+  <text x="58" y="651">Sans choisir de gagnant</text>
+  <text x="58" y="684" class="en">Without selecting a winner</text>
+  <path d="M380,712 V746" class="flow"/>
+  <rect x="36" y="759" width="688" height="122" rx="12" class="card"/>
+  <text x="58" y="803" class="label">10 paires par problème / 10 pairs per problem</text>
+  <text x="58" y="847">Centres et objectifs / Centres and objectives</text>
+  <path d="M380,882 V916" class="flow"/>
+  <rect x="36" y="929" width="688" height="163" rx="12" class="card"/>
+  <text x="58" y="972" class="label">Accord · Désaccord · Échec · Borne</text>
+  <text x="58" y="1006" class="en">Agreement · Disagreement · Failure · Bound</text>
+  <text x="58" y="1048">Des limites peuvent rester / Limits can remain</text>
+  <text x="58" y="1077" class="en">Aucun optimum global prouvé / No global optimum proved</text>
+  <text x="36" y="1136" class="en">Schéma conceptuel / Conceptual diagram</text>
+</svg>
