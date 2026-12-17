@@ -135,7 +135,10 @@ def _prerequisites(case):
         if value is None:
             missing_bounds.append(name)
         elif (not isinstance(value, list) or len(value) != size
-              or any(type(v) is not int or v not in (-1, 0, 1) for v in value)):
+              # FR : D7 peut écrire 0.0 ; conserver le nombre exact sans conversion.
+              # EN: D7 can write 0.0; preserve the exact number without conversion.
+              or any(type(v) not in (int, float) or not math.isfinite(v)
+                     or v not in (-1, 0, 1) for v in value)):
             raise ValueError('Bornes actives invalides / Invalid active bounds: ' + name)
         else:
             active_values.extend(value)

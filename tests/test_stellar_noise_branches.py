@@ -254,6 +254,34 @@ class NoiseBranchTests(unittest.TestCase):
         self.assertEqual(row['numerical_prerequisites']['rank']['status'], 'unknown')
         self.assertEqual(row['audit_state'], 'classified')
 
+    def test_float_bound_serialization_preserves_exact_values_and_active_status(self):
+        """FR : Les drapeaux flottants exacts conservent le sens du JSON historique.
+        EN: Exact floating flags retain the historical JSON serialization meaning.
+        Numeric representation must not alter decisions or round an active flag.
+        """
+        inactive, active = _case(self.document), _case(self.document, 1)
+        inactive.update(linear_active_bounds=[0.0] * 4, nonlinear_active_bounds=[0.0] * 5)
+        active.update(linear_active_bounds=[-1.0, 0.0, 0.0, 0.0],
+                      nonlinear_active_bounds=[1.0, 0.0, 0.0, 0.0, 0.0])
+        rows = self.audit()['rows']
+        self.assertEqual(rows[0]['numerical_prerequisites']['bounds']['status'], 'met')
+        self.assertEqual(rows[1]['numerical_prerequisites']['bounds']['status'], 'not_met')
+        for row, case in zip(rows[:2], (inactive, active)):
+            recorded = row['numerical_prerequisites']['bounds']
+            for name in ('linear_active_bounds', 'nonlinear_active_bounds'):
+                self.assertEqual(recorded[name], case[name])
+                self.assertTrue(all(type(value) is float for value in recorded[name]))
+            self.assertTrue(row['recorded_accepted'])
+        self.assertEqual(rows[1]['prediction_applicability'], 'not_met')
+
+    def test_bound_serialization_rejects_fractional_boolean_and_string_flags(self):
+        for name in ('linear_active_bounds', 'nonlinear_active_bounds'):
+            for invalid in (.25, -1.25, 1.0000000000000002, True, False, '0.0'):
+                with self.subTest(field=name, invalid=invalid):
+                    document = copy.deepcopy(self.document)
+                    _case(document)[name][0] = invalid
+                    self.reject(document)
+
     def test_present_malformed_numerical_prerequisites_are_rejected(self):
         for field, value in [('nonlinear_success', 1), ('full_jacobian_rank', '9'),
                              ('full_parameter_count', '9'), ('normalised_jacobian_condition', '2'),
