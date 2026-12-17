@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.15 — essai guidé sur copies FITS, 16 décembre 2026
+
+- Nouveau raccord séparé du lecteur FITS S1 aux mesures D7 et recalages D8, avec parents et seuils conservés.
+- Plan publié avant code ; sélection et alias de rôles fixés avant pixels. Qualification du lecteur et atelier sur FITS fictifs avant la passe limitée.
+- Résultats à mesurer, sans admission réelle présumée. Nouvelles données et figures réelles privées ; aucun USB, catalogue, mobile confirmé ou reçu scientifique.
+- Équivalent Python `0.17.0a15`, sans tag/release ou nouvelle commande `gar`.
+
 ## 0.17.0-alpha.14 — chaîne guidée sur images fictives, 16 décembre 2026
 
 - Nouveau banc séparé : modèle S2D-7, adaptateur et recalage S2D-8 inchangés, reliés sur des images fictives NPY neuves.

@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.15 — guided trial on FITS copies, 16 December 2026
+
+- Separate connection from frozen S1 FITS reader to D7 measurements and D8 registration; parents and thresholds retained.
+- Plan published before code; fixed selection and role aliases before pixels. Reader check and synthetic FITS workshop precede the limited trial.
+- Outcomes remain to measure without presumed real acceptance. New real data/figures stay private; no USB, catalogue, confirmed moving object or scientific receipt.
+- Python equivalent `0.17.0a15`, without tag/release or added `gar` command.
+
 ## 0.17.0-alpha.14 — guided synthetic-image pipeline, 16 December 2026
 
 - Separate benchmark connects unchanged S2D-7 measurement, profile adaptation and S2D-8 registration on fresh synthetic NPY images.
