@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-12 — documentary preparation.** Retain `0.17.0-alpha.16` / `0.17.0a16`. Executable contracts and all code sources remain unchanged. The descriptive protocol has its own schema `1.0` with unexecuted trials. No tag or release.
+
 **S2D-11: `0.17.0-alpha.16` / `0.17.0a16`.** New descriptive JSON report diagnosis without readmission, fitting or images. Engines/thresholds retained; no tag/release or added `gar` command. Pinned-report diagnoses complete without readmission or image reads; new real details private.
 
 **S2D-10: `0.17.0-alpha.15` / `0.17.0a15`.** New FITS connection and explicitly authorized limited trial. Engines and thresholds retained. Reader checking remains distinct from real-image qualification. No tag/release or changed `gar` command. Reader contract and synthetic workshop checked; limited real trial complete, new results private and scientifically unqualified.
@@ -88,7 +90,7 @@ Profiles and associations remain frozen.
 The new preparatory field is not yet a delivered public `gar` contract; public version `0.16.0-alpha.1` is preserved until C5.
 
 Since November 17, 2026, the project follows [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
-The canonical public version is in [VERSION](VERSION): **0.17.0-alpha.3**.
+Read the canonical public version in [VERSION](VERSION). The following alpha.3 references describe a historical delivery.
 The `0.17` target adds experimental local archive searching.
 Its second prerelease fixes the registry and extends explanations without changing historical calculations.
 

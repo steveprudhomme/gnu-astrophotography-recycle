@@ -5770,3 +5770,135 @@ Aucun audit d’accessibilité, conformité WCAG, niveau scolaire vérifié ou e
 **Petite vérification.** Une valeur absente vaut-elle zéro ? Non.
 Un contrôle de référence obligatoire refusé peut-il bloquer tout son groupe aux huit époques ? Oui.
 Ces conséquences prouvent-elles leur cause physique ? Non.
+
+## 81. Préparer une hypothèse avant de lancer un essai
+
+**But.** Préparer des comparaisons pour comprendre les blocages de T1, sans effectuer une nouvelle mesure.
+Cette étape fournit seulement un protocole ; les essais H1 à H5 restent `not_executed`, soit « non exécuté ».
+La version applicative reste `0.17.0-alpha.16` et son équivalent de paquet reste `0.17.0a16`.
+Aucune commande `gar` ne change.
+
+Le [guide illustré](PREPARER-HYPOTHESES-T1.md) explique le parcours dès 10 ans avec accompagnement.
+Le [protocole détaillé](PROTOCOLE-HYPOTHESES-T1.md) fixe les grilles, témoins, critères et conditions d’arrêt.
+Ces documents suivent les [règles de rédaction](REDACTION-ACCESSIBLE.md), sans annoncer une conformité ou un essai débutant réalisé.
+
+### Séparer observation, règle et hypothèse
+
+Une observation enregistrée décrit ce que contient un rapport.
+Une règle explique comment le logiciel refuse une valeur ou un groupe.
+Une hypothèse propose un mécanisme à comparer ; elle doit prévoir des résultats compatibles, contraires et indécidables.
+Une explication de refus ne démontre pas une cause physique.
+
+**Exemple de papier entièrement fictif.** Une carte déclare `9 mm`, pour une règle limite de `7 mm`.
+Ce refus ne prouve pas que la règle graduée était inclinée.
+Une lecture inchangée serait contraire à cette prédiction ; une graduation illisible rendrait la comparaison indécidable.
+Ces nombres ne décrivent ni T1 ni un essai réalisé ici.
+
+![Schéma conceptuel bilingue : déclaration, règle, hypothèse, plan et trois issues possibles ; H1 à H5 non exécutées](images/hypotheses-t1.svg)
+
+**Lire sans image.** La carte fictive déclare `9 mm`, au-delà d’une limite fictive de `7 mm`.
+Le dessin distingue cette déclaration, la règle de refus et une hypothèse possible.
+Un plan précède l’essai, avec une seule intervention par comparaison et des témoins.
+Il conserve trois issues : compatible, contraire et indécidable dans le domaine étudié.
+La dernière case indique « préparé, non exécuté » pour H1 à H5.
+Ce schéma ne montre aucune observation ou capture d’application.
+
+### Préparer cinq questions distinctes
+
+| ID | Question préparée | Limite à conserver |
+|---|---|---|
+| H1 | Le point de départ numérique influence-t-il le résultat ? | Garder guide, fenêtre, masque, poids et bornes fixes ; ne pas choisir le meilleur départ. |
+| H2 | Le centre est-il peu contraint, avec forme et fond couplés ? | Réoptimiser les paramètres de nuisance depuis la même base ; vérifier le déplacement nul. |
+| H3 | Le proxy scalaire de bruit change-t-il la covariance formelle ? | Examiner la branche algébrique et son plancher résiduel ; une baisse seule ne prouve rien. |
+| H4 | Un masque ou une asymétrie changent-ils le résultat ? | Comparer un facteur à la fois dans la matrice appariée ; conserver le centre de la composante principale. |
+| H5 | La géométrie amplifie-t-elle un écart au contrôle ? | L’enveloppe préparée est diagnostique, sans valeur d’erreur instrumentale ou cause réelle établie. |
+
+Un témoin est un cas de comparaison fixé avant l’essai.
+Les cinq hypothèses peuvent coexister ; une petite grille ne donne aucune probabilité de cause.
+Les bornes historiques restent `0.5 pixel` pour l’incertitude formelle et la sensibilité, `5` pour le proxy de résidu pondéré.
+Le contrôle du recalage conserve `1.5 pixel` ; les autres critères restent intacts.
+Les tolérances diagnostiques `1e-3 pixel` et `1e-6` d’objectif relatif ne remplacent aucune borne d’admission.
+L’objectif relatif vaut `abs(Qa-Qb)/max(1,abs(Qa),abs(Qb))` ; tout désaccord doit être rapporté avant interprétation.
+
+Le banc futur prévoit `72` images de base de `81×81` pixels, avec `8` conditions et `8` réalisations bruitées par condition.
+Il comprend aussi un témoin sans bruit par condition.
+Les graines PCG64 suivent `2026121612 + 100*c + r`, pour `c=0..7` et `r=0..7`.
+H4 prévoit `32` cellules sur quatre bases, dont `28` dérivés supplémentaires ; aucune image n’est créée ici.
+Les quatre états de masque sont croisés avec deux états d’asymétrie, avec comparaisons appariées à un seul facteur.
+La dilatation `3×3` concerne le masque natif complet, avant sélection de parité ; elle peut retirer des voisins d’un autre groupe.
+Son effet seul ne prouve ni saturation ni mélange de sources.
+
+### Lire seulement le protocole public
+
+**Conditions.** Ouvrir PowerShell à la racine du projet.
+Ces commandes lisent uniquement le JSON public ; elles ne suivent aucun chemin qu’il contient.
+Elles ne génèrent pas d’image et ne lancent aucun ajustement.
+Aucun Python, FITS, NPY, USB ou catalogue astronomique n’est nécessaire.
+
+1. Charger le protocole.
+
+```powershell
+$protocole = Get-Content .\docs\protocols\t1-hypotheses.json -Raw | ConvertFrom-Json
+```
+
+**À vérifier.** La lecture termine sans erreur ; un document lisible ne constitue pas une preuve scientifique.
+
+2. Lire son statut et ses versions.
+
+```powershell
+$protocole | Select-Object schema, schema_version, status, application_version, experiments_executed, synthetic_images_generated | ConvertTo-Json
+```
+
+**À vérifier.** Le schéma vaut `gar-t1-hypotheses-protocol`, avec version documentaire `1.0` et version applicative `0.17.0-alpha.16`.
+`status` vaut `not_executed`, `experiments_executed` vaut `false` et `synthetic_images_generated` vaut `0`.
+Ce sont des déclarations préparatoires, sans résultats d’expériences.
+
+3. Lire les hypothèses et leurs statuts.
+
+```powershell
+$protocole.hypotheses | Select-Object id, status | Format-Table -AutoSize
+```
+
+**À vérifier.** Exactement `H1`, `H2`, `H3`, `H4`, `H5` apparaissent, tous non exécutés.
+
+4. Lire le banc, les interventions et les conditions de passage.
+
+```powershell
+$protocole.common_bank | ConvertTo-Json -Depth 12
+$protocole.hypotheses | ConvertTo-Json -Depth 20
+$protocole.numerical_comparison | ConvertTo-Json -Depth 8
+$protocole.execution_gates | ConvertTo-Json -Depth 12
+```
+
+**À vérifier.** Distinguer les `72` bases prévues, les `28` dérivés H4 supplémentaires et les `0` images générées.
+Comparer le contenu au protocole détaillé avant tout lot d’exécution séparément autorisé.
+
+### Conserver les inconnues et les refus
+
+Si le fichier manque, vérifier la racine et le chemin exact ; ne pas chercher une observation de remplacement.
+Si un champ manque ou diffère, conserver le message et demander une revue du protocole.
+Un champ absent ne vaut jamais zéro.
+Un contrôle non concluant conduit à « indécidable dans ce domaine », avec ses limites.
+
+Aucune étoile, référence, guide, rôle, alias ou décision historique n’est remplacé.
+Aucun seuil n’est ajusté pour faire accepter un refus.
+Une future exécution aura son propre plan avant les résultats, avec tous les témoins et incidents conservés.
+Les détails réels restent privés ; le statut public de cette étape est uniquement « préparé ».
+Cette préparation ne qualifie ni UTC, orientation physique, identité, mobilité ou cause instrumentale.
+T1, la fouille générale, la photométrie et les soumissions restent des travaux distincts.
+
+**Petite vérification.** Une règle explique une décision ; elle ne démontre pas une cause.
+Un résultat contraire doit rester visible.
+`not_executed` ne signifie ni réussite ni échec de l’essai : il signifie qu’il n’a pas été exécuté.
+
+### Contrôles documentaires du 16 décembre 2026
+
+Les quatre lectures PowerShell ci-dessus ont été exécutées sur le protocole public.
+Elles retrouvent H1 à H5 non exécutées, `false` pour les expériences, `0` image générée et `72` bases prévues.
+Les commandes FR/EN sont identiques ; les préfixes des 80 chapitres précédents sont conservés octet par octet.
+Le XML du SVG a été lu et son rendu local de `760×1280` pixels examiné, sans texte coupé.
+Une colonne locale de `380` pixels garde la description lisible quand l’image rétrécit.
+Le premier cadrage étroit coupait le contenu ; la colonne explicite corrige le rendu de contrôle.
+Les contrastes du texte du SVG valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
+Les traces restent dans `local/s2d12-control/docs/` ; ces vérifications documentaires ne sont pas des expériences scientifiques.
+La revue ne constitue ni essai clavier du lecteur GitHub, ni audit global, ni essai débutant.

@@ -7,31 +7,55 @@ The phases follow their dependencies and completion criteria, without invented d
 
 ## T1-S2D-12 — prepare testable hypotheses without executing them
 
-Baseline: PR #57 (`6c13c0c`), version `0.17.0-alpha.16`. Prepare hypotheses about T1 blocks. Deliver a protocol and criteria only: no new experiment,measurement,pixel analysis or application correction. Real observations come only from retained,pinned S2D-10/S2D-11 JSON. No FITS,NPY,USB or catalogue access,new observation copies or D: writes.
+**Documentation delivery, 16 December 2026.** The protocol is prepared; all five trials remain `not_executed`.
+No physical cause is established and no new experiment is run.
+The application stays at `0.17.0-alpha.16` / `0.17.0a16`; the descriptive protocol schema is `1.0`.
 
-**Separate levels.** A recorded refusal,a software-rule explanation and a physical hypothesis differ. Preserve guides,roles,aliases,E0,thresholds,engines,recipes,scores and historical results. No substitute star/reference,best-start selection or retrospective readmission. Future experimental variants need distinct identifiers and fresh outputs; none silently becomes production. Every prepared trial remains not_executed.
+Baseline: PR #57 (`6c13c0c`). The plan was committed and published before detailed drafting.
+Remotely verified commits: `ff23e9607b3853984b1fcc6285bac708ff5ad545`, then clarification `a1895b7f40e7a7701267a77ea8bf759009790e34`.
+Real observations come only from the two explicitly pinned S2D-10/S2D-11 JSON reports; details stay private.
+No embedded path, FITS, NPY, USB or catalogue was opened. No observation copy or D: write.
 
-**Five hypotheses.** H1:numerical dependence on the starting point. H2:limited centre information coupled to shape/background. H3:scalar noise-proxy influence on formal covariance. H4:pixel-removal sensitivity versus asymmetric model mismatch. H5:geometric amplification at a control versus local control/rigid-model mismatch. Several can coexist or remain indistinguishable.
+| Prepared hypothesis | Planned comparison |
+|---|---|
+| H1 — Numerical start | Five internal starts, without moving the guide or changing pixels |
+| H2 — Centre information | Fixed centre, shape and background reoptimised from the same baseline |
+| H3 — Scalar noise proxy | Algebraic branch, then factors `0.5/1/2` at fixed data |
+| H4 — Mask and asymmetry | Four masks crossed with two asymmetry states; paired comparisons |
+| H5 — Control geometry | Perturb one training point, then each control separately |
 
-**Source constraints.** D7 uses one scalar proxy per group,fixed across variants. At a fixed optimum with valid numerical controls,covariance is inverse raw-Jacobian product times `max(s²,S0/nu)`. Uniform weight scaling does not change the exact mathematical optimum. Below the residual floor,lowering the proxy cannot reduce this covariance. Numerical departures also concern H1. No “lower noise until accepted” trial. D7's native3×3 invalid-mask dilation occurs before parity selection and can remove samples neighbouring another group. This alone establishes neither saturation nor blending. D8 extrapolation remains descriptive without a new threshold.
+The [FR/EN technical criteria](docs/en/PROTOCOLE-HYPOTHESES-T1.md) fix controls, predictions, contrary observations and indecisive cases.
+The [descriptive JSON](docs/protocols/t1-hypotheses.json) records grids, seeds, sources, future order and budgets.
+The [illustrated guide](docs/en/PREPARER-HYPOTHESES-T1.md) explains how to read these declarations without running trials.
 
-**Future common synthetic bank,not generated now.** 81×81 images,background8000ADU,separable Gaussians integrated independently of production PRFs. Centre phases(40.25,40.75)/(40.65,40.10),widths1.6/2.8pixels,group flux coefficients80000/200000ADU:8conditions ordered phase,width,flux. Group offsets[(-.2,.1),(.3,-.2),(.1,.4),(-.3,-.1)]. Eight noisy realizations per condition,sigma250ADU,PCG64 seeds `2026121612+100*c+r`,c=0..7,r=0..7;one noiseless image per condition:72 planned images. Retain every realization. These are mechanism controls,not Seestar performance estimates.
+**Provisional counts.** The common bank plans 72 fictional bases; no image is generated here.
+H4 plans 32 cells on four bases, including 28 additional derivatives.
+Interventions plan H1: 1440 cases; H2: 400 cells; H3: 864 cases; H4: 256 mask cases; H5: 33 coordinate cases.
+These counts are not results; H5's six repeated zero perturbations are not independent.
+The future lot must also count its controls, reused baselines and complete states.
 
-**Distinct future interventions.** H1:fix guide,window,mask,weights,bounds and every other setting;vary only internal centre start over(0,0),(-1,0),(1,0),(0,-1),(0,1)pixels around the guide,not the guide itself. H2:fixed subset c=0/7,r=0 and noiseless counterpart;profile objective on baseline-centre-relative grid[-.5,-.25,0,.25,.5]²,reoptimizing nuisance parameters in a separate procedure;compare local curvature. Fixed nuisances cannot prove improved precision. H3:first inspect recorded weightedRSS/dof branch;future scalar [.5,1,2]×proxy intervention keeps background median,data and other settings fixed,without retrospective admission. H4:compare native/dilated masks on controls with an anomaly at(43,40),NaN then65000ADU,and equal count at(47,44),separating type/location/information loss;add an independent10%-flux Gaussian component at(+2,0)pixels separately. H5:synthetic coordinates only,F=(0,0),(100,0),(0,100),C=(25,25)/(150,100),rotation0.2degree,translation(1,-1);perturb one training coordinate component at a time by[-.1,-.03,0,.03,.1]pixel,then control alone by(1.6,0). Retain all vectors. Geometric possibility does not prove the real cause.
+**Preserved decisions.** Guides, roles, aliases, E0, engines, thresholds and historical results stay unchanged.
+No best-start selection, reference replacement or retrospective readmission.
+Diagnostic tolerances of `1e-3` pixel and `1e-6` relative replace no historical threshold.
+A smaller formal error does not establish a better measurement; several hypotheses can coexist.
+Indecisive controls stay indecisive, without a cause probability or instrumental precision claim.
 
-**Criteria before future execution.** Specify paired comparisons,negative/positive controls,predictions,contrary observations and inconclusive cases. Separate historical admission limits(0.5pixel,1.5pixels and retained criteria) from diagnostic numerical tolerances. Preparatory comparison references:centre distance1e−3pixel and relative objective1e−6,for numerical consistency only,not instrument accuracy. Report discrepancies before interpretation. Smaller formal error alone proves nothing. No cause probabilities or statistical significance inferred from a small grid. If controls cannot distinguish hypotheses,state inconclusive_in_this_domain.
+- [x] **TS2D12-01 — Publish and preserve.** Coordinator: plan and clarification published and checked; private reports pinned and 266 code, contract and version files preserved.
+- [x] **TS2D12-02 — Prepare scientific protocol.** Scientific agent: FR/EN protocols, JSON and private note. Fixed sources and two pinned JSON reports only; no pixel or trial.
+- [x] **TS2D12-03 — Make preparation reproducible.** Documentation agent: FR/EN guides, tutorial chapter 81 and described SVG. Retain the previous 80 chapters; commands match in both languages.
+- [x] **TS2D12-04 — Check without running trials.** Verification agent: independent review of status, counts, links, grids, privacy and preservation. Documentary checks without claimed passed scientific tests.
+- [x] **TS2D12-05 — Review and deliver.** Coordinator: integration, review, commit and publication; FR/EN README, INSTALL, CHANGELOG, VERSIONING and ROADMAP synchronized. No agent Git, tag or release.
 
-**Clarification before detailed drafting.** H2:use the same nuisance starting vector from the single baseline for every grid cell,with identical bounds,tolerances and weights;no neighbour warm starts. Keep out-of-bound centre cells non-executable without clipping. Zero-offset objective must reproduce baseline within tolerance;otherwise stop interpretation. Relative objective=`abs(Qa-Qb)/max(1,abs(Qa),abs(Qb))`.
+Documentary evidence stays under ignored `local/s2d12-control/`.
+The SVG render and a narrow column were inspected; no global audit or beginner trial is claimed.
+The DITA `gar` command manual stays unchanged because no command changes.
 
-H4:“separately” means controlled factors,not omission of interaction controls. Fix c=0/7,r=0 and noiseless counterparts(four bases). Cross masksM0/M1/M2/M3 with asymmetric componentA0/A1:eight paired cells per base,32 planned images/cells including28 additional derivatives. M0=no anomaly;M1=NaN(43,40);M2=65000(43,40);M3=NaN(47,44). A0=no component;A1=same-width Gaussian at(+2,0),10% principal coefficient,added before the same noise. Preserve principal component and its centre;do not call that centre the mixture centre. Compare mask effects at fixed asymmetry,then asymmetry effects at fixed mask. This interaction establishes no real cause. Common bank still contains72 bases;separate bases from derivatives. H5's perturbation envelope is not an instrument-error interval;failure within it does not rule out all possible geometric amplification.
-
-- [ ] **TS2D12-01 — Publish and preserve.** Coordinator:commit/push/check FR/EN plan before new drafting. Pin retained reports and historical Python/contracts privately. Keep application `0.17.0-alpha.16` / `0.17.0a16`:only documents and descriptive protocol change. Protocol schema1.0 is separate. No tag/release.
-- [ ] **TS2D12-02 — Prepare scientific protocol.** Scientific agent owns `docs/PROTOCOLE-HYPOTHESES-T1.md`,English mirror,and `docs/protocols/t1-hypotheses.json`. Read fixed sources and explicitly pinned private JSON only if needed;real details only `local/s2d12-control/evidence-private.md`. Specify H1..H5,predictions/contradictions,controls/tolerances,ordering,stops and unknowns. No trial or pixel read,even synthetic.
-- [ ] **TS2D12-03 — Make preparation reproducible.** Documentation agent owns `docs/PREPARER-HYPOTHESES-T1.md`,English mirror,appended tutorial81 FR/EN and `docs/images/hypotheses-t1.svg`. Preserve80chapters. Accompanied age10 explanation,described image and fictional examples different from real values. Explain reading protocolJSON and identifying unexecuted trials. Match commands,units,criteria and limits FR/EN;project writing rules,no invented compliance/beginner trial.
-- [ ] **TS2D12-04 — Check without running trials.** Verification agent performs independent read-only review with private evidence under `local/s2d12-control/`. Check JSON,five IDs,not_executed status,matching grids/sizes/seeds/limits,links,SVG,tutorial prefixes,privacy and unchanged code/values/version. Documentary checks are not passed scientific tests. No new application Python/tests.
-- [ ] **TS2D12-05 — Review and deliver.** Coordinator keeps real findings private,publishes protocol and fictional diagrams only. Update README,ROADMAP,CHANGELOG,VERSIONING FR/EN;correct stale README/INSTALL version mentions without claiming a fresh installation. Review,PR,GitHub and clean-checkout synchronization. DITA gar-command manual unchanged because commands do not change. No agent Git.
-
-Completion:reviewable protocol,distinct hypotheses and explicit criteria,with no executed trial or established physical cause. Suggested first separate execution lot:field availability and algebraic branches,then H1 synthetic controls;H2/H4 and H5 follow their control gates. General survey,photometry and submissions remain separate. Report reading qualifies no clock,physical orientation,identity or motion.
+**Separate next stage.** Publish a complete execution plan, then check field availability and H3 algebraic branches.
+Start H1 with synthetic controls next; H2/H4 and H5 follow their own controls.
+Seal sources, dependencies, inputs, order, full counts and small batches before execution.
+Planned budgets: 600 seconds per batch, peak memory below 4 GiB, free RAM above 1 GiB and free disk above 3 GiB.
+Retain interruptions and every unrun case. This preparation authorises no real analysis or general survey.
+T1, UTC, orientation, identity, motion, photometry and submissions remain open.
 
 ## T1-S2D-11 — explain recorded refusals without new measurements
 

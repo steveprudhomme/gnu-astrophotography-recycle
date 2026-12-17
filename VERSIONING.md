@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-12 — préparation documentaire.** La version `0.17.0-alpha.16` / `0.17.0a16` reste inchangée. Les contrats exécutables et toutes les sources de code sont conservés. Le protocole descriptif possède son propre schéma `1.0`, avec essais non exécutés. Aucun tag ou release.
+
 **S2D-11 : `0.17.0-alpha.16` / `0.17.0a16`.** Nouveau diagnostic descriptif des rapports JSON, sans réadmission, ajustement ou image. Moteurs et seuils conservés ; aucun tag/release ou commande `gar` ajoutée. Diagnostics des rapports épinglés complets, sans réadmission ni lecture d’image ; nouveaux détails réels privés.
 
 **S2D-10 : `0.17.0-alpha.15` / `0.17.0a15`.** Nouveau raccord FITS et essai limité explicitement autorisé. Les moteurs et seuils restent conservés. Le contrôle du lecteur reste distinct de la qualification des images réelles. Aucun tag/release ou changement de commande `gar`. Contrat du lecteur et atelier fictif vérifiés ; essai réel limité complet, nouveaux résultats privés et non qualifiés scientifiquement.
@@ -83,7 +85,7 @@ Son branchement à la galerie inachevée reste local, avec patch ; aucune comman
 R29-C4 ajoute un diagnostic interne de couverture temporelle, son exemple et son guide FR/EN.
 Les profils et associations restent figés. Le nouveau champ préparatoire n'est pas encore un contrat public livré de `gar` ; version publique `0.16.0-alpha.1` conservée jusqu'à C5.
 
-Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique est dans [VERSION](VERSION) : **0.17.0-alpha.3**. La cible `0.17` ajoute la fouille locale expérimentale ; sa deuxième préversion corrige le registre et complète les explications sans changer les calculs historiques.
+Depuis le 17 novembre 2026, le projet applique [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). La version publique canonique se lit dans [VERSION](VERSION). Les mentions alpha.3 suivantes décrivent une livraison historique. La cible `0.17` ajoute la fouille locale expérimentale ; sa deuxième préversion corrige le registre et complète les explications sans changer les calculs historiques.
 
 ## Ce que la version décrit
 

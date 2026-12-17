@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1280" viewBox="0 0 760 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Préparer sans conclure — Prepare without concluding</title>
+  <desc id="desc">Schéma conceptuel fictif, sans mesure. Une carte déclare 9 mm et une règle fictive limite à 7 mm. La déclaration, la règle et une hypothèse restent distinctes. Préparer ensuite une intervention, des témoins et trois issues possibles : compatible, contraire ou indécidable. H1 à H5 restent préparées, non exécutées. Fictional conceptual diagram, without measurement. A card declares 9 mm and a fictional rule limits it to 7 mm. Keep declaration, rule and hypothesis separate. Then prepare an intervention, controls and three possible outcomes: compatible, contrary or inconclusive. H1 to H5 remain prepared, not executed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#183b56"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; fill:#142d43; font-size:23px}
+      .heading {font-size:29px;font-weight:bold}
+      .label {font-weight:bold}
+      .en {font-size:21px}
+      .card {fill:#fff;stroke:#183b56;stroke-width:3}
+      .flow {fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="1280" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Préparer sans conclure</text>
+  <text x="36" y="81" class="en">Prepare without concluding</text>
+  <text x="36" y="120">Exemple fictif / Fictional example</text>
+  <rect x="36" y="151" width="688" height="116" rx="12" class="card"/>
+  <text x="58" y="188" class="label">1. Déclaration / Declaration</text>
+  <text x="58" y="224">Carte : 9 mm / Card: 9 mm</text>
+  <text x="58" y="252" class="en">Nombre déclaré, aucune mesure / No measurement</text>
+  <path d="M380,268 V296" class="flow"/>
+  <rect x="36" y="308" width="688" height="116" rx="12" class="card"/>
+  <text x="58" y="345" class="label">2. Règle / Rule</text>
+  <text x="58" y="381">Limite fictive : 7 mm / Fictional limit: 7 mm</text>
+  <text x="58" y="409" class="en">9 &gt; 7 : refus déclaré / Declared refusal</text>
+  <path d="M380,425 V453" class="flow"/>
+  <rect x="36" y="465" width="688" height="116" rx="12" class="card"/>
+  <text x="58" y="502" class="label">3. Hypothèse / Hypothesis</text>
+  <text x="58" y="538">Règle graduée inclinée ? / Tilted ruler?</text>
+  <text x="58" y="566" class="en">Possible, pas démontré / Possible, not established</text>
+  <path d="M380,582 V610" class="flow"/>
+  <rect x="36" y="622" width="688" height="145" rx="12" class="card"/>
+  <text x="58" y="660" class="label">4. Plan avant essai / Plan before testing</text>
+  <text x="58" y="698">Une intervention, avec témoins</text>
+  <text x="58" y="728" class="en">One intervention, with controls</text>
+  <text x="58" y="754" class="en">Conserver chaque issue / Retain every outcome</text>
+  <path d="M380,768 V796" class="flow"/>
+  <rect x="36" y="808" width="688" height="185" rx="12" class="card"/>
+  <text x="58" y="845" class="label">5. Trois issues prévues / Three outcomes</text>
+  <text x="58" y="885">Compatible avec la prédiction / Compatible</text>
+  <text x="58" y="924">Contraire à la prédiction / Contrary</text>
+  <text x="58" y="963">Indécidable dans ce domaine / Inconclusive</text>
+  <path d="M380,994 V1022" class="flow"/>
+  <rect x="36" y="1034" width="688" height="139" rx="12" class="card"/>
+  <text x="58" y="1073" class="label">T1 : H1 · H2 · H3 · H4 · H5</text>
+  <text x="58" y="1111">Préparé, non exécuté</text>
+  <text x="58" y="1147" class="en">Prepared, not executed</text>
+  <text x="36" y="1221" class="en">Ce dessin ne contient aucun résultat de T1.</text>
+  <text x="36" y="1252" class="en">This diagram contains no T1 result.</text>
+</svg>

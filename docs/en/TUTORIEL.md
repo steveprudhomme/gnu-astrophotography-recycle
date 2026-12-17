@@ -5774,3 +5774,135 @@ No accessibility audit, WCAG conformity, verified school level or beginner trial
 **Short check.** Does a missing value equal zero? No.
 Can a refused required reference control block its whole group at all eight epochs? Yes.
 Do those consequences establish their physical cause? No.
+
+## 81. Prepare a hypothesis before running an experiment
+
+**Purpose.** Prepare comparisons to understand T1 blocks, without performing a new measurement.
+This step provides only a protocol; experiments H1 to H5 remain `not_executed`.
+The application version remains `0.17.0-alpha.16` and its package equivalent remains `0.17.0a16`.
+No `gar` command changes.
+
+The [illustrated guide](PREPARER-HYPOTHESES-T1.md) explains the path from age 10 with support.
+The [detailed protocol](PROTOCOLE-HYPOTHESES-T1.md) fixes grids, controls, criteria and stop conditions.
+These documents follow the [writing rules](REDACTION-ACCESSIBLE.md), without claiming conformity or a completed beginner trial.
+
+### Separate observation, rule and hypothesis
+
+A recorded observation describes what a report contains.
+A rule explains how the software refuses a value or group.
+A hypothesis proposes a mechanism to compare; it must predict compatible, contrary and inconclusive results.
+An explanation of refusal does not establish a physical cause.
+
+**Entirely fictional paper example.** A card declares `9 mm`, with a rule limit of `7 mm`.
+This refusal does not prove that the ruler was tilted.
+An unchanged reading would contradict this prediction; an unreadable scale would make the comparison inconclusive.
+These numbers describe neither T1 nor an experiment performed here.
+
+![Bilingual conceptual diagram: declaration, rule, hypothesis, plan and three possible outcomes; H1 to H5 not executed](../images/hypotheses-t1.svg)
+
+**Read without the image.** The fictional card declares `9 mm`, above a fictional limit of `7 mm`.
+The diagram separates this declaration, the refusal rule and a possible hypothesis.
+A plan comes before the experiment, with one intervention per comparison and controls.
+It retains three outcomes: compatible, contrary and inconclusive within the studied domain.
+The last box says “prepared, not executed” for H1 to H5.
+This diagram shows no observation or application screenshot.
+
+### Prepare five separate questions
+
+| ID | Prepared question | Limit to retain |
+|---|---|---|
+| H1 | Does the numerical starting point influence the result? | Keep the guide, window, mask, weights and bounds fixed; do not choose the best start. |
+| H2 | Is the centre weakly constrained, with coupled shape and background? | Reoptimize nuisance parameters from the same baseline; check zero displacement. |
+| H3 | Does the scalar noise proxy change formal covariance? | Examine the algebraic branch and its residual floor; a decrease alone establishes nothing. |
+| H4 | Does a mask or asymmetry change the result? | Compare one factor at a time within the paired matrix; retain the main component centre. |
+| H5 | Does geometry amplify an error at the control? | The prepared envelope is diagnostic, without an instrumental-error meaning or an established real cause. |
+
+A control is a comparison case fixed before the experiment.
+The five hypotheses can coexist; a small grid gives no cause probability.
+Historical limits remain `0.5 pixel` for formal uncertainty and sensitivity, `5` for the weighted residual proxy.
+The registration control retains `1.5 pixel`; other criteria stay intact.
+Diagnostic tolerances of `1e-3 pixel` and `1e-6` relative objective replace no admission limit.
+Relative objective is `abs(Qa-Qb)/max(1,abs(Qa),abs(Qb))`; every disagreement must be reported before interpretation.
+
+The future bank plans `72` base images of `81×81` pixels, with `8` conditions and `8` noisy realizations per condition.
+It also includes one noiseless control per condition.
+PCG64 seeds follow `2026121612 + 100*c + r`, for `c=0..7` and `r=0..7`.
+H4 plans `32` cells on four bases, including `28` additional derivatives; no image is created here.
+Four mask states are crossed with two asymmetry states, with paired comparisons changing only one factor.
+The `3×3` dilation applies to the whole native mask, before parity selection; it can remove neighbours from another group.
+Its effect alone establishes neither saturation nor blended sources.
+
+### Read only the public protocol
+
+**Conditions.** Open PowerShell at the project root.
+These commands read only the public JSON; they follow no path it contains.
+They generate no image and run no fit.
+No Python, FITS, NPY, USB or astronomical catalogue is required.
+
+1. Load the protocol.
+
+```powershell
+$protocole = Get-Content .\docs\protocols\t1-hypotheses.json -Raw | ConvertFrom-Json
+```
+
+**Check.** Reading ends without error; a readable document is not scientific evidence.
+
+2. Read its status and versions.
+
+```powershell
+$protocole | Select-Object schema, schema_version, status, application_version, experiments_executed, synthetic_images_generated | ConvertTo-Json
+```
+
+**Check.** The schema is `gar-t1-hypotheses-protocol`, with document version `1.0` and application version `0.17.0-alpha.16`.
+`status` is `not_executed`, `experiments_executed` is `false` and `synthetic_images_generated` is `0`.
+These are preparatory declarations, without experiment results.
+
+3. Read the hypotheses and their statuses.
+
+```powershell
+$protocole.hypotheses | Select-Object id, status | Format-Table -AutoSize
+```
+
+**Check.** Exactly `H1`, `H2`, `H3`, `H4`, `H5` appear, all not executed.
+
+4. Read the bank, interventions and gates.
+
+```powershell
+$protocole.common_bank | ConvertTo-Json -Depth 12
+$protocole.hypotheses | ConvertTo-Json -Depth 20
+$protocole.numerical_comparison | ConvertTo-Json -Depth 8
+$protocole.execution_gates | ConvertTo-Json -Depth 12
+```
+
+**Check.** Separate the `72` planned bases, the `28` additional H4 derivatives and the `0` generated images.
+Compare the content with the detailed protocol before any separately authorized execution lot.
+
+### Retain unknowns and refusals
+
+If the file is missing, check the root and exact path; do not look for a replacement observation.
+If a field is missing or different, retain the message and request a protocol review.
+An absent field never equals zero.
+An inconclusive control leads to “inconclusive within this domain”, with its limits.
+
+No star, reference, guide, role, alias or historical decision is replaced.
+No threshold is tuned to make a refusal accepted.
+A future execution will have its own plan before results, retaining all controls and incidents.
+Real details stay private; public status for this step is limited to “prepared”.
+This preparation qualifies neither UTC, physical orientation, identity, motion nor an instrumental cause.
+T1, the archive survey, photometry and submissions remain separate work.
+
+**Short check.** A rule explains a decision; it does not establish a cause.
+A contrary result must remain visible.
+`not_executed` means neither a successful nor a failed experiment: it means the experiment was not executed.
+
+### Document checks of 16 December 2026
+
+The four PowerShell reads above were executed on the public protocol.
+They find H1 to H5 not executed, `false` for experiments, `0` generated images and `72` planned bases.
+FR/EN commands are identical; prefixes of the previous 80 chapters are retained byte for byte.
+The SVG XML was read and its local `760×1280`-pixel render inspected, without clipped text.
+A local `380`-pixel column keeps the description readable when the image shrinks.
+The first narrow framing clipped the content; the explicit column corrects the review render.
+SVG text contrasts are `13.14:1` on the light background and `14.13:1` on white.
+Traces remain in `local/s2d12-control/docs/`; these document checks are not scientific experiments.
+The review is neither a GitHub reader keyboard trial, a global audit nor a beginner trial.

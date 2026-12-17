@@ -6,31 +6,55 @@ Les phases sont ordonnées par dépendances et critères de sortie, sans échéa
 
 ## T1-S2D-12 — préparer des hypothèses vérifiables, sans les exécuter
 
-Départ : PR #57 (`6c13c0c`), version `0.17.0-alpha.16`. Mandat courant : préparer les hypothèses expliquant les blocages de T1. Cette livraison fournit un protocole et ses critères, sans nouvelle expérience, mesure, analyse de pixels ou correction applicative. Les seuls constats réels viennent des JSON S2D-10/S2D-11 conservés et épinglés. Aucun FITS, NPY, USB ou catalogue ouvert ; aucune nouvelle copie d'observation ou écriture D:.
+**Livraison documentaire du 16 décembre 2026.** Le protocole est préparé ; les cinq essais restent `not_executed`.
+Aucune cause physique n’est établie et aucun nouvel essai n’est lancé.
+La version applicative reste `0.17.0-alpha.16` / `0.17.0a16` ; le schéma descriptif du protocole vaut `1.0`.
 
-**Séparer les niveaux.** Un refus enregistré, une explication de règle et une hypothèse physique sont trois objets différents. Conserver guides, rôles, alias, E0, seuils, moteurs, recettes, scores et résultats historiques. Aucun remplacement d'étoile ou de référence, sélection du meilleur départ ou réadmission rétroactive. Chaque future variante expérimentale aurait un identifiant distinct et des sorties nouvelles ; aucune ne devient implicitement une nouvelle production. Le statut des essais préparés est toujours « non exécuté ».
+Départ : PR #57 (`6c13c0c`). Le plan a été committé et publié avant la rédaction détaillée.
+Commits vérifiés à distance : `ff23e9607b3853984b1fcc6285bac708ff5ad545`, puis clarification `a1895b7f40e7a7701267a77ea8bf759009790e34`.
+Les constats réels viennent seulement des deux rapports JSON S2D-10/S2D-11 explicitement épinglés ; leurs détails restent privés.
+Aucun chemin embarqué, FITS, NPY, USB ou catalogue n’a été ouvert. Aucune copie d’observation ou écriture D:.
 
-**Cinq hypothèses à départager.** H1 : dépendance numérique au point de départ. H2 : faible information du centre, couplé à la forme et au fond. H3 : influence du proxy scalaire de bruit sur la covariance formelle. H4 : sensibilité au retrait de pixels, à distinguer d'un défaut de modèle asymétrique. H5 : amplification géométrique au contrôle, à distinguer d'un désaccord local du contrôle ou du modèle rigide. Une hypothèse peut rester indécidable ou coexister avec une autre.
+| Hypothèse préparée | Comparaison prévue |
+|---|---|
+| H1 — Départ numérique | Cinq départs internes, sans déplacer le guide ni changer les pixels |
+| H2 — Information du centre | Centre imposé, forme et fond réoptimisés depuis la même base |
+| H3 — Proxy scalaire de bruit | Branche algébrique, puis facteurs `0.5/1/2` à données fixes |
+| H4 — Masque et asymétrie | Quatre masques croisés avec deux états d’asymétrie ; comparaisons appariées |
+| H5 — Géométrie du contrôle | Perturbation d’un repère, puis de chaque contrôle séparément |
 
-**Contraintes issues des sources.** D7 utilise un seul proxy de bruit par groupe, fixé entre variantes. À optimum fixé et contrôles numériques valides, la covariance est proportionnelle à `max(s²,S0/nu)` fois l'inverse du produit du Jacobien brut. Un simple changement uniforme de poids ne change pas l'optimum en arithmétique exacte. Sous le plancher résiduel, diminuer le proxy ne réduit pas cette covariance. Tout écart numérique éventuel relève aussi de H1 ; aucun essai « baisser le bruit jusqu'à admission » n'est prévu. La dilatation 3×3 de D7 agit sur le masque invalide natif complet avant sélection de parité ; elle peut retirer des voisins d'un autre groupe. Ne pas inférer une saturation ou un mélange stellaire de ce seul effet. Le marqueur d'extrapolation de D8 reste descriptif, sans seuil nouveau.
+Les [critères techniques FR/EN](docs/PROTOCOLE-HYPOTHESES-T1.md) fixent témoins, prédictions, observations contraires et cas indécidables.
+Le [JSON descriptif](docs/protocols/t1-hypotheses.json) reprend grilles, graines, sources, ordre et budgets futurs.
+Le [guide illustré](docs/PREPARER-HYPOTHESES-T1.md) explique comment lire ces déclarations sans exécuter les essais.
 
-**Banc futur commun, à conserver hors de cette livraison.** Images synthétiques 81×81, fond 8000 ADU, gaussiennes séparables intégrées par une formule indépendante, sans PRF de production. Deux phases de centre (40.25,40.75)/(40.65,40.10), deux largeurs 1.6/2.8 pixels, deux coefficients de flux par groupe 80000/200000 ADU : huit conditions, ordre phase puis largeur puis flux. Décalages de groupe [(-.2,.1),(.3,-.2),(.1,.4),(-.3,-.1)]. Huit réalisations bruitées par condition, sigma250 ADU, PCG64 graines `2026121612+100*c+r`, c=0..7, r=0..7, plus une image sans bruit par condition : 72 images prévues. Toutes les réalisations restent comptées. Il s'agit de contrôles de mécanisme dans un modèle fictif, pas d'une estimation des performances Seestar.
+**Comptes préparatoires.** Le banc commun prévoit 72 bases fictives, sans aucune image générée ici.
+H4 prévoit 32 cellules sur quatre bases, dont 28 dérivés supplémentaires.
+Les interventions prévoient H1 : 1440 cas ; H2 : 400 cellules ; H3 : 864 cas ; H4 : 256 cas de masque ; H5 : 33 cas de coordonnées.
+Ces nombres ne sont pas des résultats ; les six perturbations nulles répétées de H5 ne sont pas indépendantes.
+Le futur lot devra aussi compter ses témoins, bases réutilisées et états complets.
 
-**Interventions futures distinctes.** H1 : guide/fenêtre/masque/poids/bornes fixes ; seul le départ interne du centre change parmi (0,0),(−1,0),(1,0),(0,−1),(0,1) pixels autour du guide, pas le guide lui-même. H2 : sous-ensemble fixé c=0/7, réalisation r=0 et témoin sans bruit ; profiler l'objectif sur une grille relative au centre de base [−.5,−.25,0,.25,.5]², en réoptimisant les paramètres de nuisance selon une procédure distincte, puis comparer la courbure locale. Une nuisance fixée ne démontre pas un gain de précision. H3 : examiner d'abord la branche conservée RSS pondérée/degrés de liberté ; future variation scalaire [.5,1,2]×proxy en gardant médiane du fond, données et tout autre réglage fixes, sans effet rétroactif sur l'admission. H4 : sur ces contrôles, comparer masque natif/dilaté avec anomalie à (43,40), NaN puis65000 ADU, et même effectif à (47,44), pour distinguer type/position/perte d'information ; ajouter séparément une composante gaussienne de flux10% à (+2,0) pixels, sans la mélanger aux autres interventions. H5 : coordonnées fictives seules, triangle F=(0,0),(100,0),(0,100), contrôles C=(25,25)/(150,100), rotation0.2degré et translation(1,−1) ; perturber un composant de repère à la fois [−.1,−.03,0,.03,.1]pixel, puis contrôle seul par (1.6,0). Conserver tous les vecteurs obtenus. La possibilité géométrique ne prouve pas la cause réelle.
+**Décisions conservées.** Guides, rôles, alias, E0, moteurs, seuils et résultats historiques restent intacts.
+Aucun meilleur départ sélectionné, remplacement de référence ou réadmission rétroactive.
+Les tolérances diagnostiques `1e-3` pixel et `1e-6` relatif ne remplacent aucun seuil historique.
+Une erreur formelle plus petite ne démontre pas une meilleure mesure ; plusieurs hypothèses peuvent coexister.
+Les contrôles indécidables restent indécidables, sans probabilité de cause ni précision instrumentale annoncée.
 
-**Critères et limites à écrire avant exécution.** Le protocole précisera les comparaisons, témoins négatifs/positifs, résultats attendus sous chaque hypothèse, observations contraires et cas indécidables. Distinguer les bornes d'admission historiques (0.5pixel,1.5pixel et autres critères intacts) des tolérances de comparaison diagnostique. Pour les comparaisons numériques préparatoires : distance de centre1e−3pixel et objectif relatif1e−6, définies comme repères de cohérence, sans portée instrumentale ; tout désaccord doit être rapporté avant interprétation. Une baisse d'une erreur formelle seule ne constitue jamais une preuve. Aucune probabilité de cause ou signification statistique n'est attribuée à une petite grille. Si les contrôles ne départagent pas les hypothèses, conclure « indécidable dans ce domaine ».
+- [x] **TS2D12-01 — Publier et préserver.** Coordinateur : plan puis clarification publiés et vérifiés ; rapports privés épinglés et 266 fichiers de code, contrats et version conservés.
+- [x] **TS2D12-02 — Préparer le protocole scientifique.** Agent scientifique : protocoles FR/EN, JSON et note privée. Sources fixes et deux JSON épinglés seulement ; aucun pixel ou essai.
+- [x] **TS2D12-03 — Rendre la préparation reproductible.** Agent documentaire : guides FR/EN, chapitre 81 des tutoriels et SVG décrit. Les 80 chapitres précédents sont conservés ; commandes identiques dans les deux langues.
+- [x] **TS2D12-04 — Vérifier sans exécuter les essais.** Agent de vérification : revue indépendante des statuts, nombres, liens, grilles, confidentialité et conservation. Contrôles documentaires, sans tests scientifiques réussis revendiqués.
+- [x] **TS2D12-05 — Revue et livraison.** Coordinateur : intégration, revue, commit et publication ; README, INSTALL, CHANGELOG, VERSIONING et ROADMAP FR/EN synchronisés. Aucun Git par agent, tag ou release.
 
-**Clarification préalable du protocole détaillé.** H2 : même vecteur initial des paramètres de nuisance issu de l'unique baseline pour chaque cellule, mêmes bornes/tolérances et poids ; aucune initialisation depuis la cellule voisine. Si une cellule dépasse les bornes du centre, la garder non exécutable, sans clipping. À décalage nul, l'objectif doit reproduire le baseline selon la tolérance prévue, sinon arrêter l'interprétation. Objectif relatif = `abs(Qa-Qb)/max(1,abs(Qa),abs(Qb))`.
+Les preuves documentaires restent dans `local/s2d12-control/`, ignoré.
+Le rendu du SVG et une colonne étroite ont été examinés ; aucun audit global ou essai débutant n’est revendiqué.
+Le manuel DITA des commandes `gar` reste inchangé, car aucune commande ne change.
 
-H4 : « séparément » désigne des facteurs contrôlés, pas l'absence d'un témoin d'interaction. Fixer le sous-ensemble c=0/7 avec r=0 et sans bruit (quatre bases). Croiser masque M0/M1/M2/M3 avec composante asymétrique A0/A1 : huit cellules appariées par base,32 images/cellules prévues dont28 dérivés supplémentaires aux bases communes. M0=aucune anomalie ; M1=NaN(43,40) ; M2=65000(43,40) ; M3=NaN(47,44). A0=aucun ajout ; A1=gaussienne de même largeur à(+2,0),flux10% du coefficient principal, ajoutée avant le même bruit. La composante principale et son centre restent conservés ; ne pas appeler ce centre celui du mélange. Comparer l'effet du masque à asymétrie fixée, puis l'effet de l'asymétrie à masque fixé. Cette interaction ne démontre aucune cause réelle. La banque commune compte toujours72 bases ; ne pas confondre bases et dérivés. Pour H5, l'enveloppe des perturbations n'est pas un intervalle d'erreur instrumentale ; son échec ne réfute pas toute amplification géométrique possible.
-
-- [ ] **TS2D12-01 — Publier et préserver.** Coordinateur : plan FR/EN committé, publié et vérifié avant nouvelle rédaction. Épingler les rapports et toutes les sources Python/contrats historiques en privé. Conserver la version applicative `0.17.0-alpha.16` / `0.17.0a16`, car seuls documents et protocole descriptif changent ; schéma du protocole `1.0` distinct. Aucun tag/release.
-- [ ] **TS2D12-02 — Préparer le protocole scientifique.** Agent scientifique : `docs/PROTOCOLE-HYPOTHESES-T1.md`, miroir EN et `docs/protocols/t1-hypotheses.json`. Lire seulement les sources fixes et les JSON privés explicitement épinglés si nécessaire ; détails réels uniquement dans `local/s2d12-control/evidence-private.md`. Détailler H1..H5, observations pour/contre, contrôles et tolérances, ordre de passage, arrêts et inconnues. Aucun essai ou lecture de pixels, même fictifs.
-- [ ] **TS2D12-03 — Rendre la préparation reproductible.** Agent documentaire : `docs/PREPARER-HYPOTHESES-T1.md`, miroir EN, append tutoriel81 FR/EN et `docs/images/hypotheses-t1.svg`. Préserver les80chapitres. Expliquer accompagné dès10ans, avec image décrite et exemple fictif distinct des valeurs réelles. Montrer comment lire le protocole JSON et reconnaître un essai non exécuté. Commandes, unités, critères et limites synchronisés FR/EN ; normes de rédaction habituelles, aucune conformité ou essai débutant inventé.
-- [ ] **TS2D12-04 — Vérifier sans exécuter les essais.** Agent de vérification : revue indépendante en lecture seule, preuves sous `local/s2d12-control/`. Vérifier JSON bien formé, cinq IDs, statut non exécuté, grilles/tailles/graines et bornes identiques dans les deux langues, liens, SVG, préfixes du tutoriel, confidentialité et absence de changement de code/valeurs/version. Les vérifications documentaires ne sont pas des tests scientifiques réussis. Pas de fichiers Python ou tests applicatifs nouveaux.
-- [ ] **TS2D12-05 — Revue et livraison.** Coordinateur : garder les constats privés, publier seulement le protocole et les schémas fictifs. Actualiser README, ROADMAP, CHANGELOG et VERSIONING FR/EN ; corriger les mentions de version périmées signalées dans README et INSTALL, sans prétendre refaire une installation. Revue, PR et synchronisation de GitHub et des copies propres. Le manuel DITA des commandes gar reste inchangé, car aucune commande ne change. Aucun Git par agent.
-
-Fin : protocole prêt à examiner, hypothèses distinctes et critères explicites, aucun essai exécuté ou cause physique déclarée. Première priorité proposée pour un lot d'exécution séparé : disponibilité des champs et branches algébriques, puis H1 sur témoins synthétiques ; H2/H4 et H5 suivent leurs portes de contrôle. La grande fouille, la photométrie et les soumissions restent distinctes. Les lectures de rapports ne qualifient aucune horloge, orientation physique, identité ou mobilité.
+**Prochaine étape distincte.** Publier un plan d’exécution complet, puis vérifier les champs disponibles et les branches algébriques de H3.
+Commencer ensuite par H1 sur témoins synthétiques ; H2/H4 et H5 suivent leurs propres contrôles.
+Sceller sources, dépendances, entrées, ordre, comptes complets et petits lots avant exécution.
+Budgets prévus : 600 secondes par lot, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio et disque libre supérieur à 3 Gio.
+Conserver les interruptions et chaque cas non exécuté. Cette préparation n’autorise aucune analyse réelle ou fouille générale.
+T1, UTC, orientation, identité, mobilité, photométrie et soumissions restent ouverts.
 
 ## T1-S2D-11 — expliquer les refus enregistrés, sans nouvelle mesure
 

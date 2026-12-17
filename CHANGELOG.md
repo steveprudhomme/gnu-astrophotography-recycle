@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## Documentation — protocole T1-S2D-12, 16 décembre 2026
+
+- Préparer cinq hypothèses vérifiables et leurs critères : départ numérique, information du centre, bruit scalaire, masque/modèle, géométrie du contrôle.
+- Les essais restent non exécutés. Aucun code applicatif, moteur, seuil, source, résultat ou fichier de version modifié.
+- Banque future de 72 bases synthétiques ; H4 prépare 32 cellules appariées, dont 28 dérivés supplémentaires. Données réelles détaillées privées.
+- Protocole FR/EN et JSON descriptif, guide illustré et tutoriel 81. Version applicative `0.17.0-alpha.16` / `0.17.0a16` conservée ; schéma du protocole `1.0` distinct.
+- Mentions courantes de version synchronisées dans README et INSTALL, sans nouvelle installation, expérience, tag ou release.
+
 ## 0.17.0-alpha.16 — diagnostic des refus enregistrés, 16 décembre 2026
 
 - Nouveau diagnostic JSON descriptif, sans images, calculateur, recalage ou modification de décision. Raisons connues/inconnues et valeurs absentes conservées ; les seuils ne sont pas réévalués.

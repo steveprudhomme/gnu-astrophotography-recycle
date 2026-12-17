@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## Documentation — T1-S2D-12 protocol, 16 December 2026
+
+- Prepare five testable hypotheses and criteria: numerical start, centre information, scalar noise, mask/model, and control geometry.
+- Trials remain not executed. No application code, engine, threshold, source, result or version file changes.
+- Future bank of 72 synthetic bases; H4 prepares 32 paired cells including 28 additional derivatives. Detailed real data stay private.
+- FR/EN protocol and descriptive JSON, illustrated guide and tutorial81. Retain application `0.17.0-alpha.16` / `0.17.0a16`; separate protocol schema `1.0`.
+- Synchronize current version mentions in README/INSTALL without a new installation, experiment, tag or release.
+
 ## 0.17.0-alpha.16 — recorded-refusal diagnosis, 16 December 2026
 
 - Descriptive JSON diagnosis without images, numerical engines, registration or changed decisions. Known/unknown reasons and missing values retained; criteria are not reevaluated.
