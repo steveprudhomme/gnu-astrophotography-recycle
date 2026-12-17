@@ -19,6 +19,7 @@ Never read or hash generator truth, including during final assembly.
 Pin manifest, two prediction batches and seals before pixels; check their complete inputs/results.
 Fix each grid axis to `[-0.5,-0.25,0,0.25,0.5]` native pixel around the retained fitted centre.
 Plan 400 cells: first execute sixteen included zero cells, then four batches of 96 other cells.
+Within each batch, traverse groups 00/01/10/11, then ascending delta_x and ascending delta_y; omit the previously computed zero.
 A cell outside historical `guide±6` bounds is not executable, with its reason; do not move or replace it.
 
 **Separate intervention.** `examples/profile_stellar_centre_information.py` provides `prepare`, `zero`, `profile` and `compare`.

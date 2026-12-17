@@ -18,6 +18,7 @@ La vérité du générateur n’est ni lue ni hachée, y compris lors de l’ass
 Épingler manifeste, deux lots de prédictions et leurs sceaux avant les pixels ; vérifier leurs entrées et résultats complets.
 La grille fixe chaque axe à `[-0.5,-0.25,0,0.25,0.5]` pixel autour du centre ajusté conservé.
 400 cellules prévues : exécuter d’abord les seize zéros inclus, puis quatre lots de 96 autres cellules.
+Dans chaque lot, parcourir les groupes 00/01/10/11, puis delta_x croissant et delta_y croissant ; omettre le zéro déjà calculé.
 Une cellule hors des bornes historiques `guide±6` est non exécutable, avec sa raison ; ne pas la déplacer ou remplacer.
 
 **Intervention distincte.** `examples/profile_stellar_centre_information.py` fournit `prepare`, `zero`, `profile` et `compare`.
