@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.16 — recorded-refusal diagnosis, 16 December 2026
+
+- Descriptive JSON diagnosis without images, numerical engines, registration or changed decisions. Known/unknown reasons and missing values retained; criteria are not reevaluated.
+- Plan published before code, stabilized sources `89ad27cc` published before application. Clean export: 783 verified Git contents, excluding16 public FITS. Clean tests:17 passed and one symbolic-link skip because Windows privilege is unavailable.
+- Declared public example:38 accepted profiles,158 measurement groups,794 accepted variants,2 refused,4 skipped;15 accepted registrations,1 refused,16 unavailable. These states are written fiction without pixels/fitting. Two E0 identities are constructed.
+- Diagnoses of the example and both S2D-10 reports return0 with unchanged sources/inputs. No embedded paths followed or numerical/image imports; software rules distinguished from physical hypotheses.
+- Diagnosis of the real report complete; new details, counts, values and plots stay private. No threshold, guide, reference, historical result or parent source changed.
+- Illustrated FR/EN guide and tutorial80,79 chapters retained. Consistent Python `0.17.0a16`; no USB,catalogue,tag/release or added `gar` command. T1 stays open.
+
 ## 0.17.0-alpha.15 — guided trial on FITS copies, 16 December 2026
 
 - Separate S1 FITS → D7 profiles → D8 registration connection, retaining parents and thresholds. Plan published before code; guides and role aliases sealed.

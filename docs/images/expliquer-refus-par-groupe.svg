@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 830" role="img" aria-labelledby="title description">
+  <title id="title">Refus déclarés et conséquences / Declared refusals and consequences</title>
+  <desc id="description">Schéma fictif sans pixels ou ajustement. E0 F2 parity_01 : incertitude 0.8 pixel, borne 0.5 ; quatre sensibilités non exécutées. E0 C2 parity_00 radius_14 : distance 0.9 pixel, borne 0.5. Chaque référence refusée bloque huit recalages sans R/T. E5 parity_11 C1 : résidu 2.4 pixels, borne 1.5 ; un autre recalage refusé. Les décisions enregistrées font autorité. Fictional diagram without pixels or fitting. Each of two refused references blocks eight registrations with no R/T. The later control refuses one other registration. Recorded decisions remain authoritative.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#263847"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#172b3a;font-size:18px}.small{font-size:16px}.heading{font-size:23px;font-weight:bold}.label{font-weight:bold}.card{fill:#fff;stroke:#263847;stroke-width:2}.blocked{fill:#fff3d6;stroke:#744d00;stroke-width:2}.later{fill:#eaf1fb;stroke:#244d78;stroke-width:2}.arrow{stroke:#263847;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="900" height="830" fill="#ffffff"/>
+  <text x="28" y="36" class="heading">Un carnet de décisions / A decision notebook</text>
+  <text x="28" y="65">EXEMPLE FICTIF / FICTIONAL EXAMPLE — JSON, sans pixels / no pixels</text>
+  <text x="28" y="95" class="small">Valeur + borne conservée + décision enregistrée / Value + retained limit + recorded decision</text>
+
+  <rect x="28" y="118" width="405" height="190" rx="8" class="card"/>
+  <text x="44" y="147" class="label">1. E0 / F2 / parity_01</text>
+  <text x="44" y="178">Primaire refusé / Primary refused</text>
+  <text x="44" y="209">Incertitude / Uncertainty : 0.8 pixel</text>
+  <text x="44" y="240">Borne / Limit : 0.5 pixel</text>
+  <text x="44" y="270" class="small">4 sensibilités non exécutées / 4 not run</text>
+  <text x="44" y="294" class="small">≠ 4 nouvelles causes / ≠ 4 new causes</text>
+  <path d="M 435 211 L 477 211" class="arrow"/>
+  <rect x="485" y="135" width="387" height="157" rx="8" class="blocked"/>
+  <text x="501" y="165" class="label">parity_01 : 8 indisponibilités</text>
+  <text x="501" y="195">8 unavailable registrations</text>
+  <text x="501" y="225">E0 → E7 : blocage / blocked</text>
+  <text x="501" y="255">R/T absents / absent</text>
+  <text x="501" y="280" class="small">Référence requise / Required reference</text>
+
+  <rect x="28" y="334" width="405" height="190" rx="8" class="card"/>
+  <text x="44" y="363" class="label">2. E0 / C2 / parity_00</text>
+  <text x="44" y="394">radius_14 : refusé / refused</text>
+  <text x="44" y="425">Distance : 0.9 pixel</text>
+  <text x="44" y="456">Borne / Limit : 0.5 pixel</text>
+  <text x="44" y="487" class="small">Contrôle obligatoire de référence</text>
+  <text x="44" y="511" class="small">Required reference control</text>
+  <path d="M 435 427 L 477 427" class="arrow"/>
+  <rect x="485" y="351" width="387" height="157" rx="8" class="blocked"/>
+  <text x="501" y="381" class="label">parity_00 : 8 indisponibilités</text>
+  <text x="501" y="411">8 unavailable registrations</text>
+  <text x="501" y="441">E0 → E7 : blocage / blocked</text>
+  <text x="501" y="471">R/T absents / absent</text>
+  <text x="501" y="496" class="small">Contrôle requis / Required control</text>
+
+  <rect x="28" y="551" width="405" height="150" rx="8" class="card"/>
+  <text x="44" y="580" class="label">3. E5 / C1 / parity_11</text>
+  <text x="44" y="611">Contrôle tardif / Later control</text>
+  <text x="44" y="642">Résidu / Residual : 2.4 pixels</text>
+  <text x="44" y="673">Borne / Limit : 1.5 pixel</text>
+  <path d="M 435 625 L 477 625" class="arrow"/>
+  <rect x="485" y="566" width="387" height="120" rx="8" class="later"/>
+  <text x="501" y="596" class="label">1 autre recalage refusé</text>
+  <text x="501" y="626">1 other registration refused</text>
+  <text x="501" y="656">E5 / parity_11 seulement / only</text>
+
+  <text x="28" y="743" class="label">Absent ≠ zéro / Missing ≠ zero</text>
+  <text x="28" y="774">Expliquer une règle ≠ prouver une cause physique.</text>
+  <text x="28" y="804">Explaining a rule ≠ establishing a physical cause.</text>
+</svg>

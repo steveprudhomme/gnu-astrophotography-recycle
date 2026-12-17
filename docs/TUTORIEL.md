@@ -5607,3 +5607,166 @@ Le jalon `T1` et la grande fouille restent ouverts.
 Un refus scientifique reste un résultat utile, distinct d’un incident technique.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables dans les deux langues.
 Aucun audit d’accessibilité, essai débutant ou conformité globale n’est annoncé.
+
+## 80. Expliquer un refus sans refaire la mesure
+
+**But.** Comprendre les décisions d’un rapport conservé, sans ouvrir d’image ou relancer un ajustement.
+Le [guide des refus par groupe](EXPLIQUER-REFUS-PAR-GROUPE.md) détaille le contrat et le dépannage.
+L’exercice public écrit des états JSON fictifs ; il ne crée aucun pixel et ne mesure aucune étoile.
+JSON est un format de texte organisant des valeurs et des listes.
+Aucun FITS, NPY, accès USB ou service astronomique n’est nécessaire.
+Le parcours accompagné dès 10 ans reste un objectif, sans essai enfant ou niveau scolaire vérifié.
+Le repère du début du secondaire est distinct.
+
+### Imaginer un carnet avec huit feuilles
+
+Imagine huit feuilles nommées `E0` à `E7`.
+Chacune porte cinq repères, répartis en quatre groupes de mesure séparés.
+Chaque groupe contient une variante primaire et quatre sensibilités déjà prévues.
+Une sensibilité vérifie une autre configuration ; ici, nous relisons seulement son état.
+
+Trois repères `F1/F2/F3` servent au calcul du recalage.
+Deux contrôles `C1/C2` le vérifient sans participer au calcul.
+Le recalage rapproche des coordonnées avec une rotation `R` et un déplacement `T` propres à chaque groupe.
+Il ne crée aucun centre commun ou déplacement global entre groupes.
+
+Si une fiche obligatoire est refusée dans la référence `E0`, les huit recalages de son groupe deviennent indisponibles.
+Un contrôle de référence obligatoire peut aussi bloquer ces huit états.
+Un refus de contrôle à une époque ultérieure reste distinct de cette propagation.
+
+![Schéma fictif : deux groupes bloqués par la référence et un autre recalage refusé par un contrôle tardif](images/expliquer-refus-par-groupe.svg)
+
+**Lire sans image.** `E0/F2/parity_01` porte une incertitude déclarée de `0.8` pixel ; la borne conservée est `0.5` pixel.
+Ses quatre sensibilités non exécutées ne sont pas quatre nouvelles causes primaires.
+`E0/C2/parity_00/radius_14` porte une distance déclarée de `0.9` pixel ; la borne est `0.5` pixel.
+Ces deux références bloquent chacune huit recalages, sans `R/T`.
+Enfin, `E5/parity_11/C1` porte un résidu déclaré de `2.4` pixels ; la borne est `1.5` pixel.
+Il refuse un autre recalage, sans bloquer les huit époques de ce groupe.
+Ce dessin explique la recette fictive ; il ne représente aucune observation réelle.
+
+### Lire une valeur sans inventer une nouvelle décision
+
+Une valeur, une borne et une décision sont trois renseignements distincts.
+La décision enregistrée fait autorité ; un nombre sous une borne ne démontre pas l’admission.
+Une valeur absente reste absente, jamais zéro.
+Les seuils restent figés : `0.5` pixel pour l’incertitude formelle et la distance de sensibilité.
+Le proxy de résidu pondéré garde la borne `5`, sans unité pixel.
+Le résidu de contrôle du recalage garde la borne `1.5` pixel.
+Un proxy est un indicateur ; il ne mesure pas une erreur absolue sur le ciel.
+
+Une raison inconnue reste « non mappée », avec son texte exact.
+Le diagnostic ne devine ni cause physique ni correctif.
+Une identité `E0` admise reste construite par définition, sans contrôle indépendant.
+Le marqueur d’extrapolation reste descriptif, sans nouveau seuil.
+Aucune covariance entre groupes ou incertitude absolue n’est déduite.
+
+### Refaire les deux phases sans image
+
+**Conditions.** Ouvrir PowerShell à la racine du projet, avec l’interpréteur `.venv` préparé.
+Le nouvel outil utilise uniquement la bibliothèque standard Python.
+Choisir des sorties neuves sous `local/`, sans lien symbolique ou point de réanalyse.
+Garder les sources intactes ; l’ancien atelier FITS n’est pas un préalable.
+
+Une surveillance extérieure suit le vrai processus Python pendant chaque phase.
+La limite est `600` secondes, avec pic inférieur à `4` Gio et plus de `1` Gio de RAM disponible.
+Garder plus de `3` Gio d’espace disque libre ; arrêter sur incident et conserver les preuves.
+Les commandes seules ne fournissent pas cette surveillance.
+
+1. Créer l’exemple déclaré dans une sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_stellar_parity_refusals.py demo local/refus-par-groupe-demo/fixture
+$LASTEXITCODE
+```
+
+**À vérifier.** La création complète rend `0` et écrit `fixture.json`.
+Son schéma est `gar-stellar-parity-refusal-fixture-1`, explicitement sans pixels ou ajustement.
+
+2. Calculer l’empreinte du seul rapport choisi.
+
+```powershell
+$empreinte = (Get-FileHash .\local\refus-par-groupe-demo\fixture\fixture.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinte
+```
+
+**À vérifier.** L’empreinte SHA-256 contient `64` caractères hexadécimaux représentant les octets du fichier.
+
+3. Diagnostiquer ce rapport vers une autre sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_stellar_parity_refusals.py diagnose local/refus-par-groupe-demo/fixture/fixture.json --expected-sha $empreinte --output local/refus-par-groupe-demo/diagnostic
+$LASTEXITCODE
+```
+
+**À vérifier.** Le diagnostic complet rend `0` et crée `diagnosis.json`, `report.md` bilingue et `reasons.svg`.
+Les refus sont conservés ; `0` ne signifie pas que toutes les mesures sont admises.
+Un code `2` signale un incident technique ; conserver son message et les fichiers partiels.
+Le diagnostic ne suit aucun chemin d’image, plan, figure ou preuve inscrit dans le rapport.
+
+4. Lire les objets comptés et leurs états.
+
+```powershell
+$diagnostic = Get-Content .\local\refus-par-groupe-demo\diagnostic\diagnosis.json -Raw | ConvertFrom-Json
+$diagnostic.counts | ConvertTo-Json
+Get-Content .\local\refus-par-groupe-demo\diagnostic\report.md
+```
+
+**À vérifier.** Séparer les objets traités, les admissions, les refus et les états non exécutés.
+
+### Compter les conséquences de l’exemple déclaré
+
+| Objet ou état fictif prévu | Nombre |
+|---|---:|
+| Époques / profils / groupes de mesure | `8 / 40 / 160` |
+| États de variante | `800` |
+| Variantes admises / refusées / non exécutées | `794 / 2 / 4` |
+| Groupes de mesure admis / refusés | `158 / 2` |
+| Profils admis / refusés | `38 / 2` |
+| Recalages admis / indisponibles / refusés | `15 / 16 / 1` |
+| Identités `E0` construites parmi les admissions | `2`, sans contrôle indépendant |
+
+Les `16` indisponibilités héritées viennent de deux groupes de référence, bloqués chacun aux huit époques.
+Elles ne sont pas `16` nouvelles causes primaires ou physiques.
+Les quatre sensibilités non exécutées restent des états distincts d’un refus mesuré.
+Cet exemple public diffère du rapport réel privé ; ses comptes ne décrivent aucune observation réelle.
+
+### Résultat JSON vérifié le 16 décembre 2026
+
+Les sources stabilisées `89ad27cc` ont été publiées avant l’exécution.
+L’export propre vérifie `783` contenus Git, sans les `16` FITS publics historiques.
+Les tests ciblés donnent `17` réussites et un contrôle sauté, dans le travail courant et l’export propre.
+Le contrôle sauté exige un lien symbolique indisponible dans cet environnement Windows.
+Il ne devient pas une réussite présumée.
+
+Les deux phases JSON rendent `0` ; leurs comptes correspondent exactement au tableau ci-dessus.
+Les lectures PowerShell des sorties publiques ont été vérifiées.
+L’export propre utilise son interpréteur préparé, avec les mêmes sous-commandes et arguments.
+`complete`, `products_valid`, `sources_unchanged`, `inputs_unchanged` et `recorded_decisions_authoritative` valent `true`.
+`criteria_reevaluated`, `pixels_read`, `fit_performed` et `embedded_paths_followed` valent `false`.
+Les sources et le rapport sont intacts ; aucun critère d’admission n’est réévalué.
+Les deux groupes bloqués gardent `R/T` absents aux huit époques.
+Les deux identités `E0` admises restent construites, sans contrôle indépendant.
+L’ancien rapport d’atelier fictif S2D-10 a aussi été diagnostiqué sans refus enregistré, sans répéter ses calculs.
+Ces contrôles JSON ne mesurent aucune performance sur images ou observations réelles.
+
+**Statut public du diagnostic réel.** Le diagnostic autorisé du JSON conservé est exécuté et complet.
+La fidélité des états et les empreintes intactes ont été vérifiées.
+Les nouveaux détails, valeurs et graphiques réels restent privés.
+Aucune cause physique, correction instrumentale ou qualification scientifique nouvelle n’est établie.
+
+### Conserver les limites et les inconnues
+
+Le diagnostic explique une règle du logiciel ; il ne répare ni modèle ni instrument.
+Il ne change aucun seuil, guide, référence, moteur ou résultat historique.
+Un rapport incomplet, invalidé ou incohérent est refusé, avec un incident explicite.
+Les nouvelles valeurs, coordonnées, raisons détaillées et figures réelles restent privées dans `local/` ignoré.
+Seuls l’exemple fictif et le statut générique autorisé sont publics.
+
+Aucune nouvelle mesure, recherche de mobile, identité, trajectoire ou qualification UTC n’est produite.
+UTC est une référence de temps ; une heure déclarée n’établit pas une horloge qualifiée.
+`T1` et la fouille générale restent ouverts.
+Aucun audit d’accessibilité, conformité WCAG, niveau scolaire vérifié ou essai débutant n’est annoncé.
+
+**Petite vérification.** Une valeur absente vaut-elle zéro ? Non.
+Un contrôle de référence obligatoire refusé peut-il bloquer tout son groupe aux huit époques ? Oui.
+Ces conséquences prouvent-elles leur cause physique ? Non.

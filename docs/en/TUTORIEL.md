@@ -5611,3 +5611,166 @@ Milestone `T1` and the archive survey stay open.
 A scientific refusal remains useful evidence, separate from a technical incident.
 The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
 No accessibility audit, beginner trial or overall conformity is claimed.
+
+## 80. Explain a refusal without repeating the measurement
+
+**Goal.** Understand decisions in a retained report without opening an image or running a fit again.
+The [group refusal guide](EXPLIQUER-REFUS-PAR-GROUPE.md) details the contract and troubleshooting.
+The public exercise writes fictional JSON states; it creates no pixels and measures no stars.
+JSON is a text format that organizes values and lists.
+No FITS, NPY, USB access or astronomy service is needed.
+The supported path from age 10 remains a goal, without a verified child trial or school level.
+The lower-secondary writing reference is separate.
+
+### Imagine a notebook with eight sheets
+
+Imagine eight sheets named `E0` to `E7`.
+Each carries five landmarks, split into four separate measurement groups.
+Each group contains a primary variant and four planned sensitivities.
+A sensitivity checks another configuration; here, we only read its state.
+
+Three landmarks, `F1/F2/F3`, calculate the registration.
+Two controls, `C1/C2`, check it without taking part in the calculation.
+Registration brings coordinates together with a rotation `R` and a translation `T` specific to each group.
+It creates no common centre or global translation across groups.
+
+If a required card is refused in reference `E0`, all eight registrations of its group become unavailable.
+A required reference control can also block these eight states.
+A control refusal at a later epoch stays separate from this propagation.
+
+![Fictional diagram: two groups blocked by the reference and another registration refused by a later control](../images/expliquer-refus-par-groupe.svg)
+
+**Read without the image.** `E0/F2/parity_01` carries a declared uncertainty of `0.8` pixel; the retained limit is `0.5` pixel.
+Its four sensitivities not run are not four new primary causes.
+`E0/C2/parity_00/radius_14` carries a declared distance of `0.9` pixel; the limit is `0.5` pixel.
+Those two references each block eight registrations, without `R/T`.
+Finally, `E5/parity_11/C1` carries a declared residual of `2.4` pixels; the limit is `1.5` pixel.
+It refuses another registration, without blocking all eight epochs of that group.
+This drawing explains the fictional recipe; it represents no real observation.
+
+### Read a value without inventing a new decision
+
+A value, a limit and a decision are three separate pieces of information.
+The recorded decision is authoritative; a number below a limit does not establish admission.
+A missing value stays missing, never zero.
+Thresholds stay frozen: `0.5` pixel for formal uncertainty and sensitivity distance.
+The weighted-residual proxy retains limit `5`, without the pixel unit.
+The registration control residual retains limit `1.5` pixel.
+A proxy is an indicator; it does not measure an absolute error on the sky.
+
+An unknown reason remains “unmapped”, with its exact text.
+The diagnostic guesses neither a physical cause nor a remedy.
+An accepted `E0` identity remains constructed by definition, without an independent check.
+The extrapolation marker stays descriptive, without a new threshold.
+No covariance across groups or absolute uncertainty is inferred.
+
+### Repeat the two phases without images
+
+**Conditions.** Open PowerShell at the project root, with the `.venv` interpreter prepared.
+The new tool uses only the Python standard library.
+Choose new outputs under `local/`, without a symbolic link or a reparse point.
+Keep sources intact; the earlier FITS workshop is not a prerequisite.
+
+External monitoring follows the actual Python process during each phase.
+The limit is `600` seconds, with peak memory below `4` GiB and more than `1` GiB of RAM available.
+Keep more than `3` GiB of free disk space; stop on an incident and retain evidence.
+Commands alone do not provide this monitoring.
+
+1. Create the declared example in a new output folder.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_stellar_parity_refusals.py demo local/refus-par-groupe-demo/fixture
+$LASTEXITCODE
+```
+
+**Check.** Complete creation returns `0` and writes `fixture.json`.
+Its schema is `gar-stellar-parity-refusal-fixture-1`, explicitly without pixels or fitting.
+
+2. Calculate the fingerprint of the only chosen report.
+
+```powershell
+$empreinte = (Get-FileHash .\local\refus-par-groupe-demo\fixture\fixture.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinte
+```
+
+**Check.** The SHA-256 fingerprint contains `64` hexadecimal characters representing the file bytes.
+
+3. Diagnose this report into another new output folder.
+
+```powershell
+.\.venv\Scripts\python.exe examples/diagnose_stellar_parity_refusals.py diagnose local/refus-par-groupe-demo/fixture/fixture.json --expected-sha $empreinte --output local/refus-par-groupe-demo/diagnostic
+$LASTEXITCODE
+```
+
+**Check.** A complete diagnostic returns `0` and creates `diagnosis.json`, bilingual `report.md` and `reasons.svg`.
+Refusals are retained; `0` does not mean that all measurements are accepted.
+Code `2` signals a technical incident; retain its message and partial files.
+The diagnostic follows no image, plan, figure or evidence path embedded in the report.
+
+4. Read the counted objects and their states.
+
+```powershell
+$diagnostic = Get-Content .\local\refus-par-groupe-demo\diagnostic\diagnosis.json -Raw | ConvertFrom-Json
+$diagnostic.counts | ConvertTo-Json
+Get-Content .\local\refus-par-groupe-demo\diagnostic\report.md
+```
+
+**Check.** Separate processed objects, admissions, refusals and states not run.
+
+### Count the consequences of the declared example
+
+| Expected fictional item or state | Count |
+|---|---:|
+| Epochs / profiles / measurement groups | `8 / 40 / 160` |
+| Variant states | `800` |
+| Variants accepted / refused / not run | `794 / 2 / 4` |
+| Measurement groups accepted / refused | `158 / 2` |
+| Profiles accepted / refused | `38 / 2` |
+| Registrations accepted / unavailable / refused | `15 / 16 / 1` |
+| Constructed `E0` identities among admissions | `2`, without an independent check |
+
+The `16` inherited unavailable states come from two reference groups, each blocked at eight epochs.
+They are not `16` new primary or physical causes.
+The four sensitivities not run remain separate states from a measured refusal.
+This public example differs from the private real report; its counts describe no real observation.
+
+### JSON result verified on 16 December 2026
+
+Stabilized sources `89ad27cc` were published before execution.
+The clean export verifies `783` Git contents, without the `16` historical public FITS files.
+Targeted tests give `17` passes and one skipped check, in both the working tree and clean export.
+The skipped check requires a symbolic link unavailable in this Windows environment.
+It does not become an assumed pass.
+
+Both JSON phases return `0`; their counts match the table above exactly.
+PowerShell reads of public outputs were checked.
+The clean export uses its prepared interpreter, with the same subcommands and arguments.
+`complete`, `products_valid`, `sources_unchanged`, `inputs_unchanged` and `recorded_decisions_authoritative` are `true`.
+`criteria_reevaluated`, `pixels_read`, `fit_performed` and `embedded_paths_followed` are `false`.
+Sources and the report are intact; no admission criterion is reevaluated.
+The two blocked groups retain absent `R/T` at all eight epochs.
+The two accepted `E0` identities stay constructed, without an independent check.
+The earlier synthetic S2D-10 workshop report was also diagnosed without a recorded refusal, without repeating its calculations.
+These JSON checks measure no performance on images or real observations.
+
+**Public status of the real diagnostic.** The authorized diagnostic of the retained JSON was executed and is complete.
+State fidelity and intact fingerprints were checked.
+New real details, values and charts stay private.
+No physical cause, instrumental remedy or new scientific qualification is established.
+
+### Retain limits and unknowns
+
+The diagnostic explains a software rule; it repairs neither a model nor an instrument.
+It changes no threshold, guide, reference, engine or historical result.
+An incomplete, invalidated or inconsistent report is refused, with an explicit incident.
+New real values, coordinates, detailed reasons and figures stay private in ignored `local/`.
+Only the fictional example and the authorized generic status are public.
+
+No new measurement, moving-object search, identity, track or UTC qualification is produced.
+UTC is a time reference; a declared time does not establish a qualified clock.
+`T1` and the archive survey stay open.
+No accessibility audit, WCAG conformity, verified school level or beginner trial is claimed.
+
+**Short check.** Does a missing value equal zero? No.
+Can a refused required reference control block its whole group at all eight epochs? Yes.
+Do those consequences establish their physical cause? No.
