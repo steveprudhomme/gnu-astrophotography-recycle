@@ -4,6 +4,79 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-20 — cartographier le centre fictif avec le profil rho séparé
+
+Départ : PR #65, commit `eeaa38d`, version `0.17.0-alpha.23`.
+**But.** Examiner les seize surfaces H2 fictives avec la règle rho S19, sans autre réglage.
+S19 montre que dix-neuf anciennes solutions ne sont pas globales dans ce modèle.
+Les avertissements historiques restent conservés ; les nouvelles solutions ne sont pas certifiées minimales.
+Ce lot reprend le domaine connu S16. Il ne constitue pas un banc nouveau ou une généralisation.
+Priorité : comprendre les limites H2 avant une éventuelle préparation réelle ; aucune donnée réelle ici.
+
+**Sélection figée.** Reprendre le plan et la comparaison S16, leur filiation H14 et les reçus S19 complets.
+Conserver les quatre images fictives locales : c0-r0, c0-noiseless, c7-r0, c7-noiseless.
+Conserver seize baselines, groupes, guides, pixels natifs, masque, médiane, proxy, poids, fenêtre et rayon.
+Conserver la grille [-0.5,-0.25,0,0.25,0.5] en pixels, ordre groupe puis dx extérieur croissant et dy intérieur croissant.
+Les seize zéros précèdent quatre lots de 96 cellules non nulles ; ils font partie des 400 ajustements maximum.
+Chaque cellule repart des nuisances originales de sa baseline, jamais du zéro ajusté ou d’une cellule voisine.
+Aucune nouvelle image, génération, vérité lue ou hachée, FITS, USB, requête astronomique ou écriture D:.
+
+**Mécanisme conservé.** Nouveau fichier `examples/profile_stellar_rho_information.py`, sans modification des sources S16 ou S19.
+Épingler S19 SHA b6564f90cd401f83c09a422b94730428c119a3d680048738ecf43f130e3529a0 et toute sa filiation.
+Utiliser exactement son adaptateur rho_absolute dans un namespace moteur copié fourni à la fonction S16 inchangée.
+Ni global parent, argument historique, seuil, ancien résultat, recette ou covariance n’est modifié.
+Garder deux règles log historiques, magnitude rho 1e-4, signe SciPy, bornes et six vrais appels par Jacobien.
+Le cache par ajustement fournit seulement un f0 réellement évalué au même point float64 ; aucun appel supprimé ou ajouté implicitement.
+TRF, BVLS, modèle, tolérances et budgets restent ceux de S16/S19.
+Conserver les diagnostics disponibles, y compris non-convergence, champs absents, bornes et raisons ; aucun succès inventé.
+Une modification du mécanisme exige de nouveaux témoins avant les 400 cellules, jamais une adaptation silencieuse.
+
+**Porte bilatérale des seize zéros.** Vérifier Q reconstruit à coefficients historiques et Q final zéro contre Q0 historique.
+Utiliser abs(Qa-Qb)/max(1,abs(Qa),abs(Qb)) <= 1e-6, égalité incluse, dans les deux sens.
+Le plancher 1 concerne les coûts faibles ; ce repère n’est pas une précision instrumentale.
+Conserver Q0, Q reconstruit, Q fixe, Q projection initiale, Q final, différences signées, états et diagnostics.
+Une baisse hors repère constitue aussi une porte échouée ; conserver sa valeur, sans adopter une nouvelle baseline.
+Un échec ou incident bloque les 384 cellules avec raisons ; conserver les zéros terminés et non traités.
+Sceller les seize reproductions avant toute cellule non nulle ; aucune substitution de Q0, Cc ou du facteur I.
+
+**Phases séparées.** Préparer depuis les seuls JSON épinglés, avec sources, sélection, anciens 400 résultats et preuves S19 vérifiés.
+`zero` exécute la porte ; `profile` accepte un seul indice image 0..3 et exige le sceau global.
+`summarize` relit seulement les reçus scellés, sans moteur numérique ou pixels.
+Chaque sortie utilise un dossier neuf ; un produit incomplet rend un code d’échec et garde sa preuve.
+Les échecs numériques ordinaires sont conservés ; un incident de source, données, cache ou ressources arrête la phase.
+Les cellules restantes gardent leur raison, sans retry, autre départ, pas de secours ou choix d’un cas favorable.
+
+**Bilan descriptif.** Conserver les 400 états et différences appariées à S16, avec les mêmes identifiants.
+Distinguer Q fixe, projection linéaire initiale et Q final ; ne pas confondre leur baisse.
+Réutiliser uniquement la prédiction Gauss–Newton locale S16 là où ses prérequis sont établis ; sinon, indiquer inconnu.
+Garder Q0, bloc marginal Cc et I=max(1,Q0/(N-9)) historiques, sans nouvelle covariance ou probabilité.
+Les surfaces restent conditionnelles aux arrêts reçus ; aucun minimum global, meilleure position, admission ou cause physique n’est certifié.
+H2 réel et la grande fouille restent différés ; toute généralisation exige un banc nouveau déclaré avant analyse.
+
+**Attributions et critères.** Publier et vérifier ce plan avant le code.
+
+- [ ] TS2D20-01 — Coordinateur : sélection JSON, pins, budgets, publication et vérification du plan.
+- [ ] TS2D20-02 — Agent scientifique : seul `examples/profile_stellar_rho_information.py`, GPL et explications utiles FR/EN.
+- [ ] TS2D20-03 — Agent vérification : seul `tests/test_stellar_rho_information.py`, fixtures hors sélection, porte bilatérale et échecs conservés.
+- [ ] TS2D20-04 — Agent documentaire : `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, miroir anglais, chapitre 89 FR/EN et `docs/images/carte-centre-rho-t1.svg` décrit.
+- [ ] TS2D20-05 — Coordinateur : gel publié, copie propre sans FITS, tests puis phases séquentielles, revue et preuves privées.
+- [ ] TS2D20-06 — Coordinateur : MD FR/EN, version 0.17.0-alpha.24 / 0.17.0a24, publication et PR après revue.
+
+Préserver les 88 chapitres précédents ; respecter les règles de rédaction et distinguer illustration conceptuelle et résultat mesuré.
+Aucune commande gar, tag ou release ajouté ; le manuel DITA reste inchangé si la CLI publique reste identique.
+Surveiller le vrai processus : 600 secondes par phase, pic inférieur à 4 Gio, RAM libre supérieure à 1 Gio.
+Garder plus de 3 Gio libres sur C: ; vérifier la fin d’une phase avant la suivante.
+Contrôler le quota entre étapes ; arrêter au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Interface expérimentale fixée.**
+`prepare S16_PLAN --expected-plan-sha HEX --comparison S16_COMPARISON --expected-comparison-sha HEX --s19-plan S19_PLAN --expected-s19-plan-sha HEX --intervention S19_INTERVENTION --expected-intervention-sha HEX --output OUT`.
+`zero PLAN --expected-plan-sha HEX --output OUT`.
+`profile PLAN --expected-plan-sha HEX --zero ZERO --image-index 0..3 --output OUT`.
+`summarize PLAN --expected-plan-sha HEX --zero ZERO --profiles I0 I1 I2 I3 --output OUT`.
+Vérifier aussi le plan S19, les vingt témoins scellés, les vingt interventions et leur filiation avant pixels.
+Une synthèse complète rend 0 même avec échecs numériques déclarés ; une porte ou publication incomplète rend 2.
+Aucun résultat ancien non validé ne devient une référence silencieuse.
+
 ## T1-S2D-19 — changer seulement le pas de rho dans un essai séparé
 
 Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.
