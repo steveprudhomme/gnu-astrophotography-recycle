@@ -5,6 +5,53 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-13 — inspect noise branches from retained JSON reports
+
+Renewed autonomous mandate: continue useful stages to the first safe point at 50% remaining shared quota.
+Baseline: PR #58, `24912d3`, version `0.17.0-alpha.16`.
+Publish this plan before code; preserve engines, thresholds, guides, roles, aliases, E0 and historical decisions.
+This lot executes only G1 and H3 algebra from the S2D-12 protocol.
+No FITS, NPY, pixels, USB, catalogue or numerical-calculator import; no new admission.
+
+**Fixed contract.** Add a separate standard-library-only tool: `examples/audit_stellar_noise_branches.py`.
+`demo OUT` declares a fictional report; `audit REPORT --expected-sha HEX --output OUT` examines only that pinned local JSON.
+Reuse D11 JSON validation and path protection, pinning its bytes, without importing D7/D8/D10.
+D11 source: `a2b6ca4a7080546623a24cf84d0810121b91d51663e6dfc1486821c3393184bf`; its three transitive sources stay fixed.
+Follow no embedded paths. Reject duplicates, nonfinite or invalid numeric values, changed provenance and incomplete reports.
+Retain all 800 states: computed, not run after primary refusal, or missing fields; never replace missing values with zero.
+
+**Permitted calculations.** For each computed case, read positive proxy `s`, weighted RSS, positive degrees of freedom and recorded ratio `r`.
+Compare the recorded ratio with `RSS/nu` using `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-9`; inconsistency is a technical incident.
+Classify `r<1` (proxy), `r=1` (boundary), `r>1` (residual floor), without a reclassification tolerance.
+At fixed factors `f=[0.5,1,2]`, declare conditional covariance scaling `max(f²,r)/max(1,r)` and its square root for standard error.
+Predictions assume unchanged optimum/Jacobian/pixels/bounds; they recompute no covariance or instrumental precision.
+Separately check covariance presence, rank, condition, convergence and bounds; report missing or invalid prerequisites.
+A calculable factor does not establish that prerequisites survive another calculation.
+Project no admission status from factors. Do not call this experimental H3 validation.
+
+**Fixed public controls.** Reuse D11 fictional states; enrich computed cases with consistent declared values.
+Deterministic ratio cycle `0.0625/1/4`, proxy `8` ADU, `nu=100`, dimension `9` or `7` for constant background.
+Keep S2D-12 scalar controls `J0=1`, `nu=1`, raw RSS `4`: base proxies `1/8`, expected covariances `[4,4,4]` and `[16,64,256]`.
+Synthetic tests cover branches/boundary, missing fields, unrun states, numerical prerequisites, ratio/value errors, sources/digests, paths, no numerical imports and unchanged decisions.
+
+**Assignments and order.**
+
+- [ ] TS2D13-01 — Coordinator: publish/check plan; pin sources and the two selected private reports.
+- [ ] TS2D13-02 — Scientific agent: only `examples/audit_stellar_noise_branches.py`, useful FR/EN comments and GPL notice.
+- [ ] TS2D13-03 — Verification agent: only `tests/test_stellar_noise_branches.py`, independent review and private evidence. Entirely fictional tests.
+- [ ] TS2D13-04 — Documentation agent: `docs/BRANCHES-BRUIT-T1.md` and EN mirror, tutorial chapter 82 FR/EN, `docs/images/branches-bruit-t1.svg`. Preserve 81 chapters; described diagram and project writing rules.
+- [ ] TS2D13-05 — Coordinator: integrate/publish code before reserved runs; check transitive sources and dependencies. Targeted tests, public controls, then only the pinned real measurement JSON. Fresh outputs under `local/s2d13-control/`; real results private.
+- [ ] TS2D13-06 — Coordinator: review, FR/EN documentation, SemVer `0.17.0-alpha.17` / `0.17.0a17`, commit, publication and PR. No tag/release or changed `gar` command. Check GitHub and clean checkouts.
+
+**Workload and stops.** Two complete reserved audits: one fictional and one real JSON, 800 states each; demo and algebraic controls are separate.
+Run targeted tests once, then only checks needed after a correction.
+Keep order epoch, F1/F2/F3/C1/C2, group 00/01/10/11, five historical variants.
+Sequential execution, monitored real PID, 600 seconds per phase, peak memory below 4 GiB.
+Before each phase: free RAM above 1 GiB and free C: above 3 GiB; no D: write.
+Failures and partial products keep code 2; code 0 means complete audit, not scientific qualification.
+Check shared quota after each stage; never burn it artificially or request a reset.
+H1/H2/H4/H5 and any real pixel read await separately published lots.
+
 ## T1-S2D-12 — prepare testable hypotheses without executing them
 
 **Documentation delivery, 16 December 2026.** The protocol is prepared; all five trials remain `not_executed`.

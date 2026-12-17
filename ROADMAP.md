@@ -4,6 +4,53 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-13 — examiner les branches de bruit depuis les JSON conservés
+
+Mandat autonome renouvelé : poursuivre les étapes utiles jusqu’au premier point sûr à 50 % de quota restant.
+Départ : PR #58, `24912d3`, version `0.17.0-alpha.16`.
+Publier ce plan avant le code ; aucun changement des moteurs, seuils, guides, rôles, alias, E0 ou décisions historiques.
+Ce lot exécute seulement G1 et l’algèbre de H3 du protocole S2D-12.
+Aucun FITS, NPY, pixel, USB, catalogue ou import de calculateur numérique ; aucune nouvelle admission.
+
+**Contrat fixé.** Ajouter un outil séparé, bibliothèque standard seulement : `examples/audit_stellar_noise_branches.py`.
+`demo OUT` déclare un rapport fictif ; `audit REPORT --expected-sha HEX --output OUT` examine ce seul JSON local épinglé.
+Réutiliser le validateur JSON et les protections de chemins du diagnostic D11, épinglé par ses octets, sans importer D7/D8/D10.
+Source D11 : `a2b6ca4a7080546623a24cf84d0810121b91d51663e6dfc1486821c3393184bf` ; ses trois sources transitives restent fixes.
+Ne suivre aucun chemin embarqué. Refuser doublons, non-finis, valeurs numériques invalides, filiation altérée et rapport incomplet.
+Conserver les 800 états : exécuté, non exécuté après primaire, ou champs manquants ; aucune absence ne devient zéro.
+
+**Calculs permis.** Pour chaque cas calculé, lire proxy positif `s`, RSS pondérée, degrés de liberté positifs et ratio enregistré `r`.
+Comparer le ratio enregistré à `RSS/nu` selon `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-9` ; incohérence = incident technique.
+Classifier `r<1` (proxy), `r=1` (frontière), `r>1` (plancher résiduel), sans tolérance de reclassement.
+Pour facteurs fixes `f=[0.5,1,2]`, déclarer le facteur conditionnel de covariance `max(f²,r)/max(1,r)` et son carré racine pour l’erreur type.
+Ces prédictions supposent optimum/Jacobien/pixels/bornes fixes ; elles ne recalculent aucune covariance ni précision instrumentale.
+Vérifier séparément présence de covariance, rang, condition, convergence et bornes ; signaler les conditions absentes ou invalides.
+Un facteur calculable ne démontre pas que ces conditions restent valides après un nouveau calcul.
+Ne projeter aucun statut d’admission à partir des facteurs. Ne pas appeler cela une validation expérimentale de H3.
+
+**Témoins publics fixés.** Réutiliser les états fictifs D11, enrichir les cas calculés de valeurs déclarées cohérentes.
+Cycle déterministe de ratios `0.0625/1/4`, proxy `8` ADU, `nu=100`, dimension `9` ou `7` pour fond constant.
+Les témoins scalaires S2D-12 restent `J0=1`, `nu=1`, RSS brute `4` : proxies de base `1/8`, covariances attendues `[4,4,4]` et `[16,64,256]`.
+Tests synthétiques : branches et frontière, champs absents, états non exécutés, conditions numériques, erreurs de ratio/valeur, sources/empreintes et chemins, absence d’import numérique, décisions inchangées.
+
+**Attributions et ordre.**
+
+- [ ] TS2D13-01 — Coordinateur : publier et vérifier le plan ; épingler sources et deux rapports privés choisis.
+- [ ] TS2D13-02 — Agent scientifique : seul `examples/audit_stellar_noise_branches.py`, commentaires utiles FR/EN et avis GPL.
+- [ ] TS2D13-03 — Agent de vérification : seul `tests/test_stellar_noise_branches.py`, revue indépendante et preuves privées. Tests entièrement fictifs.
+- [ ] TS2D13-04 — Agent documentaire : guides `docs/BRANCHES-BRUIT-T1.md` et miroir EN, chapitre 82 des tutoriels FR/EN, `docs/images/branches-bruit-t1.svg`. Préserver 81 chapitres ; dessin décrit, règles de rédaction du projet.
+- [ ] TS2D13-05 — Coordinateur : intégrer et publier le code avant les exécutions réservées ; contrôler sources transitives et dépendances. Tests ciblés, témoins publics, puis le seul rapport de mesure réel épinglé. Sorties neuves sous `local/s2d13-control/`, résultats réels privés.
+- [ ] TS2D13-06 — Coordinateur : revue, documentation FR/EN, SemVer `0.17.0-alpha.17` / `0.17.0a17`, commit, publication et PR. Aucun tag/release ; aucune commande `gar` modifiée. Vérifier GitHub et copies propres.
+
+**Charge et arrêts.** Deux audits complets réservés : un fictif, un JSON réel de 800 états chacun ; démo et témoins algébriques séparés.
+Exécuter les tests ciblés une fois, puis seulement les contrôles rendus nécessaires par une correction.
+Ordre conservé époque, F1/F2/F3/C1/C2, groupe 00/01/10/11, cinq variantes historiques.
+Exécutions séquentielles, vrai PID surveillé, 600 secondes par phase, pic mémoire inférieur à 4 Gio.
+Avant chaque phase : RAM libre supérieure à 1 Gio, disque C: supérieur à 3 Gio ; aucune écriture D:.
+Échecs et produits partiels gardent code 2 ; code 0 signifie audit complet, pas qualification scientifique.
+Après chaque étape, vérifier le quota partagé ; ne pas le consommer artificiellement ou demander une remise à zéro.
+H1/H2/H4/H5 et toute lecture réelle de pixels attendent leurs lots distincts publiés.
+
 ## T1-S2D-12 — préparer des hypothèses vérifiables, sans les exécuter
 
 **Livraison documentaire du 16 décembre 2026.** Le protocole est préparé ; les cinq essais restent `not_executed`.
