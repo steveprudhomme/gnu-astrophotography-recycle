@@ -52,6 +52,8 @@ The [guided FITS connection](docs/en/ESSAI-FITS-PAR-GROUPE.md) is checked on syn
 A limited real-copy trial is complete; its new results remain private and scientifically unqualified.
 The [recorded-refusal diagnosis](docs/en/EXPLIQUER-REFUS-PAR-GROUPE.md) explains blocks from JSON reports only.
 It preserves decisions and establishes no physical cause.
+The [T1 hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) prepares five mechanisms to distinguish.
+Trials are not executed; thresholds and historical decisions remain unchanged.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.
@@ -87,7 +89,7 @@ Check the version:
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Excerpt from real output**, version command checked on 16 December 2026 from alpha.13 sources:
+**Excerpt from real output**, version command checked on 16 December 2026 from the sources of the displayed version:
 
 ```text
 0.17.0a16

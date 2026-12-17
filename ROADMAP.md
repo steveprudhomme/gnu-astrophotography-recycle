@@ -4,6 +4,58 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-12 — préparer des hypothèses vérifiables, sans les exécuter
+
+**Livraison documentaire du 16 décembre 2026.** Le protocole est préparé ; les cinq essais restent `not_executed`.
+Aucune cause physique n’est établie et aucun nouvel essai n’est lancé.
+La version applicative reste `0.17.0-alpha.16` / `0.17.0a16` ; le schéma descriptif du protocole vaut `1.0`.
+
+Départ : PR #57 (`6c13c0c`). Le plan a été committé et publié avant la rédaction détaillée.
+Commits vérifiés à distance : `ff23e9607b3853984b1fcc6285bac708ff5ad545`, puis clarification `a1895b7f40e7a7701267a77ea8bf759009790e34`.
+Les constats réels viennent seulement des deux rapports JSON S2D-10/S2D-11 explicitement épinglés ; leurs détails restent privés.
+Aucun chemin embarqué, FITS, NPY, USB ou catalogue n’a été ouvert. Aucune copie d’observation ou écriture D:.
+
+| Hypothèse préparée | Comparaison prévue |
+|---|---|
+| H1 — Départ numérique | Cinq départs internes, sans déplacer le guide ni changer les pixels |
+| H2 — Information du centre | Centre imposé, forme et fond réoptimisés depuis la même base |
+| H3 — Proxy scalaire de bruit | Branche algébrique, puis facteurs `0.5/1/2` à données fixes |
+| H4 — Masque et asymétrie | Quatre masques croisés avec deux états d’asymétrie ; comparaisons appariées |
+| H5 — Géométrie du contrôle | Perturbation d’un repère, puis de chaque contrôle séparément |
+
+Les [critères techniques FR/EN](docs/PROTOCOLE-HYPOTHESES-T1.md) fixent témoins, prédictions, observations contraires et cas indécidables.
+Le [JSON descriptif](docs/protocols/t1-hypotheses.json) reprend grilles, graines, sources, ordre et budgets futurs.
+Le [guide illustré](docs/PREPARER-HYPOTHESES-T1.md) explique comment lire ces déclarations sans exécuter les essais.
+
+**Comptes préparatoires.** Le banc commun prévoit 72 bases fictives, sans aucune image générée ici.
+H4 prévoit 32 cellules sur quatre bases, dont 28 dérivés supplémentaires.
+Les interventions prévoient H1 : 1440 cas ; H2 : 400 cellules ; H3 : 864 cas ; H4 : 256 cas de masque ; H5 : 33 cas de coordonnées.
+Ces nombres ne sont pas des résultats ; les six perturbations nulles répétées de H5 ne sont pas indépendantes.
+Le futur lot devra aussi compter ses témoins, bases réutilisées et états complets.
+
+**Décisions conservées.** Guides, rôles, alias, E0, moteurs, seuils et résultats historiques restent intacts.
+Aucun meilleur départ sélectionné, remplacement de référence ou réadmission rétroactive.
+Les tolérances diagnostiques `1e-3` pixel et `1e-6` relatif ne remplacent aucun seuil historique.
+Une erreur formelle plus petite ne démontre pas une meilleure mesure ; plusieurs hypothèses peuvent coexister.
+Les contrôles indécidables restent indécidables, sans probabilité de cause ni précision instrumentale annoncée.
+
+- [x] **TS2D12-01 — Publier et préserver.** Coordinateur : plan puis clarification publiés et vérifiés ; rapports privés épinglés et 266 fichiers de code, contrats et version conservés.
+- [x] **TS2D12-02 — Préparer le protocole scientifique.** Agent scientifique : protocoles FR/EN, JSON et note privée. Sources fixes et deux JSON épinglés seulement ; aucun pixel ou essai.
+- [x] **TS2D12-03 — Rendre la préparation reproductible.** Agent documentaire : guides FR/EN, chapitre 81 des tutoriels et SVG décrit. Les 80 chapitres précédents sont conservés ; commandes identiques dans les deux langues.
+- [x] **TS2D12-04 — Vérifier sans exécuter les essais.** Agent de vérification : revue indépendante des statuts, nombres, liens, grilles, confidentialité et conservation. Contrôles documentaires, sans tests scientifiques réussis revendiqués.
+- [x] **TS2D12-05 — Revue et livraison.** Coordinateur : intégration, revue, commit et publication ; README, INSTALL, CHANGELOG, VERSIONING et ROADMAP FR/EN synchronisés. Aucun Git par agent, tag ou release.
+
+Les preuves documentaires restent dans `local/s2d12-control/`, ignoré.
+Le rendu du SVG et une colonne étroite ont été examinés ; aucun audit global ou essai débutant n’est revendiqué.
+Le manuel DITA des commandes `gar` reste inchangé, car aucune commande ne change.
+
+**Prochaine étape distincte.** Publier un plan d’exécution complet, puis vérifier les champs disponibles et les branches algébriques de H3.
+Commencer ensuite par H1 sur témoins synthétiques ; H2/H4 et H5 suivent leurs propres contrôles.
+Sceller sources, dépendances, entrées, ordre, comptes complets et petits lots avant exécution.
+Budgets prévus : 600 secondes par lot, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio et disque libre supérieur à 3 Gio.
+Conserver les interruptions et chaque cas non exécuté. Cette préparation n’autorise aucune analyse réelle ou fouille générale.
+T1, UTC, orientation, identité, mobilité, photométrie et soumissions restent ouverts.
+
 ## T1-S2D-11 — expliquer les refus enregistrés, sans nouvelle mesure
 
 Départ : PR #56 (`83ec69a`), version `0.17.0-alpha.15`. Le prochain travail examine les JSON déjà conservés de S2D-10. Expliquer comment les refus des profils de référence bloquent leurs groupes et distinguer un refus de contrôle ultérieur. Aucun FITS, NPY, pixel, catalogue ou USB lu ; aucun ajustement, recalage, recherche d'association, nouvelle étoile, remplacement de référence ou changement de seuil. Les résultats et moteurs historiques restent intacts.

@@ -5,6 +5,58 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-12 — prepare testable hypotheses without executing them
+
+**Documentation delivery, 16 December 2026.** The protocol is prepared; all five trials remain `not_executed`.
+No physical cause is established and no new experiment is run.
+The application stays at `0.17.0-alpha.16` / `0.17.0a16`; the descriptive protocol schema is `1.0`.
+
+Baseline: PR #57 (`6c13c0c`). The plan was committed and published before detailed drafting.
+Remotely verified commits: `ff23e9607b3853984b1fcc6285bac708ff5ad545`, then clarification `a1895b7f40e7a7701267a77ea8bf759009790e34`.
+Real observations come only from the two explicitly pinned S2D-10/S2D-11 JSON reports; details stay private.
+No embedded path, FITS, NPY, USB or catalogue was opened. No observation copy or D: write.
+
+| Prepared hypothesis | Planned comparison |
+|---|---|
+| H1 — Numerical start | Five internal starts, without moving the guide or changing pixels |
+| H2 — Centre information | Fixed centre, shape and background reoptimised from the same baseline |
+| H3 — Scalar noise proxy | Algebraic branch, then factors `0.5/1/2` at fixed data |
+| H4 — Mask and asymmetry | Four masks crossed with two asymmetry states; paired comparisons |
+| H5 — Control geometry | Perturb one training point, then each control separately |
+
+The [FR/EN technical criteria](docs/en/PROTOCOLE-HYPOTHESES-T1.md) fix controls, predictions, contrary observations and indecisive cases.
+The [descriptive JSON](docs/protocols/t1-hypotheses.json) records grids, seeds, sources, future order and budgets.
+The [illustrated guide](docs/en/PREPARER-HYPOTHESES-T1.md) explains how to read these declarations without running trials.
+
+**Provisional counts.** The common bank plans 72 fictional bases; no image is generated here.
+H4 plans 32 cells on four bases, including 28 additional derivatives.
+Interventions plan H1: 1440 cases; H2: 400 cells; H3: 864 cases; H4: 256 mask cases; H5: 33 coordinate cases.
+These counts are not results; H5's six repeated zero perturbations are not independent.
+The future lot must also count its controls, reused baselines and complete states.
+
+**Preserved decisions.** Guides, roles, aliases, E0, engines, thresholds and historical results stay unchanged.
+No best-start selection, reference replacement or retrospective readmission.
+Diagnostic tolerances of `1e-3` pixel and `1e-6` relative replace no historical threshold.
+A smaller formal error does not establish a better measurement; several hypotheses can coexist.
+Indecisive controls stay indecisive, without a cause probability or instrumental precision claim.
+
+- [x] **TS2D12-01 — Publish and preserve.** Coordinator: plan and clarification published and checked; private reports pinned and 266 code, contract and version files preserved.
+- [x] **TS2D12-02 — Prepare scientific protocol.** Scientific agent: FR/EN protocols, JSON and private note. Fixed sources and two pinned JSON reports only; no pixel or trial.
+- [x] **TS2D12-03 — Make preparation reproducible.** Documentation agent: FR/EN guides, tutorial chapter 81 and described SVG. Retain the previous 80 chapters; commands match in both languages.
+- [x] **TS2D12-04 — Check without running trials.** Verification agent: independent review of status, counts, links, grids, privacy and preservation. Documentary checks without claimed passed scientific tests.
+- [x] **TS2D12-05 — Review and deliver.** Coordinator: integration, review, commit and publication; FR/EN README, INSTALL, CHANGELOG, VERSIONING and ROADMAP synchronized. No agent Git, tag or release.
+
+Documentary evidence stays under ignored `local/s2d12-control/`.
+The SVG render and a narrow column were inspected; no global audit or beginner trial is claimed.
+The DITA `gar` command manual stays unchanged because no command changes.
+
+**Separate next stage.** Publish a complete execution plan, then check field availability and H3 algebraic branches.
+Start H1 with synthetic controls next; H2/H4 and H5 follow their own controls.
+Seal sources, dependencies, inputs, order, full counts and small batches before execution.
+Planned budgets: 600 seconds per batch, peak memory below 4 GiB, free RAM above 1 GiB and free disk above 3 GiB.
+Retain interruptions and every unrun case. This preparation authorises no real analysis or general survey.
+T1, UTC, orientation, identity, motion, photometry and submissions remain open.
+
 ## T1-S2D-11 — explain recorded refusals without new measurements
 
 Baseline: PR #56 (`83ec69a`), version `0.17.0-alpha.15`. Inspect retained S2D-10 JSON reports to explain reference refusals and inherited group blocks, separately from a later control refusal. No FITS, NPY, pixels, catalogue or USB access; no fit, registration, association search, substitute star/reference or threshold change. Historical results and engines remain intact.
