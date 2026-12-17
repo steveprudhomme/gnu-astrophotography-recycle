@@ -5,6 +5,95 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-18 — audit derivatives at twenty fixed points without TRF
+
+Continue useful autonomous work to the first safe point at 50% remaining quota.
+Baseline: PR #63 (`fa08b4c`), version `0.17.0-alpha.21`. Publish/check this plan before code.
+Twenty S17 replays exactly match S16; nineteen stop through `xtol` without an accepted decrease.
+Their nominal relative rho step is near `1e-15`; this observation establishes no cause.
+Test derivative sensitivity without changing historical models, steps, solvers, thresholds or results.
+
+**Fixed domain.** Retain S17's twenty IDs/order and three existing fictional bases.
+Use each exact S17 `x`, including the control's final point.
+Held centre, guide, radius, mask, sample selection, median, proxy, BVLS and historical parameters stay unchanged.
+No nonlinear optimization, free centre, best-step selection, covariance, readmission or repaired recipe.
+No generation, new image, truth read/hash, FITS, real data, USB, catalogue or D: write.
+This known-case diagnostic is neither blind nor a general-performance measurement.
+
+**Exact residual source.** Add `examples/audit_stellar_nuisance_derivatives.py`; preserve S16/H14/D7/PRF and S17.
+Pin S16 SHA `610b0e47142512d15c3dc0066f5ab71433691d9e4f5327dc4a98bd45fffe4e37` and S17 SHA `5c3fd7bd2847dfbbac51d9a96322f7c355dbf59574476590c72ceeead44e76ae`.
+Pass S16 a copied engine namespace; only `least_squares` becomes a local interception.
+It retains the residual closure/arguments and raises a private exception derived directly from `Exception`.
+It is distinct from S16's four caught classes; the original optimizer is never called.
+Fabricate no `OptimizeResult`, success, converged case or historical receipt.
+S16 has already evaluated one fixed-coefficient PRF and one projected residual before interception.
+Check arguments, bounds, initial nuisances and preparation objectives against retained fields without adding reevaluation.
+Read but do not change pinned closure cells to retain coefficients, active bounds and counts.
+A missing/changed closure stops the stage; no parallel residual implementation or fallback.
+
+**Commands.** `prepare S17_PLAN --expected-plan-sha HEX --trace TRACE --expected-trace-sha HEX --output OUT` reads JSON only.
+Check S17 plan, complete trace, twenty references and available S16/H14 provenance with hashes.
+Pin twenty points, `fun` residuals, `jac` matrices, coefficients, contexts, three descriptors and parameters before pixels.
+Preserve missing information and old states; requalify no historical receipt.
+
+`audit PLAN --expected-plan-sha HEX --output OUT` reconstructs three contexts and captures twenty closures.
+The captured S16 residual still solves positive response and three background terms through unchanged BVLS at each call.
+Evaluate twice at the retained fixed point; compare residual vectors, coefficients and active bounds between those calls.
+Require float64 bitwise identity and identical bounds; do not attribute disagreement to a numerical step.
+Also compare residual, cost and coefficients with S17 fields using `1e-10` relative tolerance, equality included.
+Types, structures, counts and absences stay exact; missing/nonfinite values never become zero.
+
+Then reproduce all three S17 Jacobian columns: three-point differences, relative step `1e-4`, unchanged bounds.
+Reuse pinned SciPy `1.18.1` `scipy.optimize._numdiff.approx_derivative`, supplying the already-computed base as `f0`.
+Keep its step calculation, possible unrepresentable-step replacement and historical bound adjustment.
+Record actual evaluated points/floating separations; require six new calls per Jacobian.
+Compare every element with the recorded Jacobian at `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Mismatch retains evidence and blocks new steps; do not loosen this marker after results.
+
+Only after twenty reproductions, write/seal `relative-gate.json` and start absolute contrasts in the same process.
+Keeping twenty closures in memory avoids another preparation or reference calculation.
+Fix absolute steps in this order: `[1e-8,1e-6,1e-4,1e-3]`, applied to each of three nuisances.
+Parameters are log-widths and rho; these steps are diagnostic factors, not changed engine settings.
+Within each case, traverse four steps then columns log-sigma x, log-sigma y and rho.
+Use central three-point differences, `abs_step=h` and the same `f0`, with six calls per Jacobian.
+If a central pair exceeds original bounds, keep a not-executable refusal; no clipping or absolute one-sided substitution.
+Retain points, vectors, coefficients and linear active bounds, including constraint changes.
+A changed constraint makes a smooth-derivative reading inconclusive; discard no such data.
+
+**Count fixed before code.** Add a second fixed-point base to check determinism, clarifying earlier private proposals.
+Per case: 1 initial S16 residual + 2 retained-point bases + 6 relative perturbations + 24 absolute perturbations = 33 residuals.
+Twenty cases plan 660 residuals/BVLS projections plus 20 fixed PRFs: 680 PRF calls and zero TRF calls.
+Before global gate: 180 residuals and 20 fixed PRFs; afterwards: at most 480 additional residuals.
+Do not say “no solver”: historical linear BVLS still runs at every residual.
+An incident stops work; these ceilings are not consumption targets.
+
+`summarize AUDIT --expected-audit-sha HEX --output OUT` uses standard libraries and the final receipt only.
+Show five Jacobians per case and column differences normalized by `max(1,norm(a),norm(b))`.
+Keep six pairs among four absolute steps, then four comparisons to relative, for each column.
+No binary stability threshold or best-step choice; retain numeric differences and constraints.
+Compute no global gradient, covariance, new minimum or instrumental precision.
+Agreement among steps does not establish an exact derivative; disagreement cannot isolate PRF, conversion, arithmetic and BVLS.
+Defer real H2; adopt no new point or result.
+
+**Off-selection tests.** Use distinct fixtures/parameters without any reserved calculation.
+Check componentwise analytic residuals `r(u)=u` and `r(u)=1000+u` at `(0.37,-0.21,1e-11)`.
+Their exact Jacobian is identity: controls examine representation/stencils, not PRF calibration.
+Test capture without TRF/fake result, binary repetition, unchanged source, no implicit f0 call and a twentieth-case blocking gate.
+Test zero rho, bounds, nonfinite fields, pre-pixel provenance refusals and retained unexecuted evaluations.
+
+- [ ] TS2D18-01 — Coordinator: publish/check plan, selection pins, budgets/environment.
+- [ ] TS2D18-02 — Scientific agent: only `examples/audit_stellar_nuisance_derivatives.py`, GPL and useful FR/EN comments/docstrings.
+- [ ] TS2D18-03 — Verification agent: only `tests/test_stellar_nuisance_derivatives.py`, off-selection controls and private evidence.
+- [ ] TS2D18-04 — Documentation agent: `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, `docs/en/` mirror, chapter 87 FR/EN and described `docs/images/derivees-nuisances-t1.svg`. Preserve 86 chapters/writing rules.
+- [ ] TS2D18-05 — Coordinator: publish/freeze code/environment, clean copy without FITS; sequential tests, JSON preparation, audit and summary. Reserved work only after source/tests are published/checked.
+- [ ] TS2D18-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.22` / `0.17.0a22`, review/PR/merge/clean copies. No added `gar` command, admission, tag or release.
+
+Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
+Monitor the actual process; finish/check each phase before the next.
+Code 0 means complete output, not scientific validation; code 2 means incident, failed gate or incomplete data.
+Keep stderr for pre-directory refusals, then progress/failure, unprocessed cases and 80 blocked absolute Jacobians after a failed gate.
+No tuning after audit start; historical cases and new observations remain distinct.
+
 ## T1-S2D-17 — trace twenty solver stops without changing the calculation
 
 Continue useful autonomous work to the first safe point at 50% remaining quota.
