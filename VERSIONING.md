@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-16 : `0.17.0-alpha.20` / `0.17.0a20`.** Nouveau diagnostic H2 séparé : centre imposé, forme et fond réajustés, prédiction locale Gauss–Newton. Banc fictif connu, sans vérité lue ou nouvel ajustement libre du centre. 29 tests réussis dans une copie propre après correction du type d’un exemple de test. Les seize zéros se reproduisent et les 400 cellules sont calculées, sans échec, borne active ou prédiction inconnue. Aucun ajustement libre du centre, commande `gar`, admission, tag ou release ajoutés.
+
 **S2D-15 : `0.17.0-alpha.19` / `0.17.0a19`.** Diagnostic natif séparé de deux primaires préchoisis ; 33 tests réussis, atelier fictif et essai réel limités complets. Sources et seuils conservés, preuve en mémoire du seul écart de version historique ; aucun reçu ancien requalifié. Données réelles privées ; aucune réadmission, commande `gar`, tag ou release ajoutés.
 
 **S2D-14 : `0.17.0-alpha.18` / `0.17.0a18`.** Nouveau diagnostic H1 séparé sur images fictives : seules les deux coordonnées initiales sont remplacées dans un clone AST contrôlé. 32 tests réussis ; 1440 ajustements, 16 contrôles directs concordants et 2880 paires concordantes sur ce banc. Aucun meilleur départ, seuil modifié, mesure réelle, changement de commande `gar`, tag ou release.

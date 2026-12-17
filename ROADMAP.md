@@ -4,6 +4,78 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-16 — profiler l’information du centre sur quatre bases fictives
+
+Mission autonome : poursuivre au premier point sûr à 50 % de quota restant, sans consommation artificielle.
+Départ : PR #61 (`22e0917`), version `0.17.0-alpha.19`. Publier et vérifier ce plan avant le code.
+H1 n’explique pas les deux cas ciblés dans la grille essayée. Examiner H2 séparément : compensation entre centre, forme et fond.
+Ce lot utilise un banc connu ; ce n’est ni un essai aveugle, ni une validation indépendante des données.
+
+**Sélection fixe.** Réutiliser seulement les quatre images fictives H14 `c0-r0`, `c0-noiseless`, `c7-r0`, `c7-noiseless`, dans cet ordre.
+Conserver leurs quatre groupes natifs 00/01/10/11 : seize problèmes, chacun ancré sur le résultat H14 du départ zéro scellé.
+Aucun nouvel ajustement libre du centre, choix du meilleur départ, régénération, image réelle, FITS, USB, catalogue ou écriture D:.
+La vérité du générateur n’est ni lue ni hachée, y compris lors de l’assemblage final.
+Épingler manifeste, deux lots de prédictions et leurs sceaux avant les pixels ; vérifier leurs entrées et résultats complets.
+La grille fixe chaque axe à `[-0.5,-0.25,0,0.25,0.5]` pixel autour du centre ajusté conservé.
+400 cellules prévues : exécuter d’abord les seize zéros inclus, puis quatre lots de 96 autres cellules.
+Dans chaque lot, parcourir les groupes 00/01/10/11, puis delta_x croissant et delta_y croissant ; omettre le zéro déjà calculé.
+Une cellule hors des bornes historiques `guide±6` est non exécutable, avec sa raison ; ne pas la déplacer ou remplacer.
+
+**Intervention distincte.** `examples/profile_stellar_centre_information.py` fournit `prepare`, `zero`, `profile` et `compare`.
+`prepare BANK --predictions P0 P7 --output OUT` prépare le plan depuis les seuls JSON, sans pixels ou vérité.
+`zero PLAN --expected-plan-sha HEX --output OUT` vérifie les seize origines avant tout autre profilage.
+`profile PLAN --expected-plan-sha HEX --zero ZERO --image-index I --output OUT` traite les 96 cellules non nulles d’une image.
+`compare PLAN --expected-plan-sha HEX --zero ZERO --profiles P0 P1 P2 P3 --output OUT` assemble les 400 cellules sans imports numériques.
+Les commandes créent des dossiers neufs et conservent les échecs, non-exécutés, empreintes et résultats partiels.
+Code 0 : produit complet ; code 2 : incident, zéro non reproduit ou produit incomplet, sans qualification scientifique implicite.
+
+**Modèle fixe.** Épingler H14, D7 et PRF ; conserver leurs octets, fonctions, paramètres, seuils et anciens résultats.
+Même guide, fenêtre native, rayon 12, indices globaux, masque natif avant parité et colonnes de fond `1,x-guide_x,y-guide_y`.
+Reconstituer une seule fois par groupe le fond médian et son proxy scalaire D7 sur les pixels exacts.
+Ne pas remplacer ce proxy par le bruit générateur de 250 ADU ; aucun poids ou masque recalculé par cellule.
+Chaque cellule fixe le centre, puis ajuste seulement `log_sigma_x,log_sigma_y,rho`, avec les bornes D7 inchangées.
+À chaque résidu, résoudre les quatre coefficients linéaires par le BVLS D7 : réponse positive, constante et deux pentes.
+Même solveur TRF, Jacobien trois points, `diff_step=1e-4`, `x_scale=jac`, perte linéaire, tolérances `1e-8`, 300 évaluations, 4000 appels résiduels.
+Chaque cellule repart de la même forme historique ; aucune initialisation depuis la cellule voisine ou un meilleur résultat.
+Les coefficients linéaires historiques sont conservés, mais la projection variable les résout à nouveau ; ils ne sont pas des paramètres de départ du TRF.
+Réévaluer le résidu à la solution finale avant de conserver les coefficients ; aucun cache de dérivée perturbée.
+
+**Contrôles et interprétation.** Reconstituer le modèle historique complet ; son Q doit reproduire le Q conservé à `1e-6` relatif.
+Chaque zéro profilé doit reproduire ce Q à `1e-6` relatif ; une amélioration plus grande est aussi un échec de porte.
+Bloquer les 384 autres cellules si un seul zéro échoue ; ne jamais remplacer ou recentrer la baseline.
+Conserver Q à nuisances fixes, Q après projection linéaire à forme initiale, Q final, convergence, bornes, comptes et paramètres.
+Une augmentation finale par rapport au premier résidu, au-delà de `1e-6` relatif, reste un échec explicite.
+Conserver les différences signées, sans écrêter les améliorations négatives ou sélectionner le meilleur point.
+Comparer descriptivement les différences au modèle local Gauss–Newton `I × deltaᵀ Ccentre⁻¹ delta`.
+Garder les degrés de liberté historiques `N−9` et `I=max(1,Q0/(N−9))`, jamais `N−7`.
+Le bloc centre de covariance historique est marginalisé sur les autres paramètres ; ne pas calculer une nouvelle covariance ou intervalle.
+Un bloc absent, singulier ou non défini positif rend la prédiction inconnue, jamais nulle.
+Gauss–Newton n’est pas le Hessien non linéaire exact ; un désaccord ne prouve ni bogue ni cause physique.
+Le profil numérique reste une solution locale des nuisances, sans preuve de minimum global.
+Témoins algébriques : `Q=1+(x-u)^2+y²+0.01u²`, profil `1+x²/101+y²`, bloc `diag(101,1)` ; témoin sans couplage `1+x²+y²+u²`.
+Ces témoins ne sont ni des photos, ni une probabilité de cause réelle.
+
+- [x] TS2D16-01 — Coordinateur : plan publié et vérifié, sélection JSON privée, empreintes des sources et environnement.
+- [x] TS2D16-02 — Agent scientifique : seul `examples/profile_stellar_centre_information.py`, GPL, commentaires/docstrings utiles FR/EN.
+- [x] TS2D16-03 — Agent vérification : seul `tests/test_stellar_centre_information.py`, bancs fictifs hors sélection, revue indépendante et preuves privées.
+- [x] TS2D16-04 — Agent documentaire : `docs/PROFILER-INFORMATION-CENTRE-T1.md`, miroir EN, chapitre 85 FR/EN, `docs/images/profil-information-centre-t1.svg` fictif décrit. Préserver les 84 chapitres et appliquer les règles de rédaction.
+- [x] TS2D16-05 — Coordinateur : geler/publier les sources et l’environnement ; copie Git propre sans FITS, tests, préparation JSON, porte des seize zéros, quatre lots séquentiels et assemblage.
+- [x] TS2D16-06 — Coordinateur : bilans FR/EN, MD concernés, SemVer `0.17.0-alpha.20` / `0.17.0a20`, revue, PR, intégration et copies synchronisées. Aucun tag/release ou changement de commande `gar`.
+
+Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
+Surveiller le véritable processus numérique ; ne pas commencer une phase dépendante avant la fin vérifiée de la précédente.
+Les tests emploient d’autres paramètres fictifs ; ne pas exécuter les quatre bases choisies avant publication du code et des tests.
+Une erreur de porte ne doit jamais être corrigée par un réglage après analyse : conserver la preuve et préparer une décision distincte.
+Un futur H2 réel sur les deux cas S15 demanderait un autre plan publié ; aucune lecture réelle n’est incluse ici.
+UTC, identité, précision absolue, mouvement, réadmission et grande fouille restent hors périmètre.
+
+**Bilan, 16 décembre 2026.** Sources gelées `53c980e`, outil `610b0e47` ; 29 tests réussis dans une copie Git propre, après correction du type d’un exemple de test. Les seize zéros inclus reproduisent les baselines ; 384 autres cellules puis assemblage terminent les 400 calculs. Aucun échec, cellule hors bornes, borne active ou prédiction Gauss–Newton inconnue. Les deux témoins algébriques réussissent. Petites différences signées conservées au zéro, sans remplacement de baseline. Huit phases séquentielles surveillées, réserves respectées ; aucune vérité ou image réelle ouverte. Sources, seuils et décisions historiques conservés, 84 préfixes de chapitres préservés. Le profil demeure local et fictif, sans qualification de cause physique, précision, identité ou mouvement.
+
+**Limite à examiner ensuite.** Dans 19 cellules non nulles sans bruit, objectif et forme restent identiques après le solveur, malgré une convergence déclarée.
+Ce ne sont pas 19 nouveaux échecs techniques ; les messages d’arrêt et la mesure `optimality` n’ont pas été conservés.
+Tracer ces arrêts dans un lot fictif distinct, avec reproduction préalable des résultats S16, avant d’interpréter H2 sur les images réelles.
+Ne pas modifier les recettes, seuils ou résultats pour obtenir une amélioration.
+
 ## T1-S2D-15 — vérifier H1 sur deux primaires réels préchoisis
 
 Mandat autonome jusqu’au premier point sûr à 50 % de quota restant, sans consommation artificielle.

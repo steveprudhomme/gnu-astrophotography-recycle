@@ -2,7 +2,7 @@
 
 [Version française](../PROTOCOLE-HYPOTHESES-T1.md).
 
-**Historical context.** The status below describes S2D-12 preparation. The [later H1 outcome](DEPARTS-NUMERIQUES-T1.md) describes its separate synthetic execution. The initial JSON stays preserved without retrospective editing.
+**Historical context.** The status below describes S2D-12 preparation. The [later H1 outcome](DEPARTS-NUMERIQUES-T1.md) describes its separate synthetic execution. The initial JSON stays preserved without retrospective editing. The [later H2 profile](PROFILER-INFORMATION-CENTRE-T1.md) also has its own plan and outcome; it does not rewrite this preparation.
 
 **Status: not executed (`not_executed`).** This page prepares comparisons; it reports no new experiment.
 No synthetic or real astronomical data image was generated, opened or fitted for this preparation.
