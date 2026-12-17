@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.17 — audit des branches de bruit, 16 décembre 2026
+
+- Nouvel outil JSON séparé, bibliothèque standard seulement : branches, champs absents et conditions numériques conservés.
+- Facteurs de covariance et d’erreur type algébriques, conditionnels à un optimum et un Jacobien fixes ; aucune nouvelle admission.
+- Moteurs, seuils et résultats historiques conservés ; aucune lecture de pixels ou requête astronomique.
+- Guide illustré et chapitre 82 FR/EN ; 28 tests réussis et un ignoré, audits fictif et réel complets. Les incidents et rejeux correctifs restent tracés ; détails réels privés. Aucune qualification expérimentale de H3.
+
 ## Documentation — protocole T1-S2D-12, 16 décembre 2026
 
 - Préparer cinq hypothèses vérifiables et leurs critères : départ numérique, information du centre, bruit scalaire, masque/modèle, géométrie du contrôle.

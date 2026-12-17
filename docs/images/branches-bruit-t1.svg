@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1280" viewBox="0 0 760 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Trois branches conditionnelles — Three conditional branches</title>
+  <desc id="desc">Exemple fictif de formule, sans ajustement. Les colonnes suivent les facteurs de bruit 0.5, 1 et 2. Pour r=0.0625, la covariance a les facteurs 0.25, 1, 4 et l’erreur type 0.5, 1, 2. Pour r=1, ils valent 1, 1, 4 et 1, 1, 2. Pour r=4, les deux lignes valent 1, 1, 1. Ces prédictions supposent pixels, optimum, Jacobien et bornes fixes ; l’audit ne vérifie pas leur fixité. Fictional formula example, without fitting. Columns follow noise factors 0.5, 1 and 2. For r=0.0625, covariance factors are 0.25, 1, 4 and standard error factors 0.5, 1, 2. For r=1, they are 1, 1, 4 and 1, 1, 2. For r=4, both rows are 1, 1, 1. These predictions assume fixed pixels, optimum, Jacobian and bounds; the audit does not verify that they stay fixed.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#142d43;font-size:23px}
+      .heading {font-size:29px;font-weight:bold}
+      .label {font-weight:bold}
+      .en {font-size:21px}
+      .card {fill:#fff;stroke:#183b56;stroke-width:3}
+      .number {text-anchor:middle;font-variant-numeric:tabular-nums}
+    </style>
+  </defs>
+  <rect width="760" height="1280" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Trois branches conditionnelles</text>
+  <text x="36" y="81" class="en">Three conditional branches</text>
+  <text x="36" y="118">Exemple fictif, sans ajustement</text>
+  <text x="36" y="147" class="en">Fictional example, without fitting</text>
+  <rect x="36" y="175" width="688" height="119" rx="12" class="card"/>
+  <text x="58" y="215" class="label">K(f,r) = max(f²,r) / max(1,r)</text>
+  <text x="58" y="252">Erreur type : sqrt(K) / Standard error: sqrt(K)</text>
+  <text x="58" y="280" class="en">r = RSS pondérée / nu · weighted RSS / nu</text>
+  <text x="58" y="338" class="label">Facteur / Factor f</text>
+  <text x="390" y="338" class="number label">0.5</text>
+  <text x="500" y="338" class="number label">1</text>
+  <text x="620" y="338" class="number label">2</text>
+  <rect x="36" y="365" width="688" height="190" rx="12" class="card"/>
+  <text x="58" y="404" class="label">r = 0.0625 &lt; 1 : proxy</text>
+  <text x="58" y="440" class="en">Branche proxy / Proxy branch</text>
+  <text x="58" y="486">Covariance ×</text>
+  <text x="390" y="486" class="number">0.25</text>
+  <text x="500" y="486" class="number">1</text>
+  <text x="620" y="486" class="number">4</text>
+  <text x="58" y="530" class="en">Erreur type / Std error ×</text>
+  <text x="390" y="530" class="number">0.5</text>
+  <text x="500" y="530" class="number">1</text>
+  <text x="620" y="530" class="number">2</text>
+  <rect x="36" y="583" width="688" height="190" rx="12" class="card"/>
+  <text x="58" y="622" class="label">r = 1 : boundary</text>
+  <text x="58" y="658" class="en">Frontière exacte / Exact boundary</text>
+  <text x="58" y="704">Covariance ×</text>
+  <text x="390" y="704" class="number">1</text>
+  <text x="500" y="704" class="number">1</text>
+  <text x="620" y="704" class="number">4</text>
+  <text x="58" y="748" class="en">Erreur type / Std error ×</text>
+  <text x="390" y="748" class="number">1</text>
+  <text x="500" y="748" class="number">1</text>
+  <text x="620" y="748" class="number">2</text>
+  <rect x="36" y="801" width="688" height="190" rx="12" class="card"/>
+  <text x="58" y="840" class="label">r = 4 &gt; 1 : residual_floor</text>
+  <text x="58" y="876" class="en">Plancher résiduel / Residual floor</text>
+  <text x="58" y="922">Covariance ×</text>
+  <text x="390" y="922" class="number">1</text>
+  <text x="500" y="922" class="number">1</text>
+  <text x="620" y="922" class="number">1</text>
+  <text x="58" y="966" class="en">Erreur type / Std error ×</text>
+  <text x="390" y="966" class="number">1</text>
+  <text x="500" y="966" class="number">1</text>
+  <text x="620" y="966" class="number">1</text>
+  <rect x="36" y="1021" width="688" height="211" rx="12" class="card"/>
+  <text x="58" y="1060" class="label">Conditions / Conditions</text>
+  <text x="58" y="1096">Pixels, optimum, Jacobien et bornes fixes</text>
+  <text x="58" y="1127" class="en">Fixed pixels, optimum, Jacobian and bounds</text>
+  <text x="58" y="1167">Fixité non vérifiée par cet audit</text>
+  <text x="58" y="1198" class="en">This audit does not verify that they stay fixed</text>
+  <text x="36" y="1260" class="en">Aucune réadmission / No readmission</text>
+</svg>

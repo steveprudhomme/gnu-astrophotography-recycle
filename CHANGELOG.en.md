@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.17 — noise-branch audit, 16 December 2026
+
+- Separate standard-library-only JSON tool retains branches, missing fields and numerical prerequisites.
+- Algebraic covariance/standard-error factors are conditional on fixed optimum and Jacobian; no new admission.
+- Historical engines, thresholds and results retained; no pixel read or astronomical query.
+- Illustrated guide and chapter 82 FR/EN; 28 tests passed and one skipped, fictional and real audits complete. Incidents and corrective replays stay recorded; real details private. No experimental H3 qualification.
+
 ## Documentation — T1-S2D-12 protocol, 16 December 2026
 
 - Prepare five testable hypotheses and criteria: numerical start, centre information, scalar noise, mask/model, and control geometry.

@@ -5906,3 +5906,196 @@ The first narrow framing clipped the content; the explicit column corrects the r
 SVG text contrasts are `13.14:1` on the light background and `14.13:1` on white.
 Traces remain in `local/s2d12-control/docs/`; these document checks are not scientific experiments.
 The review is neither a GitHub reader keyboard trial, a global audit nor a beginner trial.
+
+## 82. Read a noise branch without repeating a fit
+
+**Purpose.** Explain a covariance formula from recorded numbers, without recomputing measurements or their admissions.
+The scope corresponds to `0.17.0-alpha.17`; its package equivalent is `0.17.0a17`.
+The [illustrated guide](BRANCHES-BRUIT-T1.md) provides the full path.
+This step examines G1 and H3 algebra from the [prepared protocol](PROTOCOLE-HYPOTHESES-T1.md#7-h3--separate-proxy-and-residual-floor).
+It does not experimentally validate H3 on images.
+Other hypotheses and pixel experiments await separate lots.
+
+The path is intended for a beginner, from age 10 with support.
+This goal stays separate from the lower secondary school reference; no beginner trial or verified school level is claimed.
+Both languages follow the [writing rules](REDACTION-ACCESSIBLE.md).
+
+### Understand the floor before the commands
+
+A proxy is a substitute indicator; here, `s` represents positive noise in ADU.
+ADU names the unit of numerical image values.
+`RSS` is the dimensionless sum of squared weighted residuals.
+A residual is a difference between the model and a data value.
+`nu` represents positive degrees of freedom; recorded ratio `r` must match `RSS/nu`.
+Covariance describes formal uncertainties and their relationships within a model.
+A standard error is the square root of a variance on its diagonal.
+It does not guarantee an absolute error on the sky.
+
+For noise factors `f=0.5,1,2`, the conditional prediction is:
+
+```text
+K(f,r) = max(f²,r) / max(1,r)
+standard error factor = sqrt(K(f,r))
+```
+
+`max` chooses the larger number; `sqrt` means square root.
+This formula assumes the same pixels, optimum, Jacobian and bounds, with the same active-bound set.
+The Jacobian describes how predictions change when parameters change.
+An optimum is a point retained by fitting; the audit neither recomputes it nor verifies that it stays fixed.
+
+![Bilingual fictional diagram: proxy, boundary and floor branches; conditional covariance and standard error factors](../images/branches-bruit-t1.svg)
+
+**Read without the image.** Columns follow `f=0.5,1,2`.
+For the declared fictional ratio `r=0.0625`, covariance is multiplied by `0.25,1,4`, and standard error by `0.5,1,2`.
+At exact boundary `r=1`, the lists become `1,1,4` and `1,1,2`.
+At floor `r=4`, both lists are `1,1,1`.
+These numbers come from the declared formula, without fitting or image measurement.
+Branches have text labels; no conclusion depends on colour.
+
+| Recorded ratio | Branch | Meaning |
+|---|---|---|
+| `r<1` | `proxy` | The proxy dominates at baseline; the floor can limit its decrease. |
+| `r=1` | `boundary` | The value is exactly at the boundary, without reclassification tolerance. |
+| `r>1` | `residual_floor` | The floor dominates at baseline; increasing the factor can change branch. |
+
+The audit checks `abs(r-RSS/nu)/max(1,abs(r),abs(RSS/nu)) <= 1e-9`.
+This tolerance concerns numerical consistency, never branch reclassification.
+It separately examines convergence, rank, conditioning, covariance presence and bounds.
+Their statuses remain `met`, `not_met` or `unknown`.
+A computable formula is insufficient to establish valid covariance or a physical cause.
+The branch stays classified independently of prerequisites; `prediction_applicability` signals their recorded status.
+Labels are `recorded_prerequisites_met`, `not_met` and `unknown`.
+If these conditions are missing or fail, factors remain conditional formal expressions.
+
+### Prepare the fictional JSON exercise
+
+**Conditions.** Open PowerShell at the root, with the prepared `.venv` interpreter.
+The separate tool `examples/audit_stellar_noise_branches.py` uses only the standard library.
+No `gar` command is added.
+Choose two new outputs under `local/`, without symbolic links or reparse points; retain previous outputs.
+No FITS, NPY, pixel, USB or catalogue is required.
+The tool reads only the named report and follows no path embedded in it.
+
+External monitoring follows the real process: limit `600` seconds, peak memory below `4` GiB.
+Before each phase, keep more than `1` GiB available memory and more than `3` GiB free on C:.
+These commands do not replace that monitoring; these budgets measure no image performance.
+
+1. Create the declared fictional states.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_noise_branches.py demo local/branches-bruit-demo/fixture
+$LASTEXITCODE
+```
+
+**Check.** Complete creation returns `0` and writes `fixture.json`.
+The recipe fixes cycle `r=0.0625/1/4`, `s=8 ADU`, `nu=100` and dimension `9`, or `7` for a constant background.
+These values enrich fictional states; they do not result from a new fit.
+
+2. Calculate the fingerprint of the only chosen file.
+
+```powershell
+$empreinte = (Get-FileHash .\local\branches-bruit-demo\fixture\fixture.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinte
+```
+
+**Check.** The SHA-256 fingerprint contains `64` hexadecimal characters linked to bytes, without scientific qualification.
+
+3. Audit this JSON into another new output.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_noise_branches.py audit local/branches-bruit-demo/fixture/fixture.json --expected-sha $empreinte --output local/branches-bruit-demo/audit
+$LASTEXITCODE
+```
+
+**Check.** A complete audit returns `0` and writes `audit.json`, bilingual `report.md` and `branches.svg`.
+Code `2` signals a technical incident; retain its message and partial products.
+Code `0` means complete audit, without general admission or scientific qualification.
+
+4. Read guarantees and retained counts.
+
+```powershell
+$audit = Get-Content .\local\branches-bruit-demo\audit\audit.json -Raw | ConvertFrom-Json
+$audit | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, recorded_decisions_authoritative, criteria_reevaluated, pixels_read, fit_performed, embedded_paths_followed, covariance_recomputed, fixed_optimum_verified | ConvertTo-Json
+$audit.counts | ConvertTo-Json -Depth 8
+$audit.algebra_controls | ConvertTo-Json -Depth 8
+Get-Content .\local\branches-bruit-demo\audit\report.md
+```
+
+**Check.** The expected schema is `gar-stellar-noise-branch-audit-1`.
+`covariance_recomputed` and `fixed_optimum_verified` remain `false`: no recomputed covariance or demonstrated fixed optimum.
+Within rows, `covariance_relation_verified` also remains `false`.
+Separate audit states, branches, decisions and numerical conditions.
+
+5. Read factors and states without factors.
+
+```powershell
+$audit.rows | Select-Object -First 3 | ConvertTo-Json -Depth 12
+$audit.rows | Where-Object audit_state -ne 'classified' | ConvertTo-Json -Depth 12
+```
+
+**Check.** `classified` has a branch; `missing_fields` retains missing fields; `not_run` retains states not executed.
+Covariance and standard error factors stay separate, in the order `0.5,1,2`.
+
+### Retain refusals, absences and limits
+
+In a complete audit, the `800` planned states stay counted, including states not executed after a refused primary.
+A state not executed does not become a new failed fit.
+Absence never equals zero; an unknown condition does not become satisfied.
+A different fingerprint, inconsistent ratio, duplicate or incomplete report requires an explicit incident.
+If the output exists, choose another new folder without deleting the previous one.
+
+Declared scalar controls use `J0=1`, `nu=1`, raw RSS `4`.
+This raw RSS differs from the weighted RSS described above.
+For `f=0.5,1,2`, the formula gives `[4,4,4]` from base proxy `1`, and `[16,64,256]` from proxy `8`.
+These calculations explain an algebraic identity, without validating an instrument or H3 on images.
+
+No historical threshold, engine, guide, role, reference, alias, score or decision is changed.
+Historical limits of `0.5 pixel`, `5` for the weighted residual proxy and `1.5 pixel` stay retained.
+No factor is used to readmit a measurement or predict its admission.
+Real details stay private; the public illustration and exercise are fictional.
+T1 and the archive survey stay open.
+
+**Short check.** Dividing covariance by four divides standard error by two, under the fixed conditions.
+A floor can prevent that decrease.
+The conditional formula does not establish that these conditions hold.
+
+### Public results verified on 16 December 2026
+
+Corrected code `19be922` was published before the reruns from a clean copy; both fictional phases return `0`.
+After confirming that tests had ended, the coordinator reran the demo, then the audits, strictly in sequence.
+An initial orchestration had overlapped tests and auditing; that sequence was invalidated.
+The counts below come only from the final reruns.
+PowerShell reads of public outputs were checked, without rerunning the audit.
+
+| Item in the fictional example | Observed count |
+|---|---:|
+| Variant states | `800` |
+| Classified / missing fields / not executed | `796 / 0 / 4` |
+| Proxy / boundary / floor branches | `266 / 265 / 265` |
+| Decisions accepted / refused / not executed after primary | `794 / 2 / 4` |
+| Numerical conditions met / unmet / unknown | `3980 / 0 / 20` |
+
+Conditions are separate items: five per state, with `20` unknowns for the four states not executed.
+These unknowns are not new failed fits.
+Scalar controls recover `[4,4,4]` and `[16,64,256]`, with `answers_match=true` and `fit_performed=false`.
+`complete`, `products_valid`, `sources_unchanged`, `inputs_unchanged` and `recorded_decisions_authoritative` are `true`.
+`criteria_reevaluated`, `pixels_read`, `fit_performed`, `embedded_paths_followed`, `covariance_recomputed` and `fixed_optimum_verified` are `false`.
+Refusals stay retained; these factors alone demonstrate no hypothetical condition.
+
+Final targeted tests give `28` passes and one skipped Windows check, lacking symbolic-link privilege (error `1314`).
+An initial run encountered a setup error: the JSON guard refused a fictional `.fit` name.
+The setup was corrected; no image was read or created for these tests.
+The skipped check does not become an assumed pass.
+The first real JSON audit had stopped on bound flags serialized as `0.0`.
+The correction handles this format without modifying values, decisions or historical engines.
+
+**Generic real status.** The audit of the only authorized real JSON is now complete, without reading pixels.
+Its details stay private; this read does not experimentally validate H3 or establish a physical cause.
+
+The previous `81` chapters stay retained byte for byte.
+The five PowerShell blocks are identical between languages and between guide and tutorial; all ten local guide targets exist.
+The SVG XML is readable; its local `760×1280`-pixel and `380`-pixel-column renders were inspected.
+No text is clipped; the description retains its size when the image shrinks.
+SVG text contrasts are `13.14:1` on the light background and `14.13:1` on white.
+Traces stay in `local/s2d13-control/docs/`.
+This result covers no GitHub reader keyboard review, global accessibility audit, beginner trial or result on real images.
