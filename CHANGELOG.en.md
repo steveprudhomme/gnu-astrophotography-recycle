@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.19 — limited real starts, 16 December 2026
+
+- New isolated diagnostic: one selected local copy, two primaries, five starts and two direct controls; fixed guides/parameters.
+- 33 tests passed first time; complete synthetic workshop with ten clones, two controls, twenty agreeing pairs and one decode.
+- Targeted real trial complete; new details private. No USB, other frame, alternative mask, registration or new admission.
+- Functional provenance/effective modules checked; only version literal compared in memory, without editing or requalifying historical receipts.
+- Illustrated tutorial 84 FR/EN preserves 83 earlier chapters; Markdown and versions synchronized. No changed `gar` command, tag or release.
+
 ## 0.17.0-alpha.18 — H1 numerical starts, 16 December 2026
 
 - New independent 72-image synthetic bank and checked initial-start clone; historical engines and thresholds retained.

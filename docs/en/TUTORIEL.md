@@ -6333,3 +6333,215 @@ No text is clipped; the description retains its size when the image shrinks.
 Text contrasts are `13.14:1` on the light background and `14.13:1` on white.
 Evidence stays in `local/s2d14-control/docs/`.
 This review is not a GitHub reader keyboard trial, global accessibility audit or beginner trial.
+
+## 84. Reproduce a case before a limited start comparison
+
+**Purpose.** Check full reproduction, then compare five starts without choosing a winner.
+This path accompanies `0.17.0-alpha.19`, package equivalent `0.17.0a19`.
+The [illustrated guide](DEPARTS-REELS-LIMITES-T1.md) details the limited S2D-15 contract and its stops.
+The planned real experiment targets two primary problems already designated from known blocks, without replacement.
+This known exploratory selection is neither a blind study nor a general performance estimate.
+This public exercise uses only a new fictional workshop; contractual workloads and observed results are separated.
+
+The path is intended for a beginner, from age 10 with support.
+This goal stays separate from the lower secondary school reference; no school level or beginner trial is verified.
+Both languages follow the [writing rules](REDACTION-ACCESSIBLE.md).
+No real observation path, coordinate, detailed result or media is supplied.
+No USB access, catalogue, additional observation copy or D: write is required.
+
+### Check three complete results
+
+The guide selects the pixel window; the internal start gives the calculation an initial value.
+The guide, pixels, native mask, weights, noise, bounds and solver stay fixed.
+The five starts are `(0,0)`, `(-1,0)`, `(1,0)`, `(0,-1)` and `(0,1)` pixels, in this order.
+Before any interpretation, the zero clone, direct parent D7 call and receipt case must be equivalent.
+A clone is a controlled copy of the calculation function.
+The H14 method changes only the two initial centre constants in the syntax tree of `_fit_case`.
+After restoration, the whole tree must match the parent, excluding text positions.
+Parameters stay `primary`, radius `12`, planar background, with identical other initialization components, weights and bounds.
+No shared object or historical engine is modified.
+
+Structures, reasons, statuses and integers must be identical.
+Finite numbers use `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+No inconvenient field is removed to make complete results match.
+A disagreement blocks interpretation, retaining differences and unexecuted cases.
+
+![Entirely fictional diagram: zero-parent-receipt check, two problems, five starts and twenty planned pairs](../images/departs-reels-limites-t1.svg)
+
+**Read without the image.** The workshop uses a fictional FITS of `96×98` pixels and two problems from groups `00/11`.
+The gate checks the zero clone, direct parent and complete fictional receipt.
+Each problem retains five starts; the probe plans ten clones, two direct controls and twenty pairs.
+A failed gate stops interpretation; no winner or mean centre is selected.
+This diagram contains no real data, measured result or application screenshot.
+
+### Retain coordinates and provenance
+
+FITS is a scientific image format; descriptor prereading checks dimensions, format and limits before pixels.
+Unchanged reader S1 retains the complete native array and applies `BSCALE/BZERO` only once.
+These fields define numerical value conversion.
+After decoding, descriptor and dimensions must be identical.
+The global reference stays `x=column`, `y=row`, without resetting the origin for parity.
+D7 takes its cutout around the same guide without changing this reference frame.
+No flip, demosaicing, resampling, colour conversion or PNG view intervenes in reading.
+
+Plan, receipt and copy are pinned and checked before and after; no other embedded path is followed.
+An inaccessible copy, different fingerprint, absence or ambiguous reference requires a stop, without substitution.
+Sources and actually loaded modules are checked with their `__file__` location.
+A module from another copy is refused.
+For `gar.__init__`, only a `__version__` literal difference can be explained by comparing fingerprints in memory.
+No normalized file is written or executed; historical sources stay intact.
+Additional current imports are pinned and the absence of an old fingerprint stays explicit.
+This current profile requalifies no S1/D9/D10 receipt; global D10 gates are neither called nor bypassed.
+
+### Declare the workshop and workload
+
+| Entirely fictional item | Fixed value |
+|---|---|
+| Dimensions / phase | `96×98` pixels / `(48.2,48.4)` pixels |
+| Width / coefficient / background | sigma `2.1 pixels` / `200000 ADU` / `8000 ADU` |
+| Added noise | None |
+| `00/01/10/11` offsets | `(-0.1,0.2)`, `(0.2,-0.1)`, `(0.15,0.05)`, `(-0.2,-0.15)` pixels |
+| Selected groups / guide | `00/11` / `(48,48)` pixels |
+
+ADU is the unit of numerical values; phase precedes group offsets.
+The independent H14 `erf` generator reuses none of the earlier `72` reserved bases.
+The demo creates its fictional two-case receipt, after two direct D7 calls and one decode.
+This receipt is not a fake D10 ledger of `800` measurements.
+
+| Planned workload | Fictional demo | Probe of a limited plan |
+|---|---:|---:|
+| Problems / clones | `2 / 0` | `2 / 10` |
+| Direct D7 calls | `2` | `2` |
+| Total fits | `2` | `12` |
+| Native decodes | `1` | `1` |
+| Compared pairs | None | `20` |
+
+The two demo calls are not included in the probe’s twelve fits.
+The probe retains ten pairs per problem, without another sensitivity, dilated mask, profile or registration.
+No `R/T`, association, candidate or large processing is produced.
+These numbers describe the contract, without publishing an observed real count.
+
+### Run only the fictional plan
+
+**Conditions.** Publish and seal code, then open PowerShell at the root with the specified `.venv` interpreter.
+Reproduce this workshop from a clean copy of commit `6c117c0b2daa89686e81372cc9b2dcd6710d0f18`, canonical version `0.17.0-alpha.19`.
+The version check refuses this frozen recipe when combined with newer application metadata.
+Fixed versions are Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0`, Photutils `3.1.1` and Pillow `13.0.0`.
+Retain fingerprints of libraries, interpreter and sources, with numerical configuration.
+Choose two new outputs under `local/`, without symbolic links or reparse points; retain previous outputs.
+No `gar` command is added.
+
+Monitor each real process, with sequential phases and a `600`-second limit per phase.
+Keep peak memory below `4` GiB, more than `1` GiB available and more than `3` GiB free on C:.
+Commands do not replace external monitoring; requesting one thread does not guarantee its application.
+
+1. Create the fictional workshop.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe examples/probe_real_stellar_starts.py demo local/departs-limites-demo/fixture
+$LASTEXITCODE
+```
+
+**Check.** A complete demo returns `0`, with `demo.fit`, `synthetic-receipt.json` and `plan.json`.
+The plan designates only these fictional inputs.
+
+2. Calculate the fingerprint of the only chosen fictional plan.
+
+```powershell
+$empreinte = (Get-FileHash .\local\departs-limites-demo\fixture\plan.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinte
+```
+
+**Check.** The SHA-256 fingerprint contains `64` hexadecimal characters linked to plan bytes.
+Do not replace this plan with a real observation plan when following this public exercise.
+
+3. Compare starts from the fictional plan.
+
+```powershell
+.\.venv\Scripts\python.exe examples/probe_real_stellar_starts.py probe local/departs-limites-demo/fixture/plan.json --expected-plan-sha $empreinte --output local/departs-limites-demo/probe
+$LASTEXITCODE
+```
+
+**Check.** A complete probe returns `0`, with `probe.json`, bilingual `report.md`, `starts.svg` and `progress.jsonl`.
+Code `0` means a complete ledger, without global scientific qualification.
+Code `2` signals an incident or incomplete product; retain messages, possible `failure.json` and partial products.
+
+4. Read fictional counts and gates.
+
+```powershell
+$probe = Get-Content .\local\departs-limites-demo\probe\probe.json -Raw | ConvertFrom-Json
+$probe | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, historical_decisions_changed, best_start_selected, mean_centre_computed, old_receipts_requalified, D10_gates_invoked, D10_gates_bypassed | ConvertTo-Json
+$probe.counts | ConvertTo-Json -Depth 8
+$probe.reproduction | ConvertTo-Json -Depth 12
+Get-Content .\local\departs-limites-demo\probe\report.md
+```
+
+**Check.** The schema is `gar-real-stellar-start-probe-1`, even for the fictional workshop.
+`reproduction.all_zero_direct_historical_match` must be `true` before any interpretation.
+`historical_decisions_changed`, `best_start_selected`, `mean_centre_computed`, `old_receipts_requalified`, `D10_gates_invoked` and `D10_gates_bypassed` remain `false`.
+An absent field stays absent, never zero.
+
+### Retain limits and refusals
+
+Tolerances are `1e-3 pixel` for centre distance and `1e-6` relative for `weighted_rss`.
+Relative difference is `abs(a-b)/max(1,abs(a),abs(b))`; equality at the tolerance stays within agreement.
+These markers replace no historical admission threshold.
+Convergence, bounds, covariance, refusals and missing fields stay separate from start differences.
+All comparable cases, even refused but converged, stay retained without readmission.
+
+Agreement would weaken H1 only within the tested domain, without establishing H2 or a physical cause.
+Disagreement can remain inconclusive or coexist with other mechanisms.
+No best start, mean centre, global optimum, instrumental precision, identity or motion is inferred.
+No absolute true centre is available for the real experiment; no distance to real truth or cause probability is produced.
+Real data, positions, descriptors, results and media stay private; only generic status can be public.
+
+Retain any source, module, fingerprint, descriptor or dimension difference, as well as unexecuted cases and reasons.
+An inconsistent zero-parent-receipt check blocks interpretation; do not add a spare reference, guide or copy.
+Retain partial products and incidents; do not delete an earlier output.
+No tuning after the real experiment starts; historical engines, scores and decisions stay preserved.
+The rest of T1 and the archive survey await their gates.
+
+**Short check.** The new diagnostic does not requalify an old receipt.
+A version explained in memory modifies no file.
+Agreement between starts does not establish a physical cause.
+
+### Public results of the fictional workshop
+
+Executions use freeze `6c117c0`, with historical sources and engines retained.
+All `33` targeted tests pass on the first run, with no skipped check.
+The fictional demo and probe are complete and return `0`, after sequential phases.
+The demo performs two direct calls and one fictional decode; those calls are not included within the probe.
+
+| Item observed in the fictional probe | Count |
+|---|---:|
+| Fits through clones / direct controls | `10 / 2` |
+| Total fits | `12` |
+| Problems / pairs | `2 / 20` |
+| Native decodes / decode attempts | `1 / 1` |
+| Pairs in agreement | `20` |
+| Each of the six other pair categories | `0` |
+| Clone-case decisions: accepted / refused | `10 / 0` |
+| Pairs with active bounds / limited interpretation | `0 / 0` |
+
+Both full zero-clone/direct-parent/fictional-receipt gates are satisfied.
+Internal review confirmed these counts and both complete gates, without repeating fits.
+`reproduction.all_zero_direct_historical_match`, `complete`, `products_valid`, `sources_unchanged` and `inputs_unchanged` are `true`.
+`historical_decisions_changed`, `best_start_selected`, `mean_centre_computed`, `old_receipts_requalified`, `D10_gates_invoked` and `D10_gates_bypassed` are `false`.
+These counts concern only the new fictional workshop; they are not a success rate on real observations.
+They establish neither H2, physical cause, precision, identity nor motion.
+
+**Public status of the limited real experiment: complete.** Its evidence, data and detailed results stay private.
+This status indicates technical completeness, without requalifying old receipts.
+It qualifies neither a UTC clock, identity, motion nor instrumental precision.
+
+PowerShell reads of fictional outputs were checked, without rerunning calculations.
+The previous `83` chapters are retained byte for byte; all four PowerShell blocks are identical across all four supports.
+All ten local guide targets exist; S2D-15 anchors match their headings.
+The SVG is well-formed XML; its local `760×1230`-pixel and `380`-pixel-column renders were inspected.
+No text is clipped; the description retains its size when the image shrinks.
+Text contrasts are `13.14:1` on the light background and `14.13:1` on white.
+Document evidence stays in `local/s2d15-control/docs/`.
+This review is not a GitHub reader keyboard trial, global accessibility audit or beginner trial.

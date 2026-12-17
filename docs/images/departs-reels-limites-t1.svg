@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1230" viewBox="0 0 760 1230" role="img" aria-labelledby="title desc">
+  <title id="title">Reproduire avant de comparer — Reproduce before comparing</title>
+  <desc id="desc">Atelier entièrement fictif, sans donnée réelle. Un FITS de 96×98 pixels, deux problèmes des groupes 00 et 11. Exiger l’équivalence du résultat complet entre clone au départ zéro, parent direct et reçu fictif. Pour chaque problème, conserver les cinq départs (0,0), (-1,0), (1,0), (0,-1), (0,1) pixels. Charge prévue du probe : dix clones plus deux contrôles directs, douze ajustements, un décodage natif et vingt paires. Garder tous les résultats, sans gagnant ou réadmission. Entirely fictional workshop, without real data. A FITS of 96×98 pixels, two problems from groups 00 and 11. Require full-result equivalence between zero-start clone, direct parent and fictional receipt. For each problem, retain five starts (0,0), (-1,0), (1,0), (0,-1), (0,1) pixels. Planned probe workload: ten clones plus two direct controls, twelve fits, one native decode and twenty pairs. Retain all results, without a winner or readmission.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#183b56"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#142d43;font-size:23px}
+      .heading {font-size:29px;font-weight:bold}
+      .label {font-weight:bold}
+      .en {font-size:21px}
+      .card {fill:#fff;stroke:#183b56;stroke-width:3}
+      .flow {fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}
+      .centre {text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="760" height="1230" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Reproduire avant de comparer</text>
+  <text x="36" y="81" class="en">Reproduce before comparing</text>
+  <rect x="36" y="115" width="688" height="158" rx="12" class="card"/>
+  <text x="58" y="156" class="label">Atelier fictif / Fictional workshop</text>
+  <text x="58" y="196">FITS : 96×98 pixels · 2 problèmes / problems</text>
+  <text x="58" y="236" class="en">Groupes / Groups : 00 et / and 11</text>
+  <path d="M380,274 V308" class="flow"/>
+  <rect x="36" y="321" width="688" height="171" rx="12" class="card"/>
+  <text x="58" y="361" class="label">Équivalence complète requise</text>
+  <text x="58" y="392" class="en">Full-case equivalence required</text>
+  <text x="58" y="433">Clone zéro ↔ Parent ↔ Reçu fictif</text>
+  <text x="58" y="466" class="en">Zero clone ↔ Parent ↔ Fictional receipt</text>
+  <path d="M380,493 V523" class="flow"/>
+  <text x="36" y="558">Pour chaque problème / For each problem</text>
+  <text x="36" y="591" class="en">Même guide, mêmes pixels / Same guide, same pixels</text>
+  <rect x="46" y="619" width="124" height="85" rx="10" class="card"/>
+  <text x="108" y="669" class="centre">(0,0)</text>
+  <rect x="182" y="619" width="124" height="85" rx="10" class="card"/>
+  <text x="244" y="669" class="centre">(-1,0)</text>
+  <rect x="318" y="619" width="124" height="85" rx="10" class="card"/>
+  <text x="380" y="669" class="centre">(1,0)</text>
+  <rect x="454" y="619" width="124" height="85" rx="10" class="card"/>
+  <text x="516" y="669" class="centre">(0,-1)</text>
+  <rect x="590" y="619" width="124" height="85" rx="10" class="card"/>
+  <text x="652" y="669" class="centre">(0,1)</text>
+  <text x="36" y="741" class="en">Départs internes en pixels / Internal starts in pixels</text>
+  <path d="M380,758 V787" class="flow"/>
+  <rect x="36" y="800" width="688" height="186" rx="12" class="card"/>
+  <text x="58" y="841" class="label">Charge prévue du probe fictif</text>
+  <text x="58" y="873" class="en">Planned fictional probe workload</text>
+  <text x="58" y="916">10 clones + 2 directs = 12 ajustements / fits</text>
+  <text x="58" y="955">1 décodage / decode · 20 paires / pairs</text>
+  <path d="M380,987 V1016" class="flow"/>
+  <rect x="36" y="1029" width="688" height="136" rx="12" class="card"/>
+  <text x="58" y="1070" class="label">Tout conserver, sans gagnant</text>
+  <text x="58" y="1103" class="en">Retain everything, without a winner</text>
+  <text x="58" y="1138">Échec du contrôle : arrêt / Failed gate: stop</text>
+  <text x="36" y="1205" class="en">Aucune donnée réelle / No real data</text>
+</svg>

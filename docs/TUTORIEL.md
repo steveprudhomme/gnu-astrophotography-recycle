@@ -6329,3 +6329,215 @@ Aucun texte n’est coupé ; la description garde sa taille quand l’image rét
 Les contrastes du texte valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
 Les preuves restent dans `local/s2d14-control/docs/`.
 Cette revue ne constitue ni essai clavier du lecteur GitHub, audit global d’accessibilité ou essai débutant.
+
+## 84. Reproduire un cas avant une comparaison limitée des départs
+
+**But.** Vérifier une reproduction complète, puis comparer cinq départs sans choisir de gagnant.
+Ce parcours accompagne `0.17.0-alpha.19`, équivalent de paquet `0.17.0a19`.
+Le [guide illustré](DEPARTS-REELS-LIMITES-T1.md) détaille le contrat limité S2D-15 et ses arrêts.
+L’essai réel prévu cible deux problèmes primaires déjà désignés par des blocages connus, sans remplacement.
+Cette sélection exploratoire connue n’est ni une étude en aveugle ni une estimation de performance générale.
+Cet exercice public utilise seulement un nouvel atelier fictif ; les charges du contrat et le bilan observé sont distingués.
+
+Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
+Ce but reste distinct du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
+Les deux langues suivent les [règles de rédaction](REDACTION-ACCESSIBLE.md).
+Aucun chemin, coordonnée, résultat détaillé ou média d’observation réelle n’est fourni.
+Aucun accès USB, catalogue, copie supplémentaire d’observation ou écriture D: n’est nécessaire.
+
+### Vérifier trois résultats complets
+
+Le guide sélectionne la fenêtre de pixels ; le départ interne donne une première valeur au calcul.
+Le guide, les pixels, le masque natif, les poids, le bruit, les bornes et le solveur restent fixes.
+Les cinq départs sont `(0,0)`, `(-1,0)`, `(1,0)`, `(0,-1)` et `(0,1)` pixels, dans cet ordre.
+Avant toute interprétation, le clone zéro, l’appel direct au parent D7 et le cas du reçu doivent être équivalents.
+Un clone est une copie contrôlée de la fonction de calcul.
+La méthode H14 change seulement les deux constantes initiales du centre dans l’arbre syntaxique de `_fit_case`.
+Après restauration, tout l’arbre doit correspondre au parent, hors positions du texte.
+Les paramètres restent `primary`, rayon `12`, fond plan, avec mêmes autres composantes initiales, poids et bornes.
+Aucun objet partagé ou moteur historique n’est modifié.
+
+Structures, raisons, statuts et entiers doivent être identiques.
+Les nombres finis utilisent `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Aucun champ gênant n’est retiré pour faire correspondre les résultats complets.
+Un désaccord bloque l’interprétation, avec écarts et cas non exécutés conservés.
+
+![Schéma entièrement fictif : contrôle zéro-parent-reçu, deux problèmes, cinq départs et vingt paires prévues](images/departs-reels-limites-t1.svg)
+
+**Lire sans image.** L’atelier utilise un FITS fictif de `96×98` pixels et deux problèmes des groupes `00/11`.
+La porte vérifie le clone zéro, le parent direct et le reçu fictif complet.
+Chaque problème garde cinq départs ; le probe prévoit dix clones, deux contrôles directs et vingt paires.
+Un échec du contrôle arrête l’interprétation ; aucun gagnant ou centre moyen n’est choisi.
+Ce dessin ne contient ni donnée réelle, résultat mesuré ou capture d’application.
+
+### Garder les coordonnées et la provenance
+
+FITS est un format d’image scientifique ; la prélecture de son descripteur vérifie dimensions, format et limites avant les pixels.
+Le lecteur S1 inchangé conserve le tableau natif complet et applique `BSCALE/BZERO` une seule fois.
+Ces champs définissent la conversion numérique des valeurs.
+Après décodage, descripteur et dimensions doivent être identiques.
+Le repère global reste `x=colonne`, `y=ligne`, sans origine remise à zéro pour la parité.
+D7 prend son extrait autour du même guide sans changer ce repère.
+Aucun retournement, dématriçage, rééchantillonnage, conversion de couleur ou vue PNG n’intervient dans la lecture.
+
+Plan, reçu et copie sont épinglés et contrôlés avant et après ; aucun autre chemin embarqué n’est suivi.
+Une copie inaccessible, empreinte différente, absence ou référence ambiguë impose un arrêt, sans substitution.
+Les sources et les modules effectivement chargés sont vérifiés avec leur emplacement `__file__`.
+Un module provenant d’une autre copie est refusé.
+Pour `gar.__init__`, seul un écart du littéral `__version__` peut être expliqué par comparaison d’empreintes en mémoire.
+Aucun fichier normalisé n’est écrit ou exécuté ; les sources historiques restent intactes.
+Les imports actuels supplémentaires sont épinglés et l’absence d’empreinte ancienne reste explicite.
+Ce profil courant ne requalifie aucun reçu S1/D9/D10 ; les portes globales D10 ne sont ni appelées ni contournées.
+
+### Déclarer l’atelier et la charge
+
+| Élément entièrement fictif | Valeur fixée |
+|---|---|
+| Dimensions / phase | `96×98` pixels / `(48.2,48.4)` pixels |
+| Largeur / coefficient / fond | sigma `2.1 pixels` / `200000 ADU` / `8000 ADU` |
+| Bruit ajouté | Aucun |
+| Décalages `00/01/10/11` | `(-0.1,0.2)`, `(0.2,-0.1)`, `(0.15,0.05)`, `(-0.2,-0.15)` pixels |
+| Groupes choisis / guide | `00/11` / `(48,48)` pixels |
+
+ADU est l’unité des valeurs numériques ; la phase précède les décalages de groupe.
+Le générateur `erf` indépendant H14 ne réutilise aucune des `72` bases réservées précédentes.
+La démo crée son reçu fictif de deux cas, après deux appels directs D7 et un décodage.
+Ce reçu n’est pas un faux registre D10 de `800` mesures.
+
+| Charge prévue | Démo fictive | Probe d’un plan limité |
+|---|---:|---:|
+| Problèmes / clones | `2 / 0` | `2 / 10` |
+| Appels directs D7 | `2` | `2` |
+| Total des ajustements | `2` | `12` |
+| Décodages natifs | `1` | `1` |
+| Paires comparées | Aucun | `20` |
+
+Les deux appels de la démo ne sont pas inclus dans les douze ajustements du probe.
+Le probe conserve dix paires par problème, sans sensibilité supplémentaire, masque dilaté, profil ou recalage.
+Aucun `R/T`, association, candidat ou grand traitement n’est produit.
+Ces nombres décrivent le contrat, sans publier de compte réel observé.
+
+### Exécuter seulement le plan fictif
+
+**Conditions.** Publier et sceller le code, puis ouvrir PowerShell à la racine avec l’interpréteur `.venv` prévu.
+Reproduire cet atelier depuis une copie propre du commit `6c117c0b2daa89686e81372cc9b2dcd6710d0f18`, version canonique `0.17.0-alpha.19`.
+Le contrôle de version refuse un mélange entre cette recette figée et les métadonnées d’une application plus récente.
+Les versions fixées sont Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0`, Photutils `3.1.1` et Pillow `13.0.0`.
+Conserver les empreintes des bibliothèques, de l’interpréteur et des sources, avec la configuration numérique.
+Choisir deux sorties neuves sous `local/`, sans lien symbolique ou point de réanalyse ; garder les anciennes sorties.
+Aucune commande `gar` n’est ajoutée.
+
+Surveiller chaque vrai processus, avec phases séquentielles et limite de `600` secondes par phase.
+Garder un pic mémoire inférieur à `4` Gio, plus de `1` Gio disponibles et plus de `3` Gio libres sur C:.
+Les commandes ne remplacent pas cette surveillance extérieure ; demander un fil ne garantit pas son application.
+
+1. Créer l’atelier fictif.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe examples/probe_real_stellar_starts.py demo local/departs-limites-demo/fixture
+$LASTEXITCODE
+```
+
+**À vérifier.** Une démo complète rend `0`, avec `demo.fit`, `synthetic-receipt.json` et `plan.json`.
+Le plan ne désigne que ces entrées fictives.
+
+2. Calculer l’empreinte du seul plan fictif choisi.
+
+```powershell
+$empreinte = (Get-FileHash .\local\departs-limites-demo\fixture\plan.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinte
+```
+
+**À vérifier.** L’empreinte SHA-256 contient `64` caractères hexadécimaux liés aux octets du plan.
+Ne pas remplacer ce plan par un plan d’observation réelle pour suivre cet exercice public.
+
+3. Comparer les départs du plan fictif.
+
+```powershell
+.\.venv\Scripts\python.exe examples/probe_real_stellar_starts.py probe local/departs-limites-demo/fixture/plan.json --expected-plan-sha $empreinte --output local/departs-limites-demo/probe
+$LASTEXITCODE
+```
+
+**À vérifier.** Un probe complet rend `0`, avec `probe.json`, `report.md` bilingue, `starts.svg` et `progress.jsonl`.
+Le code `0` signifie registre complet, sans qualification scientifique globale.
+Un code `2` signale incident ou produit incomplet ; conserver messages, `failure.json` éventuel et produits partiels.
+
+4. Lire les comptes et les portes fictives.
+
+```powershell
+$probe = Get-Content .\local\departs-limites-demo\probe\probe.json -Raw | ConvertFrom-Json
+$probe | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, historical_decisions_changed, best_start_selected, mean_centre_computed, old_receipts_requalified, D10_gates_invoked, D10_gates_bypassed | ConvertTo-Json
+$probe.counts | ConvertTo-Json -Depth 8
+$probe.reproduction | ConvertTo-Json -Depth 12
+Get-Content .\local\departs-limites-demo\probe\report.md
+```
+
+**À vérifier.** Le schéma est `gar-real-stellar-start-probe-1`, même pour l’atelier fictif.
+`reproduction.all_zero_direct_historical_match` doit être `true` avant toute interprétation.
+`historical_decisions_changed`, `best_start_selected`, `mean_centre_computed`, `old_receipts_requalified`, `D10_gates_invoked` et `D10_gates_bypassed` restent `false`.
+Un champ absent reste absent, jamais zéro.
+
+### Conserver les limites et les refus
+
+Les tolérances sont `1e-3 pixel` pour la distance entre centres et `1e-6` relatif pour `weighted_rss`.
+La différence relative vaut `abs(a-b)/max(1,abs(a),abs(b))` ; l’égalité à la tolérance reste dans l’accord.
+Ces marqueurs ne remplacent aucun seuil historique d’admission.
+Convergence, bornes, covariance, refus et champs absents restent séparés des différences entre départs.
+Tous les cas comparables, même refusés mais convergés, restent conservés sans réadmission.
+
+Un accord affaiblirait H1 dans le seul domaine testé, sans démontrer H2 ou une cause physique.
+Un désaccord peut rester indécidable ou coexister avec d’autres mécanismes.
+Aucun meilleur départ, centre moyen, optimum global, précision instrumentale, identité ou mouvement n’est déduit.
+Aucun centre vrai absolu n’est disponible pour l’essai réel ; aucune distance à une vérité réelle ou probabilité de cause n’est produite.
+Les données, positions, descripteurs, résultats et médias réels restent privés ; seul un statut générique peut être public.
+
+Garder tout écart de source, module, empreinte, descripteur ou dimension, ainsi que les cas non exécutés et leur raison.
+Un contrôle zéro-parent-reçu incohérent bloque l’interprétation ; ne pas ajouter une référence, un guide ou une copie de secours.
+Conserver les produits partiels et les incidents ; ne pas effacer une sortie ancienne.
+Aucun réglage après le début de l’essai réel ; moteurs, scores et décisions historiques restent conservés.
+Le reste de T1 et la grande fouille attendent leurs portes.
+
+**Petite vérification.** Le nouveau diagnostic ne requalifie pas un reçu ancien.
+Une version expliquée en mémoire ne modifie aucun fichier.
+L’accord entre départs ne démontre pas une cause physique.
+
+### Bilan public de l’atelier fictif
+
+Les exécutions utilisent le gel `6c117c0`, avec sources et moteurs historiques conservés.
+Les `33` tests ciblés réussissent au premier passage, sans contrôle sauté.
+La démo et le probe fictifs sont complets et rendent `0`, après des phases exécutées en séquence.
+La démo réalise deux appels directs et un décodage fictif ; ces appels ne sont pas inclus dans le probe.
+
+| Objet constaté dans le probe fictif | Nombre |
+|---|---:|
+| Ajustements par clones / contrôles directs | `10 / 2` |
+| Total des ajustements | `12` |
+| Problèmes / paires | `2 / 20` |
+| Décodages natifs / tentatives de décodage | `1 / 1` |
+| Paires en accord | `20` |
+| Chacune des six autres catégories de paire | `0` |
+| Décisions des cas par clone : admises / refusées | `10 / 0` |
+| Paires avec borne active / interprétation limitée | `0 / 0` |
+
+Les deux portes clone zéro/parent direct/reçu fictif complet sont satisfaites.
+La revue interne a confirmé ces comptes et les deux portes complètes, sans refaire les ajustements.
+`reproduction.all_zero_direct_historical_match`, `complete`, `products_valid`, `sources_unchanged` et `inputs_unchanged` valent `true`.
+`historical_decisions_changed`, `best_start_selected`, `mean_centre_computed`, `old_receipts_requalified`, `D10_gates_invoked` et `D10_gates_bypassed` valent `false`.
+Ces comptes concernent seulement le nouvel atelier fictif ; ils ne sont pas un taux de réussite sur observations réelles.
+Ils ne démontrent ni H2, cause physique, précision, identité ou mouvement.
+
+**Statut public de l’essai réel limité : complet.** Ses preuves, données et résultats détaillés restent privés.
+Ce statut indique une complétude technique, sans requalification des anciens reçus.
+Il ne qualifie ni horloge UTC, identité, mouvement ou précision instrumentale.
+
+Les lectures PowerShell des sorties fictives ont été vérifiées, sans relancer les calculs.
+Les `83` chapitres précédents sont conservés octet par octet ; les quatre blocs PowerShell sont identiques dans les quatre supports.
+Les dix cibles locales des guides existent ; les ancres S2D-15 correspondent aux titres.
+Le SVG est un XML bien formé ; ses rendus locaux de `760×1230` pixels et dans une colonne de `380` pixels ont été examinés.
+Aucun texte n’est coupé ; la description garde sa taille lorsque l’image rétrécit.
+Les contrastes du texte valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
+Les preuves documentaires restent dans `local/s2d15-control/docs/`.
+Cette revue ne constitue ni essai clavier du lecteur GitHub, audit global d’accessibilité ou essai débutant.

@@ -5,6 +5,81 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-15 — check H1 on two preselected real primary cases
+
+Continue autonomously to the first safe point at 50% remaining quota, without artificial consumption.
+Baseline: PR #60 (`8dcdaae`), version `0.17.0-alpha.18`. Publish/check this plan before code.
+Synthetic H1 agrees; that does not establish numerical-start dependence for the two blocked real primaries.
+Select only these reference problems already identified in the retained report and private plan.
+One existing local FITS copy, one retained guide and two distinct native groups; no replacement search.
+Selection follows a known diagnosis: targeted exploratory trial, not blind or a general-performance estimate.
+
+**Strict scope.** Ten clones, two direct D7 calls and twenty pairs; one real decode.
+Retain starts `(0,0),(-1,0),(1,0),(0,-1),(0,1)` pixels in that order for each problem.
+No dilated mask, other sensitivity, extra profile, registration, R/T, association, candidate or large survey.
+No best-start selection, average, readmission or changed historical result.
+No USB, catalogue or D: write; no additional copy needed.
+Real data, positions, descriptors, results and media stay under ignored `local/`.
+
+**Separate tool.** `examples/probe_real_stellar_starts.py` exposes `demo OUT` and `probe PLAN --expected-plan-sha HEX --output OUT`.
+The plan explicitly names a history JSON and hash, one local copy and hash, and two primary cases.
+Check complete plan/history before any FITS read; follow no other report/manifest path.
+For real D10 history, reuse D11 complete-decision validation without reevaluating thresholds.
+Derive guides, dimensions and reference cases only from pinned rows; no supplied guide can replace them.
+Unavailable copy, changed hash, missing field or ambiguous reference: stop, without substitution or drive traversal.
+
+**Native reading and preflight.** Reuse only `_read_header` and `_read_image` from unchanged S1 reader.
+Reader SHA `78516c1de7325296a8f9ae3e5a8d82d3b77ec76c60e9dc379a69417606e388bf`; verify executed bytes and effective modules.
+Pre-read descriptor without pixels; check dimensions, ordinary format and S1 budget before decoding.
+After decode, require matching descriptor/dimensions; retain BSCALE/BZERO exactly once.
+Keep the full native plane and global `x=column/y=row` coordinates for parity.
+No flip, origin-reset crop, demosaicing, resampling, PNG input or colour conversion.
+Hash plan, history and copy before/after; write new products only.
+
+**Sources and historical version.** Pin H14, D7, PRF, D11, reader and current imported closure.
+Reuse the checked H14 clone, changing only two start literals; name `primary`, radius 12, planar background, same weights/bounds.
+Four functional gar sources and Pillow code must match recorded historical hashes.
+For `gar.__init__`, permit only a difference exactly explained by replacing the current `__version__` literal with the declared historical version.
+Check byte equality by in-memory hashing; never write or execute normalised version bytes.
+Pin three additional current gar imports and report their absent historical pins.
+Check loaded modules' effective `__file__` values: reject a package from another checkout.
+Do not call, change or bypass global D10 gates; requalify no historical S1/D9/D10 receipt.
+Create an independent current profile recording every provenance difference and its limited scope.
+Fix Python 3.13.6, NumPy 2.4.1, SciPy 1.18.1, Astropy 7.2.0, Photutils 3.1.1 and Pillow 13.0.0; hash libraries/interpreter.
+
+**Calculation and reproduction gates.** One D7 cutout, unchanged guide/native mask/pixels; one proxy per tested group.
+Retain five complete results per problem and run one additional direct D7 control.
+Require complete zero-clone/direct-parent/historical-case equivalence using engineering rule `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Structures, reasons, statuses and integer counts stay exact; allow no silent field projection.
+Reproduction disagreement blocks interpretation; retain cases, differences and reasons for unrun cases.
+Compare all ten pairs per problem at `1e-3` pixel and `1e-6` relative for `weighted_rss`, equality included.
+Keep convergence, bounds, refusals, covariance and missing fields separate; retain comparable refused cases.
+No absolute real truth is available; no true-centre distance or cause probability.
+Agreement would weaken H1 only for this trial; it would establish no H2, physical cause, precision, identity or motion.
+
+**Separate synthetic workshop.** One 96×98 FITS, phase `(48.2,48.4)`, sigma 2.1 pixels, coefficient 200000 ADU, background 8000 ADU, noiseless.
+Group offsets `(-0.1,0.2)/(0.2,-0.1)/(0.15,0.05)/(-0.2,-0.15)`, groups 00/11, guide `(48,48)`.
+Use H14's checked independent `erf` generator; reuse none of the 72 H14 reserve bases.
+`demo` creates an explicit two-case synthetic receipt after two direct D7 fits and one decode; no fabricated 800-measurement D10 ledger.
+`probe` checks this receipt through the same native chain, with ten clones, two controls and twenty pairs.
+Synthetic receipt type stays distinct from real D10 history; protections/reproduction rules stay identical.
+Tests use no real data: native reading/scaling/parity, strict selection, in-memory version-only proof, effective modules, preservation, ten pairs, controls and pre-pixel stops.
+
+- [x] TS2D15-01 — Coordinator: publish/check plan, pin private selection and sources without opening/hashing FITS before freeze.
+- [x] TS2D15-02 — Scientific agent: only `examples/probe_real_stellar_starts.py`, new diagnostic contract without changed historical engines; GPL and FR/EN comments/docstrings.
+- [x] TS2D15-03 — Verification agent: only `tests/test_real_stellar_starts.py`, independent fictional data, private review/evidence; no real pixel access.
+- [x] TS2D15-04 — Documentation agent: `docs/DEPARTS-REELS-LIMITES-T1.md`, EN mirror, chapter 84 FR/EN, fictional described `docs/images/departs-reels-limites-t1.svg`. Preserve 83 chapters; project writing rules.
+- [x] TS2D15-05 — Coordinator: publish/seal code/environment, clean Git copy without FITS; tests, synthetic demo/probe, then one targeted real probe. Sequential checks, monitored real PIDs, private evidence/privacy.
+- [x] TS2D15-06 — Coordinator: private real outcome, generic public status and FR/EN fictional workshop; Markdown, SemVer `0.17.0-alpha.19` / `0.17.0a19`, commit/publication/PR and clean checkouts. No tag/release or changed `gar` command.
+
+Workload outside tests: demo two fits/one synthetic decode; synthetic probe twelve fits/one decode; real probe twelve fits/one decode.
+Thus 26 fits and three decodes, including one real; only twenty preselected real contrasts answer H1 in this trial.
+Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
+Code 0 means complete ledger, not global scientific qualification; code 2 means incident/incomplete product.
+Retain incidents/failures; no tuning after real-trial start. Remaining T1/general survey wait behind their gates.
+
+**Generic outcome, 16 December 2026.** Sources `6c117c0` published/frozen before runs; 33 tests passed first time. Synthetic demo/probe complete: two preparatory fits, ten clones and two controls, twenty agreeing pairs, one decode per phase. Explicitly bounded real probe complete; details stay private. Inputs, historical results, engines and thresholds retained; no USB or other frame. Version comparison is an in-memory proof only, not historical-receipt requalification. Illustrated tutorial 84 FR/EN preserves 83 chapters. Next, inspect centre information (H2) in a separate lot with synthetic controls before any real profiling.
+
 ## T1-S2D-14 — compare internal starts on an independent synthetic bank
 
 Continue the autonomous mandate to the first safe point at 50% remaining quota; never consume quota artificially.

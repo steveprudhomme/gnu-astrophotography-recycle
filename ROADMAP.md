@@ -4,6 +4,81 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-15 — vérifier H1 sur deux primaires réels préchoisis
+
+Mandat autonome jusqu’au premier point sûr à 50 % de quota restant, sans consommation artificielle.
+Départ : PR #60 (`8dcdaae`), version `0.17.0-alpha.18`. Plan publié avant code et vérifié à distance.
+Le banc H1 fictif concorde ; cela ne répond pas à la dépendance numérique des deux primaires réels bloqués.
+Choisir uniquement ces deux problèmes de référence, déjà désignés dans le rapport conservé et le plan privé.
+Une copie FITS locale existante, un guide conservé, deux groupes natifs distincts ; aucune recherche de remplacement.
+Sélection fondée sur un diagnostic connu : essai ciblé exploratoire, sans aveugle ou estimation de performance générale.
+
+**Périmètre strict.** Dix clones, deux appels directs D7, vingt paires ; un seul décodage réel.
+Conserver les cinq départs `(0,0),(-1,0),(1,0),(0,-1),(0,1)` pixels, dans cet ordre, pour chaque problème.
+Aucun masque dilaté, autre sensibilité, profil supplémentaire, recalage, R/T, association, candidat ou grand traitement.
+Aucune sélection du meilleur départ, moyenne, réadmission ou modification d’un ancien résultat.
+Aucun accès USB, catalogue ou écriture D: ; aucune copie supplémentaire nécessaire.
+Les données, positions, descripteurs, résultats et médias réels restent sous `local/`, ignoré.
+
+**Outil séparé.** `examples/probe_real_stellar_starts.py` expose `demo OUT` et `probe PLAN --expected-plan-sha HEX --output OUT`.
+Le plan nomme explicitement un historique JSON avec son empreinte, une copie locale avec son empreinte et deux cas primaires.
+Vérifier le plan et l’historique complets avant toute lecture FITS ; ne suivre aucun autre chemin de rapport ou manifeste.
+Pour l’historique réel D10, réutiliser la validation D11 des décisions complètes, sans réévaluer les seuils.
+Déduire uniquement les guides, dimensions et cas de référence des lignes épinglées ; aucun guide fourni ne peut les remplacer.
+Copie inaccessible, empreinte différente, champ manquant ou référence ambiguë : arrêt, aucune substitution ni parcours de support.
+
+**Lecture native et contrôle préalable.** Réutiliser seulement `_read_header` et `_read_image` du lecteur S1 inchangé.
+Lecteur SHA `78516c1de7325296a8f9ae3e5a8d82d3b77ec76c60e9dc379a69417606e388bf` ; import depuis des octets et modules effectifs vérifiés.
+Pré-lire le descripteur sans pixels ; contrôler dimension, format ordinaire et budget S1 avant décodage.
+Après décodage, exiger les mêmes descripteur et dimensions ; conserver BSCALE/BZERO une seule fois.
+Garder le tableau natif complet et les coordonnées globales `x=colonne/y=ligne` pour la parité.
+Aucun retournement, découpage avec origine remise à zéro, dématriçage, rééchantillonnage, vue PNG ou conversion de couleur.
+Empreintes plan, historique et copie avant/après ; seuls les nouveaux produits sont écrits.
+
+**Sources et version historique.** Épingler H14, D7, PRF, D11, le lecteur et toute fermeture importée actuelle.
+Réutiliser le clone H14 contrôlé, seulement les deux constantes de départ ; nom `primary`, rayon 12, fond plan, mêmes poids et bornes.
+Les quatre sources gar fonctionnelles et le code Pillow doivent correspondre aux empreintes historiques enregistrées.
+Pour `gar.__init__`, autoriser seulement l’écart exactement expliqué par le littéral `__version__` courant vers la version historique déclarée.
+Vérifier cette égalité d’octets par hachage en mémoire ; ne jamais écrire ou exécuter une version normalisée.
+Épingler les trois imports gar supplémentaires actuels et signaler leur absence de pin dans l’ancien reçu.
+Vérifier les `__file__` effectifs des modules chargés : aucun paquet d’une autre copie n’est accepté.
+Ne pas appeler, modifier ou contourner les portes globales D10 ; ne requalifier aucun ancien reçu S1/D9/D10.
+Créer un profil actuel indépendant, avec toutes les différences de provenance et la portée limitée explicitement enregistrées.
+Python 3.13.6, NumPy 2.4.1, SciPy 1.18.1, Astropy 7.2.0, Photutils 3.1.1 et Pillow 13.0.0 fixés ; bibliothèques et interpréteur hachés.
+
+**Calcul et portes de reproduction.** Un cutout D7, même guide, masque natif et pixels immuables ; un proxy par groupe testé.
+Pour chaque problème, conserver cinq résultats complets et exécuter un contrôle direct D7 supplémentaire.
+Exiger l’équivalence complète clone zéro/parent direct/cas historique, selon la règle d’ingénierie `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Structures, raisons, statuts et comptes entiers restent exacts ; aucune projection silencieuse de champs n’est admise.
+Un désaccord de reproduction bloque toute interprétation ; conserver les cas, les différences et les cas non exécutés avec leur raison.
+Comparer les dix paires par problème avec `1e-3` pixel et `1e-6` relatif pour `weighted_rss`, égalité incluse.
+Convergence, bornes, refus, covariance et champs absents restent distincts ; tous les cas refusés mais comparables sont conservés.
+Aucune vérité absolue réelle disponible ; pas de distance à un centre vrai ou probabilité de cause.
+Un accord affaiblirait H1 dans ce seul essai ; il ne démontrerait ni H2, cause physique, précision, identité ou mouvement.
+
+**Atelier fictif séparé.** Un FITS de 96×98, phase `(48.2,48.4)`, sigma 2.1 pixels, coefficient 200000 ADU, fond 8000 ADU, sans bruit.
+Décalages de groupe `(-0.1,0.2)/(0.2,-0.1)/(0.15,0.05)/(-0.2,-0.15)`, groupes choisis 00/11, guide `(48,48)`.
+Génération indépendante `erf` déjà contrôlée H14 ; aucune base des 72 images réservées H14 n’est réutilisée.
+`demo` crée un reçu fictif explicite de deux cas, après deux ajustements D7 directs et un décodage ; aucun faux registre D10 de 800 mesures.
+`probe` vérifie ce reçu fictif par la même chaîne native, avec dix clones, deux contrôles et vingt paires.
+Le type de reçu fictif reste distinct du rapport D10 réel ; les protections et règles de reproduction restent identiques.
+Tests hors données réelles : lecture native/échelle/parité, sélection stricte, version-seule en mémoire, modules effectifs, conservation, dix paires, contrôles et arrêts avant pixels.
+
+- [x] TS2D15-01 — Coordinateur : publier/vérifier le plan, épingler la sélection privée et les sources, sans ouvrir ou hacher le FITS avant gel.
+- [x] TS2D15-02 — Agent scientifique : seul `examples/probe_real_stellar_starts.py`, nouveau contrat diagnostique sans moteur ancien modifié ; GPL et commentaires/docstrings FR/EN.
+- [x] TS2D15-03 — Agent de vérification : seul `tests/test_real_stellar_starts.py`, données fictives indépendantes, revue et preuves privées ; aucun accès aux pixels réels.
+- [x] TS2D15-04 — Agent documentaire : `docs/DEPARTS-REELS-LIMITES-T1.md`, miroir EN, chapitre 84 FR/EN, `docs/images/departs-reels-limites-t1.svg` fictif décrit. Préserver 83 chapitres, règles de rédaction du projet.
+- [x] TS2D15-05 — Coordinateur : publier/sceller le code et l’environnement, copie Git propre sans FITS ; tests, démo et probe fictifs, puis un seul probe réel ciblé. Contrôles séquentiels, vrais PID surveillés, preuves privées et confidentialité.
+- [x] TS2D15-06 — Coordinateur : bilan réel privé, bilan public générique et atelier fictif FR/EN ; MD, SemVer `0.17.0-alpha.19` / `0.17.0a19`, commit/publication/PR et copies propres. Aucun tag/release ou commande `gar` changée.
+
+Charge hors tests : démo deux fits/un décodage fictif ; probe fictif douze fits/un décodage ; probe réel douze fits/un décodage.
+Donc 26 fits et trois décodages, dont un réel ; seuls les vingt contrastes réels préchoisis répondent à H1 dans cet essai.
+Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, disque C: supérieur à 3 Gio.
+Code 0 : registre complet, sans qualification scientifique globale ; code 2 : incident ou produit incomplet.
+Conserver tout incident et échec ; aucun réglage après le début de l’essai réel. Le reste de T1 et la grande fouille attendent leurs portes.
+
+**Bilan générique, 16 décembre 2026.** Sources `6c117c0` publiées et figées avant les essais ; 33 tests réussis au premier passage. Démo et probe fictifs complets : deux fits préparatoires, dix clones et deux contrôles, vingt paires concordantes, un décodage par phase. Le probe réel explicitement borné est complet ; ses détails restent privés. Entrées, résultats anciens, moteurs et seuils conservés ; aucun USB ou autre pose. La comparaison de version est uniquement une preuve en mémoire, pas une requalification des anciens reçus. Tutoriel 84 FR/EN illustré et 83 chapitres conservés. La suite doit examiner l’information du centre (H2) dans un lot distinct, avec contrôle fictif avant tout profilage réel.
+
 ## T1-S2D-14 — comparer les départs internes sur un banc fictif indépendant
 
 Mandat autonome maintenu jusqu’au premier point sûr à 50 % de quota restant ; ne pas consommer artificiellement le quota.
