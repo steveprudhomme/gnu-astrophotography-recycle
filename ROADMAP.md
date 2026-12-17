@@ -35,12 +35,12 @@ Tests synthétiques : branches et frontière, champs absents, états non exécut
 
 **Attributions et ordre.**
 
-- [ ] TS2D13-01 — Coordinateur : publier et vérifier le plan ; épingler sources et deux rapports privés choisis.
-- [ ] TS2D13-02 — Agent scientifique : seul `examples/audit_stellar_noise_branches.py`, commentaires utiles FR/EN et avis GPL.
-- [ ] TS2D13-03 — Agent de vérification : seul `tests/test_stellar_noise_branches.py`, revue indépendante et preuves privées. Tests entièrement fictifs.
-- [ ] TS2D13-04 — Agent documentaire : guides `docs/BRANCHES-BRUIT-T1.md` et miroir EN, chapitre 82 des tutoriels FR/EN, `docs/images/branches-bruit-t1.svg`. Préserver 81 chapitres ; dessin décrit, règles de rédaction du projet.
-- [ ] TS2D13-05 — Coordinateur : intégrer et publier le code avant les exécutions réservées ; contrôler sources transitives et dépendances. Tests ciblés, témoins publics, puis le seul rapport de mesure réel épinglé. Sorties neuves sous `local/s2d13-control/`, résultats réels privés.
-- [ ] TS2D13-06 — Coordinateur : revue, documentation FR/EN, SemVer `0.17.0-alpha.17` / `0.17.0a17`, commit, publication et PR. Aucun tag/release ; aucune commande `gar` modifiée. Vérifier GitHub et copies propres.
+- [x] TS2D13-01 — Coordinateur : publier et vérifier le plan ; épingler sources et deux rapports privés choisis.
+- [x] TS2D13-02 — Agent scientifique : seul `examples/audit_stellar_noise_branches.py`, commentaires utiles FR/EN et avis GPL.
+- [x] TS2D13-03 — Agent de vérification : seul `tests/test_stellar_noise_branches.py`, revue indépendante et preuves privées. Tests entièrement fictifs.
+- [x] TS2D13-04 — Agent documentaire : guides `docs/BRANCHES-BRUIT-T1.md` et miroir EN, chapitre 82 des tutoriels FR/EN, `docs/images/branches-bruit-t1.svg`. Préserver 81 chapitres ; dessin décrit, règles de rédaction du projet.
+- [x] TS2D13-05 — Coordinateur : intégrer et publier le code avant les exécutions réservées ; contrôler sources transitives et dépendances. Tests ciblés, témoins publics, puis le seul rapport de mesure réel épinglé. Sorties neuves sous `local/s2d13-control/`, résultats réels privés.
+- [x] TS2D13-06 — Coordinateur : revue, documentation FR/EN, SemVer `0.17.0-alpha.17` / `0.17.0a17`, commit, publication et PR. Aucun tag/release ; aucune commande `gar` modifiée. Vérifier GitHub et copies propres.
 
 **Charge et arrêts.** Deux audits complets réservés : un fictif, un JSON réel de 800 états chacun ; démo et témoins algébriques séparés.
 Exécuter les tests ciblés une fois, puis seulement les contrôles rendus nécessaires par une correction.
@@ -57,6 +57,8 @@ Refuser booléens, chaînes, fractions et toute autre valeur ; conserver la vale
 Cette correction concerne uniquement la lecture du nouvel audit ; aucune borne, décision ou source D7 ne change.
 Garder l’arrêt technique précédent ; publier le correctif et ses tests avant un nouveau gel et le rejeu.
 Les champs `degrees_of_freedom`, `full_parameter_count` et `full_jacobian_rank` gardent leur contrat entier.
+
+**Bilan du 16 décembre 2026.** Sources publiées et figées avant les exécutions. Après les corrections documentées : 28 tests réussis et un ignoré (privilège Windows 1314). Les audits fictif et réel sont complets ; nouveaux détails réels privés. La démo conserve 800 états, dont 796 classés et quatre non exécutés ; branches fictives 266/265/265. Les phases retenues ont été rejouées séquentiellement après confirmation des tests. L’arrêt de préparation du test, le refus du format flottant historique et le chevauchement initial sont conservés dans les preuves privées. Aucune nouvelle mesure, covariance, admission ou cause physique ; prochaine étape distincte H1 sur témoins synthétiques.
 
 ## T1-S2D-12 — préparer des hypothèses vérifiables, sans les exécuter
 

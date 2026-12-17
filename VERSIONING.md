@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-13 : `0.17.0-alpha.17` / `0.17.0a17`.** Nouvel audit JSON des branches de bruit et facteurs algébriques conditionnels. Sources historiques et seuils intacts ; aucune covariance recalculée, réadmission, lecture de pixels ou commande `gar` ajoutée. 28 tests réussis, un ignoré pour privilège de lien symbolique ; audits fictif et réel complets, après correction du lecteur des indicateurs numériques. Détails réels privés. Aucun tag ou release.
+
 **S2D-12 — préparation documentaire.** La version `0.17.0-alpha.16` / `0.17.0a16` reste inchangée. Les contrats exécutables et toutes les sources de code sont conservés. Le protocole descriptif possède son propre schéma `1.0`, avec essais non exécutés. Aucun tag ou release.
 
 **S2D-11 : `0.17.0-alpha.16` / `0.17.0a16`.** Nouveau diagnostic descriptif des rapports JSON, sans réadmission, ajustement ou image. Moteurs et seuils conservés ; aucun tag/release ou commande `gar` ajoutée. Diagnostics des rapports épinglés complets, sans réadmission ni lecture d’image ; nouveaux détails réels privés.

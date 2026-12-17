@@ -17,7 +17,7 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.16](VERSION)**, équivalent Python `0.17.0a16`.
+**Version de développement : [0.17.0-alpha.17](VERSION)**, équivalent Python `0.17.0a17`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
@@ -54,6 +54,8 @@ Le [diagnostic des refus enregistrés](docs/EXPLIQUER-REFUS-PAR-GROUPE.md) expli
 Il conserve les décisions et n’établit aucune cause physique.
 Le [protocole des hypothèses T1](docs/PREPARER-HYPOTHESES-T1.md) prépare cinq mécanismes à départager.
 Les essais sont non exécutés ; les seuils et les décisions passées restent conservés.
+L’[audit des branches de bruit](docs/BRANCHES-BRUIT-T1.md) lit les rapports JSON et vérifie des facteurs algébriques conditionnels.
+Les audits fictif et réel sont complets, sans nouvelle mesure, réadmission ou validation expérimentale de H3.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
 Les étapes et critères de passage sont dans la [feuille de route](ROADMAP.md) ; leur présence n’annonce pas leur réussite.
 Aucun contrôle positif naturel n’est validé à ce stade.
@@ -92,10 +94,10 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 16 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a16
+0.17.0a17
 ```
 
-Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.16` ; ce n’est pas un résultat scientifique.
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.17` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

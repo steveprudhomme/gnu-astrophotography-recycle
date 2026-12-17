@@ -5902,3 +5902,196 @@ Le premier cadrage étroit coupait le contenu ; la colonne explicite corrige le 
 Les contrastes du texte du SVG valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
 Les traces restent dans `local/s2d12-control/docs/` ; ces vérifications documentaires ne sont pas des expériences scientifiques.
 La revue ne constitue ni essai clavier du lecteur GitHub, ni audit global, ni essai débutant.
+
+## 82. Lire une branche de bruit sans refaire un ajustement
+
+**But.** Expliquer une formule de covariance depuis les nombres enregistrés, sans recalculer les mesures ou leurs admissions.
+Le périmètre correspond à `0.17.0-alpha.17` ; son équivalent de paquet est `0.17.0a17`.
+Le [guide illustré](BRANCHES-BRUIT-T1.md) fournit le parcours complet.
+Cette étape examine G1 et l’algèbre de H3 du [protocole préparé](PROTOCOLE-HYPOTHESES-T1.md#7-h3--distinguer-proxy-et-plancher-résiduel).
+Elle ne valide pas expérimentalement H3 sur des images.
+Les autres hypothèses et les expériences sur pixels attendent leurs lots distincts.
+
+Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
+Ce but reste distinct du repère du début du secondaire ; aucun essai débutant ou niveau scolaire vérifié n’est annoncé.
+Les deux langues suivent les [règles de rédaction](REDACTION-ACCESSIBLE.md).
+
+### Comprendre le plancher avant les commandes
+
+Un proxy est un indicateur de remplacement ; ici, `s` représente un bruit positif en ADU.
+ADU désigne l’unité des valeurs numériques d’une image.
+`RSS` est la somme des carrés des résidus pondérés, sans unité.
+Un résidu est un écart entre le modèle et une donnée.
+`nu` représente les degrés de liberté, positifs ; le ratio enregistré `r` doit correspondre à `RSS/nu`.
+La covariance décrit les incertitudes formelles et leurs liens dans un modèle.
+Une erreur type est la racine carrée d’une variance, située sur sa diagonale.
+Elle ne garantit pas une erreur absolue sur le ciel.
+
+Pour les facteurs de bruit `f=0.5,1,2`, la prédiction conditionnelle est :
+
+```text
+K(f,r) = max(f²,r) / max(1,r)
+facteur d’erreur type = sqrt(K(f,r))
+```
+
+`max` choisit le plus grand nombre ; `sqrt` signifie racine carrée.
+Cette formule suppose les mêmes pixels, optimum, Jacobien et bornes, avec le même ensemble de bornes actives.
+Le Jacobien décrit comment les prédictions changent lorsque les paramètres changent.
+Un optimum est un point retenu par l’ajustement ; l’audit ne le recalcule pas et ne vérifie pas sa fixité.
+
+![Schéma fictif bilingue : branches proxy, frontière et plancher ; facteurs conditionnels de covariance et d’erreur type](images/branches-bruit-t1.svg)
+
+**Lire sans image.** Les colonnes suivent `f=0.5,1,2`.
+Pour le ratio fictif déclaré `r=0.0625`, la covariance est multipliée par `0.25,1,4`, et l’erreur type par `0.5,1,2`.
+À la frontière exacte `r=1`, les listes deviennent `1,1,4` et `1,1,2`.
+Au plancher `r=4`, les deux listes valent `1,1,1`.
+Ces nombres proviennent de la formule déclarée, sans ajustement ou mesure d’image.
+Les branches portent des libellés ; aucune conclusion ne dépend d’une couleur.
+
+| Ratio enregistré | Branche | Sens |
+|---|---|---|
+| `r<1` | `proxy` | Le proxy domine à la base ; le plancher peut limiter sa diminution. |
+| `r=1` | `boundary` | La valeur est exactement à la frontière, sans tolérance de reclassement. |
+| `r>1` | `residual_floor` | Le plancher domine à la base ; augmenter le facteur peut changer de branche. |
+
+L’audit vérifie `abs(r-RSS/nu)/max(1,abs(r),abs(RSS/nu)) <= 1e-9`.
+Cette tolérance concerne la cohérence des nombres, jamais le reclassement de la branche.
+Il examine séparément convergence, rang, conditionnement, présence de covariance et bornes.
+Leurs états restent `met`, `not_met` ou `unknown`, soit satisfait, non satisfait ou inconnu.
+Une formule calculable ne suffit pas à démontrer une covariance valide ou une cause physique.
+La branche reste classée indépendamment des prérequis ; `prediction_applicability` signale leur état enregistré.
+Les libellés sont `recorded_prerequisites_met`, `not_met` et `unknown`.
+Si ces conditions manquent ou échouent, les facteurs restent des expressions formelles conditionnelles.
+
+### Préparer l’exercice JSON fictif
+
+**Conditions.** Ouvrir PowerShell à la racine, avec l’interpréteur `.venv` préparé.
+L’outil séparé `examples/audit_stellar_noise_branches.py` utilise seulement la bibliothèque standard.
+Aucune commande `gar` n’est ajoutée.
+Choisir deux sorties neuves sous `local/`, sans lien symbolique ou point de réanalyse ; garder les anciennes sorties.
+Aucun FITS, NPY, pixel, USB ou catalogue n’est nécessaire.
+L’outil lit le seul rapport nommé et ne suit aucun chemin inscrit dans celui-ci.
+
+Une surveillance extérieure suit le vrai processus : limite `600` secondes, pic mémoire inférieur à `4` Gio.
+Avant chaque phase, garder plus de `1` Gio de mémoire disponible et plus de `3` Gio libres sur C:.
+Ces commandes ne remplacent pas cette surveillance ; ces budgets ne mesurent aucune performance sur images.
+
+1. Créer les états fictifs déclarés.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_noise_branches.py demo local/branches-bruit-demo/fixture
+$LASTEXITCODE
+```
+
+**À vérifier.** Une création complète rend `0` et écrit `fixture.json`.
+La recette fixe le cycle `r=0.0625/1/4`, `s=8 ADU`, `nu=100` et une dimension `9`, ou `7` pour le fond constant.
+Ces valeurs enrichissent des états fictifs ; elles ne résultent pas d’un nouvel ajustement.
+
+2. Calculer l’empreinte du seul fichier choisi.
+
+```powershell
+$empreinte = (Get-FileHash .\local\branches-bruit-demo\fixture\fixture.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinte
+```
+
+**À vérifier.** L’empreinte SHA-256 contient `64` caractères hexadécimaux liés aux octets, sans qualification scientifique.
+
+3. Auditer ce JSON dans une autre sortie neuve.
+
+```powershell
+.\.venv\Scripts\python.exe examples/audit_stellar_noise_branches.py audit local/branches-bruit-demo/fixture/fixture.json --expected-sha $empreinte --output local/branches-bruit-demo/audit
+$LASTEXITCODE
+```
+
+**À vérifier.** Un audit complet rend `0` et écrit `audit.json`, `report.md` bilingue et `branches.svg`.
+Un code `2` signale un incident technique ; conserver son message et les produits partiels.
+Le code `0` signifie audit complet, sans admission générale ou qualification scientifique.
+
+4. Lire les garanties et les comptes conservés.
+
+```powershell
+$audit = Get-Content .\local\branches-bruit-demo\audit\audit.json -Raw | ConvertFrom-Json
+$audit | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, recorded_decisions_authoritative, criteria_reevaluated, pixels_read, fit_performed, embedded_paths_followed, covariance_recomputed, fixed_optimum_verified | ConvertTo-Json
+$audit.counts | ConvertTo-Json -Depth 8
+$audit.algebra_controls | ConvertTo-Json -Depth 8
+Get-Content .\local\branches-bruit-demo\audit\report.md
+```
+
+**À vérifier.** Le schéma attendu est `gar-stellar-noise-branch-audit-1`.
+`covariance_recomputed` et `fixed_optimum_verified` restent `false` : aucune covariance recalculée ou fixité d’optimum démontrée.
+Dans les lignes, `covariance_relation_verified` reste également `false`.
+Séparer les états d’audit, les branches, les décisions et les conditions numériques.
+
+5. Lire les facteurs et les états sans facteur.
+
+```powershell
+$audit.rows | Select-Object -First 3 | ConvertTo-Json -Depth 12
+$audit.rows | Where-Object audit_state -ne 'classified' | ConvertTo-Json -Depth 12
+```
+
+**À vérifier.** `classified` porte une branche ; `missing_fields` conserve les champs manquants ; `not_run` conserve les états non exécutés.
+Les facteurs de covariance et d’erreur type restent distincts, dans l’ordre `0.5,1,2`.
+
+### Garder les refus, les absences et les limites
+
+Dans un audit complet, les `800` états prévus restent comptés, y compris ceux non exécutés après un primaire refusé.
+Un état non exécuté ne devient pas un nouvel ajustement échoué.
+Une absence ne vaut jamais zéro ; une condition inconnue ne devient pas satisfaite.
+Une empreinte différente, un ratio incohérent, un doublon ou un rapport incomplet exige un incident explicite.
+Si la sortie existe, choisir un autre dossier neuf, sans effacer l’ancien.
+
+Les témoins scalaires déclarés utilisent `J0=1`, `nu=1`, RSS brute `4`.
+Cette RSS brute diffère de la RSS pondérée décrite plus haut.
+Pour `f=0.5,1,2`, la formule donne `[4,4,4]` depuis le proxy de base `1`, et `[16,64,256]` depuis le proxy `8`.
+Ces calculs expliquent une identité algébrique, sans valider un instrument ou H3 sur des images.
+
+Aucun seuil, moteur, guide, rôle, référence, alias, score ou décision historique n’est modifié.
+Les bornes historiques `0.5 pixel`, `5` pour le proxy de résidu pondéré et `1.5 pixel` restent conservées.
+Aucun facteur ne sert à réadmettre une mesure ou prédire son admission.
+Les détails réels restent privés ; l’illustration et l’exercice publics sont fictifs.
+T1 et la fouille générale restent ouverts.
+
+**Petite vérification.** Diviser la covariance par quatre divise l’erreur type par deux, sous les conditions fixes.
+Un plancher peut empêcher cette diminution.
+La formule conditionnelle ne prouve pas que ces conditions sont réalisées.
+
+### Résultats publics vérifiés le 16 décembre 2026
+
+Le code corrigé `19be922` a été publié avant les reprises depuis une copie propre ; les deux phases fictives rendent `0`.
+Après confirmation de la fin des tests, le coordinateur a repris la démo puis les audits strictement en séquence.
+Une première orchestration avait fait chevaucher tests et audit ; cette séquence a été invalidée.
+Les comptes ci-dessous proviennent uniquement des reprises finales.
+Les lectures PowerShell des sorties publiques ont été vérifiées, sans relancer l’audit.
+
+| Objet de l’exemple fictif | Nombre constaté |
+|---|---:|
+| États de variante | `800` |
+| Classés / champs manquants / non exécutés | `796 / 0 / 4` |
+| Branches proxy / frontière / plancher | `266 / 265 / 265` |
+| Décisions admises / refusées / non exécutées après primaire | `794 / 2 / 4` |
+| Conditions numériques satisfaites / non satisfaites / inconnues | `3980 / 0 / 20` |
+
+Les conditions sont des objets distincts : cinq par état, avec `20` inconnues pour les quatre états non exécutés.
+Ces inconnues ne sont pas de nouveaux ajustements échoués.
+Les témoins scalaires retrouvent `[4,4,4]` et `[16,64,256]`, avec `answers_match=true` et `fit_performed=false`.
+`complete`, `products_valid`, `sources_unchanged`, `inputs_unchanged` et `recorded_decisions_authoritative` valent `true`.
+`criteria_reevaluated`, `pixels_read`, `fit_performed`, `embedded_paths_followed`, `covariance_recomputed` et `fixed_optimum_verified` valent `false`.
+Les refus restent conservés ; aucune condition hypothétique n’est démontrée par ces seuls facteurs.
+
+Les tests ciblés finaux donnent `28` réussites et un contrôle sauté sous Windows, faute de privilège de lien symbolique (erreur `1314`).
+Un premier essai a rencontré une erreur de préparation : le garde-fou JSON a refusé un nom `.fit` fictif.
+La préparation a été corrigée ; aucune image n’a été lue ou créée pour ces tests.
+Le contrôle sauté ne devient pas une réussite présumée.
+Le premier audit du JSON réel s’était arrêté sur des indicateurs de borne sérialisés en `0.0`.
+Le correctif traite ce format sans modifier valeurs, décisions ou moteurs historiques.
+
+**Statut générique réel.** L’audit du seul JSON réel autorisé est désormais complet, sans lecture de pixels.
+Ses détails restent privés ; cette lecture ne valide pas expérimentalement H3 et n’établit aucune cause physique.
+
+Les `81` chapitres précédents restent conservés octet par octet.
+Les cinq blocs PowerShell sont identiques entre langues et entre guide et tutoriel ; les dix cibles locales des guides existent.
+Le XML du SVG est lisible ; ses rendus locaux de `760×1280` pixels et dans une colonne de `380` pixels ont été examinés.
+Aucun texte n’est coupé ; la description garde sa taille lorsque l’image rétrécit.
+Les contrastes du texte du SVG valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
+Les traces restent dans `local/s2d13-control/docs/`.
+Ce bilan ne couvre ni lecteur GitHub au clavier, audit global d’accessibilité, essai débutant ou résultat sur des images réelles.

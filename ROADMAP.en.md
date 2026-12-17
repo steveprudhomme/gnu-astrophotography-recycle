@@ -36,12 +36,12 @@ Synthetic tests cover branches/boundary, missing fields, unrun states, numerical
 
 **Assignments and order.**
 
-- [ ] TS2D13-01 — Coordinator: publish/check plan; pin sources and the two selected private reports.
-- [ ] TS2D13-02 — Scientific agent: only `examples/audit_stellar_noise_branches.py`, useful FR/EN comments and GPL notice.
-- [ ] TS2D13-03 — Verification agent: only `tests/test_stellar_noise_branches.py`, independent review and private evidence. Entirely fictional tests.
-- [ ] TS2D13-04 — Documentation agent: `docs/BRANCHES-BRUIT-T1.md` and EN mirror, tutorial chapter 82 FR/EN, `docs/images/branches-bruit-t1.svg`. Preserve 81 chapters; described diagram and project writing rules.
-- [ ] TS2D13-05 — Coordinator: integrate/publish code before reserved runs; check transitive sources and dependencies. Targeted tests, public controls, then only the pinned real measurement JSON. Fresh outputs under `local/s2d13-control/`; real results private.
-- [ ] TS2D13-06 — Coordinator: review, FR/EN documentation, SemVer `0.17.0-alpha.17` / `0.17.0a17`, commit, publication and PR. No tag/release or changed `gar` command. Check GitHub and clean checkouts.
+- [x] TS2D13-01 — Coordinator: publish/check plan; pin sources and the two selected private reports.
+- [x] TS2D13-02 — Scientific agent: only `examples/audit_stellar_noise_branches.py`, useful FR/EN comments and GPL notice.
+- [x] TS2D13-03 — Verification agent: only `tests/test_stellar_noise_branches.py`, independent review and private evidence. Entirely fictional tests.
+- [x] TS2D13-04 — Documentation agent: `docs/BRANCHES-BRUIT-T1.md` and EN mirror, tutorial chapter 82 FR/EN, `docs/images/branches-bruit-t1.svg`. Preserve 81 chapters; described diagram and project writing rules.
+- [x] TS2D13-05 — Coordinator: integrate/publish code before reserved runs; check transitive sources and dependencies. Targeted tests, public controls, then only the pinned real measurement JSON. Fresh outputs under `local/s2d13-control/`; real results private.
+- [x] TS2D13-06 — Coordinator: review, FR/EN documentation, SemVer `0.17.0-alpha.17` / `0.17.0a17`, commit, publication and PR. No tag/release or changed `gar` command. Check GitHub and clean checkouts.
 
 **Workload and stops.** Two complete reserved audits: one fictional and one real JSON, 800 states each; demo and algebraic controls are separate.
 Run targeted tests once, then only checks needed after a correction.
@@ -58,6 +58,8 @@ Reject Booleans, strings, fractions and other values; retain recorded values wit
 This correction affects only the new audit reader; no bound, decision or D7 source changes.
 Retain the earlier technical stop; publish the fix and tests before a new freeze and replay.
 Fields `degrees_of_freedom`, `full_parameter_count` and `full_jacobian_rank` keep their integer contract.
+
+**Outcome, 16 December 2026.** Sources published and frozen before runs. After documented corrections: 28 tests passed and one skipped (Windows privilege 1314). Fictional and real audits are complete; new real details stay private. Demo retains 800 states, with 796 classified and four unrun; fictional branches 266/265/265. Retained phases were replayed sequentially after confirmed tests. Test-setup stop, historical floating-flag rejection and initial overlap remain in private evidence. No new measurement, covariance, admission or physical cause; separate next stage H1 on synthetic controls.
 
 ## T1-S2D-12 — prepare testable hypotheses without executing them
 
