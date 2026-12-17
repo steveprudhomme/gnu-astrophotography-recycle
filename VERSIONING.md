@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-11 : `0.17.0-alpha.16` / `0.17.0a16`.** Nouveau diagnostic descriptif des rapports JSON, sans réadmission, ajustement ou image. Moteurs et seuils conservés ; aucun tag/release ou commande `gar` ajoutée.
+**S2D-11 : `0.17.0-alpha.16` / `0.17.0a16`.** Nouveau diagnostic descriptif des rapports JSON, sans réadmission, ajustement ou image. Moteurs et seuils conservés ; aucun tag/release ou commande `gar` ajoutée. Diagnostics des rapports épinglés complets, sans réadmission ni lecture d’image ; nouveaux détails réels privés.
 
 **S2D-10 : `0.17.0-alpha.15` / `0.17.0a15`.** Nouveau raccord FITS et essai limité explicitement autorisé. Les moteurs et seuils restent conservés. Le contrôle du lecteur reste distinct de la qualification des images réelles. Aucun tag/release ou changement de commande `gar`. Contrat du lecteur et atelier fictif vérifiés ; essai réel limité complet, nouveaux résultats privés et non qualifiés scientifiquement.
 

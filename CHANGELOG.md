@@ -6,9 +6,12 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.16 — diagnostic des refus enregistrés, 16 décembre 2026
 
-- Nouveau diagnostic JSON séparé, sans images, calculateur ou modification de décision.
-- Plan publié avant code ; seuils et moteurs historiques conservés. Application aux rapports épinglés après tests et gel publié.
-- Exemple public déclaré, sans pixels ni ajustement ; résultats réels nouveaux privés. Python `0.17.0a16`, aucun tag/release.
+- Nouveau diagnostic JSON descriptif, sans images, calculateur, recalage ou modification de décision. Raisons connues/inconnues et valeurs absentes conservées ; les seuils ne sont pas réévalués.
+- Plan publié avant code, sources stabilisées `89ad27cc` publiées avant application. Export propre : 783 contenus Git vérifiés, 16 FITS publics exclus. Tests propres : 17 réussis, un lien symbolique ignoré (privilège Windows indisponible).
+- Exemple public déclaré : 38 profils et 158 groupes admis, 794 variantes admises, 2 refusées et 4 non exécutées ; 15 recalages admis, 1 refusé et 16 indisponibles. Ces états sont fictifs et écrits, sans pixels ou ajustement. Deux identités E0 sont construites.
+- Les diagnostics de l’exemple et des deux rapports S2D-10 terminent avec code 0, sources/entrées intactes. Aucun chemin embarqué suivi ou import numérique/image ; causes logicielles distinguées des hypothèses physiques.
+- Diagnostic du rapport réel terminé ; nouveaux détails, comptes, valeurs et graphiques restent privés. Aucun seuil, guide, référence, résultat historique ou source parente modifié.
+- Guide et tutoriel 80 FR/EN illustrés, 79 chapitres conservés. Version Python `0.17.0a16` cohérente ; aucun USB, catalogue, tag/release ou nouvelle commande `gar`. T1 reste ouvert.
 
 ## 0.17.0-alpha.15 — essai guidé sur copies FITS, 16 décembre 2026
 
