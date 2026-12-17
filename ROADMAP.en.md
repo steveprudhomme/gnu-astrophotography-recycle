@@ -30,6 +30,9 @@ S16 has already evaluated one fixed-coefficient PRF and one projected residual b
 Check arguments, bounds, initial nuisances and preparation objectives against retained fields without adding reevaluation.
 Read but do not change pinned closure cells to retain coefficients, active bounds and counts.
 A missing/changed closure stops the stage; no parallel residual implementation or fallback.
+Prior clarification: S16 does not retain the first residual vector, already evaluated before interception.
+For that call only, keep point, Q, coefficients, active bounds and count; declare the unretained vector with its reason.
+The 32 post-capture calls provide their vectors; do not replay the first call or add PRF/BVLS instrumentation.
 
 **Commands.** `prepare S17_PLAN --expected-plan-sha HEX --trace TRACE --expected-trace-sha HEX --output OUT` reads JSON only.
 Check S17 plan, complete trace, twenty references and available S16/H14 provenance with hashes.

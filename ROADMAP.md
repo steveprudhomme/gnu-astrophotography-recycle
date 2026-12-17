@@ -29,6 +29,9 @@ S16 a déjà évalué une PRF à coefficients fixes et un résidu avec projectio
 Vérifier les arguments, bornes, nuisances initiales et objectifs de préparation contre les champs conservés, sans réévaluation ajoutée.
 Lire, sans modifier, les cellules locales attendues de la fermeture épinglée pour garder coefficients, bornes et comptes.
 Une fermeture absente ou différente arrête le lot ; aucune implémentation parallèle du résidu ou substitution.
+Précision préalable : S16 ne conserve pas le vecteur du premier résidu, déjà exécuté avant interception.
+Pour cet appel seul, garder point, Q, coefficients, bornes et compteur ; déclarer le vecteur non retenu avec sa raison.
+Les 32 appels après capture fournissent leurs vecteurs ; ne pas rejouer le premier appel ou ajouter une instrumentation PRF/BVLS.
 
 **Commandes.** `prepare S17_PLAN --expected-plan-sha HEX --trace TRACE --expected-trace-sha HEX --output OUT` lit seulement des JSON.
 Vérifier plan S17, trace complète, vingt références et toute filiation S16/H14 disponible, avec leurs empreintes.
