@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-18 : `0.17.0-alpha.22` / `0.17.0a22`.** Audit distinct des dérivées aux vingt points S17 conservés. Aucun TRF ; les projections linéaires BVLS restent celles de S16. Portes de reproduction avant quatre pas absolus, sans choix du meilleur pas. Tests et résultats en attente ; sources historiques conservées, aucune commande `gar`, admission, tag ou release ajoutés.
+**S2D-18 : `0.17.0-alpha.22` / `0.17.0a22`.** Audit distinct des dérivées aux vingt points S17 conservés. Aucun TRF ; les projections linéaires BVLS restent celles de S16. Portes de reproduction avant quatre pas absolus, sans choix du meilleur pas. 34 tests réussis au premier passage et dans la copie propre. Vingt portes précèdent 80 matrices absolues : 660 projections BVLS et 20 PRF fixes, sans TRF. Contraste descriptif sur rho, sans cause démontrée ou meilleur pas. Sources historiques conservées ; aucune commande `gar`, admission, tag ou release ajoutés.
 
 **S2D-17 : `0.17.0-alpha.21` / `0.17.0a21`.** Nouveau diagnostic de terminaison séparé : vingt rejeux identiques, avec équivalence complète avant ouverture des champs d’arrêt. 54 tests réussis dans une copie propre après correction de la grille d’un exemple de test. Vingt résultats complets reproduits avant lecture des diagnostics : 19 arrêts `xtol`, un arrêt `ftol`. Anciennes sources, paramètres, seuils et résultats conservés ; aucune preuve de minimum global ou de cause physique. Aucune commande `gar`, admission, tag ou release ajoutés.
 

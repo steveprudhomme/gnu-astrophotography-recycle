@@ -84,18 +84,20 @@ Tester capture sans TRF/faux résultat, répétition binaire, source inchangée,
 Tester rho nul, bornes, champs non finis, filiation erronée avant pixels et conservation des évaluations non exécutées.
 
 - [x] TS2D18-01 — Coordinateur : publier/vérifier le plan, pins de sélection, budgets et environnement.
-- [ ] TS2D18-02 — Agent scientifique : seul `examples/audit_stellar_nuisance_derivatives.py`, GPL et commentaires/docstrings utiles FR/EN.
-- [ ] TS2D18-03 — Agent vérification : seul `tests/test_stellar_nuisance_derivatives.py`, contrôles hors sélection et preuves privées.
-- [ ] TS2D18-04 — Agent documentaire : `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 87 FR/EN et `docs/images/derivees-nuisances-t1.svg` décrit. Préserver 86 chapitres et les règles de rédaction.
-- [ ] TS2D18-05 — Coordinateur : publier/sceller code et environnement, copie propre sans FITS ; tests, préparation JSON, audit et synthèse séquentiels. Réservé seulement après code/tests publiés et vérifiés.
-- [ ] TS2D18-06 — Coordinateur : bilan FR/EN, MD et SemVer `0.17.0-alpha.22` / `0.17.0a22`, revue, PR, intégration et copies propres. Aucune commande `gar`, admission, tag ou release ajoutés.
-- [ ] TS2D18-07 — Agent documentaire, seconde priorité : restructurer `README.md` et `README.en.md` selon la revue privée préparée. Rapprocher mission, GPL, aperçu CLI réel, démarrage et limites ; remplacer la longue chronologie par les liens aux bilans existants. Garder capacités/prérequis vérifiés, mêmes exemples FR/EN et tous les accès utiles. Aucun nouvel index, canal inventé ou conformité globale annoncée ; coordinateur pour revue et publication.
+- [x] TS2D18-02 — Agent scientifique : seul `examples/audit_stellar_nuisance_derivatives.py`, GPL et commentaires/docstrings utiles FR/EN.
+- [x] TS2D18-03 — Agent vérification : seul `tests/test_stellar_nuisance_derivatives.py`, contrôles hors sélection et preuves privées.
+- [x] TS2D18-04 — Agent documentaire : `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 87 FR/EN et `docs/images/derivees-nuisances-t1.svg` décrit. Préserver 86 chapitres et les règles de rédaction.
+- [x] TS2D18-05 — Coordinateur : publier/sceller code et environnement, copie propre sans FITS ; tests, préparation JSON, audit et synthèse séquentiels. Réservé seulement après code/tests publiés et vérifiés.
+- [x] TS2D18-06 — Coordinateur : bilan FR/EN, MD et SemVer `0.17.0-alpha.22` / `0.17.0a22`, revue, PR, intégration et copies propres. Aucune commande `gar`, admission, tag ou release ajoutés.
+- [x] TS2D18-07 — Agent documentaire, seconde priorité : restructurer `README.md` et `README.en.md` selon la revue privée préparée. Rapprocher mission, GPL, aperçu CLI réel, démarrage et limites ; remplacer la longue chronologie par les liens aux bilans existants. Garder capacités/prérequis vérifiés, mêmes exemples FR/EN et tous les accès utiles. Aucun nouvel index, canal inventé ou conformité globale annoncée ; coordinateur pour revue et publication.
 
 Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
 Surveiller le vrai processus ; terminer et vérifier chaque phase avant la suivante.
 Code 0 signifie produit complet, pas validation scientifique ; code 2 signale incident, gate échouée ou données incomplètes.
 Garder stderr pour refus avant dossier, puis progress/failure, cas non traités et les 80 Jacobiennes absolues bloquées après échec de porte.
 Aucun réglage après le début de l’audit ; les anciens cas et les nouvelles observations restent distincts.
+
+**Bilan, 17 décembre 2026.** Gel publié `e2f8a01`, outil `e848c177` ; 34 tests réussis sans correction puis dans la copie propre. Les vingt bases sont répétables en binaire et les vingt Jacobiennes relatives reproduisent S17. Leur porte scellée précède 80 matrices absolues : 660 résidus/BVLS, 20 PRF fixes, zéro TRF, 640 vecteurs et 20 absences initiales conservées. Les 600 distances et toutes les contraintes sont enregistrées ; aucun changement de contrainte observé. Les colonnes absolues restent proches dans ce domaine ; rho montre un contraste relatif/absolu dans les dix-neuf cas connus. Aucun meilleur pas, nouvelle covariance, cause xtol démontrée, précision ou qualification réelle. Anciennes sources/résultats conservés, aucun FITS/vérité/USB ; quatre phases surveillées conformes. Tutoriel 87 FR/EN et 86 préfixes conservés. README raccourcis et restructurés, avec 22 liens internes directs retirés par langue au profit des bilans existants ; aucun support supprimé. La suite doit tester une intervention distincte sur le seul pas rho, après un autre plan publié.
 
 ## T1-S2D-17 — tracer vingt arrêts du solveur sans changer le calcul
 

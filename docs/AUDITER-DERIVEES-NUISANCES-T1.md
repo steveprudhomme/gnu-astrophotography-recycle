@@ -5,7 +5,7 @@
 **But.** Comparer plusieurs pas de différence finie aux vingt points exacts conservés par S17.
 Ce parcours accompagne `0.17.0-alpha.22`, équivalent de paquet `0.17.0a22`.
 Le [plan S2D-18](../ROADMAP.md#t1-s2d-18--auditer-les-dérivées-aux-vingt-points-fixes-sans-trf) fixe les appels et les portes.
-**État des exécutions : en attente.** Les nombres ci-dessous décrivent une charge prévue, sans résultat présumé.
+**État des exécutions : complet sur les vingt cas fictifs retenus.** Le bilan observé reste distinct de la charge prévue.
 
 Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
 Un adulte peut expliquer le dessin et les témoins algébriques avant les commandes.
@@ -230,3 +230,42 @@ Garder les incidents, contraintes, champs absents et preuves de porte, sans rég
 **Petite vérification.** Zéro TRF ne signifie pas zéro solveur : BVLS reste utilisé.
 Le point fixé reste celui reçu par S17, même quand le pas change.
 Les préparations sans vecteur gardent leur absence, sans appel pour la combler.
+
+## 7. Bilan observé le 17 décembre 2026
+
+La copie propre passe `34` tests ; les phases `prepare`, `audit` et `summarize` se terminent avec le code `0`.
+Les sources et entrées restent inchangées ; la synthèse n’importe aucun moteur numérique.
+Le gel publié est `e2f8a01d85bae8a2b6dba457c6c95a23a8b859d5`.
+L’outil conserve SHA-256 `e848c177aa184752cb21bda8d562c1d548eb5e5a1e56b41f14c0595717df8452`.
+Ce gel précède les calculs réservés ; la recette et les seuils restent ceux déclarés.
+
+Les `20` bases répétées sont identiques bit par bit et les `20` Jacobiennes relatives reproduisent S17.
+La porte globale est scellée avant les `80` Jacobiennes absolues, toutes calculées.
+Aucune contrainte linéaire ne change dans les comparaisons conservées.
+
+| Compte observé | Nombre |
+|---|---:|
+| Résidus / projections BVLS | `660 / 660` |
+| PRF fixes / total PRF | `20 / 680` |
+| Appels TRF / nouveaux centres libres | `0 / 0` |
+| Vecteurs après capture / préparations sans vecteur | `640 / 20` |
+| Comparaisons de colonnes | `600` |
+| Jacobiennes absolues non exécutables | `0` |
+
+Les vingt absences initiales restent déclarées ; aucun appel ne les comble.
+Les différences numériques sont conservées sans meilleur pas choisi ou seuil binaire de stabilité.
+Les colonnes absolues restent proches dans ce lot ; la colonne `rho` relative diffère pour les dix-neuf cas connus.
+
+| Comparaison descriptive | Distance normalisée, sans unité |
+|---|---:|
+| Entre pas absolus, toutes colonnes | au plus `1,684e-6` |
+| Relatif/absolus, `rho`, dix-neuf cas connus | environ `0,823` à `1,033` |
+| Relatif/absolus, log-largeurs, dix-neuf cas connus | au plus `1,55e-6` |
+| Relatif/absolus, `rho`, témoin unique | environ `4,90e-9` à `6,63e-7` |
+
+Ces distances ne sont ni probabilités, seuils d’admission ou erreurs de centre en pixels.
+Aucun pas exact ou meilleur n’est établi ; la recette historique reste inchangée.
+Ce contraste ne démontre aucune cause physique ou lien causal avec `xtol`, l’arrêt sur un petit pas.
+La suite exige un nouveau plan pour une intervention distincte sur le seul pas de `rho`.
+Ce bilan ne valide ni dérivée exacte, minimum global, covariance, précision instrumentale ou H2 réel.
+Aucun résultat historique ou point ajusté n’est remplacé.

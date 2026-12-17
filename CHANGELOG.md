@@ -9,7 +9,10 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Préparer un audit de la fermeture résiduelle S16 originale, sans optimisation non linéaire ni faux résultat convergé.
 - Fixer vingt points S17, trois images fictives et quatre pas absolus ; garder le solveur, les seuils et les anciens résultats.
 - Prévoir 660 résidus/BVLS et 20 PRF fixes au maximum ; le premier vecteur déjà non retenu reste explicitement absent, sans appel de remplacement.
-- Tests et résultats en attente ; tutoriel 87 illustré FR/EN,86 chapitres précédents conservés, interface `gar` inchangée. Aucun tag ou release.
+- 34 tests réussis sans correction, puis dans la copie propre ; vingt bases répétées et Jacobiennes historiques reproduites avant 80 matrices absolues.
+- 660 projections BVLS et 20 PRF fixes, zéro TRF, 640 vecteurs conservés et 20 absences initiales explicites. Les 600 distances restent descriptives.
+- Contraste du pas sur rho dans les 19 cas connus, sans changement de contrainte ou cause xtol démontrée ; aucune recette adoptée.
+- Tutoriel 87 FR/EN illustré, 86 chapitres conservés ; README bilingue restructuré avec liens vers les bilans existants. Interface `gar` inchangée, aucun tag ou release.
 
 ## 0.17.0-alpha.21 — trace des arrêts, 17 décembre 2026
 

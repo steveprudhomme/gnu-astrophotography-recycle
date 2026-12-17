@@ -85,18 +85,20 @@ Test capture without TRF/fake result, binary repetition, unchanged source, no im
 Test zero rho, bounds, nonfinite fields, pre-pixel provenance refusals and retained unexecuted evaluations.
 
 - [x] TS2D18-01 — Coordinator: publish/check plan, selection pins, budgets/environment.
-- [ ] TS2D18-02 — Scientific agent: only `examples/audit_stellar_nuisance_derivatives.py`, GPL and useful FR/EN comments/docstrings.
-- [ ] TS2D18-03 — Verification agent: only `tests/test_stellar_nuisance_derivatives.py`, off-selection controls and private evidence.
-- [ ] TS2D18-04 — Documentation agent: `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, `docs/en/` mirror, chapter 87 FR/EN and described `docs/images/derivees-nuisances-t1.svg`. Preserve 86 chapters/writing rules.
-- [ ] TS2D18-05 — Coordinator: publish/freeze code/environment, clean copy without FITS; sequential tests, JSON preparation, audit and summary. Reserved work only after source/tests are published/checked.
-- [ ] TS2D18-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.22` / `0.17.0a22`, review/PR/merge/clean copies. No added `gar` command, admission, tag or release.
-- [ ] TS2D18-07 — Documentation agent, second priority: restructure `README.md` and `README.en.md` using the prepared private review. Bring mission, GPL, real CLI preview, quick start and limitations forward; replace the long chronology with links to existing outcomes. Keep verified capabilities/requirements, matching FR/EN examples and useful entry points. No new index, invented channel or global-conformance claim; coordinator reviews/publishes.
+- [x] TS2D18-02 — Scientific agent: only `examples/audit_stellar_nuisance_derivatives.py`, GPL and useful FR/EN comments/docstrings.
+- [x] TS2D18-03 — Verification agent: only `tests/test_stellar_nuisance_derivatives.py`, off-selection controls and private evidence.
+- [x] TS2D18-04 — Documentation agent: `docs/AUDITER-DERIVEES-NUISANCES-T1.md`, `docs/en/` mirror, chapter 87 FR/EN and described `docs/images/derivees-nuisances-t1.svg`. Preserve 86 chapters/writing rules.
+- [x] TS2D18-05 — Coordinator: publish/freeze code/environment, clean copy without FITS; sequential tests, JSON preparation, audit and summary. Reserved work only after source/tests are published/checked.
+- [x] TS2D18-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.22` / `0.17.0a22`, review/PR/merge/clean copies. No added `gar` command, admission, tag or release.
+- [x] TS2D18-07 — Documentation agent, second priority: restructure `README.md` and `README.en.md` using the prepared private review. Bring mission, GPL, real CLI preview, quick start and limitations forward; replace the long chronology with links to existing outcomes. Keep verified capabilities/requirements, matching FR/EN examples and useful entry points. No new index, invented channel or global-conformance claim; coordinator reviews/publishes.
 
 Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
 Monitor the actual process; finish/check each phase before the next.
 Code 0 means complete output, not scientific validation; code 2 means incident, failed gate or incomplete data.
 Keep stderr for pre-directory refusals, then progress/failure, unprocessed cases and 80 blocked absolute Jacobians after a failed gate.
 No tuning after audit start; historical cases and new observations remain distinct.
+
+**Outcome, 17 December 2026.** Published freeze `e2f8a01`, tool `e848c177`; 34 tests passed without correction, then in the clean copy. Twenty bases repeat bitwise and twenty relative Jacobians reproduce S17. Their sealed gate precedes 80 absolute matrices: 660 residuals/BVLS, 20 fixed PRFs, zero TRF, 640 vectors and 20 initial absences retained. All 600 distances and constraints are recorded; no constraint change observed. Absolute columns remain close in this domain; rho shows a relative/absolute contrast in nineteen known cases. No best step, new covariance, demonstrated xtol cause, accuracy or real-data qualification. Historical sources/results retained, no FITS/truth/USB; four monitored phases conform. FR/EN tutorial 87 preserves 86 prefixes. READMEs shortened/restructured, removing 22 direct internal links per language in favour of existing outcome hubs; no support deleted. Next, test a separate intervention on the rho step only under another published plan.
 
 ## T1-S2D-17 — trace twenty solver stops without changing the calculation
 

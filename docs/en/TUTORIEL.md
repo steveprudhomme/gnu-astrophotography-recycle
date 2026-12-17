@@ -7048,7 +7048,7 @@ This review is not a global accessibility audit, GitHub reader keyboard trial or
 **Purpose.** Examine derivatives at twenty exact points received by S17, without adopting a new point or correcting settings.
 This path accompanies `0.17.0-alpha.22`, package equivalent `0.17.0a22`.
 The [illustrated guide](AUDITER-DERIVEES-NUISANCES-T1.md) details calls, gates and descriptive scope.
-**Execution status: pending.** Counts below describe the plan, without assumed results.
+**Execution status: complete on the twenty retained fictional cases.** Observed results remain separate from the planned workload.
 
 The path is intended for a beginner, from age 10 with support.
 This goal stays separate from the lower secondary school reference; no school level or beginner trial is verified.
@@ -7241,3 +7241,42 @@ Retain incidents, constraints, missing fields and gate evidence, without tuning 
 **Short check.** Zero TRF does not mean zero solvers: BVLS remains used.
 The fixed point stays the one received by S17, even when the step changes.
 Preparations without vectors retain that absence, without another call to fill it.
+
+### Observed outcome on 17 December 2026
+
+The clean copy passes `34` tests; `prepare`, `audit` and `summarize` finish with exit code `0`.
+Sources and inputs stay unchanged; summarizing imports no numerical engine.
+The published freeze is `e2f8a01d85bae8a2b6dba457c6c95a23a8b859d5`.
+The tool retains SHA-256 `e848c177aa184752cb21bda8d562c1d548eb5e5a1e56b41f14c0595717df8452`.
+This freeze precedes reserved calculations; the recipe and thresholds stay as declared.
+
+All `20` repeated bases are bitwise identical and all `20` relative Jacobians reproduce S17.
+The global gate is sealed before the `80` absolute Jacobians, all computed.
+No linear constraint changes in the retained comparisons.
+
+| Observed count | Number |
+|---|---:|
+| Residuals / BVLS projections | `660 / 660` |
+| Fixed PRFs / total PRFs | `20 / 680` |
+| TRF calls / new free centres | `0 / 0` |
+| Postcapture vectors / preparations without vectors | `640 / 20` |
+| Column comparisons | `600` |
+| Nonexecutable absolute Jacobians | `0` |
+
+The twenty initial absences stay declared; no call fills them.
+Numerical differences remain retained without a selected best step or binary stability threshold.
+Absolute columns stay close in this set; the relative `rho` column differs for the nineteen known cases.
+
+| Descriptive comparison | Normalized distance, without a unit |
+|---|---:|
+| Between absolute steps, all columns | at most `1.684e-6` |
+| Relative/absolute, `rho`, nineteen known cases | approximately `0.823` to `1.033` |
+| Relative/absolute, log-widths, nineteen known cases | at most `1.55e-6` |
+| Relative/absolute, `rho`, single control | approximately `4.90e-9` to `6.63e-7` |
+
+These distances are neither probabilities, admission thresholds nor centre errors in pixels.
+No exact or best step is established; the historical recipe stays unchanged.
+This contrast demonstrates no physical cause or causal link with `xtol`, the small-step stopping condition.
+The next stage requires a new plan for a separate intervention on the `rho` step alone.
+This outcome validates neither an exact derivative, global minimum, covariance, instrumental precision nor real H2.
+No historical result or fitted point is replaced.
