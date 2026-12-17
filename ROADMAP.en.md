@@ -5,6 +5,92 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-19 — change only the rho step in a separate trial
+
+Continue useful autonomous work to the first safe point at 50% remaining quota.
+Baseline: PR #64 (`c5b7c16`), version `0.17.0-alpha.22`. Publish/check this plan before code.
+S18 reproduces historical derivatives and shows a rho-step contrast in nineteen known fictional cases.
+That does not establish the stopping cause. Test a bounded intervention without changing historical sources or recipes.
+Keep S17/S18's twenty IDs, order and three local fictional images; select no new point.
+This explains known cases; it is not independent reserved validation or a general-performance measurement.
+
+**Scope.** Twenty adapter controls followed by twenty interventions: at most forty nuisance fits.
+Both variants start from original S16 nuisances, never the control result or final S17 x.
+Held centre, guide, window, radius, mask, parity, pixels, median, proxy, model, BVLS, bounds and tolerances stay fixed.
+No free centre, best-point start, new covariance, threshold, readmission or historical-engine change.
+No generation, new image, truth read/hash, FITS, real data, USB, catalogue or D: write.
+Preserve historical measurements, 400 S16 cells, twenty S17 traces and S18 audit.
+
+**Separate new profile.** Add only `examples/probe_stellar_rho_step.py`; preserve S16/H14/D7/PRF, S17 and S18.
+Pin S16 `610b0e47142512d15c3dc0066f5ab71433691d9e4f5327dc4a98bd45fffe4e37`, S17 `5c3fd7bd2847dfbbac51d9a96322f7c355dbf59574476590c72ceeead44e76ae` and S18 `e848c177aa184752cb21bda8d562c1d548eb5e5a1e56b41f14c0595717df8452`.
+Pass unchanged S16 `_fit_profile_cell` a copied engine namespace; change no parent global.
+Its `least_squares` relay forwards to the real original TRF with a separate callable Jacobian.
+Wrap the TRF residual only to retain actually computed values, without changing values or suppressing calls.
+Use a fresh cache per fit, only to supply a Jacobian's f0 at the exact same float64 point.
+Missing/nonfinite/wrong-point f0 causes an incident; no implicit replacement evaluation.
+Six stencil evaluations are real calls to the same residual; never substitute cached values for them.
+Keep S16's usual initial preparation and final reevaluation unchanged.
+
+**Adapter control.** Its callable uses three-point `approx_derivative`, relative step `1e-4`, real supplied f0 and historical bounds.
+TRF arguments stay identical apart from callable form of the same Jacobian calculation and the read-only residual relay.
+Verify six residual calls per Jacobian without another f0 calculation.
+Reproduce twenty complete original S16 phase dictionaries: finite floats at `1e-10` relative tolerance, equality included.
+Structure, types, integer counts, reasons, statuses and absences stay exact; no silent projection.
+Write/seal the twenty-control global gate before intervention; mismatch blocks twenty interventions with its reason.
+Keep control stopping traces separate; replace no historical field.
+
+**Rho-only intervention.** Fix nominal absolute rho step to `1e-4` for this new test only.
+This reuses the size already used by historical centred derivatives on rho; it is not a best step selected in S18.
+Both log-width columns keep their exact historical relative-step rule.
+Reuse pinned SciPy `1.18.1` to compute original relative steps; replace only rho's magnitude.
+Preserve historical rho-step sign; at zero, keep pinned SciPy's sign convention.
+Pass this mixed vector to three-point `approx_derivative`, with already-computed f0 and unchanged bounds.
+Keep SciPy's central/one-sided bound adjustment and record actual points/floating separations.
+No manual clipping, alternate size, outcome-based choice, different start or different model.
+Keep `method=trf`, `x_scale=jac`, linear loss, `1e-8` tolerances, `max_nfev=300` and 4000-residual budget.
+Record historical `diff_step` forwarded to TRF; the explicit callable defines the new mixed rule.
+For each Jacobian, record point, used f0, requested/effective steps, six evaluated points and unchanged log-column rules.
+Off-selection numerical comparisons must verify both historical columns at identical points.
+Do not claim comparison with an unrecorded old Jacobian on a new trajectory.
+
+**Commands and gates.** `prepare S18_PLAN --expected-plan-sha HEX --audit AUDIT --expected-audit-sha HEX --output OUT` reads JSON only.
+Check S18 plan, complete audit, twenty reproduced bases/Jacobians, 80 absolute matrices and available S17/S16/H14 provenance.
+Pin twenty problems, original results, original starts and three descriptors before pixels; no substitution.
+`controls PLAN --expected-plan-sha HEX --output OUT` runs twenty controls and seals their complete reproduction.
+`intervene PLAN --expected-plan-sha HEX --controls CONTROLS --output OUT` checks that seal before twenty interventions.
+Both commands create fresh directories and retain twenty requested rows, failures and unprocessed reasons.
+Do not discard treatment failures or replace them with another step; missing diagnostics stay explicit.
+Keep available TRF results, including non-convergence, active bounds and evaluation limits; fabricate no success.
+Check `residual_calls=2+nfev+6*njev` when fields exist, plus calls actually observed through the relay.
+Stop on source/data/cache/resource incidents rather than continue from an uncertain state.
+
+`summarize INTERVENTION --expected-intervention-sha HEX --output OUT` reads the final receipt only, using standard libraries.
+Keep twenty pairs, costs, signed differences, bounds, statuses and available diagnostics without selecting a new position.
+For finite costs, use H1's already-declared `1e-6` relative marker, equality included, separate from admission limits.
+Classify decrease beyond marker, agreement within marker or increase; failures/missing fields stay separate and unknown.
+Report all cases without probability, absolute accuracy, global minimum, new covariance or identification.
+A lower cost at the same centre would counterexample the old global minimum in this model, not qualify an instrument.
+Evidence remains conditional on a known-case intervention; generalization requires a new bank declared before analysis.
+Defer real H2/general survey; adopt no corrective recipe automatically.
+
+**Off-selection tests.** Use distinct fixtures/parameters; no selected fit before source/tests are published/frozen.
+Test real f0 caching without hidden calls, missing/wrong-point refusals, log-column rules, rho signs/zero and bounds.
+Check six calls/Jacobian, a small independent native control, unchanged parent, twentieth-case gate and retained failures.
+Test nonconverged/missing diagnostics without replacing them with zero, and the two separate numerical markers.
+
+- [ ] TS2D19-01 — Coordinator: publish/check plan, JSON selection, pins and budgets.
+- [ ] TS2D19-02 — Scientific agent: only `examples/probe_stellar_rho_step.py`, GPL, useful FR/EN comments/docstrings and separate experimental contract.
+- [ ] TS2D19-03 — Verification agent: only `tests/test_stellar_rho_step.py`, off-selection controls and private evidence.
+- [ ] TS2D19-04 — Documentation agent: `docs/ESSAYER-PAS-RHO-T1.md`, `docs/en/` mirror, chapter 88 FR/EN and described `docs/images/pas-rho-t1.svg`. Preserve 87 chapters/writing rules and concise README.
+- [ ] TS2D19-05 — Coordinator: publish/freeze source/environment; clean copy without FITS, sequential tests/preparation/controls/intervention/summary. No tuning after reserved start.
+- [ ] TS2D19-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.23` / `0.17.0a23`, review/publication/PR/clean copies. No added `gar` command, admission, tag or release.
+
+Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB and free C: above 3 GiB.
+Monitor the actual process; verify each completion before a dependent phase.
+Code 0 means complete ledger, not every case converged or scientific validation; code 2 means failed gate/incident/incomplete output.
+Preserve stderr before directories, then progress/failure and blocked work.
+Additional nonlinear optimizer calls are only the forty planned maximum; no retry to consume quota or obtain improvement.
+
 ## T1-S2D-18 — audit derivatives at twenty fixed points without TRF
 
 Continue useful autonomous work to the first safe point at 50% remaining quota.
