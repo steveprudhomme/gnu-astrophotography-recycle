@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800" viewBox="0 0 1100 800" role="img" aria-labelledby="title desc">
+<title id="title">Chaîne guidée fictive par groupe / Guided synthetic pipeline by group</title>
+<desc id="desc">Schéma conceptuel : images NPY et guides fournis, fit_star avec quatre groupes et cinq variantes chacun, adapt_profiles, puis register_epoch avec trois repères F et deux contrôles C. Quatre transformations séparées. L'encart masque seulement un groupe dans l'anneau de fond, pas le disque central. Aucun résultat présumé, FITS ou réel qualifié. Conceptual diagram: NPY images and supplied guides, fit_star with four groups and five variants each, adapt_profiles, then register_epoch with three F training points and two C controls. Four separate transforms. The inset masks only one group in the background annulus, not the central disc. No presumed result, FITS or real-data qualification.</desc>
+<metadata>SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2026 Steve Prud'Homme. Explanatory schematic; no image, mask array or reserved fixture generated.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17212c"/></marker></defs>
+<rect width="1100" height="800" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#17212c">
+<text x="28" y="39" font-size="29" text-anchor="start" font-weight="bold">Chaîne guidée fictive par groupe</text>
+<text x="28" y="74" font-size="25" text-anchor="start">Guided synthetic pipeline by group</text>
+<text x="28" y="108" font-size="19" text-anchor="start">Schéma explicatif, aucun résultat présumé / Explanatory diagram, no presumed result</text>
+<rect x="28" y="142" width="220" height="190" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="40" y="177" font-size="22" text-anchor="start" font-weight="bold">Images NPY</text>
+<text x="40" y="211" font-size="17" text-anchor="start">Guides fournis</text>
+<text x="40" y="239" font-size="17" text-anchor="start">Supplied guides</text>
+<text x="40" y="267" font-size="17" text-anchor="start">Pas de détection</text>
+<text x="40" y="295" font-size="17" text-anchor="start">No detection</text>
+<rect x="302" y="142" width="230" height="190" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="314" y="177" font-size="22" text-anchor="start" font-weight="bold">fit_star</text>
+<text x="314" y="211" font-size="17" text-anchor="start">4 groupes / étoile</text>
+<text x="314" y="239" font-size="17" text-anchor="start">4 groups / star</text>
+<text x="314" y="267" font-size="17" text-anchor="start">5 variantes / groupe</text>
+<text x="314" y="295" font-size="17" text-anchor="start">5 variants / group</text>
+<rect x="586" y="142" width="215" height="190" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="598" y="177" font-size="22" text-anchor="start" font-weight="bold">adapt_profiles</text>
+<text x="598" y="211" font-size="17" text-anchor="start">Centres + admissions</text>
+<text x="598" y="239" font-size="17" text-anchor="start">Centres + admissions</text>
+<text x="598" y="267" font-size="17" text-anchor="start">Sans nouvel ajustement</text>
+<text x="598" y="295" font-size="17" text-anchor="start">No new fit</text>
+<rect x="855" y="142" width="217" height="190" rx="10" fill="#eef3f8" stroke="#627386"/>
+<text x="867" y="177" font-size="22" text-anchor="start" font-weight="bold">register_epoch</text>
+<text x="867" y="211" font-size="17" text-anchor="start">F1/F2/F3 : calcul / fit</text>
+<text x="867" y="239" font-size="17" text-anchor="start">C1/C2 : contrôle / check</text>
+<text x="867" y="267" font-size="17" text-anchor="start">4 R/T séparés</text>
+<text x="867" y="295" font-size="17" text-anchor="start">4 separate R/T</text>
+<line x1="252" y1="237" x2="295" y2="237" stroke="#17212c" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="536" y1="237" x2="579" y2="237" stroke="#17212c" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="805" y1="237" x2="848" y2="237" stroke="#17212c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="28" y="367" width="497" height="283" rx="10" fill="#f5f8fa" stroke="#627386"/>
+<text x="48" y="400" font-size="22" text-anchor="start" font-weight="bold">Encart conceptuel C/E0/F2</text>
+<text x="48" y="428" font-size="19" text-anchor="start">Conceptual inset</text>
+<circle cx="145" cy="540" r="75" fill="#dce8f1" stroke="#627386" stroke-width="2"/><circle cx="145" cy="540" r="48" fill="#ffffff" stroke="#627386" stroke-width="2"/>
+<rect x="140" y="477" width="10" height="10" fill="#17212c"/>
+<rect x="184" y="491" width="10" height="10" fill="#17212c"/>
+<rect x="204" y="536" width="10" height="10" fill="#17212c"/>
+<rect x="180" y="579" width="10" height="10" fill="#17212c"/>
+<rect x="140" y="599" width="10" height="10" fill="#17212c"/>
+<rect x="96" y="579" width="10" height="10" fill="#17212c"/>
+<rect x="80" y="536" width="10" height="10" fill="#17212c"/>
+<rect x="96" y="491" width="10" height="10" fill="#17212c"/>
+<text x="245" y="480" font-size="20" text-anchor="start" font-weight="bold">NaN : parity_10</text>
+<text x="245" y="510" font-size="19" text-anchor="start">Anneau / annulus</text>
+<text x="245" y="539" font-size="18" text-anchor="start">Rayons / radii 16–24</text>
+<text x="245" y="577" font-size="18" text-anchor="start">Disque non masqué</text>
+<text x="245" y="605" font-size="18" text-anchor="start">Disc not masked</text>
+<text x="48" y="635" font-size="18" text-anchor="start">Carrés symboliques / Symbolic squares</text>
+<rect x="562" y="367" width="510" height="283" rx="10" fill="#f5f8fa" stroke="#627386"/>
+<text x="582" y="400" font-size="21" text-anchor="start" font-weight="bold">Une référence refusée bloque son groupe</text>
+<text x="582" y="431" font-size="20" text-anchor="start">A refused reference blocks its group</text>
+<text x="582" y="474" font-size="20" text-anchor="start">E0 : identité construite, non indépendante</text>
+<text x="582" y="504" font-size="20" text-anchor="start">E0: constructed, non-independent identity</text>
+<text x="582" y="547" font-size="20" text-anchor="start">Groupes séparés, aucune moyenne globale</text>
+<text x="582" y="577" font-size="20" text-anchor="start">Separate groups, no global mean</text>
+<text x="582" y="621" font-size="20" text-anchor="start" font-weight="bold">Pas de reçu réel / No real-data receipt</text>
+<text x="28" y="696" font-size="22" text-anchor="start" font-weight="bold">La portée testée commence aux tableaux NPY guidés.</text>
+<text x="28" y="729" font-size="21" text-anchor="start" font-weight="bold">The tested scope starts with guided NPY arrays.</text>
+<text x="28" y="775" font-size="20" text-anchor="start">Ni lecteur FITS ni détection automatique / Neither FITS reading nor automatic detection</text>
+</g></svg>

@@ -43,9 +43,11 @@ The [parity guide](docs/en/EXAMINER-GEOMETRIE-PARITES.md) distinguishes pixel in
 The [synthetic common-centre diagnostic](docs/en/DIAGNOSTIQUER-CENTRE-PARITES.md) separates centre, width and noise effects.
 It accepts the eight aligned equal-width cases and refuses the 24 perturbed cases; this alone explains no real image.
 The [per-group model](docs/en/MESURER-PARITES-INDEPENDANTES.md) accepts 32 profiles and 128 centres in a fresh open exercise.
-Its four centres stay distinct; qualification of the complete image-processing pipeline remains to prepare before real images.
+Its four centres stay distinct.
 [Per-group registration](docs/en/RECALER-PAR-GROUPE.md) passes an internal coordinate-only exercise: 28 nominal nonreference registrations out of 28.
 Planned faults are blocked; this does not qualify the image-processing pipeline.
+The [guided synthetic-image pipeline](docs/en/VALIDER-CHAINE-PAR-GROUPE.md) meets its targets on 24 fresh images.
+All 56 nominal nonreference registrations pass; FITS reading and real images remain unqualified.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
 The [roadmap](ROADMAP.en.md) gives stages and acceptance criteria; listing them does not announce success.
 No natural positive control is validated at this stage.

@@ -5071,3 +5071,275 @@ No USB, FITS, catalogue or astronomical network is involved here.
 The `E0` identity is constructed without an independent check.
 The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
 No accessibility audit, beginner trial or overall conformity is claimed.
+
+
+## 78. Check measurements and registration together on invented images
+
+Version: `0.17.0-alpha.14`, written `0.17.0a14` for Python.
+
+**Goal.** Follow a guided pipeline from synthetic pixels to four controlled registrations.
+The [per-group pipeline guide](VALIDER-CHAINE-PAR-GROUPE.md) supplies the complete recipe and troubleshooting.
+Images are fresh NPY arrays, a NumPy format storing numbers.
+This chapter qualifies no FITS reader or automatic detector.
+Guides are supplied before fitting; the program does not search for stars.
+Earlier chapters’ models and criteria remain frozen.
+The accompanied age-10 pathway is not a child trial or verified school level.
+
+### Follow five invented light spots
+
+Each image contains five synthetic stars named `F1`, `F2`, `F3`, `C1`, `C2`.
+A guide is a starting position fixed before measurement.
+It uses the planned base motion and rounding `floor(v+0.5)`.
+This expression rounds to the nearest integer, taking half units upward here.
+No fitted centre or mean across groups supplies the guide.
+
+A profile describes one star within one image.
+Each profile contains four measurement groups: `parity_00`, `parity_01`, `parity_10`, `parity_11`.
+These parities use even or odd row and column indices, starting at zero.
+Each group has its own centre and shape, without demonstrated physical colour.
+A variant is a planned verification fit; each group retains five.
+
+The adapter extracts centres and admissions without repeating the fit.
+Within each group, `F1/F2/F3` fit rotation `R` and displacement `T`.
+`C1/C2` then check registration without participating in its calculation.
+Registration relates positions across images without changing size or shape.
+Four `R/T` remain separate; no global result is averaged.
+The three training points’ internal centroid is a mean within one group.
+This mean does not mix groups.
+
+![Explanatory diagram: NPY and guides, group measurements, adaptation and controlled registrations; annulus mask in an inset](../images/chaine-par-groupe.svg)
+
+**Read without the image.** Synthetic images and guides enter fitting.
+Centres and admissions then pass through the adapter.
+Three F training points fit each `R/T`; two C controls check residuals.
+The small inset shows a background annulus; only squares symbolizing one group are masked.
+The central disc stays unchanged.
+This drawing describes the pipeline, not a produced image, admitted result or application screenshot.
+
+### Count the right objects
+
+| Object | Calculation | Planned count |
+|---|---|---:|
+| Images | `3` scenes × `8` epochs | `24` |
+| Profiles | `24` images × `5` stars | `120` |
+| Measurement groups | `120` profiles × `4` groups | `480` |
+| Variant states | `480` groups × `5` variants | `2400` |
+| Registration states | `24` epochs × `4` groups | `96` |
+
+An epoch is an image compared with the reference within a scene.
+A measurement group concerns one star; registration uses several stars within an epoch.
+Earlier chapters’ counts are not this new benchmark’s results.
+
+### Understand three scenes and the deliberate defect
+
+Each image measures `384 × 384` pixels, with constant background `8000` ADU.
+ADU is the image’s numerical unit, without direct conversion to photons.
+The integrated flux coefficient is `200000` ADU per group and star.
+This coefficient is not the sum of sampled pixels alone.
+Scene `A` uses Gaussian width `2` pixels without added noise.
+Scenes `B/C` use widths `1.6,2.1,2.8,2.3` pixels in the four groups’ order.
+They add normal noise with standard deviation `250` ADU, drawing a complete array per image.
+Gaussian, or normal, describes a bell-shaped form; standard deviation describes its spread.
+Historical images, noise and answers are not reused.
+The independent generator compares integrations `32/64`, with maximum difference `<=0.0001` ADU before noise and masking.
+Integration adds light over pixel area; order `64` is retained.
+
+In `C/E0`, `F2`’s `parity_10` group receives a mask in its background annulus only.
+The annulus includes radii `16` to `24` pixels around the guide.
+A mask excludes pixels; `NaN` is undefined, not zero.
+The central disc is not masked.
+Masking the complete disc would also block healthy groups through historical dilation.
+Dilation extends the excluded area around relevant pixels.
+The NPY reader rejects masks or content outside the fixed contract.
+
+This defect must make background insufficient for one reference group only.
+A refused primary retains four not-run variants; no centre is invented.
+That group’s registration stays unavailable at eight `C` epochs without replacing the reference.
+Other groups remain examined.
+These behaviours are targets before calculation, not presumed results.
+
+Answers stay separate; all predictions are sealed before comparison.
+During prediction, the program neither reads answers nor calls the generator again.
+
+### Reproduce three phases, then read their results
+
+**Prerequisites.** Use the [installation](../../INSTALL.en.md) dependencies and this delivery’s sources.
+Open PowerShell at the project root.
+Choose a new tree under `local/`; retain every previous attempt.
+Do not change sources or dependencies between phases.
+Generate after the published source freeze, not during development.
+
+Each monitored phase retains `600` seconds, peak below `4` GiB and available memory above `1` GiB.
+It retains more than `3` GiB of disk space and follows the actual calculation process.
+Commands alone do not replace external monitoring.
+If `prepare` or `predict` returns `2`, stop the workshop.
+Retain its message and partial files.
+For `compare`, distinguish a failed target from a technical incident using fields and the message.
+
+1. Declare the workshop’s permitted root.
+
+```powershell
+$env:GAR_BENCHMARK_BASE = (Get-Location).Path
+```
+
+**Check.** This variable applies to the session and child processes; outputs stay in its `local/` subfolder.
+
+2. Prepare synthetic images in a new output.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_pipeline.py prepare local/chaine-groupes-demo/inputs
+$LASTEXITCODE
+```
+
+**Check.** Successful preparation returns `0` and creates `manifest.json`, `specification.json`, `truth.json` and arrays in `arrays/`.
+No FITS is produced.
+
+3. Measure and register without opening answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_pipeline.py predict local/chaine-groupes-demo/inputs/manifest.json --output local/chaine-groupes-demo/predictions
+$LASTEXITCODE
+```
+
+**Check.** A complete pass returns `0` and retains `predictions.json`, `prediction-seal.json` and progress files.
+Expected refusals remain results; all predictions must be sealed before comparison.
+
+4. Compare sealed predictions with separate answers.
+
+```powershell
+.\.venv\Scripts\python.exe examples/validate_stellar_parity_pipeline.py compare local/chaine-groupes-demo/inputs/manifest.json --predictions local/chaine-groupes-demo/predictions/predictions.json --output local/chaine-groupes-demo/comparison
+$LASTEXITCODE
+```
+
+**Check.** Read `comparison.json` before interpreting the exit code.
+A complete report can return `2` when targets fail.
+If this file is missing, retain the message and partial files before attempting a read.
+
+5. Read execution, measurements, registrations and scope separately.
+
+```powershell
+$comparaison = Get-Content .\local\chaine-groupes-demo\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object complete, exit_code, synthetic_image_pipeline_targets_passed, synthetic_image_pipeline_qualified, fits_reader_qualified, real_images_authorized | ConvertTo-Json
+$comparaison.measurement_counts | Select-Object profiles_total, profiles_accepted, groups_total, groups_accepted, variants_total, variant_states | ConvertTo-Json -Depth 4
+$comparaison.registration_state_counts | ConvertTo-Json
+$comparaison | Select-Object AB_nonreference_accepted_groups, AB_nonreference_accepted_epochs, AB_true_probe_count, AB_maximum_true_probe_error_pixels, reference_identities | ConvertTo-Json
+```
+
+**Check.** FITS and real-data qualifications stay `false`.
+Synthetic qualification repeats only this guided domain’s targets.
+Measurement groups are not registration states.
+
+6. Read errors and biases by scene and group.
+
+```powershell
+$comparaison.centre_metrics | ConvertTo-Json -Depth 6
+```
+
+**Check.** Each `A/B` group is evaluated separately with its admitted-centre count.
+Do not combine these rows to present a small global bias as physical accuracy.
+
+7. Examine the planned C-E0/F2/parity_10 defect.
+
+```powershell
+$predictions = Get-Content .\local\chaine-groupes-demo\predictions\predictions.json -Raw | ConvertFrom-Json
+$cas = $predictions.results | Where-Object case_id -eq 'C-E0'
+$groupe = $cas.profiles.F2.groups | Where-Object group_id -eq 'parity_10'
+$groupe | Select-Object group_id, accepted, status, refusal_reasons | ConvertTo-Json
+$groupe.cases | Select-Object case_id, accepted, status, refusal_reasons | ConvertTo-Json -Depth 4
+$cas.registration.groups | Select-Object group_id, accepted, status, reference_identity_by_definition, pixel_pipeline_qualified, real_images_authorized | ConvertTo-Json
+$bloque = $cas.registration.groups | Where-Object group_id -eq 'parity_10'
+[pscustomobject]@{R_is_null=($null -eq $bloque.R); T_is_null=($null -eq $bloque.T)} | ConvertTo-Json
+```
+
+**Check.** Read the primary and four expected not-run variants.
+Internal index `2` identifies `parity_10` in the four groups’ fixed order.
+Then read the registration group and its missing `R/T`.
+The parent’s limited markers stay distinct from the assembled synthetic qualification.
+
+
+
+### Synthetic-image benchmark reproduced on 16 December 2026
+
+The clean export uses sources frozen at commit `e4ee982a`.
+Its `773` Git contents are verified; the `16` public FITS files are excluded from this export.
+The clean copy gives `91` passed checks before generating the new reserved inputs.
+One symbolic-link check is skipped because that link is unavailable in this environment.
+The prepared interpreter and dependencies are reused, without a fresh installation in the export.
+The three monitored phases retain unchanged sources and inputs; predictions are sealed before answers.
+Monitoring follows the actual calculation process, not only the Windows launcher.
+Commands show the usual interpreter in `.venv`; the export uses the prepared interpreter’s path.
+The same phases and arguments were exercised with that adapted path.
+
+| Scene | Admitted profiles | Admitted measurement groups | Admitted variants | Admitted registrations | Unavailable registrations |
+|---|---:|---:|---:|---:|---:|
+| `A` | 40 / 40 | 160 / 160 | 800 / 800 | 32 / 32 | 0 |
+| `B` | 40 / 40 | 160 / 160 | 800 / 800 | 32 / 32 | 0 |
+| `C` | 39 / 40 | 159 / 160 | 795 / 800 | 24 / 32 | 8 |
+
+| Scene / group | Admitted centres | Maximum error, pixel | Median-bias norm, pixel |
+|---|---:|---:|---:|
+| `A/parity_00` | 40 | 3.080662e-11 | 0.000000 |
+| `A/parity_01` | 40 | 4.823324e-12 | 2.842171e-14 |
+| `A/parity_10` | 40 | 4.500327e-11 | 1.421085e-14 |
+| `A/parity_11` | 40 | 2.592683e-11 | 0.000000 |
+| `B/parity_00` | 40 | 0.085299 | 0.006407 |
+| `B/parity_01` | 40 | 0.145114 | 0.014643 |
+| `B/parity_10` | 40 | 0.317870 | 0.026101 |
+| `B/parity_11` | 40 | 0.191413 | 0.018398 |
+
+In total, `119/120` profiles and `479/480` measurement groups are admitted.
+Variants include `2395` admissions, `1` refusals and `4` not-run states.
+Registrations count `88` admissions and `8` unavailable states.
+Read `A/B` errors by scene and group, without a global statistic mixing noise and no noise.
+Zeros in `A` belong to this noiseless calculation; they are not zero physical uncertainty.
+Notation `e-11`, if present, means multiply by ten to the power minus eleven.
+A `null` statistic is not zero; a small value is not zero physical bias.
+File `C` rows remain descriptive for centre errors; their targets concern the local defect and its propagation.
+
+Outside `E0`, `A/B` count `56` admitted registrations out of `56` and `14` admitted epochs out of `14`.
+Maximum mapping error is `0.310254` pixel across `280` invented true probes.
+This error replaces neither centre errors nor training/control residuals.
+The `11` admitted `E0` identities are constructed and non-independent.
+Deliberately introduced refusals are not a performance rate on real observations.
+
+The report states `complete=true` and `exit_code=0`.
+`synthetic_image_pipeline_targets_passed=true` and `synthetic_image_pipeline_qualified=true` describe only this guided NPY domain.
+The registration parent retains `pixel_pipeline_qualified=false` for its own coordinate contract.
+The new driver evaluates assembly on synthetic images without rewriting that parent marker.
+`fits_reader_qualified=false` and `real_images_authorized=false` stay retained without a real-data receipt.
+Replaying these now-known answers creates no new independent reserved exercise.
+
+
+
+### Read errors, targets and limits
+
+A centre error compares measurement with its own group’s invented answer.
+A mapping error compares transformed true positions with true reference positions.
+A residual is the distance between a transformed measured point and its measured reference.
+These three quantities must stay distinct.
+Median bias combines median `x` and `y` errors; its norm gives that vector’s length.
+Errors and biases remain separated by scene and group.
+A small pooled statistic does not mean zero physical bias.
+
+`E0` reuses its exact measurements as reference.
+Accepted identities are constructed without an independent check.
+A refused reference does not become admitted through identity.
+C controls remain outside calculation; `C2`’s extrapolation marker creates no new threshold.
+
+`complete` describes execution; scientific targets are a separate state.
+Code `2` can retain a complete report when targets fail.
+`synthetic_image_pipeline_targets_passed` describes only the guided synthetic domain’s targets.
+`synthetic_image_pipeline_qualified` repeats the same limited verdict.
+Parent markers retain their own scope and are not replaced.
+`fits_reader_qualified=false` and `real_images_authorized=false` remain explicit; no real-data receipt is produced.
+A complete failed attempt stays preserved without tuning to make known answers pass.
+
+Neither automatic detection, sky accuracy, UTC clock, moving-object search nor real-refusal cause is qualified.
+UTC is a time reference; this benchmark checks no clock.
+A later real-copy trial needs separate scope and criteria.
+Milestone `T1` and the archive survey remain open.
+
+**Short check.** Is the measurement-group count the registration count? Answer: no.
+The former concerns stars; the latter concerns epochs and several stars.
+The [writing rules](REDACTION-ACCESSIBLE.md) still apply in both languages.
+No accessibility audit, beginner trial or overall conformity is claimed.

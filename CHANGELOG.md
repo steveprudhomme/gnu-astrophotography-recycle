@@ -6,11 +6,14 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.14 — chaîne guidée sur images fictives, 16 décembre 2026
 
-- Nouveau banc séparé pour relier mesure par groupe, adaptation des profils et recalage contrôlé. Parents et critères historiques intacts.
-- Recette fixée avant code : 24 images nouvelles, 120 profils, trois scènes ; défaut limité à l’anneau de fond d’un groupe.
-- Développement : 48 tests réussis et un ignoré pour création de lien symbolique indisponible. Aucun générateur réservé appelé.
-- Sources à figer et publier avant génération réservée. Résultats à mesurer, sans réussite présumée.
-- Version Python `0.17.0a14`. Aucun lecteur FITS, détecteur automatique, objet mobile ou image réelle qualifié ; aucun reçu réel, tag ou release.
+- Nouveau banc séparé : modèle S2D-7, adaptateur et recalage S2D-8 inchangés, reliés sur des images fictives NPY neuves.
+- Plan publié avant code, puis sources stabilisées `e4ee982a` publiées avant génération. Export propre : 773 contenus Git vérifiés, sans les 16 FITS.
+- Tests propres : 91 réussis, dont 48 nouveaux et 43 historiques ; un test de lien symbolique ignoré, car sa création est indisponible.
+- Les deux scènes nominales admettent 80 profils, 320 groupes de mesure et 1600 variantes. Les 56 recalages hors E0 et 14 époques réussissent. Erreur maximale de centre : 0,317870 pixel ; biais médian maximal par strate : 0,026101 pixel. Erreur maximale de transformation : 0,310254 pixel sur 280 sondes vraies.
+- Le masque d’anneau prévu refuse un seul groupe de mesure à la référence C. Ses quatre sensibilités ne sont pas exécutées. Ce groupe bloque ses huit recalages, sans R/T, tandis que les autres restent admis.
+- Bilan : 119 profils et 479 groupes de mesure admis ; 2395 variantes admises, 1 refusée et 4 non exécutées ; 88 recalages admis et 8 indisponibles. Les 11 identités E0 sont construites et non indépendantes. Ces comptes ne sont pas un taux de détection.
+- Les trois phases rendent 0, avec sources et entrées intactes, prédictions scellées avant réponses et ressources surveillées. Prédiction terminée en 141,71 secondes.
+- Guide FR/EN, schéma décrit et tutoriel 78 ; 77 chapitres antérieurs préservés. Versions `0.17.0-alpha.14` / `0.17.0a14` cohérentes. Qualification limitée à ce domaine synthétique guidé : aucun lecteur FITS, détecteur automatique, mobile ou image réelle qualifié. Aucun reçu réel, USB, catalogue, tag, release ou commande `gar` ajoutée. T1 reste ouvert.
 
 ## 0.17.0-alpha.13 — recalage de coordonnées par groupe, 16 décembre 2026
 
