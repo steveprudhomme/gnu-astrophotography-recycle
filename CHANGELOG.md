@@ -4,6 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.23 — intervention sur le pas de rho, 17 décembre 2026
+
+- Ajouter une expérience isolée, avec vingt témoins de reproduction avant vingt changements du seul pas rho.
+- Conserver centres imposés, nuisances initiales, règles des log-colonnes, paramètres du solveur, seuils et sources anciennes.
+- Le cache conserve le f0 réellement calculé, sans remplacer un appel ou en ajouter un implicitement.
+- 37 tests réussis au premier passage et dans la copie propre ; vingt témoins complets identiques avant vingt interventions.
+- 19 coûts plus faibles au-delà du repère `1e-6`, un accord ; 40 TRF, 1102 résidus/BVLS. Les vingt variantes s’arrêtent par `ftol`, sans satisfaire `gtol`.
+- Tutoriel 88 illustré FR/EN et 87 chapitres préservés. Aucun nouveau minimum global, cause physique, recette adoptée, commande `gar`, admission, tag ou release.
+
 ## 0.17.0-alpha.22 — dérivées à points fixes, 17 décembre 2026
 
 - Préparer un audit de la fermeture résiduelle S16 originale, sans optimisation non linéaire ni faux résultat convergé.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1430" viewBox="0 0 760 1430" role="img" aria-labelledby="title desc">
+  <title id="title">Même départ, une règle de pas différente — Same start, one different step rule</title>
+  <desc id="desc">Schéma conceptuel fictif sans résultat mesuré. Les vingt témoins et vingt interventions repartent des nuisances initiales originales S16, jamais du résultat du témoin ou du x final S17. Les vingt témoins doivent reproduire les dictionnaires complets S16 avec la porte relative 1e-10 avant le sceau global. L’intervention remplace seulement la magnitude nominale du pas de dérivation de rho par 1e-4, avec signe et ajustement aux bornes historiques. Les règles des deux log-colonnes restent historiques. Le centre reste imposé, mais les trois paramètres de forme évoluent pendant TRF. Comparer les vingt paires avec le repère de coûts 1e-6, sans meilleur pas ou recette adoptée. Fictional conceptual diagram without measured results. Twenty controls and twenty interventions restart from original S16 initial nuisance parameters, never the control result or final S17 x. All twenty controls must reproduce full S16 dictionaries through the relative 1e-10 gate before the global seal. The intervention replaces only the nominal rho differentiation step magnitude with 1e-4, retaining historical sign and bound adjustment. Both log-column rules stay historical. The centre stays imposed, but all three shape parameters can evolve during TRF. Compare twenty pairs with the 1e-6 cost marker, without a best step or adopted recipe.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#183b56"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#142d43;font-size:23px}.heading{font-size:29px;font-weight:bold}.label{font-weight:bold}.en{font-size:21px}.card{fill:#fff;stroke:#183b56;stroke-width:3}.flow{fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="760" height="1430" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Même départ, une règle de pas différente</text>
+  <text x="36" y="81" class="en">Same start, one different step rule</text>
+  <rect x="36" y="115" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="156" class="label">Départ original S16 pour les deux variantes</text>
+  <text x="58" y="190" class="en">Original S16 start for both variants</text>
+  <text x="58" y="230">Pas le résultat du témoin / Not the control result</text>
+  <path d="M380,253 V286" class="flow"/>
+  <rect x="36" y="299" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="340" class="label">20 témoins d’adaptateur / 20 adapter controls</text>
+  <text x="58" y="380">Reproduire les dictionnaires complets S16</text>
+  <text x="58" y="414" class="en">Reproduce full S16 dictionaries</text>
+  <path d="M380,437 V470" class="flow"/>
+  <rect x="36" y="483" width="688" height="137" rx="12" class="card"/>
+  <text x="58" y="524" class="label">Porte globale scellée / Sealed global gate</text>
+  <text x="58" y="564">Reproduction : 1e-10 / Reproduction: 1e-10</text>
+  <text x="58" y="598" class="en">Un échec bloque tout / One failure blocks all</text>
+  <path d="M380,621 V654" class="flow"/>
+  <rect x="36" y="667" width="688" height="175" rx="12" class="card"/>
+  <text x="58" y="708" class="label">20 interventions / 20 interventions</text>
+  <text x="58" y="748">Pas nominal rho : 1e-4 / Nominal rho step: 1e-4</text>
+  <text x="58" y="786">Règles des log-colonnes conservées</text>
+  <text x="58" y="820" class="en">Log-column rules retained</text>
+  <path d="M380,843 V876" class="flow"/>
+  <rect x="36" y="889" width="688" height="175" rx="12" class="card"/>
+  <text x="58" y="930" class="label">Centre imposé / Imposed centre</text>
+  <text x="58" y="970">Les 3 paramètres de forme peuvent évoluer</text>
+  <text x="58" y="1006" class="en">All 3 shape parameters can change</text>
+  <text x="58" y="1040" class="en">TRF et BVLS conservés / TRF and BVLS retained</text>
+  <path d="M380,1065 V1098" class="flow"/>
+  <rect x="36" y="1111" width="688" height="175" rx="12" class="card"/>
+  <text x="58" y="1152" class="label">20 paires conservées / 20 pairs retained</text>
+  <text x="58" y="1192">Repère des coûts : 1e-6 / Cost marker: 1e-6</text>
+  <text x="58" y="1230">Sans meilleur pas ni admission</text>
+  <text x="58" y="1264" class="en">Without best-step selection or admission</text>
+  <text x="36" y="1333">40 ajustements distincts / 40 separate fits</text>
+  <text x="36" y="1370" class="en">Cas fictifs connus / Known fictional cases</text>
+  <text x="36" y="1405" class="en">Schéma conceptuel / Conceptual diagram</text>
+</svg>

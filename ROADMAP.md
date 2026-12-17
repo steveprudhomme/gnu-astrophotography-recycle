@@ -4,6 +4,105 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-19 — changer seulement le pas de rho dans un essai séparé
+
+Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.
+Départ : PR #64 (`c5b7c16`), version `0.17.0-alpha.22`. Publier et vérifier ce plan avant le code.
+S18 reproduit les dérivées historiques et montre un contraste de pas sur rho dans dix-neuf cas fictifs connus.
+Cela ne démontre pas la cause des arrêts. Tester une intervention bornée, sans modifier une ancienne source ou recette.
+Conserver les vingt IDs S17/S18, leur ordre et les trois images fictives locales ; aucun nouveau point choisi.
+Il s’agit d’un essai explicatif sur cas connus, pas d’une validation réservée indépendante ou d’une mesure de performance.
+
+**Périmètre.** Vingt témoins d’adaptateur puis vingt interventions, au maximum quarante ajustements de nuisances.
+Reprendre pour les deux variantes les nuisances initiales originales S16, jamais le résultat du témoin ou le x final S17.
+Centre imposé, guide, fenêtre, rayon, masque, parité, pixels, médiane, proxy, modèle, BVLS, bornes et tolérances restent fixes.
+Aucun centre libre, optimisation depuis un meilleur point, nouvelle covariance, seuil, réadmission ou changement de l’ancien moteur.
+Aucune génération, nouvelle image, lecture/empreinte de vérité, FITS, donnée réelle, USB, catalogue ou écriture D:.
+Les anciennes mesures, les 400 cellules S16, vingt traces S17 et audit S18 restent conservés.
+
+**Nouveau profil distinct.** Ajouter seulement `examples/probe_stellar_rho_step.py` pour cette expérience, sans modifier S16/H14/D7/PRF, S17 ou S18.
+Épingler S16 `610b0e47142512d15c3dc0066f5ab71433691d9e4f5327dc4a98bd45fffe4e37`, S17 `5c3fd7bd2847dfbbac51d9a96322f7c355dbf59574476590c72ceeead44e76ae` et S18 `e848c177aa184752cb21bda8d562c1d548eb5e5a1e56b41f14c0595717df8452`.
+Passer un namespace moteur copié à la fonction S16 inchangée `_fit_profile_cell` ; ne changer aucun global du parent.
+Son relais `least_squares` transmet l’appel au véritable TRF original avec un Jacobien callable séparé.
+Le résidu transmis au TRF est enveloppé seulement pour garder les valeurs réellement calculées, sans les changer ou supprimer un appel.
+Ce cache est neuf pour chaque ajustement. Il ne sert qu’à fournir le f0 d’un Jacobien au même point float64 exact.
+Un f0 absent, non fini ou pour un autre point provoque un incident ; aucun appel implicite de remplacement.
+Les six évaluations de stencil sont de vrais appels au même résidu ; ne jamais les remplacer par une valeur du cache.
+La préparation initiale et la réévaluation finale habituelles S16 restent inchangées.
+
+**Témoin d’adaptateur.** Son callable utilise `approx_derivative`, méthode trois points, pas relatif `1e-4`, f0 réel fourni et bornes historiques.
+Tous les arguments TRF restent identiques, sauf la forme callable du même calcul de Jacobien et le relais de lecture du résidu.
+Vérifier six appels résiduels par Jacobien, sans nouveau calcul de f0.
+Reproduire chacun des vingt dictionnaires complets des phases S16 originales : `1e-10` relatif sur flottants finis, égalité incluse.
+Structures, types, compteurs entiers, raisons, statuts et absences restent exacts ; aucune projection silencieuse.
+Écrire/sceller la porte globale des vingt témoins avant toute intervention ; un désaccord bloque les vingt interventions avec sa raison.
+Les traces d’arrêt du témoin sont conservées séparément ; elles ne remplacent pas les anciens champs.
+
+**Intervention unique sur rho.** Fixer le pas nominal absolu `1e-4` sur rho pour ce nouveau test seulement.
+Ce choix reprend la taille déjà employée par les dérivées centrées historiques sur ce paramètre ; ce n’est pas le meilleur pas retenu dans S18.
+Les deux log-largeurs gardent exactement leur règle de pas relative historique.
+Réutiliser le SciPy `1.18.1` épinglé pour calculer les pas relatifs originaux ; remplacer seulement la magnitude de la composante rho.
+Préserver le signe du pas historique sur rho ; à zéro, garder la convention de signe du SciPy épinglé.
+Passer ce vecteur mixte à `approx_derivative` trois points, avec le f0 déjà calculé et les mêmes bornes.
+Conserver l’ajustement aux bornes de SciPy, central ou unilatéral, et enregistrer les points et séparations réellement utilisés.
+Aucun clipping manuel, repli vers une autre taille, choix selon le résultat, autre départ ou autre modèle.
+Les paramètres `method=trf`, `x_scale=jac`, perte linéaire, tolérances `1e-8`, `max_nfev=300` et budget de 4000 résidus restent inchangés.
+Le `diff_step` historique transmis au TRF reste enregistré ; le callable explicite définit la règle mixte dans la nouvelle variante.
+Enregistrer par Jacobien son point, f0 utilisé, pas demandés/effectifs, six points évalués et preuve des deux règles de log-colonnes inchangées.
+Les comparaisons numériques hors sélection doivent vérifier l’identité des deux colonnes historiques aux mêmes points.
+Ne pas annoncer une comparaison à un ancien Jacobien non enregistré sur une nouvelle trajectoire.
+
+**Commandes et portes.** `prepare S18_PLAN --expected-plan-sha HEX --audit AUDIT --expected-audit-sha HEX --output OUT` lit uniquement les JSON.
+Vérifier le plan S18, l’audit complet, ses vingt bases/Jacobiennes reproduites, les 80 absolues et la filiation S17/S16/H14 disponible.
+Épingler avant pixels les vingt problèmes, résultats originaux, nuisances initiales et trois descripteurs ; aucune substitution.
+`controls PLAN --expected-plan-sha HEX --output OUT` exécute les vingt témoins et scelle leur reproduction complète.
+`intervene PLAN --expected-plan-sha HEX --controls CONTROLS --output OUT` vérifie ce sceau avant les vingt interventions.
+Les deux commandes utilisent des dossiers neufs et gardent leurs vingt lignes demandées, échecs et non-traités avec raisons.
+Un échec numérique de traitement n’est ni supprimé ni remplacé par un autre pas ; une absence de diagnostic reste explicite.
+Conserver les résultats TRF disponibles, y compris non-convergence, bornes et maximum d’évaluations ; ne pas inventer un succès.
+Contrôler `residual_calls=2+nfev+6*njev` quand ces champs existent, et les appels réellement observés par le relais.
+En cas d’incident de source, données, cache ou ressources, arrêter plutôt que continuer sur un état douteux.
+
+`summarize INTERVENTION --expected-intervention-sha HEX --output OUT` lit le seul reçu final en bibliothèque standard.
+Conserver vingt paires, les coûts, différences signées, bornes, statuts et diagnostics disponibles, sans choisir une nouvelle position.
+Pour les coûts finis, utiliser le repère numérique H1 déjà déclaré `1e-6` relatif, égalité incluse, séparé des seuils d’admission.
+Classer baisse au-delà du repère, accord dans le repère ou hausse ; les échecs/champs absents restent distincts et inconnus.
+Rapporter tous les cas, sans probabilité, précision absolue, minimum global, nouvelle covariance ou identification.
+Un coût plus faible au même centre donnerait un contre-exemple au minimum global ancien dans ce modèle, pas une qualification instrumentale.
+La preuve reste conditionnelle à cette intervention sur cas connus ; toute généralisation exige un banc nouveau déclaré avant analyse.
+H2 réel et grande fouille restent différés ; aucune recette corrective n’est adoptée automatiquement.
+
+**Tests hors sélection.** Fixtures et paramètres distincts ; aucun des quarante ajustements retenus avant publication et gel du code/tests.
+Vérifier cache réel sans appel caché, absence/point erroné bloquants, règles des log-colonnes, signe rho nul/non nul et bornes.
+Vérifier six appels par Jacobien, reproduction d’un petit témoin natif indépendant, parent inchangé, porte au vingtième cas et conservation des échecs.
+Tester les diagnostics non convergés ou absents sans les transformer en zéro, et les deux marqueurs numériques distincts.
+
+- [x] TS2D19-01 — Coordinateur : publier/vérifier le plan, sélection JSON, pins et budgets.
+- [x] TS2D19-02 — Agent scientifique : seul `examples/probe_stellar_rho_step.py`, GPL, commentaires/docstrings utiles FR/EN et contrat expérimental séparé.
+- [x] TS2D19-03 — Agent vérification : seul `tests/test_stellar_rho_step.py`, contrôles hors sélection et preuves privées.
+- [x] TS2D19-04 — Agent documentaire : `docs/ESSAYER-PAS-RHO-T1.md`, miroir `docs/en/`, chapitre 88 FR/EN et `docs/images/pas-rho-t1.svg` décrit. Préserver 87 chapitres et les règles de rédaction ; README concis conservé.
+- [x] TS2D19-05 — Coordinateur : publier/sceller code et environnement ; copie propre sans FITS, tests, préparation, témoins puis interventions/synthèse séquentiels. Aucun réglage après début du réservé.
+- [x] TS2D19-06 — Coordinateur : bilan et MD FR/EN, SemVer `0.17.0-alpha.23` / `0.17.0a23`, revue, publication, PR et copies propres. Aucune commande `gar`, admission, tag ou release ajoutés.
+
+Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio et C: libre supérieur à 3 Gio.
+Surveiller le véritable processus ; vérifier chaque fin avant la phase dépendante.
+Code 0 signifie registre complet, pas convergence de tous les cas ou validation scientifique ; code 2 signale porte/incident/produit incomplet.
+Garder stderr avant création de dossier, puis progress/failure et tous les traitements bloqués.
+Les appels supplémentaires à l’optimiseur sont uniquement les quarante prévus au maximum ; aucun retry pour consommer du quota ou obtenir une baisse.
+
+**Bilan S19, 17 décembre 2026.** Plan publié `5077441`, puis code et tests gelés `e1cbed4` avant les quarante ajustements.
+Les 37 tests réussissent au premier passage, puis dans la copie propre ; aucune correction après essai.
+Vingt résultats complets reproduits exactement précèdent vingt interventions, soit 40 TRF et 1102 résidus/BVLS.
+Les témoins totalisent 439 résidus et 24 Jacobiennes ; les variantes, 663 résidus et 89 Jacobiennes.
+Les dix-neuf cas connus obtiennent un coût plus faible au-delà du repère relatif `1e-6` ; le témoin reste dans ce repère.
+Aucune hausse, défaillance, borne active ou absence de diagnostic ; centres imposés et départs conservés.
+Les dix-neuf formes évoluent ; les vingt variantes s’arrêtent par `ftol`, avec critère `gtol` non atteint.
+Les dix-neuf anciennes solutions ne sont donc pas des minima globaux aux centres imposés.
+Ce constat ne prouve aucun nouveau minimum ou cause physique.
+Les cinq phases terminent avec code 0, sans incident de garde ; aucun FITS, USB ou vérité lus.
+Le [guide bilingue illustré](docs/ESSAYER-PAS-RHO-T1.md) et le chapitre 88 conservent les limites et les 87 chapitres précédents.
+Une généralisation demande un banc nouveau déclaré avant analyse ; aucune recette réelle ou réadmission n’est adoptée.
+
 ## T1-S2D-18 — auditer les dérivées aux vingt points fixes, sans TRF
 
 Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.

@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.22](VERSION)**, Python equivalent `0.17.0a22`.
+**Development version: [0.17.0-alpha.23](VERSION)**, Python equivalent `0.17.0a23`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -51,11 +51,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 17 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a22
+0.17.0a23
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.22`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.23`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -104,6 +104,7 @@ Detailed recipes and outcomes remain in the [tutorial](docs/en/TUTORIEL.md), [ro
 The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 work.
 The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
 The [H2 derivative audit](docs/en/AUDITER-DERIVEES-NUISANCES-T1.md) compares steps at fixed points without another optimization.
+The [trial of the rho step](docs/en/ESSAYER-PAS-RHO-T1.md) retains held centres and historical recipes.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

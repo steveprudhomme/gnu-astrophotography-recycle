@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-19: `0.17.0-alpha.23` / `0.17.0a23`.** Separate rho-step experiment: twenty adapter controls before twenty interventions. Retain original starts, models, thresholds and historical sources. All 37 tests pass initially and in the clean copy. Twenty fully identical historical controls precede twenty interventions: 19 lower costs and one agreement at the `1e-6` marker. No new global minimum, physical cause, adopted recipe, added `gar` command, admission, tag or release.
+
 **S2D-18: `0.17.0-alpha.22` / `0.17.0a22`.** Separate derivative audit at twenty retained S17 points. No TRF; linear BVLS projections remain S16’s. Reproduction gates precede four absolute steps without best-step selection. 34 tests passed initially and in the clean copy. Twenty gates precede 80 absolute matrices: 660 BVLS projections and 20 fixed PRFs, without TRF. Descriptive rho contrast, without a demonstrated cause or best step. Historical sources retained; no added `gar` command, admission, tag or release.
 
 **S2D-17: `0.17.0-alpha.21` / `0.17.0a21`.** Separate stopping diagnostic: twenty identical replays, with complete equivalence before opening stopping fields. 54 tests passed in a clean copy after correcting a test-example grid offset. Twenty complete results reproduced before reading diagnostics: 19 `xtol` stops and one `ftol` stop. Historical sources, parameters, thresholds and results retained; no global-minimum or physical-cause proof. No added `gar` command, admission, tag or release.
