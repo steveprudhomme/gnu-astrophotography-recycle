@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.19 — départs réels limités, 16 décembre 2026
+
+- Nouveau diagnostic isolé : une copie locale choisie, deux primaires, cinq départs et deux contrôles directs ; guides et paramètres fixes.
+- 33 tests réussis au premier passage ; atelier fictif complet avec dix clones, deux contrôles, vingt paires concordantes et un décodage.
+- Essai réel ciblé complet ; nouveaux détails privés. Aucun USB, autre pose, masque alternatif, recalage ou nouvelle admission.
+- Filiation fonctionnelle et modules effectifs contrôlés ; seul littéral de version comparé en mémoire, sans modification ou requalification des anciens reçus.
+- Tutoriel 84 illustré FR/EN, 83 chapitres précédents conservés ; MD et versions synchronisés. Aucun changement de commande `gar`, tag ou release.
+
 ## 0.17.0-alpha.18 — départs numériques H1, 16 décembre 2026
 
 - Nouveau banc indépendant de 72 images fictives et clone contrôlé du départ initial, avec moteurs et seuils historiques conservés.

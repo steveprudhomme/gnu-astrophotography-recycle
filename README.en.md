@@ -17,7 +17,7 @@ New pages follow the [accessible writing rules](docs/en/REDACTION-ACCESSIBLE.md)
 
 ## Current capabilities and limits
 
-**Development version: [0.17.0-alpha.18](VERSION)**, Python equivalent `0.17.0a18`.
+**Development version: [0.17.0-alpha.19](VERSION)**, Python equivalent `0.17.0a19`.
 The project is experimental: no PyPI package or portable binary is published.
 Releases follow the [roadmap](ROADMAP.en.md) criteria, without a promised fixed schedule.
 
@@ -55,6 +55,8 @@ It preserves decisions and establishes no physical cause.
 The [T1 hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) prepares five mechanisms to distinguish.
 The [H1 start-point outcome](docs/en/DEPARTS-NUMERIQUES-T1.md) checks 2880 agreements on the prepared synthetic bank.
 Other prepared trials remain unexecuted; historical thresholds and decisions stay unchanged.
+A [limited real H1 trial](docs/en/DEPARTS-REELS-LIMITES-T1.md) is complete; its details stay private.
+The public guide reproduces a separate synthetic workshop without new admission.
 The [noise-branch audit](docs/en/BRANCHES-BRUIT-T1.md) reads JSON reports and checks conditional algebraic factors.
 Fictional and real audits are complete without new measurement, readmission or experimental H3 validation.
 **To develop or validate.** Real guided displacement measurement, automatic recovery over a complete session, photometry, absolute error budgets and time qualification remain goals.
@@ -95,10 +97,10 @@ Check the version:
 **Excerpt from real output**, version command checked on 16 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a18
+0.17.0a19
 ```
 
-This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.18`; it is not a scientific result.
+This command returns `0` and reads no frame. The package version in Python format corresponds to `0.17.0-alpha.19`; it is not a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

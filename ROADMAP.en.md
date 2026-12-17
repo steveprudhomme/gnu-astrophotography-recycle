@@ -65,18 +65,20 @@ Use H14's checked independent `erf` generator; reuse none of the 72 H14 reserve 
 Synthetic receipt type stays distinct from real D10 history; protections/reproduction rules stay identical.
 Tests use no real data: native reading/scaling/parity, strict selection, in-memory version-only proof, effective modules, preservation, ten pairs, controls and pre-pixel stops.
 
-- [ ] TS2D15-01 — Coordinator: publish/check plan, pin private selection and sources without opening/hashing FITS before freeze.
-- [ ] TS2D15-02 — Scientific agent: only `examples/probe_real_stellar_starts.py`, new diagnostic contract without changed historical engines; GPL and FR/EN comments/docstrings.
-- [ ] TS2D15-03 — Verification agent: only `tests/test_real_stellar_starts.py`, independent fictional data, private review/evidence; no real pixel access.
-- [ ] TS2D15-04 — Documentation agent: `docs/DEPARTS-REELS-LIMITES-T1.md`, EN mirror, chapter 84 FR/EN, fictional described `docs/images/departs-reels-limites-t1.svg`. Preserve 83 chapters; project writing rules.
-- [ ] TS2D15-05 — Coordinator: publish/seal code/environment, clean Git copy without FITS; tests, synthetic demo/probe, then one targeted real probe. Sequential checks, monitored real PIDs, private evidence/privacy.
-- [ ] TS2D15-06 — Coordinator: private real outcome, generic public status and FR/EN fictional workshop; Markdown, SemVer `0.17.0-alpha.19` / `0.17.0a19`, commit/publication/PR and clean checkouts. No tag/release or changed `gar` command.
+- [x] TS2D15-01 — Coordinator: publish/check plan, pin private selection and sources without opening/hashing FITS before freeze.
+- [x] TS2D15-02 — Scientific agent: only `examples/probe_real_stellar_starts.py`, new diagnostic contract without changed historical engines; GPL and FR/EN comments/docstrings.
+- [x] TS2D15-03 — Verification agent: only `tests/test_real_stellar_starts.py`, independent fictional data, private review/evidence; no real pixel access.
+- [x] TS2D15-04 — Documentation agent: `docs/DEPARTS-REELS-LIMITES-T1.md`, EN mirror, chapter 84 FR/EN, fictional described `docs/images/departs-reels-limites-t1.svg`. Preserve 83 chapters; project writing rules.
+- [x] TS2D15-05 — Coordinator: publish/seal code/environment, clean Git copy without FITS; tests, synthetic demo/probe, then one targeted real probe. Sequential checks, monitored real PIDs, private evidence/privacy.
+- [x] TS2D15-06 — Coordinator: private real outcome, generic public status and FR/EN fictional workshop; Markdown, SemVer `0.17.0-alpha.19` / `0.17.0a19`, commit/publication/PR and clean checkouts. No tag/release or changed `gar` command.
 
 Workload outside tests: demo two fits/one synthetic decode; synthetic probe twelve fits/one decode; real probe twelve fits/one decode.
 Thus 26 fits and three decodes, including one real; only twenty preselected real contrasts answer H1 in this trial.
 Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
 Code 0 means complete ledger, not global scientific qualification; code 2 means incident/incomplete product.
 Retain incidents/failures; no tuning after real-trial start. Remaining T1/general survey wait behind their gates.
+
+**Generic outcome, 16 December 2026.** Sources `6c117c0` published/frozen before runs; 33 tests passed first time. Synthetic demo/probe complete: two preparatory fits, ten clones and two controls, twenty agreeing pairs, one decode per phase. Explicitly bounded real probe complete; details stay private. Inputs, historical results, engines and thresholds retained; no USB or other frame. Version comparison is an in-memory proof only, not historical-receipt requalification. Illustrated tutorial 84 FR/EN preserves 83 chapters. Next, inspect centre information (H2) in a separate lot with synthetic controls before any real profiling.
 
 ## T1-S2D-14 — compare internal starts on an independent synthetic bank
 

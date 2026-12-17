@@ -64,18 +64,20 @@ Génération indépendante `erf` déjà contrôlée H14 ; aucune base des 72 ima
 Le type de reçu fictif reste distinct du rapport D10 réel ; les protections et règles de reproduction restent identiques.
 Tests hors données réelles : lecture native/échelle/parité, sélection stricte, version-seule en mémoire, modules effectifs, conservation, dix paires, contrôles et arrêts avant pixels.
 
-- [ ] TS2D15-01 — Coordinateur : publier/vérifier le plan, épingler la sélection privée et les sources, sans ouvrir ou hacher le FITS avant gel.
-- [ ] TS2D15-02 — Agent scientifique : seul `examples/probe_real_stellar_starts.py`, nouveau contrat diagnostique sans moteur ancien modifié ; GPL et commentaires/docstrings FR/EN.
-- [ ] TS2D15-03 — Agent de vérification : seul `tests/test_real_stellar_starts.py`, données fictives indépendantes, revue et preuves privées ; aucun accès aux pixels réels.
-- [ ] TS2D15-04 — Agent documentaire : `docs/DEPARTS-REELS-LIMITES-T1.md`, miroir EN, chapitre 84 FR/EN, `docs/images/departs-reels-limites-t1.svg` fictif décrit. Préserver 83 chapitres, règles de rédaction du projet.
-- [ ] TS2D15-05 — Coordinateur : publier/sceller le code et l’environnement, copie Git propre sans FITS ; tests, démo et probe fictifs, puis un seul probe réel ciblé. Contrôles séquentiels, vrais PID surveillés, preuves privées et confidentialité.
-- [ ] TS2D15-06 — Coordinateur : bilan réel privé, bilan public générique et atelier fictif FR/EN ; MD, SemVer `0.17.0-alpha.19` / `0.17.0a19`, commit/publication/PR et copies propres. Aucun tag/release ou commande `gar` changée.
+- [x] TS2D15-01 — Coordinateur : publier/vérifier le plan, épingler la sélection privée et les sources, sans ouvrir ou hacher le FITS avant gel.
+- [x] TS2D15-02 — Agent scientifique : seul `examples/probe_real_stellar_starts.py`, nouveau contrat diagnostique sans moteur ancien modifié ; GPL et commentaires/docstrings FR/EN.
+- [x] TS2D15-03 — Agent de vérification : seul `tests/test_real_stellar_starts.py`, données fictives indépendantes, revue et preuves privées ; aucun accès aux pixels réels.
+- [x] TS2D15-04 — Agent documentaire : `docs/DEPARTS-REELS-LIMITES-T1.md`, miroir EN, chapitre 84 FR/EN, `docs/images/departs-reels-limites-t1.svg` fictif décrit. Préserver 83 chapitres, règles de rédaction du projet.
+- [x] TS2D15-05 — Coordinateur : publier/sceller le code et l’environnement, copie Git propre sans FITS ; tests, démo et probe fictifs, puis un seul probe réel ciblé. Contrôles séquentiels, vrais PID surveillés, preuves privées et confidentialité.
+- [x] TS2D15-06 — Coordinateur : bilan réel privé, bilan public générique et atelier fictif FR/EN ; MD, SemVer `0.17.0-alpha.19` / `0.17.0a19`, commit/publication/PR et copies propres. Aucun tag/release ou commande `gar` changée.
 
 Charge hors tests : démo deux fits/un décodage fictif ; probe fictif douze fits/un décodage ; probe réel douze fits/un décodage.
 Donc 26 fits et trois décodages, dont un réel ; seuls les vingt contrastes réels préchoisis répondent à H1 dans cet essai.
 Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, disque C: supérieur à 3 Gio.
 Code 0 : registre complet, sans qualification scientifique globale ; code 2 : incident ou produit incomplet.
 Conserver tout incident et échec ; aucun réglage après le début de l’essai réel. Le reste de T1 et la grande fouille attendent leurs portes.
+
+**Bilan générique, 16 décembre 2026.** Sources `6c117c0` publiées et figées avant les essais ; 33 tests réussis au premier passage. Démo et probe fictifs complets : deux fits préparatoires, dix clones et deux contrôles, vingt paires concordantes, un décodage par phase. Le probe réel explicitement borné est complet ; ses détails restent privés. Entrées, résultats anciens, moteurs et seuils conservés ; aucun USB ou autre pose. La comparaison de version est uniquement une preuve en mémoire, pas une requalification des anciens reçus. Tutoriel 84 FR/EN illustré et 83 chapitres conservés. La suite doit examiner l’information du centre (H2) dans un lot distinct, avec contrôle fictif avant tout profilage réel.
 
 ## T1-S2D-14 — comparer les départs internes sur un banc fictif indépendant
 
