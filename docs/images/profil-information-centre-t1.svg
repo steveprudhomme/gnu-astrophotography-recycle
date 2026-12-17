@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1310" viewBox="0 0 760 1310" role="img" aria-labelledby="title desc">
+  <title id="title">Centre fixé, nuisances locales — Fixed centre, local nuisances</title>
+  <desc id="desc">Schéma conceptuel fictif, sans surface mesurée. C0 est le centre ajusté H14 conservé, pas la vérité. La grille de cinq lignes et cinq colonnes fixe chaque axe à moins 0.5, moins 0.25, zéro, 0.25, 0.5 pixel autour de C0. Chaque cellule fixe le centre et ajuste localement forme et fond. Seize origines sont vérifiées avant les 384 autres cellules : seize plus quatre fois 96 égale 400, zéros inclus. Un seul zéro échoué bloque la suite. Gauss–Newton reste une approximation locale, pas le Hessien exact. Fictional conceptual diagram, without a measured surface. C0 is the retained H14 fitted centre, not truth. A five-row, five-column grid fixes each axis at minus 0.5, minus 0.25, zero, 0.25, 0.5 pixel around C0. Every cell fixes the centre and locally adjusts shape and background. Sixteen origins are checked before the other 384 cells: sixteen plus four times 96 equals 400, zeros included. One failed zero blocks the sequence. Gauss–Newton stays a local approximation, not the exact Hessian.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#183b56"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#142d43;font-size:23px}
+      .heading {font-size:29px;font-weight:bold}
+      .label {font-weight:bold}
+      .en {font-size:21px}
+      .tick {font-size:18px;text-anchor:middle}
+      .card {fill:#fff;stroke:#183b56;stroke-width:3}
+      .flow {fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="1310" fill="#f4f7fa"/>
+  <text x="36" y="47" class="heading">Centre fixé, nuisances locales</text>
+  <text x="36" y="81" class="en">Fixed centre, local nuisances</text>
+  <rect x="36" y="115" width="688" height="100" rx="12" class="card"/>
+  <text x="58" y="156" class="label">C0 : centre ajusté conservé</text>
+  <text x="58" y="190" class="en">C0: retained fitted centre</text>
+  <text x="36" y="256">Grille relative en pixels / Relative grid in pixels</text>
+  <rect x="225" y="280" width="300" height="300" class="card"/>
+  <path d="M285,280 V580 M345,280 V580 M405,280 V580 M465,280 V580 M225,340 H525 M225,400 H525 M225,460 H525 M225,520 H525" stroke="#183b56" stroke-width="2" fill="none"/>
+  <rect x="345" y="400" width="60" height="60" fill="#142d43"/>
+  <text x="375" y="437" text-anchor="middle" style="fill:#fff;font-size:21px">0,0</text>
+  <text x="255" y="611" class="tick">−0.5</text>
+  <text x="315" y="611" class="tick">−0.25</text>
+  <text x="375" y="611" class="tick">0</text>
+  <text x="435" y="611" class="tick">0.25</text>
+  <text x="495" y="611" class="tick">0.5</text>
+  <text x="180" y="317" class="tick">−0.5</text>
+  <text x="180" y="377" class="tick">−0.25</text>
+  <text x="180" y="437" class="tick">0</text>
+  <text x="180" y="497" class="tick">0.25</text>
+  <text x="180" y="557" class="tick">0.5</text>
+  <text x="36" y="653">Centre fixé · Forme et fond ajustés localement</text>
+  <text x="36" y="685" class="en">Fixed centre · Shape and background adjusted locally</text>
+  <rect x="36" y="716" width="688" height="142" rx="12" class="card"/>
+  <text x="58" y="757" class="label">16 zéros d’abord / 16 zeros first</text>
+  <text x="58" y="797">Un seul échec bloque 384 autres cellules</text>
+  <text x="58" y="830" class="en">One failure blocks the other 384 cells</text>
+  <path d="M380,859 V887" class="flow"/>
+  <rect x="36" y="900" width="688" height="132" rx="12" class="card"/>
+  <text x="58" y="942" class="label">16 + 4×96 = 400 cellules / cells</text>
+  <text x="58" y="983">Les zéros sont inclus / Zeros are included</text>
+  <text x="58" y="1016" class="en">Charge prévue / Planned workload</text>
+  <path d="M380,1033 V1061" class="flow"/>
+  <rect x="36" y="1074" width="688" height="132" rx="12" class="card"/>
+  <text x="58" y="1116" class="label">Gauss–Newton : approximation locale</text>
+  <text x="58" y="1150" class="en">Gauss–Newton: local approximation</text>
+  <text x="58" y="1183" class="en">Pas le Hessien exact / Not the exact Hessian</text>
+  <text x="36" y="1250" class="en">C0 n’est pas la vérité / C0 is not truth</text>
+  <text x="36" y="1283" class="en">Schéma fictif, pas une surface mesurée / Fictional diagram</text>
+</svg>

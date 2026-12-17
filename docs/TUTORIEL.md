@@ -6541,3 +6541,217 @@ Aucun texte n’est coupé ; la description garde sa taille lorsque l’image r�
 Les contrastes du texte valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
 Les preuves documentaires restent dans `local/s2d15-control/docs/`.
 Cette revue ne constitue ni essai clavier du lecteur GitHub, audit global d’accessibilité ou essai débutant.
+
+## 85. Fixer le centre et profiler les paramètres de nuisance
+
+**But.** Examiner une compensation entre centre, forme et fond sur quatre bases fictives connues.
+Ce parcours accompagne `0.17.0-alpha.20`, équivalent de paquet `0.17.0a20`.
+Le [guide illustré](PROFILER-INFORMATION-CENTRE-T1.md) détaille H2, les calculs locaux et les portes d’arrêt.
+**État des exécutions : en attente.** Les charges ci-dessous décrivent le plan, sans résultat présumé.
+
+Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
+Ce but reste distinct du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
+Les deux langues suivent les [règles de rédaction](REDACTION-ACCESSIBLE.md).
+Le banc est connu ; ce n’est ni une étude en aveugle ni une validation indépendante des données.
+Aucune image réelle, FITS, USB, requête astronomique ou écriture D: n’intervient.
+Les quatre commandes H2 ne lisent ni ne hachent la vérité, même lors de l’assemblage.
+
+### Garder le centre imposé, laisser répondre la forme et le fond
+
+Un profil fixe le centre et ajuste les autres paramètres autorisés.
+La forme et le fond sont ici des nuisances : des paramètres du modèle, sans être le centre étudié.
+Ils ne sont pas des erreurs à supprimer.
+Le centre de la grille est le centre ajusté H14 déjà conservé, jamais la vérité du générateur.
+Chaque axe reçoit `[-0.5,-0.25,0,0.25,0.5] pixel` autour de cette baseline.
+Une baseline est le résultat de référence conservé avant le nouveau calcul.
+Aucun ajustement libre du centre n’est effectué.
+Une cellule hors des bornes historiques `guide±6 pixels` reste non exécutable, sans déplacement ou remplacement.
+
+![Schéma conceptuel fictif : grille de vingt-cinq cellules autour du centre conservé, seize zéros avant les autres cellules](images/profil-information-centre-t1.svg)
+
+**Lire sans image.** La grille possède cinq lignes et cinq colonnes de décalages relatifs en pixels.
+Sa case `(0,0)` porte le centre ajusté conservé, pas une vérité connue.
+Dans chaque case, le centre reste fixe tandis que forme et fond sont ajustés localement.
+Les seize zéros passent avant les autres cases ; un seul échec bloque les `384` autres cellules.
+Les zéros font partie du total de `400`, sans double compte.
+Ce dessin ne contient ni surface mesurée, photo ou capture d’application.
+
+### Fixer les problèmes et les portes
+
+Les bases, dans l’ordre, sont `c0-r0`, `c0-noiseless`, `c7-r0`, `c7-noiseless`.
+Chaque base conserve les groupes natifs `00/01/10/11`, ancrés sur les résultats H14 de départ zéro scellés.
+Guide, fenêtre native, rayon `12`, indices globaux, masque natif avant parité, pixels et colonnes du fond restent fixes.
+Le fond médian et le proxy scalaire D7 sont reconstruits une seule fois par groupe.
+Ce proxy de bruit n’est pas remplacé par le sigma générateur `250 ADU`.
+Aucun poids, masque ou fond médian n’est recalculé par cellule.
+Les colonnes linéaires restent `1,x-guide_x,y-guide_y`, avec réponse positive, constante et deux pentes du fond.
+
+Chaque cellule ajuste seulement `log_sigma_x`, `log_sigma_y` et `rho`, avec les mêmes bornes D7.
+À chaque résidu, la projection BVLS résout les quatre coefficients linéaires.
+TRF utilise un Jacobien trois points, `diff_step=1e-4`, `x_scale=jac`, perte linéaire et tolérances `1e-8`.
+Les plafonds sont `300` évaluations et `4000` appels résiduels.
+Chaque cellule repart de la même forme historique, jamais d’une voisine ou d’un meilleur résultat.
+Les coefficients linéaires historiques sont conservés ; leur nouvelle projection ne les utilise pas comme départs du solveur non linéaire.
+Le résidu est réévalué à la solution finale, sans cache issu d’une dérivée perturbée.
+
+`Q` est la somme pondérée des carrés des résidus.
+La reconstruction historique complète et chaque zéro profilé doivent reproduire le `Q0` conservé à `1e-6` relatif.
+Une amélioration supérieure à cette tolérance est également un échec de porte.
+Un seul zéro non reproduit bloque les `384` autres cellules, sans remplacer ou recentrer la baseline.
+Une augmentation finale au-delà de `1e-6` relatif face au premier résidu reste un échec explicite.
+Conserver les différences signées ; une amélioration négative n’est pas ramenée à zéro.
+
+| Charge H2 prévue | Nombre |
+|---|---:|
+| Images / groupes par image / problèmes | `4 / 4 / 16` |
+| Grille par problème | `5×5 = 25` cellules |
+| Zéros inclus, exécutés d’abord | `16` |
+| Autres cellules par lot image | `96` |
+| Autres cellules, quatre lots | `384` |
+| Total incluant les zéros | `400` |
+
+Garder `Q` à nuisances fixes, après projection linéaire à forme initiale, puis final.
+Convergence, bornes, comptes, paramètres, échecs et non-exécutables gardent leurs états et raisons.
+Aucune admission D7 n’est recalculée ; les seuils, moteurs et anciens résultats restent conservés.
+### Préparer, vérifier les zéros, profiler et assembler
+
+**Conditions supplémentaires.** Utiliser PowerShell à la racine, avec l’interpréteur `.venv` et l’environnement scellé prévus.
+Publier et sceller les sources et tests avant de traiter les quatre bases choisies.
+Les versions fixées restent Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` et Photutils `3.1.1`.
+Garder les empreintes des bibliothèques, de l’interpréteur et des sources, avec la configuration numérique.
+Choisir des sorties neuves sous `local/`, sans lien symbolique ou point de réanalyse ; conserver les anciennes sorties.
+Les trois variables demandent un fil de calcul, sans garantir son application.
+
+Chaque phase est séquentielle, avec vrai processus surveillé et limite de `600` secondes.
+Garder un pic mémoire inférieur à `4` Gio.
+Garder plus de `1` Gio de mémoire disponible et plus de `3` Gio libres sur C:.
+Ne pas commencer une phase dépendante avant la fin vérifiée de la précédente.
+Les commandes ne remplacent pas cette surveillance extérieure.
+
+**Seulement si les sorties H14 manquent.** Utiliser la source H14 figée au gel `7c241e5`, avec les dépendances ci-dessus.
+Cette reconstruction distincte crée le banc complet et deux lots de prédiction complets, jamais un faux reçu partiel.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe examples/probe_stellar_start_points.py prepare local/departs-numeriques/bank
+$LASTEXITCODE
+```
+
+```powershell
+foreach ($condition in @(0,7)) {
+    $sortie = "local/departs-numeriques/predict-$condition"
+    .\.venv\Scripts\python.exe examples/probe_stellar_start_points.py predict local/departs-numeriques/bank --condition $condition --output $sortie
+    if ($LASTEXITCODE -ne 0) { throw "Prediction interrompue / Prediction stopped: $condition" }
+}
+```
+
+**À vérifier.** Les phases H14 complètes rendent `0` ; chaque prédiction possède son sceau.
+La génération crée `72` bases ; les deux prédictions traitent `18` images, avec `360` clones et `16` contrôles directs.
+Ces `376` ajustements H14 sont séparés des `400` cellules H2 ; H2 ne les ajoute pas à ses comptes.
+La préparation H14 écrit et hache ses propres réponses, dans cette étape distincte de génération.
+Les prédictions H14 `0/7` et les quatre commandes H2 ne lisent ni ne hachent ce fichier de vérité.
+Ne pas exécuter `H14 compare` ni ouvrir ou hacher la vérité ; seuls les deux lots scellés sont nécessaires ici.
+Reprendre ensuite avec ces sorties intactes ; ne pas écraser un ancien banc.
+
+1. Préparer le plan depuis les seuls JSON H14 conservés.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe examples/profile_stellar_centre_information.py prepare local/departs-numeriques/bank --predictions local/departs-numeriques/predict-0 local/departs-numeriques/predict-7 --output local/profil-centre/plan
+$LASTEXITCODE
+```
+
+**À vérifier.** Une préparation complète rend `0` et crée `plan.json`, sans lire les pixels ou la vérité.
+Elle épingle manifeste, deux prédictions et sceaux ; aucun nouveau banc n’est généré.
+
+2. Calculer l’empreinte du seul plan préparé.
+
+```powershell
+$empreinte = (Get-FileHash .\local\profil-centre\plan\plan.json -Algorithm SHA256).Hash.ToLowerInvariant()
+$empreinte
+```
+
+**À vérifier.** L’empreinte SHA-256 contient `64` caractères hexadécimaux liés aux octets du plan.
+Ne pas ouvrir ou hacher un fichier de vérité pour cette étape.
+
+3. Vérifier les seize origines avant tout autre profilage.
+
+```powershell
+.\.venv\Scripts\python.exe examples/profile_stellar_centre_information.py zero local/profil-centre/plan/plan.json --expected-plan-sha $empreinte --output local/profil-centre/zero
+$LASTEXITCODE
+```
+
+**À vérifier.** Une porte complète réussie rend `0` et crée `zero.json` et `zero-seal.json`.
+Un code `2`, un zéro non reproduit ou un produit incomplet arrête la suite.
+Conserver l’incident ; ne pas régler la baseline pour passer la porte.
+
+4. Profiler les quatre lots d’images dans l’ordre fixé.
+
+```powershell
+foreach ($imageIndex in 0..3) {
+    $sortie = "local/profil-centre/profile-$imageIndex"
+    .\.venv\Scripts\python.exe examples/profile_stellar_centre_information.py profile local/profil-centre/plan/plan.json --expected-plan-sha $empreinte --zero local/profil-centre/zero --image-index $imageIndex --output $sortie
+    if ($LASTEXITCODE -ne 0) { throw "Profilage interrompu / Profiling stopped: $imageIndex" }
+}
+```
+
+**À vérifier.** Chaque lot complet rend `0` et crée `profile.json` et `profile-seal.json`.
+Il conserve les `96` cellules non nulles prévues de cette image, sans double compte des zéros.
+Une cellule hors bornes reste non exécutable ; aucun point n’est déplacé.
+
+5. Assembler les profils sans accès à la vérité.
+
+```powershell
+$profils = @(0..3 | ForEach-Object { "local/profil-centre/profile-$_" })
+.\.venv\Scripts\python.exe examples/profile_stellar_centre_information.py compare local/profil-centre/plan/plan.json --expected-plan-sha $empreinte --zero local/profil-centre/zero --profiles $profils --output local/profil-centre/comparison
+$LASTEXITCODE
+```
+
+**À vérifier.** Un assemblage complet rend `0`, avec `comparison.json`, `report.md` bilingue et `surface.svg`.
+Cette phase n’importe aucun calculateur numérique et ne lit ni ne hache la vérité.
+Le code `0` indique un produit complet, sans qualification scientifique implicite.
+
+6. Lire les comptes et le rapport conservés.
+
+```powershell
+$comparaison = Get-Content .\local\profil-centre\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object schema, complete, exit_code | ConvertTo-Json
+$comparaison.counts | ConvertTo-Json -Depth 12
+Get-Content .\local\profil-centre\comparison\report.md
+```
+
+**À vérifier.** Séparer `computed`, `not_executable` et `failed` : calculé, non exécutable et échoué.
+Les absences et prédictions inconnues ne deviennent jamais zéro.
+
+### Lire une approximation locale sans conclure à une cause
+
+La covariance historique du centre inclut les liens avec les autres paramètres ; son bloc est marginalisé.
+Aucune nouvelle covariance, intervalle de confiance ou probabilité de cause n’est calculée.
+La prédiction descriptive Gauss–Newton est `I × deltaᵀ Ccentre⁻¹ delta`.
+`delta` est le déplacement imposé ; `Ccentre` est le bloc centre historique.
+Le facteur reste `I=max(1,Q0/(N−9))`, avec degrés de liberté historiques `N−9`, jamais `N−7`.
+`N` désigne le nombre de valeurs retenues.
+Un bloc absent, singulier ou non défini positif rend la prédiction inconnue, sans remplacement par zéro.
+
+Gauss–Newton est une approximation locale, pas le Hessien non linéaire exact.
+Le Hessien décrit une courbure du problème ; ces deux objets ne sont pas interchangeables.
+Un désaccord ne démontre ni bogue, cause physique ou précision absolue.
+Le profil des nuisances reste une solution locale, sans preuve de minimum global.
+
+**Témoin algébrique fictif.** Avec scalaires sans unité, poser `Q=1+(x-u)^2+y²+0.01u²`.
+La nuisance `u` peut compenser `x` ; son profil vaut `1+x²/101+y²`, avec bloc `diag(101,1)`.
+Le témoin sans couplage est `1+x²+y²+u²`.
+Ces expressions expliquent une compensation ; elles ne sont ni photos ni résultats des quatre bases.
+
+Conserver les écarts au modèle local, les signes et les cas inconnus, sans sélectionner le meilleur centre.
+Aucune admission, identité, orientation, horloge UTC, mobilité ou précision instrumentale n’est déduite.
+Un futur H2 réel exige un autre plan publié ; T1 et la grande fouille restent derrière leurs portes.
+
+**Petite vérification.** Les seize zéros font partie des quatre cents cellules.
+Le centre de la grille est le centre ajusté conservé, jamais la vérité.
+Une approximation locale n’est pas le Hessien exact.
+

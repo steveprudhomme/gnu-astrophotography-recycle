@@ -55,7 +55,7 @@ Le profil numérique reste une solution locale des nuisances, sans preuve de min
 Témoins algébriques : `Q=1+(x-u)^2+y²+0.01u²`, profil `1+x²/101+y²`, bloc `diag(101,1)` ; témoin sans couplage `1+x²+y²+u²`.
 Ces témoins ne sont ni des photos, ni une probabilité de cause réelle.
 
-- [ ] TS2D16-01 — Coordinateur : plan publié et vérifié, sélection JSON privée, empreintes des sources et environnement.
+- [x] TS2D16-01 — Coordinateur : plan publié et vérifié, sélection JSON privée, empreintes des sources et environnement.
 - [ ] TS2D16-02 — Agent scientifique : seul `examples/profile_stellar_centre_information.py`, GPL, commentaires/docstrings utiles FR/EN.
 - [ ] TS2D16-03 — Agent vérification : seul `tests/test_stellar_centre_information.py`, bancs fictifs hors sélection, revue indépendante et preuves privées.
 - [ ] TS2D16-04 — Agent documentaire : `docs/PROFILER-INFORMATION-CENTRE-T1.md`, miroir EN, chapitre 85 FR/EN, `docs/images/profil-information-centre-t1.svg` fictif décrit. Préserver les 84 chapitres et appliquer les règles de rédaction.

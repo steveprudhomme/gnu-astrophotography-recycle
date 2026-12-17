@@ -56,7 +56,7 @@ The numerical profile remains a local nuisance solution, without a global-minimu
 Algebraic controls: `Q=1+(x-u)^2+y²+0.01u²`, profile `1+x²/101+y²`, block `diag(101,1)`; uncoupled control `1+x²+y²+u²`.
 These controls are neither photos nor probabilities of a real cause.
 
-- [ ] TS2D16-01 — Coordinator: published/checked plan, private JSON selection, source/environment hashes.
+- [x] TS2D16-01 — Coordinator: published/checked plan, private JSON selection, source/environment hashes.
 - [ ] TS2D16-02 — Scientific agent: only `examples/profile_stellar_centre_information.py`, GPL and useful FR/EN comments/docstrings.
 - [ ] TS2D16-03 — Verification agent: only `tests/test_stellar_centre_information.py`, off-selection fictional fixtures, independent review/private evidence.
 - [ ] TS2D16-04 — Documentation agent: `docs/PROFILER-INFORMATION-CENTRE-T1.md`, EN mirror, chapter 85 FR/EN, described fictional `docs/images/profil-information-centre-t1.svg`. Preserve 84 chapters and project writing rules.

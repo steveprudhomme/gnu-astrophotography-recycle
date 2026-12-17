@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.20 — information du centre, 16 décembre 2026
+
+- Ajouter un diagnostic distinct des nuisances : seize problèmes fictifs conservés, grille fixée avant analyse, 400 cellules dont seize zéros de reproduction.
+- Conserver le guide, la sélection, les poids, les bornes et les moteurs ; aucune vérité lue, photo réelle ou réadmission.
+- Le profil local et l’approximation Gauss–Newton restent distincts ; bilan et vérifications à compléter avant livraison.
+- Tutoriel illustré FR/EN et MD synchronisés ; interface `gar` inchangée, aucun tag ou release.
+
 ## 0.17.0-alpha.19 — départs réels limités, 16 décembre 2026
 
 - Nouveau diagnostic isolé : une copie locale choisie, deux primaires, cinq départs et deux contrôles directs ; guides et paramètres fixes.

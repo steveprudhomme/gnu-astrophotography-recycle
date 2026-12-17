@@ -2,7 +2,7 @@
 
 [English version](en/PROTOCOLE-HYPOTHESES-T1.md).
 
-**Repère historique.** Le statut ci-dessous décrit la préparation S2D-12. Le [bilan H1 ultérieur](DEPARTS-NUMERIQUES-T1.md) décrit son exécution fictive séparée. Le JSON initial reste conservé, sans réécriture rétroactive.
+**Repère historique.** Le statut ci-dessous décrit la préparation S2D-12. Le [bilan H1 ultérieur](DEPARTS-NUMERIQUES-T1.md) décrit son exécution fictive séparée. Le JSON initial reste conservé, sans réécriture rétroactive. Le [profilage H2 ultérieur](PROFILER-INFORMATION-CENTRE-T1.md) possède aussi son propre plan et bilan ; il ne réécrit pas cette préparation.
 
 **Statut : non exécuté (`not_executed`).** Cette page prépare des comparaisons ; elle ne rapporte aucun nouvel essai.
 Aucune image de données astronomiques fictive ou réelle n’a été générée, ouverte ou ajustée pour cette préparation.

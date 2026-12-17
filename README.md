@@ -17,7 +17,7 @@ Les nouvelles pages suivent les [règles de rédaction accessible](docs/REDACTIO
 
 ## Possibilités actuelles et limites
 
-**Version de développement : [0.17.0-alpha.19](VERSION)**, équivalent Python `0.17.0a19`.
+**Version de développement : [0.17.0-alpha.20](VERSION)**, équivalent Python `0.17.0a20`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Les livraisons suivent les critères de la [feuille de route](ROADMAP.md), sans cadence fixe promise.
 
@@ -57,6 +57,8 @@ Le [bilan des départs H1](docs/DEPARTS-NUMERIQUES-T1.md) vérifie 2880 accords 
 Les autres essais préparés restent à exécuter ; les seuils et décisions historiques sont conservés.
 Un [essai H1 réel limité](docs/DEPARTS-REELS-LIMITES-T1.md) est terminé ; ses détails restent privés.
 Le guide public reproduit un atelier fictif distinct, sans nouvelle admission.
+Le [profilage H2 du centre](docs/PROFILER-INFORMATION-CENTRE-T1.md) explore la compensation par la forme et le fond sur quatre images fictives conservées.
+Ce profil local ne qualifie pas une cause réelle ou une nouvelle mesure.
 L’[audit des branches de bruit](docs/BRANCHES-BRUIT-T1.md) lit les rapports JSON et vérifie des facteurs algébriques conditionnels.
 Les audits fictif et réel sont complets, sans nouvelle mesure, réadmission ou validation expérimentale de H3.
 **À développer ou valider.** La mesure guidée réelle du déplacement, la récupération automatique sur une séance complète, la photométrie, les budgets d’erreur absolus et la qualification du temps restent des objectifs.
@@ -97,10 +99,10 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 16 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a19
+0.17.0a20
 ```
 
-Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.19` ; ce n’est pas un résultat scientifique.
+Cette commande rend `0` et ne lit aucune pose. La version du paquet au format Python correspond à `0.17.0-alpha.20` ; ce n’est pas un résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
