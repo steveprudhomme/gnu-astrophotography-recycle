@@ -717,7 +717,10 @@ def test_comparison_validates_all_eight_seals_before_truth_and_keeps_all_pairs(d
     assert result['counts']['direct_parent_controls'] == 16
     assert result['counts']['problems'] == 288
     assert result['counts']['pairs'] == 2880
-    assert result['counts']['pair_categories'] == dict(agreement=1728, centre_and_objective_disagreement=1152)
+    assert result['counts']['pair_categories'] == dict(
+        agreement=1728, centre_and_objective_disagreement=1152,
+        equivalent_objective_different_centres=0, centre_equivalent_objective_disagreement=0,
+        start_dependent_failure=0, both_failed=0, missing_fields=0)
     assert result['best_start_selected'] is result['mean_centre_computed'] is False
     assert result['historical_decisions_changed'] is result['instrumental_precision_qualified'] is False
     assert all(len(problem['truth_distances_pixels']) == 5 for problem in result['problems'])
