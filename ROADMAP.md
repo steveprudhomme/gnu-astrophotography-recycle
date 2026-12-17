@@ -4,6 +4,91 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-17 — tracer vingt arrêts du solveur sans changer le calcul
+
+Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.
+Départ : PR #62 (`8972330`), version `0.17.0-alpha.20`. Publier et vérifier ce plan avant le code.
+S16 a terminé ses 400 cellules fictives. Dix-neuf gardent objectif et forme physique initiaux malgré une convergence déclarée.
+Le vecteur TRF exact et ses conditions d’arrêt ne sont pas disponibles ; aucune cause n’est présumée.
+Différer H2 réel et préserver les 400 résultats, les moteurs, seuils, guides, poids, masques et nuisances initiales.
+
+**Sélection connue et fixe.** Dix-neuf cellules observées et un témoin à gain, choisi comme premier cas dans l’ordre S16.
+Cette sélection diagnostique est exploratoire, sans aveugle ou mesure de performance générale.
+Vingt rejeux de nuisances seulement ; trois NPY fictifs existants : `c0-r0`, `c0-noiseless`, `c7-noiseless`.
+Aucun nouveau centre libre, zéro réoptimisé, déplacement, image, génération, covariance ou optimisation alternative.
+Aucune lecture ou empreinte de vérité, FITS, donnée réelle, USB, catalogue ou écriture D:.
+Les identifiants fixent image, groupe et indices de grille dans l’ordre suivant :
+
+```text
+0/parity_00/0/0
+1/parity_00/3/3
+1/parity_01/0/4
+1/parity_01/1/2
+1/parity_01/1/3
+1/parity_10/0/0
+1/parity_10/2/3
+1/parity_10/3/2
+1/parity_10/3/4
+1/parity_10/4/3
+1/parity_11/1/4
+1/parity_11/2/1
+1/parity_11/3/0
+3/parity_00/3/3
+3/parity_01/1/1
+3/parity_01/3/0
+3/parity_01/3/1
+3/parity_11/3/0
+3/parity_11/4/1
+3/parity_11/4/3
+```
+
+**Outil séparé.** Ajouter `examples/trace_stellar_nuisance_stops.py`, sans modifier S16 ou D7.
+`prepare S16_PLAN --expected-plan-sha HEX --zero ZERO --profiles P0 P1 P2 P3 --comparison JSON --expected-comparison-sha HEX --output OUT` prépare la sélection depuis JSON seulement.
+Vérifier le plan S16, ses cinq phases scellées et l’assemblage complet de 400 cellules, avec tous les pins disponibles.
+Les résultats d’équivalence viennent des JSON de phase S16 originaux, jamais des lignes enrichies du comparateur.
+Épingler les vingt résultats complets, leurs baselines, trois descripteurs et tous les paramètres conservés avant les pixels.
+Vérifier aussi la filiation entre comparaison, phases et plan ; une incohérence bloque le nouveau plan.
+Les absences et refus restent explicites ; aucune substitution, modification de l’historique ou exploration du disque.
+
+`trace PLAN --expected-plan-sha HEX --output OUT` exécute les vingt rejeux dans cet ordre.
+Charger les sources S16/H14/D7/PRF et l’environnement épinglés, avec les mêmes pixels et proxys reconstruits.
+Passer à `_fit_profile_cell` S16 un espace de noms moteur copié ; ne changer aucun global du parent.
+Seul `least_squares` devient un relais qui transmet exactement l’appel à la fonction originale et conserve son objet de résultat.
+Ce relais n’ajoute aucun appel résiduel, Jacobien, gradient, solveur, callback ou évaluation de modèle.
+S16 garde sa réévaluation finale habituelle et ses compteurs ; ne pas en supprimer une pour compenser une trace.
+Conserver les références des résultats du solveur sans lire leurs champs diagnostiques avant la porte globale.
+
+**Porte de reproduction.** Comparer les vingt dictionnaires complets aux phases S16 avant de lire les champs d’arrêt.
+Utiliser `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10` pour les nombres flottants finis, égalité incluse.
+Types, structures, compteurs entiers, statuts, raisons et absences restent exacts ; aucune projection ou moyenne.
+Un désaccord interrompt le lot et garde sa raison, les résultats déjà produits et les non-traités.
+Ne pas extraire les diagnostics partiels, réessayer un autre départ ou corriger la recette pour réussir cette porte.
+Après vingt équivalences seulement, transcrire `status`, `message`, `optimality`, `njev`, `jac`, `grad`, `x`, `fun`, `cost`, `nfev`, `active_mask`, `success`.
+Ces champs décrivent trois nuisances non linéaires après projection de quatre coefficients, pas une covariance de centre à neuf paramètres.
+Les champs requis absents ou non finis provoquent un état incomplet explicite, sans valeur remplacée par zéro.
+Vérifier les relations de coût, dimensions et compteurs avec le résultat reproduit, sans nouvelle évaluation numérique du modèle.
+Les messages d’arrêt décrivent un critère numérique, pas une preuve de minimum global ou de cause physique.
+La forme physique conservée ne prouve pas l’identité des bits du vecteur TRF historique non enregistré.
+
+`summarize TRACE --expected-trace-sha HEX --output OUT` lit le reçu final et produit un rapport et un schéma décrits.
+Cette phase utilise seulement la bibliothèque standard, sans moteur numérique, pixels, vérité ou diagnostic de covariance.
+Elle conserve les vingt cas et leurs statuts ; elle ne sélectionne aucun meilleur point ou résultat à réadmettre.
+Une corrélation entre trace et cas connus reste descriptive, sans probabilité, précision absolue ou validation réelle.
+
+- [ ] TS2D17-01 — Coordinateur : publier/vérifier le plan, sélection JSON et pins, réserves et environnement.
+- [ ] TS2D17-02 — Agent scientifique : seul `examples/trace_stellar_nuisance_stops.py`, GPL, commentaires/docstrings utiles FR/EN.
+- [ ] TS2D17-03 — Agent vérification : seul `tests/test_stellar_nuisance_stops.py`, fixtures hors sélection, relais exact, porte globale et arrêts avant pixels ; preuves privées.
+- [ ] TS2D17-04 — Agent documentaire : `docs/TRACER-ARRETS-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 86 FR/EN et `docs/images/arrets-nuisances-t1.svg` fictif décrit. Préserver les 85 chapitres et les règles de rédaction.
+- [ ] TS2D17-05 — Coordinateur : publier/sceller les sources et l’environnement ; copie propre sans FITS, tests, préparation JSON, vingt rejeux et synthèse séquentiels. Aucun réglage après le début des rejeux.
+- [ ] TS2D17-06 — Coordinateur : bilans et MD FR/EN, SemVer `0.17.0-alpha.21` / `0.17.0a21`, revue, publication, PR et copies synchronisées. Aucune commande `gar`, admission, tag ou release ajoutés.
+
+Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
+Surveiller le véritable processus ; finir et vérifier chaque phase avant la suivante.
+Code 0 signifie produit complet, pas qualification scientifique ; code 2 signale incident, porte échouée ou sortie incomplète.
+Préserver stderr et le code d’échec pour les refus avant création de dossier ; garder progress et failure après création.
+Les tests utilisent d’autres cas fictifs ; aucun des vingt rejeux retenus avant publication et gel du code/tests.
+H2 réel, réadmission, horloge, identité, mouvement et grande fouille restent hors de ce lot.
+
 ## T1-S2D-16 — profiler l’information du centre sur quatre bases fictives
 
 Mission autonome : poursuivre au premier point sûr à 50 % de quota restant, sans consommation artificielle.
