@@ -6099,3 +6099,237 @@ No text is clipped; the description retains its size when the image shrinks.
 SVG text contrasts are `13.14:1` on the light background and `14.13:1` on white.
 Traces stay in `local/s2d13-control/docs/`.
 This result covers no GitHub reader keyboard review, global accessibility audit, beginner trial or result on real images.
+
+## 83. Compare internal starts without choosing a winner
+
+**Purpose.** Compare five starts of the same calculation on a synthetic bank, retaining every answer.
+This path accompanies `0.17.0-alpha.18`, package equivalent `0.17.0a18`.
+The [illustrated guide](DEPARTS-NUMERIQUES-T1.md) presents the full path.
+This step examines H1 from the [prepared protocol](PROTOCOLE-HYPOTHESES-T1.md#5-h1--change-only-the-internal-start).
+Planned workloads and observed results are separated below.
+
+The path is intended for a beginner, from age 10 with support.
+This goal stays separate from the lower secondary school reference; no beginner trial or verified school level is claimed.
+Both languages follow the [writing rules](REDACTION-ACCESSIBLE.md).
+
+### Retain the guide, change only the start
+
+A fit seeks parameters that reduce the difference between model and data.
+The guide selects the pixel window; its location stays fixed.
+The internal start gives the calculation an initial value, without moving the guide or window.
+The five offsets are `(0,0)`, `(-1,0)`, `(1,0)`, `(0,-1)` and `(0,1)` pixels, in this order.
+Retained pixels, mask, weights, noise, median, bounds, initial shape and solver stay identical.
+A solver is a numerical search method; a bound limits a parameter.
+
+![Bilingual conceptual diagram: same guide and data, five starts, five retained answers and ten pairs](../images/departs-numeriques-t1.svg)
+
+**Read without the image.** A box contains the fixed guide and data.
+Five cards show offsets `(0,0)`, `(-1,0)`, `(1,0)`, `(0,-1)` and `(0,1)` pixels.
+All five results are retained, then all ten unordered pairs are compared.
+Agreement, disagreement, failure and bounds stay separate; no winning answer is selected.
+The diagram shows no observation, application screenshot, measured centre or solver result.
+
+The tool clones `_fit_case` from its syntax tree, a representation of code structure.
+It changes only the two initial centre constants; the other three initialization components stay identical.
+After restoring those constants, the whole tree must match the parent, excluding text positions.
+Global dictionary copies stay separate, without modifying a shared object.
+Sources, parameters, arrays and the parent function are checked before and after.
+
+### Fix the bank before results
+
+The generator uses separable Gaussian integrals with `math.erf`, independently of the production PRF.
+The PRF describes the response of a light point within pixels.
+The plan is public and known: answer separation is not a blind study.
+No real photograph, FITS, USB or astronomical request is involved.
+Synthetic NPY arrays use float64; NPY is a numerical-array format.
+
+| Fixed item | Value |
+|---|---|
+| Bases / dimensions | `72` bases of `81×81` pixels |
+| Background / normal noise | `8000 ADU` / sigma `250 ADU` |
+| Phases | `(40.25,40.75)` and `(40.65,40.10)` pixels |
+| Widths / coefficients per group | `1.6/2.8` pixels / `80000/200000 ADU`, without an added factor of four |
+| `00/01/10/11` offsets | `(-0.2,0.1)`, `(0.3,-0.2)`, `(0.1,0.4)`, `(-0.3,-0.1)` pixels |
+| Condition | `c=4*p+2*w+f`, indices `p,w,f` from `0` to `1` |
+| PCG64 seed | `2026121612+100*c+r`, `c=0..7`, `r=0..7` |
+| Guide | `floor(phase+0.5)`, before group offsets |
+
+ADU is the unit of numerical values; `floor` takes the lower integer.
+Each condition has eight noisy realizations, then one noiseless control.
+The true centre belongs to each group, without a common centre; no H4 derivative is added.
+
+| Planned workload | Count |
+|---|---:|
+| Batches / problems | `8 / 288` |
+| Primary fits per batch | `180` |
+| Primary fits through clones | `1440` |
+| Direct parent controls | `16` |
+| Total reserved fits | `1456` |
+| Pairs per problem / total pairs | `10 / 2880` |
+
+These primary cases are not complete D7 profiles with five variants.
+Direct controls use `c=0`, then `7`, realization `r=0`, then noiseless, and all four groups.
+They compare the parent with already recorded zero results, without another clone call.
+Structures, statuses, reasons and integers require exact correspondence; finite numbers: `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+An inconsistency blocks the batch and later batches, with every reason retained.
+
+### Prepare, predict, seal, compare
+
+**Conditions.** Publish code and seal the environment before the first reserved batch.
+Use PowerShell at the root, with Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Photutils `3.1.1` and Astropy `7.2.0`.
+Retain fingerprints of the interpreter and distribution executables, plus the BLAS configuration.
+BLAS supplies numerical calculations; requesting one thread through an environment variable does not guarantee its application.
+Choose new outputs under `local/`, without symbolic links or reparse points; retain previous outputs.
+No `gar` command is added.
+
+External monitoring follows each real process, with sequential phases and a `600`-second limit per phase.
+Keep peak memory below `4` GiB, more than `1` GiB available and more than `3` GiB free on C:.
+Commands do not replace this monitoring; sources stay fixed throughout the eight batches.
+
+1. Prepare the synthetic bank.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe examples/probe_stellar_start_points.py prepare local/departs-numeriques/bank
+$LASTEXITCODE
+```
+
+**Check.** Complete preparation returns `0`, with `manifest.json`, `generation.json`, `truth.json` and `72` files `images/*.npy`.
+Truth contains separated answers; do not open or hash it during predictions.
+Its declared fingerprint is sufficient before results are sealed.
+
+2. Predict all eight batches in the fixed order.
+
+```powershell
+foreach ($condition in 0..7) {
+    $sortie = "local/departs-numeriques/predict-$condition"
+    .\.venv\Scripts\python.exe examples/probe_stellar_start_points.py predict local/departs-numeriques/bank --condition $condition --output $sortie
+    if ($LASTEXITCODE -ne 0) { throw "Prediction interrompue / Prediction stopped: $condition" }
+}
+```
+
+**Check.** Each complete batch returns `0` and creates `predictions.json`, `prediction-seal.json` and `progress.jsonl`.
+It reads only the manifest and its nine explicitly chosen NPY files, without reading or hashing truth.
+The seal links each prediction’s content to its fingerprint before answer access.
+Any code `2` or interruption stops the sequence; retain messages and partial products.
+
+3. Compare all eight sealed predictions.
+
+```powershell
+$predictions = @(0..7 | ForEach-Object { "local/departs-numeriques/predict-$_" })
+.\.venv\Scripts\python.exe examples/probe_stellar_start_points.py compare local/departs-numeriques/bank --predictions $predictions --output local/departs-numeriques/comparison
+$LASTEXITCODE
+```
+
+**Check.** All eight seals are checked before opening truth.
+A complete comparison returns `0`, with `comparison.json`, bilingual `report.md` and `starts.svg`.
+Code `0` means a technically complete ledger; H1 can remain inconclusive.
+
+4. Read counts and limits.
+
+```powershell
+$comparaison = Get-Content .\local\departs-numeriques\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, truth_opened, truth_opened_after_eight_verified_seals, native_modules_imported_by_compare, blind_study, best_start_selected, mean_centre_computed, historical_decisions_changed, instrumental_precision_qualified | ConvertTo-Json
+$comparaison.counts | ConvertTo-Json -Depth 8
+$comparaison.comparator_controls | Select-Object control_id, expected_categories, observed_categories, answers_match, solver_called | ConvertTo-Json -Depth 8
+$comparaison.problems | Select-Object -First 1 | ConvertTo-Json -Depth 12
+Get-Content .\local\departs-numeriques\comparison\report.md
+```
+
+**Check.** The schema is `gar-stellar-start-comparison-1`.
+`blind_study`, `best_start_selected`, `mean_centre_computed` and `historical_decisions_changed` remain `false`.
+Bank and prediction schemas are `gar-stellar-start-bank-1` and `gar-stellar-start-prediction-1`.
+An absent field stays absent, never zero.
+
+### Compare every pair without selecting
+
+Euclidean centre distance uses `1e-3 pixel`; the `weighted_rss` objective uses `1e-6` relative.
+Relative difference is `abs(a-b)/max(1,abs(a),abs(b))`; equality at the tolerance stays within agreement.
+The `RSS/nu` ratio does not replace the objective and historical admission thresholds stay retained.
+
+| Exact category | Reading |
+|---|---|
+| `agreement` | Centre and objective within tolerances |
+| `centre_and_objective_disagreement` | Different centre and objective |
+| `equivalent_objective_different_centres` | Equivalent objective, different centres |
+| `centre_equivalent_objective_disagreement` | Equivalent centres, different objectives |
+| `start_dependent_failure` | Convergence failure for one of the two starts |
+| `both_failed` | Two failures, without interpreting their centre difference |
+| `missing_fields` | Required fields absent, without invented values |
+
+The `active_bounds_present` field stays separate.
+Bounds, failures and mixed patterns can leave H1 inconclusive.
+A converged but refused case stays compared when its fields exist; its refusal is not cancelled.
+Distances to truth stay descriptive for each start, without a new threshold.
+
+The negative control declares five centres `(0,0)` and objectives `1`.
+The positive control declares four centres `(0,0)`, one `(0.01,0)`, four objectives `1` and one `2`.
+They check classification across all ten pairs, not the existence of several solver minima.
+No best start, mean centre, global optimum, uniqueness, probability or instrumental precision is inferred.
+Agreement on this grid qualifies no real image, identity, orientation, clock or motion.
+
+Retain any technical incident, inconsistent direct control, modified source, different seal, interruption and incomplete product.
+A correction after reserved execution begins requires a documented incident and a new freeze.
+Do not delete an experiment or use answers to tune parameters, selection or thresholds.
+H2, experimental H3, H4 and H5 stay separate; T1 and the archive survey stay open.
+
+**Short check.** Five starts give ten pairs; no winner is selected.
+Another start does not readmit an earlier refusal.
+Local agreement does not prove a global optimum.
+
+### Results observed on the synthetic bank
+
+Freeze `7c241e5` was published before preparation and reserved predictions.
+An initial test run gave `31` passes and one failure.
+The test expected zero-count categories to be omitted; only this expectation was corrected, without modifying the program.
+After publication, all `32` targeted tests pass, with no skipped check.
+
+Preparation created `72` synthetic NPY files and returned `0`.
+All eight sequential predictions and the final comparison return `0`.
+All `16` direct controls match the parent under the fixed criterion.
+All eight predictions were sealed before truth was opened.
+
+| Item observed in `comparison.json` | Count |
+|---|---:|
+| Primary fits through clones | `1440` |
+| Direct parent controls | `16` |
+| Problems / pairs | `288 / 2880` |
+| Pairs in agreement | `2880` |
+| Each of the six other pair categories | `0` |
+| Primary-case decisions: accepted / refused | `1425 / 15` |
+| Pairs with active bounds / limited interpretation | `0 / 0` |
+| Maximum centre difference within a pair | approximately `1.25959639e-4 pixel` |
+| Maximum relative objective difference within a pair | approximately `1.52839404e-9` |
+
+Internal review confirmed these counts and all `16` controls, without repeating fits.
+The `15` refusals remain retained; agreement between starts does not readmit them.
+All carry `weak_valid_pixel_peak_in_parity`, meaning a valid peak too low under the group criterion.
+All `1440` cases converge, with rank `9` and covariance present; these observations do not qualify absolute precision.
+Declared controls recover their categories, with `answers_match=true` and `solver_called=false`.
+The negative gives ten agreements; the positive gives six agreements and four centre-and-objective disagreements.
+They verify the comparator, not several solver minima.
+
+`complete`, `products_valid`, `sources_unchanged` and `inputs_unchanged` are `true` at the final integrity check.
+`truth_opened_after_eight_verified_seals` is `true`; `native_modules_imported_by_compare` is `false`.
+The comparator uses the standard library; native numerical calculations remain limited to tests, preparation and predictions.
+`blind_study`, `best_start_selected`, `mean_centre_computed`, `historical_decisions_changed` and `instrumental_precision_qualified` are `false`.
+
+These agreements weaken H1 within this synthetic grid, for the five starts and fixed tolerances.
+They do not refute H1 elsewhere or explain real T1 blocks.
+They establish neither a global optimum, uniqueness, instrumental precision nor a physical cause.
+For `c0-r0/parity_00`, start `(0,0)` is approximately `0.186355 pixel` from the synthetic true centre.
+The recorded maximum across all `1440` primary cases, accepted or refused, is approximately `0.778286 pixel`.
+This distance to truth is not the formal uncertainty used for admission.
+This recorded descriptive distance adds no admission threshold or precision qualification.
+It answers a different question from agreement between starts.
+
+PowerShell reads of synthetic outputs were checked, without rerunning calculations.
+The previous `82` chapters stay retained byte for byte; all four PowerShell blocks are identical across all four supports.
+All ten local guide targets exist; H1 and S2D-14 anchors match their headings.
+The SVG is well-formed XML; its local `760×1160`-pixel and `380`-pixel-column renders were inspected.
+No text is clipped; the description retains its size when the image shrinks.
+Text contrasts are `13.14:1` on the light background and `14.13:1` on white.
+Evidence stays in `local/s2d14-control/docs/`.
+This review is not a GitHub reader keyboard trial, global accessibility audit or beginner trial.

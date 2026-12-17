@@ -5,6 +5,80 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-14 — compare internal starts on an independent synthetic bank
+
+Continue the autonomous mandate to the first safe point at 50% remaining quota; never consume quota artificially.
+Baseline: PR #59 (`c04d190`), version `0.17.0-alpha.17`. Publish this plan before code.
+This lot executes H1 prepared in S2D-12; experimental H2/H3/H4/H5 remain separate.
+No real photo, FITS, USB, astronomical query or D: write; preserve historical engines and thresholds.
+
+**Single intervention.** Add `examples/probe_stellar_start_points.py` as a separate diagnostic profile.
+Load pinned D7 and its PRF adapter without changing their files, functions, dictionaries or parameters.
+Clone `_fit_case` through its syntax tree: one unique `initial=np.array([...])` assignment with five expected components.
+Replace only its two initial centre `0.0` constants with the fixed start; retain the other three components.
+Restore those two constants and require identity of the whole function tree, excluding source locations.
+Compile each clone in a separate copy of its global dictionary; mutate no shared object.
+Check parent function, parameters, sources and arrays before/after. Any disagreement blocks interpretation.
+Guide, window, mask, samples, proxy, median, bounds, initial shape, linear projection and solver stay fixed.
+
+**Provenance and environment.** D7 SHA `7a8105d4df1f438c45ce4383f6d203ad1dd043655b83edbf702b9fecddcf98d4`; PRF SHA `10793acd9970237c3cc703d0eb1f9d722b8fcd38ca9a4afb726d425bd2e5c31a`.
+S2D-12 protocol SHA `dbfa81404394d464167aff67b418565e73e5c6c94d0106f7da7a69c1a7bfc736`.
+If D11 safe utilities are reused, also pin D11 and its D8/D10 parents; do not import those engines.
+Before trials, publish code then seal Python 3.13.6, NumPy 2.4.1, SciPy 1.18.1, Photutils 3.1.1 and Astropy 7.2.0.
+Record interpreter and distribution executable-file hashes, platform and BLAS configuration; request one computational thread through environment variables without assuming enforcement.
+
+**Immutable bank.** Use exactly the 72 S2D-12 bases: 81×81 float64, background 8000 ADU.
+Independent generator: separable Gaussian integrals using `math.erf`, without importing the PRF or D7 engine.
+Two phases `(40.25,40.75)/(40.65,40.10)`, widths `1.6/2.8`, per-group coefficients `80000/200000` ADU.
+Offsets 00/01/10/11: `(-0.2,0.1)/(0.3,-0.2)/(0.1,0.4)/(-0.3,-0.1)`; add no factor of four.
+Conditions `c=4*p+2*w+f`, indices 0/1; normal noise sigma 250 ADU, PCG64 seed `2026121612+100*c+r`, r=0..7.
+Add one noiseless control per condition. Guide `floor(phase+0.5)` before offsets; each group has its own true centre.
+Count every base. No H4 derivatives or adjustments after reserved results are inspected.
+
+**Commands and truth separation.** `prepare OUT` produces 72 NPY files, prediction manifest and separate truth, with hashes.
+`predict BANK --condition C --output OUT` reads only the manifest and that condition's nine explicitly selected NPY files.
+Do not open or hash truth during prediction; its declared hash is sufficient before sealing.
+`compare BANK --predictions P0 P1 P2 P3 P4 P5 P6 P7 --output OUT` verifies eight sealed predictions, then opens truth.
+The public design is known: claim no blinded study. Truth drives no fit.
+Use fresh outputs under `local/`, never write inputs or follow arbitrary embedded paths.
+
+**Fixed complete workload.** Eight batches, c=0..7. Each batch: r=0..7 then noiseless, groups 00/01/10/11.
+Each problem uses starts `(0,0),(-1,0),(1,0),(0,-1),(0,1)` pixels in that order.
+Thus 180 primary cases per batch, 1440 total; these are not complete five-variant D7 profiles.
+Add exactly 16 direct D7 calls: c=0 then 7, r=0 then noiseless, four groups.
+Compare these calls with previously recorded zero-clone results; do not repeat an extra clone.
+Compare every useful output: structure, status, reasons, exact integer counts, finite numbers using `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Any direct-control mismatch blocks that batch's interpretation and later batches; retain cases and reasons.
+Planned total: 1456 reserved fits, plus separate targeted synthetic tests and comparator controls.
+
+**Compare without selection.** Retain all ten unordered start pairs per problem: 2880 comparisons.
+Compare Euclidean centre distance and `weighted_rss`, not RSS/nu, with H1 markers `1e-3` pixel and `1e-6` relative.
+Relative difference is `abs(a-b)/max(1,abs(a),abs(b))`; equality at a marker remains agreement.
+Convergence, active bounds, covariance, D7 refusals and missing fields stay separate from start differences.
+A historically refused case remains inspectable when required fields exist; no readmission.
+Record agreement, centre/objective differences, equivalent objective with different centres, start-dependent failures and boundary limits.
+Mechanisms may coexist. Infer no best start, mean centre, global optimum, uniqueness, probability or instrumental precision.
+Each start's truth distance is descriptive, with no new admission threshold.
+
+**Comparator controls.** Use five declared endpoints per control to cover all ten pairs.
+Negative: five `(0,0)` centres and objectives `1`. Positive: four `(0,0)` centres plus one `(0.01,0)`, four objectives `1` plus one `2`.
+Controls test classification, not multiple solver minima. Also test exact markers, equivalent objectives, nonconvergence, bounds and missing fields.
+
+- [x] TS2D14-01 — Coordinator: publish/check plan and pins; measure disk and memory before calculation.
+- [x] TS2D14-02 — Scientific agent: only `examples/probe_stellar_start_points.py`; independent generation, controlled clone, prediction, sealing and comparison. GPL notice, useful FR/EN comments/docstrings.
+- [x] TS2D14-03 — Verification agent: only `tests/test_stellar_start_points.py`, independent controls and private review. Never use the 72 reserved bases to tune code or choose parameters.
+- [x] TS2D14-04 — Documentation agent: `docs/DEPARTS-NUMERIQUES-T1.md`, EN mirror, chapter 83 FR/EN and `docs/images/departs-numeriques-t1.svg`. Preserve 82 chapters, supported age-10 explanation and described figure; project writing rules.
+- [x] TS2D14-05 — Coordinator: publish/seal code and environment; clean Git copy without FITS. Tests, preparation, eight sequential predictions, sealing then comparison. Monitor each real PID; retain interruptions and unknowns.
+- [x] TS2D14-06 — Coordinator: internal review, observed outcome, FR/EN Markdown, SemVer `0.17.0-alpha.18` / `0.17.0a18`, commit/publication/PR, GitHub and clean checkouts checked. No tag/release or added `gar` command.
+
+Budget: sequential phases of at most 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB and free C: above 3 GiB.
+Keep sources fixed across eight batches; no change after reserve starts except a documented technical incident with a new freeze and explicit limits.
+Code 0 means technically complete ledger; H1 can remain indecisive. Code 2 means incident or incomplete product.
+Agreement in this grid qualifies no real image, identity, orientation, clock, motion or absolute astrometry.
+H2/H4 and H5 await their own controls and plans; general archive searching stays behind its gates.
+
+**Observed outcome, 16 December 2026.** 32 tests passed; expected five zero categories corrected after initial 31/1 result, without scientific-code changes. Sources `7c241e5` published/frozen before preparing 72 synthetic images. Eight complete sequential batches, 1440 cloned fits and 16 matching direct controls. All 2880 pairs agree within fixed markers. Predictions were sealed before truth was opened. This weakens H1 only in this domain, establishing no global optimum, uniqueness, instrumental precision or real-blockage cause. No FITS, USB, catalogue, best-start selection or readmission. Engines/thresholds unchanged; illustrated tutorial 83 FR/EN preserves 82 earlier chapters. Further work needs a separate plan, including any limited real-copy trial.
+
 ## T1-S2D-13 — inspect noise branches from retained JSON reports
 
 Renewed autonomous mandate: continue useful stages to the first safe point at 50% remaining shared quota.

@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-14 : `0.17.0-alpha.18` / `0.17.0a18`.** Nouveau diagnostic H1 séparé sur images fictives : seules les deux coordonnées initiales sont remplacées dans un clone AST contrôlé. 32 tests réussis ; 1440 ajustements, 16 contrôles directs concordants et 2880 paires concordantes sur ce banc. Aucun meilleur départ, seuil modifié, mesure réelle, changement de commande `gar`, tag ou release.
+
 **S2D-13 : `0.17.0-alpha.17` / `0.17.0a17`.** Nouvel audit JSON des branches de bruit et facteurs algébriques conditionnels. Sources historiques et seuils intacts ; aucune covariance recalculée, réadmission, lecture de pixels ou commande `gar` ajoutée. 28 tests réussis, un ignoré pour privilège de lien symbolique ; audits fictif et réel complets, après correction du lecteur des indicateurs numériques. Détails réels privés. Aucun tag ou release.
 
 **S2D-12 — préparation documentaire.** La version `0.17.0-alpha.16` / `0.17.0a16` reste inchangée. Les contrats exécutables et toutes les sources de code sont conservés. Le protocole descriptif possède son propre schéma `1.0`, avec essais non exécutés. Aucun tag ou release.

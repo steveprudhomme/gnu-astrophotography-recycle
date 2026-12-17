@@ -6095,3 +6095,237 @@ Aucun texte n’est coupé ; la description garde sa taille lorsque l’image r�
 Les contrastes du texte du SVG valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
 Les traces restent dans `local/s2d13-control/docs/`.
 Ce bilan ne couvre ni lecteur GitHub au clavier, audit global d’accessibilité, essai débutant ou résultat sur des images réelles.
+
+## 83. Comparer les départs internes sans choisir un gagnant
+
+**But.** Comparer cinq départs du même calcul sur un banc fictif, avec toutes les réponses conservées.
+Ce parcours accompagne `0.17.0-alpha.18`, équivalent de paquet `0.17.0a18`.
+Le [guide illustré](DEPARTS-NUMERIQUES-T1.md) présente le parcours complet.
+Cette étape examine H1 du [protocole préparé](PROTOCOLE-HYPOTHESES-T1.md#5-h1--changer-le-départ-interne-seulement).
+Les charges du plan et les résultats observés sont distingués ci-dessous.
+
+Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
+Ce but reste distinct du repère du début du secondaire ; aucun essai débutant ou niveau scolaire vérifié n’est annoncé.
+Les deux langues suivent les [règles de rédaction](REDACTION-ACCESSIBLE.md).
+
+### Garder le guide, changer seulement le départ
+
+Un ajustement cherche des paramètres qui réduisent l’écart entre modèle et données.
+Le guide choisit la fenêtre de pixels ; son emplacement reste fixe.
+Le départ interne donne une première valeur au calcul, sans déplacer le guide ou la fenêtre.
+Les cinq décalages sont `(0,0)`, `(-1,0)`, `(1,0)`, `(0,-1)` et `(0,1)` pixels, dans cet ordre.
+Pixels retenus, masque, poids, bruit, médiane, bornes, forme initiale et solveur restent identiques.
+Un solveur est une méthode numérique de recherche ; une borne limite un paramètre.
+
+![Schéma conceptuel bilingue : même guide et données, cinq départs, cinq réponses gardées et dix paires](images/departs-numeriques-t1.svg)
+
+**Lire sans image.** Une case contient le guide et les données fixes.
+Cinq cartes montrent les décalages `(0,0)`, `(-1,0)`, `(1,0)`, `(0,-1)` et `(0,1)` pixels.
+Les cinq résultats sont conservés, puis les dix paires non ordonnées sont comparées.
+Accord, désaccord, échec et borne restent distincts ; aucune réponse gagnante n’est choisie.
+Le dessin ne montre ni observation, capture d’application, centre mesuré ou résultat du solveur.
+
+L’outil clone `_fit_case` depuis son arbre syntaxique, une représentation de la structure du code.
+Il change seulement les deux constantes initiales du centre ; les trois autres composantes de l’initialisation restent identiques.
+Après restauration de ces constantes, tout l’arbre doit correspondre au parent, hors positions du texte.
+Les copies du dictionnaire global restent séparées, sans modification d’objet partagé.
+Les sources, paramètres, tableaux et fonction parent sont contrôlés avant et après.
+
+### Fixer le banc avant les résultats
+
+Le générateur utilise des intégrales gaussiennes séparables avec `math.erf`, indépendamment de la PRF de production.
+La PRF décrit la réponse d’un point lumineux dans les pixels.
+Le plan est public et connu : la séparation des réponses n’est pas une étude en aveugle.
+Aucune photo réelle, FITS, USB ou requête astronomique n’intervient.
+Les tableaux NPY fictifs sont de type float64 ; NPY est un format de tableau numérique.
+
+| Élément fixé | Valeur |
+|---|---|
+| Bases / dimensions | `72` bases de `81×81` pixels |
+| Fond / bruit normal | `8000 ADU` / sigma `250 ADU` |
+| Phases | `(40.25,40.75)` et `(40.65,40.10)` pixels |
+| Largeurs / coefficients par groupe | `1.6/2.8` pixels / `80000/200000 ADU`, sans facteur quatre ajouté |
+| Décalages `00/01/10/11` | `(-0.2,0.1)`, `(0.3,-0.2)`, `(0.1,0.4)`, `(-0.3,-0.1)` pixels |
+| Condition | `c=4*p+2*w+f`, indices `p,w,f` de `0` à `1` |
+| Graine PCG64 | `2026121612+100*c+r`, `c=0..7`, `r=0..7` |
+| Guide | `floor(phase+0.5)`, avant décalages de groupe |
+
+ADU est l’unité des valeurs numériques ; `floor` prend l’entier inférieur.
+Chaque condition comprend huit réalisations bruitées, puis un témoin sans bruit.
+Le centre vrai est propre au groupe, sans centre commun ; aucun dérivé H4 n’est ajouté.
+
+| Charge prévue | Nombre |
+|---|---:|
+| Lots / problèmes | `8 / 288` |
+| Ajustements primaires par lot | `180` |
+| Ajustements primaires par clones | `1440` |
+| Contrôles directs du parent | `16` |
+| Total des ajustements réservés | `1456` |
+| Paires par problème / total des paires | `10 / 2880` |
+
+Ces cas primaires ne sont pas des profils D7 complets à cinq variantes.
+Les contrôles directs utilisent `c=0` puis `7`, réalisation `r=0` puis sans bruit, et les quatre groupes.
+Ils comparent le parent aux résultats zéro déjà enregistrés, sans nouvel appel du clone.
+Structures, statuts, raisons et entiers exigent une correspondance exacte ; nombres finis : `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Une incohérence bloque le lot et les suivants, avec toutes les raisons conservées.
+
+### Préparer, prédire, sceller, comparer
+
+**Conditions.** Publier le code et sceller l’environnement avant le premier lot réservé.
+Utiliser PowerShell à la racine, avec Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Photutils `3.1.1` et Astropy `7.2.0`.
+Conserver les empreintes de l’interpréteur et des exécutables des distributions, plus la configuration BLAS.
+BLAS fournit des calculs numériques ; demander un fil par variable d’environnement n’en garantit pas l’application.
+Choisir des sorties neuves sous `local/`, sans lien symbolique ou point de réanalyse ; garder les anciennes sorties.
+Aucune commande `gar` n’est ajoutée.
+
+Une surveillance extérieure suit chaque vrai processus, avec phases séquentielles et limite de `600` secondes par phase.
+Garder un pic mémoire inférieur à `4` Gio, plus de `1` Gio disponibles et plus de `3` Gio libres sur C:.
+Les commandes ne remplacent pas cette surveillance ; les sources restent fixes entre les huit lots.
+
+1. Préparer le banc fictif.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe examples/probe_stellar_start_points.py prepare local/departs-numeriques/bank
+$LASTEXITCODE
+```
+
+**À vérifier.** Une préparation complète rend `0`, avec `manifest.json`, `generation.json`, `truth.json` et `72` fichiers `images/*.npy`.
+La vérité contient les réponses séparées ; ne pas l’ouvrir ni la hacher pendant les prédictions.
+Son empreinte déclarée suffit avant le scellement des résultats.
+
+2. Prédire les huit lots dans l’ordre fixé.
+
+```powershell
+foreach ($condition in 0..7) {
+    $sortie = "local/departs-numeriques/predict-$condition"
+    .\.venv\Scripts\python.exe examples/probe_stellar_start_points.py predict local/departs-numeriques/bank --condition $condition --output $sortie
+    if ($LASTEXITCODE -ne 0) { throw "Prediction interrompue / Prediction stopped: $condition" }
+}
+```
+
+**À vérifier.** Chaque lot complet rend `0` et crée `predictions.json`, `prediction-seal.json` et `progress.jsonl`.
+Il lit seulement le manifeste et ses neuf NPY explicitement choisis, sans lire ou hacher la vérité.
+Le sceau lie le contenu de chaque prédiction à son empreinte avant accès aux réponses.
+Tout code `2` ou interruption arrête la suite ; conserver les messages et les produits partiels.
+
+3. Comparer les huit prédictions scellées.
+
+```powershell
+$predictions = @(0..7 | ForEach-Object { "local/departs-numeriques/predict-$_" })
+.\.venv\Scripts\python.exe examples/probe_stellar_start_points.py compare local/departs-numeriques/bank --predictions $predictions --output local/departs-numeriques/comparison
+$LASTEXITCODE
+```
+
+**À vérifier.** Les huit sceaux sont vérifiés avant ouverture de la vérité.
+Une comparaison complète rend `0`, avec `comparison.json`, `report.md` bilingue et `starts.svg`.
+Le code `0` signifie registre techniquement complet ; H1 peut rester indécidable.
+
+4. Lire les comptes et les limites.
+
+```powershell
+$comparaison = Get-Content .\local\departs-numeriques\comparison\comparison.json -Raw | ConvertFrom-Json
+$comparaison | Select-Object schema, complete, products_valid, exit_code, sources_unchanged, inputs_unchanged, truth_opened, truth_opened_after_eight_verified_seals, native_modules_imported_by_compare, blind_study, best_start_selected, mean_centre_computed, historical_decisions_changed, instrumental_precision_qualified | ConvertTo-Json
+$comparaison.counts | ConvertTo-Json -Depth 8
+$comparaison.comparator_controls | Select-Object control_id, expected_categories, observed_categories, answers_match, solver_called | ConvertTo-Json -Depth 8
+$comparaison.problems | Select-Object -First 1 | ConvertTo-Json -Depth 12
+Get-Content .\local\departs-numeriques\comparison\report.md
+```
+
+**À vérifier.** Le schéma est `gar-stellar-start-comparison-1`.
+`blind_study`, `best_start_selected`, `mean_centre_computed` et `historical_decisions_changed` restent `false`.
+Les schémas du banc et des prédictions sont `gar-stellar-start-bank-1` et `gar-stellar-start-prediction-1`.
+Un champ absent reste absent, jamais zéro.
+
+### Comparer toutes les paires sans sélectionner
+
+La distance euclidienne entre centres utilise `1e-3 pixel` ; l’objectif `weighted_rss` utilise `1e-6` relatif.
+La différence relative vaut `abs(a-b)/max(1,abs(a),abs(b))` ; l’égalité à la tolérance reste dans l’accord.
+Le ratio `RSS/nu` ne remplace pas l’objectif et les seuils historiques d’admission restent conservés.
+
+| Catégorie exacte | Lecture |
+|---|---|
+| `agreement` | Centre et objectif dans les tolérances |
+| `centre_and_objective_disagreement` | Centre et objectif différents |
+| `equivalent_objective_different_centres` | Objectif équivalent, centres différents |
+| `centre_equivalent_objective_disagreement` | Centres équivalents, objectifs différents |
+| `start_dependent_failure` | Échec de convergence pour un des deux départs |
+| `both_failed` | Deux échecs, sans interprétation de leur différence de centre |
+| `missing_fields` | Champs nécessaires absents, sans valeur inventée |
+
+Le champ `active_bounds_present` reste séparé.
+Les bornes, échecs et motifs mixtes peuvent laisser H1 indécidable.
+Un cas convergé mais refusé reste comparé si ses champs existent ; son refus n’est pas annulé.
+Les distances à la vérité restent descriptives pour chaque départ, sans nouveau seuil.
+
+Le témoin négatif déclare cinq centres `(0,0)` et objectifs `1`.
+Le positif déclare quatre centres `(0,0)`, un `(0.01,0)`, quatre objectifs `1` et un `2`.
+Ils vérifient le classement des dix paires, pas l’existence de plusieurs minima du solveur.
+Aucun meilleur départ, centre moyen, optimum global, unicité, probabilité ou précision instrumentale n’est déduit.
+L’accord sur cette grille ne qualifie aucune image réelle, identité, orientation, horloge ou mobilité.
+
+Garder tout incident technique, contrôle direct incohérent, source modifiée, sceau différent, interruption et produit incomplet.
+Un correctif après début du réservé exige un incident documenté et un nouveau gel.
+Ne pas effacer un essai ni utiliser les réponses pour régler paramètres, sélection ou seuils.
+H2, H3 expérimental, H4 et H5 restent distincts ; T1 et la fouille générale restent ouverts.
+
+**Petite vérification.** Cinq départs donnent dix paires ; aucun gagnant n’est choisi.
+Un autre départ ne réadmet pas un ancien refus.
+Un accord local ne prouve pas l’optimum global.
+
+### Résultats observés sur le banc fictif
+
+Le gel `7c241e5` a été publié avant la préparation et les prédictions réservées.
+Un premier passage des tests donnait `31` réussites et un échec.
+Le test attendait l’omission des catégories à zéro ; seule cette attente a été corrigée, sans modifier le programme.
+Après publication, les `32` tests ciblés passent, sans contrôle sauté.
+
+La préparation a créé `72` NPY fictifs et rendu `0`.
+Les huit prédictions séquentielles et la comparaison finale rendent toutes `0`.
+Les `16` contrôles directs correspondent au parent selon le critère fixé.
+Les huit prédictions ont été scellées avant ouverture de la vérité.
+
+| Objet constaté dans `comparison.json` | Nombre |
+|---|---:|
+| Ajustements primaires par clones | `1440` |
+| Contrôles directs du parent | `16` |
+| Problèmes / paires | `288 / 2880` |
+| Paires en accord | `2880` |
+| Chacune des six autres catégories de paire | `0` |
+| Décisions des cas primaires : admises / refusées | `1425 / 15` |
+| Paires avec borne active / interprétation limitée | `0 / 0` |
+| Écart maximal entre centres d’une paire | environ `1.25959639e-4 pixel` |
+| Différence relative maximale d’objectif d’une paire | environ `1.52839404e-9` |
+
+La revue interne a confirmé ces comptes et les `16` contrôles, sans refaire les ajustements.
+Les `15` refus sont conservés ; l’accord entre départs ne les réadmet pas.
+Ils portent tous `weak_valid_pixel_peak_in_parity`, soit un pic valide trop faible selon le critère du groupe.
+Les `1440` cas convergent, avec rang `9` et covariance présente ; ces constats ne qualifient pas une précision absolue.
+Les témoins déclarés retrouvent leurs catégories, avec `answers_match=true` et `solver_called=false`.
+Le négatif produit dix accords ; le positif produit six accords et quatre désaccords de centre et d’objectif.
+Ils vérifient le comparateur, pas plusieurs minima du solveur.
+
+`complete`, `products_valid`, `sources_unchanged` et `inputs_unchanged` valent `true` au dernier contrôle d’intégrité.
+`truth_opened_after_eight_verified_seals` vaut `true` ; `native_modules_imported_by_compare` vaut `false`.
+Le comparateur utilise la bibliothèque standard ; les calculs numériques natifs restent limités aux tests, préparation et prédictions.
+`blind_study`, `best_start_selected`, `mean_centre_computed`, `historical_decisions_changed` et `instrumental_precision_qualified` valent `false`.
+
+Ces accords affaiblissent H1 dans cette grille fictive, pour les cinq départs et les tolérances fixées.
+Ils ne réfutent pas H1 ailleurs et n’expliquent pas les blocages réels de T1.
+Ils ne démontrent ni optimum global, unicité, précision instrumentale ou cause physique.
+Pour `c0-r0/parity_00`, le départ `(0,0)` est à environ `0.186355 pixel` du centre vrai fictif.
+Le maximum enregistré parmi les `1440` cas primaires, admis ou refusés, est d’environ `0.778286 pixel`.
+Cette distance à la vérité n’est pas l’incertitude formelle utilisée pour l’admission.
+Cette distance descriptive enregistrée n’ajoute aucun seuil d’admission ou qualification de précision.
+Elle répond à une autre question que l’accord entre départs.
+
+Les lectures PowerShell des sorties synthétiques ont été vérifiées, sans relancer les calculs.
+Les `82` chapitres précédents restent conservés octet par octet ; les quatre blocs PowerShell sont identiques dans les quatre supports.
+Les dix cibles locales des guides existent ; les ancres H1 et S2D-14 correspondent aux titres.
+Le SVG est un XML bien formé ; ses rendus locaux de `760×1160` pixels et dans une colonne de `380` pixels ont été examinés.
+Aucun texte n’est coupé ; la description garde sa taille quand l’image rétrécit.
+Les contrastes du texte valent `13.14:1` sur le fond clair et `14.13:1` sur le blanc.
+Les preuves restent dans `local/s2d14-control/docs/`.
+Cette revue ne constitue ni essai clavier du lecteur GitHub, audit global d’accessibilité ou essai débutant.

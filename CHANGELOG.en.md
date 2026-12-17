@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.18 — H1 numerical starts, 16 December 2026
+
+- New independent 72-image synthetic bank and checked initial-start clone; historical engines and thresholds retained.
+- Eight predictions sealed before truth reads; 1440 fits, 16 matching direct controls and 2880 agreeing pairs.
+- 32 tests passed after correcting only the expected zero-category keys; initial incident retained. No reserve tuning.
+- Illustrated guide and chapter 83 FR/EN preserve 82 earlier chapters. Agreement is bank-limited, without a global-optimum or real-cause claim.
+- No real image, USB or astronomical query; no best-start selection or readmission. Initial JSON protocol retained as historical preparation.
+
 ## 0.17.0-alpha.17 — noise-branch audit, 16 December 2026
 
 - Separate standard-library-only JSON tool retains branches, missing fields and numerical prerequisites.

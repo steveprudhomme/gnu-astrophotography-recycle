@@ -4,6 +4,80 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-14 — comparer les départs internes sur un banc fictif indépendant
+
+Mandat autonome maintenu jusqu’au premier point sûr à 50 % de quota restant ; ne pas consommer artificiellement le quota.
+Départ : PR #59 (`c04d190`), version `0.17.0-alpha.17`. Publier ce plan avant le code.
+Ce lot exécute H1 préparée dans S2D-12 ; H2/H3 expérimental/H4/H5 restent distincts.
+Aucune photo réelle, FITS, USB, requête astronomique ou écriture D: ; seuils et moteurs historiques conservés.
+
+**Intervention unique.** Nouvel outil `examples/probe_stellar_start_points.py`, profil diagnostique séparé.
+Charger D7 et son adaptateur PRF épinglés, sans modifier leurs fichiers, fonctions, dictionnaires ou paramètres.
+Cloner `_fit_case` par son arbre syntaxique : une unique affectation `initial=np.array([...])`, cinq composantes attendues.
+Changer seulement ses deux constantes initiales de centre `0.0` par le départ fixé ; garder les trois autres composantes identiques.
+Restaurer ces deux constantes et exiger l’identité de tout l’arbre de fonction, positions de texte exclues.
+Compiler chaque clone dans une copie séparée du dictionnaire global ; ne modifier aucun objet partagé.
+Vérifier la fonction parent, ses paramètres, sources et tableaux avant/après. Tout écart bloque l’interprétation.
+Guide, fenêtre, masque, échantillons, proxy, médiane, bornes, forme initiale, projection linéaire et solveur restent fixes.
+
+**Filiation et environnement.** D7 SHA `7a8105d4df1f438c45ce4383f6d203ad1dd043655b83edbf702b9fecddcf98d4` ; PRF SHA `10793acd9970237c3cc703d0eb1f9d722b8fcd38ca9a4afb726d425bd2e5c31a`.
+Protocole S2D-12 SHA `dbfa81404394d464167aff67b418565e73e5c6c94d0106f7da7a69c1a7bfc736`.
+Si les utilitaires sûrs D11 sont réutilisés, épingler aussi D11 et ses parents D8/D10 ; ne pas importer ces moteurs.
+Avant les essais, publier le code puis sceller Python 3.13.6, NumPy 2.4.1, SciPy 1.18.1, Photutils 3.1.1, Astropy 7.2.0.
+Consigner empreintes de l’interpréteur et des fichiers exécutables des distributions, plateforme et configuration BLAS ; un fil de calcul demandé par variable d’environnement, sans garantie implicite.
+
+**Banc immuable.** Reprendre exactement les 72 bases S2D-12 : 81×81 float64, fond 8000 ADU.
+Générateur indépendant : intégrales gaussiennes séparables avec `math.erf`, sans import de la PRF ou du moteur D7.
+Deux phases `(40.25,40.75)/(40.65,40.10)`, largeurs `1.6/2.8`, coefficients par groupe `80000/200000` ADU.
+Décalages 00/01/10/11 : `(-0.2,0.1)/(0.3,-0.2)/(0.1,0.4)/(-0.3,-0.1)` ; aucun facteur quatre ajouté.
+Conditions `c=4*p+2*w+f`, indices 0/1 ; bruit normal sigma 250 ADU, PCG64 graine `2026121612+100*c+r`, r=0..7.
+Ajouter un témoin sans bruit par condition. Guide `floor(phase+0.5)` avant les décalages ; centre vrai propre au groupe.
+Toutes les bases restent comptées. Aucun dérivé H4 ou ajustement après lecture des résultats réservés.
+
+**Commandes et séparation des réponses.** `prepare OUT` produit 72 NPY, manifeste de prédiction et vérité séparée, avec empreintes.
+`predict BANK --condition C --output OUT` lit seulement le manifeste et les neuf NPY explicitement choisis de cette condition.
+Ne pas ouvrir ni hacher la vérité pendant la prédiction ; son empreinte déclarée suffit avant le scellement.
+`compare BANK --predictions P0 P1 P2 P3 P4 P5 P6 P7 --output OUT` vérifie les huit prédictions scellées, puis ouvre la vérité.
+Le plan est public et connu : aucune étude en aveugle revendiquée. Les réponses ne pilotent aucun ajustement.
+Sorties neuves sous `local/`, aucune écriture dans les entrées et aucun chemin embarqué arbitraire suivi.
+
+**Charge complète fixée.** Huit lots, ordre c=0..7. Chaque lot : r=0..7 puis sans bruit, groupes 00/01/10/11.
+Pour chaque problème, cinq départs `(0,0),(-1,0),(1,0),(0,-1),(0,1)` pixels dans cet ordre.
+Soit 180 cas primaires par lot, 1440 au total ; ce ne sont pas des profils D7 complets à cinq variantes.
+Ajouter exactement 16 appels directs au parent D7 : c=0 puis 7, r=0 puis sans bruit, quatre groupes.
+Comparer ces appels aux résultats zéro déjà enregistrés ; ne pas refaire un clone supplémentaire.
+Comparer toute sortie utile : structure, statuts, raisons, comptes entiers exacts, nombres finis selon `abs(a-b)/max(1,abs(a),abs(b)) <= 1e-10`.
+Toute incohérence du contrôle direct bloque l’interprétation du lot et les lots suivants ; garder les cas et raisons.
+Total prévu : 1456 ajustements réservés, plus tests fictifs ciblés et contrôles du comparateur séparés.
+
+**Comparer sans sélectionner.** Les dix paires non ordonnées des cinq départs sont conservées par problème : 2880 comparaisons.
+Comparer centres euclidiens et `weighted_rss`, pas le ratio RSS/nu, avec tolérances H1 `1e-3` pixel et `1e-6` relatif.
+La différence relative vaut `abs(a-b)/max(1,abs(a),abs(b))` ; l’égalité à la tolérance reste dans l’accord.
+Convergence, bornes actives, covariance, refus D7 et champs manquants restent séparés des écarts de départ.
+Un cas refusé pour un critère historique reste analysable si ses champs requis sont présents ; aucune réadmission.
+Consigner accord, désaccord centre/objectif, objectif équivalent avec centres différents, échec dépendant du départ et limites de borne.
+Les mécanismes peuvent coexister. Aucun meilleur départ, centre moyen, optimum global, unicité, probabilité ou précision instrumentale déduit.
+Les distances à la vérité de chaque départ sont descriptives, sans nouveau seuil d’admission.
+
+**Contrôles du comparateur.** Utiliser cinq résultats déclarés par témoin, pour parcourir les dix paires.
+Négatif : cinq centres `(0,0)`, objectifs `1`. Positif : quatre centres `(0,0)` et un `(0.01,0)`, quatre objectifs `1` et un `2`.
+Les témoins vérifient le classement, pas plusieurs minima du solveur. Tester aussi limites exactes, objectif équivalent, non-convergence, bornes et champs absents.
+
+- [x] TS2D14-01 — Coordinateur : publier/vérifier le plan et les empreintes ; mesurer espace et mémoire avant calcul.
+- [x] TS2D14-02 — Agent scientifique : seul `examples/probe_stellar_start_points.py` ; génération indépendante, clone contrôlé, prédiction, scellement et comparaison. GPL, commentaires et docstrings FR/EN.
+- [x] TS2D14-03 — Agent de vérification : seul `tests/test_stellar_start_points.py`, témoins indépendants et revue privée. Ne pas utiliser les 72 bases réservées pour ajuster le code ou choisir ses paramètres.
+- [x] TS2D14-04 — Agent documentaire : `docs/DEPARTS-NUMERIQUES-T1.md`, miroir EN, chapitre 83 FR/EN et `docs/images/departs-numeriques-t1.svg`. Préserver 82 chapitres, expliquer dès 10 ans avec accompagnement et figure décrite ; règles de rédaction du projet.
+- [x] TS2D14-05 — Coordinateur : publier/sceller le code et l’environnement ; copie Git propre sans FITS. Tests, préparation, huit prédictions séquentielles, scellement puis comparaison. Surveiller chaque vrai PID, conserver interruptions et inconnues.
+- [x] TS2D14-06 — Coordinateur : revue interne, bilan réellement observé, MD FR/EN, SemVer `0.17.0-alpha.18` / `0.17.0a18`, commit/publication/PR, GitHub et copies propres vérifiés. Aucun tag/release ou commande `gar` ajoutée.
+
+Budget : phases séquentielles de 600 secondes maximum, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, disque C: supérieur à 3 Gio.
+Les sources restent fixes entre les huit lots ; aucune modification après le début du réservé, hors incident technique documenté avec nouveau gel et limites explicites.
+Code 0 : registre techniquement complet ; H1 peut rester indécidable. Code 2 : incident ou produit incomplet.
+Un accord dans cette grille ne qualifie aucune image réelle, identité, orientation, horloge, mobilité ou astrométrie absolue.
+H2/H4 et H5 attendent leurs contrôles et plans distincts ; la grande fouille reste derrière ses critères de passage.
+
+**Bilan observé, 16 décembre 2026.** 32 tests réussis ; l’attendu des cinq catégories nulles a été corrigé après un premier bilan 31/1, sans changement du code scientifique. Sources `7c241e5` publiées et figées avant la préparation de 72 images fictives. Huit lots séquentiels complets, 1440 ajustements clonés, 16 contrôles directs concordants. Les 2880 paires concordent selon les marqueurs fixés. Les prédictions ont été scellées avant ouverture de la vérité. Cela affaiblit H1 dans ce domaine seulement, sans établir optimum global, unicité, précision instrumentale ou cause des blocages réels. Aucun FITS, USB, catalogue, meilleur départ ou réadmission. Les moteurs et seuils restent intacts ; tutoriel 83 FR/EN illustré et 82 chapitres précédents conservés. La suite requiert un plan distinct, notamment pour tout essai limité sur copies réelles.
+
 ## T1-S2D-13 — examiner les branches de bruit depuis les JSON conservés
 
 Mandat autonome renouvelé : poursuivre les étapes utiles jusqu’au premier point sûr à 50 % de quota restant.

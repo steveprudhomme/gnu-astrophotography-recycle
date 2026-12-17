@@ -2,6 +2,8 @@
 
 [English version](en/PROTOCOLE-HYPOTHESES-T1.md).
 
+**Repère historique.** Le statut ci-dessous décrit la préparation S2D-12. Le [bilan H1 ultérieur](DEPARTS-NUMERIQUES-T1.md) décrit son exécution fictive séparée. Le JSON initial reste conservé, sans réécriture rétroactive.
+
 **Statut : non exécuté (`not_executed`).** Cette page prépare des comparaisons ; elle ne rapporte aucun nouvel essai.
 Aucune image de données astronomiques fictive ou réelle n’a été générée, ouverte ou ajustée pour cette préparation.
 Le [plan S2D-12](../ROADMAP.md#t1-s2d-12--préparer-des-hypothèses-vérifiables-sans-les-exécuter) précède cette rédaction.

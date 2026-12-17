@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.18 — départs numériques H1, 16 décembre 2026
+
+- Nouveau banc indépendant de 72 images fictives et clone contrôlé du départ initial, avec moteurs et seuils historiques conservés.
+- Huit prédictions scellées avant lecture de la vérité ; 1440 ajustements, 16 contrôles directs concordants et 2880 paires concordantes.
+- 32 tests réussis après correction du seul attendu de catégories nulles ; incident initial conservé. Aucun réglage sur le réservé.
+- Guide illustré et chapitre 83 FR/EN, avec 82 chapitres antérieurs conservés. Accord limité au banc, sans optimum global ou cause réelle démontrée.
+- Aucune image réelle, USB ou requête astronomique ; aucune sélection du meilleur départ ou réadmission. Protocole initial JSON conservé comme préparation historique.
+
 ## 0.17.0-alpha.17 — audit des branches de bruit, 16 décembre 2026
 
 - Nouvel outil JSON séparé, bibliothèque standard seulement : branches, champs absents et conditions numériques conservés.
