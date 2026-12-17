@@ -76,11 +76,11 @@ Elle conserve les vingt cas et leurs statuts ; elle ne sélectionne aucun meille
 Une corrélation entre trace et cas connus reste descriptive, sans probabilité, précision absolue ou validation réelle.
 
 - [x] TS2D17-01 — Coordinateur : publier/vérifier le plan, sélection JSON et pins, réserves et environnement.
-- [ ] TS2D17-02 — Agent scientifique : seul `examples/trace_stellar_nuisance_stops.py`, GPL, commentaires/docstrings utiles FR/EN.
-- [ ] TS2D17-03 — Agent vérification : seul `tests/test_stellar_nuisance_stops.py`, fixtures hors sélection, relais exact, porte globale et arrêts avant pixels ; preuves privées.
-- [ ] TS2D17-04 — Agent documentaire : `docs/TRACER-ARRETS-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 86 FR/EN et `docs/images/arrets-nuisances-t1.svg` fictif décrit. Préserver les 85 chapitres et les règles de rédaction.
-- [ ] TS2D17-05 — Coordinateur : publier/sceller les sources et l’environnement ; copie propre sans FITS, tests, préparation JSON, vingt rejeux et synthèse séquentiels. Aucun réglage après le début des rejeux.
-- [ ] TS2D17-06 — Coordinateur : bilans et MD FR/EN, SemVer `0.17.0-alpha.21` / `0.17.0a21`, revue, publication, PR et copies synchronisées. Aucune commande `gar`, admission, tag ou release ajoutés.
+- [x] TS2D17-02 — Agent scientifique : seul `examples/trace_stellar_nuisance_stops.py`, GPL, commentaires/docstrings utiles FR/EN.
+- [x] TS2D17-03 — Agent vérification : seul `tests/test_stellar_nuisance_stops.py`, fixtures hors sélection, relais exact, porte globale et arrêts avant pixels ; preuves privées.
+- [x] TS2D17-04 — Agent documentaire : `docs/TRACER-ARRETS-NUISANCES-T1.md`, miroir `docs/en/`, chapitre 86 FR/EN et `docs/images/arrets-nuisances-t1.svg` fictif décrit. Préserver les 85 chapitres et les règles de rédaction.
+- [x] TS2D17-05 — Coordinateur : publier/sceller les sources et l’environnement ; copie propre sans FITS, tests, préparation JSON, vingt rejeux et synthèse séquentiels. Aucun réglage après le début des rejeux.
+- [x] TS2D17-06 — Coordinateur : bilans et MD FR/EN, SemVer `0.17.0-alpha.21` / `0.17.0a21`, revue, publication, PR et copies synchronisées. Aucune commande `gar`, admission, tag ou release ajoutés.
 
 Budget par phase : 600 secondes, pic mémoire inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
 Surveiller le véritable processus ; finir et vérifier chaque phase avant la suivante.
@@ -88,6 +88,8 @@ Code 0 signifie produit complet, pas qualification scientifique ; code 2 signale
 Préserver stderr et le code d’échec pour les refus avant création de dossier ; garder progress et failure après création.
 Les tests utilisent d’autres cas fictifs ; aucun des vingt rejeux retenus avant publication et gel du code/tests.
 H2 réel, réadmission, horloge, identité, mouvement et grande fouille restent hors de ce lot.
+
+**Bilan, 17 décembre 2026.** Gel publié `204269c`, outil `5c3fd7bd` ; 54 tests réussis dans une copie propre. La première passe comptait 53 réussites et un exemple de test hors grille, corrigé avant gel. Les vingt rejeux reproduisent les dictionnaires S16 complets avant lecture des vingt diagnostics. Trois images fictives, aucun appel de modèle ajouté au calcul original ; sources, pixels, proxys, seuils et résultats historiques conservés. Les dix-neuf cas connus indiquent `xtol`, le témoin indique `ftol`. Ce sont des critères d’arrêt numériques, pas une preuve de minimum global ou de cause physique. Quatre phases surveillées terminent sans incident de réserve ou accès FITS/vérité/USB. Tutoriel 86 FR/EN illustré et 85 préfixes conservés. Examiner ensuite les dérivées et l’échelle numérique dans un autre plan avant une interprétation réelle, sans modifier les recettes conservées.
 
 ## T1-S2D-16 — profiler l’information du centre sur quatre bases fictives
 

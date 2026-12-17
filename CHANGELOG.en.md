@@ -8,7 +8,9 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 - Add an isolated solver wrapper for twenty known fictional cells, without changing its call or adding a model evaluation.
 - Require a global complete-reproduction gate before transcribing stopping fields.
-- Tests/results pending; no added covariance, recipe correction or real-data interpretation.
+- 54 tests passed in a clean copy after correcting an off-grid test-example offset.
+- Twenty complete results reproduced before twenty diagnostics; 19 `xtol` messages and one `ftol` message. No added model call or changed recipe.
+- Messages describe numerical criteria; no added centre covariance, global-minimum proof, physical cause or real-data interpretation.
 - Illustrated FR/EN tutorial 86 and synchronized Markdown; unchanged `gar` interface, no tag or release.
 
 ## 0.17.0-alpha.20 — centre information, 17 December 2026

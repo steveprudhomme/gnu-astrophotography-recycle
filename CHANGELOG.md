@@ -8,7 +8,9 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 - Ajouter un relais isolé du solveur pour vingt cellules fictives connues, sans changer l’appel ou ajouter une évaluation du modèle.
 - Prévoir une porte globale de reproduction complète avant de transcrire les champs de terminaison.
-- Tests et résultats en attente ; aucune covariance, correction de recette ou interprétation réelle ajoutée.
+- 54 tests réussis dans une copie propre, après correction d’un déplacement hors grille dans un exemple de test.
+- Vingt résultats complets reproduits avant vingt diagnostics ; 19 messages `xtol`, un message `ftol`. Aucun appel supplémentaire au modèle ou changement de recette.
+- Les messages décrivent des critères numériques ; aucune covariance de centre, preuve de minimum global, cause physique ou interprétation réelle ajoutée.
 - Tutoriel 86 illustré FR/EN et MD synchronisés ; interface `gar` inchangée, aucun tag ou release.
 
 ## 0.17.0-alpha.20 — information du centre, 17 décembre 2026

@@ -6814,7 +6814,7 @@ Cette revue n’est ni un audit global d’accessibilité, un essai clavier du l
 **But.** Récupérer les détails d’arrêt manquants après vingt reproductions complètes des résultats S16.
 Ce parcours accompagne `0.17.0-alpha.21`, équivalent de paquet `0.17.0a21`.
 Le [guide illustré](TRACER-ARRETS-NUISANCES-T1.md) détaille le contrat et l’ordre fixé des contrôles.
-**État des exécutions : en attente.** Les nombres ci-dessous décrivent le plan, sans résultat présumé.
+**État des exécutions : complet sur les vingt cas fictifs retenus.** Le bilan est distingué du contrat prévu.
 
 Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
 Ce but reste distinct du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -6880,6 +6880,7 @@ Tout champ requis absent ou non fini garde un état incomplet, sans remplacement
 ### Préparer, tracer et résumer
 
 **Conditions supplémentaires.** Publier et sceller le code, les tests et l’environnement avant les vingt rejeux retenus.
+Pour reproduire cet outil, utiliser une copie propre du gel `204269c375b51078e69e48e234381bbb52c1efba`, version `0.17.0-alpha.21`.
 Utiliser PowerShell à la racine, avec l’interpréteur `.venv` et les dépendances numériques fixées pour S16.
 Ces versions sont Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` et Photutils `3.1.1`.
 Garder les empreintes des sources, bibliothèques et interpréteur, avec la configuration numérique.
@@ -6953,7 +6954,8 @@ Cette phase utilise la bibliothèque standard ; elle ne lit ni pixels ni vérit�
 
 ```powershell
 $synthese = Get-Content .\local\arrets-nuisances\summary\summary.json -Raw | ConvertFrom-Json
-$synthese | Select-Object schema, complete, exit_code, equivalence_gate_passed, diagnostics_released, native_modules_imported_by_summarize, truth_opened, truth_hashed, best_cell_selected, historical_decisions_changed | ConvertTo-Json
+$synthese | Select-Object schema, complete, products_valid, exit_code, equivalence_gate_passed, diagnostics_released, diagnostics_complete, sources_unchanged, inputs_unchanged, native_modules_imported_by_summarize, truth_opened, truth_hashed | ConvertTo-Json
+$synthese | Select-Object best_cell_selected, historical_decisions_changed, new_covariance_computed, physical_cause_inferred, real_images_authorized, global_minimum_verified, old_receipts_requalified | ConvertTo-Json
 $synthese.counts | ConvertTo-Json -Depth 12
 Get-Content .\local\arrets-nuisances\summary\report.md
 ```
@@ -6985,3 +6987,54 @@ H2 réel, réadmission, horloge, identité, mouvement et grande fouille restent 
 **Petite vérification.** Les vingt portes précèdent la lecture des vingt diagnostics.
 Un appel d’observation ne doit pas ajouter une évaluation au modèle.
 Un message de réussite n’est pas une preuve de minimum global.
+
+### Bilan du 17 décembre 2026
+
+Le gel `204269c375b51078e69e48e234381bbb52c1efba` a précédé les rejeux ; aucun code scientifique n’a changé après ce gel.
+L’outil conserve le SHA-256 `5c3fd7bd2847dfbbac51d9a96322f7c355dbf59574476590c72ceeead44e76ae`.
+Une première passe comptait `53` tests réussis et un échec sur la grille d’un exemple de test.
+Cette grille a été corrigée, puis le contrôle ciblé repris ; les `54` tests réussissent dans la copie propre.
+La préparation, la trace et la synthèse sont complètes et rendent toutes `0`, dans cet ordre.
+
+| Objet constaté dans les reçus | Nombre |
+|---|---:|
+| Images fictives conservées | `3` |
+| Rejeux de nuisance / reproductions complètes | `20 / 20` |
+| Diagnostics libérés après la porte globale | `20` |
+| Ajustements libres du centre | `0` |
+| Évaluations supplémentaires de modèle / résidu / Jacobien / gradient | `0 / 0 / 0 / 0` |
+
+La revue interne a confirmé les vingt dictionnaires complets et les diagnostics, sans réévaluation du modèle.
+Aucune borne active n’est relevée dans ces cas.
+Les évaluations habituelles nécessaires aux vingt rejeux restent comptées ; le relais n’en ajoute aucune.
+Les références des résultats n’ont été lues pour leurs diagnostics qu’après les vingt correspondances complètes.
+
+| Groupe de cas conservé | Nombre | `status` du solveur | Arrêt indiqué | `nfev / njev` |
+|---|---:|---:|---|---|
+| Cas connus sans changement | `19` | `3` | `xtol`, critère de petit pas | `11–14 / 1` |
+| Premier témoin à gain | `1` | `2` | `ftol`, critère de variation du coût | `5 / 5` |
+
+Ces statuts internes du solveur sont distincts du code de retour des commandes, ici `0`.
+Les compteurs du solveur ne remplacent pas le compteur S16 des appels résiduels.
+`success=true` décrit un critère d’arrêt satisfait, sans garantir un petit gradient ou un minimum.
+Les valeurs rapportées d’`optimality` dépassent `gtol=1e-8` pour les vingt cas.
+Ce nombre n’est ni une erreur de centre ni une précision en pixels.
+Les messages expliquent un arrêt numérique ; aucune cause physique ou qualification réelle n’en découle.
+
+`complete`, `products_valid`, `equivalence_gate_passed`, `diagnostics_released` et `diagnostics_complete` valent `true` au dernier contrôle d’intégrité.
+`sources_unchanged` et `inputs_unchanged` valent aussi `true`.
+`truth_opened`, `truth_hashed` et `native_modules_imported_by_summarize` valent `false`.
+`best_cell_selected`, `historical_decisions_changed`, `new_covariance_computed`, `physical_cause_inferred`, `real_images_authorized`, `global_minimum_verified` et `old_receipts_requalified` valent `false`.
+La trace décrit trois nuisances après projection de quatre coefficients ; aucune covariance de centre ou nouvelle admission n’est produite.
+La sélection connue reste exploratoire ; elle ne donne ni probabilité, performance générale ou validation de H2 réel.
+Le nouveau vecteur `x` est conservé dans ce rejeu.
+Le vecteur TRF exact de S16 n’avait pas été enregistré ; ses bits restent inconnus.
+Aucune nouvelle position n’est adoptée ; la cause de ces arrêts reste inconnue.
+Un futur contrôle des dérivées et de l’échelle numérique reste à préparer dans un plan distinct.
+
+Les lectures des seuls reçus JSON et du rapport synthétique autorisés ont été vérifiées, sans commande scientifique supplémentaire.
+Les `85` chapitres précédents sont conservés octet par octet ; les six blocs PowerShell restent identiques dans les quatre textes.
+Les dix cibles locales des guides et leurs ancres ont été vérifiées.
+Le schéma conceptuel public reste distinct de la synthèse calculée ; ses rendus large et étroit ont été inspectés.
+Les preuves restent dans `local/s2d17-control/docs/`.
+Cette revue n’est ni un audit global d’accessibilité, un essai clavier du lecteur GitHub ou un essai débutant.

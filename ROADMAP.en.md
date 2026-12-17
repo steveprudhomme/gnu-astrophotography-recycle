@@ -77,11 +77,11 @@ Retain twenty cases/statuses; select no best point or result for readmission.
 Associations between traces and known cases remain descriptive, without probability, absolute accuracy or real-data validation.
 
 - [x] TS2D17-01 — Coordinator: publish/check plan, JSON selection/pins, reserves/environment.
-- [ ] TS2D17-02 — Scientific agent: only `examples/trace_stellar_nuisance_stops.py`, GPL and useful FR/EN comments/docstrings.
-- [ ] TS2D17-03 — Verification agent: only `tests/test_stellar_nuisance_stops.py`, off-selection fixtures, exact forwarding/global gate/pre-pixel stops; private evidence.
-- [ ] TS2D17-04 — Documentation agent: `docs/TRACER-ARRETS-NUISANCES-T1.md`, `docs/en/` mirror, chapter 86 FR/EN and described fictional `docs/images/arrets-nuisances-t1.svg`. Preserve 85 chapters and writing rules.
-- [ ] TS2D17-05 — Coordinator: publish/freeze source/environment; clean copy without FITS, tests, JSON preparation, twenty replays and sequential summary. No tuning after replay start.
-- [ ] TS2D17-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.21` / `0.17.0a21`, review/publication/PR/synchronized copies. No added `gar` command, admission, tag or release.
+- [x] TS2D17-02 — Scientific agent: only `examples/trace_stellar_nuisance_stops.py`, GPL and useful FR/EN comments/docstrings.
+- [x] TS2D17-03 — Verification agent: only `tests/test_stellar_nuisance_stops.py`, off-selection fixtures, exact forwarding/global gate/pre-pixel stops; private evidence.
+- [x] TS2D17-04 — Documentation agent: `docs/TRACER-ARRETS-NUISANCES-T1.md`, `docs/en/` mirror, chapter 86 FR/EN and described fictional `docs/images/arrets-nuisances-t1.svg`. Preserve 85 chapters and writing rules.
+- [x] TS2D17-05 — Coordinator: publish/freeze source/environment; clean copy without FITS, tests, JSON preparation, twenty replays and sequential summary. No tuning after replay start.
+- [x] TS2D17-06 — Coordinator: FR/EN outcomes/Markdown, SemVer `0.17.0-alpha.21` / `0.17.0a21`, review/publication/PR/synchronized copies. No added `gar` command, admission, tag or release.
 
 Each phase: 600 seconds, peak memory below 4 GiB, free RAM above 1 GiB, free C: above 3 GiB.
 Monitor the actual process; finish/check each phase before the next.
@@ -89,6 +89,8 @@ Code 0 means complete output, not scientific qualification; code 2 means inciden
 Preserve stderr/failure code for pre-directory refusals; keep progress/failure after directory creation.
 Tests use other fictional cases; no selected replay before source/tests are published/frozen.
 Real H2, readmission, clock, identity, motion and general survey remain outside this stage.
+
+**Outcome, 17 December 2026.** Published freeze `204269c`, tool `5c3fd7bd`; 54 tests passed in a clean copy. The first pass had 53 successes and one off-grid test example, corrected before freeze. Twenty replays reproduce complete S16 dictionaries before twenty diagnostics are read. Three fictional images, no model call added to the original calculation; historical sources, pixels, proxies, thresholds and results retained. Nineteen known cases report `xtol`; the control reports `ftol`. These are numerical stopping criteria, not global-minimum or physical-cause proofs. Four monitored phases finish without resource incident or FITS/truth/USB access. Illustrated FR/EN tutorial 86 preserves 85 prefixes. Examine derivatives/numerical scale under another plan before real-data interpretation, without changing retained recipes.
 
 ## T1-S2D-16 — profile centre information on four fictional bases
 

@@ -6818,7 +6818,7 @@ This review is not a global accessibility audit, GitHub reader keyboard trial or
 **Purpose.** Recover missing stopping details after twenty complete reproductions of S16 results.
 This path accompanies `0.17.0-alpha.21`, package equivalent `0.17.0a21`.
 The [illustrated guide](TRACER-ARRETS-NUISANCES-T1.md) details the contract and fixed checking order.
-**Execution status: pending.** Counts below describe the plan, without assumed results.
+**Execution status: complete on the twenty retained fictional cases.** Observed results are separated from the planned contract.
 
 The path is intended for a beginner, from age 10 with support.
 This goal stays separate from the lower secondary school reference; no school level or beginner trial is verified.
@@ -6884,6 +6884,7 @@ Any required missing or nonfinite field keeps incomplete status, without zero su
 ### Prepare, trace and summarize
 
 **Additional conditions.** Publish and seal code, tests and environment before the twenty selected replays.
+To reproduce this tool, use a clean copy of freeze `204269c375b51078e69e48e234381bbb52c1efba`, version `0.17.0-alpha.21`.
 Use PowerShell at the root, with the `.venv` interpreter and numerical dependencies fixed for S16.
 These versions are Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` and Photutils `3.1.1`.
 Retain source, library and interpreter fingerprints, with numerical configuration.
@@ -6957,7 +6958,8 @@ This phase uses the standard library; it reads neither pixels nor truth and prod
 
 ```powershell
 $synthese = Get-Content .\local\arrets-nuisances\summary\summary.json -Raw | ConvertFrom-Json
-$synthese | Select-Object schema, complete, exit_code, equivalence_gate_passed, diagnostics_released, native_modules_imported_by_summarize, truth_opened, truth_hashed, best_cell_selected, historical_decisions_changed | ConvertTo-Json
+$synthese | Select-Object schema, complete, products_valid, exit_code, equivalence_gate_passed, diagnostics_released, diagnostics_complete, sources_unchanged, inputs_unchanged, native_modules_imported_by_summarize, truth_opened, truth_hashed | ConvertTo-Json
+$synthese | Select-Object best_cell_selected, historical_decisions_changed, new_covariance_computed, physical_cause_inferred, real_images_authorized, global_minimum_verified, old_receipts_requalified | ConvertTo-Json
 $synthese.counts | ConvertTo-Json -Depth 12
 Get-Content .\local\arrets-nuisances\summary\report.md
 ```
@@ -6989,3 +6991,54 @@ Real H2, readmission, clock, identity, motion and the archive survey remain outs
 **Short check.** Twenty gates precede reading twenty diagnostics.
 An observation call must not add a model evaluation.
 A success message is not proof of a global minimum.
+
+### Results of 17 December 2026
+
+Freeze `204269c375b51078e69e48e234381bbb52c1efba` preceded replays; no scientific code changed after that freeze.
+The tool retains SHA-256 `5c3fd7bd2847dfbbac51d9a96322f7c355dbf59574476590c72ceeead44e76ae`.
+An initial run gave `53` passing tests and one failure in a test example’s grid.
+That grid was corrected and the targeted check rerun; all `54` tests pass in the clean copy.
+Preparation, tracing and summarizing are complete and all return `0`, in this order.
+
+| Item observed in receipts | Count |
+|---|---:|
+| Retained fictional images | `3` |
+| Nuisance replays / complete reproductions | `20 / 20` |
+| Diagnostics released after the global gate | `20` |
+| Free-centre fits | `0` |
+| Additional model / residual / Jacobian / gradient evaluations | `0 / 0 / 0 / 0` |
+
+Internal review confirmed all twenty complete dictionaries and diagnostics, without reevaluating the model.
+No active bound is recorded in these cases.
+The usual evaluations required for twenty replays stay counted; the relay adds none.
+Result references were read for diagnostics only after all twenty complete matches.
+
+| Retained case group | Count | Solver `status` | Indicated stop | `nfev / njev` |
+|---|---:|---:|---|---|
+| Known unchanged cases | `19` | `3` | `xtol`, small-step criterion | `11–14 / 1` |
+| First gain control | `1` | `2` | `ftol`, cost-change criterion | `5 / 5` |
+
+These internal solver statuses differ from command exit codes, which are `0` here.
+Solver counters do not replace S16’s residual-call counter.
+`success=true` describes a satisfied stopping criterion, without guaranteeing a small gradient or minimum.
+Reported `optimality` values exceed `gtol=1e-8` for all twenty cases.
+This number is neither a centre error nor a precision in pixels.
+Messages explain a numerical stop; they establish no physical cause or real-data qualification.
+
+`complete`, `products_valid`, `equivalence_gate_passed`, `diagnostics_released` and `diagnostics_complete` are `true` at the final integrity check.
+`sources_unchanged` and `inputs_unchanged` are also `true`.
+`truth_opened`, `truth_hashed` and `native_modules_imported_by_summarize` are `false`.
+`best_cell_selected`, `historical_decisions_changed`, `new_covariance_computed`, `physical_cause_inferred`, `real_images_authorized`, `global_minimum_verified` and `old_receipts_requalified` are `false`.
+The trace describes three nuisances after projecting four coefficients; no centre covariance or new admission is produced.
+The known selection stays exploratory; it supplies neither probability, general performance nor validation of real H2.
+The new vector `x` is retained in this replay.
+The exact S16 TRF vector was not recorded; its bits remain unknown.
+No new position is adopted; the cause of these stops stays unknown.
+A future check of derivatives and numerical scaling remains to be prepared under a separate plan.
+
+Reads of only authorized JSON receipts and the synthetic report were checked, without an additional scientific command.
+The previous `85` chapters are retained byte for byte; all six PowerShell blocks stay identical across all four texts.
+All ten local guide targets and their anchors were checked.
+The public conceptual diagram stays separate from the calculated summary; its wide and narrow renders were inspected.
+Evidence stays in `local/s2d17-control/docs/`.
+This review is not a global accessibility audit, GitHub reader keyboard trial or beginner trial.
