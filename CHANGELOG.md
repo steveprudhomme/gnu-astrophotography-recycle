@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.14 — chaîne guidée sur images fictives, 16 décembre 2026
+
+- Nouveau banc séparé pour relier mesure par groupe, adaptation des profils et recalage contrôlé. Parents et critères historiques intacts.
+- Recette fixée avant code : 24 images nouvelles, 120 profils, trois scènes ; défaut limité à l’anneau de fond d’un groupe.
+- Développement : 48 tests réussis et un ignoré pour création de lien symbolique indisponible. Aucun générateur réservé appelé.
+- Sources à figer et publier avant génération réservée. Résultats à mesurer, sans réussite présumée.
+- Version Python `0.17.0a14`. Aucun lecteur FITS, détecteur automatique, objet mobile ou image réelle qualifié ; aucun reçu réel, tag ou release.
+
 ## 0.17.0-alpha.13 — recalage de coordonnées par groupe, 16 décembre 2026
 
 - Nouveau contrat séparé : quatre transformations rigides, trois repères et deux contrôles exclus du calcul. Formule SVD historique exacte et limites numériques conservées.

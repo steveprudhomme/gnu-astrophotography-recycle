@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.14 — guided synthetic-image pipeline, 16 December 2026
+
+- Separate benchmark connects per-group measurement, profile adaptation and controlled registration. Historical parents and criteria retained.
+- Recipe fixed before code: 24 fresh images, 120 profiles and three scenes; a fault affects one group's background annulus only.
+- Development: 48 tests passed and one skipped because symbolic-link creation is unavailable. No reserved generator called.
+- Stabilized sources must be published before reserved generation. Results remain to measure, without presumed success.
+- Python version `0.17.0a14`. No FITS reader, automatic detector, moving object or real image qualified; no real receipt, tag or release.
+
 ## 0.17.0-alpha.13 — per-group coordinate registration, 16 December 2026
 
 - Separate contract: four rigid transforms, three training references and two excluded controls. Exact historical SVD formula and retained numeric limits.
