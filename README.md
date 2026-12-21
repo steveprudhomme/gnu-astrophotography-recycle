@@ -103,7 +103,7 @@ La [lecture d’un bilan](docs/LIRE-BILAN-PILOTE.md) explique ces distinctions.
 Les recettes et bilans détaillés restent dans le [tutoriel](docs/TUTORIEL.md), la [feuille de route](ROADMAP.md) et les [changements datés](CHANGELOG.md).
 Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) prépare le travail T1.
 Le [protocole des hypothèses](docs/PREPARER-HYPOTHESES-T1.md) distingue les mécanismes à examiner.
-L’[essai H2 limité](docs/ESSAYER-PROFIL-RHO-REEL-T1.md) prépare deux cas historiques avec un profil séparé du pas de `rho`.
+L’[essai H2 limité](docs/ESSAYER-PROFIL-RHO-REEL-T1.md) examine deux cas historiques avec un profil séparé du pas de `rho`.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

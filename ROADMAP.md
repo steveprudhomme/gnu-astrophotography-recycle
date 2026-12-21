@@ -47,12 +47,12 @@ Publier/sceller le code et les tests avant tout essai sélectionné ; aucune ada
 
 **Attributions.**
 
-- [ ] TS2D21-01 — Coordinateur : plan, sélection JSON privée, pins, ressources et publication vérifiée.
-- [ ] TS2D21-02 — Agent scientifique : seul `examples/profile_real_stellar_rho.py`, GPL et commentaires/docstrings FR/EN utiles.
-- [ ] TS2D21-03 — Agent vérification : seul `tests/test_real_stellar_rho.py`, fixtures fictives et preuves privées.
-- [ ] TS2D21-04 — Agent documentaire : `docs/ESSAYER-PROFIL-RHO-REEL-T1.md`, miroir anglais, chapitre 90 FR/EN, `docs/images/profil-rho-reel-t1.svg` conceptuel décrit.
-- [ ] TS2D21-05 — Coordinateur : SemVer `0.17.0-alpha.25` / `0.17.0a25`, environnement et sources scellés, copie propre, phases surveillées séquentielles.
-- [ ] TS2D21-06 — Coordinateur : revue, bilan privé, MD/tutoriel illustré FR/EN, publication et PR ; ni tag ni release automatique.
+- [x] TS2D21-01 — Coordinateur : plan, sélection JSON privée, pins, ressources et publication vérifiée.
+- [x] TS2D21-02 — Agent scientifique : seul `examples/profile_real_stellar_rho.py`, GPL et commentaires/docstrings FR/EN utiles.
+- [x] TS2D21-03 — Agent vérification : seul `tests/test_real_stellar_rho.py`, fixtures fictives et preuves privées.
+- [x] TS2D21-04 — Agent documentaire : `docs/ESSAYER-PROFIL-RHO-REEL-T1.md`, miroir anglais, chapitre 90 FR/EN, `docs/images/profil-rho-reel-t1.svg` conceptuel décrit.
+- [x] TS2D21-05 — Coordinateur : SemVer `0.17.0-alpha.25` / `0.17.0a25`, environnement et sources scellés, copie propre, phases surveillées séquentielles.
+- [x] TS2D21-06 — Coordinateur : revue, bilan privé, MD/tutoriel illustré FR/EN, publication et PR ; ni tag ni release automatique.
 
 Réserver 600 secondes par phase, avec un pic inférieur à 4 Gio.
 Garder une RAM libre supérieure à 1 Gio et C: libre supérieur à 3 Gio ; surveiller le vrai PID.
@@ -72,6 +72,16 @@ La synthèse accepte aussi une porte zéro échouée, avec cellules calculées, 
 Le profil peut rester absent si la porte échoue ; aucune sortie calculée ou convergence inventée.
 
 **Précision de génération fictive.** La commande demo crée uniquement le FITS fictif, son reçu, son manifeste et deux baselines calculées. Les cinquante cellules fictives sont exécutées ensuite, une seule fois, par les phases prepare, zero, profile et summarize surveillées séparément. La génération ne lit aucun JSON sélectionné S20.
+
+**Bilan du 21 décembre 2026.** Plan publié `dbd16e0`, précision `0390b79`, puis code et tests gelés `de6b7ed` avant les essais.
+La copie propre passe 28 tests après corrections d’une fixture et des producteurs JSON, avant toute lecture réelle sélectionnée.
+La démonstration fictive conserve 50 cellules calculées, 50 diagnostics complets, 1 487 résidus et 198 Jacobiennes.
+Ses deux références sont réellement ajustées ; aucun faux rapport D10 ou centre vrai n’est utilisé comme réponse.
+L’essai réel limité est complet après ses portes préalables ; les nouveaux rapports, nombres, images et chemins restent privés.
+Les phases respectent les gardes et budgets ; sources, seuils, centres, coefficients initiaux et anciens résultats sont conservés.
+Ce diagnostic ne réadmet aucune mesure et ne qualifie ni minimum global, covariance, mouvement, identité ou précision instrumentale.
+Tutoriel90 illustré FR/EN, 89 chapitres préservés ; version 0.17.0-alpha.25 / 0.17.0a25, revue et intégration par PR.
+Aucun USB, catalogue, nouvelle commande gar, tag ou release. Les limites et données fictives publiques restent explicitement distinguées.
 
 ## T1-S2D-20 — cartographier le centre fictif avec le profil rho séparé
 

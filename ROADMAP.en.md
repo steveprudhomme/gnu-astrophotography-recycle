@@ -48,12 +48,12 @@ Publish/seal source and tests before any selected trial; no adaptation after it 
 
 **Assignments.**
 
-- [ ] TS2D21-01 — Coordinator: plan, private JSON selection, pins, resources and verified publication.
-- [ ] TS2D21-02 — Scientific agent: only `examples/profile_real_stellar_rho.py`, GPL and useful FR/EN comments/docstrings.
-- [ ] TS2D21-03 — Verification agent: only `tests/test_real_stellar_rho.py`, fictional fixtures and private evidence.
-- [ ] TS2D21-04 — Documentation agent: `docs/ESSAYER-PROFIL-RHO-REEL-T1.md`, English mirror, chapter 90 FR/EN, described conceptual `docs/images/profil-rho-reel-t1.svg`.
-- [ ] TS2D21-05 — Coordinator: SemVer `0.17.0-alpha.25` / `0.17.0a25`, sealed environment/source, clean copy, sequential monitored phases.
-- [ ] TS2D21-06 — Coordinator: review, private outcome, illustrated FR/EN MD/tutorial, publication and PR; no automatic tag or release.
+- [x] TS2D21-01 — Coordinator: plan, private JSON selection, pins, resources and verified publication.
+- [x] TS2D21-02 — Scientific agent: only `examples/profile_real_stellar_rho.py`, GPL and useful FR/EN comments/docstrings.
+- [x] TS2D21-03 — Verification agent: only `tests/test_real_stellar_rho.py`, fictional fixtures and private evidence.
+- [x] TS2D21-04 — Documentation agent: `docs/ESSAYER-PROFIL-RHO-REEL-T1.md`, English mirror, chapter 90 FR/EN, described conceptual `docs/images/profil-rho-reel-t1.svg`.
+- [x] TS2D21-05 — Coordinator: SemVer `0.17.0-alpha.25` / `0.17.0a25`, sealed environment/source, clean copy, sequential monitored phases.
+- [x] TS2D21-06 — Coordinator: review, private outcome, illustrated FR/EN MD/tutorial, publication and PR; no automatic tag or release.
 
 Reserve 600 seconds per phase, with peak memory below 4 GiB.
 Keep free RAM above 1 GiB and free C: above 3 GiB; monitor the actual PID.
@@ -73,6 +73,16 @@ The summary also accepts a failed zero gate, distinguishing computed cells, a pe
 The profile can remain absent if the gate fails; fabricate no computed output or convergence.
 
 **Synthetic generation clarification.** The demo command creates only the fictional FITS, receipt, manifest and two fitted baselines. The fifty fictional cells run later, once, through separately monitored prepare, zero, profile and summarize phases. Generation reads no selected S20 JSON.
+
+**Outcome on 21 December 2026.** Plan published as `dbd16e0`, clarification `0390b79`, then source/tests frozen as `de6b7ed` before trials.
+The clean copy passes 28 tests after fixture and JSON-publisher corrections, before reading any selected real image.
+The fictional demonstration retains 50 computed cells, 50 complete diagnostics, 1,487 residuals and 198 Jacobians.
+Its two references are actually fitted; no fake D10 report or true centre supplies the answer.
+The limited real trial is complete after its prerequisite gates; new real reports, numbers, images and paths stay private.
+Phases respect guards and budgets; source, thresholds, centres, initial coefficients and historical results remain preserved.
+This diagnostic readmits no measurement and qualifies no global minimum, covariance, motion, identity or instrumental precision.
+Illustrated FR/EN tutorial90 preserves 89 chapters; version 0.17.0-alpha.25 / 0.17.0a25, reviewed and integrated through a PR.
+No USB, catalogue, new gar command, tag or release. Public fictional data and limitations remain explicit.
 
 ## T1-S2D-20 — map the fictional centre with the separate rho profile
 

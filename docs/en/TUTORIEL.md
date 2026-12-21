@@ -7849,7 +7849,7 @@ Real H2 and the broad search remain deferred; no corrective recipe is adopted.
 **Purpose.** Learn the process on an invented image before a limited trial on private real copies.
 This guide accompanies `0.17.0-alpha.25`, package equivalent `0.17.0a25`.
 The [S21 plan](../../ROADMAP.en.md#t1-s2d-21--h2-trial-limited-to-the-two-historical-real-primaries) precedes code and fixes limits.
-**Status: pending.** No demonstration or real-trial result is assumed here.
+**Status: fictional demonstration and limited trial complete.** Execution remains distinct from scientific qualification of measurements.
 
 This path targets beginners from age 10 with support.
 An adult can help read commands and messages.
@@ -8021,7 +8021,7 @@ Get-Content .\local\atelier-rho-reel\summary\report.md
 ```
 
 **Check.** The outcome retains `summary.json`, `report.md` and described figure `surface.svg`.
-Outputs and codes remain to be checked during monitored execution; no result is assumed here.
+The fictional phases were checked in the monitored workshop; also check each output during a new reproduction.
 
 ### 4. Understand phases without using private data
 
@@ -8065,8 +8065,37 @@ Experimental commands stay separate from `gar`; the DITA manual gains no new app
 **Short check.** A decrease beyond the marker also blocks further work.
 A computed fictional result remains fictional; a complete ledger can describe blocked cells.
 
-### 6. Stage status
+### 6. Outcome on 21 December 2026
 
-Tests, fictional demonstration and real trial remain pending.
-No success, gate rejection or new real numerical value is inferred from the plan.
-Public outcomes will state only the real trial's status and limits after private evidence is reviewed.
+**Tests and fictional demonstration.** The clean copy passes `28` tests.
+One fixture, a test example, and three publication paths were corrected before freezing S21 code.
+Historical engines and thresholds remain intact; initial errors are not described as successful tests.
+The published freeze is `de6b7ed5fafc5ed9e71492d15e83fb5b12b95f6b`.
+The tool SHA-256 is `6f4397ee9c16903f9f8bd842b46692b9a5d35ea1acd5f93e3260c8d3878897b8`.
+The separate fictional phases finish with code `0`, without a guard incident.
+
+| Item observed in the fictional demonstration | Count |
+|---|---:|
+| Initial references actually computed | `2` |
+| Computed cells / complete diagnostics | `50 / 50` |
+| Residuals | `1487` |
+| Jacobians | `198` |
+| Numerical failures | `0` |
+| Stops through `gtol` / `ftol` / `xtol` | `1 / 47 / 2` |
+
+`gtol` concerns a gradient-related numerical measure; `ftol` concerns cost variation and `xtol` step size.
+The gradient describes how cost varies locally.
+In `49` fictional cases, `optimality` exceeds `1e-8`; the `gtol` criterion is unmet.
+`optimality` is a calculation measure, not centre error in pixels.
+None of these stops certifies a global minimum or instrumental precision.
+These numbers describe only the fictional workshop, without a new Seestar observation.
+
+**Private real-trial status: complete.** Prerequisite gates pass, then the limited ledger executes through its summary.
+Integrity checks stay preserved, without a resource or guard incident in these phases.
+No new real numerical value, path, coordinate, timestamp or medium is published in this guide.
+The coordinator provides this status; real reports remain private.
+
+**Scope.** Source, thresholds, historical references and refused measurements remain preserved.
+This trial adopts no new covariance, position, precision, readmission or corrective recipe.
+It proves neither a new global minimum, displacement, physical cause nor identification.
+The general search remains subject to project criteria; this limited trial does not automatically authorize it.

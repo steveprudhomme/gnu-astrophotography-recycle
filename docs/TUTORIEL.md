@@ -7845,7 +7845,7 @@ H2 réel et la grande fouille restent différés ; aucune recette corrective n�
 **But.** Apprendre le parcours sur une image inventée, avant un essai limité sur des copies réelles privées.
 Ce guide accompagne `0.17.0-alpha.25`, équivalent de paquet `0.17.0a25`.
 Le [plan S21](../ROADMAP.md#t1-s2d-21--essai-h2-limité-aux-deux-primaires-réels-historiques) précède le code et fixe les limites.
-**État : en attente.** Aucun résultat de démonstration ou d’essai réel n’est présumé ici.
+**État : démonstration fictive et essai limité complets.** Leurs exécutions restent distinctes de la qualification scientifique des mesures.
 
 Le parcours vise une personne débutante dès 10 ans avec accompagnement.
 Un adulte peut aider à lire les commandes et les messages.
@@ -8017,7 +8017,7 @@ Get-Content .\local\atelier-rho-reel\summary\report.md
 ```
 
 **À vérifier.** Le bilan garde `summary.json`, `report.md` et la figure décrite `surface.svg`.
-Les sorties et codes restent à vérifier pendant l’exécution contrôlée ; aucun résultat n’est présumé ici.
+Les phases fictives ont été vérifiées dans l’atelier contrôlé ; vérifier aussi chaque sortie lors d’une nouvelle reproduction.
 
 ### 4. Comprendre les phases sans utiliser les données privées
 
@@ -8061,8 +8061,37 @@ Les commandes expérimentales restent séparées de `gar` ; le manuel DITA ne re
 **Petite vérification.** Une baisse hors repère bloque aussi la suite.
 Un résultat fictif calculé reste fictif ; un registre complet peut décrire des cellules bloquées.
 
-### 6. État du lot
+### 6. Bilan du 21 décembre 2026
 
-Les tests, la démonstration fictive et l’essai réel restent en attente.
-Aucun succès, rejet de porte ou chiffre réel nouveau n’est déduit du plan.
-Le bilan public sera limité à l’état de l’essai réel et à ses limites, après lecture des preuves privées.
+**Tests et démonstration fictive.** La copie propre passe `28` tests.
+Une fixture, exemple de test, et trois traitements de publication ont été corrigés avant le gel du code S21.
+Les anciens moteurs et seuils restent intacts ; les erreurs initiales ne sont pas présentées comme des tests réussis.
+Le gel publié est `de6b7ed5fafc5ed9e71492d15e83fb5b12b95f6b`.
+Le SHA-256 de l’outil est `6f4397ee9c16903f9f8bd842b46692b9a5d35ea1acd5f93e3260c8d3878897b8`.
+Les phases fictives séparées terminent avec le code `0`, sans incident de garde.
+
+| Objet observé dans la démonstration fictive | Nombre |
+|---|---:|
+| Références initiales réellement calculées | `2` |
+| Cellules calculées / diagnostics complets | `50 / 50` |
+| Résidus | `1487` |
+| Jacobiennes | `198` |
+| Échecs numériques | `0` |
+| Arrêt `gtol` / `ftol` / `xtol` | `1 / 47 / 2` |
+
+`gtol` concerne une mesure numérique liée au gradient ; `ftol` concerne la variation du coût et `xtol` la taille du pas.
+Le gradient décrit comment le coût varie localement.
+Dans `49` cas fictifs, `optimality` reste supérieur à `1e-8` ; le critère `gtol` n’est pas atteint.
+`optimality` est une mesure du calcul, pas une erreur de centre en pixels.
+Aucun de ces arrêts ne certifie un minimum global ou une précision instrumentale.
+Ces nombres décrivent exclusivement l’atelier fictif, sans observation Seestar nouvelle.
+
+**Statut de l’essai réel privé : complet.** Les portes préalables sont franchies, puis le registre limité est exécuté jusqu’à sa synthèse.
+Les contrôles d’intégrité sont conservés, sans incident de ressources ou de garde dans ces phases.
+Aucun chiffre, chemin, coordonnée, horaire ou média réel nouveau n’est publié dans ce guide.
+Ce statut est fourni par le coordinateur ; les rapports réels restent privés.
+
+**Portée.** Les sources, seuils, anciennes références et mesures refusées restent conservés.
+L’essai n’adopte aucune nouvelle covariance, position, précision, réadmission ou recette corrective.
+Il ne prouve ni un nouveau minimum global, un déplacement, une cause physique ou une identification.
+La grande fouille reste soumise aux critères du projet ; cet essai limité ne l’autorise pas automatiquement.

@@ -9,7 +9,10 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 - Add a separate driver for two historical primaries, retaining settings and checking current functional provenance.
 - Two bilateral zeros precede 48 other cells; improvement beyond the marker also blocks further work.
 - Prepare a distinct fictional demo, illustrated FR/EN tutorial 90 and tests without real data.
-- Tests/results pending; 89 chapters preserved. No readmission, real qualification, new `gar` command, real-data publication or release.
+- All 28 clean tests pass after fixture and JSON-publisher corrections before trials.
+- Complete fictional demonstration: 50 cells and diagnostics, 1,487 residuals and 198 Jacobians; actually fitted references without fake D10.
+- Limited real trial complete after prerequisite gates; new real details and media stay private.
+- Illustrated FR/EN tutorial 90 preserves 89 chapters. No readmission, real qualification, new `gar` command, real-data publication or release.
 
 ## 0.17.0-alpha.24 — fictional H2 map with separate rho step, 21 December 2026
 

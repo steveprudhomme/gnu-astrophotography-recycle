@@ -103,7 +103,7 @@ The [report-reading guide](docs/en/LIRE-BILAN-PILOTE.md) explains these distinct
 Detailed recipes and outcomes remain in the [tutorial](docs/en/TUTORIEL.md), [roadmap](ROADMAP.en.md) and [dated changes](CHANGELOG.en.md).
 The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 work.
 The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
-The [limited H2 trial](docs/en/ESSAYER-PROFIL-RHO-REEL-T1.md) prepares two historical cases with a separate `rho` step profile.
+The [limited H2 trial](docs/en/ESSAYER-PROFIL-RHO-REEL-T1.md) examines two historical cases with a separate `rho` step profile.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

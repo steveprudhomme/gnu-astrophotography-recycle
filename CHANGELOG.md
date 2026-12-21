@@ -9,7 +9,10 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Ajouter un pilote séparé sur les deux primaires historiques, avec mêmes paramètres et preuves de provenance actuelles.
 - Deux zéros bilatéraux précèdent 48 autres cellules ; une amélioration hors repère bloque aussi la suite.
 - Préparer une démonstration fictive distincte, un tutoriel 90 illustré FR/EN et des tests sans données réelles.
-- Tests et résultats en attente ; 89 chapitres préservés. Aucune réadmission, qualification réelle, commande `gar`, publication de données réelles ou release.
+- 28 tests propres réussis après correction d’une fixture et des producteurs JSON avant les essais.
+- Démonstration fictive complète : 50 cellules et diagnostics, 1 487 résidus et 198 Jacobiennes ; références calculées sans faux D10.
+- Essai réel limité complet après ses portes ; nouveaux détails et médias réels privés.
+- Tutoriel 90 FR/EN illustré, 89 chapitres préservés. Aucune réadmission, qualification réelle, commande `gar`, publication de données réelles ou release.
 
 ## 0.17.0-alpha.24 — carte H2 fictive au pas rho séparé, 21 décembre 2026
 
