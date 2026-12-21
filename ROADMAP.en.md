@@ -100,6 +100,8 @@ The [illustrated guide](docs/en/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md) separates ve
 Version `0.17.0-alpha.24` remains on a working branch with a draft pull request; `main` retains `0.17.0-alpha.23`.
 Tasks 05 and 06 stay open; no complete map, generalization, new covariance or real qualification is claimed.
 
+**Resumption on 21 December 2026.** Resume four batches and summary with the already sealed v2 launcher. Verify source, environment and evidence before launch. Preserve sixteen zeros and the first guard stop. Publish FR/EN outcomes after review; no new scientific rule or real data.
+
 ## T1-S2D-19 — change only the rho step in a separate trial
 
 Continue useful autonomous work to the first safe point at 50% remaining quota.

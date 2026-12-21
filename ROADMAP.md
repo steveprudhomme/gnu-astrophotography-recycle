@@ -99,6 +99,8 @@ Le [guide illustré](docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md) distingue les opé
 La version `0.17.0-alpha.24` reste sur une branche de travail avec demande d’intégration en brouillon ; `main` conserve `0.17.0-alpha.23`.
 Les tâches 05 et 06 restent ouvertes ; aucune carte complète, généralisation, nouvelle covariance ou qualification réelle n’est annoncée.
 
+**Reprise du 21 décembre 2026.** Reprendre les quatre lots et la synthèse avec le lanceur v2 déjà scellé. Vérifier sources, environnement et preuves avant lancement. Conserver les seize zéros et le premier arrêt de garde. Publier le bilan FR/EN après revue ; aucune nouvelle règle scientifique ou donnée réelle.
+
 ## T1-S2D-19 — changer seulement le pas de rho dans un essai séparé
 
 Mission autonome : poursuivre les travaux utiles au premier point sûr à 50 % de quota restant.
