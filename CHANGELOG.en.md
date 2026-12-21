@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.24 — fictional H2 map with separate rho step, 21 December 2026
+
+- Retain source and S19 rho adapter frozen before trials; historical models and thresholds remain unchanged.
+- Retain 14 clean tests after completing one fixture and sixteen two-sided zeros, without repetition.
+- Complete four batches and summary: 400 computed cells, 400 complete diagnostics, 14,548 residual calls.
+- Compare with S16: 19 decreases beyond the marker and 381 agreements, no increase or failure; select no best position.
+- Preserve the initial stop before pixels or fits; launcher v2 completes without widening worker permissions.
+- Illustrated FR/EN tutorial 89 preserves 88 chapters; Gauss–Newton remains a local reference, without new covariance or real qualification.
+- No FITS, USB, truth, catalogue, new `gar` command, tag or release.
+
 ## 0.17.0-alpha.23 — rho-step intervention, 17 December 2026
 
 - Add an isolated experiment with twenty reproduction controls before twenty changes to the rho step only.

@@ -5,6 +5,113 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-20 — map the fictional centre with the separate rho profile
+
+**Outcome on 21 December 2026 — computations complete.** Four batches and the summary finish with code 0.
+The retained 16 zeros plus 384 other cells produce 400 computed states, 400 complete diagnostics and 14,548 residual calls.
+New phases use launcher v2 without triggering guards; the historical first stop stays separately preserved.
+Paired S16 comparison: 19 lower costs beyond the marker, 381 agreements, no increase or failure.
+All 384 nonzero Q−Q0 differences remain positive; sixteen central differences stay within the two-sided marker.
+All 400 Gauss–Newton predictions are available as local references, without an exact Hessian or certified new minimum.
+The frozen code retains its 14 clean tests after completing one fixture; historical thresholds and engines remain unchanged.
+Illustrated FR/EN tutorials are updated; review then integrate PR #66, without tag or release.
+This known fictional domain does not qualify real measurements; no FITS, USB, truth or catalogue accessed.
+
+Baseline: PR #65, commit `eeaa38d`, version `0.17.0-alpha.23`.
+**Purpose.** Examine the sixteen fictional H2 surfaces with the S19 rho rule, without another setting change.
+S19 shows that nineteen old solutions are not global within this model.
+Historical warnings remain retained; the new solutions are not certified minima.
+This stage reuses the known S16 domain. It is neither a fresh bank nor a generalization.
+Priority: understand H2 limits before any real-data preparation; no real data are involved here.
+
+**Frozen selection.** Reuse the S16 plan and comparison, their H14 lineage and the complete S19 receipts.
+Retain the four local fictional images: c0-r0, c0-noiseless, c7-r0, c7-noiseless.
+Retain sixteen baselines, groups, guides, native pixels, mask, median, proxy, weights, window and radius.
+Retain grid [-0.5,-0.25,0,0.25,0.5] in pixels, ordered by group, then increasing outer dx and increasing inner dy.
+The sixteen zeros precede four batches of 96 nonzero cells; they are included in the maximum 400 fits.
+Each cell restarts from its baseline's original nuisance parameters, never from the fitted zero or a neighbouring cell.
+No new image, generation, truth read or hash, FITS, USB, astronomical query or D: write.
+
+**Retained mechanism.** Add `examples/profile_stellar_rho_information.py`, without modifying S16 or S19 sources.
+Pin S19 SHA b6564f90cd401f83c09a422b94730428c119a3d680048738ecf43f130e3529a0 and its full lineage.
+Use its exact rho_absolute adapter in a copied engine namespace supplied to the unchanged S16 function.
+No parent global, historical argument, threshold, old result, recipe or covariance changes.
+Keep both historical log rules, rho magnitude 1e-4, SciPy sign, bounds and six real calls per Jacobian.
+The per-fit cache supplies only f0 actually evaluated at the same float64 point; no call is implicitly removed or added.
+TRF, BVLS, model, tolerances and budgets stay as in S16/S19.
+Retain available diagnostics, including nonconvergence, missing fields, bounds and reasons; invent no success.
+A mechanism change requires new controls before the 400 cells, never a silent adaptation.
+
+**Two-sided gate for sixteen zeros.** Check reconstructed Q at historical coefficients and final zero Q against historical Q0.
+Use abs(Qa-Qb)/max(1,abs(Qa),abs(Qb)) <= 1e-6, including equality, in both directions.
+The floor of 1 concerns low costs; this marker is not instrumental precision.
+Retain Q0, reconstructed Q, fixed Q, initial projection Q, final Q, signed differences, states and diagnostics.
+A decrease beyond the marker also fails the gate; retain its value without adopting a new baseline.
+A failure or incident blocks all 384 cells with reasons; retain completed and untreated zeros.
+Seal all sixteen reproductions before any nonzero cell; substitute neither Q0, Cc nor factor I.
+
+**Separate phases.** Prepare from pinned JSON only, after checking sources, selection, all 400 old results and S19 evidence.
+`zero` runs the gate; `profile` accepts one image index 0..3 and requires the global seal.
+`summarize` rereads only sealed receipts, without a numerical engine or pixels.
+Use a fresh folder for every output; an incomplete product returns a failure code and retains its evidence.
+Retain ordinary numerical failures; a source, data, cache or resource incident stops the phase.
+Remaining cells retain their reason, without retry, another start, fallback step or favourable-case selection.
+
+**Descriptive outcome.** Retain all 400 states and differences paired with S16, using the same identifiers.
+Distinguish fixed Q, initial linear projection and final Q; do not confuse their decreases.
+Reuse only the local S16 Gauss–Newton prediction where its prerequisites are established; otherwise, mark unknown.
+Keep historical Q0, marginal block Cc and I=max(1,Q0/(N-9)), without a new covariance or probability.
+Surfaces remain conditional on recorded stopping conditions; no global minimum, best position, admission or physical cause is certified.
+Real H2 and the broad search remain deferred; any generalization requires a new bank declared before analysis.
+
+**Assignments and criteria.** Publish and verify this plan before code.
+
+- [x] TS2D20-01 — Coordinator: JSON selection, pins, budgets, plan publication and verification.
+- [x] TS2D20-02 — Scientific agent: only `examples/profile_stellar_rho_information.py`, GPL and useful FR/EN explanations.
+- [x] TS2D20-03 — Verification agent: only `tests/test_stellar_rho_information.py`, fixtures outside selection, two-sided gate and retained failures.
+- [x] TS2D20-04 — Documentation agent: `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, English mirror, chapter 89 FR/EN and described `docs/images/carte-centre-rho-t1.svg`.
+- [x] TS2D20-05 — Coordinator: published freeze, clean copy without FITS, tests then sequential phases, review and private evidence.
+- [x] TS2D20-06 — Coordinator: FR/EN MD, version 0.17.0-alpha.24 / 0.17.0a24, publication and PR after review.
+
+Preserve the previous 88 chapters; follow writing rules and distinguish conceptual illustration from measured results.
+Add no gar command, tag or release; the DITA manual stays unchanged if the public CLI stays identical.
+Monitor the real process: 600 seconds per phase, peak below 4 GiB, free RAM above 1 GiB.
+Keep over 3 GiB free on C:; check each phase ends before the next.
+Check quota between stages; stop at the first safe point with 50% remaining, without artificial consumption.
+
+**Fixed experimental interface.**
+`prepare S16_PLAN --expected-plan-sha HEX --comparison S16_COMPARISON --expected-comparison-sha HEX --s19-plan S19_PLAN --expected-s19-plan-sha HEX --intervention S19_INTERVENTION --expected-intervention-sha HEX --output OUT`.
+`zero PLAN --expected-plan-sha HEX --output OUT`.
+`profile PLAN --expected-plan-sha HEX --zero ZERO --image-index 0..3 --output OUT`.
+`summarize PLAN --expected-plan-sha HEX --zero ZERO --profiles I0 I1 I2 I3 --output OUT`.
+Also verify the S19 plan, twenty sealed controls, twenty interventions and their lineage before pixels.
+A complete summary returns 0 even with declared numerical failures; an incomplete gate or publication returns 2.
+No old unvalidated result silently becomes a reference.
+
+**Orchestration clarification before profiles.** All 16 zeros are complete and sealed.
+The first `profile-i0` launch stops before pixels or fits: the guard refuses an unprepared output parent directory.
+Keep that log, exit code 2 and its single write refusal; no nonzero cell was computed.
+The coordinator prepares only the explicitly planned local output parent, without widening worker write permissions.
+A separate private launcher and published freeze revision will use fresh logs; old execution helpers remain unchanged.
+Source, settings, inputs, budgets and sixteen zeros stay unchanged; no scientific fit is repeated.
+Check quota before resuming; if the limit is reached, publish this checkpoint without starting the 384 cells.
+
+**S20 checkpoint, 17 December 2026.** Source and tests are frozen at commit `9ceeee5`.
+The clean copy passes 14 tests after adding a missing fixture field, without changing scientific code.
+The initial pass had eight passes and six errors from one fixture; the six targeted tests then pass.
+Preparation and sixteen zeros finish with code 0: 256 residuals, sixteen complete diagnostics and two-sided agreement.
+The largest normalized zero difference is about `1.4390475e-10`, below the `1e-6` marker.
+The first batch stops with code 2 before pixels or fits while creating its unprepared output parent.
+This coordination error and its log remain preserved; no nonzero cell was computed or repeated.
+The parent is prepared and a separate private launcher is sealed after clarification `20f7ec5`, without widening worker permissions.
+The corrected launcher was not executed: the counter reached 50% remaining at this safe point.
+The 384 cells and summary remain unexecuted; each cell retains its reason in the private recovery ledger.
+The [illustrated guide](docs/en/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md) separates verified operations from commands still planned.
+Version `0.17.0-alpha.24` remains on a working branch with a draft pull request; `main` retains `0.17.0-alpha.23`.
+Tasks 05 and 06 stay open; no complete map, generalization, new covariance or real qualification is claimed.
+
+**Resumption on 21 December 2026.** Resume four batches and summary with the already sealed v2 launcher. Verify source, environment and evidence before launch. Preserve sixteen zeros and the first guard stop. Publish FR/EN outcomes after review; no new scientific rule or real data.
+
 ## T1-S2D-19 — change only the rho step in a separate trial
 
 Continue useful autonomous work to the first safe point at 50% remaining quota.
