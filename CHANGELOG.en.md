@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.25 — limited real H2 trial, 21 December 2026
+
+- Add a separate driver for two historical primaries, retaining settings and checking current functional provenance.
+- Two bilateral zeros precede 48 other cells; improvement beyond the marker also blocks further work.
+- Prepare a distinct fictional demo, illustrated FR/EN tutorial 90 and tests without real data.
+- Tests/results pending; 89 chapters preserved. No readmission, real qualification, new `gar` command, real-data publication or release.
+
 ## 0.17.0-alpha.24 — fictional H2 map with separate rho step, 21 December 2026
 
 - Retain source and S19 rho adapter frozen before trials; historical models and thresholds remain unchanged.
