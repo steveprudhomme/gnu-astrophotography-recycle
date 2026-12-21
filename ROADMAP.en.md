@@ -7,6 +7,16 @@ The phases follow their dependencies and completion criteria, without invented d
 
 ## T1-S2D-20 — map the fictional centre with the separate rho profile
 
+**Outcome on 21 December 2026 — computations complete.** Four batches and the summary finish with code 0.
+The retained 16 zeros plus 384 other cells produce 400 computed states, 400 complete diagnostics and 14,548 residual calls.
+New phases use launcher v2 without triggering guards; the historical first stop stays separately preserved.
+Paired S16 comparison: 19 lower costs beyond the marker, 381 agreements, no increase or failure.
+All 384 nonzero Q−Q0 differences remain positive; sixteen central differences stay within the two-sided marker.
+All 400 Gauss–Newton predictions are available as local references, without an exact Hessian or certified new minimum.
+The frozen code retains its 14 clean tests after completing one fixture; historical thresholds and engines remain unchanged.
+Illustrated FR/EN tutorials are updated; review then integrate PR #66, without tag or release.
+This known fictional domain does not qualify real measurements; no FITS, USB, truth or catalogue accessed.
+
 Baseline: PR #65, commit `eeaa38d`, version `0.17.0-alpha.23`.
 **Purpose.** Examine the sixteen fictional H2 surfaces with the S19 rho rule, without another setting change.
 S19 shows that nineteen old solutions are not global within this model.
@@ -60,8 +70,8 @@ Real H2 and the broad search remain deferred; any generalization requires a new 
 - [x] TS2D20-02 — Scientific agent: only `examples/profile_stellar_rho_information.py`, GPL and useful FR/EN explanations.
 - [x] TS2D20-03 — Verification agent: only `tests/test_stellar_rho_information.py`, fixtures outside selection, two-sided gate and retained failures.
 - [x] TS2D20-04 — Documentation agent: `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, English mirror, chapter 89 FR/EN and described `docs/images/carte-centre-rho-t1.svg`.
-- [ ] TS2D20-05 — Coordinator: published freeze, clean copy without FITS, tests then sequential phases, review and private evidence.
-- [ ] TS2D20-06 — Coordinator: FR/EN MD, version 0.17.0-alpha.24 / 0.17.0a24, publication and PR after review.
+- [x] TS2D20-05 — Coordinator: published freeze, clean copy without FITS, tests then sequential phases, review and private evidence.
+- [x] TS2D20-06 — Coordinator: FR/EN MD, version 0.17.0-alpha.24 / 0.17.0a24, publication and PR after review.
 
 Preserve the previous 88 chapters; follow writing rules and distinguish conceptual illustration from measured results.
 Add no gar command, tag or release; the DITA manual stays unchanged if the public CLI stays identical.

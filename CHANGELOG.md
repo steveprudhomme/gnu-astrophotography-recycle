@@ -4,15 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
-## 0.17.0-alpha.24 — carte H2 fictive au pas rho séparé, 17 décembre 2026
+## 0.17.0-alpha.24 — carte H2 fictive au pas rho séparé, 21 décembre 2026
 
-- Préparer un profil H2 distinct avec l’adaptateur rho S19 épinglé, sans changer les anciennes sources ou recettes.
-- Prévoir seize zéros bilatéraux avant quatre lots de 96 cellules ; toute baisse hors repère bloque aussi les autres cellules.
-- Conserver les nuisances initiales, centres imposés, paramètres historiques, prédiction locale et covariance de référence.
-- 14 tests réussis dans la copie propre après complément d’un exemple de test ; code scientifique inchangé.
-- 16 zéros reproduits et 256 résidus conservés ; premier lancement de lot bloqué avant pixels et ajustements par un parent non préparé.
-- Reprise d’orchestration préparée, non exécutée au seuil de 50 % restant ; 384 cellules et synthèse restent à faire.
-- Tutoriel 89 illustré FR/EN et 88 chapitres préservés. Branche en brouillon, sans carte complète, qualification réelle, admission, commande `gar`, tag ou release.
+- Conserver le code et l’adaptateur rho S19 gelés avant les essais ; aucune modification des modèles ou seuils historiques.
+- 14 tests propres réussis après complément d’une fixture ; 16 zéros bilatéraux conservés, sans répétition.
+- Terminer les quatre lots et la synthèse : 400 cellules calculées, 400 diagnostics complets, 14 548 résidus.
+- Comparer à S16 : 19 baisses au-delà du repère et 381 accords, sans hausse ou échec ; aucune meilleure position choisie.
+- Conserver l’arrêt initial avant pixels et ajustements ; la reprise v2 termine sans élargir les droits du processus.
+- Tutoriel 89 illustré FR/EN, 88 chapitres préservés ; Gauss–Newton reste une référence locale, sans nouvelle covariance ou qualification réelle.
+- Aucun FITS, USB, vérité, catalogue, nouvelle commande `gar`, tag ou release.
 
 ## 0.17.0-alpha.23 — intervention sur le pas de rho, 17 décembre 2026
 

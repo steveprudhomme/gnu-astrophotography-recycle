@@ -5,7 +5,7 @@
 **But.** Examiner seize surfaces H2 fictives avec la règle de pas `rho` S19, sans autre réglage.
 Ce parcours accompagne `0.17.0-alpha.24`, équivalent de paquet `0.17.0a24`.
 Le [plan S2D-20](../ROADMAP.md#t1-s2d-20--cartographier-le-centre-fictif-avec-le-profil-rho-séparé) fixe sélection, porte et limites avant les calculs.
-**État des exécutions : partiel.** Seize zéros sont calculés ; les `384` cellules non nulles et la synthèse ne sont pas exécutées.
+**État des exécutions : registre fictif complet.** Les `400` cellules et la synthèse sont calculées ; la portée reste exploratoire.
 
 Le parcours vise une personne débutante, dès 10 ans avec accompagnement.
 Un adulte peut expliquer la grille et la porte avant de préparer les outils.
@@ -91,10 +91,10 @@ Un code `0` décrit un registre complet, sans garantir convergence de toutes les
 
 ## 4. Préparer, vérifier les zéros et calculer les quatre lots
 
-**Recette prévue, non vérifiée de bout en bout.** Les commandes restent des étapes à contrôler, sans réussite présumée.
-Dans ce lot, seules les phases `prepare` et `zero` aboutissent sur les chemins de contrôle privés.
-Le premier `profile` est bloqué avant pixels et ajustements ; la reprise préparée n’est pas exécutée.
-Aucun des quatre lots non nuls ni la synthèse n’a de résultat vérifié.
+**Recette exécutée sur les chemins de contrôle locaux.** Vérifier chaque résultat avant la phase suivante.
+La préparation, les seize zéros, les quatre lots et la synthèse sont complets sur ces chemins.
+Le premier `profile` était bloqué avant pixels et ajustements ; la reprise du 21 décembre conserve cet incident.
+Les quatre lots repris et la synthèse terminent avec le code `0`, sans réglage après résultat.
 **Conditions supplémentaires.** Publier et sceller code, tests et environnement avant les `400` cellules prévues.
 Utiliser PowerShell à la racine, avec l’interpréteur `.venv` et les dépendances fixées.
 Versions : Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` et Photutils `3.1.1`.
@@ -152,7 +152,7 @@ Une baisse hors repère bloque aussi la suite ; ne pas remplacer la baseline.
 $LASTEXITCODE
 ```
 
-**Résultat prévu, non vérifié.** Un registre complet rend `0` et écrit `profile.json` avec `profile-seal.json` dans `image-0`.
+**À vérifier.** Un registre complet rend `0` et écrit `profile.json` avec `profile-seal.json` dans `image-0`.
 
 5. Calculer les `96` cellules non nulles de l’image `1`.
 
@@ -161,7 +161,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Résultat prévu, non vérifié.** Un registre complet rend `0` et garde les deux fichiers dans `image-1`.
+**À vérifier.** Un registre complet rend `0` et garde les deux fichiers dans `image-1`.
 
 6. Calculer les `96` cellules non nulles de l’image `2`.
 
@@ -170,7 +170,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Résultat prévu, non vérifié.** Un registre complet rend `0` et garde les deux fichiers dans `image-2`.
+**À vérifier.** Un registre complet rend `0` et garde les deux fichiers dans `image-2`.
 
 7. Calculer les `96` cellules non nulles de l’image `3`.
 
@@ -179,7 +179,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Résultat prévu, non vérifié.** Un registre complet rend `0` et garde les deux fichiers dans `image-3`.
+**À vérifier.** Un registre complet rend `0` et garde les deux fichiers dans `image-3`.
 
 8. Assembler les reçus scellés sans moteur numérique ou pixels.
 
@@ -188,7 +188,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Résultat prévu, non exécuté.** La synthèse complète rend `0` et conserve `summary.json`, `report.md` et `surface.svg` décrit.
+**À vérifier.** La synthèse complète rend `0` et conserve `summary.json`, `report.md` et `surface.svg` décrit.
 
 9. Lire les états et les comptes conservés.
 
@@ -233,7 +233,7 @@ Une synthèse complète peut inclure des échecs numériques déclarés ; elle n
 Une baisse hors repère échoue à la porte, comme une hausse.
 Le zéro ajusté ne devient pas le départ des cellules voisines.
 
-## 6. Bilan partiel et arrêt au premier point sûr
+## 6. Point historique : arrêt partiel du 17 décembre 2026
 
 Le premier essai compte `8` tests réussis et `6` erreurs de fixture liées au champ `group_order`.
 Après correction de cette fixture, les `6` tests ciblés passent, puis les `14` passent dans la copie propre.
@@ -271,3 +271,48 @@ Les commandes prévues ci-dessus ne constituent pas une reproduction complète v
 Aucune carte nouvelle, covariance, meilleure position, admission ou généralisation n’est déduite des seuls zéros.
 H2 réel et la grande fouille restent différés ; les résultats historiques sont conservés.
 La reprise exige de suivre le plan et les preuves de cet arrêt, sans réglage après résultat.
+
+## 7. Reprise complète du registre fictif, le 21 décembre 2026
+
+Le plan de reprise est publié dans `7a8b7ea`, avant les nouveaux calculs.
+Le lanceur `v2` termine les quatre lots de `96` cellules, puis la synthèse, avec le code `0`.
+Ces cinq phases n’enregistrent aucun nouvel incident de garde.
+Le premier arrêt de code `2` reste conservé ; les gardes ne sont pas présentées comme toujours vides.
+Les seize zéros validés et les quatorze tests propres ne sont pas rejoués pendant cette reprise.
+Les sources scientifiques, paramètres, anciennes mesures et références restent inchangés.
+
+| Objet observé dans le registre final | Nombre |
+|---|---:|
+| Images fictives / surfaces | `4 / 16` |
+| Zéros / cellules non nulles | `16 / 384` |
+| Cellules calculées / ajustements de nuisances | `400 / 400` |
+| Diagnostics complets | `400` |
+| Résidus totaux, avec préparation et réévaluation finale | `14548` |
+| Échecs numériques / cas non exécutables | `0 / 0` |
+| Ajustements libres du centre | `0` |
+
+La synthèse conserve `summary.json`, `report.md` et `surface.svg`.
+Les stencils complets restent dans les phases scellées ; leurs références sont conservées dans la synthèse.
+Un stencil est l’ensemble des points voisins utilisés pour calculer une dérivée.
+La figure publique ci-dessus reste un schéma conceptuel, sans représenter ces surfaces mesurées sur images fictives.
+
+| Comparaison aux mêmes cellules S16, repère `1e-6` | Nombre |
+|---|---:|
+| Coût plus faible au-delà du repère | `19` |
+| Accord dans le repère, égalité incluse | `381` |
+| Coût plus élevé au-delà du repère | `0` |
+
+Un coût plus faible signifie des écarts modèle-image globalement réduits, au même centre imposé.
+Il ne correspond pas à un nouvel objet détecté et ne certifie pas un nouveau minimum global.
+Les `384` différences de coût non nulles restent positives par rapport à `Q0` historique.
+Aucune cellule gagnante ou nouvelle position n’est choisie.
+
+La prédiction Gauss–Newton historique est disponible pour les `400` cellules.
+Elle reste une approximation locale, sans nouvelle covariance ou Hessien non linéaire exact.
+Les références `Q0`, `Cc` et `I` restent historiques ; leur présence ne qualifie pas une mesure réelle.
+Ces quatre images et leurs cas étaient connus avant l’essai ; aucune généralisation indépendante n’est démontrée.
+Les `400` valeurs `optimality` dépassent `1e-8` ; le critère de gradient `gtol` n’est donc pas atteint.
+`optimality` est une mesure liée au gradient du calcul, sans unité de précision en pixels.
+Les statuts d’arrêt ne prouvent pas la stationnarité ou un nouveau minimum global.
+La décision d’intégration de la PR `66` suit la revue ; elle n’est pas présumée par ce bilan.
+H2 réel et la grande fouille restent différés ; aucune recette corrective n’est adoptée.

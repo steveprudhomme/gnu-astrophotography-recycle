@@ -6,6 +6,16 @@ Les phases sont ordonnées par dépendances et critères de sortie, sans échéa
 
 ## T1-S2D-20 — cartographier le centre fictif avec le profil rho séparé
 
+**Bilan du 21 décembre 2026 — calculs complets.** Les quatre lots et la synthèse terminent avec code 0.
+Les 16 zéros conservés et les 384 autres cellules donnent 400 états calculés, 400 diagnostics complets et 14 548 résidus.
+Les nouvelles phases utilisent le lanceur v2 sans déclencher de garde ; le premier arrêt historique reste conservé séparément.
+Comparaison appariée à S16 : 19 coûts plus faibles au-delà du repère, 381 accords, aucune hausse ou défaillance.
+Les 384 différences non nulles Q−Q0 restent positives ; les seize écarts centraux restent sous le repère bilatéral.
+Les 400 prédictions Gauss–Newton sont disponibles comme références locales, sans Hessien exact ou nouveau minimum certifié.
+Les 14 tests propres restent ceux du code gelé, après complément d’une fixture ; aucun seuil ou moteur ancien modifié.
+Le tutoriel FR/EN illustré est actualisé ; revue puis intégration de la PR #66, sans tag ou release.
+Ce domaine fictif connu ne qualifie pas les mesures réelles ; aucun FITS, USB, vérité ou catalogue consulté.
+
 Départ : PR #65, commit `eeaa38d`, version `0.17.0-alpha.23`.
 **But.** Examiner les seize surfaces H2 fictives avec la règle rho S19, sans autre réglage.
 S19 montre que dix-neuf anciennes solutions ne sont pas globales dans ce modèle.
@@ -59,8 +69,8 @@ H2 réel et la grande fouille restent différés ; toute généralisation exige 
 - [x] TS2D20-02 — Agent scientifique : seul `examples/profile_stellar_rho_information.py`, GPL et explications utiles FR/EN.
 - [x] TS2D20-03 — Agent vérification : seul `tests/test_stellar_rho_information.py`, fixtures hors sélection, porte bilatérale et échecs conservés.
 - [x] TS2D20-04 — Agent documentaire : `docs/CARTOGRAPHIER-CENTRE-PAS-RHO-T1.md`, miroir anglais, chapitre 89 FR/EN et `docs/images/carte-centre-rho-t1.svg` décrit.
-- [ ] TS2D20-05 — Coordinateur : gel publié, copie propre sans FITS, tests puis phases séquentielles, revue et preuves privées.
-- [ ] TS2D20-06 — Coordinateur : MD FR/EN, version 0.17.0-alpha.24 / 0.17.0a24, publication et PR après revue.
+- [x] TS2D20-05 — Coordinateur : gel publié, copie propre sans FITS, tests puis phases séquentielles, revue et preuves privées.
+- [x] TS2D20-06 — Coordinateur : MD FR/EN, version 0.17.0-alpha.24 / 0.17.0a24, publication et PR après revue.
 
 Préserver les 88 chapitres précédents ; respecter les règles de rédaction et distinguer illustration conceptuelle et résultat mesuré.
 Aucune commande gar, tag ou release ajouté ; le manuel DITA reste inchangé si la CLI publique reste identique.

@@ -7532,7 +7532,7 @@ Real H2 and the broad search remain deferred.
 **Purpose.** Examine sixteen fictional H2 surfaces with the S19 `rho` step rule, without another setting change.
 This path accompanies `0.17.0-alpha.24`, package equivalent `0.17.0a24`.
 The [S2D-20 plan](../../ROADMAP.en.md#t1-s2d-20--map-the-fictional-centre-with-the-separate-rho-profile) fixes selection, gate and limits before calculations.
-**Execution status: partial.** Sixteen zeros are computed; the `384` nonzero cells and summary remain unexecuted.
+**Execution status: complete fictional ledger.** All `400` cells and the summary are computed; the scope remains exploratory.
 
 The path is intended for a beginner, from age 10 with support.
 An adult can explain the grid and gate before preparing the tools.
@@ -7618,10 +7618,10 @@ Exit code `0` describes a complete register, without guaranteeing convergence of
 
 ### 89.4. Prepare, check zeros and compute the four batches
 
-**Planned recipe, not verified end to end.** Commands remain steps to check, without assumed success.
-In this stage, only `prepare` and `zero` complete on private control paths.
-The first `profile` is blocked before pixels and fits; its prepared retry remains unexecuted.
-None of the four nonzero batches or the summary has a verified result.
+**Recipe executed on local control paths.** Check each result before the next phase.
+Preparation, sixteen zeros, four batches and the summary complete on these paths.
+The first `profile` was blocked before pixels and fits; resumption on 21 December preserves that incident.
+The four resumed batches and summary finish with exit code `0`, without tuning after results.
 **Additional conditions.** Publish and seal code, tests and environment before the `400` planned cells.
 Use PowerShell at the project root, with the `.venv` interpreter and pinned dependencies.
 Versions: Python `3.13.6`, NumPy `2.4.1`, SciPy `1.18.1`, Astropy `7.2.0` and Photutils `3.1.1`.
@@ -7679,7 +7679,7 @@ A decrease beyond the marker also blocks further work; do not replace the baseli
 $LASTEXITCODE
 ```
 
-**Expected result, not verified.** A complete register returns `0` and writes `profile.json` with `profile-seal.json` under `image-0`.
+**Check.** A complete register returns `0` and writes `profile.json` with `profile-seal.json` under `image-0`.
 
 5. Compute the `96` nonzero cells for image `1`.
 
@@ -7688,7 +7688,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Expected result, not verified.** A complete register returns `0` and retains both files under `image-1`.
+**Check.** A complete register returns `0` and retains both files under `image-1`.
 
 6. Compute the `96` nonzero cells for image `2`.
 
@@ -7697,7 +7697,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Expected result, not verified.** A complete register returns `0` and retains both files under `image-2`.
+**Check.** A complete register returns `0` and retains both files under `image-2`.
 
 7. Compute the `96` nonzero cells for image `3`.
 
@@ -7706,7 +7706,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Expected result, not verified.** A complete register returns `0` and retains both files under `image-3`.
+**Check.** A complete register returns `0` and retains both files under `image-3`.
 
 8. Assemble sealed receipts without a numerical engine or pixels.
 
@@ -7715,7 +7715,7 @@ $LASTEXITCODE
 $LASTEXITCODE
 ```
 
-**Expected result, not executed.** Complete summarizing returns `0` and retains `summary.json`, `report.md` and described `surface.svg`.
+**Check.** Complete summarizing returns `0` and retains `summary.json`, `report.md` and described `surface.svg`.
 
 9. Read retained states and counts.
 
@@ -7760,7 +7760,7 @@ A complete summary can include declared numerical failures; it does not become s
 A decrease beyond the marker fails the gate, as an increase does.
 The fitted zero does not become the start for neighbouring cells.
 
-### 89.6. Partial outcome and stop at the first safe point
+### 89.6. Historical checkpoint: partial stop on 17 December 2026
 
 The first attempt records `8` successful tests and `6` fixture errors involving the `group_order` field.
 After correcting this fixture, the `6` targeted tests pass, then all `14` pass in the clean copy.
@@ -7798,3 +7798,48 @@ The planned commands above do not constitute a verified complete reproduction.
 No new map, covariance, best position, admission or generalization follows from the zeros alone.
 Real H2 and the broad search remain deferred; historical results stay retained.
 Resuming requires following the plan and this stop's evidence, without tuning after results.
+
+### 7. Completed fictional ledger resumed on 21 December 2026
+
+The resumption plan is published in `7a8b7ea`, before the new calculations.
+Launcher `v2` completes four batches of `96` cells, then the summary, with exit code `0`.
+These five phases record no new guard incident.
+The first exit-code-`2` stop remains preserved; guards are not described as always empty.
+The sixteen validated zeros and fourteen clean-copy tests are not rerun during this resumption.
+Scientific source, settings, historical measurements and references remain unchanged.
+
+| Item observed in the final ledger | Count |
+|---|---:|
+| Fictional images / surfaces | `4 / 16` |
+| Zeros / nonzero cells | `16 / 384` |
+| Computed cells / nuisance fits | `400 / 400` |
+| Complete diagnostics | `400` |
+| Total residuals, including preparation and final reevaluation | `14548` |
+| Numerical failures / non-executable cases | `0 / 0` |
+| Free-centre fits | `0` |
+
+The summary retains `summary.json`, `report.md` and `surface.svg`.
+Complete stencils remain in sealed phases; the summary retains their references.
+A stencil is the set of neighbouring points used to compute a derivative.
+The public figure above remains a conceptual diagram; it does not show these surfaces measured on fictional images.
+
+| Comparison with the same S16 cells at marker `1e-6` | Count |
+|---|---:|
+| Lower cost beyond the marker | `19` |
+| Agreement within the marker, including equality | `381` |
+| Higher cost beyond the marker | `0` |
+
+Lower cost means reduced overall model-image differences at the same imposed centre.
+It does not mean a newly detected object and certifies no new global minimum.
+All `384` nonzero cost differences remain positive relative to historical `Q0`.
+No winning cell or new position is selected.
+
+The historical Gauss–Newton prediction is available for all `400` cells.
+It remains a local approximation, without a new covariance or exact nonlinear Hessian.
+References `Q0`, `Cc` and `I` remain historical; their presence does not qualify a real measurement.
+These four images and their cases were known before testing; no independent generalization is demonstrated.
+All `400` values of `optimality` exceed `1e-8`; the gradient criterion `gtol` is therefore unmet.
+`optimality` is a gradient-related numerical measure, without pixel-precision units.
+Stopping statuses prove neither stationarity nor a new global minimum.
+The integration decision for PR `66` follows review; this outcome does not presume it.
+Real H2 and the broad search remain deferred; no corrective recipe is adopted.
