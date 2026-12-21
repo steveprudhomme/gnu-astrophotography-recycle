@@ -72,6 +72,8 @@ The summary also accepts a failed zero gate, distinguishing computed cells, a pe
 `summarize PLAN --expected-plan-sha HEX --zero ZERO --profile PROFILE --output OUT`.
 The profile can remain absent if the gate fails; fabricate no computed output or convergence.
 
+**Synthetic generation clarification.** The demo command creates only the fictional FITS, receipt, manifest and two fitted baselines. The fifty fictional cells run later, once, through separately monitored prepare, zero, profile and summarize phases. Generation reads no selected S20 JSON.
+
 ## T1-S2D-20 — map the fictional centre with the separate rho profile
 
 **Outcome on 21 December 2026 — computations complete.** Four batches and the summary finish with code 0.

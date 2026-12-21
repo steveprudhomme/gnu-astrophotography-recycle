@@ -71,6 +71,8 @@ La synthèse accepte aussi une porte zéro échouée, avec cellules calculées, 
 `summarize PLAN --expected-plan-sha HEX --zero ZERO --profile PROFILE --output OUT`.
 Le profil peut rester absent si la porte échoue ; aucune sortie calculée ou convergence inventée.
 
+**Précision de génération fictive.** La commande demo crée uniquement le FITS fictif, son reçu, son manifeste et deux baselines calculées. Les cinquante cellules fictives sont exécutées ensuite, une seule fois, par les phases prepare, zero, profile et summarize surveillées séparément. La génération ne lit aucun JSON sélectionné S20.
+
 ## T1-S2D-20 — cartographier le centre fictif avec le profil rho séparé
 
 **Bilan du 21 décembre 2026 — calculs complets.** Les quatre lots et la synthèse terminent avec code 0.
