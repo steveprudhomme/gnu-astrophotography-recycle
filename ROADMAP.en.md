@@ -5,6 +5,85 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-21 — H2 trial limited to the two historical real primaries
+
+**Mandate of 21 December 2026.** Explicitly authorized trial on local copies only, without USB.
+Publish and verify this plan before any code; start from PR #66, version 0.17.0-alpha.24.
+
+**Selection.** Reuse exactly the private S15 manifest and its two primaries, their D10 baselines and their single local FITS copy.
+No other file, group, variant, guide or session; no archive traversal, catalogue, astronomical network or D: write.
+Verify manifest, S15 report, D10 history, copy and source through hashes; keep real paths and numerical details private.
+Preparation reads JSON only; no FITS opening or hashing before its gates.
+Preserve historical engines, thresholds, results, centres, weights, masks, medians, proxies and covariance.
+
+**Computation.** Add driver `examples/profile_real_stellar_rho.py`, without changing S15/S16/S19/S20, D7 or PRF.
+Reuse the exact pinned S16 residual and S19 rho adapter in a copied engine namespace.
+Same nominal rho step 1e-4, historical log rules, SciPy sign and bound adjustments, six actual residual calls per Jacobian.
+Original baseline start for every cell; never a fitted zero or neighbouring cell.
+Two bilateral zeros precede 48 cells.
+Each primary uses grid 5 × 5 [-0.5,-0.25,0,0.25,0.5] pixels; maximum 50 real fits.
+Compare reconstructed Q and zero Q with historical Q0: abs(a-b)/max(1,abs(a),abs(b)) <= 1e-6, equality included.
+A decrease beyond the marker also blocks all 48 cells; retain signed costs, diagnostics, reasons and unprocessed states.
+Do not replace Q0, Cc or I=max(1,Q0/(N-9)), or readmit historical refused measurements.
+A gate failure closes this trial without scientific correction, another step or repeated fits.
+Retain ordinary numerical failures; a data, source, cache or resource incident stops the phase.
+Reuse GN only where historical prerequisites are established; otherwise unknown, without fabricated zero or covariance.
+These exploratory surfaces certify neither a minimum, exact position, displacement nor physical cause.
+
+**Reader and version.** Reuse unchanged native S1 primitives and S15 context: BSCALE/BZERO once, global native coordinates.
+No demosaicing, flipping or resampling. At most one FITS decompression/decoding per real phase, two in total.
+Do not call historical D10 or S15 gates frozen to an older version by bypassing them.
+Build a current functional-provenance proof; explain only the version literal through the pure S15 function.
+Never write or execute normalized bytes; verify effective module paths, libraries and pinned additional imports.
+Old receipts keep their dates and are not requalified; any other functional change blocks before pixels.
+
+**Phases.** `prepare` fixes the two problems and checks S15/S20 evidence and their JSON lineage.
+`zero` reads one authorized copy, runs and seals both reproductions. `profile` requires that seal before 48 other cells.
+`summarize` reads receipts using standard libraries only; retain fifty states or the blocking boundary.
+Incomplete output returns `2` and retains reasons; code `0` means a complete ledger, not scientific qualification.
+`demo` provides a separate fictional experiment with actual computed baselines, without a fabricated D10 receipt or public real image.
+Fictional tests and demonstration precede real trials: reader, provenance/version, seals, bilateral gate and ordering before pixels.
+Tests cover failures/missing diagnostics, improved zero beyond marker, 48 blocked cells, incomplete outputs and summary without an engine.
+Publish/seal source and tests before any selected trial; no adaptation after it starts.
+
+**Assignments.**
+
+- [x] TS2D21-01 — Coordinator: plan, private JSON selection, pins, resources and verified publication.
+- [x] TS2D21-02 — Scientific agent: only `examples/profile_real_stellar_rho.py`, GPL and useful FR/EN comments/docstrings.
+- [x] TS2D21-03 — Verification agent: only `tests/test_real_stellar_rho.py`, fictional fixtures and private evidence.
+- [x] TS2D21-04 — Documentation agent: `docs/ESSAYER-PROFIL-RHO-REEL-T1.md`, English mirror, chapter 90 FR/EN, described conceptual `docs/images/profil-rho-reel-t1.svg`.
+- [x] TS2D21-05 — Coordinator: SemVer `0.17.0-alpha.25` / `0.17.0a25`, sealed environment/source, clean copy, sequential monitored phases.
+- [x] TS2D21-06 — Coordinator: review, private outcome, illustrated FR/EN MD/tutorial, publication and PR; no automatic tag or release.
+
+Reserve 600 seconds per phase, with peak memory below 4 GiB.
+Keep free RAM above 1 GiB and free C: above 3 GiB; monitor the actual PID.
+Prepare output parents before the protected process without widening computation permissions.
+Preserve 89 chapters; follow project writing rules and explicit limits. Only fictional tests and illustrations are public.
+No new real numerical result or medium is public; public outcomes state only trial status and limits.
+The DITA manual stays unchanged if no public gar command changes. Check quota between phases, safe stop at 50% remaining.
+
+**Clarifications before code.** Require the exact historical order: groups 00 then 01, including the synthetic demonstration.
+The S15 context retains its two backgrounds in that order; never recompute or assign a background to another group.
+The summary also accepts a failed zero gate, distinguishing computed cells, a pending zero and 48 blocked cells.
+
+**Planned interface.**
+`prepare MANIFEST --expected-manifest-sha HEX --s15 REPORT --expected-s15-sha HEX --s20-plan PLAN --expected-s20-plan-sha HEX --s20-summary SUMMARY --expected-s20-summary-sha HEX --output OUT`.
+`demo --output OUT` ; `zero PLAN --expected-plan-sha HEX --output OUT` ; `profile PLAN --expected-plan-sha HEX --zero ZERO --output OUT`.
+`summarize PLAN --expected-plan-sha HEX --zero ZERO --profile PROFILE --output OUT`.
+The profile can remain absent if the gate fails; fabricate no computed output or convergence.
+
+**Synthetic generation clarification.** The demo command creates only the fictional FITS, receipt, manifest and two fitted baselines. The fifty fictional cells run later, once, through separately monitored prepare, zero, profile and summarize phases. Generation reads no selected S20 JSON.
+
+**Outcome on 21 December 2026.** Plan published as `dbd16e0`, clarification `0390b79`, then source/tests frozen as `de6b7ed` before trials.
+The clean copy passes 28 tests after fixture and JSON-publisher corrections, before reading any selected real image.
+The fictional demonstration retains 50 computed cells, 50 complete diagnostics, 1,487 residuals and 198 Jacobians.
+Its two references are actually fitted; no fake D10 report or true centre supplies the answer.
+The limited real trial is complete after its prerequisite gates; new real reports, numbers, images and paths stay private.
+Phases respect guards and budgets; source, thresholds, centres, initial coefficients and historical results remain preserved.
+This diagnostic readmits no measurement and qualifies no global minimum, covariance, motion, identity or instrumental precision.
+Illustrated FR/EN tutorial90 preserves 89 chapters; version 0.17.0-alpha.25 / 0.17.0a25, reviewed and integrated through a PR.
+No USB, catalogue, new gar command, tag or release. Public fictional data and limitations remain explicit.
+
 ## T1-S2D-20 — map the fictional centre with the separate rho profile
 
 **Outcome on 21 December 2026 — computations complete.** Four batches and the summary finish with code 0.

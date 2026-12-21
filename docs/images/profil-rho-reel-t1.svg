@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1160" viewBox="0 0 760 1160" role="img" aria-labelledby="title desc">
+<title id="title">Deux portes avant le profil / Two gates before profiling</title>
+<desc id="desc">Schéma conceptuel fictif. Une démonstration calcule ses références, puis vérifie deux zéros dans l’ordre 00 et 01. Accord bilatéral : 48 autres cellules peuvent être calculées. Désaccord : conserver les cellules bloquées. La synthèse décrit les états sans inventer une convergence. / Fictional conceptual diagram. A demonstration computes references, then checks two zeros in order 00 and 01. Two-sided agreement allows 48 other cells. A mismatch retains blocked cells. The summary describes states without inventing convergence.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#193e57"/></marker></defs>
+<rect width="760" height="1160" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="20">
+<text x="36" y="42" font-size="28" font-weight="bold">Vérifier avant de poursuivre</text>
+<text x="36" y="78" font-size="24">Check before continuing</text>
+<rect x="36" y="108" width="688" height="145" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="143" font-size="24" font-weight="bold">Démonstration fictive / Fictional demonstration</text>
+<text x="58" y="181">Image inventée ; références calculées</text>
+<text x="58" y="213">Invented image; computed references</text>
+<path d="M380,256 L380,291" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="36" y="304" width="688" height="184" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="341" font-size="24" font-weight="bold">Deux zéros, ordre 00 puis 01</text>
+<text x="58" y="375">Two zeros, ordered 00 then 01</text>
+<text x="58" y="414">Coût reconstruit ET zéro comparés à Q0</text>
+<text x="58" y="448">Reconstructed AND zero cost compared with Q0</text>
+<text x="58" y="476" font-size="18">Accord dans les deux sens / Two-sided agreement</text>
+<path d="M380,491 L380,516 L201,516 L201,552" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M380,516 L559,516 L559,552" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="36" y="565" width="330" height="213" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="56" y="601" font-size="23" font-weight="bold">ACCORD / AGREEMENT</text>
+<text x="56" y="645">48 autres cellules</text><text x="56" y="676">peuvent être calculées</text>
+<text x="56" y="721">48 other cells may run</text>
+<rect x="394" y="565" width="330" height="213" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="414" y="601" font-size="23" font-weight="bold">DÉSACCORD / MISMATCH</text>
+<text x="414" y="645">48 cellules bloquées</text><text x="414" y="676">Ne pas remplacer Q0</text>
+<text x="414" y="721">48 cells blocked</text><text x="414" y="752">Do not replace Q0</text>
+<path d="M201,782 L201,814 L559,814 L559,782 M380,814 L380,843" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="36" y="856" width="688" height="160" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="893" font-size="24" font-weight="bold">Synthèse des états / State summary</text>
+<text x="58" y="933">Calculés, restants ou bloqués ; aucune invention</text>
+<text x="58" y="970">Computed, pending or blocked; no fabrication</text>
+<text x="36" y="1056">2 zéros inclus dans 50 cellules maximum</text>
+<text x="36" y="1090">2 zeros included in a maximum of 50 cells</text>
+<text x="36" y="1134" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

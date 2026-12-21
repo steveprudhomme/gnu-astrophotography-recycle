@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-21 : `0.17.0-alpha.25` / `0.17.0a25`.** Essai borné sur deux primaires historiques. Cinquante ajustements maximum, avec porte bilatérale des deux zéros ; paramètres historiques inchangés. Démonstration et tests fictifs séparés, résultats réels privés. 28 tests propres, démonstration fictive complète et essai réel limité complet après ses portes. Les détails réels restent privés ; les anciennes mesures restent non requalifiées. Aucune réadmission, commande `gar`, tag ou release.
+
 **S2D-20 : `0.17.0-alpha.24` / `0.17.0a24`, terminé le 21 décembre 2026.** Profil H2 fictif séparé avec l’adaptateur rho S19 inchangé. 14 tests propres ; seize zéros puis 384 autres cellules, 400 diagnostics complets et 14 548 résidus. Comparaison S16 : 19 baisses, 381 accords. Ancien arrêt de garde conservé, reprise v2 réussie sans nouveau réglage. Sources et covariances historiques préservées ; aucune qualification réelle, commande `gar`, admission, tag ou release.
 
 **S2D-19 : `0.17.0-alpha.23` / `0.17.0a23`.** Expérience séparée sur la règle du pas de rho : vingt témoins d’adaptateur avant vingt interventions. Les mêmes nuisances initiales, modèles, seuils et sources historiques restent conservés. 37 tests réussis au premier passage et dans la copie propre. Vingt témoins complets identiques précèdent vingt interventions : 19 baisses de coût et un accord au repère `1e-6`. Aucun nouveau minimum global, cause physique, recette adoptée, commande `gar`, admission, tag ou release.
