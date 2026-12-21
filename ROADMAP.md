@@ -4,6 +4,73 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-21 — essai H2 limité aux deux primaires réels historiques
+
+**Mandat du 21 décembre 2026.** Essai explicitement autorisé sur les seules copies locales, sans USB.
+Publier et vérifier ce plan avant tout code ; départ PR #66, version 0.17.0-alpha.24.
+
+**Sélection.** Reprendre exactement le manifeste privé S15 et ses deux primaires, leurs baselines D10 et leur unique copie FITS locale.
+Aucun autre fichier, groupe, variante, guide ou séance ; aucun parcours d’archives, catalogue, réseau astronomique ou écriture D:.
+Vérifier manifeste, rapport S15, histoire D10, copie et sources par empreintes ; garder les chemins et nombres réels privés.
+La préparation lit seulement les JSON ; ni ouverture ni empreinte FITS avant ses portes.
+Conserver les moteurs, seuils, résultats, centres, poids, masques, médianes, proxies et covariances historiques.
+
+**Calcul.** Nouveau pilote `examples/profile_real_stellar_rho.py`, sans modifier S15/S16/S19/S20, D7 ou PRF.
+Réutiliser exactement le résidu S16 et l’adaptateur rho S19 épinglés, dans un espace moteur copié.
+Même pas nominal rho 1e-4, règles log historiques, signe et ajustements SciPy, six vrais résidus par Jacobien.
+Départ original de baseline pour chaque cellule ; jamais un zéro ajusté ou une cellule voisine.
+Deux zéros bilatéraux avant 48 cellules.
+Chaque primaire utilise la grille 5 × 5 [-0.5,-0.25,0,0.25,0.5] pixels ; 50 ajustements réels maximum.
+Comparer Q reconstruit et Q zéro à Q0 historique : abs(a-b)/max(1,abs(a),abs(b)) <= 1e-6, égalité incluse.
+Une baisse hors repère bloque aussi les 48 cellules ; conserver coûts signés, diagnostics, raisons et non-traités.
+Ne pas remplacer Q0, Cc ou I=max(1,Q0/(N-9)), ni réadmettre les anciennes mesures refusées.
+Un échec de porte clôt cet essai sans correction scientifique, nouveau pas ou répétition des ajustements.
+Conserver les échecs numériques ordinaires ; un incident de données, source, cache ou ressources arrête la phase.
+Reprendre GN seulement si ses prérequis historiques sont établis ; sinon inconnu, sans zéro ou covariance inventés.
+Ces surfaces exploratoires ne certifient pas un minimum, une position exacte, un déplacement ou une cause physique.
+
+**Lecteur et version.** Réutiliser les primitives natives S1 intactes et le contexte S15 : BSCALE/BZERO une fois, coordonnées natives globales.
+Aucun dématriçage, retournement ou rééchantillonnage. Une décompression/décodage FITS maximum par phase réelle, deux au total.
+Ne pas appeler les portes historiques D10 ou S15 figées sur une ancienne version en les contournant.
+Construire une preuve actuelle de provenance fonctionnelle ; expliquer uniquement le littéral de version par la fonction pure S15.
+Ne jamais écrire ou exécuter les octets normalisés ; vérifier chemins effectifs des modules, bibliothèques et imports supplémentaires épinglés.
+Les anciens reçus restent datés et non requalifiés ; tout autre changement fonctionnel bloque avant pixels.
+
+**Phases.** `prepare` fixe les deux problèmes et vérifie les preuves S15/S20 et leurs filiations depuis JSON.
+`zero` lit une copie autorisée, exécute et scelle les deux reproductions. `profile` exige ce sceau avant 48 autres cellules.
+`summarize` lit les reçus uniquement en bibliothèque standard ; conserver les cinquante états ou la frontière de blocage.
+Une sortie incomplète rend `2` et conserve ses raisons ; code `0` signifie registre complet, pas qualification scientifique.
+`demo` fournit une expérience fictive distincte avec véritables baselines calculées, sans faux reçu D10 ou vraie image publique.
+Tests et démonstration fictifs avant l’essai réel : lecteur, provenance/version, sceaux, porte bilatérale et ordre avant pixels.
+Tests couvrant échecs/diagnostics absents, zéro amélioré hors repère, 48 blocages, sorties incomplètes et synthèse sans moteur.
+Publier/sceller le code et les tests avant tout essai sélectionné ; aucune adaptation après son début.
+
+**Attributions.**
+
+- [ ] TS2D21-01 — Coordinateur : plan, sélection JSON privée, pins, ressources et publication vérifiée.
+- [ ] TS2D21-02 — Agent scientifique : seul `examples/profile_real_stellar_rho.py`, GPL et commentaires/docstrings FR/EN utiles.
+- [ ] TS2D21-03 — Agent vérification : seul `tests/test_real_stellar_rho.py`, fixtures fictives et preuves privées.
+- [ ] TS2D21-04 — Agent documentaire : `docs/ESSAYER-PROFIL-RHO-REEL-T1.md`, miroir anglais, chapitre 90 FR/EN, `docs/images/profil-rho-reel-t1.svg` conceptuel décrit.
+- [ ] TS2D21-05 — Coordinateur : SemVer `0.17.0-alpha.25` / `0.17.0a25`, environnement et sources scellés, copie propre, phases surveillées séquentielles.
+- [ ] TS2D21-06 — Coordinateur : revue, bilan privé, MD/tutoriel illustré FR/EN, publication et PR ; ni tag ni release automatique.
+
+Réserver 600 secondes par phase, avec un pic inférieur à 4 Gio.
+Garder une RAM libre supérieure à 1 Gio et C: libre supérieur à 3 Gio ; surveiller le vrai PID.
+Préparer les parents de sortie avant le processus protégé, sans élargir les droits du calcul.
+Conserver les 89 chapitres ; règles de rédaction du projet et limites explicites. Seuls tests et illustrations fictifs publics.
+Aucun nouveau résultat numérique ou média réel public ; le bilan public indique seulement l’état et les limites de l’essai.
+Le manuel DITA reste inchangé si aucune commande publique gar ne change. Suivre le quota entre phases, arrêt sûr à 50 % restant.
+
+**Précisions avant code.** Imposer l’ordre historique exact des deux groupes 00 puis 01, y compris dans la démonstration fictive.
+Le contexte S15 conserve ses deux fonds dans cet ordre ; aucun fond n’est recalculé ou associé à un autre groupe.
+La synthèse accepte aussi une porte zéro échouée, avec cellules calculées, zéro restant et 48 cellules bloquées distingués.
+
+**Interface prévue.**
+`prepare MANIFEST --expected-manifest-sha HEX --s15 REPORT --expected-s15-sha HEX --s20-plan PLAN --expected-s20-plan-sha HEX --s20-summary SUMMARY --expected-s20-summary-sha HEX --output OUT`.
+`demo --output OUT` ; `zero PLAN --expected-plan-sha HEX --output OUT` ; `profile PLAN --expected-plan-sha HEX --zero ZERO --output OUT`.
+`summarize PLAN --expected-plan-sha HEX --zero ZERO --profile PROFILE --output OUT`.
+Le profil peut rester absent si la porte échoue ; aucune sortie calculée ou convergence inventée.
+
 ## T1-S2D-20 — cartographier le centre fictif avec le profil rho séparé
 
 **Bilan du 21 décembre 2026 — calculs complets.** Les quatre lots et la synthèse terminent avec code 0.
