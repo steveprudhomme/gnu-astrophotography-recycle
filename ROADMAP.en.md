@@ -62,12 +62,12 @@ Publish/seal source, tests and environment before trials; no adaptation after re
 
 **Assignments.**
 
-- [ ] TS2D22-01 — Coordinator: private selection, FR/EN plan, hashes, resources and verified publication.
-- [ ] TS2D22-02 — Scientific agent: only `examples/compare_accepted_stellar_witness.py`, GPL notice and useful FR/EN explanations.
-- [ ] TS2D22-03 — Verification agent: only `tests/test_accepted_stellar_witness.py`, fictional fixtures, reviews and private evidence.
-- [ ] TS2D22-04 — Documentation agent: `docs/COMPARER-TEMOIN-ACCEPTE-T1.md`, English mirror, chapter 91 FR/EN, described `docs/images/temoin-accepte-t1.svg`.
-- [ ] TS2D22-05 — Coordinator: SemVer `0.17.0-alpha.26` / `0.17.0a26`, clean copy without FITS, sequentially monitored demonstration then real trial.
-- [ ] TS2D22-06 — Coordinator: private comparative outcome, generic public status, illustrated FR/EN MD/tutorial, publication and PR after review.
+- [x] TS2D22-01 — Coordinator: private selection, FR/EN plan, hashes, resources and verified publication.
+- [x] TS2D22-02 — Scientific agent: only `examples/compare_accepted_stellar_witness.py`, GPL notice and useful FR/EN explanations.
+- [x] TS2D22-03 — Verification agent: only `tests/test_accepted_stellar_witness.py`, fictional fixtures, reviews and private evidence.
+- [x] TS2D22-04 — Documentation agent: `docs/COMPARER-TEMOIN-ACCEPTE-T1.md`, English mirror, chapter 91 FR/EN, described `docs/images/temoin-accepte-t1.svg`.
+- [x] TS2D22-05 — Coordinator: SemVer `0.17.0-alpha.26` / `0.17.0a26`, clean copy without FITS, sequentially monitored demonstration then real trial.
+- [x] TS2D22-06 — Coordinator: private comparative outcome, generic public status, illustrated FR/EN MD/tutorial, publication and PR after review.
 
 Preserve 90 chapters; follow writing rules and keep public examples entirely fictional.
 Monitor the actual PID: 600 seconds per phase, with peak < 4 GiB.
@@ -87,6 +87,22 @@ The four S21 options are required for real data and absent for the demonstration
 For real data, reference zero/profile commands are refused before pixels; reference summarize only reads existing S21 receipts.
 Comparison checks hashes, plans, roles, references and sealed phases of both summaries before comparing.
 Choose no new option or setting based on results.
+
+**Verified report of 22 December 2026 — `0.17.0-alpha.26`.**
+Plan `461981e` and sources `ac17aee` were published and verified before their dependent stages.
+The clean copy contains 842 Git files; 16 public FITS were excluded before reading their contents.
+All 28 clean tests pass; three initial fixture errors and their pre-trial corrections remain recorded.
+The demonstration computes four initial references and one hundred fictional cells, matched in fifty pairs.
+Its four references are accepted without forced status; it does not reproduce the real refusals.
+Its four gates pass, without active bounds; the 96 nonzero differences are positive.
+A fictional summary started before final profile collection; both outputs are valid and their seals were checked again.
+The log retains this incident; no extra fit, decode or scientific trial was started.
+The bounded real comparison is complete; old refusals and new real details remain preserved and private.
+Two internal receipt reviews find no software blocker; they do not constitute independent scientific validation.
+The phases meet observed budgets; Python guards do not provide complete operating-system isolation.
+The FR/EN guide and chapter 91 are illustrated; all 90 earlier chapters retain their bytes.
+No absolute precision, single cause, real admission or general performance is qualified.
+The next stage requires a testable hypothesis and a new plan; no general processing is started.
 
 ## T1-S2D-21 — H2 trial limited to the two historical real primaries
 

@@ -6,11 +6,13 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.26 — témoin accepté dans la même image, 22 décembre 2026
 
-- Préparer un contrat distinct pour le premier témoin historique admis dans les deux groupes, choisi avant calcul.
-- Deux zéros protègent 48 autres cellules ; les références refusées S21 sont relues sans nouvel ajustement.
-- Prévoir quatre vues de modèles fixes, sans changer pixels, fonds, poids, bornes ou seuils scientifiques.
-- Démonstration fictive et tutoriel 91 FR/EN illustré en préparation ; 90 chapitres préservés. Tests et résultats en attente.
-- Aucun résultat réel nouveau public, réadmission, commande `gar`, tag ou release.
+- Ajouter un comparateur séparé ; choisir le premier témoin historique admis avant les nouveaux calculs.
+- Conserver sources, seuils, baselines, poids, fonds et anciennes mesures ; aucun refus n’est réadmis.
+- Vérifier 28 tests propres ; démonstration de 100 cellules fictives, plus quatre références initiales réellement calculées.
+- Terminer la comparaison réelle bornée ; ses nouveaux nombres, vues et rapports restent privés.
+- Publier le guide et le chapitre 91 illustrés FR/EN ; préserver exactement les 90 chapitres précédents.
+- Consigner les corrections des exemples de tests avant essais et un résumé fictif lancé trop tôt, sans reprise scientifique.
+- Aucune nouvelle commande `gar`, covariance, précision instrumentale, identité, qualification T1, tag ou release.
 
 ## 0.17.0-alpha.25 — essai H2 réel limité, 21 décembre 2026
 

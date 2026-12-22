@@ -5,7 +5,7 @@
 **Purpose.** Compare two invented regions with the same rules, without confusing their references.
 This guide accompanies `0.17.0-alpha.26`, package equivalent `0.17.0a26`.
 The [S22 plan](../../ROADMAP.en.md#t1-s2d-22--compare-refusals-with-a-historically-accepted-control) precedes code and fixes limits.
-**Status: pending.** No fictional or real result is assumed here.
+**Status: limited fictional demonstration and real comparison complete.** Execution remains distinct from scientific qualification of measurements.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no beginner trial or school level has been verified.
@@ -68,6 +68,21 @@ It does not demosaic, flip or resample the image.
 Coordinates keep their native origin; no alternative file is selected to pass a gate.
 
 ## 3. Run only the fictional workshop
+
+The [installation guide](../../INSTALL.en.md) explains creating `.venv` and installing the project.
+The project's declared Python minimum, `3.12`, does not replace the precise verified recipe below.
+Keep these versions to reproduce this trial; no compatibility with another version is assumed.
+If provenance differs, retain its refusal instead of bypassing the gate.
+
+| Component | Observed version | Role |
+|---|---|---|
+| Python | `3.13.6` | Execute instructions |
+| NumPy | `2.4.1` | Handle numerical arrays |
+| SciPy | `1.18.1` | Solve fits |
+| Astropy | `7.2.0` | Read the FITS format |
+| Photutils | `3.1.1` | Provide tools for light sources |
+| Pillow | `13.0.0` | Provide image tools |
+| pytest, for tests | `7.4.4` | Check software contracts |
 
 Use this version's source and the `.venv` interpreter from the project root.
 An interpreter runs Python instructions; `.venv` contains that tool and libraries specific to the project.
@@ -220,6 +235,7 @@ A PRF evaluation computes model-predicted light; it is not another fit.
 Views use at most four additional fixed PRF evaluations without changing analysis pixels.
 The same deterministic display scales serve compared cases, with mask and parity indicated.
 A display scale turns values into visible levels without replacing calculation data.
+A shared scale can hide weak contrast; a figure does not establish precision.
 Parity identifies the pixel group in the native frame.
 No interpolation, the creation of intermediate values, changes these analysis pixels.
 
@@ -265,8 +281,38 @@ Experimental commands stay separate from `gar`; the DITA manual retains its exis
 **Short check.** Historical acceptance does not mean a true position.
 Both roles keep their own references; an absent result does not become zero.
 
-## 7. Stage status
+## 7. Outcome on 22 December 2026
 
-Tests, demonstration and real comparison remain pending.
-No new real numerical value or favourable result is assumed.
-Public outcomes will state only general status and limits authorized after coordinator review.
+**Tests and fictional demonstration.** The clean copy passes `28` tests.
+Initial passes found incomplete example data in test doubles.
+These examples were corrected before freezing; scientific code stayed unchanged during those corrections.
+Initial errors are not described as successes.
+Plan `461981e4b4e00a7d4397d26141089fbd67fd50e6` and source `ac17aee44a5a0ab256499b540348b3e56efa6d52` are published before selected trials.
+
+| Item observed in the fictional demonstration | Count |
+|---|---:|
+| Initial references actually computed | `4` |
+| Computed cells, both roles combined | `100` |
+| Pairs by group and offset | `50` |
+| Passed zero gates | `4` |
+| Positive nonzero differences relative to the respective Q0 | `96` |
+| Active bounds | `0` |
+
+All four fictional references are accepted by calculation without a forced decision.
+The demonstration therefore does not reproduce real refusals; it checks this process on two invented regions.
+The four fixed views are retained in JSON and SVG; they add no fit.
+Initial reference fits remain separate from the hundred profile cells.
+These computed states certify no global minimum, instrumental precision or true position.
+
+**Retained fictional collection incident.** A summary was launched before final collection of the preceding profile result.
+Both processes then return `0` and sealed products are revalidated.
+The incident remains logged; no fit or decode is added or repeated, and no source is changed.
+A phase's completion must always be collected before launching a dependent phase.
+
+**Private real-comparison status: complete.** Internal reviews report no blocker within this limited scope.
+Results and views stay private; no new real numerical value, path, timestamp, coordinate or medium is published here.
+Historical S21 refusals remain unchanged without repeating their fits.
+Historical source and thresholds stay preserved; no new measurement is readmitted.
+The coordinator provides this status; it qualifies neither covariance, position, precision, global minimum, identity nor general performance.
+Comparison helps prepare later checks; it demonstrates no single physical cause.
+The general search retains its criteria; this limited experiment does not automatically authorize it.

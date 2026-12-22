@@ -6,11 +6,13 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 ## 0.17.0-alpha.26 — accepted witness in the same image, 22 December 2026
 
-- Prepare a distinct contract for the first historical witness admitted in both groups, selected before computation.
-- Two zeros protect 48 other cells; rejected S21 references are read without refitting.
-- Plan four fixed-model views without changing analysis pixels, backgrounds, weights, bounds or thresholds.
-- Fictional demonstration and illustrated FR/EN tutorial 91 in preparation; 90 chapters preserved. Tests/results pending.
-- No new public real result, readmission, new `gar` command, tag or release.
+- Add a separate comparator; select the first admitted historical witness before new computations.
+- Preserve sources, thresholds, baselines, weights, backgrounds and old measurements; no refusal is readmitted.
+- Verify 28 clean tests; complete 100 fictional cells, plus four actually computed initial references.
+- Complete the bounded real comparison; its new numbers, views and reports stay private.
+- Publish the illustrated FR/EN guide and chapter 91; preserve all 90 earlier chapters as exact prefixes.
+- Record fixture corrections before trials and a prematurely launched fictional summary, without a scientific retry.
+- No new `gar` command, covariance, instrumental precision, identity, T1 qualification, tag or release.
 
 ## 0.17.0-alpha.25 — limited real H2 trial, 21 December 2026
 

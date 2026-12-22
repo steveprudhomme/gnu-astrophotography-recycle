@@ -8101,7 +8101,7 @@ La grande fouille reste soumise aux critères du projet ; cet essai limité ne l
 **But.** Comparer deux zones inventées avec les mêmes règles, sans confondre leurs références.
 Ce guide accompagne `0.17.0-alpha.26`, équivalent de paquet `0.17.0a26`.
 Le [plan S22](../ROADMAP.md#t1-s2d-22--comparer-les-refus-à-un-témoin-historique-accepté) précède le code et fixe les limites.
-**État : en attente.** Aucun résultat fictif ou réel n’est présumé ici.
+**État : démonstration fictive et comparaison réelle limitées complètes.** Leur exécution reste distincte de la qualification scientifique des mesures.
 
 Le parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but reste distinct du repère du début du secondaire ; aucun essai débutant ou niveau scolaire n’est vérifié.
@@ -8164,6 +8164,21 @@ Il ne dématrice, retourne ou rééchantillonne pas l’image.
 Les coordonnées gardent leur origine native ; aucun autre fichier n’est choisi pour faire passer une porte.
 
 ### 3. Exécuter seulement l’atelier fictif
+
+Le [guide d’installation](../INSTALL.md) explique la création de `.venv` et l’installation du projet.
+Le minimum Python déclaré du projet, `3.12`, ne remplace pas la recette précise vérifiée ci-dessous.
+Conserver ces versions pour reproduire cet essai ; aucune compatibilité avec une autre version n’est présumée.
+Si la provenance diffère, conserver son refus au lieu de contourner la porte.
+
+| Composant | Version observée | Rôle |
+|---|---|---|
+| Python | `3.13.6` | Exécuter les instructions |
+| NumPy | `2.4.1` | Manipuler les tableaux de nombres |
+| SciPy | `1.18.1` | Résoudre les ajustements |
+| Astropy | `7.2.0` | Lire le format FITS |
+| Photutils | `3.1.1` | Fournir des outils pour les sources lumineuses |
+| Pillow | `13.0.0` | Fournir des outils d’image |
+| pytest, pour les tests | `7.4.4` | Vérifier les contrats logiciels |
 
 Utiliser les sources de cette version et l’interpréteur `.venv` à la racine du projet.
 Un interpréteur exécute les instructions Python ; `.venv` contient cet outil et les bibliothèques propres au projet.
@@ -8316,6 +8331,7 @@ Une évaluation PRF calcule la lumière prédite par le modèle ; elle n’est p
 Les vues utilisent au maximum quatre évaluations PRF fixes supplémentaires, sans changer les pixels analysés.
 Les mêmes échelles d’affichage déterministes servent entre cas comparés, avec masque et parité indiqués.
 Une échelle d’affichage transforme les valeurs en niveaux visibles, sans remplacer les données du calcul.
+Une échelle commune peut masquer de faibles contrastes ; une figure ne permet pas d’estimer une précision.
 La parité indique le groupe des pixels dans la trame native.
 Aucune interpolation, valeur intermédiaire fabriquée, ne change ces pixels d’analyse.
 
@@ -8361,8 +8377,38 @@ Les commandes expérimentales restent séparées de `gar` ; le manuel DITA conse
 **Petite vérification.** Une ancienne acceptation ne signifie pas position vraie.
 Les deux rôles gardent leurs références propres ; une absence de résultat ne devient pas zéro.
 
-### 7. État du lot
+### 7. Bilan du 22 décembre 2026
 
-Les tests, la démonstration et la comparaison réelle restent en attente.
-Aucun nombre réel nouveau ou résultat favorable n’est présumé.
-Le bilan public sera limité à l’état général et aux limites autorisés après revue du coordinateur.
+**Tests et démonstration fictive.** La copie propre passe `28` tests.
+Les premières passes ont révélé des données d’exemple incomplètes dans les doubles de test.
+Ces exemples ont été corrigés avant le gel ; le code scientifique est resté inchangé pendant ces corrections.
+Les erreurs initiales ne sont pas présentées comme des réussites.
+Le plan `461981e4b4e00a7d4397d26141089fbd67fd50e6` et les sources `ac17aee44a5a0ab256499b540348b3e56efa6d52` sont publiés avant les essais sélectionnés.
+
+| Objet observé dans la démonstration fictive | Nombre |
+|---|---:|
+| Références initiales réellement calculées | `4` |
+| Cellules calculées, deux rôles réunis | `100` |
+| Paires par groupe et décalage | `50` |
+| Portes zéro passées | `4` |
+| Différences non nulles positives par rapport au Q0 propre | `96` |
+| Bornes actives | `0` |
+
+Les quatre références fictives sont acceptées par le calcul, sans décision forcée.
+La démonstration ne reproduit donc pas les refus réels ; elle vérifie ce parcours sur deux zones inventées.
+Les quatre vues fixes sont conservées en JSON et SVG ; elles n’ajoutent aucun ajustement.
+Les calculs initiaux des références restent séparés des cent cellules de profil.
+Aucun minimum global, précision instrumentale ou position vraie n’est certifié par ces états calculés.
+
+**Incident fictif de collecte conservé.** Une synthèse a été lancée avant la collecte finale du résultat du profil précédent.
+Les deux processus rendent ensuite `0` et les produits scellés sont revérifiés.
+L’incident reste journalisé ; aucun ajustement ou décodage n’est ajouté ou répété, et aucune source n’est modifiée.
+La fin d’une phase doit toujours être collectée avant de lancer la phase dépendante.
+
+**Statut de la comparaison réelle privée : complète.** Les revues internes ne signalent aucun blocage sur ce périmètre limité.
+Les résultats et vues restent privés ; aucun nouveau nombre, chemin, horaire, coordonnée ou média réel n’est publié ici.
+Les anciens refus S21 restent inchangés, sans répétition de leurs ajustements.
+Les sources historiques et seuils sont conservés ; aucune nouvelle mesure n’est réadmise.
+Ce statut fourni par le coordinateur ne qualifie ni covariance, position, précision, minimum global, identité ou performance générale.
+La comparaison aide à préparer les vérifications suivantes ; elle ne démontre pas une cause physique unique.
+La grande fouille garde ses critères ; cette expérience limitée ne l’autorise pas automatiquement.

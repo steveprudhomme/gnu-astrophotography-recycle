@@ -61,12 +61,12 @@ Publier/sceller source, tests et environnement avant les essais ; aucune adaptat
 
 **Attributions.**
 
-- [ ] TS2D22-01 — Coordinateur : sélection privée, plan FR/EN, empreintes, ressources et publication vérifiée.
-- [ ] TS2D22-02 — Agent scientifique : seul `examples/compare_accepted_stellar_witness.py`, avis GPL et explications utiles FR/EN.
-- [ ] TS2D22-03 — Agent vérification : seul `tests/test_accepted_stellar_witness.py`, fixtures fictives, revues et preuves privées.
-- [ ] TS2D22-04 — Agent documentaire : `docs/COMPARER-TEMOIN-ACCEPTE-T1.md`, miroir anglais, chapitre 91 FR/EN, `docs/images/temoin-accepte-t1.svg` décrit.
-- [ ] TS2D22-05 — Coordinateur : SemVer `0.17.0-alpha.26` / `0.17.0a26`, copie propre sans FITS, démonstration puis essai réel surveillés séquentiellement.
-- [ ] TS2D22-06 — Coordinateur : bilan privé comparatif, statut public générique, MD/tutoriel illustré FR/EN, publication et PR après revue.
+- [x] TS2D22-01 — Coordinateur : sélection privée, plan FR/EN, empreintes, ressources et publication vérifiée.
+- [x] TS2D22-02 — Agent scientifique : seul `examples/compare_accepted_stellar_witness.py`, avis GPL et explications utiles FR/EN.
+- [x] TS2D22-03 — Agent vérification : seul `tests/test_accepted_stellar_witness.py`, fixtures fictives, revues et preuves privées.
+- [x] TS2D22-04 — Agent documentaire : `docs/COMPARER-TEMOIN-ACCEPTE-T1.md`, miroir anglais, chapitre 91 FR/EN, `docs/images/temoin-accepte-t1.svg` décrit.
+- [x] TS2D22-05 — Coordinateur : SemVer `0.17.0-alpha.26` / `0.17.0a26`, copie propre sans FITS, démonstration puis essai réel surveillés séquentiellement.
+- [x] TS2D22-06 — Coordinateur : bilan privé comparatif, statut public générique, MD/tutoriel illustré FR/EN, publication et PR après revue.
 
 Préserver 90 chapitres ; appliquer les règles de rédaction et garder les exemples publics entièrement fictifs.
 Surveiller le PID réel : 600 secondes par phase, avec un pic < 4 Gio.
@@ -86,6 +86,22 @@ Les quatre options S21 sont obligatoires pour le réel et absentes pour la démo
 Sur réel, zero/profile avec rôle reference sont refusés avant pixels ; summarize reference relit seulement les reçus S21 existants.
 La comparaison vérifie les empreintes, plans, rôles, références et phases scellées des deux résumés avant toute comparaison.
 Aucun nouveau nom d’option ou réglage n’est choisi d’après les résultats.
+
+**Bilan vérifié du 22 décembre 2026 — `0.17.0-alpha.26`.**
+Le plan `461981e` et les sources `ac17aee` ont été publiés et vérifiés avant leurs étapes dépendantes.
+La copie propre contient 842 fichiers Git ; 16 FITS publics ont été exclus avant lecture de leur contenu.
+Les 28 tests propres réussissent ; les trois erreurs initiales des exemples de tests et leurs corrections antérieures aux essais sont conservées.
+La démonstration calcule quatre références initiales et cent cellules fictives, appariées en cinquante couples.
+Ses quatre références sont acceptées sans statut forcé ; elle ne reproduit pas les refus réels.
+Ses quatre portes passent, sans borne active ; les 96 écarts non nuls sont positifs.
+Un résumé fictif a été lancé avant collecte finale du profil ; les deux sorties sont valides et leurs sceaux revérifiés.
+Le journal conserve cet incident ; aucun ajustement, décodage ou essai scientifique supplémentaire n’a été lancé.
+La comparaison réelle bornée est terminée ; les anciens refus et les nouveaux détails réels restent préservés et privés.
+Deux revues internes des reçus ne trouvent aucun blocage logiciel ; elles ne constituent pas une validation scientifique indépendante.
+Les phases respectent les budgets observés ; les gardes Python ne constituent pas une isolation complète du système.
+Le guide FR/EN et le chapitre 91 sont illustrés ; les 90 chapitres antérieurs gardent leurs octets.
+Aucune précision absolue, cause unique, admission réelle ou performance générale n’est qualifiée.
+La prochaine étape demande une hypothèse vérifiable et un nouveau plan ; aucun traitement général n’est lancé.
 
 ## T1-S2D-21 — essai H2 limité aux deux primaires réels historiques
 

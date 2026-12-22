@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-22 : `0.17.0-alpha.26` / `0.17.0a26`.** Comparateur historique choisi avant calcul dans la même image. Nouveau contrat pour des primaires déjà admis ; références S21 refusées conservées sans ajustement. Cinquante nouveaux fits réels maximum, vues fixes privées, démonstration fictive distincte. Tests et résultats en attente ; aucun seuil modifié, nouvelle admission, commande `gar`, tag ou release.
+**S2D-22 : `0.17.0-alpha.26` / `0.17.0a26`.** Comparateur historique choisi avant calcul dans la même image. Contrat séparé pour des primaires déjà admis ; références S21 refusées conservées sans ajustement. 28 tests propres, démonstration de 100 cellules fictives et comparaison réelle bornée terminées après leurs contrôles. Les nouvelles vues et mesures réelles restent privées. Sources, seuils et statuts historiques préservés ; aucune réadmission, commande `gar`, tag ou release.
 
 **S2D-21 : `0.17.0-alpha.25` / `0.17.0a25`.** Essai borné sur deux primaires historiques. Cinquante ajustements maximum, avec porte bilatérale des deux zéros ; paramètres historiques inchangés. Démonstration et tests fictifs séparés, résultats réels privés. 28 tests propres, démonstration fictive complète et essai réel limité complet après ses portes. Les détails réels restent privés ; les anciennes mesures restent non requalifiées. Aucune réadmission, commande `gar`, tag ou release.
 
