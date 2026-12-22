@@ -4,6 +4,105 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-22 — comparer les refus à un témoin historique accepté
+
+**Mandat du 22 décembre 2026.** Comparer dans la même copie locale, sans USB ; publier et vérifier ce plan avant code.
+Départ : PR #67, version 0.17.0-alpha.25 ; les refus et les résultats S21 sont conservés.
+
+**Choix avant calcul.** Parcourir les profils D10 dans leur ordre enregistré, sans classement nouveau par luminosité ou résultat.
+Choisir le premier dont les primaires sont `accepted=True` / `status accepted` dans les groupes 00 et 01.
+Le manifeste privé fixe ce témoin, son guide et ses deux baselines avant toute nouvelle lecture FITS ou optimisation.
+Garder les deux refus S21 comme références, sans les refaire ni les renommer acceptés.
+Même pose, même copie, mêmes groupes, même grille ; chaque source garde ses propres pixels, guide, masque, fond et poids historiques.
+Le choix admis signifie accepté par les anciennes règles, pas une position vraie ou une qualification instrumentale.
+
+**Nouveau contrat.** Ajouter `examples/compare_accepted_stellar_witness.py`, sans modifier S15/S16/S19/S20/S21 ou `gar` fonctionnel.
+Réutiliser seulement les primitives numériques et lecteurs de métadonnées compatibles ; ne pas contourner les portes S21 réservées aux refusés.
+Ni changement de global, statut historique, seuil, borne, pas, covariance, pondération ou sélection de pixels.
+Preuve fonctionnelle actuelle 26 et versions historiques 15 / 25 expliquées uniquement en mémoire par `S15._version_proof`.
+Ne jamais écrire ou exécuter les octets normalisés ; vérifier les chemins `gar` / Pillow réellement chargés.
+Vérifier les sources et JSON S21, l’inventaire D10, la référence de copie et la sélection du témoin avant pixels.
+Les reçus anciens restent datés et non requalifiés ; les sources à version figée ne sont pas modifiées.
+
+**Essai réel borné.** Deux zéros bilatéraux, puis 48 cellules témoin : 50 nouveaux ajustements maximum.
+Grille 5 × 5 : [-0.5,-0.25,0,0.25,0.5] pixels, ordre 00 puis 01, dx extérieur puis dy intérieur croissants.
+Repartir des nuisances originales de chaque baseline ; aucun départ voisin, zéro réoptimisé ou meilleure position choisie.
+Même résidu S16 et adaptateur rho S19 : pas absolu rho 1e-4, règles log historiques, signe/bornes SciPy et six appels réels/Jacobien.
+TRF/BVLS, tolérances, budgets, modèle et degrés de liberté historiques restent inchangés.
+Reconstruire Q0, puis vérifier le coût zéro : abs(a-b)/max(1,abs(a),abs(b)) <= 1e-6, égalité incluse, dans les deux sens.
+Une baisse hors repère bloque aussi 48 cellules ; garder la frontière, les diagnostics et les raisons sans nouveau réglage ou retry.
+Un seul décodage natif de la copie par phase réelle, deux au total ; aucun autre FITS, archive, requête ou écriture D:.
+
+**Vues explicatives privées.** Dans le décodage du zéro témoin, conserver les valeurs natives des quatre baselines : deux refus et deux témoins.
+Produire données/modèle fixe/résidu à partir de ces baselines, avec quatre évaluations PRF fixes supplémentaires maximum, sans nouvel ajustement.
+Employer les primitives PRF/design historiques, mêmes fonds/proxies propres à chaque source ; conserver parité, masque et coordonnées natives.
+Aucun dématriçage, retournement, interpolation ou modification des pixels d’analyse.
+Rendre seulement ces valeurs conservées, sans relire le FITS ; mêmes échelles d’affichage déterministes entre cas comparés.
+Distinguer ces transformations d’affichage du calcul scientifique ; toute information non disponible reste explicite.
+Les vues, nombres et rapports réels restent privés ; aucune nouvelle image réelle publiée.
+
+**Comparer sans conclure trop tôt.** Réutiliser les cinquante états S21 rejetés et les nouveaux états du témoin, appariés par groupe/décalage.
+Garder Q0 et Cc propres à chaque baseline ; séparer Q fixe, projection initiale et forme réajustée.
+Comparer profils, résidus, bornes actives, diagnostics et GN local seulement quand ses prérequis existent.
+Ne pas comparer directement les coûts absolus comme si luminosités, fonds et bruits étaient identiques.
+Un comportement partagé orienterait vers une limite commune ; une différence orienterait vers ces sources, sans établir une cause unique.
+Aucune nouvelle covariance, précision absolue, probabilité, identité, réadmission ou généralisation de performance.
+Une porte échouée conserve des paires inconnues, jamais des zéros inventés ou une validation partielle masquée.
+
+**Démonstration et phases.** Générer une image fictive distincte contenant deux zones, quatre baselines réellement calculées et un reçu propre.
+Ne pas fabriquer de reçu historique D10/S21 ou forcer une décision acceptée/refusée dans la démonstration.
+Comparer deux zones fictives sans prétendre reproduire les refus réels ; 100 cellules fictives maximum, plus quatre fits initiaux.
+Préparation JSON seule ; phases zero/profile/summarize séparées par rôle, puis comparaison purement JSON.
+Sur données réelles, le rôle référence ne lance aucun fit : il exige les reçus S21 déjà conservés.
+Pour un résultat incomplet ou une frontière, code `2` et états calculés/restants/bloqués ; code `0` signifie registre complet, pas qualification.
+Tests fictifs hors sélection : choix déterministe, absence de vrai FITS avant portes, provenance 26 → 15 / 25, rôles et statuts inchangés.
+Tester sceaux, frontières améliorées, diagnostics absents, publication tardive invalidée, deux décodages maximum et vues sans nouveau fit.
+Publier/sceller source, tests et environnement avant les essais ; aucune adaptation après le début du réservé.
+
+**Attributions.**
+
+- [x] TS2D22-01 — Coordinateur : sélection privée, plan FR/EN, empreintes, ressources et publication vérifiée.
+- [x] TS2D22-02 — Agent scientifique : seul `examples/compare_accepted_stellar_witness.py`, avis GPL et explications utiles FR/EN.
+- [x] TS2D22-03 — Agent vérification : seul `tests/test_accepted_stellar_witness.py`, fixtures fictives, revues et preuves privées.
+- [x] TS2D22-04 — Agent documentaire : `docs/COMPARER-TEMOIN-ACCEPTE-T1.md`, miroir anglais, chapitre 91 FR/EN, `docs/images/temoin-accepte-t1.svg` décrit.
+- [x] TS2D22-05 — Coordinateur : SemVer `0.17.0-alpha.26` / `0.17.0a26`, copie propre sans FITS, démonstration puis essai réel surveillés séquentiellement.
+- [x] TS2D22-06 — Coordinateur : bilan privé comparatif, statut public générique, MD/tutoriel illustré FR/EN, publication et PR après revue.
+
+Préserver 90 chapitres ; appliquer les règles de rédaction et garder les exemples publics entièrement fictifs.
+Surveiller le PID réel : 600 secondes par phase, avec un pic < 4 Gio.
+Garder une RAM libre > 1 Gio et C: libre > 3 Gio ; préparer les parents avant lancement.
+Seul le statut général et les limites de la comparaison réelle sont publiables ; aucun nombre ou média réel nouveau.
+Pas de nouvelle commande gar, tag ou release ; manuel DITA inchangé si CLI gar inchangée.
+Contrôler le quota entre étapes et arrêter au point sûr à 50 % restant, sans consommation artificielle.
+
+**Interface prévue avant code.**
+`demo --output OUT`.
+`prepare MANIFEST --expected-manifest-sha HEX [--s21-plan PLAN --expected-s21-plan-sha HEX --s21-summary SUMMARY --expected-s21-summary-sha HEX] --output OUT`.
+Les quatre options S21 sont obligatoires pour le réel et absentes pour la démonstration.
+`zero PLAN --expected-plan-sha HEX --role reference|witness --output OUT`.
+`profile PLAN --expected-plan-sha HEX --role reference|witness --zero ZERO --output OUT`.
+`summarize PLAN --expected-plan-sha HEX --role reference|witness --zero ZERO [--profile PROFILE] --output OUT`.
+`compare PLAN --expected-plan-sha HEX --reference SUMMARY --witness SUMMARY --output OUT`.
+Sur réel, zero/profile avec rôle reference sont refusés avant pixels ; summarize reference relit seulement les reçus S21 existants.
+La comparaison vérifie les empreintes, plans, rôles, références et phases scellées des deux résumés avant toute comparaison.
+Aucun nouveau nom d’option ou réglage n’est choisi d’après les résultats.
+
+**Bilan vérifié du 22 décembre 2026 — `0.17.0-alpha.26`.**
+Le plan `461981e` et les sources `ac17aee` ont été publiés et vérifiés avant leurs étapes dépendantes.
+La copie propre contient 842 fichiers Git ; 16 FITS publics ont été exclus avant lecture de leur contenu.
+Les 28 tests propres réussissent ; les trois erreurs initiales des exemples de tests et leurs corrections antérieures aux essais sont conservées.
+La démonstration calcule quatre références initiales et cent cellules fictives, appariées en cinquante couples.
+Ses quatre références sont acceptées sans statut forcé ; elle ne reproduit pas les refus réels.
+Ses quatre portes passent, sans borne active ; les 96 écarts non nuls sont positifs.
+Un résumé fictif a été lancé avant collecte finale du profil ; les deux sorties sont valides et leurs sceaux revérifiés.
+Le journal conserve cet incident ; aucun ajustement, décodage ou essai scientifique supplémentaire n’a été lancé.
+La comparaison réelle bornée est terminée ; les anciens refus et les nouveaux détails réels restent préservés et privés.
+Deux revues internes des reçus ne trouvent aucun blocage logiciel ; elles ne constituent pas une validation scientifique indépendante.
+Les phases respectent les budgets observés ; les gardes Python ne constituent pas une isolation complète du système.
+Le guide FR/EN et le chapitre 91 sont illustrés ; les 90 chapitres antérieurs gardent leurs octets.
+Aucune précision absolue, cause unique, admission réelle ou performance générale n’est qualifiée.
+La prochaine étape demande une hypothèse vérifiable et un nouveau plan ; aucun traitement général n’est lancé.
+
 ## T1-S2D-21 — essai H2 limité aux deux primaires réels historiques
 
 **Mandat du 21 décembre 2026.** Essai explicitement autorisé sur les seules copies locales, sans USB.

@@ -5,6 +5,105 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-22 — compare refusals with a historically accepted control
+
+**Mandate of 22 December 2026.** Compare within the same local copy, without USB; publish and verify this plan before code.
+Start from PR #67, version 0.17.0-alpha.25; preserve refusals and S21 results.
+
+**Selection before computation.** Read D10 profiles in recorded order, without new ranking by brightness or outcome.
+Choose the first whose primaries have `accepted=True` / `status accepted` in groups 00 and 01.
+The private manifest fixes this control, its guide and both baselines before any new FITS access or optimization.
+Retain the two S21 refusals as references without rerunning them or renaming them accepted.
+Same frame, copy, groups and grid; each source retains its own historical pixels, guide, mask, background and weights.
+Accepted means admitted by historical rules, not a true position or instrumental qualification.
+
+**New contract.** Add `examples/compare_accepted_stellar_witness.py`, without changing S15/S16/S19/S20/S21 or functional `gar` code.
+Reuse only compatible numerical primitives and metadata readers; do not bypass S21 gates restricted to refused cases.
+No change to parent globals, historical status, threshold, bound, step, covariance, weighting or pixel selection.
+Explain current functional proof 26 and historical versions 15 / 25 only in memory through `S15._version_proof`.
+Never write or execute normalized bytes; check actual loaded `gar` / Pillow paths.
+Verify S21 source and JSON, D10 inventory, copy reference and control selection before pixels.
+Old receipts retain their dates and scope without requalification; fixed-version sources are not modified.
+
+**Bounded real trial.** Two bilateral zeros, then 48 control cells: maximum 50 new fits.
+Grid 5 × 5: [-0.5,-0.25,0,0.25,0.5] pixels, order 00 then 01, increasing outer dx then inner dy.
+Restart from each baseline's original nuisance parameters; no neighbour start, reoptimized zero or best position selected.
+Same S16 residual and S19 rho adapter: absolute rho step 1e-4, historical log rules, SciPy sign/bounds and six actual calls/Jacobian.
+TRF/BVLS, tolerances, budgets, model and historical degrees of freedom remain unchanged.
+Reconstruct Q0, then check zero cost: abs(a-b)/max(1,abs(a),abs(b)) <= 1e-6, equality included, in both directions.
+A decrease beyond the marker also blocks 48 cells; retain boundary, diagnostics and reasons without another setting or retry.
+One native copy decode per real phase, two in total; no other FITS, archive, query or D: write.
+
+**Private explanatory views.** During control-zero decoding, retain native values for four baselines: two refused and two control baselines.
+Produce data/fixed-model/residual views from these baselines, with at most four additional fixed PRF evaluations and no new fit.
+Use historical PRF/design primitives and each source's own backgrounds/proxies; retain parity, mask and native coordinates.
+No demosaicing, flipping, interpolation or change to analysis pixels.
+Render only these retained values without rereading FITS; use identical deterministic display scales across compared cases.
+Distinguish display transformations from scientific computation; unavailable information stays explicit.
+Real views, numerical details and reports remain private; no new real image is published.
+
+**Compare without an early conclusion.** Reuse fifty refused S21 states and new control states, paired by group/offset.
+Keep Q0 and Cc specific to each baseline; separate fixed Q, initial projection and refitted shape.
+Compare profiles, residuals, active bounds, diagnostics and local GN only where prerequisites exist.
+Do not compare absolute costs directly as though brightness, backgrounds and noise were identical.
+Shared behaviour would suggest a common limitation; a difference would suggest these sources, without establishing a single cause.
+No new covariance, absolute precision, probability, identity, readmission or performance generalization.
+A failed gate retains unknown pairs, never fabricated zeros or concealed partial validation.
+
+**Demonstration and phases.** Generate a separate fictional image with two regions, four actually computed baselines and its own receipt.
+Do not fabricate historical D10/S21 receipts or force accepted/refused decisions in the demonstration.
+Compare two fictional regions without claiming to reproduce real refusals; maximum 100 fictional cells plus four initial fits.
+JSON-only preparation; zero/profile/summarize phases separated by role, followed by pure JSON comparison.
+On real data, the reference role runs no fit: it requires already retained S21 receipts.
+Incomplete results or a boundary return code `2` with computed/pending/blocked states; code `0` means complete ledger, not qualification.
+Off-selection fictional tests: deterministic choice, no real FITS before gates, provenance 26 → 15 / 25, unchanged roles/statuses.
+Test seals, improved boundaries, missing diagnostics, invalidated late publication, maximum two decodes and views without another fit.
+Publish/seal source, tests and environment before trials; no adaptation after reserved execution starts.
+
+**Assignments.**
+
+- [x] TS2D22-01 — Coordinator: private selection, FR/EN plan, hashes, resources and verified publication.
+- [x] TS2D22-02 — Scientific agent: only `examples/compare_accepted_stellar_witness.py`, GPL notice and useful FR/EN explanations.
+- [x] TS2D22-03 — Verification agent: only `tests/test_accepted_stellar_witness.py`, fictional fixtures, reviews and private evidence.
+- [x] TS2D22-04 — Documentation agent: `docs/COMPARER-TEMOIN-ACCEPTE-T1.md`, English mirror, chapter 91 FR/EN, described `docs/images/temoin-accepte-t1.svg`.
+- [x] TS2D22-05 — Coordinator: SemVer `0.17.0-alpha.26` / `0.17.0a26`, clean copy without FITS, sequentially monitored demonstration then real trial.
+- [x] TS2D22-06 — Coordinator: private comparative outcome, generic public status, illustrated FR/EN MD/tutorial, publication and PR after review.
+
+Preserve 90 chapters; follow writing rules and keep public examples entirely fictional.
+Monitor the actual PID: 600 seconds per phase, with peak < 4 GiB.
+Keep free RAM > 1 GiB and free C: > 3 GiB; prepare parents before launch.
+Only general real-comparison status and limits may be published; no new real numerical detail or medium.
+No new gar command, tag or release; DITA manual stays unchanged if gar CLI stays unchanged.
+Check quota between steps and stop at a safe point with 50% remaining, without artificial consumption.
+
+**Planned interface before code.**
+`demo --output OUT`.
+`prepare MANIFEST --expected-manifest-sha HEX [--s21-plan PLAN --expected-s21-plan-sha HEX --s21-summary SUMMARY --expected-s21-summary-sha HEX] --output OUT`.
+The four S21 options are required for real data and absent for the demonstration.
+`zero PLAN --expected-plan-sha HEX --role reference|witness --output OUT`.
+`profile PLAN --expected-plan-sha HEX --role reference|witness --zero ZERO --output OUT`.
+`summarize PLAN --expected-plan-sha HEX --role reference|witness --zero ZERO [--profile PROFILE] --output OUT`.
+`compare PLAN --expected-plan-sha HEX --reference SUMMARY --witness SUMMARY --output OUT`.
+For real data, reference zero/profile commands are refused before pixels; reference summarize only reads existing S21 receipts.
+Comparison checks hashes, plans, roles, references and sealed phases of both summaries before comparing.
+Choose no new option or setting based on results.
+
+**Verified report of 22 December 2026 — `0.17.0-alpha.26`.**
+Plan `461981e` and sources `ac17aee` were published and verified before their dependent stages.
+The clean copy contains 842 Git files; 16 public FITS were excluded before reading their contents.
+All 28 clean tests pass; three initial fixture errors and their pre-trial corrections remain recorded.
+The demonstration computes four initial references and one hundred fictional cells, matched in fifty pairs.
+Its four references are accepted without forced status; it does not reproduce the real refusals.
+Its four gates pass, without active bounds; the 96 nonzero differences are positive.
+A fictional summary started before final profile collection; both outputs are valid and their seals were checked again.
+The log retains this incident; no extra fit, decode or scientific trial was started.
+The bounded real comparison is complete; old refusals and new real details remain preserved and private.
+Two internal receipt reviews find no software blocker; they do not constitute independent scientific validation.
+The phases meet observed budgets; Python guards do not provide complete operating-system isolation.
+The FR/EN guide and chapter 91 are illustrated; all 90 earlier chapters retain their bytes.
+No absolute precision, single cause, real admission or general performance is qualified.
+The next stage requires a testable hypothesis and a new plan; no general processing is started.
+
 ## T1-S2D-21 — H2 trial limited to the two historical real primaries
 
 **Mandate of 21 December 2026.** Explicitly authorized trial on local copies only, without USB.

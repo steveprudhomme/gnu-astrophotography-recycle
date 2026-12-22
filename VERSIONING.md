@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-22 : `0.17.0-alpha.26` / `0.17.0a26`.** Comparateur historique choisi avant calcul dans la même image. Contrat séparé pour des primaires déjà admis ; références S21 refusées conservées sans ajustement. 28 tests propres, démonstration de 100 cellules fictives et comparaison réelle bornée terminées après leurs contrôles. Les nouvelles vues et mesures réelles restent privées. Sources, seuils et statuts historiques préservés ; aucune réadmission, commande `gar`, tag ou release.
+
 **S2D-21 : `0.17.0-alpha.25` / `0.17.0a25`.** Essai borné sur deux primaires historiques. Cinquante ajustements maximum, avec porte bilatérale des deux zéros ; paramètres historiques inchangés. Démonstration et tests fictifs séparés, résultats réels privés. 28 tests propres, démonstration fictive complète et essai réel limité complet après ses portes. Les détails réels restent privés ; les anciennes mesures restent non requalifiées. Aucune réadmission, commande `gar`, tag ou release.
 
 **S2D-20 : `0.17.0-alpha.24` / `0.17.0a24`, terminé le 21 décembre 2026.** Profil H2 fictif séparé avec l’adaptateur rho S19 inchangé. 14 tests propres ; seize zéros puis 384 autres cellules, 400 diagnostics complets et 14 548 résidus. Comparaison S16 : 19 baisses, 381 accords. Ancien arrêt de garde conservé, reprise v2 réussie sans nouveau réglage. Sources et covariances historiques préservées ; aucune qualification réelle, commande `gar`, admission, tag ou release.

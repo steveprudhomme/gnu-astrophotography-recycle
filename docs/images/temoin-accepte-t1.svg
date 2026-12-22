@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1420" viewBox="0 0 760 1420" role="img" aria-labelledby="title desc">
+<title id="title">Comparer deux zones fictives / Compare two fictional regions</title>
+<desc id="desc">Schéma conceptuel, sans résultat. Deux zones inventées gardent chacune deux références initiales. Chaque rôle vérifie deux zéros avant 48 autres cellules. La comparaison associe groupe et décalage sans fusionner les références. Les vues données, modèle fixe et écarts ne lancent aucun nouvel ajustement. / Conceptual diagram, no result. Two invented regions retain two initial references each. Every role checks two zeros before 48 other cells. Comparison pairs group and offset without merging references. Data, fixed-model and difference views run no additional fit.</desc>
+<defs><marker id="arrow" markerWidth="24" markerHeight="24" refX="24" refY="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L24,12 L0,24" fill="#193e57"/></marker></defs>
+<rect width="760" height="1420" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="20">
+<text x="36" y="42" font-size="28" font-weight="bold">Comparer sans mélanger les références</text>
+<text x="36" y="79" font-size="24">Compare without mixing references</text>
+<rect x="36" y="112" width="688" height="240" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="150" font-size="24" font-weight="bold">Une image fictive / One fictional image</text>
+<rect x="58" y="176" width="310" height="150" rx="10" fill="#f3f6fa" stroke="#193e57" stroke-width="2"/>
+<text x="76" y="211" font-size="23" font-weight="bold">Zone A / Region A</text><text x="76" y="245">witness</text><text x="76" y="280">2 références initiales</text><text x="76" y="311">2 initial references</text>
+<rect x="394" y="176" width="310" height="150" rx="10" fill="#f3f6fa" stroke="#193e57" stroke-width="2"/>
+<text x="412" y="211" font-size="23" font-weight="bold">Zone B / Region B</text><text x="412" y="245">reference</text><text x="412" y="280">2 références initiales</text><text x="412" y="311">2 initial references</text>
+<path d="M380,357 L380,397" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="36" y="410" width="688" height="225" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="450" font-size="24" font-weight="bold">Par rôle / For each role</text>
+<text x="58" y="489">2 zéros, groupes 00 puis 01</text><text x="58" y="524">2 zeros, groups 00 then 01</text>
+<text x="58" y="562">Accord : 48 autres cases possibles</text><text x="58" y="596">Agreement: 48 other cells may run</text>
+<text x="58" y="625" font-size="18">Désaccord : garder les blocages / Mismatch: retain blocked states</text>
+<path d="M380,640 L380,680" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="36" y="693" width="688" height="235" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="734" font-size="24" font-weight="bold">Associer les états / Pair states</text>
+<text x="58" y="774">Même groupe et décalage / Same group and offset</text>
+<text x="58" y="816">Q0 et poids propres à chaque référence</text><text x="58" y="850">Q0 and weights specific to each reference</text>
+<text x="58" y="892">Une absence reste inconnue / Missing stays unknown</text>
+<path d="M380,933 L380,973" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="36" y="986" width="688" height="230" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="1026" font-size="24" font-weight="bold">Vues explicatives / Explanatory views</text>
+<rect x="58" y="1050" width="198" height="80" rx="8" fill="#f3f6fa" stroke="#193e57"/><text x="74" y="1082">Données</text><text x="74" y="1116">Data</text>
+<rect x="280" y="1050" width="198" height="80" rx="8" fill="#f3f6fa" stroke="#193e57"/><text x="296" y="1082">Modèle fixe</text><text x="296" y="1116">Fixed model</text>
+<rect x="502" y="1050" width="198" height="80" rx="8" fill="#f3f6fa" stroke="#193e57"/><text x="518" y="1082">Écarts</text><text x="518" y="1116">Differences</text>
+<text x="58" y="1165">Aucun nouvel ajustement / No additional fit</text>
+<text x="58" y="1198">Échelles communes / Shared display scales</text>
+<text x="36" y="1270">Fictif : 100 cellules maximum, hors 4 calculs initiaux</text>
+<text x="36" y="1310">Fictional: maximum 100 cells, plus 4 initial fits</text>
+<text x="36" y="1370" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

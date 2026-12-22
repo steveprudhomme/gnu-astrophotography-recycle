@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-22: `0.17.0-alpha.26` / `0.17.0a26`.** Historical comparator selected before computation in the same image. Separate contract for admitted primaries; rejected S21 references retained without refitting. Complete 28 clean tests, a 100-cell fictional demonstration and a bounded real comparison after their checks. New real views and measurements remain private. Preserve historical sources, thresholds and statuses; no readmission, new `gar` command, tag or release.
+
 **S2D-21: `0.17.0-alpha.25` / `0.17.0a25`.** Bounded trial on two historical primaries. At most fifty fits with bilateral gates for two zeros; historical settings unchanged. Separate fictional demo/tests and private real results. 28 clean tests, complete fictional demo and limited real trial complete after its prerequisite gates. Real details stay private; historical measurements remain unqualified. No readmission, new `gar` command, tag or release.
 
 **S2D-20: `0.17.0-alpha.24` / `0.17.0a24`, completed 21 December 2026.** Separate fictional H2 profile with unchanged S19 rho adapter. 14 clean tests; sixteen zeros then 384 other cells, 400 complete diagnostics and 14,548 residual calls. S16 comparison: 19 decreases, 381 agreements. Historical guard stop retained; v2 recovery succeeds without new settings. Historical source and covariance preserved; no real qualification, added `gar` command, admission, tag or release.

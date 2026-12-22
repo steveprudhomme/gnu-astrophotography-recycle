@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.26 — témoin accepté dans la même image, 22 décembre 2026
+
+- Ajouter un comparateur séparé ; choisir le premier témoin historique admis avant les nouveaux calculs.
+- Conserver sources, seuils, baselines, poids, fonds et anciennes mesures ; aucun refus n’est réadmis.
+- Vérifier 28 tests propres ; démonstration de 100 cellules fictives, plus quatre références initiales réellement calculées.
+- Terminer la comparaison réelle bornée ; ses nouveaux nombres, vues et rapports restent privés.
+- Publier le guide et le chapitre 91 illustrés FR/EN ; préserver exactement les 90 chapitres précédents.
+- Consigner les corrections des exemples de tests avant essais et un résumé fictif lancé trop tôt, sans reprise scientifique.
+- Aucune nouvelle commande `gar`, covariance, précision instrumentale, identité, qualification T1, tag ou release.
+
 ## 0.17.0-alpha.25 — essai H2 réel limité, 21 décembre 2026
 
 - Ajouter un pilote séparé sur les deux primaires historiques, avec mêmes paramètres et preuves de provenance actuelles.
