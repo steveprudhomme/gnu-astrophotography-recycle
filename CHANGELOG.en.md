@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.26 — accepted witness in the same image, 22 December 2026
+
+- Prepare a distinct contract for the first historical witness admitted in both groups, selected before computation.
+- Two zeros protect 48 other cells; rejected S21 references are read without refitting.
+- Plan four fixed-model views without changing analysis pixels, backgrounds, weights, bounds or thresholds.
+- Fictional demonstration and illustrated FR/EN tutorial 91 in preparation; 90 chapters preserved. Tests/results pending.
+- No new public real result, readmission, new `gar` command, tag or release.
+
 ## 0.17.0-alpha.25 — limited real H2 trial, 21 December 2026
 
 - Add a separate driver for two historical primaries, retaining settings and checking current functional provenance.

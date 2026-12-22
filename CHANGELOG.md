@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.26 — témoin accepté dans la même image, 22 décembre 2026
+
+- Préparer un contrat distinct pour le premier témoin historique admis dans les deux groupes, choisi avant calcul.
+- Deux zéros protègent 48 autres cellules ; les références refusées S21 sont relues sans nouvel ajustement.
+- Prévoir quatre vues de modèles fixes, sans changer pixels, fonds, poids, bornes ou seuils scientifiques.
+- Démonstration fictive et tutoriel 91 FR/EN illustré en préparation ; 90 chapitres préservés. Tests et résultats en attente.
+- Aucun résultat réel nouveau public, réadmission, commande `gar`, tag ou release.
+
 ## 0.17.0-alpha.25 — essai H2 réel limité, 21 décembre 2026
 
 - Ajouter un pilote séparé sur les deux primaires historiques, avec mêmes paramètres et preuves de provenance actuelles.
