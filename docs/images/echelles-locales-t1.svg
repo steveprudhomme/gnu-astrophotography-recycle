@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1300" viewBox="0 0 760 1300" role="img" aria-labelledby="title desc">
+<title id="title">Un pas conservé, trois descriptions / One retained step, three descriptions</title>
+<desc id="desc">Schéma conceptuel sans données mesurées. Un état S22 conservé fournit trois descriptions du même déplacement : distance native en pixels, déplacement relatif aux largeurs du modèle et distance formelle calculée depuis la prédiction locale et le facteur conservés. Les inconnues gardent leurs raisons. Aucun nouveau seuil, covariance, ajustement ou probabilité. / Conceptual diagram without measured data. One retained S22 state provides three descriptions of the same displacement: native pixel distance, displacement relative to model widths and formal distance from the retained local prediction and factor. Unknowns retain reasons. No new threshold, covariance, fit or probability.</desc>
+<defs><marker id="arrow" markerWidth="24" markerHeight="24" refX="24" refY="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L24,12 L0,24" fill="#193e57"/></marker></defs>
+<rect width="760" height="1300" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="20">
+<text x="36" y="43" font-size="28" font-weight="bold">Un pas conservé, trois descriptions</text>
+<text x="36" y="80" font-size="24">One retained step, three descriptions</text>
+<rect x="100" y="110" width="624" height="160" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="122" y="150" font-size="24" font-weight="bold">État S22 conservé / Retained S22 state</text>
+<text x="122" y="192">Même dx et dy / Same dx and dy</text>
+<text x="122" y="234">Références propres / Reference-specific values</text>
+<path d="M412,275 L60,275 L60,900" fill="none" stroke="#193e57" stroke-width="4"/>
+<path d="M60,420 L95,420" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="100" y="330" width="624" height="180" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="122" y="371" font-size="24" font-weight="bold">1. Native / Native</text>
+<text x="122" y="414">sqrt(dx² + dy²)</text><text x="122" y="458">Pixels natifs / Native pixels</text>
+<text x="122" y="491" font-size="18">Aucune nouvelle image / No new image</text>
+<path d="M60,660 L95,660" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="100" y="570" width="624" height="180" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="122" y="611" font-size="24" font-weight="bold">2. Par largeurs / Relative to widths</text>
+<text x="122" y="654">dx / sigma_x ; dy / sigma_y</text>
+<text x="122" y="696">Sans unité / Dimensionless</text>
+<text x="122" y="731" font-size="18">Largeurs du modèle / Model widths</text>
+<path d="M60,900 L95,900" fill="none" stroke="#193e57" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="100" y="810" width="624" height="180" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="122" y="851" font-size="24" font-weight="bold">3. Formelle / Formal</text>
+<text x="122" y="894">sqrt(prediction_GN / I)</text>
+<text x="122" y="936">Sans unité / Dimensionless</text>
+<text x="122" y="971" font-size="18">Valeurs déjà enregistrées / Already retained values</text>
+<rect x="36" y="1050" width="688" height="144" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="58" y="1091" font-size="24" font-weight="bold">Garder les inconnues / Retain unknowns</text>
+<text x="58" y="1133">Avec leurs raisons / With their reasons</text>
+<text x="58" y="1175">Aucun seuil nouveau / No new threshold</text>
+<text x="36" y="1245" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

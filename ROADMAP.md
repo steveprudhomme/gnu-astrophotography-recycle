@@ -4,6 +4,63 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-23 — décrire l’échelle des déplacements depuis les rapports
+
+**Mandat de continuation du 23 décembre 2026.** Préparer l’hypothèse de localité après S22, sans nouvelle lecture d’image.
+Publier ce plan avant code, puis publier et vérifier les sources avant l’analyse sélectionnée.
+
+**Question.** La grille fixe représente-t-elle les mêmes distances relativement aux références propres des quatre problèmes ?
+La comparaison est exploratoire et connue ; elle ne démontre pas une cause des refus.
+
+**Contrat JSON seulement.** Lire les plans et comparaisons S22 fictif puis réel, avec empreintes attendues explicites.
+Vérifier leurs schémas, états, rôles, groupes, grille, sources communes et empreintes JSON conservées avant calcul.
+Vérifier les résumés cités et leurs cellules par rapport aux paires ; refuser une substitution ou une sortie incomplète.
+Ne charger aucun ancien pilote ou moteur ; ne pas contourner leurs portes de version.
+Conserver les 50 paires et les 100 états de chaque comparaison, sans classement ou sélection favorable.
+Pour chaque état, conserver le décalage, le coût relatif propre, les bornes, diagnostics et prérequis historiques.
+Décrire trois échelles : distance native ; déplacement relatif aux largeurs par axe ; distance formelle sqrt(prediction_GN/I).
+Cette dernière reprend uniquement la prédiction et l’inflation I déjà enregistrées ; aucune covariance n’est calculée ou inversée.
+Si une valeur manque ou si ses prérequis échouent, conserver une inconnue avec sa raison, jamais zéro inventé.
+Le rapport observé/prédit reste inconnu au centre ou si la prédiction n’est pas strictement positive.
+Comparer descriptivement les mêmes rayons carrés fixés par la grille : 0, 0.0625, 0.125, 0.25, 0.3125, 0.5 pixels carrés.
+Aucun seuil nouveau de localité, corrélation ajustée, nouvelle grille, centre choisi, fit, gradient ou évaluation PRF.
+Une distance formelle n’est ni une probabilité ni une incertitude instrumentale validée.
+
+**Sorties.** `analysis.json`, `report.md` FR/EN et `scales.svg`, produits dans un dossier neuf.
+Une commande distincte `analyze PLAN --expected-plan-sha HEX --comparison FILE --expected-comparison-sha HEX --output OUT`.
+Code 0 : registre complet et vérifié ; code 2 : erreur ou sortie incomplète, jamais succès scientifique implicite.
+Recontrôler les entrées et le pilote après publication ; invalider une sortie après une modification tardive.
+
+**Attributions et critères.**
+
+- [x] TS2D23-01 — Coordinateur : plan bilingue, publication vérifiée et empreintes privées avant analyse.
+- [x] TS2D23-02 — Agent scientifique : `examples/describe_stellar_locality.py`, bibliothèque standard, avis GPL et commentaires FR/EN.
+- [x] TS2D23-03 — Agent vérification : `tests/test_stellar_locality.py`, entrées fictives, erreurs, inconnues, intégrité tardive et revue JSON privée.
+- [x] TS2D23-04 — Agent documentaire : guide `docs/DECRIRE-ECHELLES-T1.md`, miroir anglais, chapitre 92 FR/EN, schéma SVG décrit.
+- [x] TS2D23-05 — Coordinateur : tests propres, sources publiées avant analyses fictive et réelle, aucune lecture FITS ou import numérique.
+- [x] TS2D23-06 — Coordinateur : bilan privé, statut public générique, SemVer 0.17.0-alpha.27 / 0.17.0a27, MD et PR vérifiés.
+
+Préserver les 91 chapitres précédents, les moteurs, paramètres, seuils, résultats, covariances et refus historiques.
+Copies locales C: seulement ; aucun USB, D:, catalogue ou réseau d’analyse. Nouveaux résultats réels privés.
+Surveiller chaque processus : 600 secondes, pic inférieur à 4 Gio, RAM libre supérieure à 1 Gio, C: libre supérieur à 3 Gio.
+Collecter la fin de chaque phase avant sa dépendante. Aucune nouvelle analyse d’image ou grande fouille autorisée par cette préparation.
+Limiter la publication aux exemples fictifs, au statut général réel et aux limites ; aucune conformité ou expérience débutante inventée.
+Contrôler le quota entre étapes ; arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan vérifié du 23 décembre 2026 — `0.17.0-alpha.27`.**
+Plan `13bbdc8`, puis sources `d4e573d`, publiés et vérifiés avant leurs étapes dépendantes.
+La copie propre contient 847 fichiers Git ; 16 FITS publics sont exclus avant lecture de leur contenu.
+Les 43 tests passent dès la première exécution et sur la copie propre.
+L’exemple fictif conserve 100 états, 50 paires et 24 classes prédéfinies.
+Il conserve 96 rapports connus et quatre rapports centraux inconnus, avec raisons explicites.
+Les analyses fictive et réelle sont complètes ; les nouveaux détails réels restent privés.
+Les revues internes ne signalent aucun blocage logiciel ; elles ne constituent pas une validation scientifique externe.
+Aucun ajustement, pixel, gradient, PRF ou covariance nouveau ; aucun ancien moteur ou import numérique exécuté.
+Le guide et le chapitre 92 sont illustrés FR/EN ; les 91 chapitres antérieurs sont préservés.
+Les sources, paramètres, seuils, covariances et décisions historiques restent inchangés.
+Cette préparation descriptive ne démontre aucune cause unique ou précision instrumentale.
+Tout essai à déplacements plus petits exige un protocole préalable distinct ; aucun traitement général n’est lancé.
+
 ## T1-S2D-22 — comparer les refus à un témoin historique accepté
 
 **Mandat du 22 décembre 2026.** Comparer dans la même copie locale, sans USB ; publier et vérifier ce plan avant code.

@@ -4,6 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.27 — échelles descriptives depuis les rapports, 23 décembre 2026
+
+- Ajouter un lecteur JSON distinct ; aucun ajustement, image, covariance ou seuil nouveau.
+- Conserver chaque référence et chaque état ; distinguer distances natives, relatives aux largeurs et formelles.
+- Ajouter le guide et le chapitre 92 illustrés FR/EN ; conserver les 91 chapitres précédents.
+- 43 tests propres réussis dès la première passe ; analyses fictive et réelle complètes, sans lecture d’image.
+- Exemple fictif : 100 états, 50 paires, 24 classes ; 96 rapports connus et quatre rapports centraux inconnus.
+- Nouveaux détails réels privés ; aucune qualification, nouvelle covariance ou réadmission.
+
 ## 0.17.0-alpha.26 — témoin accepté dans la même image, 22 décembre 2026
 
 - Ajouter un comparateur séparé ; choisir le premier témoin historique admis avant les nouveaux calculs.
