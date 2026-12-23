@@ -20,7 +20,7 @@ L’exécution future sur les photos privées demandera un mandat et un contrat 
 
 **Nouveau pilote.** `examples/run_small_displacement_trial.py`, séparé de tous les moteurs et anciennes portes de version.
 Vérifier les sources S24 et S21, le protocole, sa filiation S23/S22 et la fermeture JSON avant les pixels.
-Recomposer les propositions et vérifier contextes, répétitions, prévisions et inconnues, sans importer d’ancien exécuteur applicatif.
+Recomposer les propositions et vérifier contextes, répétitions, prévisions et inconnues, sans exécuter un ancien parcours applicatif.
 Les lecteurs de métadonnées et primitives numériques épinglés peuvent être réutilisés ; aucune ancienne porte de version n’est contournée.
 Vérifier les sources fonctionnelles et Pillow ; expliquer le seul littéral de version 26 → 29 uniquement en mémoire.
 Ne jamais écrire ou exécuter les octets normalisés ; contrôler les chemins des modules chargés.

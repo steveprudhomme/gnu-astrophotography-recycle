@@ -21,7 +21,7 @@ Future execution on private photos requires a separate mandate and contract; no 
 
 **New driver.** `examples/run_small_displacement_trial.py`, separate from all historical engines and version gates.
 Verify S24/S21 sources, protocol, S23/S22 lineage and JSON closure before pixels.
-Recompose proposals and check contexts, repetitions, forecasts and unknowns without importing an old application executor.
+Recompose proposals and check contexts, repetitions, forecasts and unknowns without running an old application workflow.
 Pinned metadata readers and numerical primitives may be reused; bypass no historical version gate.
 Verify functional sources and Pillow; explain only the 26 → 29 version literal in memory.
 Never write or execute normalized bytes; check actual loaded module paths.
