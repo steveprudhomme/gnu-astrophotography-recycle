@@ -8418,7 +8418,7 @@ La grande fouille garde ses critères ; cette expérience limitée ne l’autori
 **But.** Décrire les mêmes déplacements de plusieurs façons, sans relire une image ou refaire un ajustement.
 Ce guide accompagne `0.17.0-alpha.27`, équivalent de paquet `0.17.0a27`.
 Le [plan S23](../ROADMAP.md#t1-s2d-23--décrire-léchelle-des-déplacements-depuis-les-rapports) fixe les entrées, descripteurs et limites avant les calculs.
-**État : en attente.** Aucun résultat fictif ou réel n’est présumé ici.
+**État : analyses fictive et réelle limitées complètes.** Leur exécution reste distincte de la qualification scientifique des mesures.
 
 Le parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but reste distinct du repère du début du secondaire ; aucun essai débutant ou niveau scolaire n’est vérifié.
@@ -8457,6 +8457,7 @@ La racine carrée transforme un carré de distance en distance ; elle est notée
 | Distance relative aux largeurs | `sqrt((dx/sigma_x)²+(dy/sigma_y)²)` | Sans unité ; ce résumé ne devient pas une incertitude de position |
 | Distance formelle | `sqrt(prediction_GN/I)` | Sans unité ; utilise seulement les valeurs déjà conservées |
 
+La norme par axe ne corrige pas `rho`, un paramètre de forme du modèle.
 La distance native au carré est `dx²+dy²`.
 Les six valeurs de classement descriptif sont fixées : `0`, `0.0625`, `0.125`, `0.25`, `0.3125`, `0.5` pixels carrés.
 Elles viennent de la grille ; aucune valeur n’est choisie après lecture pour fabriquer un seuil de localité.
@@ -8582,7 +8583,35 @@ La commande expérimentale reste distincte de `gar` ; le manuel DITA conserve sa
 **Petite vérification.** Trois descriptions du même pas ne sont pas trois nouvelles observations.
 Une distance formelle n’est pas une incertitude instrumentale validée ; une absence ne devient pas zéro.
 
-### 5. État du lot
+### 5. Bilan du 23 décembre 2026
 
-Les tests et analyses restent en attente ; aucun résultat n’est présumé.
-Le bilan fictif et le statut réel seront ajoutés seulement après vérification du coordinateur.
+**Tests et analyse fictive.** Les `43` tests de la copie propre passent dès leur première exécution.
+Le plan et les sources sont publiés avant les analyses sélectionnées.
+Le gel de sources et tests est `d4e573d8586342f9793a7ef5b9bdf6624dfffbc4`.
+L’analyse fictive se termine avec le code `0`, sans incident de garde.
+Elle conserve `analysis.json`, le rapport bilingue `report.md` et la figure décrite `scales.svg`.
+
+| Objet conservé dans l’analyse fictive | Nombre |
+|---|---:|
+| États d’origine | `100` |
+| Paires | `50` |
+| Classes par rôle, groupe et rayon carré | `24` |
+| Rapports observé/prédit non centraux disponibles | `96` |
+| Rapports observé/prédit centraux inconnus | `4` |
+| Nouveaux ajustements / lectures d’image | `0 / 0` |
+
+Les quatre rapports centraux restent inconnus, avec leur raison ; ils ne deviennent pas des zéros.
+La comparaison conserve les mêmes états, bornes, diagnostics et références, sans nouvelle sélection.
+Aucune ancienne porte de version n’est exécutée et aucune bibliothèque numérique externe n’est importée par l’analyse.
+Aucun gradient, modèle lumineux ou nouvelle covariance n’est calculé ; aucune matrice de covariance n’est inversée.
+Les opérations arithmétiques décrites proviennent exclusivement des valeurs JSON déjà conservées.
+
+**Statut de l’analyse réelle privée : complète.** Les revues internes JSON ne signalent aucun blocage dans ce périmètre.
+Les valeurs et rapports réels restent privés ; aucun nouveau chiffre, chemin, horaire, coordonnée ou média réel n’est publié ici.
+Ce statut est fourni par le coordinateur, sans lecture des produits réels par l’agent documentaire.
+
+**Portée.** Le registre décrit des échelles ; il n’établit aucun seuil nouveau de localité ou d’acceptation.
+Une distance formelle n’est pas une incertitude instrumentale validée, et un motif descriptif n’explique pas une cause unique.
+Les moteurs, paramètres, refus, mesures et covariances historiques restent conservés.
+Aucune position, identité, précision, réadmission ou performance générale n’est certifiée.
+Cette analyse de rapports n’autorise pas une nouvelle analyse d’image ou la grande fouille.

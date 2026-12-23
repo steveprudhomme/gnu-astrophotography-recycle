@@ -34,12 +34,12 @@ Recheck inputs and driver after publication; invalidate output after a late chan
 
 **Assignments and completion criteria.**
 
-- [ ] TS2D23-01 — Coordinator: bilingual plan, verified publication and private hashes before analysis.
-- [ ] TS2D23-02 — Science agent: `examples/describe_stellar_locality.py`, standard library, GPL notice and FR/EN comments.
-- [ ] TS2D23-03 — Verification agent: `tests/test_stellar_locality.py`, fictional inputs, errors, unknowns, late integrity and private JSON review.
-- [ ] TS2D23-04 — Documentation agent: `docs/DECRIRE-ECHELLES-T1.md`, English mirror, FR/EN chapter 92, described SVG diagram.
-- [ ] TS2D23-05 — Coordinator: clean tests, sources published before fictional and real analyses, no FITS read or numerical import.
-- [ ] TS2D23-06 — Coordinator: private outcome, generic public real status, SemVer 0.17.0-alpha.27 / 0.17.0a27, verified MD and PR.
+- [x] TS2D23-01 — Coordinator: bilingual plan, verified publication and private hashes before analysis.
+- [x] TS2D23-02 — Science agent: `examples/describe_stellar_locality.py`, standard library, GPL notice and FR/EN comments.
+- [x] TS2D23-03 — Verification agent: `tests/test_stellar_locality.py`, fictional inputs, errors, unknowns, late integrity and private JSON review.
+- [x] TS2D23-04 — Documentation agent: `docs/DECRIRE-ECHELLES-T1.md`, English mirror, FR/EN chapter 92, described SVG diagram.
+- [x] TS2D23-05 — Coordinator: clean tests, sources published before fictional and real analyses, no FITS read or numerical import.
+- [x] TS2D23-06 — Coordinator: private outcome, generic public real status, SemVer 0.17.0-alpha.27 / 0.17.0a27, verified MD and PR.
 
 Preserve all 91 preceding chapters, historical engines, parameters, thresholds, results, covariances and refusals.
 Local C: copies only; no USB, D:, catalogue or analysis network. New real outcomes stay private.
@@ -47,6 +47,20 @@ Monitor each process: 600 seconds, peak below 4 GiB, free RAM above 1 GiB, free 
 Collect each phase's completion before its dependent phase. This preparation authorizes no new image analysis or general search.
 Publish only fictional examples, generic real status and limits; invent no conformity or beginner trial.
 Check quota between phases; stop at the first safe point at 50% remaining, without artificial consumption.
+
+**Verified outcome of 23 December 2026 — `0.17.0-alpha.27`.**
+Plan `13bbdc8`, then sources `d4e573d`, published and verified before their dependent stages.
+The clean copy contains 847 Git files; 16 public FITS are excluded before reading their contents.
+All 43 tests pass on the first run and in the clean copy.
+The fictional example retains 100 states, 50 pairs and 24 predeclared classes.
+It retains 96 known ratios and four unknown central ratios, with explicit reasons.
+Fictional and real analyses are complete; new real details remain private.
+Internal reviews report no software blocker; they do not constitute external scientific validation.
+No new fit, pixel, gradient, PRF or covariance; no historical engine execution or numerical import.
+The guide and chapter 92 are illustrated in FR/EN; all 91 preceding chapters are preserved.
+Historical sources, parameters, thresholds, covariances and decisions remain unchanged.
+This descriptive preparation establishes no single cause or instrumental precision.
+Any smaller-displacement trial requires a separate prior protocol; no general processing is started.
 
 ## T1-S2D-22 — compare refusals with a historically accepted control
 

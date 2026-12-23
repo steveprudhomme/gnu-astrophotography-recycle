@@ -5,7 +5,7 @@
 **Purpose.** Describe the same displacements in several ways without rereading an image or fitting again.
 This guide accompanies `0.17.0-alpha.27`, package equivalent `0.17.0a27`.
 The [S23 plan](../../ROADMAP.en.md#t1-s2d-23--describe-displacement-scales-from-reports) fixes inputs, descriptors and limits before calculation.
-**Status: pending.** No fictional or real result is assumed here.
+**Status: limited fictional and real analyses complete.** Execution remains distinct from scientific qualification of measurements.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no beginner trial or school level has been verified.
@@ -44,6 +44,7 @@ A square root turns squared distance into distance; formulas write it as `sqrt`.
 | Width-relative distance | `sqrt((dx/sigma_x)²+(dy/sigma_y)²)` | Dimensionless; this summary does not become position uncertainty |
 | Formal distance | `sqrt(prediction_GN/I)` | Dimensionless; uses already retained values only |
 
+The axis norm does not correct `rho`, a model shape parameter.
 Squared native distance is `dx²+dy²`.
 Six descriptive grouping values are fixed: `0`, `0.0625`, `0.125`, `0.25`, `0.3125`, `0.5` squared pixels.
 They come from the grid; no value is chosen after inspection to manufacture a locality threshold.
@@ -169,7 +170,35 @@ The experimental command stays separate from `gar`; the DITA manual retains its 
 **Short check.** Three descriptions of the same step are not three new observations.
 Formal distance is not validated instrumental uncertainty; an absence does not become zero.
 
-## 5. Stage status
+## 5. Outcome on 23 December 2026
 
-Tests and analyses remain pending; no result is assumed.
-Fictional outcomes and real status will be added only after coordinator verification.
+**Tests and fictional analysis.** All `43` clean-copy tests pass on their first run.
+Plan and source are published before selected analyses.
+The source/test freeze is `d4e573d8586342f9793a7ef5b9bdf6624dfffbc4`.
+Fictional analysis finishes with code `0`, without a guard incident.
+It retains `analysis.json`, bilingual `report.md` and described figure `scales.svg`.
+
+| Item retained in fictional analysis | Count |
+|---|---:|
+| Original states | `100` |
+| Pairs | `50` |
+| Classes by role, group and squared radius | `24` |
+| Available noncentral observed/predicted ratios | `96` |
+| Unknown central observed/predicted ratios | `4` |
+| New fits / image reads | `0 / 0` |
+
+The four central ratios stay unknown with their reasons; they do not become zeros.
+Comparison retains the same states, bounds, diagnostics and references without new selection.
+Analysis executes no historical version gate and imports no external numerical library.
+No gradient, light model or new covariance is computed; no covariance matrix is inverted.
+The described arithmetic operations come solely from already retained JSON values.
+
+**Private real-analysis status: complete.** Internal JSON reviews report no blocker within this scope.
+Real values and reports stay private; no new real numerical value, path, timestamp, coordinate or medium is published here.
+The coordinator supplies this status without real products being read by the documentation agent.
+
+**Scope.** The ledger describes scales; it establishes no new locality or acceptance threshold.
+Formal distance is not validated instrumental uncertainty, and a descriptive pattern explains no single cause.
+Historical engines, settings, refusals, measurements and covariance remain preserved.
+No position, identity, precision, readmission or general performance is certified.
+This report analysis authorizes neither a new image analysis nor the general search.

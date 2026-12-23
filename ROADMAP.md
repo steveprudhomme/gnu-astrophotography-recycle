@@ -33,12 +33,12 @@ Recontrôler les entrées et le pilote après publication ; invalider une sortie
 
 **Attributions et critères.**
 
-- [ ] TS2D23-01 — Coordinateur : plan bilingue, publication vérifiée et empreintes privées avant analyse.
-- [ ] TS2D23-02 — Agent scientifique : `examples/describe_stellar_locality.py`, bibliothèque standard, avis GPL et commentaires FR/EN.
-- [ ] TS2D23-03 — Agent vérification : `tests/test_stellar_locality.py`, entrées fictives, erreurs, inconnues, intégrité tardive et revue JSON privée.
-- [ ] TS2D23-04 — Agent documentaire : guide `docs/DECRIRE-ECHELLES-T1.md`, miroir anglais, chapitre 92 FR/EN, schéma SVG décrit.
-- [ ] TS2D23-05 — Coordinateur : tests propres, sources publiées avant analyses fictive et réelle, aucune lecture FITS ou import numérique.
-- [ ] TS2D23-06 — Coordinateur : bilan privé, statut public générique, SemVer 0.17.0-alpha.27 / 0.17.0a27, MD et PR vérifiés.
+- [x] TS2D23-01 — Coordinateur : plan bilingue, publication vérifiée et empreintes privées avant analyse.
+- [x] TS2D23-02 — Agent scientifique : `examples/describe_stellar_locality.py`, bibliothèque standard, avis GPL et commentaires FR/EN.
+- [x] TS2D23-03 — Agent vérification : `tests/test_stellar_locality.py`, entrées fictives, erreurs, inconnues, intégrité tardive et revue JSON privée.
+- [x] TS2D23-04 — Agent documentaire : guide `docs/DECRIRE-ECHELLES-T1.md`, miroir anglais, chapitre 92 FR/EN, schéma SVG décrit.
+- [x] TS2D23-05 — Coordinateur : tests propres, sources publiées avant analyses fictive et réelle, aucune lecture FITS ou import numérique.
+- [x] TS2D23-06 — Coordinateur : bilan privé, statut public générique, SemVer 0.17.0-alpha.27 / 0.17.0a27, MD et PR vérifiés.
 
 Préserver les 91 chapitres précédents, les moteurs, paramètres, seuils, résultats, covariances et refus historiques.
 Copies locales C: seulement ; aucun USB, D:, catalogue ou réseau d’analyse. Nouveaux résultats réels privés.
@@ -46,6 +46,20 @@ Surveiller chaque processus : 600 secondes, pic inférieur à 4 Gio, RAM libre s
 Collecter la fin de chaque phase avant sa dépendante. Aucune nouvelle analyse d’image ou grande fouille autorisée par cette préparation.
 Limiter la publication aux exemples fictifs, au statut général réel et aux limites ; aucune conformité ou expérience débutante inventée.
 Contrôler le quota entre étapes ; arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan vérifié du 23 décembre 2026 — `0.17.0-alpha.27`.**
+Plan `13bbdc8`, puis sources `d4e573d`, publiés et vérifiés avant leurs étapes dépendantes.
+La copie propre contient 847 fichiers Git ; 16 FITS publics sont exclus avant lecture de leur contenu.
+Les 43 tests passent dès la première exécution et sur la copie propre.
+L’exemple fictif conserve 100 états, 50 paires et 24 classes prédéfinies.
+Il conserve 96 rapports connus et quatre rapports centraux inconnus, avec raisons explicites.
+Les analyses fictive et réelle sont complètes ; les nouveaux détails réels restent privés.
+Les revues internes ne signalent aucun blocage logiciel ; elles ne constituent pas une validation scientifique externe.
+Aucun ajustement, pixel, gradient, PRF ou covariance nouveau ; aucun ancien moteur ou import numérique exécuté.
+Le guide et le chapitre 92 sont illustrés FR/EN ; les 91 chapitres antérieurs sont préservés.
+Les sources, paramètres, seuils, covariances et décisions historiques restent inchangés.
+Cette préparation descriptive ne démontre aucune cause unique ou précision instrumentale.
+Tout essai à déplacements plus petits exige un protocole préalable distinct ; aucun traitement général n’est lancé.
 
 ## T1-S2D-22 — comparer les refus à un témoin historique accepté
 
