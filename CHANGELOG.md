@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.29 — préparer et vérifier l’exécuteur fictif, 23 décembre 2026
+
+- Ajouter un exécuteur distinct pour les seuls protocoles fictifs ; refuser les photos réelles avant accès aux pixels.
+- Conserver le protocole S24 et ses autorisations ; produire des reçus S25 séparés, sans autorisation réelle.
+- Préparer les phases zéro, profil et synthèse, avec paramètres historiques inchangés.
+- Préparer le guide et le chapitre 94 illustrés FR/EN ; préserver les 93 chapitres précédents.
+- Tests et parcours fictif en attente ; aucun nouveau candidat ou découverte annoncé.
+
 ## 0.17.0-alpha.28 — préparer des déplacements plus petits, 23 décembre 2026
 
 - Ajouter un générateur de protocole JSON distinct, sans exécuter l’essai d’image.

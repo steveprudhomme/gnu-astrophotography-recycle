@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-25: `0.17.0-alpha.29` / `0.17.0a29`.** Separate executor limited to the existing fictional image and S24 protocol. Real photos blocked before pixels; original protocol and historical measurements preserved. Tests and workflow pending. No `gar` command, covariance, new admission, tag or release.
+
 **S2D-24: `0.17.0-alpha.28` / `0.17.0a28`.** JSON-only preparation of a future smaller-displacement trial. No image execution, new covariance, changed threshold or readmission. 36 clean tests pass; fictional and real preparation complete. No image trial executed or authorized; new real protocols private. No new `gar` command, tag or release.
 
 **S2D-23: `0.17.0-alpha.27` / `0.17.0a27`.** Separate descriptive reader of retained JSON reports. No historical driver execution, new fit, image, covariance, threshold or `gar` command. 43 clean tests and fictional and real analyses complete. New real outcomes private. No tag or release.
