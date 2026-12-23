@@ -5,6 +5,83 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-24 — prepare a smaller-displacement trial
+
+**Mandate of 23 December 2026.** Prepare a protocol from local reports without executing another image trial.
+Publish and verify this plan before code; publish sources before selected preparation runs.
+
+**Testable hypothesis.** Later examine how profiles approach, or fail to approach, their local reference as offsets decrease.
+A descriptive difference establishes no cause of refusals, correct covariance or instrumental precision.
+Retain all four S22/S23 problems, groups, references, centres, backgrounds, weights, masks, bounds and historical decisions.
+
+**Grids fixed before new costs.** Scale all S22 offsets by 1/2, 1/4, 1/8 and 1/16, in that order.
+Steps become 0.125, 0.0625, 0.03125 and 0.015625 pixel; retain five positions per axis and all signs.
+Each level contains 100 states: two roles, two groups and 25 cells each.
+The protocol describes 400 future states, including 16 zeros and 384 nonzeros; none is executed now.
+Explicitly identify positions repeated across levels without calling them independent or new observations.
+Select no direction or value based on agreement with GN.
+
+**JSON-only preparation.** New standard-library reader `examples/prepare_small_displacement_trial.py`.
+Command `prepare ANALYSIS --expected-analysis-sha HEX --output OUT` uses complete S23 analysis and its pinned JSON inputs.
+Validate schema, integrity, provenance, 100 states, roles, groups, grid and classes; read JSON references, never their images.
+Load no historical driver, engine, FITS reader or numerical library.
+Retain unknowns and historical prerequisites; reject substitutions and incomplete ledgers.
+Compute only proposed offsets and inherited descriptors, scaled by the declared factor.
+Scale GN prediction by the squared factor; this is an algebraic forecast, not a new measurement.
+All new observed values and observed/predicted ratios remain unknown with reason `not_executed`.
+No covariance inversion, optimization, PRF evaluation, gradient, correlation or new locality threshold.
+
+**Contract for a separate future trial, not authorized by this preparation.**
+Restart from original nuisance parameters for each cell, without neighbouring starts or a refitted zero.
+Retain S16 residuals, the S19 rho adapter, TRF/BVLS, tolerances, budgets and historical parameters.
+Plan a two-group zero phase for each level and role, then 48 other cells after successful gates.
+Reconstruct Q0 and check both zeros bilaterally at the historical 1e-6 marker, including equality.
+A decrease outside that marker also blocks further cells; retain reasons without tuning, another witness or scientific retry.
+Plan at most 400 new fits and 16 native decodes, one per phase, if a future mandate authorizes them.
+This budget retains repetitions to check execution; it does not claim 400 distinct positions.
+Historical drivers retain their restrictions; a separate future executor requires a new published plan before code.
+Forecasts do not establish measurement qualification or success of this future trial.
+
+**Products and limits.** `protocol.json`, FR/EN `report.md` and `grids.svg`, in a new directory.
+`execution_authorized` stays false; all fit, decode, PRF and gradient counters stay zero.
+Code 0 means a complete verified protocol; code 2 means an error or incomplete output.
+Check inputs and source after publication; invalidate output after a late change.
+A future outcome must retain all states, individual relative costs, prerequisites, stopping conditions and bounds without selecting a best cell.
+An unknown ratio stays unknown; S24 defines no new quadratic domain or admission threshold.
+
+**Assignments and completion criteria.**
+
+- [x] TS2D24-01 — Coordinator: published FR/EN plan, fixed JSON selection and private hashes.
+- [x] TS2D24-02 — Science agent: only `examples/prepare_small_displacement_trial.py`, GPL notice and FR/EN comments/docstrings.
+- [x] TS2D24-03 — Verification agent: only `tests/test_small_displacement_trial.py`, fictional cases, unknowns, duplicates, late integrity and private reviews.
+- [x] TS2D24-04 — Documentation agent: `docs/PREPARER-PETITS-DEPLACEMENTS-T1.md`, English mirror, FR/EN chapter 93, described `docs/images/petits-deplacements-t1.svg`.
+- [x] TS2D24-05 — Coordinator: clean tests, published source, monitored fictional then real preparation, outcome and SemVer 0.17.0-alpha.28 / 0.17.0a28.
+- [x] TS2D24-06 — Coordinator: reviews, privacy, MD and illustrated FR/EN tutorial, publication and PR integration.
+
+Preserve 92 chapters and all historical sources/measurements; publish no new real data.
+Local C: copies only; no USB, D:, catalogue or analysis network; new real details and protocols stay private.
+Per-phase budget: 600 seconds, peak < 4 GiB, free RAM > 1 GiB, free C: > 3 GiB; monitor the actual process.
+Collect each completion before its dependent phase. No image analysis, general search, new `gar` command, tag or release.
+Apply writing rules; claim no overall conformity, measured comprehension or beginner trial.
+Check quota between stages; stop at the first safe point at 50% remaining without artificial consumption.
+
+**Verified outcome of 23 December 2026 — `0.17.0-alpha.28`.**
+Plan `e8c70c1`, then sources `bf079a7`, published and verified before their dependent stages.
+The clean copy contains 852 Git files; 16 public FITS are excluded before reading their contents.
+All 36 clean tests pass after coverage and checks were strengthened before selected preparation.
+Reading does not retain all large JSON objects at once; hashes remain checked.
+The fictional case proposes 400 future states: 16 zeros and 384 other cells.
+It contains 292 distinct keys (role, group, dx, dy), 73 per problem, and 108 repeated occurrences.
+These are neither 292 observed celestial positions nor independent observations.
+New observed values and their ratios remain unknown with reason `not_executed`.
+Fictional and real protocols are prepared; their future execution remains unauthorized.
+New real protocols, forecasts and details stay private; internal reviews report no blocker.
+Those reviews do not constitute external scientific validation.
+No new fit, decode, PRF, gradient or covariance; no image or numerical library loaded.
+The guide and chapter 93 are illustrated in FR/EN; all 92 earlier chapters retain their bytes.
+Historical sources, thresholds, centres, references and refusals remain preserved.
+A further mandate and a new separate executor would be needed to run the prepared trial.
+
 ## T1-S2D-23 — describe displacement scales from reports
 
 **Continuation mandate of 23 December 2026.** Prepare the locality hypothesis after S22 without another image read.

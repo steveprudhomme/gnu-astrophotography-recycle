@@ -4,6 +4,83 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-24 — préparer un essai à déplacements plus petits
+
+**Mandat du 23 décembre 2026.** Préparer le protocole depuis les rapports locaux, sans exécuter un nouvel essai d’image.
+Publier et vérifier ce plan avant code ; publier les sources avant les préparations sélectionnées.
+
+**Hypothèse vérifiable.** Examiner ultérieurement comment les profils se rapprochent, ou non, de leur référence locale lorsque les décalages diminuent.
+Une différence descriptive ne démontre ni cause des refus, covariance correcte ou précision instrumentale.
+Garder les quatre problèmes S22/S23, leurs groupes, références, centres, fonds, poids, masques, bornes et décisions historiques.
+
+**Grilles fixées avant nouveaux coûts.** Réduire tous les décalages S22 par 1/2, 1/4, 1/8 et 1/16, dans cet ordre.
+Les pas deviennent 0.125, 0.0625, 0.03125 et 0.015625 pixel ; conserver cinq positions par axe et tous les signes.
+Chaque niveau contient 100 états : deux rôles, deux groupes et 25 cellules chacun.
+Le protocole décrit 400 états futurs, dont 16 zéros et 384 non-zéros ; aucun n’est exécuté maintenant.
+Les positions répétées entre niveaux restent explicitement identifiées, sans être déclarées indépendantes ou nouvelles observations.
+Ne choisir aucune direction ou valeur d’après sa concordance avec GN.
+
+**Préparation JSON seulement.** Nouveau lecteur standard-library `examples/prepare_small_displacement_trial.py`.
+Commande `prepare ANALYSIS --expected-analysis-sha HEX --output OUT` depuis l’analyse S23 complète et ses JSON pinés.
+Valider schéma, intégrité, provenance, 100 états, rôles, groupes, grille et classes ; lire les références JSON, jamais leurs images.
+Ne charger aucun ancien pilote, moteur, lecteur FITS ou bibliothèque numérique.
+Conserver les inconnues et les prérequis historiques ; refuser les substitutions et registres incomplets.
+Calculer seulement les décalages proposés et leurs descriptions héritées, multipliées par le facteur déclaré.
+La prédiction GN est multipliée par le carré du facteur ; c’est une prévision algébrique, pas une nouvelle mesure.
+Toutes les nouvelles valeurs observées et tous les rapports observé/prédit restent inconnus avec raison `not_executed`.
+Aucune inversion de covariance, optimisation, évaluation PRF, gradient, corrélation ou seuil de localité nouveau.
+
+**Contrat d’un futur essai distinct, non autorisé par cette préparation.**
+Repartir des nuisances originales à chaque cellule, sans départ voisin ou zéro réoptimisé.
+Conserver le résidu S16, l’adaptateur rho S19, TRF/BVLS, tolérances, budgets et paramètres historiques.
+Prévoir pour chaque niveau et rôle une phase zéro de deux groupes, puis 48 autres cellules après réussite.
+Reconstruire Q0 et vérifier bilatéralement les deux zéros au repère historique 1e-6, égalité incluse.
+Une baisse hors repère bloque aussi la suite ; conserver les raisons sans réglage, autre témoin ou reprise scientifique.
+Prévoir au maximum 400 nouveaux ajustements et 16 décodages natifs, un par phase, si un futur mandat les autorise.
+Ce budget conserve les répétitions pour vérifier le déroulement ; il ne revendique pas 400 positions distinctes.
+Les anciens pilotes gardent leurs restrictions ; un futur exécuteur distinct exige un nouveau plan publié avant code.
+Les prévisions ne suffisent pas à annoncer la qualification d’une mesure ou la réussite de cet essai futur.
+
+**Produits et limites.** `protocol.json`, `report.md` FR/EN et `grids.svg`, dans un dossier neuf.
+`execution_authorized` reste faux ; tous les compteurs de fit, décodage, PRF et gradient restent à zéro.
+Code 0 signifie protocole complet vérifié ; code 2 signale erreur ou sortie incomplète.
+Vérifier les entrées et le source après publication ; invalider une sortie après modification tardive.
+Tout futur bilan conservera l’ensemble des états, coûts relatifs propres, prérequis, arrêts et bornes, sans meilleure cellule choisie.
+Un rapport inconnu reste inconnu ; aucun nouveau domaine quadratique ou seuil d’admission n’est fixé dans S24.
+
+**Attributions et critères de fin.**
+
+- [x] TS2D24-01 — Coordinateur : plan FR/EN publié, sélection JSON et empreintes privées fixées.
+- [x] TS2D24-02 — Agent scientifique : seul `examples/prepare_small_displacement_trial.py`, GPL et commentaires/docstrings FR/EN.
+- [x] TS2D24-03 — Agent vérification : seul `tests/test_small_displacement_trial.py`, cas fictifs, inconnues, doublons, intégrité tardive et revues privées.
+- [x] TS2D24-04 — Agent documentaire : `docs/PREPARER-PETITS-DEPLACEMENTS-T1.md`, miroir anglais, chapitre 93 FR/EN, `docs/images/petits-deplacements-t1.svg` décrit.
+- [x] TS2D24-05 — Coordinateur : tests propres, source publié, préparation fictive puis réelle surveillées, bilan et SemVer 0.17.0-alpha.28 / 0.17.0a28.
+- [x] TS2D24-06 — Coordinateur : revues, confidentialité, MD et tutoriel illustré FR/EN, publication et intégration par PR.
+
+Préserver 92 chapitres et toutes les sources/mesures historiques ; aucune nouvelle donnée réelle publique.
+Copies locales C: seulement ; sans USB, D:, catalogue ou réseau d’analyse ; nouveaux détails et protocoles réels privés.
+Budget par phase : 600 secondes, pic < 4 Gio, RAM libre > 1 Gio, C: libre > 3 Gio ; surveiller le processus réel.
+Collecter chaque fin avant sa dépendante. Aucune image analysée, grande fouille, nouvelle commande `gar`, tag ou release.
+Respecter les règles de rédaction ; ne prétendre ni conformité globale, compréhension mesurée ou essai débutant.
+Contrôler le quota entre étapes ; arrêter au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan vérifié du 23 décembre 2026 — `0.17.0-alpha.28`.**
+Plan `e8c70c1`, puis sources `bf079a7`, publiés et vérifiés avant leurs étapes dépendantes.
+La copie propre contient 852 fichiers Git ; 16 FITS publics sont exclus avant lecture de leur contenu.
+Les 36 tests propres réussissent, après renforcement de la couverture et des contrôles avant toute préparation sélectionnée.
+La lecture ne conserve pas tous les grands JSON simultanément ; les empreintes restent vérifiées.
+Le cas fictif propose 400 états futurs : 16 zéros et 384 autres cellules.
+Il contient 292 clés distinctes (rôle, groupe, dx, dy), soit 73 par problème, et 108 occurrences répétées.
+Ce ne sont ni 292 positions célestes observées ni des observations indépendantes.
+Les nouvelles valeurs observées et leurs rapports restent inconnus avec raison `not_executed`.
+Les protocoles fictif et réel sont préparés ; leurs futures exécutions restent non autorisées.
+Les nouveaux protocoles, prévisions et détails réels restent privés ; les revues internes ne signalent aucun blocage.
+Ces revues ne constituent pas une validation scientifique externe.
+Aucun fit, décodage, PRF, gradient ou covariance nouveau ; aucune image ou bibliothèque numérique chargée.
+Le guide et le chapitre 93 sont illustrés FR/EN ; les 92 chapitres antérieurs gardent leurs octets.
+Les sources, seuils, centres, références et refus historiques sont préservés.
+Un prochain mandat et un nouvel exécuteur distinct seraient nécessaires pour réaliser l’essai préparé.
+
 ## T1-S2D-23 — décrire l’échelle des déplacements depuis les rapports
 
 **Mandat de continuation du 23 décembre 2026.** Préparer l’hypothèse de localité après S22, sans nouvelle lecture d’image.

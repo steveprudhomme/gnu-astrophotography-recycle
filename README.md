@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.27](VERSION)**, équivalent Python `0.17.0a27`.
+**Version de développement : [0.17.0-alpha.28](VERSION)**, équivalent Python `0.17.0a28`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -51,11 +51,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 23 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a27
+0.17.0a28
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.27`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.28`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -103,7 +103,7 @@ La [lecture d’un bilan](docs/LIRE-BILAN-PILOTE.md) explique ces distinctions.
 Les recettes et bilans détaillés restent dans le [tutoriel](docs/TUTORIEL.md), la [feuille de route](ROADMAP.md) et les [changements datés](CHANGELOG.md).
 Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) prépare le travail T1.
 Le [protocole des hypothèses](docs/PREPARER-HYPOTHESES-T1.md) distingue les mécanismes à examiner.
-La [description des échelles de déplacement](docs/DECRIRE-ECHELLES-T1.md) réutilise les rapports conservés, sans relire les images.
+La [préparation d’un essai à déplacements réduits](docs/PREPARER-PETITS-DEPLACEMENTS-T1.md) fixe un protocole depuis les rapports, sans analyser d’image.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource
