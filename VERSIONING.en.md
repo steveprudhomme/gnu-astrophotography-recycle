@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-23: `0.17.0-alpha.27` / `0.17.0a27`.** Separate descriptive reader of retained JSON reports. No historical driver execution, new fit, image, covariance, threshold or `gar` command. Tests and analyses pending; new real outcomes private. No tag or release.
+
 **S2D-22: `0.17.0-alpha.26` / `0.17.0a26`.** Historical comparator selected before computation in the same image. Separate contract for admitted primaries; rejected S21 references retained without refitting. Complete 28 clean tests, a 100-cell fictional demonstration and a bounded real comparison after their checks. New real views and measurements remain private. Preserve historical sources, thresholds and statuses; no readmission, new `gar` command, tag or release.
 
 **S2D-21: `0.17.0-alpha.25` / `0.17.0a25`.** Bounded trial on two historical primaries. At most fifty fits with bilateral gates for two zeros; historical settings unchanged. Separate fictional demo/tests and private real results. 28 clean tests, complete fictional demo and limited real trial complete after its prerequisite gates. Real details stay private; historical measurements remain unqualified. No readmission, new `gar` command, tag or release.

@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.27 — descriptive scales from reports, 23 December 2026
+
+- Prepare a separate JSON reader; no new fit, image, covariance or threshold.
+- Retain each reference and state; distinguish native, width-relative and formal distances.
+- Prepare the illustrated FR/EN guide and chapter 92; retain all 91 preceding chapters.
+- Tests and analyses pending. New real details remain private; no qualification or readmission.
+
 ## 0.17.0-alpha.26 — accepted witness in the same image, 22 December 2026
 
 - Add a separate comparator; select the first admitted historical witness before new computations.
