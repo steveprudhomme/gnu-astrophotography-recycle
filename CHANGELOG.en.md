@@ -4,6 +4,17 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.29 — blocked fictional executor, 23 December 2026
+
+- Add a separate experimental executor; real photos are refused before pixels.
+- Verify 44 tests with doubles, then observe an integration incompatibility in the first native profile.
+- The S16 primitive accepts only its historical grid; the new offset is refused before optimization.
+- Retain the stop: three computed cells, one interrupted, 46 unprocessed and 350 blocked.
+- The ledger contains 400 states without full workflow validation; test doubles had missed this integration guard.
+- Preserve sources, thresholds, protocol and errors; no post-selection fix, retry or bypass.
+- Add the illustrated FR/EN guide and chapter 94; all 93 preceding chapters remain intact.
+- No additional candidate, USB access, new `gar` command, covariance, tag or release.
+
 ## 0.17.0-alpha.28 — prepare smaller displacements, 23 December 2026
 
 - Add a separate JSON protocol generator without executing the image trial.

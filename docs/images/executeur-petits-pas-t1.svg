@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Vérifier un exécuteur fictif / Verify a fictional executor</title>
+<desc id="desc">Schéma conceptuel, pas une capture. L’image fictive conservée et le protocole inchangé passent les contrôles de provenance. Un reçu distinct limite le mandat aux données fictives. Pour chaque niveau et rôle, deux contrôles zéro doivent réussir avant les quarante-huit autres calculs. Quatre niveaux et deux rôles fixent un maximum de quatre cents ajustements et seize décodages. Au premier échec, arrêter et garder les inconnues. Les photos réelles restent exclues. / Conceptual diagram, not a screenshot. Retained fictional image and unchanged protocol pass provenance checks. A separate receipt limits authorization to fictional data. For each level and role, two zero gates must pass before the other forty-eight fits. Four levels and two roles set maxima of four hundred fits and sixteen decodes. Stop at the first failure and retain unknowns. Real photos stay excluded.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Un exécuteur, une image fictive</text>
+<text x="34" y="80" font-size="26">One executor, one fictional image</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. Entrées conservées / Retained inputs</text>
+<text x="54" y="184">Image fictive + protocole S24 inchangé</text>
+<text x="54" y="216">Fictional image + unchanged S24 protocol</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. Mandat séparé / Separate authorization</text>
+<text x="54" y="344">Fictif seulement / Fictional only</text>
+<text x="54" y="376">real_execution_authorized = false</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Deux zéros d’abord / Two zeros first</text>
+<text x="54" y="504">Deux portes réussies → 48 autres calculs</text>
+<text x="54" y="536">Two passed gates → 48 other fits</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Ordre fixé / Fixed order</text>
+<text x="54" y="664">4 niveaux × 2 rôles ; groupes 00 puis 01</text>
+<text x="54" y="696">4 levels × 2 roles; groups 00 then 01</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Garder chaque état / Retain each state</text>
+<text x="54" y="824">400 ajustements / 16 décodages : plafonds</text>
+<text x="54" y="856">400 fits / 16 decodes: maximum budgets</text>
+<text x="34" y="936" font-size="23" font-weight="bold">Au premier échec : arrêt / First failure: stop</text>
+<text x="34" y="974">Inconnu ≠ zéro / Unknown ≠ zero</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>
