@@ -51,12 +51,12 @@ Ne pas modifier les sources ou la recette après le début du parcours sélectio
 
 **Attributions et critères de fin.**
 
-- [ ] TS2D25-01 — Coordinateur : plan bilingue publié, sélection fictive et ressources mesurées, empreintes et protocole inchangés.
-- [ ] TS2D25-02 — Agent scientifique : seul `examples/run_small_displacement_trial.py`, GPL et commentaires/docstrings FR/EN.
-- [ ] TS2D25-03 — Agent vérification : seul `tests/test_small_displacement_executor.py`, tests fictifs, barrières réelles et revues JSON privées.
-- [ ] TS2D25-04 — Agent documentaire : `docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md`, miroir anglais, chapitre 94 FR/EN, SVG décrit.
-- [ ] TS2D25-05 — Coordinateur : version 0.17.0-alpha.29 / 0.17.0a29, source publié, copie propre et phases fictives surveillées.
-- [ ] TS2D25-06 — Coordinateur : bilan vérifié, réponse sur les candidats, MD FR/EN illustrés, confidentialité, publication et PR.
+- [x] TS2D25-01 — Coordinateur : plan bilingue publié, sélection fictive et ressources mesurées, empreintes et protocole inchangés.
+- [x] TS2D25-02 — Agent scientifique : seul `examples/run_small_displacement_trial.py`, GPL et commentaires/docstrings FR/EN.
+- [x] TS2D25-03 — Agent vérification : seul `tests/test_small_displacement_executor.py`, tests fictifs, barrières réelles et revues JSON privées.
+- [x] TS2D25-04 — Agent documentaire : `docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md`, miroir anglais, chapitre 94 FR/EN, SVG décrit.
+- [x] TS2D25-05 — Coordinateur : version 0.17.0-alpha.29 / 0.17.0a29, source publié, copie propre et phases fictives surveillées.
+- [x] TS2D25-06 — Coordinateur : bilan vérifié, réponse sur les candidats, MD FR/EN illustrés, confidentialité, publication et PR.
 
 **Situation scientifique.** Le journal conserve trois associations plausibles de satellites connus, non confirmées ; aucune nouvelle découverte annoncée.
 S23/S24 n’ont recherché aucun nouveau passage ; ces diagnostics ne créent pas de candidats supplémentaires.
@@ -70,6 +70,28 @@ Collecter chaque fin avant sa dépendante ; ne pas modifier un rapport historiqu
 La commande reste expérimentale hors `gar` ; manuel DITA inchangé si l’interface installée reste identique.
 Appliquer les normes de rédaction sans conformité, compréhension ou essai débutant inventés.
 Contrôler le quota entre étapes ; arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan du 23 décembre 2026 — S25 BLOQUÉ, `0.17.0-alpha.29`.**
+Plans `d36dcf4` / `528ef29`, puis sources `b0a404f`, publiés et vérifiés avant leurs étapes dépendantes.
+La copie propre contient 857 fichiers Git ; 16 FITS publics sont exclus avant lecture de leur contenu.
+Les 44 tests avec doubles passent ; ils n’avaient pas exercé le domaine natif de la grille S16.
+Les deux zéros du premier rôle passent ; le premier profil s’arrête sur un décalage non prévu par cette primitive.
+Le registre vérifié conserve 400 états : trois calculés, un interrompu, 46 non traités et 350 bloqués.
+Quatre appels d’ajustement sont tentés ; un est refusé avant résidu et optimiseur. Deux décodages fictifs sont conservés.
+Le sous-total connu est 62 appels de résidu ; le total du producteur reste inconnu, jamais remplacé par zéro.
+Le code 2 du profil et de la synthèse reste conservé ; la synthèse complète ne rend pas l’exécution complète.
+Le domaine S16 est fixé à [-0.5,-0.25,0,0.25,0.5] ; la nouvelle valeur -0.125 est refusée.
+C’est une incompatibilité d’intégration, sans preuve d’échec physique du Seestar S50 ou des petits déplacements.
+Aucune phase suivante, retouche du source, reprise, modification de GRID ou contournement de porte n’a eu lieu.
+Les deux revues internes confirment l’arrêt et les limites ; aucune validation scientifique externe n’est revendiquée.
+L’exécuteur n’est pas prêt pour les photos ; le parcours fictif de 400 ajustements n’est pas validé.
+Le guide et le chapitre 94 sont illustrés FR/EN ; les 93 chapitres antérieurs sont préservés.
+Les seuils, anciens moteurs, références, protocole et refus historiques restent inchangés ; aucun nouveau candidat n’est produit.
+Le journal conserve ses trois associations plausibles de satellites connus, non confirmées.
+
+- [ ] TS2D25-07 — Futur lot : définir une primitive au domaine des petits déplacements, avec les mêmes mathématiques et un nouveau contrat.
+  Publier son plan avant code ; ajouter un test du vrai domaine et préserver les fichiers et l’arrêt S25.
+  Ne pas modifier la grille ou la porte historique S16 ; ne lancer aucune photo réelle sans mandat distinct.
 
 ## T1-S2D-24 — préparer un essai à déplacements plus petits
 

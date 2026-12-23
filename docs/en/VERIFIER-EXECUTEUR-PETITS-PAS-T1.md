@@ -5,7 +5,7 @@
 **Purpose.** Verify the calculation path on the retained fictional image without using private photos.
 This guide accompanies `0.17.0-alpha.29`, package equivalent `0.17.0a29`.
 The [S25 plan](../../ROADMAP.en.md#t1-s2d-25--prepare-the-executor-using-a-fictional-image) fixes scope before code and selected trials.
-**Status: preparatory writing; selected trials and a verified summary are pending.** No favorable result is assumed.
+**Status: executor blocked on the fictional image, not ready for photos.** The four-hundred-fit path is not validated.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no beginner trial or school level has been verified.
@@ -100,6 +100,7 @@ The new driver and its environment stay those of the current version.
 Do not use USB, D:, a catalog or an analysis network.
 
 The following commands wait for each process and stop the loop at the first failure code.
+With this version, they reproduce a blocked diagnosis at the first profile, not a successful complete path.
 They do not alone measure memory, disk space or elapsed time.
 Arrange monitoring of each actual process before starting this path with a helper.
 Each phase keeps a `600`-second maximum, peak below `4` GiB and more than `1` GiB of free RAM.
@@ -196,6 +197,7 @@ An output becomes invalid if an input or source changes after the path.
 | A value is unknown | Read its reason; do not turn it into a zero result |
 | The result seems promising | Keep all cells; do not choose a better reference |
 | A library differs | Retain the provenance refusal; do not remove the check |
+| The historical grid refuses a small step | Retain the stop; do not change the grid or rerun the profile |
 
 **Small check.** The protocol stays non-authorizing; the S25 receipt authorizes only the retained fictional image.
 A passed gate checks a local prerequisite; it proves neither a global minimum, correct covariance nor instrumental precision.
@@ -211,8 +213,50 @@ Finding a new asteroid, comet or satellite is not guaranteed.
 A private-photo trial will still need its own authorization, contract and separate checks.
 The command stays experimental outside `gar`; this path does not change its DITA manual.
 
-## 7. Verified summary
+## 7. Verified negative outcome of 23 December 2026
 
-**Pending.** Selected trials, clean tests and reviews must finish before this summary is completed.
-The budgets described here are not observed counters.
-No private photo is used in this fictional scope.
+**Executor blocked.** The first fictional profile encounters an integration limit; this executor is not ready for photos.
+The selected path stays stopped; no following level or role is launched.
+No fit is repeated.
+This software blockage does not demonstrate a physical failure of the Seestar S50.
+
+**Test scope.** The suite of `44` tests passes; the clean copy passes the same `44` tests.
+These tests use input-output doubles without native fitting of the selected image.
+A double replaces a real function with controlled behavior to check part of a program.
+These doubles did not reproduce the historical grid guard; their success therefore does not validate this native integration.
+
+**Observed cause.** Both zero gates at the first level, role `reference`, pass with code `0`.
+The corresponding profile stops with code `2`: `Cellule non prévue. / Unregistered profile cell.`
+The retained S16 function accepts only grid `[-0.5,-0.25,0,0.25,0.5]`.
+It refuses offset `[-0.25,-0.125]` before the optimizer, the calculation that seeks model parameters.
+The prepared small displacements therefore do not meet that old function’s contract.
+No guard is bypassed and no source is changed after this finding.
+
+Sources `b0a404fba7d63e1f233f1715d09f526889e27b87` were published before selection and remain frozen throughout it.
+The S24 protocol keeps `execution_authorized=false`; the S25 receipt keeps `real_execution_authorized=false`.
+The summary finishes with code `2`, retaining a valid ledger of all planned states.
+`complete=true` describes this ledger; `execution_complete=false` indicates that planned calculations are unfinished.
+
+| Observed fictional ledger | Count or state |
+|---|---:|
+| Planned and recorded states | `400` |
+| Calculated: `computed` | `3` |
+| Interrupted: `interrupted` | `1` |
+| Unprocessed: `unprocessed` | `46` |
+| Blocked: `blocked` | `350` |
+| Recorded attempts, including one refused before the optimizer | `4` |
+| Fits returned with a calculated result | `3` |
+| Native decodes | `2` |
+| Known residual calls / total | `62 / unknown` |
+| New candidates | `0` |
+
+A residual is a difference between data and model; the call total stays unknown for the interrupted attempt.
+Not all recorded attempts are executed optimizations.
+Unknowns are not zero costs; budgets are not completed calculations.
+The outcome preserves historical thresholds, engines, references and refusals without new admission or precision qualification.
+The journal’s three plausible associations stay unchanged, with known satellites and no confirmed identity.
+No real photo is read; no additional detection or archive search is performed.
+
+**Next work to plan.** A new function contract must accept the prepared displacements without changing the historical grid.
+This work will need a plan published before code, then tests that actually exercise the encountered guard.
+Neither that new function nor a private-photo trial is implemented or authorized by this outcome.

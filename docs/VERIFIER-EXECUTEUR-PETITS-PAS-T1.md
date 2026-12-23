@@ -5,7 +5,7 @@
 **But.** Vérifier le parcours de calcul sur l’image fictive déjà conservée, sans utiliser les photos privées.
 Ce guide accompagne `0.17.0-alpha.29`, équivalent de paquet `0.17.0a29`.
 Le [plan S25](../ROADMAP.md#t1-s2d-25--préparer-lexécuteur-sur-une-image-fictive) fixe le mandat avant code et les essais sélectionnés.
-**État : rédaction préparatoire ; essais sélectionnés et bilan vérifié en attente.** Aucun résultat favorable n’est présumé.
+**État : exécuteur bloqué sur l’image fictive, pas prêt pour les photos.** Le parcours de quatre cents calculs n’est pas validé.
 
 Le parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but reste distinct du repère du début du secondaire ; aucun essai débutant ou niveau scolaire n’est vérifié.
@@ -100,6 +100,7 @@ Le nouveau pilote et son environnement restent ceux de la version actuelle.
 Ne pas utiliser USB, D:, catalogue ou réseau d’analyse.
 
 Les commandes suivantes attendent chaque processus et arrêtent la boucle au premier code d’échec.
+Avec cette version, elles reproduisent un diagnostic bloqué au premier profil, pas un parcours complet réussi.
 Elles ne mesurent pas seules la mémoire, le disque ou la durée.
 Faire surveiller chaque vrai processus avant de lancer ce parcours avec un accompagnateur.
 Chaque phase garde `600` secondes maximum, un pic inférieur à `4` Gio et plus de `1` Gio de RAM libre.
@@ -196,6 +197,7 @@ Une sortie devient invalide si une entrée ou source change après le parcours.
 | Une valeur est inconnue | Lire sa raison ; ne pas la transformer en résultat nul |
 | Le résultat semble prometteur | Garder toutes les cellules ; ne pas choisir une meilleure référence |
 | Une bibliothèque diffère | Garder le refus de provenance ; ne pas retirer le contrôle |
+| La grille historique refuse un petit pas | Conserver l’arrêt ; ne pas modifier la grille ou relancer le profil |
 
 **Petite vérification.** Le protocole reste non autorisant ; le reçu S25 autorise uniquement l’image fictive conservée.
 Une porte passée vérifie un prérequis local ; elle ne prouve ni minimum global, covariance correcte ou précision instrumentale.
@@ -211,8 +213,50 @@ Trouver un nouvel astéroïde, une comète ou un satellite n’est pas garanti.
 L’essai sur photos privées demandera encore son mandat, son contrat et des contrôles distincts.
 La commande reste expérimentale hors `gar` ; son manuel DITA n’est pas modifié par ce parcours.
 
-## 7. Bilan vérifié
+## 7. Bilan négatif vérifié du 23 décembre 2026
 
-**En attente.** Les essais sélectionnés, les tests propres et les revues doivent être terminés avant de compléter ce bilan.
-Les plafonds décrits ici ne sont pas des compteurs observés.
-Aucune photo privée n’est utilisée dans ce mandat fictif.
+**Exécuteur bloqué.** Le premier profil fictif rencontre une limite d’intégration ; cet exécuteur n’est pas prêt pour les photos.
+La sélection reste arrêtée ; aucun niveau ou rôle suivant n’est lancé.
+Aucun ajustement n’est relancé.
+Ce blocage logiciel ne démontre pas un échec physique du Seestar S50.
+
+**Portée des tests.** La suite de `44` tests passe ; la copie propre passe les mêmes `44` tests.
+Ces tests emploient des doubles d’entrées-sorties, sans ajustement natif de l’image sélectionnée.
+Un double remplace une fonction réelle par un comportement contrôlé pour vérifier une partie du programme.
+Ces doubles n’ont pas reproduit la garde de grille historique ; leur réussite ne valide donc pas cette intégration native.
+
+**Cause observée.** Les deux portes zéro du premier niveau, rôle `reference`, passent avec le code `0`.
+Le profil correspondant s’arrête avec le code `2` : `Cellule non prévue. / Unregistered profile cell.`
+La fonction S16 conservée accepte seulement la grille `[-0.5,-0.25,0,0.25,0.5]`.
+Elle refuse le décalage `[-0.25,-0.125]` avant l’optimiseur, le calcul qui cherche les paramètres du modèle.
+Les petits déplacements préparés ne respectent donc pas le contrat de cette ancienne fonction.
+Aucune garde n’est contournée et aucune source n’est modifiée après ce constat.
+
+Les sources `b0a404fba7d63e1f233f1715d09f526889e27b87` ont été publiées avant la sélection et restent gelées pendant celle-ci.
+Le protocole S24 garde `execution_authorized=false` ; le reçu S25 conserve `real_execution_authorized=false`.
+La synthèse termine avec le code `2`, en gardant un registre valide de tous les états prévus.
+`complete=true` décrit ce registre ; `execution_complete=false` indique que les calculs prévus ne sont pas terminés.
+
+| Registre fictif observé | Nombre ou état |
+|---|---:|
+| États prévus et enregistrés | `400` |
+| Calculés : `computed` | `3` |
+| Interrompu : `interrupted` | `1` |
+| Non traités : `unprocessed` | `46` |
+| Bloqués : `blocked` | `350` |
+| Tentatives enregistrées, dont une refusée avant l’optimiseur | `4` |
+| Ajustements revenus avec un résultat calculé | `3` |
+| Décodages natifs | `2` |
+| Appels de résidus connus / total | `62 / inconnu` |
+| Nouveaux candidats | `0` |
+
+Un résidu est un écart entre données et modèle ; le total d’appels reste inconnu pour la tentative interrompue.
+Les tentatives enregistrées ne sont pas toutes des optimisations exécutées.
+Les inconnues ne sont pas des coûts nuls ; les plafonds ne sont pas des calculs réalisés.
+Le bilan conserve les seuils, moteurs, références et refus historiques, sans nouvelle admission ou qualification de précision.
+Les trois associations plausibles du journal restent inchangées, avec des satellites connus et aucune identité confirmée.
+Aucune photo réelle n’est lue ; aucune détection supplémentaire ou fouille des archives n’est réalisée.
+
+**Suite à planifier.** Un nouveau contrat de fonction doit accepter les déplacements préparés sans modifier la grille historique.
+Cette suite demandera un plan publié avant code, puis des tests qui exercent réellement la garde rencontrée.
+Ni cette fonction nouvelle, ni un essai sur photos privées ne sont implémentés ou autorisés par ce bilan.

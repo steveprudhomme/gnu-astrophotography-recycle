@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-25 : `0.17.0-alpha.29` / `0.17.0a29`.** Exécuteur séparé, limité à l’image fictive existante et au protocole S24. Photos réelles bloquées avant pixels ; protocole original et mesures historiques préservés. Tests et parcours en attente. Aucune commande `gar`, covariance, nouvelle admission, tag ou release.
+**S2D-25 : `0.17.0-alpha.29` / `0.17.0a29`.** Exécuteur fictif expérimental bloqué par le domaine de grille S16. 44 tests avec doubles réussis ; parcours natif interrompu, non validé sur 400 calculs. Trois résultats, une interruption et tous les états restants sont conservés. Aucun correctif après sélection, reprise ou modification historique. Photos réelles refusées ; aucune nouvelle candidature, commande `gar`, covariance, tag ou release.
 
 **S2D-24 : `0.17.0-alpha.28` / `0.17.0a28`.** Préparation JSON seule d’un essai futur à déplacements réduits. Aucune exécution d’image, nouvelle covariance, modification des seuils ou réadmission. 36 tests propres réussis ; préparations fictive et réelle terminées. Aucun essai d’image exécuté ou autorisé ; nouveaux protocoles réels privés. Pas de nouvelle commande `gar`, tag ou release.
 

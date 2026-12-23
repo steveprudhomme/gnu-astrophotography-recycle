@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-25: `0.17.0-alpha.29` / `0.17.0a29`.** Separate executor limited to the existing fictional image and S24 protocol. Real photos blocked before pixels; original protocol and historical measurements preserved. Tests and workflow pending. No `gar` command, covariance, new admission, tag or release.
+**S2D-25: `0.17.0-alpha.29` / `0.17.0a29`.** Experimental fictional executor blocked by the S16 grid domain. All 44 tests with doubles pass; native workflow interrupted, not validated on 400 computations. Three results, one interruption and all remaining states are retained. No post-selection fix, retry or historical change. Real photos refused; no new candidate, `gar` command, covariance, tag or release.
 
 **S2D-24: `0.17.0-alpha.28` / `0.17.0a28`.** JSON-only preparation of a future smaller-displacement trial. No image execution, new covariance, changed threshold or readmission. 36 clean tests pass; fictional and real preparation complete. No image trial executed or authorized; new real protocols private. No new `gar` command, tag or release.
 

@@ -103,7 +103,8 @@ The [report-reading guide](docs/en/LIRE-BILAN-PILOTE.md) explains these distinct
 Detailed recipes and outcomes remain in the [tutorial](docs/en/TUTORIEL.md), [roadmap](ROADMAP.en.md) and [dated changes](CHANGELOG.en.md).
 The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 work.
 The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
-The [small-step executor check](docs/en/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) uses only the fictional image and preserves historical results.
+The [small-step executor check](docs/en/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) remains blocked by the historical grid.
+The complete fictional workflow is not validated; this executor is not ready for real photos.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

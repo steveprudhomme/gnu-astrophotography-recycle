@@ -52,12 +52,12 @@ Do not change sources or recipe after the selected workflow begins to obtain a s
 
 **Assignments and completion criteria.**
 
-- [ ] TS2D25-01 — Coordinator: published bilingual plan, fixed fictional selection and measured resources, unchanged hashes and protocol.
-- [ ] TS2D25-02 — Science agent: only `examples/run_small_displacement_trial.py`, GPL notice and FR/EN comments/docstrings.
-- [ ] TS2D25-03 — Verification agent: only `tests/test_small_displacement_executor.py`, fictional tests, real-data barriers and private JSON reviews.
-- [ ] TS2D25-04 — Documentation agent: `docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md`, English mirror, FR/EN chapter 94, described SVG.
-- [ ] TS2D25-05 — Coordinator: version 0.17.0-alpha.29 / 0.17.0a29, published source, clean copy and monitored fictional phases.
-- [ ] TS2D25-06 — Coordinator: verified outcome, candidate answer, illustrated FR/EN MD, privacy, publication and PR.
+- [x] TS2D25-01 — Coordinator: published bilingual plan, fixed fictional selection and measured resources, unchanged hashes and protocol.
+- [x] TS2D25-02 — Science agent: only `examples/run_small_displacement_trial.py`, GPL notice and FR/EN comments/docstrings.
+- [x] TS2D25-03 — Verification agent: only `tests/test_small_displacement_executor.py`, fictional tests, real-data barriers and private JSON reviews.
+- [x] TS2D25-04 — Documentation agent: `docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md`, English mirror, FR/EN chapter 94, described SVG.
+- [x] TS2D25-05 — Coordinator: version 0.17.0-alpha.29 / 0.17.0a29, published source, clean copy and monitored fictional phases.
+- [x] TS2D25-06 — Coordinator: verified outcome, candidate answer, illustrated FR/EN MD, privacy, publication and PR.
 
 **Scientific status.** The journal retains three plausible associations with known satellites, unconfirmed; no new discovery announced.
 S23/S24 searched for no new passage; these diagnostics create no additional candidates.
@@ -71,6 +71,28 @@ Collect each completion before its dependent phase; alter no historical report o
 The command stays experimental outside `gar`; DITA manual unchanged if the installed interface stays identical.
 Apply writing standards without invented conformity, comprehension or beginner trials.
 Check quota between phases; stop at the first safe point at 50% remaining without artificial consumption.
+
+**Outcome of 23 December 2026 — S25 BLOCKED, `0.17.0-alpha.29`.**
+Plans `d36dcf4` / `528ef29`, then sources `b0a404f`, published and verified before dependent stages.
+The clean copy contains 857 Git files; 16 public FITS are excluded before reading their contents.
+All 44 tests with doubles pass; they had not exercised the native S16 grid domain.
+Both first-role zeros pass; the first profile stops on an offset outside that primitive's domain.
+The verified ledger retains 400 states: three computed, one interrupted, 46 unprocessed and 350 blocked.
+Four fit calls are attempted; one is refused before residuals and optimization. Two fictional decodes are retained.
+The known subtotal is 62 residual calls; the producer total remains unknown, never replaced by zero.
+Profile and summary exit code 2 are retained; a complete summary does not complete execution.
+S16's domain is fixed at [-0.5,-0.25,0,0.25,0.5]; the new value -0.125 is refused.
+This is an integration incompatibility, without evidence of physical failure of the Seestar S50 or smaller offsets.
+No following phase, source edit, retry, GRID change or gate bypass occurred.
+Both internal reviews confirm the stop and limits; no external scientific validation is claimed.
+The executor is not ready for photos; the 400-fit fictional workflow is not validated.
+The guide and chapter 94 are illustrated in FR/EN; all 93 preceding chapters are preserved.
+Historical thresholds, engines, references, protocol and refusals remain unchanged; no new candidate is produced.
+The journal retains its three plausible associations with known satellites, unconfirmed.
+
+- [ ] TS2D25-07 — Future stage: define a primitive for the smaller-offset domain using the same mathematics and a new contract.
+  Publish its plan before code; add a true-domain test and preserve S25 files and its stop.
+  Do not change the historical S16 grid or gate; start no real photo trial without a separate mandate.
 
 ## T1-S2D-24 — prepare a smaller-displacement trial
 

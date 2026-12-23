@@ -103,7 +103,8 @@ La [lecture d’un bilan](docs/LIRE-BILAN-PILOTE.md) explique ces distinctions.
 Les recettes et bilans détaillés restent dans le [tutoriel](docs/TUTORIEL.md), la [feuille de route](ROADMAP.md) et les [changements datés](CHANGELOG.md).
 Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) prépare le travail T1.
 Le [protocole des hypothèses](docs/PREPARER-HYPOTHESES-T1.md) distingue les mécanismes à examiner.
-La [vérification de l’exécuteur à petits pas](docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) utilise seulement l’image fictive et préserve les résultats historiques.
+La [vérification de l’exécuteur à petits pas](docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) reste bloquée par la grille historique.
+Le parcours fictif complet n’est pas validé ; cet exécuteur n’est pas prêt pour les photos réelles.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

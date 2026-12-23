@@ -4,13 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
-## 0.17.0-alpha.29 — préparer et vérifier l’exécuteur fictif, 23 décembre 2026
+## 0.17.0-alpha.29 — exécuteur fictif bloqué, 23 décembre 2026
 
-- Ajouter un exécuteur distinct pour les seuls protocoles fictifs ; refuser les photos réelles avant accès aux pixels.
-- Conserver le protocole S24 et ses autorisations ; produire des reçus S25 séparés, sans autorisation réelle.
-- Préparer les phases zéro, profil et synthèse, avec paramètres historiques inchangés.
-- Préparer le guide et le chapitre 94 illustrés FR/EN ; préserver les 93 chapitres précédents.
-- Tests et parcours fictif en attente ; aucun nouveau candidat ou découverte annoncé.
+- Ajouter un exécuteur expérimental distinct ; les photos réelles sont refusées avant pixels.
+- Vérifier 44 tests avec doubles, puis constater une incompatibilité dans le premier profil natif.
+- La primitive S16 accepte seulement son ancienne grille ; le nouveau décalage est refusé avant optimisation.
+- Conserver l’arrêt : trois cellules calculées, une interrompue, 46 non traitées et 350 bloquées.
+- Le registre contient 400 états, sans validation du parcours complet ; les doubles avaient manqué cette garde d’intégration.
+- Préserver sources, seuils, protocole et erreurs ; aucun correctif après sélection, reprise ou contournement.
+- Ajouter le guide et le chapitre 94 illustrés FR/EN ; les 93 chapitres précédents restent intacts.
+- Aucun candidat supplémentaire, accès USB, nouvelle commande `gar`, covariance, tag ou release.
 
 ## 0.17.0-alpha.28 — préparer des déplacements plus petits, 23 décembre 2026
 
