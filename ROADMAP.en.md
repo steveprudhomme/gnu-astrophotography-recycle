@@ -51,12 +51,12 @@ An unknown ratio stays unknown; S24 defines no new quadratic domain or admission
 
 **Assignments and completion criteria.**
 
-- [ ] TS2D24-01 — Coordinator: published FR/EN plan, fixed JSON selection and private hashes.
-- [ ] TS2D24-02 — Science agent: only `examples/prepare_small_displacement_trial.py`, GPL notice and FR/EN comments/docstrings.
-- [ ] TS2D24-03 — Verification agent: only `tests/test_small_displacement_trial.py`, fictional cases, unknowns, duplicates, late integrity and private reviews.
-- [ ] TS2D24-04 — Documentation agent: `docs/PREPARER-PETITS-DEPLACEMENTS-T1.md`, English mirror, FR/EN chapter 93, described `docs/images/petits-deplacements-t1.svg`.
-- [ ] TS2D24-05 — Coordinator: clean tests, published source, monitored fictional then real preparation, outcome and SemVer 0.17.0-alpha.28 / 0.17.0a28.
-- [ ] TS2D24-06 — Coordinator: reviews, privacy, MD and illustrated FR/EN tutorial, publication and PR integration.
+- [x] TS2D24-01 — Coordinator: published FR/EN plan, fixed JSON selection and private hashes.
+- [x] TS2D24-02 — Science agent: only `examples/prepare_small_displacement_trial.py`, GPL notice and FR/EN comments/docstrings.
+- [x] TS2D24-03 — Verification agent: only `tests/test_small_displacement_trial.py`, fictional cases, unknowns, duplicates, late integrity and private reviews.
+- [x] TS2D24-04 — Documentation agent: `docs/PREPARER-PETITS-DEPLACEMENTS-T1.md`, English mirror, FR/EN chapter 93, described `docs/images/petits-deplacements-t1.svg`.
+- [x] TS2D24-05 — Coordinator: clean tests, published source, monitored fictional then real preparation, outcome and SemVer 0.17.0-alpha.28 / 0.17.0a28.
+- [x] TS2D24-06 — Coordinator: reviews, privacy, MD and illustrated FR/EN tutorial, publication and PR integration.
 
 Preserve 92 chapters and all historical sources/measurements; publish no new real data.
 Local C: copies only; no USB, D:, catalogue or analysis network; new real details and protocols stay private.
@@ -64,6 +64,23 @@ Per-phase budget: 600 seconds, peak < 4 GiB, free RAM > 1 GiB, free C: > 3 GiB; 
 Collect each completion before its dependent phase. No image analysis, general search, new `gar` command, tag or release.
 Apply writing rules; claim no overall conformity, measured comprehension or beginner trial.
 Check quota between stages; stop at the first safe point at 50% remaining without artificial consumption.
+
+**Verified outcome of 23 December 2026 — `0.17.0-alpha.28`.**
+Plan `e8c70c1`, then sources `bf079a7`, published and verified before their dependent stages.
+The clean copy contains 852 Git files; 16 public FITS are excluded before reading their contents.
+All 36 clean tests pass after coverage and checks were strengthened before selected preparation.
+Reading does not retain all large JSON objects at once; hashes remain checked.
+The fictional case proposes 400 future states: 16 zeros and 384 other cells.
+It contains 292 distinct keys (role, group, dx, dy), 73 per problem, and 108 repeated occurrences.
+These are neither 292 observed celestial positions nor independent observations.
+New observed values and their ratios remain unknown with reason `not_executed`.
+Fictional and real protocols are prepared; their future execution remains unauthorized.
+New real protocols, forecasts and details stay private; internal reviews report no blocker.
+Those reviews do not constitute external scientific validation.
+No new fit, decode, PRF, gradient or covariance; no image or numerical library loaded.
+The guide and chapter 93 are illustrated in FR/EN; all 92 earlier chapters retain their bytes.
+Historical sources, thresholds, centres, references and refusals remain preserved.
+A further mandate and a new separate executor would be needed to run the prepared trial.
 
 ## T1-S2D-23 — describe displacement scales from reports
 

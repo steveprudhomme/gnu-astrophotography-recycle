@@ -5,7 +5,7 @@
 **Purpose.** Prepare records for a future trial from retained reports without opening an image or computing new fits.
 This guide accompanies `0.17.0-alpha.28`, package equivalent `0.17.0a28`.
 The [S24 plan](../../ROADMAP.en.md#t1-s2d-24--prepare-a-smaller-displacement-trial) fixes grids and limits before new costs.
-**Status: pending.** No preparation success or future measurement is assumed.
+**Status: fictional and private protocols complete, without an image trial executed in this stage.** Future execution remains unauthorized.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no beginner trial or school level has been verified.
@@ -187,7 +187,38 @@ The command remains experimental and separate from `gar`; the DITA manual retain
 **Short check.** A complete protocol is not an executed trial.
 A repeated key is not an independent observation; a forecast is not a new measured cost.
 
-## 6. Stage status
+## 6. Outcome on 23 December 2026
 
-Tests and preparations remain pending; no result is assumed.
-Future image calculations remain unauthorized, even if a protocol is prepared successfully.
+**Tests and fictional preparation.** The clean copy passes `36` tests.
+Coverage was expanded before publication from `33`, then `34`, to these `36` cases.
+Path and memory checks, together with labels, were strengthened before selected preparations.
+Historical engines and measurements stay unchanged; results are not tuned after preparation.
+Source `bf079a784fea597ee2d338619297fc2aa3baa771` is published and verified before these operations.
+Fictional preparation finishes with code `0` and retains `protocol.json`, `report.md` and `grids.svg`.
+
+| Item retained in the fictional protocol | Count |
+|---|---:|
+| Future proposals | `400` |
+| Included future zeros / other proposals | `16 / 384` |
+| Distinct `(role,group,dx,dy)` keys across four problems | `292` |
+| Distinct offset pairs per problem | `73` |
+| Identified repeated occurrences | `108` |
+| Proposals executed in this stage | `0` |
+| New fits / decodes / PRF evaluations / gradients | `0 / 0 / 0 / 0` |
+
+For the `400` proposals, new observed costs, differences, relative costs and ratios stay unknown with `not_executed`.
+Field `execution_authorized` remains false; no new covariance is computed or inverted.
+Historical states in `inherited_state` remain retained; their values do not become new measurements.
+Forecasts in `preview` remain algebraic without a newly fitted model, locality threshold or announced future success.
+Repetitions remain identified; keys are not sky positions or independent observations.
+
+**Private real-preparation status: complete.** Protocols and all new real descriptors stay private.
+No new real numerical value, path, timestamp, coordinate or medium is published here.
+The coordinator supplies this status without real products being read by the documentation agent.
+Reviews are internal; no external scientific validation is claimed.
+
+**Scope.** Complete preparations are not executed image trials.
+The future budget of `400` fits and `16` decodes is unused in this stage.
+Another mandate and an executor plan published before code remain required to run this separate trial.
+Hypotheses concerning precision, covariance, locality, refusal cause and future success still need checking.
+No historical measurement is readmitted and no new instrumental qualification or general-search authorization is given.

@@ -50,12 +50,12 @@ Un rapport inconnu reste inconnu ; aucun nouveau domaine quadratique ou seuil d�
 
 **Attributions et critères de fin.**
 
-- [ ] TS2D24-01 — Coordinateur : plan FR/EN publié, sélection JSON et empreintes privées fixées.
-- [ ] TS2D24-02 — Agent scientifique : seul `examples/prepare_small_displacement_trial.py`, GPL et commentaires/docstrings FR/EN.
-- [ ] TS2D24-03 — Agent vérification : seul `tests/test_small_displacement_trial.py`, cas fictifs, inconnues, doublons, intégrité tardive et revues privées.
-- [ ] TS2D24-04 — Agent documentaire : `docs/PREPARER-PETITS-DEPLACEMENTS-T1.md`, miroir anglais, chapitre 93 FR/EN, `docs/images/petits-deplacements-t1.svg` décrit.
-- [ ] TS2D24-05 — Coordinateur : tests propres, source publié, préparation fictive puis réelle surveillées, bilan et SemVer 0.17.0-alpha.28 / 0.17.0a28.
-- [ ] TS2D24-06 — Coordinateur : revues, confidentialité, MD et tutoriel illustré FR/EN, publication et intégration par PR.
+- [x] TS2D24-01 — Coordinateur : plan FR/EN publié, sélection JSON et empreintes privées fixées.
+- [x] TS2D24-02 — Agent scientifique : seul `examples/prepare_small_displacement_trial.py`, GPL et commentaires/docstrings FR/EN.
+- [x] TS2D24-03 — Agent vérification : seul `tests/test_small_displacement_trial.py`, cas fictifs, inconnues, doublons, intégrité tardive et revues privées.
+- [x] TS2D24-04 — Agent documentaire : `docs/PREPARER-PETITS-DEPLACEMENTS-T1.md`, miroir anglais, chapitre 93 FR/EN, `docs/images/petits-deplacements-t1.svg` décrit.
+- [x] TS2D24-05 — Coordinateur : tests propres, source publié, préparation fictive puis réelle surveillées, bilan et SemVer 0.17.0-alpha.28 / 0.17.0a28.
+- [x] TS2D24-06 — Coordinateur : revues, confidentialité, MD et tutoriel illustré FR/EN, publication et intégration par PR.
 
 Préserver 92 chapitres et toutes les sources/mesures historiques ; aucune nouvelle donnée réelle publique.
 Copies locales C: seulement ; sans USB, D:, catalogue ou réseau d’analyse ; nouveaux détails et protocoles réels privés.
@@ -63,6 +63,23 @@ Budget par phase : 600 secondes, pic < 4 Gio, RAM libre > 1 Gio, C: libre > 3 Gi
 Collecter chaque fin avant sa dépendante. Aucune image analysée, grande fouille, nouvelle commande `gar`, tag ou release.
 Respecter les règles de rédaction ; ne prétendre ni conformité globale, compréhension mesurée ou essai débutant.
 Contrôler le quota entre étapes ; arrêter au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan vérifié du 23 décembre 2026 — `0.17.0-alpha.28`.**
+Plan `e8c70c1`, puis sources `bf079a7`, publiés et vérifiés avant leurs étapes dépendantes.
+La copie propre contient 852 fichiers Git ; 16 FITS publics sont exclus avant lecture de leur contenu.
+Les 36 tests propres réussissent, après renforcement de la couverture et des contrôles avant toute préparation sélectionnée.
+La lecture ne conserve pas tous les grands JSON simultanément ; les empreintes restent vérifiées.
+Le cas fictif propose 400 états futurs : 16 zéros et 384 autres cellules.
+Il contient 292 clés distinctes (rôle, groupe, dx, dy), soit 73 par problème, et 108 occurrences répétées.
+Ce ne sont ni 292 positions célestes observées ni des observations indépendantes.
+Les nouvelles valeurs observées et leurs rapports restent inconnus avec raison `not_executed`.
+Les protocoles fictif et réel sont préparés ; leurs futures exécutions restent non autorisées.
+Les nouveaux protocoles, prévisions et détails réels restent privés ; les revues internes ne signalent aucun blocage.
+Ces revues ne constituent pas une validation scientifique externe.
+Aucun fit, décodage, PRF, gradient ou covariance nouveau ; aucune image ou bibliothèque numérique chargée.
+Le guide et le chapitre 93 sont illustrés FR/EN ; les 92 chapitres antérieurs gardent leurs octets.
+Les sources, seuils, centres, références et refus historiques sont préservés.
+Un prochain mandat et un nouvel exécuteur distinct seraient nécessaires pour réaliser l’essai préparé.
 
 ## T1-S2D-23 — décrire l’échelle des déplacements depuis les rapports
 

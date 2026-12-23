@@ -6,11 +6,13 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 ## 0.17.0-alpha.28 — préparer des déplacements plus petits, 23 décembre 2026
 
-- Préparer un protocole JSON distinct, sans exécuter l’essai d’image.
+- Ajouter un générateur de protocole JSON distinct, sans exécuter l’essai d’image.
 - Fixer quatre réductions géométriques, leurs références et les répétitions entre niveaux.
 - Distinguer prévisions algébriques et observations futures, toutes encore inconnues.
-- Préparer le guide et le chapitre 93 illustrés FR/EN ; conserver les 92 chapitres précédents.
-- Tests et préparations en attente ; détails réels privés, seuils et refus conservés.
+- Ajouter le guide et le chapitre 93 illustrés FR/EN ; conserver les 92 chapitres précédents.
+- 36 tests propres réussis ; protocoles fictif et réel préparés, avec exécution future non autorisée.
+- Exemple fictif : 400 propositions, 292 clés distinctes et 108 répétitions ; toutes les nouvelles observations restent inconnues.
+- Détails réels privés ; seuils, références et refus conservés, sans nouveau fit ou covariance.
 
 ## 0.17.0-alpha.27 — échelles descriptives depuis les rapports, 23 décembre 2026
 

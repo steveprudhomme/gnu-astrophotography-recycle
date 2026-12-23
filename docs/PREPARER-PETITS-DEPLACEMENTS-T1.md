@@ -5,7 +5,7 @@
 **But.** Préparer les fiches d’un futur essai depuis les rapports conservés, sans ouvrir une image ou calculer de nouveaux ajustements.
 Ce guide accompagne `0.17.0-alpha.28`, équivalent de paquet `0.17.0a28`.
 Le [plan S24](../ROADMAP.md#t1-s2d-24--préparer-un-essai-à-déplacements-plus-petits) fixe les grilles et limites avant de nouveaux coûts.
-**État : en attente.** Aucun succès de préparation ou de mesure future n’est présumé.
+**État : protocoles fictif et privé complets, sans essai d’image exécuté dans ce lot.** L’exécution future reste non autorisée.
 
 Le parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but reste distinct du repère du début du secondaire ; aucun essai débutant ou niveau scolaire n’est vérifié.
@@ -187,7 +187,38 @@ La commande reste expérimentale et distincte de `gar` ; le manuel DITA conserve
 **Petite vérification.** Un protocole complet n’est pas un essai exécuté.
 Une clé répétée n’est pas une observation indépendante ; une prévision n’est pas un nouveau coût mesuré.
 
-## 6. État du lot
+## 6. Bilan du 23 décembre 2026
 
-Les tests et préparations restent en attente ; aucun résultat n’est présumé.
-Les futurs calculs d’image restent non autorisés, même si un protocole est préparé avec succès.
+**Tests et préparation fictive.** La copie propre passe `36` tests.
+La couverture a été enrichie avant publication, depuis `33`, puis `34`, jusqu’à ces `36` cas.
+Les contrôles des chemins et de la mémoire, ainsi que des libellés, ont été renforcés avant les préparations sélectionnées.
+Les anciens moteurs et mesures ne sont pas modifiés ; les résultats ne sont pas ajustés après préparation.
+Les sources `bf079a784fea597ee2d338619297fc2aa3baa771` sont publiées et vérifiées avant ces opérations.
+La préparation fictive termine avec le code `0` et conserve `protocol.json`, `report.md` et `grids.svg`.
+
+| Objet conservé dans le protocole fictif | Nombre |
+|---|---:|
+| Propositions futures | `400` |
+| Zéros futurs inclus / autres propositions | `16 / 384` |
+| Clés distinctes `(rôle,groupe,dx,dy)` sur quatre problèmes | `292` |
+| Couples de décalages distincts par problème | `73` |
+| Occurrences répétées signalées | `108` |
+| Propositions exécutées dans ce lot | `0` |
+| Nouveaux ajustements / décodages / évaluations PRF / gradients | `0 / 0 / 0 / 0` |
+
+Pour les `400` propositions, les nouveaux coûts observés, différences, coûts relatifs et rapports restent inconnus avec `not_executed`.
+Le champ `execution_authorized` reste faux ; aucune nouvelle covariance n’est calculée ou inversée.
+Les anciens états dans `inherited_state` restent conservés ; leurs valeurs ne deviennent pas des mesures nouvelles.
+Les prévisions dans `preview` restent algébriques, sans nouveau modèle ajusté, seuil de localité ou réussite future annoncée.
+Les répétitions restent identifiées ; les clés ne sont pas des positions célestes ou observations indépendantes.
+
+**Statut de la préparation réelle privée : complète.** Les protocoles et toutes les nouvelles descriptions réelles restent privés.
+Aucun nouveau chiffre, chemin, horaire, coordonnée ou média réel n’est publié ici.
+Ce statut est fourni par le coordinateur, sans lecture des produits réels par l’agent documentaire.
+Les revues sont internes ; aucune validation scientifique externe n’est annoncée.
+
+**Portée.** Les préparations complètes ne sont pas des essais d’image exécutés.
+Le budget futur de `400` ajustements et `16` décodages n’est pas utilisé dans ce lot.
+Un autre mandat et un plan d’exécuteur publié avant code restent nécessaires pour lancer cet essai distinct.
+Les hypothèses de précision, covariance, localité, cause des refus et réussite future restent à vérifier.
+Aucune ancienne mesure n’est réadmise et aucune nouvelle qualification instrumentale ou autorisation de grande fouille n’est donnée.
