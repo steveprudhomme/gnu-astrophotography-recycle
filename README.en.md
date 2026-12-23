@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.27](VERSION)**, Python equivalent `0.17.0a27`.
+**Development version: [0.17.0-alpha.28](VERSION)**, Python equivalent `0.17.0a28`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -51,11 +51,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 23 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a27
+0.17.0a28
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.27`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.28`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -103,7 +103,7 @@ The [report-reading guide](docs/en/LIRE-BILAN-PILOTE.md) explains these distinct
 Detailed recipes and outcomes remain in the [tutorial](docs/en/TUTORIEL.md), [roadmap](ROADMAP.en.md) and [dated changes](CHANGELOG.en.md).
 The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 work.
 The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
-The [description of displacement scales](docs/en/DECRIRE-ECHELLES-T1.md) reuses retained reports without reading images again.
+The [preparation of a smaller-displacement trial](docs/en/PREPARER-PETITS-DEPLACEMENTS-T1.md) fixes a protocol from reports without analysing images.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

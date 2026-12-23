@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.28 — prepare smaller displacements, 23 December 2026
+
+- Prepare a separate JSON protocol without executing the image trial.
+- Fix four geometric reductions, their references and repetitions between levels.
+- Distinguish algebraic forecasts from future observations, all still unknown.
+- Prepare the illustrated FR/EN guide and chapter 93; retain all 92 preceding chapters.
+- Tests and preparations pending; real details private, thresholds and refusals preserved.
+
 ## 0.17.0-alpha.27 — descriptive scales from reports, 23 December 2026
 
 - Add a separate JSON reader; no new fit, image, covariance or threshold.

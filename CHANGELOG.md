@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.28 — préparer des déplacements plus petits, 23 décembre 2026
+
+- Préparer un protocole JSON distinct, sans exécuter l’essai d’image.
+- Fixer quatre réductions géométriques, leurs références et les répétitions entre niveaux.
+- Distinguer prévisions algébriques et observations futures, toutes encore inconnues.
+- Préparer le guide et le chapitre 93 illustrés FR/EN ; conserver les 92 chapitres précédents.
+- Tests et préparations en attente ; détails réels privés, seuils et refus conservés.
+
 ## 0.17.0-alpha.27 — échelles descriptives depuis les rapports, 23 décembre 2026
 
 - Ajouter un lecteur JSON distinct ; aucun ajustement, image, covariance ou seuil nouveau.

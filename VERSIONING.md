@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-24 : `0.17.0-alpha.28` / `0.17.0a28`.** Préparation JSON seule d’un essai futur à déplacements réduits. Aucune exécution d’image, nouvelle covariance, modification des seuils ou réadmission. Tests et préparations en attente ; nouveaux protocoles réels privés. Pas de nouvelle commande `gar`, tag ou release.
+
 **S2D-23 : `0.17.0-alpha.27` / `0.17.0a27`.** Lecteur descriptif séparé des rapports JSON conservés. Aucun ancien pilote exécuté, ajustement, image, covariance, seuil ou commande `gar` nouveau. 43 tests propres et analyses fictive et réelle terminés. Nouveaux résultats réels privés. Pas de tag ou release.
 
 **S2D-22 : `0.17.0-alpha.26` / `0.17.0a26`.** Comparateur historique choisi avant calcul dans la même image. Contrat séparé pour des primaires déjà admis ; références S21 refusées conservées sans ajustement. 28 tests propres, démonstration de 100 cellules fictives et comparaison réelle bornée terminées après leurs contrôles. Les nouvelles vues et mesures réelles restent privées. Sources, seuils et statuts historiques préservés ; aucune réadmission, commande `gar`, tag ou release.
