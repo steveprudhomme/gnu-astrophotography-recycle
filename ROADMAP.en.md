@@ -5,6 +5,73 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-25 — prepare the executor using a fictional image
+
+**Mandate of 23 December 2026.** Continue trial preparation without repeating S24 or starting an archive search.
+PR #70 contains the protocol; now prepare a separate executor and check its fictional workflow.
+Publish this plan before code, then sources before selected trials.
+
+**Scope.** This stage authorizes computations only on the single local fictional image previously created for S22.
+Use its retained S24 protocol, two regions, four initial references and four fixed levels.
+Generate no additional image, false historical proof or forced decision.
+Reject any real protocol before FITS hashing, headers, pixel reads or numerical import.
+The S24 protocol retains `execution_authorized=false`; never modify it into an authorization.
+A separate S25 receipt describes the fictional mandate and retains `real_execution_authorized=false`.
+Future execution on private photos requires a separate mandate and contract; no USB access.
+
+**New driver.** `examples/run_small_displacement_trial.py`, separate from all historical engines and version gates.
+Verify S24/S21 sources, protocol, S23/S22 lineage and JSON closure before pixels.
+Recompose proposals and check contexts, repetitions, forecasts and unknowns without importing an old application executor.
+Pinned metadata readers and numerical primitives may be reused; bypass no historical version gate.
+Verify functional sources and Pillow; explain only the 26 → 29 version literal in memory.
+Never write or execute normalized bytes; check actual loaded module paths.
+
+**Frozen calculation.** Same S16 residual, S19 rho adapter, TRF/BVLS, steps, bounds, tolerances and historical budgets.
+Restart each cell from original reference nuisance values, never a neighbour or refitted zero.
+Levels 1 to 4, reference then witness role, groups 00 then 01; increasing outer dx and inner dy order.
+For each level and role: two bilateral zeros, then 48 cells after both checks pass.
+Reconstruct Q0 and compare zero costs at the historical 1e-6 marker, including equality and decreases.
+Keep repetitions identified by S24; they are not new independent observations.
+At most 400 fictional fits and 16 native decodes, one per phase; no extra initial or real fit.
+The native S1 reader remains unchanged, without demosaicing, flipping, interpolation or pixel changes.
+Preserve backgrounds, weights, masks, guides, centres, parameters, covariances and historical decisions.
+No new covariance, selected best cell, fitted correlation or locality boundary.
+
+**Fixed interface.**
+`zero PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --output OUT`.
+`profile PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --zero ZERO --output OUT`.
+`summarize PROTOCOL --expected-protocol-sha HEX --runs RUNS --output OUT`.
+Phases use fresh directories `RUNS/level-N/ROLE/zero`, then `profile`.
+JSON products and seals link the exact level, role, protocol, sources, zeros and cells.
+Summary reads JSON only, with no numerical package, image or new model.
+Retain all 400 states: computed, blocked, interrupted or unprocessed with reasons; never invent zero.
+Stop the selected workflow on the first gate failure or incident; launch no following phases.
+Code 0 means verified complete output; code 2 signals a boundary or incomplete output, without implied scientific qualification.
+Retain partial calls, unknowns and errors; invalidate any output after late input or source changes.
+Do not change sources or recipe after the selected workflow begins to obtain a success.
+
+**Assignments and completion criteria.**
+
+- [ ] TS2D25-01 — Coordinator: published bilingual plan, fixed fictional selection and measured resources, unchanged hashes and protocol.
+- [ ] TS2D25-02 — Science agent: only `examples/run_small_displacement_trial.py`, GPL notice and FR/EN comments/docstrings.
+- [ ] TS2D25-03 — Verification agent: only `tests/test_small_displacement_executor.py`, fictional tests, real-data barriers and private JSON reviews.
+- [ ] TS2D25-04 — Documentation agent: `docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md`, English mirror, FR/EN chapter 94, described SVG.
+- [ ] TS2D25-05 — Coordinator: version 0.17.0-alpha.29 / 0.17.0a29, published source, clean copy and monitored fictional phases.
+- [ ] TS2D25-06 — Coordinator: verified outcome, candidate answer, illustrated FR/EN MD, privacy, publication and PR.
+
+**Scientific status.** The journal retains three plausible associations with known satellites, unconfirmed; no new discovery announced.
+S23/S24 searched for no new passage; these diagnostics create no additional candidates.
+This stage approaches a limited photo trial without guaranteeing new asteroids, comets or satellites.
+A complete search still requires its own passage criteria, checkable results and measurement qualification.
+
+Local C: copies only; no USB, D:, catalogue or analysis network; protocols and new real details private.
+Preserve all 93 chapters and historical sources, thresholds, results and refusals.
+Each phase: 600 seconds, peak < 4 GiB, free RAM > 1 GiB and free C: > 3 GiB, monitored on the actual process.
+Collect each completion before its dependent phase; alter no historical report or tag, create no release.
+The command stays experimental outside `gar`; DITA manual unchanged if the installed interface stays identical.
+Apply writing standards without invented conformity, comprehension or beginner trials.
+Check quota between phases; stop at the first safe point at 50% remaining without artificial consumption.
+
 ## T1-S2D-24 — prepare a smaller-displacement trial
 
 **Mandate of 23 December 2026.** Prepare a protocol from local reports without executing another image trial.

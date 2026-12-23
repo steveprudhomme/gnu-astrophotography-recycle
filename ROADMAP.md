@@ -4,6 +4,73 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-25 — préparer l’exécuteur sur une image fictive
+
+**Mandat du 23 décembre 2026.** Continuer la préparation de l’essai, sans refaire S24 ni lancer la fouille des archives.
+Le protocole existe dans PR #70 ; préparer maintenant un exécuteur distinct et vérifier son parcours fictif.
+Publier ce plan avant code, puis les sources avant les essais sélectionnés.
+
+**Périmètre.** Cette étape autorise seulement les calculs sur l’unique image fictive locale déjà créée pour S22.
+Utiliser son protocole S24 conservé, ses deux zones, quatre références initiales et quatre niveaux fixés.
+Ne générer aucune image supplémentaire, fausse preuve historique ou décision forcée.
+Refuser tout protocole réel avant empreinte, en-tête, lecture de pixels ou import numérique.
+Le protocole S24 conserve `execution_authorized=false` ; ne jamais le modifier pour le transformer en autorisation.
+Un reçu S25 distinct décrit le mandat fictif et maintient `real_execution_authorized=false`.
+L’exécution future sur les photos privées demandera un mandat et un contrat distincts ; aucun accès USB.
+
+**Nouveau pilote.** `examples/run_small_displacement_trial.py`, séparé de tous les moteurs et anciennes portes de version.
+Vérifier les sources S24 et S21, le protocole, sa filiation S23/S22 et la fermeture JSON avant les pixels.
+Recomposer les propositions et vérifier contextes, répétitions, prévisions et inconnues, sans importer d’ancien exécuteur applicatif.
+Les lecteurs de métadonnées et primitives numériques épinglés peuvent être réutilisés ; aucune ancienne porte de version n’est contournée.
+Vérifier les sources fonctionnelles et Pillow ; expliquer le seul littéral de version 26 → 29 uniquement en mémoire.
+Ne jamais écrire ou exécuter les octets normalisés ; contrôler les chemins des modules chargés.
+
+**Calcul gelé.** Même résidu S16, adaptateur rho S19, TRF/BVLS, pas, bornes, tolérances et budgets historiques.
+Repartir des nuisances originales de chaque référence pour chaque cellule, jamais d’une voisine ou d’un zéro réoptimisé.
+Niveaux 1 à 4, rôle reference puis witness, groupes 00 puis 01 ; ordre dx extérieur, dy intérieur croissants.
+Pour chaque niveau et rôle : deux zéros bilatéraux, puis 48 cellules après les deux contrôles réussis.
+Reconstruire Q0 et comparer les coûts zéro au repère historique 1e-6, égalité incluse et baisse comprise.
+Conserver les répétitions identifiées par S24 ; elles ne sont pas de nouvelles observations indépendantes.
+Maximum 400 ajustements fictifs et 16 décodages natifs, un par phase ; aucun fit initial ou réel supplémentaire.
+Le lecteur S1 natif reste inchangé, sans dématriçage, retournement, interpolation ou modification de pixels.
+Conserver fonds, poids, masques, guides, centres, paramètres, covariances et décisions historiques.
+Aucune nouvelle covariance, meilleure cellule choisie, corrélation ou limite de localité ajustée.
+
+**Interface fixée.**
+`zero PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --output OUT`.
+`profile PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --zero ZERO --output OUT`.
+`summarize PROTOCOL --expected-protocol-sha HEX --runs RUNS --output OUT`.
+Les phases utilisent des dossiers neufs `RUNS/level-N/ROLE/zero` puis `profile`.
+Les produits et sceaux JSON relient niveau, rôle, protocole, sources, zéros et cellules exactes.
+La synthèse utilise seulement les JSON, sans paquet numérique, image ou nouveau modèle.
+Elle conserve les 400 états : calculés, bloqués, interrompus ou non traités avec leur raison ; jamais zéro inventé.
+Au premier échec de porte ou incident, arrêter le parcours sélectionné ; ne pas lancer les phases suivantes.
+Code 0 signifie sortie vérifiée et complète ; code 2 signale frontière ou sortie incomplète, sans qualification scientifique implicite.
+Conserver les appels partiels, inconnues et erreurs ; invalider toute sortie après un changement tardif des entrées ou sources.
+Ne pas modifier les sources ou la recette après le début du parcours sélectionné pour obtenir une réussite.
+
+**Attributions et critères de fin.**
+
+- [ ] TS2D25-01 — Coordinateur : plan bilingue publié, sélection fictive et ressources mesurées, empreintes et protocole inchangés.
+- [ ] TS2D25-02 — Agent scientifique : seul `examples/run_small_displacement_trial.py`, GPL et commentaires/docstrings FR/EN.
+- [ ] TS2D25-03 — Agent vérification : seul `tests/test_small_displacement_executor.py`, tests fictifs, barrières réelles et revues JSON privées.
+- [ ] TS2D25-04 — Agent documentaire : `docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md`, miroir anglais, chapitre 94 FR/EN, SVG décrit.
+- [ ] TS2D25-05 — Coordinateur : version 0.17.0-alpha.29 / 0.17.0a29, source publié, copie propre et phases fictives surveillées.
+- [ ] TS2D25-06 — Coordinateur : bilan vérifié, réponse sur les candidats, MD FR/EN illustrés, confidentialité, publication et PR.
+
+**Situation scientifique.** Le journal conserve trois associations plausibles de satellites connus, non confirmées ; aucune nouvelle découverte annoncée.
+S23/S24 n’ont recherché aucun nouveau passage ; ces diagnostics ne créent pas de candidats supplémentaires.
+Cette étape rapproche d’un essai limité sur les photos, sans garantir de nouveaux astéroïdes, comètes ou satellites.
+Une fouille complète exige encore ses propres critères de passage, résultats vérifiables et qualification des mesures.
+
+Copies locales C: seulement ; sans USB, D:, catalogue ou réseau d’analyse ; protocoles et nouveaux détails réels privés.
+Préserver 93 chapitres et toutes les sources, seuils, résultats et refus historiques.
+Chaque phase : 600 secondes, pic < 4 Gio, RAM libre > 1 Gio et C: libre > 3 Gio, surveillés sur le processus réel.
+Collecter chaque fin avant sa dépendante ; ne pas modifier un rapport historique ou un tag, ne pas créer de release.
+La commande reste expérimentale hors `gar` ; manuel DITA inchangé si l’interface installée reste identique.
+Appliquer les normes de rédaction sans conformité, compréhension ou essai débutant inventés.
+Contrôler le quota entre étapes ; arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
 ## T1-S2D-24 — préparer un essai à déplacements plus petits
 
 **Mandat du 23 décembre 2026.** Préparer le protocole depuis les rapports locaux, sans exécuter un nouvel essai d’image.
