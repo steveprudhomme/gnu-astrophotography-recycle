@@ -4,6 +4,56 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-26 — ajouter une fonction distincte pour les petits déplacements
+
+**Mandat du 26 décembre 2026.** Réaliser TS2D25-07 ; préserver le source, les erreurs et l’arrêt S25.
+Publier et vérifier ce plan avant code, puis les sources avant le nouveau parcours sélectionné.
+
+**Contrat distinct.** Ajouter `examples/small_displacement_profile.py` et `examples/run_small_displacement_trial_v2.py`.
+La nouvelle primitive valide uniquement les quatre grilles S24, par niveau 1 à 4, avec facteurs 1/2, 1/4, 1/8, 1/16.
+Les pas sont 0.125, 0.0625, 0.03125 et 0.015625 pixel ; aucune valeur arbitraire admise.
+Ne pas modifier S16, sa constante GRID, sa garde, S25 ou les anciens résultats.
+Reprendre le corps numérique S16 après validation du domaine, avec les mêmes opérations, paramètres et contrôles.
+Les alias de primitives historiques restent locaux au nouveau module ; aucun global ancien n’est remplacé.
+Vérifier séparément l’identité AST de ce corps et le vrai domaine des anciennes et nouvelles fonctions.
+Conserver le résidu S16, l’adaptateur rho S19, TRF/BVLS, tolérances, bornes, budgets et départs originaux.
+Le nouvel exécuteur dérive du parcours S25, avec reçus, source et primitive distincts, sans appeler l’ancien parcours bloqué.
+Vérifier protocole S24, filiation S23/S22, contextes et empreintes avant pixels ; ne pas contourner une porte de version.
+Seule la version 26 → 30 peut être expliquée en mémoire ; aucun octet normalisé n’est écrit ou exécuté.
+
+**Essai fictif seulement.** Reprendre le protocole S24 fictif et son unique image déjà locale, sans nouvelle image ou référence initiale.
+Le protocole conserve son autorisation fausse ; les reçus S26 autorisent seulement le fictif, jamais les photos réelles.
+Refuser le réel avant empreinte/en-tête FITS, lecture de pixels ou import numérique.
+Niveaux 1 à 4, rôle reference puis witness, groupes 00 puis 01, dx extérieur et dy intérieur croissants.
+Deux zéros bilatéraux avant 48 cellules pour chaque niveau/rôle ; repère 1e-6 inchangé, égalité et baisse incluses.
+Maximum 400 ajustements et 16 décodages fictifs ; mêmes masques, fonds, poids, guides, centres et covariances.
+Arrêter au premier incident ou échec ; aucune retouche ou reprise du parcours sélectionné pour obtenir une réussite.
+Conserver les appels partiels et les inconnues ; aucune meilleure cellule, covariance ou limite de localité nouvelle.
+
+**Interface.**
+`zero PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --output OUT`.
+`profile PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --zero ZERO --output OUT`.
+`summarize PROTOCOL --expected-protocol-sha HEX --runs RUNS --output OUT`.
+Dossiers neufs `RUNS/level-N/ROLE/zero` et `profile` ; synthèse JSON seule, sans image, modèle ou import numérique.
+Sceaux liés aux sources, niveau, rôle, protocole, zéros et prédécesseurs exacts ; invalider les changements tardifs.
+Garder les 400 états calculés, interrompus, non traités ou bloqués, avec raisons ; code 2 pour tout parcours incomplet.
+Le code 0 décrit un registre complet vérifié, pas une précision instrumentale ou une découverte.
+
+**Attributions et critères.**
+
+- [ ] TS2D26-01 — Coordinateur : plan publié, sélection fictive, empreintes, ressources et preuves historiques.
+- [ ] TS2D26-02 — Agent scientifique : seuls les deux nouveaux fichiers Python, GPL, commentaires et docstrings FR/EN.
+- [ ] TS2D26-03 — Agent vérification : `tests/test_distinct_small_domain.py`, vrai domaine, AST numérique, orchestration et revue des reçus.
+- [ ] TS2D26-04 — Agent documentaire : `docs/ESSAYER-FONCTION-PETITS-PAS-T1.md`, miroir anglais, chapitre 95 FR/EN et SVG décrit.
+- [ ] TS2D26-05 — Coordinateur : SemVer 0.17.0-alpha.30 / 0.17.0a30, tests propres, code publié et parcours fictif surveillé.
+- [ ] TS2D26-06 — Coordinateur : bilans positifs ou négatifs, MD/tutoriel illustré FR/EN, confidentialité, GitHub et PR vérifiés.
+
+Préserver 94 chapitres. Aucun nouveau candidat, essai réel, catalogue, grande fouille, commande `gar`, tag ou release implicite.
+Copies C: seulement, sans USB ou D: ; nouveaux détails réels privés. Manuel DITA inchangé si CLI installée inchangée.
+Chaque phase : 600 secondes, pic < 4 Gio, RAM libre > 1 Gio, C: libre > 3 Gio ; surveiller le processus réel.
+Attendre chaque fin avant la phase dépendante ; appliquer les normes de rédaction sans conformité ou essai débutant inventé.
+Contrôler le quota entre étapes, arrêt au premier point sûr à 50 % restant sans consommation artificielle.
+
 ## T1-S2D-25 — préparer l’exécuteur sur une image fictive
 
 **Mandat du 23 décembre 2026.** Continuer la préparation de l’essai, sans refaire S24 ni lancer la fouille des archives.
