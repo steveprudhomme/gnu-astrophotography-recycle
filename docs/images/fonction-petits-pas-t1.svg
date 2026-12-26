@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Un contrat distinct / A separate contract</title>
+<desc id="desc">Schéma conceptuel, pas une capture. S25 reste bloqué et conservé. Une fonction distincte accepte seulement vingt-cinq couples prévus par niveau. Le corps numérique et les gardes sont contrôlés séparément. Deux portes précèdent les quarante-huit profils de chaque niveau et rôle. Les plafonds restent quatre cents ajustements et seize décodages fictifs. Arrêt au premier incident, inconnues conservées. / Conceptual diagram, not a screenshot. S25 stays blocked and retained. A separate function accepts only twenty-five planned pairs per level. The numerical body and guards are checked separately. Two gates precede forty-eight profiles for each level and role. Budgets remain four hundred fits and sixteen fictional decodes. Stop at the first incident and retain unknowns.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Un nouveau contrat distinct</text>
+<text x="34" y="80" font-size="26">A new separate contract</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. S25 conservé / S25 retained</text>
+<text x="54" y="184">Ancien blocage, sources et grille inchangés</text>
+<text x="54" y="216">Old blockage, sources and grid unchanged</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. Domaine exact / Exact domain</text>
+<text x="54" y="344">25 couples par niveau / 25 pairs per level</text>
+<text x="54" y="376">Valeurs prévues seulement / Planned values only</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Corps conservé / Retained body</text>
+<text x="54" y="504">Contrôle AST séparé / Separate AST check</text>
+<text x="54" y="536">Gardes testées séparément / Guards tested separately</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Portes puis profils / Gates then profiles</text>
+<text x="54" y="664">2 portes puis 48 calculs / 2 gates then 48 fits</text>
+<text x="54" y="696">4 niveaux × 2 rôles / 4 levels × 2 roles</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Fictif seulement / Fictional only</text>
+<text x="54" y="824">400 ajustements / 16 décodages : plafonds</text>
+<text x="54" y="856">400 fits / 16 decodes: maximum budgets</text>
+<text x="34" y="936" font-size="23" font-weight="bold">Au premier échec : arrêt / First failure: stop</text>
+<text x="34" y="974">Inconnu ≠ zéro / Unknown ≠ zero</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

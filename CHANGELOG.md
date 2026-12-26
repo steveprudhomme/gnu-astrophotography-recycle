@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.30 — fonction distincte pour petits déplacements, 26 décembre 2026
+
+- Ajouter une primitive au domaine S24 et un exécuteur v2, sans modifier S16 ou l’arrêt S25.
+- Conserver le corps numérique et les paramètres historiques ; vérifier séparément le domaine et son identité AST.
+- Préparer le guide et le chapitre 95 illustrés FR/EN ; préserver les 94 chapitres précédents.
+- Tests et essai fictif en attente ; aucun essai réel ou nouveau candidat.
+
 ## 0.17.0-alpha.29 — exécuteur fictif bloqué, 23 décembre 2026
 
 - Ajouter un exécuteur expérimental distinct ; les photos réelles sont refusées avant pixels.
