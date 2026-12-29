@@ -4,6 +4,42 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-27 â€” essai limitÃ© sur une copie Seestar
+
+Mandat du 29 dÃ©cembre 2026. Publier le plan avant code et les sources avant sÃ©lection.
+Conserver S16, S25, S26, leurs seuils, grilles, erreurs et rÃ©sultats.
+Ajouter un exÃ©cuteur distinct `examples/run_real_small_displacement_trial.py`.
+RÃ©utiliser sans modification la primitive S26 et le contrat des quatre grilles S24.
+Reprendre exclusivement le protocole rÃ©el S24 existant, sa copie unique et ses quatre rÃ©fÃ©rences conservÃ©es.
+Ne crÃ©er aucune rÃ©fÃ©rence, image, covariance, injection, association ou meilleure cellule.
+Un reÃ§u local distinct lie le mandat au SHA du protocole, au chemin et au SHA de la copie sÃ©lectionnÃ©e.
+Ce reÃ§u ne change pas `execution_authorized=false` dans S24 ni les refus S25/S26.
+VÃ©rifier reÃ§u, filiation JSON et sources avant empreinte FITS, en-tÃªte ou pixels.
+MÃªmes contextes, centres, masques, poids, dÃ©parts, adaptateur rho S19, TRF/BVLS et tolÃ©rances.
+Niveaux 1 Ã  4, reference puis witness, deux zÃ©ros bilatÃ©raux puis 48 cellules par couple.
+Garder le contrÃ´le Q0 et le repÃ¨re bilatÃ©ral 1e-6, baisse et Ã©galitÃ© comprises.
+Maximum 400 ajustements et 16 dÃ©codages rÃ©els ; premier incident arrÃªte toute phase dÃ©pendante.
+Avant le rÃ©el, tests synthÃ©tiques et parcours complet sur l'unique image fictive dÃ©jÃ  locale.
+Ce tÃ©moin sÃ©parÃ© a ses propres plafonds de 400 ajustements et 16 dÃ©codages.
+Aucune retouche aprÃ¨s sÃ©lection, reprise scientifique ou nouveau tÃ©moin pour obtenir une rÃ©ussite.
+Chaque phase : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio ; suivi du vrai processus.
+SynthÃ¨se JSON seule, 400 Ã©tats et raisons conservÃ©s mÃªme aprÃ¨s arrÃªt ; code 2 si incomplet.
+Copies C: existantes seulement ; aucun USB, D:, rÃ©seau d'analyse ou fouille gÃ©nÃ©rale.
+Nouveaux rapports, reÃ§us et mÃ©dias rÃ©els privÃ©s dans local/ ; exemples publics synthÃ©tiques seulement.
+
+- [ ] TS2D27-01 â€” Coordinateur : plan publiÃ©, empreintes historiques, sÃ©lection JSON et budget.
+- [ ] TS2D27-02 â€” Agent scientifique : seul nouvel exÃ©cuteur, GPL et commentaires FR/EN ; contrat d'autorisation distinct.
+- [ ] TS2D27-03 â€” Agent vÃ©rification : tests/test_real_small_displacement_trial.py ; revue des gardes et reÃ§us, sans pixels.
+- [ ] TS2D27-04 â€” Agent documentaire : guide ESSAI-SEESTAR-PETITS-PAS-T1 FR/EN, chapitre 96 et schÃ©ma dÃ©crit.
+- [ ] TS2D27-05 â€” Coordinateur : SemVer alpha.31 / 0.17.0a31, sources publiÃ©es, tÃ©moin puis essai rÃ©el surveillÃ©.
+- [ ] TS2D27-06 â€” Coordinateur : bilan honnÃªte, audit, documentation FR/EN, PR et GitHub vÃ©rifiÃ©s.
+
+PrÃ©server les 95 chapitres prÃ©cÃ©dents. Manuel DITA et commande gar inchangÃ©s.
+Appliquer les normes de rÃ©daction du projet sans conformitÃ© ou essai dÃ©butant inventÃ©.
+Les revues internes ne constituent pas une validation scientifique indÃ©pendante.
+Un Ã©chec conservÃ© est un rÃ©sultat ; ne pas rÃ©admettre une ancienne mesure ou annoncer un nouveau candidat.
+Pas de tag ou release automatique. ContrÃ´ler le quota entre Ã©tapes ; arrÃªt sÃ»r Ã  50 % restant.
+
 ## T1-S2D-26 — ajouter une fonction distincte pour les petits déplacements
 
 **Mandat du 26 décembre 2026.** Réaliser TS2D25-07 ; préserver le source, les erreurs et l’arrêt S25.
