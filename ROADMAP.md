@@ -4,6 +4,50 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-29 — compatibilité des indicateurs numériques natifs
+
+Continuation du mandat d’asymétrie JSON du 29 décembre 2026, sans nouvel ajustement ou lecture d’image.
+Préserver intégralement le lecteur S28, ses tests, son erreur et son arrêt publié dans PR 74.
+Publier ce contrat distinct avant code, puis les nouvelles sources avant toute analyse sélectionnée.
+Ajouter seulement `examples/inspect_cost_asymmetry_v2.py` et `tests/test_cost_asymmetry_v2.py`.
+Conserver les formules et l’association des paires S28 ; vérifier séparément leur identité AST.
+Le seul changement de domaine concerne la représentation des indicateurs de bornes, pas les bornes physiques.
+Pour chaque liste de taille historique, accepter uniquement int ou float finis, exactement égaux à -1, 0 ou 1.
+Refuser booléens, chaînes, non-finis et valeurs proches mais non égales ; ne convertir, arrondir ou réécrire aucun indicateur.
+Le lecteur historique reste strict et bloqué ; aucun ancien module ou seuil n’est modifié.
+Tester les deux représentations natives, le refus historique conservé et tous les cas négatifs avant gel.
+Schéma distinct `gar-cost-asymmetry-v2-analysis-1` ; interface et sorties analysis.json/report.md inchangées.
+Lire les mêmes JSON S27 sélectionnés : fictifs puis réels, sources et 143 empreintes liées contrôlées.
+Même analyse fixée S28 : 192 paires, seize zéros séparés, composantes brutes O/E et quotient directionnel.
+Ne soustraire aucun zéro, ajuster aucune pente ou covariance, choisir aucune direction ou nouvelle limite.
+Aucun FITS, inspection de chemin d’image, paquet numérique, ancien module, modèle, gradient ou nouvel ajustement.
+Arrêter ce nouveau parcours au premier incident, sans retouche après sa sélection ; garder les inconnues et raisons.
+
+- [x] TS2D29-01 — Coordinateur : contrat publié et empreintes préservées avant code.
+- [x] TS2D29-02 — Agent scientifique : seul nouveau lecteur, même arithmétique et validation native exacte.
+- [x] TS2D29-03 — Agent vérification : nouveaux tests natifs, preuve AST et revue JSON indépendante.
+- [x] TS2D29-04 — Agent documentaire : guide ASYMETRIE-NATIVE-T1 FR/EN, chapitre 98 et schéma décrit.
+- [x] TS2D29-05 — Coordinateur : SemVer alpha.33 / 0.17.0a33, sources publiées, tests propres et analyses surveillées.
+- [x] TS2D29-06 — Coordinateur : bilans, audit, documentation bilingue et GitHub vérifiés.
+
+Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio ; suivi réel du processus.
+Préserver les 97 chapitres précédents. Copies C: uniquement, sans USB, D:, réseau d’analyse ou fouille générale.
+Nouveaux détails réels privés ; exemples publics synthétiques et statut réel générique uniquement.
+Appliquer les normes de rédaction FR/EN ; aucune conformité globale, essai débutant, découverte ou réadmission déduit.
+Manuel DITA et commande gar inchangés ; pas de tag/release. Arrêt sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S29, 29 décembre 2026.** Plan publié `2299d712` ; sources gelées et publiées `ac7b97e6` avant analyse sélectionnée.
+Les 52 tests propres passent, y compris les représentations natives et le refus historique S28 conservé.
+L’analyse fictive vérifie 192 paires et seize zéros séparés ; l’analyse réelle JSON est terminée avec détails privés.
+Les formules et l’association des paires gardent leur identité AST ; aucun coût zéro ou journal n’est corrigé.
+Aucun nouvel ajustement, FITS inspecté, gradient mesuré, covariance ou seuil modifié.
+Les revues internes contrôlent les calculs arithmétiques et les empreintes, sans validation scientifique externe.
+Les preuves restent dans `local/s2d29-control/` ; les images utiles au [guide bilingue](docs/ASYMETRIE-NATIVE-T1.md) sont synthétiques.
+Les 97 chapitres précédents sont conservés ; le chapitre 98 explique la compatibilité et les limites.
+
+**Suite.** Examiner la portée des composantes conservées avant de proposer un autre diagnostic distinct.
+Aucune réadmission, cause physique, nouvelle candidature ou fouille générale n’est déduite de cette analyse.
+
 ## T1-S2D-28 — examiner l’asymétrie des coûts enregistrés
 
 Mandat du 29 décembre 2026. Publier le plan avant code et les sources avant l’analyse sélectionnée.
@@ -56,7 +100,7 @@ Aucune paire sélectionnée calculée, aucun rapport réel analysé, aucun FITS 
 Les sources, l’erreur et les preuves restent conservées dans `local/s2d28-control/` ; aucun correctif ou rejeu après sélection.
 Le [guide illustré](docs/ASYMETRIE-COUTS-T1.md) et le chapitre 97 décrivent ce bilan et les limites des tests.
 
-- [ ] TS2D28-07 — Préparer un lecteur distinct compatible avec les catégories numériques natives, sans changer les bornes historiques.
+- [x] TS2D28-07 — Préparer un lecteur distinct compatible avec les catégories numériques natives, sans changer les bornes historiques.
 
 ## T1-S2D-27 — essai limité sur une copie Seestar
 

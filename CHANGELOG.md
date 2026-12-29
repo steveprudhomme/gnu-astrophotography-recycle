@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.33 — lecteur distinct compatible natif, 29 décembre 2026
+
+- Ajouter un lecteur distinct acceptant les catégories numériques natives exactes, sans convertir les journaux.
+- Préserver le lecteur S28 bloqué, les seuils et les formules ; vérifier séparément leur identité AST.
+- Vérifier 52 tests propres et l’analyse fictive complète : 192 paires et seize zéros séparés.
+- Terminer l’analyse réelle JSON ; conserver ses valeurs et son interprétation dans les rapports privés.
+- Aucun FITS inspecté ou nouvel ajustement ; publier le tutoriel illustré FR/EN, chapitre 98, avec 97 chapitres précédents préservés.
+
 ## 0.17.0-alpha.32 — asymétrie des coûts conservés, 29 décembre 2026
 
 - Ajouter un lecteur JSON distinct pour les coûts aux déplacements opposés.
