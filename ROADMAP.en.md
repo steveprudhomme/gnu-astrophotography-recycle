@@ -5,6 +5,68 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-26 — add a distinct function for smaller displacements
+
+**Mandate of 26 December 2026.** Implement TS2D25-07; preserve S25 source, errors and stop.
+Publish and verify this plan before code, then sources before the new selected workflow.
+
+**Separate contract.** Add `examples/small_displacement_profile.py` and `examples/run_small_displacement_trial_v2.py`.
+The new primitive accepts only the four S24 grids by level 1 to 4 with factors 1/2, 1/4, 1/8, 1/16.
+Steps are 0.125, 0.0625, 0.03125 and 0.015625 pixel; admit no arbitrary value.
+Do not change S16, its GRID constant, its guard, S25 or historical results.
+Retain the S16 numerical body after domain validation with the same operations, parameters and checks.
+Historical primitive aliases stay local to the new module; replace no historical global.
+Check numerical-body AST identity and the true domains of both old and new functions separately.
+Preserve S16 residuals, the S19 rho adapter, TRF/BVLS, tolerances, bounds, budgets and original starts.
+Derive the new executor from S25 with distinct receipts, source and primitive, without calling the blocked workflow.
+Check S24 protocol, S23/S22 lineage, contexts and hashes before pixels; bypass no version gate.
+Explain only version 26 → 30 in memory; write or execute no normalized bytes.
+
+**Fictional trial only.** Reuse the S24 fictional protocol and its single existing local image, without a new image or initial reference.
+The protocol retains false authorization; S26 receipts authorize fictional data only, never real photos.
+Reject real data before FITS hashing/headers, pixel reads or numerical import.
+Levels 1 to 4, reference then witness role, groups 00 then 01, increasing outer dx and inner dy order.
+Two bilateral zeros precede 48 cells for each level/role; unchanged 1e-6 marker includes equality and decreases.
+At most 400 fits and 16 fictional decodes; preserve masks, backgrounds, weights, guides, centres and covariances.
+Stop on the first incident or failed gate; no selected-workflow edit or retry to obtain success.
+Retain partial calls and unknowns; no selected best cell, new covariance or locality boundary.
+
+**Interface.**
+`zero PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --output OUT`.
+`profile PROTOCOL --expected-protocol-sha HEX --level 1|2|3|4 --role reference|witness --zero ZERO --output OUT`.
+`summarize PROTOCOL --expected-protocol-sha HEX --runs RUNS --output OUT`.
+Fresh directories `RUNS/level-N/ROLE/zero` and `profile`; JSON-only summary without images, models or numerical imports.
+Seals link exact sources, level, role, protocol, zeros and predecessors; invalidate late changes.
+Retain all 400 computed, interrupted, unprocessed or blocked states with reasons; code 2 for any incomplete workflow.
+Code 0 describes a complete verified ledger, not instrumental precision or discovery.
+
+**Assignments and completion criteria.**
+
+- [x] TS2D26-01 — Coordinator: published plan, fictional selection, hashes, resources and historical evidence.
+- [x] TS2D26-02 — Science agent: only the two new Python files, GPL notice, FR/EN comments and docstrings.
+- [x] TS2D26-03 — Verification agent: `tests/test_distinct_small_domain.py`, true domain, numerical AST, orchestration and receipt review.
+- [x] TS2D26-04 — Documentation agent: `docs/ESSAYER-FONCTION-PETITS-PAS-T1.md`, English mirror, FR/EN chapter 95 and described SVG.
+- [x] TS2D26-05 — Coordinator: SemVer 0.17.0-alpha.30 / 0.17.0a30, clean tests, published code and monitored fictional workflow.
+- [x] TS2D26-06 — Coordinator: positive or negative outcomes, illustrated FR/EN MD/tutorial, privacy, verified GitHub and PR.
+
+Preserve 94 chapters. No implied new candidate, real trial, catalogue, general search, `gar` command, tag or release.
+Local C: copies only, no USB or D:; new real details private. DITA manual unchanged if installed CLI stays unchanged.
+Each phase: 600 seconds, peak < 4 GiB, free RAM > 1 GiB, free C: > 3 GiB; monitor the actual process.
+Wait for each completion before dependent phases; apply writing standards without invented conformity or beginner tests.
+Check quota between stages, stopping at the first safe point at 50% remaining without artificial consumption.
+
+**S26 outcome, 29 December 2026.** Plan published at `4b52a808`; sources frozen and published at `2d44b1ef` before selection.
+All 65 clean tests pass; sixteen phases and the summary finish with code 0.
+The ledger retains 400 computed cells, including sixteen zeros and 384 other cells, with sixteen fictional decodes.
+No interrupted, blocked or unprocessed cell; no new initial fit or real trial.
+The numerical body retains AST identity with S16; the historical grid and stop remain intact.
+The [illustrated guide](docs/en/ESSAYER-FONCTION-PETITS-PAS-T1.md) and chapter 95 accompany this step.
+Internal reviews check receipts; they are not independent scientific validation.
+Evidence stays in `local/s2d26-control/`; Python monitoring is not system isolation.
+
+**Proposed next step.** Plan a separate bounded real trial; retain historical refusals and thresholds.
+Do not start the general search or announce a new candidate from this fictional trial.
+
 ## T1-S2D-25 — prepare the executor using a fictional image
 
 **Mandate of 23 December 2026.** Continue trial preparation without repeating S24 or starting an archive search.

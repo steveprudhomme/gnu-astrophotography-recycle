@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.30 — distinct smaller-displacement function, 29 December 2026
+
+- Add a primitive for the S24 domain and a v2 executor without changing S16 or the S25 stop.
+- Preserve numerical body and historical parameters; check domain and AST identity separately.
+- Check 65 tests in the clean copy and 400 fictional cells, with sixteen decodes and sixteen successful zero gates.
+- Publish the illustrated FR/EN guide and chapter 95; preserve all 94 preceding chapters.
+- Keep real-photo refusal; no new candidate or changed threshold.
+
 ## 0.17.0-alpha.29 — blocked fictional executor, 23 December 2026
 
 - Add a separate experimental executor; real photos are refused before pixels.
