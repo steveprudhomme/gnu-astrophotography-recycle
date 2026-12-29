@@ -23,18 +23,30 @@ Ne soustraire aucun zéro, ajuster aucune pente ou covariance, choisir aucune di
 Aucun FITS, inspection de chemin d’image, paquet numérique, ancien module, modèle, gradient ou nouvel ajustement.
 Arrêter ce nouveau parcours au premier incident, sans retouche après sa sélection ; garder les inconnues et raisons.
 
-- [ ] TS2D29-01 — Coordinateur : contrat publié et empreintes préservées avant code.
-- [ ] TS2D29-02 — Agent scientifique : seul nouveau lecteur, même arithmétique et validation native exacte.
-- [ ] TS2D29-03 — Agent vérification : nouveaux tests natifs, preuve AST et revue JSON indépendante.
-- [ ] TS2D29-04 — Agent documentaire : guide ASYMETRIE-NATIVE-T1 FR/EN, chapitre 98 et schéma décrit.
-- [ ] TS2D29-05 — Coordinateur : SemVer alpha.33 / 0.17.0a33, sources publiées, tests propres et analyses surveillées.
-- [ ] TS2D29-06 — Coordinateur : bilans, audit, documentation bilingue et GitHub vérifiés.
+- [x] TS2D29-01 — Coordinateur : contrat publié et empreintes préservées avant code.
+- [x] TS2D29-02 — Agent scientifique : seul nouveau lecteur, même arithmétique et validation native exacte.
+- [x] TS2D29-03 — Agent vérification : nouveaux tests natifs, preuve AST et revue JSON indépendante.
+- [x] TS2D29-04 — Agent documentaire : guide ASYMETRIE-NATIVE-T1 FR/EN, chapitre 98 et schéma décrit.
+- [x] TS2D29-05 — Coordinateur : SemVer alpha.33 / 0.17.0a33, sources publiées, tests propres et analyses surveillées.
+- [x] TS2D29-06 — Coordinateur : bilans, audit, documentation bilingue et GitHub vérifiés.
 
 Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio ; suivi réel du processus.
 Préserver les 97 chapitres précédents. Copies C: uniquement, sans USB, D:, réseau d’analyse ou fouille générale.
 Nouveaux détails réels privés ; exemples publics synthétiques et statut réel générique uniquement.
 Appliquer les normes de rédaction FR/EN ; aucune conformité globale, essai débutant, découverte ou réadmission déduit.
 Manuel DITA et commande gar inchangés ; pas de tag/release. Arrêt sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S29, 29 décembre 2026.** Plan publié `2299d712` ; sources gelées et publiées `ac7b97e6` avant analyse sélectionnée.
+Les 52 tests propres passent, y compris les représentations natives et le refus historique S28 conservé.
+L’analyse fictive vérifie 192 paires et seize zéros séparés ; l’analyse réelle JSON est terminée avec détails privés.
+Les formules et l’association des paires gardent leur identité AST ; aucun coût zéro ou journal n’est corrigé.
+Aucun nouvel ajustement, FITS inspecté, gradient mesuré, covariance ou seuil modifié.
+Les revues internes contrôlent les calculs arithmétiques et les empreintes, sans validation scientifique externe.
+Les preuves restent dans `local/s2d29-control/` ; les images utiles au [guide bilingue](docs/ASYMETRIE-NATIVE-T1.md) sont synthétiques.
+Les 97 chapitres précédents sont conservés ; le chapitre 98 explique la compatibilité et les limites.
+
+**Suite.** Examiner la portée des composantes conservées avant de proposer un autre diagnostic distinct.
+Aucune réadmission, cause physique, nouvelle candidature ou fouille générale n’est déduite de cette analyse.
 
 ## T1-S2D-28 — examiner l’asymétrie des coûts enregistrés
 
@@ -88,7 +100,7 @@ Aucune paire sélectionnée calculée, aucun rapport réel analysé, aucun FITS 
 Les sources, l’erreur et les preuves restent conservées dans `local/s2d28-control/` ; aucun correctif ou rejeu après sélection.
 Le [guide illustré](docs/ASYMETRIE-COUTS-T1.md) et le chapitre 97 décrivent ce bilan et les limites des tests.
 
-- [ ] TS2D28-07 — Préparer un lecteur distinct compatible avec les catégories numériques natives, sans changer les bornes historiques.
+- [x] TS2D28-07 — Préparer un lecteur distinct compatible avec les catégories numériques natives, sans changer les bornes historiques.
 
 ## T1-S2D-27 — essai limité sur une copie Seestar
 

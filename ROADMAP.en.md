@@ -24,18 +24,30 @@ Subtract no zero, fit no slope or covariance, choose no direction or new boundar
 No FITS, image-path inspection, numerical package, historical module, model, gradient or new fit.
 Stop this new workflow on its first incident without post-selection edits; preserve unknowns and reasons.
 
-- [ ] TS2D29-01 — Coordinator: published contract and preserved hashes before code.
-- [ ] TS2D29-02 — Science agent: new reader only, identical arithmetic and exact native validation.
-- [ ] TS2D29-03 — Verification agent: native tests, AST proof and independent JSON review.
-- [ ] TS2D29-04 — Documentation agent: ASYMETRIE-NATIVE-T1 guide FR/EN, chapter 98 and described diagram.
-- [ ] TS2D29-05 — Coordinator: SemVer alpha.33 / 0.17.0a33, published sources, clean tests and monitored analyses.
-- [ ] TS2D29-06 — Coordinator: outcomes, audit, bilingual documentation and verified GitHub.
+- [x] TS2D29-01 — Coordinator: published contract and preserved hashes before code.
+- [x] TS2D29-02 — Science agent: new reader only, identical arithmetic and exact native validation.
+- [x] TS2D29-03 — Verification agent: native tests, AST proof and independent JSON review.
+- [x] TS2D29-04 — Documentation agent: ASYMETRIE-NATIVE-T1 guide FR/EN, chapter 98 and described diagram.
+- [x] TS2D29-05 — Coordinator: SemVer alpha.33 / 0.17.0a33, published sources, clean tests and monitored analyses.
+- [x] TS2D29-06 — Coordinator: outcomes, audit, bilingual documentation and verified GitHub.
 
 Per analysis: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB; monitor the actual process.
 Preserve the previous 97 chapters. C: copies only; no USB, D:, analysis network or general search.
 New real details stay private; publish synthetic examples and generic real status only.
 Apply FR/EN writing rules; infer no global conformity, beginner test, discovery or readmission.
 Keep DITA manual and gar unchanged; no tag/release. Stop safely at 50% remaining without artificial consumption.
+
+**S29 outcome, 29 December 2026.** Plan published at `2299d712`; sources frozen and published at `ac7b97e6` before selected analysis.
+All 52 clean tests pass, including native representations and preserved historical S28 refusal.
+Fictional analysis checks 192 pairs and sixteen separate zeros; real JSON analysis is complete with private details.
+Formulas and pair association retain AST identity; no zero cost or ledger is corrected.
+No new fit, FITS inspection, measured gradient, covariance or changed threshold.
+Internal reviews check arithmetic and hashes without external scientific validation.
+Evidence stays in `local/s2d29-control/`; useful images in the [bilingual guide](docs/en/ASYMETRIE-NATIVE-T1.md) are synthetic.
+The previous 97 chapters are preserved; chapter 98 explains compatibility and limits.
+
+**Next.** Examine the scope of retained components before proposing another distinct diagnostic.
+Infer no readmission, physical cause, new candidate or general archive search from this analysis.
 
 ## T1-S2D-28 — examine retained cost asymmetry
 
@@ -89,7 +101,7 @@ No selected pair computed, real report analyzed, FITS inspected or new fit.
 Sources, error and evidence remain in `local/s2d28-control/`; no post-selection fix or retry.
 The [illustrated guide](docs/en/ASYMETRIE-COUTS-T1.md) and chapter 97 explain this outcome and test limitations.
 
-- [ ] TS2D28-07 — Prepare a separate reader compatible with native numerical categories without changing historical bounds.
+- [x] TS2D28-07 — Prepare a separate reader compatible with native numerical categories without changing historical bounds.
 
 ## T1-S2D-27 — bounded trial on one Seestar copy
 

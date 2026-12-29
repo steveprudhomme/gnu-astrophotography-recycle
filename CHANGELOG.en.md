@@ -8,7 +8,9 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 - Add a separate reader accepting exact native numerical categories without converting logs.
 - Preserve the blocked S28 reader, thresholds and formulas; check their AST identity separately.
-- Illustrated FR/EN tutorial, chapter 98; tests and analyses pending.
+- Check 52 clean tests and the complete fictional analysis: 192 pairs and sixteen separate zeros.
+- Complete real JSON analysis; keep its values and interpretation in private reports.
+- No FITS inspection or new fit; publish the illustrated FR/EN tutorial, chapter 98, preserving the previous 97 chapters.
 
 ## 0.17.0-alpha.32 — retained cost asymmetry, 29 December 2026
 
