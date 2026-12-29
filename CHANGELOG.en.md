@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.35 — uncertainty evidence audit, 29 December 2026
+
+- Add a separate JSON reader linking declared conditions to recorded evidence.
+- Separate bound proximity, active constraints, stops and validity limits with explicit sources.
+- No new fit, gradient, covariance, threshold or historical change.
+- Illustrated FR/EN tutorial, chapter 100; tests and audits pending.
+
 ## 0.17.0-alpha.34 — retained direction tracks, 29 December 2026
 
 - Add a separate reader of nominal directions and retained parameters.
