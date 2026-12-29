@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.30](VERSION)**, équivalent Python `0.17.0a30`.
+**Version de développement : [0.17.0-alpha.31](VERSION)**, équivalent Python `0.17.0a31`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -48,14 +48,14 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 26 décembre 2026 depuis les sources de la version affichée :
+**Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a30
+0.17.0a31
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.30`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.31`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -105,6 +105,8 @@ Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) prépare le tr
 Le [protocole des hypothèses](docs/PREPARER-HYPOTHESES-T1.md) distingue les mécanismes à examiner.
 La [fonction distincte pour petits déplacements](docs/ESSAYER-FONCTION-PETITS-PAS-T1.md) a terminé ses 400 cellules fictives et 65 tests.
 L’[arrêt de l’ancien exécuteur](docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) reste conservé ; les photos réelles demandent un essai distinct.
+Le [guide de l’essai limité Seestar](docs/ESSAI-SEESTAR-PETITS-PAS-T1.md) présente le témoin fictif et le statut réel général.
+L’essai réel est terminé ; les détails restent privés et les décisions historiques sont conservées.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

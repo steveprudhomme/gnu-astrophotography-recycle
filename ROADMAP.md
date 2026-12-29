@@ -4,6 +4,54 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-27 — essai limité sur une copie Seestar
+
+Mandat du 29 décembre 2026. Publier le plan avant code et les sources avant sélection.
+Conserver S16, S25, S26, leurs seuils, grilles, erreurs et résultats.
+Ajouter un exécuteur distinct `examples/run_real_small_displacement_trial.py`.
+Réutiliser sans modification la primitive S26 et le contrat des quatre grilles S24.
+Reprendre exclusivement le protocole réel S24 existant, sa copie unique et ses quatre références conservées.
+Ne créer aucune référence, image, covariance, injection, association ou meilleure cellule.
+Un reçu local distinct lie le mandat au SHA du protocole, au chemin et au SHA de la copie sélectionnée.
+Ce reçu ne change pas `execution_authorized=false` dans S24 ni les refus S25/S26.
+Vérifier reçu, filiation JSON et sources avant empreinte FITS, en-tête ou pixels.
+Mêmes contextes, centres, masques, poids, départs, adaptateur rho S19, TRF/BVLS et tolérances.
+Niveaux 1 à 4, reference puis witness, deux zéros bilatéraux puis 48 cellules par couple.
+Garder le contrôle Q0 et le repère bilatéral 1e-6, baisse et égalité comprises.
+Maximum 400 ajustements et 16 décodages réels ; premier incident arrête toute phase dépendante.
+Avant le réel, tests synthétiques et parcours complet sur l'unique image fictive déjà locale.
+Ce témoin séparé a ses propres plafonds de 400 ajustements et 16 décodages.
+Aucune retouche après sélection, reprise scientifique ou nouveau témoin pour obtenir une réussite.
+Chaque phase : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio ; suivi du vrai processus.
+Synthèse JSON seule, 400 états et raisons conservés même après arrêt ; code 2 si incomplet.
+Copies C: existantes seulement ; aucun USB, D:, réseau d'analyse ou fouille générale.
+Nouveaux rapports, reçus et médias réels privés dans local/ ; exemples publics synthétiques seulement.
+
+- [x] TS2D27-01 — Coordinateur : plan publié, empreintes historiques, sélection JSON et budget.
+- [x] TS2D27-02 — Agent scientifique : seul nouvel exécuteur, GPL et commentaires FR/EN ; contrat d'autorisation distinct.
+- [x] TS2D27-03 — Agent vérification : tests/test_real_small_displacement_trial.py ; revue des gardes et reçus, sans pixels.
+- [x] TS2D27-04 — Agent documentaire : guide ESSAI-SEESTAR-PETITS-PAS-T1 FR/EN, chapitre 96 et schéma décrit.
+- [x] TS2D27-05 — Coordinateur : SemVer alpha.31 / 0.17.0a31, sources publiées, témoin puis essai réel surveillé.
+- [x] TS2D27-06 — Coordinateur : bilan honnête, audit, documentation FR/EN, PR et GitHub vérifiés.
+
+Préserver les 95 chapitres précédents. Manuel DITA et commande gar inchangés.
+Appliquer les normes de rédaction du projet sans conformité ou essai débutant inventé.
+Les revues internes ne constituent pas une validation scientifique indépendante.
+Un échec conservé est un résultat ; ne pas réadmettre une ancienne mesure ou annoncer un nouveau candidat.
+Pas de tag ou release automatique. Contrôler le quota entre étapes ; arrêt sûr à 50 % restant.
+
+**Bilan S27, 29 décembre 2026.** Sources gelées et publiées `7f251684` avant sélection.
+Les 87 tests propres et le témoin fictif complet passent : 400 cellules, seize portes zéro et seize décodages.
+Essai réel borné terminé ; nouvelles mesures, reçus et détails restent privés dans `local/s2d27-control/`.
+Les revues internes contrôlent les journaux conservés, sans nouveau calcul ou validation scientifique externe.
+Les seuils, sources historiques et 95 chapitres restent conservés ; le chapitre 96 accompagne cette livraison.
+Le [guide illustré](docs/ESSAI-SEESTAR-PETITS-PAS-T1.md) explique la reproduction fictive et les limites.
+La surveillance Python suit le vrai processus ; elle ne constitue pas une isolation du système.
+Aucune ancienne mesure réadmise, incertitude instrumentale qualifiée ou candidature nouvelle.
+
+**Suite.** Examiner les preuves privées avant de proposer une nouvelle expérience distincte.
+Aucune reprise scientifique, modification de seuil ou fouille générale implicite.
+
 ## T1-S2D-26 — ajouter une fonction distincte pour les petits déplacements
 
 **Mandat du 26 décembre 2026.** Réaliser TS2D25-07 ; préserver le source, les erreurs et l’arrêt S25.

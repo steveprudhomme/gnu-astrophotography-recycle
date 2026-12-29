@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.30](VERSION)**, Python equivalent `0.17.0a30`.
+**Development version: [0.17.0-alpha.31](VERSION)**, Python equivalent `0.17.0a31`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -48,14 +48,14 @@ Check the version:
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Excerpt from real output**, version command checked on 26 December 2026 from the sources of the displayed version:
+**Excerpt from real output**, version command checked on 29 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a30
+0.17.0a31
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.30`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.31`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -105,6 +105,8 @@ The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 wo
 The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
 The [distinct smaller-displacement function](docs/en/ESSAYER-FONCTION-PETITS-PAS-T1.md) completed its 400 fictional cells and 65 tests.
 The [old executor stop](docs/en/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) remains preserved; real photos require a separate trial.
+The [bounded Seestar trial guide](docs/en/ESSAI-SEESTAR-PETITS-PAS-T1.md) presents the fictional control and general real status.
+The real trial completed; details stay private and historical decisions remain preserved.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

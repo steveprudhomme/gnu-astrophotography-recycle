@@ -5,6 +5,54 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-27 — bounded trial on one Seestar copy
+
+Mandate of 29 December 2026. Publish the plan before code and sources before selection.
+Preserve S16, S25, S26, their thresholds, grids, errors and results.
+Add a separate executor: `examples/run_real_small_displacement_trial.py`.
+Reuse the unchanged S26 primitive and four-grid S24 contract.
+Use only the existing real S24 protocol, its single local copy and four retained baselines.
+Create no baseline, image, covariance, injection, association or best cell.
+A separate local receipt binds the mandate to the protocol SHA and selected copy path and SHA.
+This receipt changes neither S24 execution_authorized=false nor S25/S26 refusals.
+Check receipt, JSON lineage and sources before FITS hashing, headers or pixels.
+Keep contexts, centres, masks, weights, starts, S19 rho adapter, TRF/BVLS and tolerances.
+Levels 1 to 4, reference then witness, two bilateral zeros then 48 cells per pair.
+Retain Q0 reconstruction and bilateral 1e-6 marker, including decreases and equality.
+At most 400 real fits and sixteen decodes; the first incident stops all dependent phases.
+Before real data, run synthetic tests and the complete existing fictional-image workflow.
+This separate control has its own cap of 400 fits and sixteen decodes.
+No post-selection edit, scientific retry or alternate witness to obtain success.
+Each phase: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB; monitor the actual process.
+JSON-only summary retains 400 states and reasons even after a stop; code 2 if incomplete.
+Existing C: copies only; no USB, D:, analysis network or general archive search.
+New real reports, receipts and media stay private in local/; public examples remain synthetic.
+
+- [x] TS2D27-01 — Coordinator: published plan, historical hashes, JSON selection and budget.
+- [x] TS2D27-02 — Science agent: new executor only, GPL and FR/EN comments; separate authorization contract.
+- [x] TS2D27-03 — Verification agent: tests/test_real_small_displacement_trial.py; guard and receipt review without pixels.
+- [x] TS2D27-04 — Documentation agent: ESSAI-SEESTAR-PETITS-PAS-T1 guide in FR/EN, chapter 96 and described diagram.
+- [x] TS2D27-05 — Coordinator: SemVer alpha.31 / 0.17.0a31, published sources, monitored fictional then real trial.
+- [x] TS2D27-06 — Coordinator: honest outcome, audit, FR/EN documentation, verified PR and GitHub.
+
+Preserve the previous 95 chapters. Keep the DITA manual and gar command unchanged.
+Apply project writing rules without invented conformity or beginner testing.
+Internal reviews are not independent scientific validation.
+A retained failure is an outcome; readmit no historical measurement and announce no new candidate.
+No automatic tag or release. Check quota between stages; stop safely at 50% remaining.
+
+**S27 outcome, 29 December 2026.** Sources frozen and published at `7f251684` before selection.
+All 87 clean tests and the complete fictional control pass: 400 cells, sixteen zero gates and sixteen decodes.
+Bounded real trial completed; new measurements, receipts and details stay private in `local/s2d27-control/`.
+Internal reviews check retained logs without new computation or external scientific validation.
+Historical thresholds, sources and 95 chapters remain preserved; chapter 96 accompanies this change.
+The [illustrated guide](docs/en/ESSAI-SEESTAR-PETITS-PAS-T1.md) explains fictional reproduction and limits.
+Python monitoring follows the actual process; it is not system isolation.
+No historical measurement readmitted, instrumental uncertainty qualified or new candidate.
+
+**Next.** Examine private evidence before proposing a separate experiment.
+No implied scientific retry, threshold change or general archive search.
+
 ## T1-S2D-26 — add a distinct function for smaller displacements
 
 **Mandate of 26 December 2026.** Implement TS2D25-07; preserve S25 source, errors and stop.
