@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-28: `0.17.0-alpha.32` / `0.17.0a32`.** Separate JSON diagnostic of opposite costs without new fits or images. Historical sources, thresholds and results preserved. Outcome pending; no new `gar` command, covariance, admission, tag or release.
+
 **S2D-27: `0.17.0-alpha.31` / `0.17.0a31`.** Separate contract for a bounded real trial, preceded by its fictional control. No historical change, new `gar` command, tag or release. All 87 clean tests pass and the fictional control is complete. Bounded real trial completed; details private, without readmission or instrumental qualification.
 
 **S2D-26: `0.17.0-alpha.30` / `0.17.0a30`.** New domain contract, separate primitive and executor. Historical sources, parameters, thresholds and S25 stop preserved. All 65 clean tests pass; 400 fictional cells computed and sixteen decodes monitored. Real photos refused; no instrumental precision qualified. No new `gar` command, covariance, admission, tag or release.

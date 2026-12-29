@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.32 — asymétrie des coûts conservés, 29 décembre 2026
+
+- Ajouter un lecteur JSON distinct pour les coûts aux déplacements opposés.
+- Conserver séparément les zéros, les composantes paires et impaires et les inconnues.
+- Aucun nouvel ajustement, pixel, covariance, seuil ou changement historique.
+- Tutoriel illustré FR/EN, chapitre 97 ; tests et analyses en attente.
+
 ## 0.17.0-alpha.31 — essai limité Seestar, 29 décembre 2026
 
 - Ajouter un exécuteur distinct avec reçu liant le protocole et la copie autorisée.

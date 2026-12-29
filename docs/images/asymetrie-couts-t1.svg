@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Comparer deux côtés / Compare two sides</title>
+<desc id="desc">Schéma conceptuel sans valeur de coût mesurée inventée. Deux changements de coût opposés partagent leur propre référence. Leur demi-différence donne O, qui change de signe si les côtés sont échangés ; leur demi-somme donne E, inchangée. Les zéros restent séparés, non soustraits ou recentrés. Le quotient O sur la longueur du déplacement ne constitue pas un gradient mesuré. Les quotients impossibles restent inconnus. Le contrat conserve cent quatre-vingt-douze paires et seize zéros sans nouvel ajustement. / Conceptual diagram without invented measured cost values. Opposite cost changes share their own reference. Their half-difference gives O, which flips sign when sides switch; their half-sum gives unchanged E. Zeros stay separate without subtraction or recentering. O divided by displacement length is not a measured gradient. Undefined quotients stay unknown. The contract retains one hundred ninety-two pairs and sixteen zeros without a new fit.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Comparer les deux côtés</text>
+<text x="34" y="80" font-size="26">Compare the two sides</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. Deux côtés / Two sides</text>
+<text x="54" y="184">ΔQ(+h) et ΔQ(-h) / ΔQ(+h) and ΔQ(-h)</text>
+<text x="54" y="216">Même référence Qref / Same reference Qref</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. Impaire / Odd component</text>
+<text x="54" y="344">O = (ΔQ(+h) - ΔQ(-h)) / 2</text>
+<text x="54" y="376">Changer de côté inverse O / Switching sides flips O</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Paire / Even component</text>
+<text x="54" y="504">E = (ΔQ(+h) + ΔQ(-h)) / 2</text>
+<text x="54" y="536">Changer de côté garde E / Switching sides keeps E</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Zéros séparés / Separate zeros</text>
+<text x="54" y="664">Zéros conservés / Zeros retained</text>
+<text x="54" y="696">Ni soustraits ni recentrés / Not subtracted or centered</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Quotients / Quotients</text>
+<text x="54" y="824">O / ||h|| : pas un gradient / Not a gradient</text>
+<text x="54" y="856">Division impossible : inconnue / Unknown if undefined</text>
+<text x="34" y="936" font-size="23" font-weight="bold">192 paires / 16 zéros : contrat / Contract</text>
+<text x="34" y="974">Aucun nouvel ajustement / No new fit</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>
