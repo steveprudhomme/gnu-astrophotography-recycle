@@ -4,6 +4,60 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-28 — examiner l’asymétrie des coûts enregistrés
+
+Mandat du 29 décembre 2026. Publier le plan avant code et les sources avant l’analyse sélectionnée.
+Lire uniquement les JSON S27 conservés, fictifs puis réels, avec leurs protocoles et reçus.
+Ajouter `examples/inspect_cost_asymmetry.py`, avec bibliothèque standard uniquement.
+Aucun FITS, pixel, ancien module, import numérique, modèle, gradient, covariance ou nouvel ajustement.
+Conserver les seuils, références, coûts, zéros, nuisances, statuts et sources historiques.
+
+**Contrat mathématique fixé.** Pour chaque niveau, rôle et groupe, associer les déplacements exactement opposés.
+Choisir le côté positif par dx>0, ou dx=0 et dy>0 ; conserver les douze paires par problème.
+Les 192 paires couvrent les 384 cellules non nulles ; les seize zéros restent séparés.
+Conserver les positions répétées entre niveaux et leur filiation ; ne pas les traiter comme observations indépendantes.
+Utiliser les variations de coût brutes enregistrées, relatives à leur propre référence Qref.
+Composante impaire O=(ΔQ(+h)−ΔQ(−h))/2 ; composante paire E=(ΔQ(+h)+ΔQ(−h))/2.
+Conserver les coûts des zéros séparément ; ne pas les soustraire ou recentrer les résultats.
+Donner le quotient directionnel O/||h||, sans le nommer gradient mesuré ou ajuster une pente.
+Comparer E à la prévision quadratique conservée si disponible et symétrique ; conserver sinon la raison.
+Donner |O|/|E| si E non nul ; une division impossible reste inconnue, jamais zéro inventé.
+La tolérance 1e-10 relative sert seulement au contrôle de cohérence numérique des preuves, pas à une admission scientifique.
+Ne fixer aucun seuil d’asymétrie, meilleure direction, domaine de localité ou nouvelle qualification.
+Une composante impaire peut motiver une hypothèse ; elle ne démontre pas une cause physique ou numérique.
+
+**Interface.** `analyze SUMMARY --expected-summary-sha HEX --protocol PROTOCOL --expected-protocol-sha HEX --authorization AUTH --expected-authorization-sha HEX --output OUT`.
+Valider schémas, clôture des empreintes, autorisation, identités, quatre grilles et références propres avant les quotients.
+Refuser les paires absentes, doublons, valeurs non finies ou preuves modifiées ; conserver les raisons sans résultat favorable forcé.
+Écrire un rapport JSON et Markdown FR/EN dans un dossier neuf ; code 2 pour une analyse incomplète.
+Les comparaisons portent sur chaque problème séparé ; aucun coût absolu de références différentes n’est soustrait.
+
+- [x] TS2D28-01 — Coordinateur : plan publié, sélection JSON exacte, empreintes et budget.
+- [x] TS2D28-02 — Agent scientifique : seul nouveau lecteur Python, GPL et commentaires FR/EN.
+- [x] TS2D28-03 — Agent vérification : tests/test_cost_asymmetry.py, preuves algébriques synthétiques et revue JSON indépendante.
+- [x] TS2D28-04 — Agent documentaire : guide ASYMETRIE-COUTS-T1 FR/EN, chapitre 97 et schéma conceptuel décrit.
+- [x] TS2D28-05 — Coordinateur : SemVer alpha.32 / 0.17.0a32, sources publiées, tests propres et arrêt fictif conservé ; analyse réelle non lancée.
+- [x] TS2D28-06 — Coordinateur : interprétation bornée, audit, documentation FR/EN, PR et GitHub vérifiés.
+
+Préserver les 96 chapitres précédents. Sources/tests gelés avant les analyses sélectionnées, arrêt au premier incident sans retouche scientifique.
+Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio ; suivi du vrai processus.
+Copies C: seulement, sans USB, D:, réseau d’analyse ou traitement général.
+Nouveaux rapports et détails réels privés dans local/ ; publications illustrées synthétiques et statut réel générique seulement.
+Appliquer les règles de rédaction FR/EN sans conformité globale ou essai débutant inventé.
+Manuel DITA et commande gar inchangés ; aucun tag, release, candidat ou réadmission implicite.
+Contrôler le quota entre étapes ; arrêter au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S28, 29 décembre 2026 : bloqué.** Plan publié `f9d2cfe0` ; gel final publié `40c19961` avant analyse sélectionnée.
+Les 26 tests propres passent ; le témoin JSON fictif retourne le code 2 avant toute paire et avant création du rapport.
+Le lecteur impose un type entier aux indicateurs linéaires de bornes ; S27 les sérialise légitimement aussi en flottants.
+Les fixtures utilisaient des entiers ; les tests n’avaient pas couvert cette représentation native.
+Ce blocage logiciel ne constitue pas un échec instrumental ni un résultat d’asymétrie.
+Aucune paire sélectionnée calculée, aucun rapport réel analysé, aucun FITS inspecté ou nouvel ajustement.
+Les sources, l’erreur et les preuves restent conservées dans `local/s2d28-control/` ; aucun correctif ou rejeu après sélection.
+Le [guide illustré](docs/ASYMETRIE-COUTS-T1.md) et le chapitre 97 décrivent ce bilan et les limites des tests.
+
+- [ ] TS2D28-07 — Préparer un lecteur distinct compatible avec les catégories numériques natives, sans changer les bornes historiques.
+
 ## T1-S2D-27 — essai limité sur une copie Seestar
 
 Mandat du 29 décembre 2026. Publier le plan avant code et les sources avant sélection.

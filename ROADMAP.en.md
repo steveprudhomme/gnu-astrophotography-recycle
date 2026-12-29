@@ -5,6 +5,60 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-28 — examine retained cost asymmetry
+
+Mandate of 29 December 2026. Publish the plan before code and sources before selected analysis.
+Read retained S27 JSON only, fictional then real, with protocols and authorization receipts.
+Add `examples/inspect_cost_asymmetry.py` using the standard library only.
+No FITS, pixels, historical module, numerical import, model, gradient, covariance or new fit.
+Preserve historical thresholds, references, costs, zeros, nuisance parameters, statuses and sources.
+
+**Fixed mathematical contract.** Pair exactly opposite offsets within each level, role and group.
+Choose the positive side by dx>0, or dx=0 and dy>0; retain twelve pairs per problem.
+The 192 pairs cover 384 nonzero cells; sixteen zeros remain separate.
+Retain repeated positions across levels and their lineage; do not treat them as independent observations.
+Use recorded raw cost changes relative to their own Qref.
+Odd component O=(ΔQ(+h)−ΔQ(−h))/2; even component E=(ΔQ(+h)+ΔQ(−h))/2.
+Keep zero costs separate; do not subtract them or recenter results.
+Give the directional quotient O/||h|| without naming it a measured gradient or fitting a slope.
+Compare E with the retained quadratic prediction when available and symmetric; retain the reason otherwise.
+Give |O|/|E| when E is nonzero; an impossible division stays unknown, never an invented zero.
+The relative 1e-10 tolerance checks evidence consistency only, not scientific admission.
+Set no asymmetry threshold, best direction, locality domain or new qualification.
+An odd component may motivate a hypothesis; it proves no physical or numerical cause.
+
+**Interface.** `analyze SUMMARY --expected-summary-sha HEX --protocol PROTOCOL --expected-protocol-sha HEX --authorization AUTH --expected-authorization-sha HEX --output OUT`.
+Validate schemas, hash closure, authorization, identities, four grids and own references before quotients.
+Refuse missing pairs, duplicates, nonfinite values or changed evidence; retain reasons without forcing favorable results.
+Write JSON and FR/EN Markdown reports in a fresh directory; code 2 for incomplete analysis.
+Compare problems separately; never subtract absolute costs from different references.
+
+- [x] TS2D28-01 — Coordinator: published plan, exact JSON selection, hashes and budget.
+- [x] TS2D28-02 — Science agent: new Python reader only, GPL and FR/EN comments.
+- [x] TS2D28-03 — Verification agent: tests/test_cost_asymmetry.py, synthetic algebra proofs and independent JSON review.
+- [x] TS2D28-04 — Documentation agent: ASYMETRIE-COUTS-T1 guide FR/EN, chapter 97 and described conceptual diagram.
+- [x] TS2D28-05 — Coordinator: SemVer alpha.32 / 0.17.0a32, published sources, clean tests and retained fictional stop; real analysis not started.
+- [x] TS2D28-06 — Coordinator: bounded interpretation, audit, FR/EN documentation, verified PR and GitHub.
+
+Preserve the previous 96 chapters. Freeze sources/tests before selected analyses; stop on first incident without scientific edits.
+Per analysis: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB; monitor the actual process.
+C: copies only; no USB, D:, analysis network or general processing.
+New real reports and details stay private in local/; publish synthetic illustrations and generic real status only.
+Apply FR/EN writing rules without invented global conformity or beginner testing.
+Keep DITA manual and gar unchanged; no implied tag, release, candidate or readmission.
+Check quota between stages; stop safely at 50% remaining without artificial consumption.
+
+**S28 outcome, 29 December 2026: blocked.** Plan published at `f9d2cfe0`; final freeze published at `40c19961` before selected analysis.
+All 26 clean tests pass; the fictional JSON control returns code 2 before any pair or report creation.
+The reader requires integer linear-bound indicators; S27 legitimately also serializes them as floats.
+Fixtures used integers; tests had not covered this native representation.
+This software stop is neither instrumental failure nor an asymmetry result.
+No selected pair computed, real report analyzed, FITS inspected or new fit.
+Sources, error and evidence remain in `local/s2d28-control/`; no post-selection fix or retry.
+The [illustrated guide](docs/en/ASYMETRIE-COUTS-T1.md) and chapter 97 explain this outcome and test limitations.
+
+- [ ] TS2D28-07 — Prepare a separate reader compatible with native numerical categories without changing historical bounds.
+
 ## T1-S2D-27 — bounded trial on one Seestar copy
 
 Mandate of 29 December 2026. Publish the plan before code and sources before selection.

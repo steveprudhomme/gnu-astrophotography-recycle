@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.32 — retained cost asymmetry, 29 December 2026
+
+- Add a separate JSON reader for costs at opposite offsets.
+- Keep zeros, even and odd components and unknowns separate.
+- No new fit, pixels, covariance, threshold or historical change.
+- Check 26 clean tests, then preserve fictional-ledger refusal before pair computation.
+- The reader requires integers for native indicators also serialized as floats; fixtures missed this case.
+- No selected asymmetry result; real analysis not started, without post-selection fixes or retries.
+- Add the illustrated FR/EN tutorial, chapter 97; preserve the previous 96 chapters.
+
 ## 0.17.0-alpha.31 — bounded Seestar trial, 29 December 2026
 
 - Add a separate executor with a receipt binding the protocol and authorized copy.
