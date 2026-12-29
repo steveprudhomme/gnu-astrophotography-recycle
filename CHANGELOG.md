@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.34 — suivi des directions enregistrées, 29 décembre 2026
+
+- Ajouter un lecteur distinct des directions nominales et paramètres conservés.
+- Préserver les coûts, zéros, types natifs, seuils, références et résultats historiques.
+- Comparaisons descriptives seulement, sans nouvel ajustement ou gradient.
+- Tutoriel illustré FR/EN, chapitre 99 ; tests et analyses en attente.
+
 ## 0.17.0-alpha.33 — lecteur distinct compatible natif, 29 décembre 2026
 
 - Ajouter un lecteur distinct acceptant les catégories numériques natives exactes, sans convertir les journaux.
