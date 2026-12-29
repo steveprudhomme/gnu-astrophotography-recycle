@@ -34,12 +34,12 @@ Parameter comparison may guide a hypothesis; it proves no cause or instrumental 
 Write JSON and FR/EN Markdown reports in a fresh directory; code 2 for incomplete analysis or invalid evidence.
 Analyze the existing fictional data before real data, with sources/tests frozen; stop on first incident without workflow edits.
 
-- [ ] TS2D30-01 — Coordinator: published plan, exact selection and historical evidence.
-- [ ] TS2D30-02 — Science agent: new reader only, GPL and FR/EN comments, preserved arithmetic.
-- [ ] TS2D30-03 — Verification agent: tests/test_recorded_directions.py, nominal directions, signs, repeats, parameters and integrity.
-- [ ] TS2D30-04 — Documentation agent: SUIVRE-DIRECTIONS-T1 guide FR/EN, chapter 99 and described diagram.
-- [ ] TS2D30-05 — Coordinator: SemVer alpha.34 / 0.17.0a34, published sources, clean tests and monitored analyses.
-- [ ] TS2D30-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
+- [x] TS2D30-01 — Coordinator: published plan, exact selection and historical evidence.
+- [x] TS2D30-02 — Science agent: new reader only, GPL and FR/EN comments, preserved arithmetic.
+- [x] TS2D30-03 — Verification agent: tests/test_recorded_directions.py, nominal directions, signs, repeats, parameters and integrity.
+- [x] TS2D30-04 — Documentation agent: SUIVRE-DIRECTIONS-T1 guide FR/EN, chapter 99 and described diagram.
+- [x] TS2D30-05 — Coordinator: SemVer alpha.34 / 0.17.0a34, published sources, clean tests and monitored analyses.
+- [x] TS2D30-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
 
 Preserve the previous 98 chapters. Per analysis: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
 Monitor the actual process; Python guards are not system isolation.
@@ -47,6 +47,19 @@ C: copies only; no USB, D:, analysis network or general search; new real details
 Publish synthetic examples and generic real status only; invent no conformity or external validation.
 Keep DITA manual and gar unchanged; no tag/release, candidate, readmission or new threshold.
 Check quota between stages; stop safely at 50% remaining without artificial consumption.
+
+**S30 outcome, 29 December 2026.** Plan published at `ec5a67d3`; sources frozen and published at `fe944f7f` before selected analysis.
+All 69 clean tests pass; fictional JSON describes 48 four-level tracks, 192 pairs and sixteen separate zeros.
+The twelve nominal vectors per role and group remain distinct, including collinear vectors.
+Real tracks are complete; new parameter comparisons, values and interpretations stay private.
+Differences are signed, repeats descriptive and unknowns explicit.
+S29 formulas, references, masks, thresholds and historical results remain preserved.
+No FITS inspection, historical scientific engine execution, new model, fit, gradient or covariance.
+Internal reviews check evidence; they are not independent scientific validation.
+The [illustrated FR/EN guide](docs/en/SUIVRE-DIRECTIONS-T1.md) and chapter 99 accompany this delivery; 98 chapters remain intact.
+Private evidence stays in `local/s2d30-control/`; infer no cause, branch, preferred direction or new admission.
+
+**Next.** Use descriptive observations to propose a separate diagnostic without an implied new experiment.
 
 ## T1-S2D-29 — native numerical-indicator compatibility
 

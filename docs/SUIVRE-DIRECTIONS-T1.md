@@ -5,7 +5,7 @@
 **But.** Comparer les paramètres déjà enregistrés aux quatre niveaux, sans recalculer un modèle ou choisir une meilleure direction.
 Ce guide accompagne `0.17.0-alpha.34`, équivalent de paquet `0.17.0a34`.
 Le [plan S30](../ROADMAP.md#t1-s2d-30--suivre-les-directions-et-les-paramètres-conservés) fixe le contrat avant code.
-**État : préparation documentaire ; tests et analyses sélectionnées en attente.** Aucun résultat favorable n’est présumé.
+**État : suivis JSON fictifs et réels terminés.** Les nouveaux détails réels restent privés ; aucune qualification instrumentale n’est déduite.
 
 Ce parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but diffère du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -197,8 +197,36 @@ Le [journal public](../JOURNAL-CANDIDATS.md) garde ses trois associations plausi
 Cette analyse ne crée aucun candidat et ne lance aucune fouille ou nouvelle expérience d’image.
 La commande reste expérimentale hors `gar` ; le manuel DITA conserve sa portée.
 
-## 6. Bilan
+## 6. Bilan du 29 décembre 2026
 
-**En attente.** Les tests et analyses sélectionnées doivent terminer avant d’ajouter leurs résultats vérifiés.
-Les comptes du contrat sont des attendus, pas encore des résultats observés.
-Les revues internes restent distinctes d’une validation scientifique externe.
+**Suivis fictifs complets.** La copie propre passe `69` tests.
+Les contrôles de tests concernant l’inspection des chemins sont renforcés avant le gel.
+Les sources `fe944f7ff401dd64a6133292c3120df7933ed700` sont publiées avant les analyses sélectionnées et restent gelées pendant celles-ci.
+L’analyse fictive termine avec le code `0` ; deux revues internes fictives sont terminées sans blocage signalé.
+Ces revues ne constituent pas une validation scientifique externe.
+
+| Résultat observé sur les JSON fictifs | Nombre |
+|---|---:|
+| Suivis nominaux conservés | `48` |
+| Niveaux par suivi | `4` |
+| Paires comparées | `192` |
+| Cellules non nulles couvertes | `384` |
+| Zéros gardés séparément | `16` |
+| Clés distinctes rôle/groupe/déplacement | `292` |
+| Occurrences conservées, zéros compris | `400` |
+| Occurrences répétées | `108` |
+| Différences entre champs fictifs répétés comparés | `0` |
+| Empreintes liées contrôlées et inchangées | `145` |
+
+Ces résultats décrivent les champs effectivement comparés sur ce jeu fictif, pas une identité générale pour toutes les données.
+Les identifiants colinéaires restent distincts ; aucune occurrence répétée ne devient une observation indépendante.
+Les formes, coefficients, contraintes et diagnostics sont relus depuis les rapports, sans nouveau modèle ou ajustement.
+Les différences signées restent descriptives, sans score de saut, changement de branche classé ou cause démontrée.
+Les coefficients ne deviennent pas une photométrie calibrée ; aucun gradient ou covariance nouvelle n’est calculé.
+Les zéros restent bruts et séparés ; aucun seuil, meilleur déplacement ou nouvelle admission n’est choisi.
+Les sources, erreurs, résultats et anciens refus S27/S28/S29 restent conservés.
+
+**Statut réel public : suivis des JSON terminés.** Aucun autre détail réel n’est publié dans ce guide.
+Les nouveaux rapports, valeurs et médias réels restent privés ; ils ne sont pas ouverts pour rédiger cette page.
+Aucune précision instrumentale, trajectoire céleste ou identité d’objet n’est qualifiée par ce statut.
+Les trois associations plausibles du journal restent non confirmées ; aucun nouveau candidat ou nouvelle découverte n’est annoncé.

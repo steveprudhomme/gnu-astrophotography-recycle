@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-30: `0.17.0-alpha.34` / `0.17.0a34`.** Separate JSON direction and parameter tracks without merging collinear orientations or choosing a best result. Outcome pending; no new fit, pixels, threshold, covariance, `gar` command, tag or release.
+**S2D-30: `0.17.0-alpha.34` / `0.17.0a34`.** Separate JSON direction and parameter tracks without merging collinear orientations or choosing a best result. All 69 clean tests pass and fictional and real JSON tracks are complete, with real details private; no new fit, pixels, threshold, covariance, `gar` command, tag or release.
 
 **S2D-29: `0.17.0-alpha.33` / `0.17.0a33`.** Native representations recognized by a separate reader without changing physical categories or arithmetic. Blocked S28 preserved; 52 clean tests and fictional and real JSON analyses complete, with real details private. No new fit, pixels, threshold, covariance, `gar` command, tag or release.
 

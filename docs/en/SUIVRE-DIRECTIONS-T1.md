@@ -5,7 +5,7 @@
 **Purpose.** Compare parameters already recorded across four levels without recalculating a model or choosing a better direction.
 This guide accompanies `0.17.0-alpha.34`, package equivalent `0.17.0a34`.
 The [S30 plan](../../ROADMAP.en.md#t1-s2d-30--follow-retained-directions-and-parameters) fixes the contract before code.
-**Status: documentation preparation; tests and selected analyses pending.** No favorable result is assumed.
+**Status: fictional and real JSON traces complete.** New real details stay private; no instrumental qualification is inferred.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no school level or beginner trial has been verified.
@@ -197,8 +197,36 @@ The [public journal](../../JOURNAL-CANDIDATS.en.md) keeps its three plausible kn
 This analysis creates no candidate and starts no archive search or new image experiment.
 The command stays experimental outside `gar`; the DITA manual keeps its scope.
 
-## 6. Outcome
+## 6. Outcome of 29 December 2026
 
-**Pending.** Tests and selected analyses must finish before their verified results are added.
-Contract counts are expectations, not yet observed results.
-Internal reviews stay distinct from external scientific validation.
+**Fictional traces complete.** The clean copy passes `69` tests.
+Test checks concerning path inspection are strengthened before freezing.
+Sources `fe944f7ff401dd64a6133292c3120df7933ed700` are published before selected analyses and stay frozen throughout them.
+Fictional analysis finishes with code `0`; two internal fictional reviews are complete without a reported blocker.
+These reviews are not external scientific validation.
+
+| Observed result on fictional JSON files | Count |
+|---|---:|
+| Retained nominal traces | `48` |
+| Levels per trace | `4` |
+| Compared pairs | `192` |
+| Covered nonzero cells | `384` |
+| Zeros kept separate | `16` |
+| Distinct role/group/offset keys | `292` |
+| Retained occurrences, including zeros | `400` |
+| Repeated occurrences | `108` |
+| Differences among compared repeated fictional fields | `0` |
+| Linked hashes checked and unchanged | `145` |
+
+These results describe fields actually compared on this fictional dataset, not general identity for all data.
+Collinear identifiers stay distinct; no repeated occurrence becomes an independent observation.
+Shapes, coefficients, constraints and diagnostics are read from reports without a new model or fit.
+Signed differences stay descriptive without a jump score, classified branch change or demonstrated cause.
+Coefficients do not become calibrated photometry; no new gradient or covariance is calculated.
+Zeros stay raw and separate; no threshold, best offset or new admission is selected.
+S27/S28/S29 historical sources, errors, results and refusals stay retained.
+
+**Public real status: JSON traces complete.** No other real detail is published in this guide.
+New real reports, values and media stay private; they are not opened to write this page.
+This status qualifies no instrumental precision, celestial trajectory or object identity.
+The journal’s three plausible associations stay unconfirmed; no new candidate or discovery is announced.

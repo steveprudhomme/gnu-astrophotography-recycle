@@ -9,7 +9,9 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 - Add a separate reader of nominal directions and retained parameters.
 - Preserve costs, zeros, native types, thresholds, references and historical results.
 - Descriptive comparisons only, without new fits or gradients.
-- Illustrated FR/EN tutorial, chapter 99; tests and analyses pending.
+- Check 69 clean tests and 48 four-level fictional tracks with 192 pairs and sixteen separate zeros.
+- Complete real JSON tracks; keep new values and their interpretation in private reports.
+- Publish the illustrated FR/EN tutorial, chapter 99; preserve the previous 98 chapters.
 
 ## 0.17.0-alpha.33 — separate native-compatible reader, 29 December 2026
 

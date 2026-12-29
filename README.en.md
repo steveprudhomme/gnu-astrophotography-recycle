@@ -110,6 +110,8 @@ The real trial completed; details stay private and historical decisions remain p
 The historical [asymmetry reader](docs/en/ASYMETRIE-COUTS-T1.md) retains its format stop.
 The [native-compatible reader](docs/en/ASYMETRIE-NATIVE-T1.md) completed fictional and real JSON analyses without new fits.
 New real values stay private; historical decisions remain preserved.
+The [direction and parameter tracks](docs/en/SUIVRE-DIRECTIONS-T1.md) are complete on fictional and real JSON without new fits.
+New real comparisons stay private; repetitions do not become independent observations.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

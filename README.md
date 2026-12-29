@@ -110,6 +110,8 @@ L’essai réel est terminé ; les détails restent privés et les décisions hi
 L’ancien [lecteur d’asymétrie](docs/ASYMETRIE-COUTS-T1.md) conserve son arrêt de format.
 Le [lecteur compatible natif](docs/ASYMETRIE-NATIVE-T1.md) a terminé les analyses JSON fictive et réelle, sans nouvel ajustement.
 Les nouvelles valeurs réelles restent privées ; les décisions historiques sont conservées.
+Le [suivi des directions et paramètres](docs/SUIVRE-DIRECTIONS-T1.md) est terminé sur les JSON fictifs et réels, sans nouvel ajustement.
+Les nouvelles comparaisons réelles restent privées ; les répétitions ne deviennent pas des observations indépendantes.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

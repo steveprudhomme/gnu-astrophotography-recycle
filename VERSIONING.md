@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-30 : `0.17.0-alpha.34` / `0.17.0a34`.** Suivi JSON distinct des directions et paramètres, sans fusion des orientations colinéaires ni choix de meilleur résultat. Bilan en attente ; aucun nouveau fit, pixel, seuil, covariance, commande `gar`, tag ou release.
+**S2D-30 : `0.17.0-alpha.34` / `0.17.0a34`.** Suivi JSON distinct des directions et paramètres, sans fusion des orientations colinéaires ni choix de meilleur résultat. 69 tests propres et suivis JSON fictifs et réels terminés, avec détails réels privés ; aucun nouveau fit, pixel, seuil, covariance, commande `gar`, tag ou release.
 
 **S2D-29 : `0.17.0-alpha.33` / `0.17.0a33`.** Représentations natives reconnues par un lecteur séparé, sans changement des catégories physiques ou de l’arithmétique. S28 bloqué conservé ; 52 tests propres et analyses JSON fictive et réelle terminés, avec détails réels privés. Aucun nouveau fit, pixel, seuil, covariance, commande `gar`, tag ou release.
 

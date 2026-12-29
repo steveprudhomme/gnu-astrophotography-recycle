@@ -33,12 +33,12 @@ Une comparaison de paramètres peut orienter une hypothèse ; elle ne démontre 
 Rapport JSON et Markdown FR/EN dans un dossier neuf ; code 2 si incomplet ou preuves invalides.
 Analyser d’abord le fictif existant, puis le réel, avec sources/tests gelés ; arrêt au premier incident sans retouche du parcours.
 
-- [ ] TS2D30-01 — Coordinateur : plan publié, sélection exacte et preuves historiques.
-- [ ] TS2D30-02 — Agent scientifique : seul nouveau lecteur, GPL et commentaires FR/EN, même arithmétique conservée.
-- [ ] TS2D30-03 — Agent vérification : tests/test_recorded_directions.py, directions nominales, signes, répétitions, paramètres et intégrité.
-- [ ] TS2D30-04 — Agent documentaire : guide SUIVRE-DIRECTIONS-T1 FR/EN, chapitre 99 et schéma décrit.
-- [ ] TS2D30-05 — Coordinateur : SemVer alpha.34 / 0.17.0a34, sources publiées, tests propres et analyses surveillées.
-- [ ] TS2D30-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
+- [x] TS2D30-01 — Coordinateur : plan publié, sélection exacte et preuves historiques.
+- [x] TS2D30-02 — Agent scientifique : seul nouveau lecteur, GPL et commentaires FR/EN, même arithmétique conservée.
+- [x] TS2D30-03 — Agent vérification : tests/test_recorded_directions.py, directions nominales, signes, répétitions, paramètres et intégrité.
+- [x] TS2D30-04 — Agent documentaire : guide SUIVRE-DIRECTIONS-T1 FR/EN, chapitre 99 et schéma décrit.
+- [x] TS2D30-05 — Coordinateur : SemVer alpha.34 / 0.17.0a34, sources publiées, tests propres et analyses surveillées.
+- [x] TS2D30-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
 
 Préserver les 98 chapitres précédents. Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
 Surveiller le processus réel ; les gardes Python ne constituent pas une isolation du système.
@@ -46,6 +46,19 @@ Copies C: seulement, sans USB, D:, réseau d’analyse ou fouille générale ; n
 Publier les exemples synthétiques et le seul statut réel général ; aucune conformité ou validation externe inventée.
 Manuel DITA et commande gar inchangés ; aucun tag/release, candidat, réadmission ou seuil nouveau.
 Contrôler le quota entre étapes ; arrêt sûr à 50 % restant sans consommation artificielle.
+
+**Bilan S30, 29 décembre 2026.** Plan publié `ec5a67d3` ; sources gelées et publiées `fe944f7f` avant analyse sélectionnée.
+Les 69 tests propres passent ; le témoin JSON décrit 48 suivis de quatre niveaux, 192 paires et seize zéros séparés.
+Les douze vecteurs nominaux par rôle et groupe restent distincts, même lorsqu’ils sont colinéaires.
+Les suivis réels sont terminés ; nouveaux paramètres comparés, nombres et interprétations restent privés.
+Les différences sont signées, les répétitions descriptives et les valeurs inconnues explicites.
+Les formules S29, références, masques, seuils et résultats historiques restent conservés.
+Aucun FITS inspecté, ancien moteur scientifique exécuté, nouveau modèle, ajustement, gradient ou covariance.
+Les revues internes contrôlent les preuves ; elles ne constituent pas une validation scientifique indépendante.
+Le [guide illustré FR/EN](docs/SUIVRE-DIRECTIONS-T1.md) et le chapitre 99 accompagnent cette livraison ; 98 chapitres restent intacts.
+Preuves privées dans `local/s2d30-control/` ; aucune cause, branche, direction préférable ou nouvelle admission déduite.
+
+**Suite.** Utiliser les observations descriptives pour proposer un diagnostic distinct, sans nouvelle expérience implicite.
 
 ## T1-S2D-29 — compatibilité des indicateurs numériques natifs
 
