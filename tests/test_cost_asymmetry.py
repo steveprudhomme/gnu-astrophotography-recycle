@@ -358,4 +358,3 @@ def test_late_dependency_change_invalidates_published_analysis(module,workspace,
     with pytest.raises(ValueError):_analyze(module,paths,workspace/'out')
     result=json.loads((workspace/'out/analysis.json').read_text(encoding='utf-8'))
     assert result['exit_code']==2 and not result['complete'] and not result['products_valid']
-
