@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-28 : `0.17.0-alpha.32` / `0.17.0a32`.** Diagnostic JSON séparé des coûts opposés, sans nouvel ajustement ou image. Sources, seuils et résultats historiques préservés. Bilan en attente ; aucune nouvelle commande `gar`, covariance, admission, tag ou release.
+**S2D-28 : `0.17.0-alpha.32` / `0.17.0a32`.** Diagnostic JSON séparé des coûts opposés, sans nouvel ajustement ou image. Sources, seuils et résultats historiques préservés. 26 tests propres réussis ; lecteur bloqué avant les paires sur le format des indicateurs de bornes. Analyse réelle non lancée ; aucune nouvelle commande `gar`, covariance, admission, tag ou release.
 
 **S2D-27 : `0.17.0-alpha.31` / `0.17.0a31`.** Contrat distinct pour un essai réel borné, précédé du témoin fictif. Aucun changement historique, commande `gar`, tag ou release. 87 tests propres et témoin fictif complet. Essai réel borné terminé ; détails privés, sans réadmission ou qualification instrumentale.
 

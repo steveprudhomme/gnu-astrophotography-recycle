@@ -33,12 +33,12 @@ Refuse missing pairs, duplicates, nonfinite values or changed evidence; retain r
 Write JSON and FR/EN Markdown reports in a fresh directory; code 2 for incomplete analysis.
 Compare problems separately; never subtract absolute costs from different references.
 
-- [ ] TS2D28-01 — Coordinator: published plan, exact JSON selection, hashes and budget.
-- [ ] TS2D28-02 — Science agent: new Python reader only, GPL and FR/EN comments.
-- [ ] TS2D28-03 — Verification agent: tests/test_cost_asymmetry.py, synthetic algebra proofs and independent JSON review.
-- [ ] TS2D28-04 — Documentation agent: ASYMETRIE-COUTS-T1 guide FR/EN, chapter 97 and described conceptual diagram.
-- [ ] TS2D28-05 — Coordinator: SemVer alpha.32 / 0.17.0a32, published sources, clean tests then monitored fictional and real analyses.
-- [ ] TS2D28-06 — Coordinator: bounded interpretation, audit, FR/EN documentation, verified PR and GitHub.
+- [x] TS2D28-01 — Coordinator: published plan, exact JSON selection, hashes and budget.
+- [x] TS2D28-02 — Science agent: new Python reader only, GPL and FR/EN comments.
+- [x] TS2D28-03 — Verification agent: tests/test_cost_asymmetry.py, synthetic algebra proofs and independent JSON review.
+- [x] TS2D28-04 — Documentation agent: ASYMETRIE-COUTS-T1 guide FR/EN, chapter 97 and described conceptual diagram.
+- [x] TS2D28-05 — Coordinator: SemVer alpha.32 / 0.17.0a32, published sources, clean tests and retained fictional stop; real analysis not started.
+- [x] TS2D28-06 — Coordinator: bounded interpretation, audit, FR/EN documentation, verified PR and GitHub.
 
 Preserve the previous 96 chapters. Freeze sources/tests before selected analyses; stop on first incident without scientific edits.
 Per analysis: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB; monitor the actual process.
@@ -47,6 +47,17 @@ New real reports and details stay private in local/; publish synthetic illustrat
 Apply FR/EN writing rules without invented global conformity or beginner testing.
 Keep DITA manual and gar unchanged; no implied tag, release, candidate or readmission.
 Check quota between stages; stop safely at 50% remaining without artificial consumption.
+
+**S28 outcome, 29 December 2026: blocked.** Plan published at `f9d2cfe0`; final freeze published at `40c19961` before selected analysis.
+All 26 clean tests pass; the fictional JSON control returns code 2 before any pair or report creation.
+The reader requires integer linear-bound indicators; S27 legitimately also serializes them as floats.
+Fixtures used integers; tests had not covered this native representation.
+This software stop is neither instrumental failure nor an asymmetry result.
+No selected pair computed, real report analyzed, FITS inspected or new fit.
+Sources, error and evidence remain in `local/s2d28-control/`; no post-selection fix or retry.
+The [illustrated guide](docs/en/ASYMETRIE-COUTS-T1.md) and chapter 97 explain this outcome and test limitations.
+
+- [ ] TS2D28-07 — Prepare a separate reader compatible with native numerical categories without changing historical bounds.
 
 ## T1-S2D-27 — bounded trial on one Seestar copy
 

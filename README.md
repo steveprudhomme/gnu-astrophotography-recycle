@@ -107,6 +107,8 @@ La [fonction distincte pour petits déplacements](docs/ESSAYER-FONCTION-PETITS-P
 L’[arrêt de l’ancien exécuteur](docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) reste conservé ; les photos réelles demandent un essai distinct.
 Le [guide de l’essai limité Seestar](docs/ESSAI-SEESTAR-PETITS-PAS-T1.md) présente le témoin fictif et le statut réel général.
 L’essai réel est terminé ; les détails restent privés et les décisions historiques sont conservées.
+Le [diagnostic d’asymétrie](docs/ASYMETRIE-COUTS-T1.md) reste bloqué par un contrôle de format des métadonnées fictives.
+Aucune paire sélectionnée n’est calculée ; l’analyse réelle n’a pas été lancée.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

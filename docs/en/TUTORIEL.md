@@ -9616,7 +9616,7 @@ Historical refusals, thresholds and results stay unchanged; no new candidate or 
 **Purpose.** Compare costs already recorded for opposite offsets without opening an image or rerunning a fit.
 This guide accompanies `0.17.0-alpha.32`, package equivalent `0.17.0a32`.
 The [S28 plan](../../ROADMAP.en.md#t1-s2d-28--examine-retained-cost-asymmetry) fixes calculations before selected analysis.
-**Status: documentation preparation; analyses and verified outcomes pending.** No favorable result is assumed.
+**Status: fictional analysis blocked before formulas; real trial not launched.** No new opposite cost is analyzed.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no school level or beginner trial has been verified.
@@ -9738,6 +9738,9 @@ A SHA-256 hash is an identifier calculated from file bytes.
 
 2. Analyze opposite costs from verified JSON files.
 
+With this version, the command reproduces a metadata refusal before formulas and report creation.
+After this refusal, retain the message; do not rerun analysis or modify the source.
+
 ```powershell
 & .\.venv\Scripts\python.exe examples/inspect_cost_asymmetry.py analyze $resumeS27 --expected-summary-sha $empreinteResume --protocol $protocoleS24 --expected-protocol-sha $empreinteProtocole --authorization $autorisationS27 --expected-authorization-sha $empreinteAutorisation --output $sortie
 $LASTEXITCODE
@@ -9771,6 +9774,7 @@ No new scientific SVG is produced; this guide’s diagram stays conceptual.
 |---|---|
 | A pair is missing or appears twice | Retain the refusal; do not seek another neighbor |
 | A hash differs | Retain the refusal; do not substitute other evidence |
+| A metadata numerical type is refused | Retain the stop; do not convert the ledger or remove the guard |
 | A value is nonfinite | Retain the refusal and reason without inventing zero |
 | `E` is zero | Keep the asymmetry ratio unknown |
 | A prediction is missing or asymmetric | Retain the reason; do not calculate a forced ratio |
@@ -9783,8 +9787,31 @@ The [public journal](../../JOURNAL-CANDIDATS.en.md) keeps its three plausible kn
 This analysis creates no candidate and starts no archive search or new image experiment.
 The command stays experimental outside `gar`; the DITA manual keeps its scope.
 
-### 6. Outcome
+### 6. Blocked outcome of 29 December 2026
 
-**Pending.** Tests and selected analyses must finish before their verified results are added.
-Contract counts are not yet observed analysis counters.
-Internal reviews stay distinct from external scientific validation.
+**Fictional analysis blocked.** The selected path stops with code `2` before any pair, `O` or `E` calculation.
+File `analysis.json` is not created; no successful analysis report is available.
+The contract’s `192` pairs and `16` zeros stay expected without analysis performed in this stage.
+The real trial is not launched.
+
+**Tests and coverage limit.** The clean copy passes `26` tests.
+The prototype had `24` cases; two additional checks strengthened tiny Gauss–Newton prediction and strict relative validation.
+These additions precede freezing; they do not cover the numerical type that blocks the native ledger.
+Sources `40c199616792996d5b5dcd52b688cf6f0e99307b` are published before the selected trial.
+They stay retained with the error without a post-selection correction or another attempt.
+
+**Observed cause on fictional metadata.** Native S27 ledgers contain floats, such as `0.0`, in `linear_active_bounds`.
+A float is a numerical type different from integer `0` here, even when their values are equal.
+The new validator requires integers; test datasets used only four integer zeros.
+They therefore did not exercise the native representation that causes this refusal.
+This format blockage provides no result about cost asymmetry or physical Seestar behavior.
+
+No FITS, model, numerical package, new fit or quotient is used in this interrupted trial.
+Archives, thresholds, references, costs and historical sources stay unchanged.
+The failure code preserves the boundary; it is not a successful partial analysis.
+Do not convert old ledgers or bypass the guard to rerun selection.
+
+**Next work to plan.** A new separate file could address this metadata contract in a future stage.
+That correction needs its own plan before code, native-type tests and a new explicitly authorized selection.
+It is not performed here; no regression, new slope, covariance, direction or candidate is produced.
+The journal’s three plausible associations stay unconfirmed; no new real detail is published.

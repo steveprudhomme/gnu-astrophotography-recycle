@@ -32,12 +32,12 @@ Refuser les paires absentes, doublons, valeurs non finies ou preuves modifiées 
 Écrire un rapport JSON et Markdown FR/EN dans un dossier neuf ; code 2 pour une analyse incomplète.
 Les comparaisons portent sur chaque problème séparé ; aucun coût absolu de références différentes n’est soustrait.
 
-- [ ] TS2D28-01 — Coordinateur : plan publié, sélection JSON exacte, empreintes et budget.
-- [ ] TS2D28-02 — Agent scientifique : seul nouveau lecteur Python, GPL et commentaires FR/EN.
-- [ ] TS2D28-03 — Agent vérification : tests/test_cost_asymmetry.py, preuves algébriques synthétiques et revue JSON indépendante.
-- [ ] TS2D28-04 — Agent documentaire : guide ASYMETRIE-COUTS-T1 FR/EN, chapitre 97 et schéma conceptuel décrit.
-- [ ] TS2D28-05 — Coordinateur : SemVer alpha.32 / 0.17.0a32, sources publiées, tests propres puis analyses fictive et réelle surveillées.
-- [ ] TS2D28-06 — Coordinateur : interprétation bornée, audit, documentation FR/EN, PR et GitHub vérifiés.
+- [x] TS2D28-01 — Coordinateur : plan publié, sélection JSON exacte, empreintes et budget.
+- [x] TS2D28-02 — Agent scientifique : seul nouveau lecteur Python, GPL et commentaires FR/EN.
+- [x] TS2D28-03 — Agent vérification : tests/test_cost_asymmetry.py, preuves algébriques synthétiques et revue JSON indépendante.
+- [x] TS2D28-04 — Agent documentaire : guide ASYMETRIE-COUTS-T1 FR/EN, chapitre 97 et schéma conceptuel décrit.
+- [x] TS2D28-05 — Coordinateur : SemVer alpha.32 / 0.17.0a32, sources publiées, tests propres et arrêt fictif conservé ; analyse réelle non lancée.
+- [x] TS2D28-06 — Coordinateur : interprétation bornée, audit, documentation FR/EN, PR et GitHub vérifiés.
 
 Préserver les 96 chapitres précédents. Sources/tests gelés avant les analyses sélectionnées, arrêt au premier incident sans retouche scientifique.
 Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio ; suivi du vrai processus.
@@ -46,6 +46,17 @@ Nouveaux rapports et détails réels privés dans local/ ; publications illustr�
 Appliquer les règles de rédaction FR/EN sans conformité globale ou essai débutant inventé.
 Manuel DITA et commande gar inchangés ; aucun tag, release, candidat ou réadmission implicite.
 Contrôler le quota entre étapes ; arrêter au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S28, 29 décembre 2026 : bloqué.** Plan publié `f9d2cfe0` ; gel final publié `40c19961` avant analyse sélectionnée.
+Les 26 tests propres passent ; le témoin JSON fictif retourne le code 2 avant toute paire et avant création du rapport.
+Le lecteur impose un type entier aux indicateurs linéaires de bornes ; S27 les sérialise légitimement aussi en flottants.
+Les fixtures utilisaient des entiers ; les tests n’avaient pas couvert cette représentation native.
+Ce blocage logiciel ne constitue pas un échec instrumental ni un résultat d’asymétrie.
+Aucune paire sélectionnée calculée, aucun rapport réel analysé, aucun FITS inspecté ou nouvel ajustement.
+Les sources, l’erreur et les preuves restent conservées dans `local/s2d28-control/` ; aucun correctif ou rejeu après sélection.
+Le [guide illustré](docs/ASYMETRIE-COUTS-T1.md) et le chapitre 97 décrivent ce bilan et les limites des tests.
+
+- [ ] TS2D28-07 — Préparer un lecteur distinct compatible avec les catégories numériques natives, sans changer les bornes historiques.
 
 ## T1-S2D-27 — essai limité sur une copie Seestar
 

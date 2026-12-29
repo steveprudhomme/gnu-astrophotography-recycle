@@ -107,6 +107,8 @@ The [distinct smaller-displacement function](docs/en/ESSAYER-FONCTION-PETITS-PAS
 The [old executor stop](docs/en/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) remains preserved; real photos require a separate trial.
 The [bounded Seestar trial guide](docs/en/ESSAI-SEESTAR-PETITS-PAS-T1.md) presents the fictional control and general real status.
 The real trial completed; details stay private and historical decisions remain preserved.
+The [asymmetry diagnostic](docs/en/ASYMETRIE-COUTS-T1.md) remains blocked by a fictional metadata-format check.
+No selected pair is computed; real analysis has not started.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

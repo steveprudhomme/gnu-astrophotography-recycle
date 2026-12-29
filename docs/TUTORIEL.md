@@ -9612,7 +9612,7 @@ Les anciens refus, seuils et résultats restent inchangés ; aucun nouveau candi
 **But.** Comparer des coûts déjà enregistrés pour des déplacements opposés, sans ouvrir une image ou relancer un ajustement.
 Ce guide accompagne `0.17.0-alpha.32`, équivalent de paquet `0.17.0a32`.
 Le [plan S28](../ROADMAP.md#t1-s2d-28--examiner-lasymétrie-des-coûts-enregistrés) fixe les calculs avant l’analyse sélectionnée.
-**État : préparation documentaire ; analyses et bilans vérifiés en attente.** Aucun résultat favorable n’est présumé.
+**État : analyse fictive bloquée avant les formules ; essai réel non lancé.** Aucun coût opposé nouveau n’est analysé.
 
 Ce parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but diffère du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -9734,6 +9734,9 @@ Une empreinte SHA-256 est un identifiant calculé depuis les octets du fichier.
 
 2. Analyser les coûts opposés depuis les JSON vérifiés.
 
+Avec cette version, la commande reproduit un refus de métadonnées avant les formules et la création du rapport.
+Après ce refus, conserver le message ; ne pas relancer l’analyse ou modifier la source.
+
 ```powershell
 & .\.venv\Scripts\python.exe examples/inspect_cost_asymmetry.py analyze $resumeS27 --expected-summary-sha $empreinteResume --protocol $protocoleS24 --expected-protocol-sha $empreinteProtocole --authorization $autorisationS27 --expected-authorization-sha $empreinteAutorisation --output $sortie
 $LASTEXITCODE
@@ -9767,6 +9770,7 @@ Aucun nouveau SVG scientifique n’est produit ; le schéma de ce guide reste co
 |---|---|
 | Une paire manque ou apparaît deux fois | Conserver le refus ; ne pas chercher un autre voisin |
 | Une empreinte diffère | Conserver le refus ; ne pas substituer une autre preuve |
+| Un type numérique de métadonnée est refusé | Garder l’arrêt ; ne pas convertir le journal ou retirer la garde |
 | Une valeur est non finie | Garder le refus et sa raison, sans inventer zéro |
 | `E` est nul | Garder le rapport d’asymétrie inconnu |
 | La prévision manque ou n’est pas symétrique | Garder la raison ; ne pas calculer un rapport forcé |
@@ -9779,8 +9783,31 @@ Le [journal public](../JOURNAL-CANDIDATS.md) garde ses trois associations plausi
 Cette analyse ne crée aucun candidat et ne lance aucune fouille ou nouvelle expérience d’image.
 La commande reste expérimentale hors `gar` ; le manuel DITA conserve sa portée.
 
-### 6. Bilan
+### 6. Bilan bloqué du 29 décembre 2026
 
-**En attente.** Les tests et analyses sélectionnées doivent terminer avant d’ajouter leurs résultats vérifiés.
-Les nombres du contrat ne sont pas encore des compteurs d’analyse observés.
-Les revues internes restent distinctes d’une validation scientifique externe.
+**Analyse fictive bloquée.** Le parcours sélectionné s’arrête avec le code `2` avant tout calcul de paire, de `O` ou de `E`.
+Le fichier `analysis.json` n’est pas créé ; aucun rapport d’analyse réussi n’est disponible.
+Les `192` paires et `16` zéros du contrat restent attendus, sans analyse effectuée dans ce lot.
+L’essai réel n’est pas lancé.
+
+**Tests et limite de couverture.** La copie propre passe `26` tests.
+Le prototype comportait `24` cas ; deux contrôles supplémentaires ont renforcé la petite prévision Gauss–Newton et la validation relative stricte.
+Ces ajouts précèdent le gel ; ils ne couvrent pas le type numérique qui bloque le journal natif.
+Les sources `40c199616792996d5b5dcd52b688cf6f0e99307b` sont publiées avant l’essai sélectionné.
+Elles restent conservées avec l’erreur, sans correction après sélection ou nouvelle tentative.
+
+**Cause observée sur les métadonnées fictives.** Les journaux natifs S27 contiennent des flottants, comme `0.0`, dans `linear_active_bounds`.
+Un flottant est ici un type numérique différent de l’entier `0`, même lorsque leurs valeurs sont égales.
+Le nouveau validateur exige des entiers ; les jeux de tests utilisaient seulement quatre zéros entiers.
+Ils n’exerçaient donc pas la représentation native qui provoque ce refus.
+Ce blocage de format ne fournit aucun résultat sur l’asymétrie des coûts ou le comportement physique du Seestar.
+
+Aucun FITS, modèle, paquet numérique, nouvel ajustement ou quotient n’est utilisé dans cet essai interrompu.
+Les archives, seuils, références, coûts et sources historiques restent inchangés.
+Le code d’échec préserve la frontière ; il ne constitue pas une analyse partielle réussie.
+Il ne faut ni convertir les anciens journaux, ni contourner la garde pour relancer la sélection.
+
+**Suite à planifier.** Un nouveau fichier distinct pourra traiter ce contrat de métadonnées dans une étape future.
+Cette correction exige son propre plan avant code, des tests du type natif et une nouvelle sélection explicitement autorisée.
+Elle n’est pas réalisée ici ; aucune régression, nouvelle pente, covariance, direction ou candidature n’est produite.
+Les trois associations plausibles du journal restent non confirmées ; aucun détail réel nouveau n’est publié.
