@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.34 — retained direction tracks, 29 December 2026
+
+- Add a separate reader of nominal directions and retained parameters.
+- Preserve costs, zeros, native types, thresholds, references and historical results.
+- Descriptive comparisons only, without new fits or gradients.
+- Check 69 clean tests and 48 four-level fictional tracks with 192 pairs and sixteen separate zeros.
+- Complete real JSON tracks; keep new values and their interpretation in private reports.
+- Publish the illustrated FR/EN tutorial, chapter 99; preserve the previous 98 chapters.
+
 ## 0.17.0-alpha.33 — separate native-compatible reader, 29 December 2026
 
 - Add a separate reader accepting exact native numerical categories without converting logs.

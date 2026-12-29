@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.33](VERSION)**, équivalent Python `0.17.0a33`.
+**Version de développement : [0.17.0-alpha.34](VERSION)**, équivalent Python `0.17.0a34`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -51,11 +51,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a33
+0.17.0a34
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.33`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.34`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -110,6 +110,8 @@ L’essai réel est terminé ; les détails restent privés et les décisions hi
 L’ancien [lecteur d’asymétrie](docs/ASYMETRIE-COUTS-T1.md) conserve son arrêt de format.
 Le [lecteur compatible natif](docs/ASYMETRIE-NATIVE-T1.md) a terminé les analyses JSON fictive et réelle, sans nouvel ajustement.
 Les nouvelles valeurs réelles restent privées ; les décisions historiques sont conservées.
+Le [suivi des directions et paramètres](docs/SUIVRE-DIRECTIONS-T1.md) est terminé sur les JSON fictifs et réels, sans nouvel ajustement.
+Les nouvelles comparaisons réelles restent privées ; les répétitions ne deviennent pas des observations indépendantes.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

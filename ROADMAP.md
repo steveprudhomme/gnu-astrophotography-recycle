@@ -4,6 +4,62 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-30 — suivre les directions et les paramètres conservés
+
+Mandat du 29 décembre 2026. Publier le plan avant code et les sources avant analyse sélectionnée.
+Ajouter `examples/trace_recorded_directions.py`, bibliothèque standard et JSON uniquement.
+Préserver S27/S28/S29, leurs sources, erreurs, résultats, seuils et décisions historiques.
+Lire les mêmes résumés S27, protocoles S24 et autorisations, avec les analyses S29 conservées.
+Valider leurs schémas, empreintes, filiation, cellules, paires et zéros avant les comparaisons.
+Aucun ancien module exécuté, FITS inspecté, pixel, modèle, paquet numérique, gradient, covariance ou nouvel ajustement.
+
+**Contrat fixé.** Suivre les douze directions nominales positives de la grille, pour chaque rôle et groupe, aux quatre niveaux.
+L’identifiant nominal est le déplacement positif divisé par le facteur S24 exact ; ne pas fusionner les directions colinéaires.
+Conserver 48 suivis de quatre niveaux, soit 192 paires et 384 cellules non nulles ; seize zéros séparés.
+Associer les signes + et − exacts, sans sélectionner une direction ou un extrême après lecture.
+Reprendre les O/E/D et rapports conditionnels S29, vérifiés par les mêmes formules, sans pente ajustée ou nouveau gradient.
+Conserver les formes finales sigma_x/sigma_y/rho, les quatre coefficients et leurs valeurs initiales propres.
+Les coefficients restent les paramètres du modèle historique ; ne pas les transformer en photométrie calibrée.
+Conserver les indicateurs de contraintes natifs int/float exacts, diagnostics d’arrêt, optimalité et compteurs enregistrés.
+Décrire les différences signées entre côtés, avec la référence propre et entre niveaux d’un même suivi.
+Ne définir aucun seuil de saut, score, changement de branche ou classification causale.
+Retenir les occurrences des positions répétées, avec comparaison exacte des valeurs enregistrées par problème et déplacement.
+Une différence entre répétitions est un constat conservé, pas un motif de rejet ou une nouvelle observation indépendante.
+Conserver les zéros bruts : aucune soustraction, correction ou recentrage du coût.
+Les champs absents ou divisions impossibles gardent une raison ; ne pas inventer zéro ou remplacer une donnée.
+Une comparaison de paramètres peut orienter une hypothèse ; elle ne démontre pas une cause ou une précision instrumentale.
+
+**Interface.** `analyze SUMMARY --expected-summary-sha HEX --protocol PROTOCOL --expected-protocol-sha HEX --authorization AUTH --expected-authorization-sha HEX --asymmetry ANALYSIS --expected-asymmetry-sha HEX --output OUT`.
+Rapport JSON et Markdown FR/EN dans un dossier neuf ; code 2 si incomplet ou preuves invalides.
+Analyser d’abord le fictif existant, puis le réel, avec sources/tests gelés ; arrêt au premier incident sans retouche du parcours.
+
+- [x] TS2D30-01 — Coordinateur : plan publié, sélection exacte et preuves historiques.
+- [x] TS2D30-02 — Agent scientifique : seul nouveau lecteur, GPL et commentaires FR/EN, même arithmétique conservée.
+- [x] TS2D30-03 — Agent vérification : tests/test_recorded_directions.py, directions nominales, signes, répétitions, paramètres et intégrité.
+- [x] TS2D30-04 — Agent documentaire : guide SUIVRE-DIRECTIONS-T1 FR/EN, chapitre 99 et schéma décrit.
+- [x] TS2D30-05 — Coordinateur : SemVer alpha.34 / 0.17.0a34, sources publiées, tests propres et analyses surveillées.
+- [x] TS2D30-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
+
+Préserver les 98 chapitres précédents. Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
+Surveiller le processus réel ; les gardes Python ne constituent pas une isolation du système.
+Copies C: seulement, sans USB, D:, réseau d’analyse ou fouille générale ; nouveaux détails réels privés.
+Publier les exemples synthétiques et le seul statut réel général ; aucune conformité ou validation externe inventée.
+Manuel DITA et commande gar inchangés ; aucun tag/release, candidat, réadmission ou seuil nouveau.
+Contrôler le quota entre étapes ; arrêt sûr à 50 % restant sans consommation artificielle.
+
+**Bilan S30, 29 décembre 2026.** Plan publié `ec5a67d3` ; sources gelées et publiées `fe944f7f` avant analyse sélectionnée.
+Les 69 tests propres passent ; le témoin JSON décrit 48 suivis de quatre niveaux, 192 paires et seize zéros séparés.
+Les douze vecteurs nominaux par rôle et groupe restent distincts, même lorsqu’ils sont colinéaires.
+Les suivis réels sont terminés ; nouveaux paramètres comparés, nombres et interprétations restent privés.
+Les différences sont signées, les répétitions descriptives et les valeurs inconnues explicites.
+Les formules S29, références, masques, seuils et résultats historiques restent conservés.
+Aucun FITS inspecté, ancien moteur scientifique exécuté, nouveau modèle, ajustement, gradient ou covariance.
+Les revues internes contrôlent les preuves ; elles ne constituent pas une validation scientifique indépendante.
+Le [guide illustré FR/EN](docs/SUIVRE-DIRECTIONS-T1.md) et le chapitre 99 accompagnent cette livraison ; 98 chapitres restent intacts.
+Preuves privées dans `local/s2d30-control/` ; aucune cause, branche, direction préférable ou nouvelle admission déduite.
+
+**Suite.** Utiliser les observations descriptives pour proposer un diagnostic distinct, sans nouvelle expérience implicite.
+
 ## T1-S2D-29 — compatibilité des indicateurs numériques natifs
 
 Continuation du mandat d’asymétrie JSON du 29 décembre 2026, sans nouvel ajustement ou lecture d’image.

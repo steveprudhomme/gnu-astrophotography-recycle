@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.33](VERSION)**, Python equivalent `0.17.0a33`.
+**Development version: [0.17.0-alpha.34](VERSION)**, Python equivalent `0.17.0a34`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -51,11 +51,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 29 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a33
+0.17.0a34
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.33`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.34`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -110,6 +110,8 @@ The real trial completed; details stay private and historical decisions remain p
 The historical [asymmetry reader](docs/en/ASYMETRIE-COUTS-T1.md) retains its format stop.
 The [native-compatible reader](docs/en/ASYMETRIE-NATIVE-T1.md) completed fictional and real JSON analyses without new fits.
 New real values stay private; historical decisions remain preserved.
+The [direction and parameter tracks](docs/en/SUIVRE-DIRECTIONS-T1.md) are complete on fictional and real JSON without new fits.
+New real comparisons stay private; repetitions do not become independent observations.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource
