@@ -4,6 +4,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.31 — essai limité Seestar, 29 décembre 2026
+
+- Ajouter un exécuteur distinct avec reçu liant le protocole et la copie autorisée.
+- Préserver les seuils, la primitive S26, les anciennes gardes et les résultats.
+- Préparer le tutoriel illustré FR/EN, chapitre 96 ; essais et bilan en attente.
+
 ## 0.17.0-alpha.30 — fonction distincte pour petits déplacements, 29 décembre 2026
 
 - Ajouter une primitive au domaine S24 et un exécuteur v2, sans modifier S16 ou l’arrêt S25.

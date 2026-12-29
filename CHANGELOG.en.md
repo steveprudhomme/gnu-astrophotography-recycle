@@ -4,6 +4,12 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.31 — bounded Seestar trial, 29 December 2026
+
+- Add a separate executor with a receipt binding the protocol and authorized copy.
+- Preserve thresholds, the S26 primitive, historical guards and results.
+- Prepare the illustrated FR/EN tutorial, chapter 96; trials and outcome pending.
+
 ## 0.17.0-alpha.30 — distinct smaller-displacement function, 29 December 2026
 
 - Add a primitive for the S24 domain and a v2 executor without changing S16 or the S25 stop.

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Un essai limité / A bounded trial</title>
+<desc id="desc">Schéma conceptuel, pas une capture ni un résultat. Le protocole S24 conserve son autorisation fausse. Un reçu séparé lie le protocole et la copie sélectionnée à leurs empreintes et au chemin exact. Le témoin fictif doit terminer avant un essai réel limité. Chaque parcours a son propre plafond de quatre cents ajustements et seize décodages, avec portes zéro avant profils et arrêt au premier échec. Les résultats réels restent privés. / Conceptual diagram, not a screenshot or result. S24 retains false authorization. A separate receipt binds the protocol and selected copy to hashes and exact path. The fictional control must finish before a bounded real trial. Each path has its own maximum of four hundred fits and sixteen decodes, zero gates before profiles and stop at first failure. Real results stay private.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Un essai limité, un reçu distinct</text>
+<text x="34" y="80" font-size="26">A bounded trial, a separate receipt</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. S24 conservé / S24 retained</text>
+<text x="54" y="184">execution_authorized = false</text>
+<text x="54" y="216">Anciens refus conservés / Old refusals retained</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. Reçu lié / Bound receipt</text>
+<text x="54" y="344">Protocole + copie / Protocol + copy</text>
+<text x="54" y="376">Chemin et empreintes / Path and hashes</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Témoin fictif / Fictional control</text>
+<text x="54" y="504">Avant la copie réelle / Before the real copy</text>
+<text x="54" y="536">400 calculs / 16 décodages : plafonds</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Portes puis profils / Gates then profiles</text>
+<text x="54" y="664">2 portes puis 48 calculs / 2 gates then 48 fits</text>
+<text x="54" y="696">4 niveaux × 2 rôles / 4 levels × 2 roles</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Réel privé / Private real results</text>
+<text x="54" y="824">Rapports réels privés / Private real reports</text>
+<text x="54" y="856">Statut public général / General public status</text>
+<text x="34" y="936" font-size="23" font-weight="bold">Au premier échec : arrêt / First failure: stop</text>
+<text x="34" y="974">Inconnu ≠ zéro / Unknown ≠ zero</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>
