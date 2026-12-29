@@ -28,18 +28,30 @@ JSON-only summary retains 400 states and reasons even after a stop; code 2 if in
 Existing C: copies only; no USB, D:, analysis network or general archive search.
 New real reports, receipts and media stay private in local/; public examples remain synthetic.
 
-- [ ] TS2D27-01 — Coordinator: published plan, historical hashes, JSON selection and budget.
-- [ ] TS2D27-02 — Science agent: new executor only, GPL and FR/EN comments; separate authorization contract.
-- [ ] TS2D27-03 — Verification agent: tests/test_real_small_displacement_trial.py; guard and receipt review without pixels.
-- [ ] TS2D27-04 — Documentation agent: ESSAI-SEESTAR-PETITS-PAS-T1 guide in FR/EN, chapter 96 and described diagram.
-- [ ] TS2D27-05 — Coordinator: SemVer alpha.31 / 0.17.0a31, published sources, monitored fictional then real trial.
-- [ ] TS2D27-06 — Coordinator: honest outcome, audit, FR/EN documentation, verified PR and GitHub.
+- [x] TS2D27-01 — Coordinator: published plan, historical hashes, JSON selection and budget.
+- [x] TS2D27-02 — Science agent: new executor only, GPL and FR/EN comments; separate authorization contract.
+- [x] TS2D27-03 — Verification agent: tests/test_real_small_displacement_trial.py; guard and receipt review without pixels.
+- [x] TS2D27-04 — Documentation agent: ESSAI-SEESTAR-PETITS-PAS-T1 guide in FR/EN, chapter 96 and described diagram.
+- [x] TS2D27-05 — Coordinator: SemVer alpha.31 / 0.17.0a31, published sources, monitored fictional then real trial.
+- [x] TS2D27-06 — Coordinator: honest outcome, audit, FR/EN documentation, verified PR and GitHub.
 
 Preserve the previous 95 chapters. Keep the DITA manual and gar command unchanged.
 Apply project writing rules without invented conformity or beginner testing.
 Internal reviews are not independent scientific validation.
 A retained failure is an outcome; readmit no historical measurement and announce no new candidate.
 No automatic tag or release. Check quota between stages; stop safely at 50% remaining.
+
+**S27 outcome, 29 December 2026.** Sources frozen and published at `7f251684` before selection.
+All 87 clean tests and the complete fictional control pass: 400 cells, sixteen zero gates and sixteen decodes.
+Bounded real trial completed; new measurements, receipts and details stay private in `local/s2d27-control/`.
+Internal reviews check retained logs without new computation or external scientific validation.
+Historical thresholds, sources and 95 chapters remain preserved; chapter 96 accompanies this change.
+The [illustrated guide](docs/en/ESSAI-SEESTAR-PETITS-PAS-T1.md) explains fictional reproduction and limits.
+Python monitoring follows the actual process; it is not system isolation.
+No historical measurement readmitted, instrumental uncertainty qualified or new candidate.
+
+**Next.** Examine private evidence before proposing a separate experiment.
+No implied scientific retry, threshold change or general archive search.
 
 ## T1-S2D-26 — add a distinct function for smaller displacements
 

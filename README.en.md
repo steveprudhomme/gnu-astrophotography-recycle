@@ -48,7 +48,7 @@ Check the version:
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Excerpt from real output**, version command checked on 26 December 2026 from the sources of the displayed version:
+**Excerpt from real output**, version command checked on 29 December 2026 from the sources of the displayed version:
 
 ```text
 0.17.0a31
@@ -105,6 +105,8 @@ The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 wo
 The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
 The [distinct smaller-displacement function](docs/en/ESSAYER-FONCTION-PETITS-PAS-T1.md) completed its 400 fictional cells and 65 tests.
 The [old executor stop](docs/en/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) remains preserved; real photos require a separate trial.
+The [bounded Seestar trial guide](docs/en/ESSAI-SEESTAR-PETITS-PAS-T1.md) presents the fictional control and general real status.
+The real trial completed; details stay private and historical decisions remain preserved.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

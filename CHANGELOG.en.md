@@ -8,7 +8,9 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 - Add a separate executor with a receipt binding the protocol and authorized copy.
 - Preserve thresholds, the S26 primitive, historical guards and results.
-- Prepare the illustrated FR/EN tutorial, chapter 96; trials and outcome pending.
+- Check 87 clean tests and the complete fictional control: 400 cells and sixteen decodes.
+- Bounded real trial completed; retain private evidence and historical measurements.
+- Publish the illustrated FR/EN tutorial, chapter 96; preserve the previous 95 chapters.
 
 ## 0.17.0-alpha.30 — distinct smaller-displacement function, 29 December 2026
 

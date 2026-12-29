@@ -48,7 +48,7 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 26 décembre 2026 depuis les sources de la version affichée :
+**Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
 0.17.0a31
@@ -105,6 +105,8 @@ Le [guide de séance complète](docs/OBSERVER-SEANCE-COMPLETE.md) prépare le tr
 Le [protocole des hypothèses](docs/PREPARER-HYPOTHESES-T1.md) distingue les mécanismes à examiner.
 La [fonction distincte pour petits déplacements](docs/ESSAYER-FONCTION-PETITS-PAS-T1.md) a terminé ses 400 cellules fictives et 65 tests.
 L’[arrêt de l’ancien exécuteur](docs/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) reste conservé ; les photos réelles demandent un essai distinct.
+Le [guide de l’essai limité Seestar](docs/ESSAI-SEESTAR-PETITS-PAS-T1.md) présente le témoin fictif et le statut réel général.
+L’essai réel est terminé ; les détails restent privés et les décisions historiques sont conservées.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

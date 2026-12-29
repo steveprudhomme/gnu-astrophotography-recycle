@@ -27,18 +27,30 @@ Synthèse JSON seule, 400 états et raisons conservés même après arrêt ; cod
 Copies C: existantes seulement ; aucun USB, D:, réseau d'analyse ou fouille générale.
 Nouveaux rapports, reçus et médias réels privés dans local/ ; exemples publics synthétiques seulement.
 
-- [ ] TS2D27-01 — Coordinateur : plan publié, empreintes historiques, sélection JSON et budget.
-- [ ] TS2D27-02 — Agent scientifique : seul nouvel exécuteur, GPL et commentaires FR/EN ; contrat d'autorisation distinct.
-- [ ] TS2D27-03 — Agent vérification : tests/test_real_small_displacement_trial.py ; revue des gardes et reçus, sans pixels.
-- [ ] TS2D27-04 — Agent documentaire : guide ESSAI-SEESTAR-PETITS-PAS-T1 FR/EN, chapitre 96 et schéma décrit.
-- [ ] TS2D27-05 — Coordinateur : SemVer alpha.31 / 0.17.0a31, sources publiées, témoin puis essai réel surveillé.
-- [ ] TS2D27-06 — Coordinateur : bilan honnête, audit, documentation FR/EN, PR et GitHub vérifiés.
+- [x] TS2D27-01 — Coordinateur : plan publié, empreintes historiques, sélection JSON et budget.
+- [x] TS2D27-02 — Agent scientifique : seul nouvel exécuteur, GPL et commentaires FR/EN ; contrat d'autorisation distinct.
+- [x] TS2D27-03 — Agent vérification : tests/test_real_small_displacement_trial.py ; revue des gardes et reçus, sans pixels.
+- [x] TS2D27-04 — Agent documentaire : guide ESSAI-SEESTAR-PETITS-PAS-T1 FR/EN, chapitre 96 et schéma décrit.
+- [x] TS2D27-05 — Coordinateur : SemVer alpha.31 / 0.17.0a31, sources publiées, témoin puis essai réel surveillé.
+- [x] TS2D27-06 — Coordinateur : bilan honnête, audit, documentation FR/EN, PR et GitHub vérifiés.
 
 Préserver les 95 chapitres précédents. Manuel DITA et commande gar inchangés.
 Appliquer les normes de rédaction du projet sans conformité ou essai débutant inventé.
 Les revues internes ne constituent pas une validation scientifique indépendante.
 Un échec conservé est un résultat ; ne pas réadmettre une ancienne mesure ou annoncer un nouveau candidat.
 Pas de tag ou release automatique. Contrôler le quota entre étapes ; arrêt sûr à 50 % restant.
+
+**Bilan S27, 29 décembre 2026.** Sources gelées et publiées `7f251684` avant sélection.
+Les 87 tests propres et le témoin fictif complet passent : 400 cellules, seize portes zéro et seize décodages.
+Essai réel borné terminé ; nouvelles mesures, reçus et détails restent privés dans `local/s2d27-control/`.
+Les revues internes contrôlent les journaux conservés, sans nouveau calcul ou validation scientifique externe.
+Les seuils, sources historiques et 95 chapitres restent conservés ; le chapitre 96 accompagne cette livraison.
+Le [guide illustré](docs/ESSAI-SEESTAR-PETITS-PAS-T1.md) explique la reproduction fictive et les limites.
+La surveillance Python suit le vrai processus ; elle ne constitue pas une isolation du système.
+Aucune ancienne mesure réadmise, incertitude instrumentale qualifiée ou candidature nouvelle.
+
+**Suite.** Examiner les preuves privées avant de proposer une nouvelle expérience distincte.
+Aucune reprise scientifique, modification de seuil ou fouille générale implicite.
 
 ## T1-S2D-26 — ajouter une fonction distincte pour les petits déplacements
 

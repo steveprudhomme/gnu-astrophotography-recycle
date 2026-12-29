@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-27 : `0.17.0-alpha.31` / `0.17.0a31`.** Contrat distinct pour un essai réel borné, précédé du témoin fictif. Aucun changement historique, commande `gar`, tag ou release. Bilan en attente.
+**S2D-27 : `0.17.0-alpha.31` / `0.17.0a31`.** Contrat distinct pour un essai réel borné, précédé du témoin fictif. Aucun changement historique, commande `gar`, tag ou release. 87 tests propres et témoin fictif complet. Essai réel borné terminé ; détails privés, sans réadmission ou qualification instrumentale.
 
 **S2D-26 : `0.17.0-alpha.30` / `0.17.0a30`.** Nouveau contrat de domaine, primitive et exécuteur séparés. Sources, paramètres, seuils et arrêt S25 préservés. 65 tests propres réussis ; 400 cellules fictives calculées et seize décodages surveillés. Photos réelles refusées ; aucune précision instrumentale qualifiée. Aucune nouvelle commande `gar`, covariance, admission, tag ou release.
 

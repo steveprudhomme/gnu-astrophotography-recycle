@@ -9378,7 +9378,7 @@ This fictional path does not start an archive search or guarantee finding new ob
 **Purpose.** Explain an authorized trial on one local copy, with an entirely fictional public reproduction.
 This guide accompanies `0.17.0-alpha.31`, package equivalent `0.17.0a31`.
 The [S27 plan](../../ROADMAP.en.md#t1-s2d-27--bounded-trial-on-one-seestar-copy) fixes scope before code and selected trials.
-**Status: preparatory documentation; fictional control, bounded trial and outcomes pending.** No favorable result is assumed.
+**Status: fictional control and bounded real trial complete.** New real details stay private.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no school level or beginner trial has been verified.
@@ -9578,8 +9578,35 @@ The [public journal](../../JOURNAL-CANDIDATS.en.md) keeps its three plausible kn
 This stage does not seek new candidates or start an archive search.
 The experimental command stays outside `gar`; the DITA manual keeps its scope.
 
-### 6. Outcome
+### 6. Fictional control outcome
 
-**Pending.** Tests and selected paths must finish before their verified results are added.
-Budgets describe maxima, not observed counters.
-Internal reviews stay distinct from external scientific validation.
+**Fictional path complete.** The clean copy passes `87` tests.
+The sixteen control phases and their summary finish with code `0`.
+Two internal receipt reviews are complete without a reported blocker; this is not external scientific validation.
+
+| Observed result on the fictional control | Count |
+|---|---:|
+| Computed cells: `computed` | `400` |
+| Passed zero gates | `16` |
+| Native decodes of the fictional image | `16` |
+| Complete diagnostics | `400` |
+| Residual calls | `10888` |
+| Retained Jacobians | `1439` |
+
+A residual is a difference between data and model; a Jacobian describes local changes of those differences.
+The diagnostic retains calculation checks; it does not confirm an object’s identity.
+S26 and S27 products are compared on the same retained fictional data.
+The `400` results, `400` diagnostics and `400` sets of adapter records are exactly identical, with `0` differences.
+This comparison checks this fixed control; it does not prove general identity for all images.
+The new receipt changes explicit authorization without changing retained calculation results here.
+
+The four fictional initial references were already accepted, even with role `reference`.
+They do not reproduce refused real references.
+The [S26 outcome limits](ESSAYER-FONCTION-PETITS-PAS-T1.md) still apply: no instrumental precision or stationarity is qualified.
+Stationarity means a zero local cost slope here; a numerical stop does not prove it.
+No new covariance, best cell or new admission is inferred from this control.
+
+**Public real status: bounded trial complete.** Historical refusals, decisions and thresholds stay preserved.
+No instrumental qualification or new candidate is inferred from this status.
+New real receipts, reports, numbers and media stay private; they are not opened to write this guide.
+Historical refusals, thresholds and results stay unchanged; no new candidate or discovery is announced.

@@ -5,7 +5,7 @@
 **But.** Expliquer un essai autorisé sur une seule copie locale, avec une reproduction publique entièrement fictive.
 Ce guide accompagne `0.17.0-alpha.31`, équivalent de paquet `0.17.0a31`.
 Le [plan S27](../ROADMAP.md#t1-s2d-27--essai-limité-sur-une-copie-seestar) fixe le périmètre avant code et les essais sélectionnés.
-**État : documentation préparatoire ; témoin fictif, essai limité et bilans en attente.** Aucun résultat favorable n’est présumé.
+**État : témoin fictif et essai réel borné terminés.** Les nouveaux détails réels restent privés.
 
 Ce parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but diffère du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -205,8 +205,35 @@ Le [journal public](../JOURNAL-CANDIDATS.md) garde ses trois associations plausi
 Cette étape ne cherche pas de nouveaux candidats et ne lance pas une fouille des archives.
 La commande expérimentale reste hors `gar` ; le manuel DITA conserve sa portée.
 
-## 6. Bilan
+## 6. Bilan du témoin fictif
 
-**En attente.** Les tests et parcours sélectionnés doivent être terminés avant d’ajouter leurs résultats vérifiés.
-Les budgets décrivent des plafonds, pas des compteurs observés.
-Les revues internes restent distinctes d’une validation scientifique externe.
+**Parcours fictif complet.** La copie propre passe `87` tests.
+Les seize phases du témoin et leur synthèse terminent avec le code `0`.
+Deux revues internes des reçus sont terminées sans blocage signalé ; ce n’est pas une validation scientifique externe.
+
+| Résultat observé sur le témoin fictif | Nombre |
+|---|---:|
+| Cellules calculées : `computed` | `400` |
+| Portes zéro réussies | `16` |
+| Décodages natifs de l’image fictive | `16` |
+| Diagnostics complets | `400` |
+| Appels de résidus | `10888` |
+| Jacobiennes conservées | `1439` |
+
+Un résidu est un écart entre données et modèle ; une Jacobienne décrit les changements locaux de ces écarts.
+Le diagnostic garde les contrôles du calcul ; il ne confirme pas l’identité d’un objet.
+Les produits S26 et S27 sont comparés sur les mêmes données fictives conservées.
+Les `400` résultats, `400` diagnostics et `400` ensembles de relevés de l’adaptateur sont exactement identiques, avec `0` différence.
+Cette comparaison vérifie ce témoin fixé ; elle ne prouve pas une identité générale pour toutes les images.
+Le nouveau reçu change l’autorisation explicite, sans changer ici les résultats du calcul conservé.
+
+Les quatre références initiales fictives étaient déjà acceptées, même pour le rôle `reference`.
+Elles ne reproduisent pas les références réelles refusées.
+Les [limites du bilan S26](ESSAYER-FONCTION-PETITS-PAS-T1.md) restent applicables : aucune précision instrumentale ou stationnarité n’est qualifiée.
+La stationnarité signifie ici une pente locale du coût nulle ; un arrêt numérique ne la prouve pas.
+Aucune covariance nouvelle, meilleure cellule ou nouvelle admission n’est déduite de ce témoin.
+
+**Statut réel public : essai borné terminé.** Les anciens refus, décisions et seuils restent préservés.
+Aucune qualification instrumentale ou nouvelle candidature n’est déduite de ce statut.
+Les nouveaux reçus, rapports, nombres et médias réels restent privés ; ils ne sont pas ouverts pour rédiger ce guide.
+Les anciens refus, seuils et résultats restent inchangés ; aucun nouveau candidat ou nouvelle découverte n’est annoncé.

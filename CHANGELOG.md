@@ -8,7 +8,9 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 
 - Ajouter un exécuteur distinct avec reçu liant le protocole et la copie autorisée.
 - Préserver les seuils, la primitive S26, les anciennes gardes et les résultats.
-- Préparer le tutoriel illustré FR/EN, chapitre 96 ; essais et bilan en attente.
+- Vérifier 87 tests propres et le témoin fictif complet : 400 cellules et seize décodages.
+- Essai réel borné terminé ; conserver ses preuves privées et les mesures historiques.
+- Publier le tutoriel illustré FR/EN, chapitre 96 ; préserver les 95 chapitres précédents.
 
 ## 0.17.0-alpha.30 — fonction distincte pour petits déplacements, 29 décembre 2026
 
