@@ -9,7 +9,9 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 - Add a separate JSON reader linking declared conditions to recorded evidence.
 - Separate bound proximity, active constraints, stops and validity limits with explicit sources.
 - No new fit, gradient, covariance, threshold or historical change.
-- Illustrated FR/EN tutorial, chapter 100; tests and audits pending.
+- Check 90 clean tests and the complete fictional audit: four references, 400 cells and 48 tracks.
+- Complete real JSON auditing; keep new values, evidence gaps and interpretations in private reports.
+- Publish the illustrated FR/EN tutorial, chapter 100; preserve the previous 99 chapters.
 
 ## 0.17.0-alpha.34 — retained direction tracks, 29 December 2026
 

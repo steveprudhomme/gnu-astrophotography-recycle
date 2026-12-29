@@ -36,12 +36,12 @@ Un audit logiciel complet et intègre ne constitue pas une nouvelle qualificatio
 Sorties audit.json et report.md FR/EN dans un dossier neuf ; code 2 si incomplet ou preuves invalides.
 Sources/tests gelés avant analyse fictive puis réelle ; arrêt au premier incident sans retouche du parcours sélectionné.
 
-- [ ] TS2D31-01 — Coordinateur : plan publié, sélection et empreintes historiques.
-- [ ] TS2D31-02 — Agent scientifique : seul nouveau lecteur et table de provenance, GPL et commentaires FR/EN.
-- [ ] TS2D31-03 — Agent vérification : tests/test_uncertainty_evidence.py, statuts, bornes log/physiques, preuves manquantes et intégrité.
-- [ ] TS2D31-04 — Agent documentaire : guide AUDITER-INCERTITUDES-T1 FR/EN, chapitre 100 et schéma décrit.
-- [ ] TS2D31-05 — Coordinateur : SemVer alpha.35 / 0.17.0a35, sources publiées, tests propres et analyses surveillées.
-- [ ] TS2D31-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
+- [x] TS2D31-01 — Coordinateur : plan publié, sélection et empreintes historiques.
+- [x] TS2D31-02 — Agent scientifique : seul nouveau lecteur et table de provenance, GPL et commentaires FR/EN.
+- [x] TS2D31-03 — Agent vérification : tests/test_uncertainty_evidence.py, statuts, bornes log/physiques, preuves manquantes et intégrité.
+- [x] TS2D31-04 — Agent documentaire : guide AUDITER-INCERTITUDES-T1 FR/EN, chapitre 100 et schéma décrit.
+- [x] TS2D31-05 — Coordinateur : SemVer alpha.35 / 0.17.0a35, sources publiées, tests propres et analyses surveillées.
+- [x] TS2D31-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
 
 Préserver les 99 chapitres précédents. Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
 Suivi réel du processus ; gardes Python distinctes d’une isolation du système.
@@ -49,6 +49,19 @@ Copies C: uniquement, sans USB, D:, réseau d’analyse ou fouille générale ; 
 Exemples publics synthétiques et statut réel générique seulement ; aucune conformité ou validation externe inventée.
 Manuel DITA et commande gar inchangés ; aucun tag/release, candidat, seuil ou réadmission nouveau.
 Contrôler le quota entre étapes ; arrêt sûr à 50 % restant sans consommation artificielle.
+
+**Bilan S31, 29 décembre 2026.** Plan publié `2726f0a8` ; sources gelées et publiées `89e0eb35` avant analyse sélectionnée.
+Les 90 tests propres passent ; l’audit fictif couvre quatre références, 400 cellules, 48 suivis et seize zéros séparés.
+Les valeurs brutes ont des pointeurs JSON et empreintes ; les dérivés conservent leur formule et leurs sources.
+L’audit réel est terminé ; nouveaux constats, nombres et interprétations restent privés dans `local/s2d31-control/`.
+Les déclarations historiques sont conservées, sans validation nouvelle de covariance ou de stationnarité.
+Les paramètres du fit original sont distingués des diagnostics des nuisances à centre fixé et de leurs bornes enregistrées.
+Aucun FITS inspecté, ancien moteur scientifique exécuté, nouvel ajustement, gradient, covariance, inversion ou Hessienne calculé.
+Les revues internes vérifient les preuves ; elles ne sont pas une validation scientifique externe.
+Le [guide illustré FR/EN](docs/AUDITER-INCERTITUDES-T1.md) et le chapitre 100 accompagnent cette livraison ; 99 chapitres restent intacts.
+
+**Suite.** Examiner les lacunes de provenance identifiées avant toute nouvelle expérience distincte ou réinterprétation des incertitudes.
+Aucune règle d’admission, cause, candidature ou fouille générale n’est déduite de cet audit.
 
 ## T1-S2D-30 — suivre les directions et les paramètres conservés
 

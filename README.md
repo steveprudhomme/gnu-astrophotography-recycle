@@ -112,6 +112,8 @@ Le [lecteur compatible natif](docs/ASYMETRIE-NATIVE-T1.md) a terminé les analys
 Les nouvelles valeurs réelles restent privées ; les décisions historiques sont conservées.
 Le [suivi des directions et paramètres](docs/SUIVRE-DIRECTIONS-T1.md) est terminé sur les JSON fictifs et réels, sans nouvel ajustement.
 Les nouvelles comparaisons réelles restent privées ; les répétitions ne deviennent pas des observations indépendantes.
+L’[audit des preuves d’incertitude](docs/AUDITER-INCERTITUDES-T1.md) est terminé sur les JSON fictifs et réels.
+Il distingue les déclarations historiques et les preuves disponibles ; une valeur documentée ne certifie aucune covariance.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

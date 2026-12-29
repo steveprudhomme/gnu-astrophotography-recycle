@@ -112,6 +112,8 @@ The [native-compatible reader](docs/en/ASYMETRIE-NATIVE-T1.md) completed fiction
 New real values stay private; historical decisions remain preserved.
 The [direction and parameter tracks](docs/en/SUIVRE-DIRECTIONS-T1.md) are complete on fictional and real JSON without new fits.
 New real comparisons stay private; repetitions do not become independent observations.
+The [uncertainty evidence audit](docs/en/AUDITER-INCERTITUDES-T1.md) is complete on fictional and real JSON.
+It separates historical declarations from available evidence; a documented value certifies no covariance.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

@@ -9,7 +9,9 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Ajouter un lecteur JSON distinct reliant les conditions déclarées aux preuves enregistrées.
 - Séparer proximité des bornes, contraintes actives, arrêts et limites de validité, avec sources explicites.
 - Aucun nouvel ajustement, gradient, covariance, seuil ou changement historique.
-- Tutoriel illustré FR/EN, chapitre 100 ; tests et audits en attente.
+- Vérifier 90 tests propres et l’audit fictif complet : quatre références, 400 cellules et 48 suivis.
+- Terminer l’audit réel JSON ; conserver les nouvelles valeurs, lacunes et interprétations dans les rapports privés.
+- Publier le tutoriel illustré FR/EN, chapitre 100 ; préserver les 99 chapitres précédents.
 
 ## 0.17.0-alpha.34 — suivi des directions enregistrées, 29 décembre 2026
 

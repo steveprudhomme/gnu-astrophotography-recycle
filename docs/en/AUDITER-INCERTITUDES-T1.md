@@ -5,7 +5,7 @@
 **Purpose.** Link declared conditions to retained JSON evidence without recalculating uncertainty or certifying covariance.
 This guide accompanies `0.17.0-alpha.35`, package equivalent `0.17.0a35`.
 The [S31 plan](../../ROADMAP.en.md#t1-s2d-31--audit-evidence-for-uncertainty-conditions) fixes the contract before code.
-**Status: documentation preparation; tests and selected analyses pending.** No favorable result is assumed.
+**Status: fictional and real JSON audits complete.** New real details stay private; no covariance is certified.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no school level or beginner trial has been verified.
@@ -23,6 +23,8 @@ It stays separate from evidence actually available today.
 Each cited value must retain its JSON file, SHA-256 hash and field pointer.
 A hash identifies file bytes; the pointer shows where to find the value in that document.
 The reason explains the finding; scope states what it actually supports.
+A raw value cites a JSON field; a derived value also cites its formula and input sources.
+A calculated distance or numerical comparison is therefore not presented as an old raw field.
 
 ![Conceptual diagram: source and pointer, evidence states, explicitly converted bounds, retained diagnostics and uncertified covariance](../images/auditer-incertitudes-t1.svg)
 
@@ -47,6 +49,7 @@ Historical flag `met` does not become new evidence of stationarity or precision.
 Stationarity means a zero local cost slope here; no gradient is recalculated to check it.
 A gradient describes local changes along directions.
 Field `covariance_validated` stays false; no state in this audit certifies covariance.
+These states declare a covariance neither mathematically valid nor mathematically invalid.
 
 Missing fields retain their reason; they are not replaced with zero or a favorable assumption.
 If a conditioning criterion or its justification is missing, do not invent a threshold to conclude.
@@ -61,6 +64,7 @@ Old matrices, scales and declarations are retained without decomposition, invers
 A bound is a limit imposed on calculation; no new bound is chosen here.
 Bounds and tolerances come from `adapter_records[0].original_options`.
 Original and final parameters stay retained with their native masks.
+Original `5`-parameter masks stay raw; they are not remapped to the `3` fixed-center nuisance parameters.
 An active mask shows what the calculation declared about a limit; it does not replace a distance.
 An indicator reporting no active bound does not demonstrate that the parameter is far from bounds.
 
@@ -99,6 +103,7 @@ If the tolerance or indicator is missing, retain that absence and its reason.
 Expected coverage retains `400` cells, including `384` signed cells and `16` separate zeros.
 It stays linked to `4` references and `48` traces of `4` levels without choosing a favorable case.
 Zeros stay raw; no cost is corrected, subtracted or recentered.
+Their order follows S30; compare with S27 using identifiers and values, not just list positions.
 A complete software table demonstrates neither cause, global minimum, instrumental precision nor new admission.
 
 ## 5. Audit fictional reports already retained
@@ -197,8 +202,31 @@ The [public journal](../../JOURNAL-CANDIDATS.en.md) keeps its three plausible kn
 This audit creates no candidate and starts no archive search or new image experiment.
 The command stays experimental outside `gar`; the DITA manual keeps its scope.
 
-## 7. Outcome
+## 7. Fictional outcome of 29 December 2026
 
-**Pending.** Tests and selected analyses must finish before their verified results are added.
-Contract counts are expectations, not yet observed results.
-Internal reviews stay distinct from external scientific validation.
+**Fictional audit complete.** The clean copy passes `90` tests.
+The preliminary pass had `88` successes and one test-dataset error.
+That dataset is corrected and a tiny-value check is added before freezing.
+Sources `89e0eb358f632c9d188a165bed804f18c41b9ac4` are published before selected audits and stay frozen throughout them.
+Fictional audit finishes with code `0`; two internal fictional reviews are complete without a reported blocker.
+These reviews are not external scientific validation.
+
+| Observed result on fictional JSON files | Count |
+|---|---:|
+| Audited references | `4` |
+| Audited cells, including zeros | `400` |
+| Index entries of retained traces | `48` |
+| Zeros kept separate | `16` |
+| Linked hashes checked and unchanged | `147` |
+
+Raw values link to cited fields; derived values retain formulas, sources and scopes.
+Zeros are retained with their identifiers and values; their order follows S30.
+Historical declarations stay separate from evidence; field `covariance_validated` stays false.
+A complete audit establishes neither stationarity, correct covariance nor instrumental precision.
+Historical matrices, scales and ranks stay retained without new decomposition, inversion or estimation.
+No new model, fit, gradient or proximity threshold is produced.
+Historical results, sources, errors, references and decisions stay unchanged.
+
+**Public real status: JSON audit complete.** No other real detail is published in this guide.
+New real reports, values and media stay private; they are not opened to write this page.
+The journal’s three plausible associations stay unconfirmed; no new candidate or discovery is announced.

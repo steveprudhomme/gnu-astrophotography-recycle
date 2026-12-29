@@ -5,7 +5,7 @@
 **But.** Relier les conditions déclarées à leurs preuves JSON conservées, sans recalculer une incertitude ou certifier une covariance.
 Ce guide accompagne `0.17.0-alpha.35`, équivalent de paquet `0.17.0a35`.
 Le [plan S31](../ROADMAP.md#t1-s2d-31--auditer-les-preuves-des-conditions-dincertitude) fixe le contrat avant code.
-**État : préparation documentaire ; tests et analyses sélectionnées en attente.** Aucun résultat favorable n’est présumé.
+**État : audits JSON fictif et réel terminés.** Les nouveaux détails réels restent privés ; aucune covariance n’est certifiée.
 
 Ce parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but diffère du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -23,6 +23,8 @@ Elle reste séparée des preuves effectivement disponibles aujourd’hui.
 Chaque valeur citée doit garder son fichier JSON, son empreinte SHA-256 et un pointeur de champ.
 Une empreinte identifie les octets du fichier ; le pointeur indique où retrouver la valeur dans ce document.
 La raison explique le constat ; la portée indique ce qu’il permet réellement d’affirmer.
+Une valeur brute cite un champ JSON ; une valeur dérivée cite aussi sa formule et les sources utilisées.
+Une distance calculée ou une comparaison numérique n’est donc pas présentée comme un ancien champ brut.
 
 ![Schéma conceptuel : source et pointeur, états de preuve, bornes converties explicitement, diagnostics conservés et covariance non certifiée](images/auditer-incertitudes-t1.svg)
 
@@ -47,6 +49,7 @@ Le drapeau historique `met` ne devient pas une preuve nouvelle de stationnarité
 La stationnarité signifie ici une pente locale du coût nulle ; aucun gradient n’est recalculé pour la vérifier.
 Un gradient décrit les variations locales selon les directions.
 Le champ `covariance_validated` reste faux ; aucun état de cet audit ne certifie une covariance.
+Ces états ne déclarent une covariance ni mathématiquement valide ni mathématiquement invalide.
 
 Les champs absents gardent leur raison ; ils ne sont pas remplacés par zéro ou une hypothèse favorable.
 Si un critère de conditionnement ou sa justification manque, ne pas inventer un seuil pour conclure.
@@ -61,6 +64,7 @@ Les matrices, échelles et déclarations anciennes sont conservées, sans décom
 Une borne est une limite imposée au calcul ; aucune nouvelle borne n’est choisie ici.
 Les bornes et tolérances viennent de `adapter_records[0].original_options`.
 Les paramètres originaux et finaux restent conservés, avec leurs masques natifs.
+Les masques originaux à `5` paramètres restent bruts ; ils ne sont pas remappés sur les `3` paramètres auxiliaires à centre fixe.
 Un masque actif indique ce que le calcul a déclaré sur une limite ; il ne remplace pas une distance.
 Un indicateur sans borne active ne démontre pas que le paramètre est loin des bornes.
 
@@ -99,6 +103,7 @@ Si la tolérance ou l’indicateur manque, garder cette absence avec sa raison.
 La couverture attendue conserve `400` cellules, dont `384` cellules signées et `16` zéros séparés.
 Elle reste liée aux `4` références et aux `48` suivis de `4` niveaux, sans choisir un cas favorable.
 Les zéros restent bruts ; aucun coût n’est corrigé, soustrait ou recentré.
+Leur ordre suit S30 ; pour comparer avec S27, utiliser les identifiants et valeurs, pas seulement les positions dans la liste.
 Une table logicielle complète ne démontre ni cause, minimum global, précision instrumentale ou nouvelle admission.
 
 ## 5. Auditer les rapports fictifs déjà conservés
@@ -197,8 +202,31 @@ Le [journal public](../JOURNAL-CANDIDATS.md) garde ses trois associations plausi
 Cet audit ne crée aucun candidat et ne lance aucune fouille ou nouvelle expérience d’image.
 La commande reste expérimentale hors `gar` ; le manuel DITA conserve sa portée.
 
-## 7. Bilan
+## 7. Bilan fictif du 29 décembre 2026
 
-**En attente.** Les tests et analyses sélectionnées doivent terminer avant d’ajouter leurs résultats vérifiés.
-Les comptes du contrat sont des attendus, pas encore des résultats observés.
-Les revues internes restent distinctes d’une validation scientifique externe.
+**Audit fictif complet.** La copie propre passe `90` tests.
+La passe préliminaire comptait `88` réussites et une erreur de jeu de test.
+Ce jeu est corrigé et un contrôle des très petites valeurs est ajouté avant le gel.
+Les sources `89e0eb358f632c9d188a165bed804f18c41b9ac4` sont publiées avant les audits sélectionnés et restent gelées pendant ceux-ci.
+L’audit fictif termine avec le code `0` ; deux revues internes fictives sont terminées sans blocage signalé.
+Ces revues ne constituent pas une validation scientifique externe.
+
+| Résultat observé sur les JSON fictifs | Nombre |
+|---|---:|
+| Références auditées | `4` |
+| Cellules auditées, zéros compris | `400` |
+| Entrées d’index des suivis conservés | `48` |
+| Zéros gardés séparément | `16` |
+| Empreintes liées contrôlées et inchangées | `147` |
+
+Les valeurs brutes sont reliées aux champs cités ; les valeurs dérivées gardent leurs formules, sources et portées.
+Les zéros sont conservés avec leurs identifiants et valeurs ; leur ordre suit S30.
+Les déclarations historiques restent séparées des preuves ; le champ `covariance_validated` reste faux.
+Un audit complet n’établit pas la stationnarité, une covariance correcte ou une précision instrumentale.
+Les matrices, échelles et rangs historiques restent conservés sans nouvelle décomposition, inversion ou estimation.
+Aucun nouveau modèle, ajustement, gradient ou seuil de proximité n’est produit.
+Les anciens résultats, sources, erreurs, références et décisions restent inchangés.
+
+**Statut réel public : audit des JSON terminé.** Aucun autre détail réel n’est publié dans ce guide.
+Les nouveaux rapports, valeurs et médias réels restent privés ; ils ne sont pas ouverts pour rédiger cette page.
+Les trois associations plausibles du journal restent non confirmées ; aucun nouveau candidat ou nouvelle découverte n’est annoncé.

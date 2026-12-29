@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-31: `0.17.0-alpha.35` / `0.17.0a35`.** JSON provenance audit for uncertainty conditions. Documented evidence certifies no covariance. Outcome pending; no new fit, pixels, gradient, threshold, `gar` command, tag or release.
+**S2D-31: `0.17.0-alpha.35` / `0.17.0a35`.** JSON provenance audit for uncertainty conditions. Documented evidence certifies no covariance. All 90 clean tests pass and fictional and real JSON audits are complete, with real details private; no new fit, pixels, gradient, threshold, `gar` command, tag or release.
 
 **S2D-30: `0.17.0-alpha.34` / `0.17.0a34`.** Separate JSON direction and parameter tracks without merging collinear orientations or choosing a best result. All 69 clean tests pass and fictional and real JSON tracks are complete, with real details private; no new fit, pixels, threshold, covariance, `gar` command, tag or release.
 

@@ -37,12 +37,12 @@ A complete software audit does not establish instrumental qualification or a dem
 Write audit.json and FR/EN report.md in a fresh directory; code 2 for incomplete analysis or invalid evidence.
 Freeze sources/tests before fictional then real analyses; stop on the first incident without selected-workflow edits.
 
-- [ ] TS2D31-01 — Coordinator: published plan, selection and historical hashes.
-- [ ] TS2D31-02 — Science agent: new reader and provenance table only, GPL and FR/EN comments.
-- [ ] TS2D31-03 — Verification agent: tests/test_uncertainty_evidence.py, states, log/physical bounds, missing evidence and integrity.
-- [ ] TS2D31-04 — Documentation agent: AUDITER-INCERTITUDES-T1 guide FR/EN, chapter 100 and described diagram.
-- [ ] TS2D31-05 — Coordinator: SemVer alpha.35 / 0.17.0a35, published sources, clean tests and monitored analyses.
-- [ ] TS2D31-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
+- [x] TS2D31-01 — Coordinator: published plan, selection and historical hashes.
+- [x] TS2D31-02 — Science agent: new reader and provenance table only, GPL and FR/EN comments.
+- [x] TS2D31-03 — Verification agent: tests/test_uncertainty_evidence.py, states, log/physical bounds, missing evidence and integrity.
+- [x] TS2D31-04 — Documentation agent: AUDITER-INCERTITUDES-T1 guide FR/EN, chapter 100 and described diagram.
+- [x] TS2D31-05 — Coordinator: SemVer alpha.35 / 0.17.0a35, published sources, clean tests and monitored analyses.
+- [x] TS2D31-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
 
 Preserve the previous 99 chapters. Per analysis: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
 Monitor the actual process; Python guards differ from system isolation.
@@ -50,6 +50,19 @@ C: copies only; no USB, D:, analysis network or general search; new real details
 Publish synthetic examples and generic real status only; invent no conformity or external validation.
 Keep DITA manual and gar unchanged; no new tag/release, candidate, threshold or readmission.
 Check quota between stages; stop safely at 50% remaining without artificial consumption.
+
+**S31 outcome, 29 December 2026.** Plan published at `2726f0a8`; sources frozen and published at `89e0eb35` before selected analysis.
+All 90 clean tests pass; fictional auditing covers four references, 400 cells, 48 tracks and sixteen separate zeros.
+Raw values have JSON pointers and hashes; derived values retain formulas and input sources.
+Real auditing is complete; new findings, values and interpretations stay private in `local/s2d31-control/`.
+Historical declarations remain unchanged without new covariance or stationarity validation.
+Original-fit parameters stay separate from fixed-centre nuisance diagnostics and their recorded bounds.
+No FITS inspection, historical scientific engine execution, new fit, gradient, covariance, inversion or Hessian computation.
+Internal reviews check evidence; they are not external scientific validation.
+The [illustrated FR/EN guide](docs/en/AUDITER-INCERTITUDES-T1.md) and chapter 100 accompany this delivery; 99 chapters remain intact.
+
+**Next.** Examine identified provenance gaps before any separate experiment or uncertainty reinterpretation.
+Infer no admission rule, cause, candidate or general search from this audit.
 
 ## T1-S2D-30 — follow retained directions and parameters
 
