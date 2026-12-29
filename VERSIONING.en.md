@@ -1,5 +1,7 @@
 # Project versioning
 
+**S2D-29: `0.17.0-alpha.33` / `0.17.0a33`.** Native representations recognized by a separate reader without changing physical categories or arithmetic. Blocked S28 preserved; outcome pending. No new fit, pixels, threshold, covariance, `gar` command, tag or release.
+
 **S2D-28: `0.17.0-alpha.32` / `0.17.0a32`.** Separate JSON diagnostic of opposite costs without new fits or images. Historical sources, thresholds and results preserved. All 26 clean tests pass; reader blocked before pairs by bound-indicator format. Real analysis not started; no new `gar` command, covariance, admission, tag or release.
 
 **S2D-27: `0.17.0-alpha.31` / `0.17.0a31`.** Separate contract for a bounded real trial, preceded by its fictional control. No historical change, new `gar` command, tag or release. All 87 clean tests pass and the fictional control is complete. Bounded real trial completed; details private, without readmission or instrumental qualification.
