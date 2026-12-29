@@ -4,6 +4,65 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-31 — auditer les preuves des conditions d’incertitude
+
+Mandat du 29 décembre 2026. Publier le plan avant code, puis les sources avant les analyses sélectionnées.
+Ajouter `examples/audit_uncertainty_evidence.py`, bibliothèque standard et JSON uniquement.
+Préserver les sources, résultats, seuils, références et décisions S27–S30 ; aucun ancien moteur exécuté.
+Valider la filiation des résumés S27, protocoles S24, autorisations, analyses S29 et suivis S30 conservés.
+Même couverture : quatre références, 48 suivis de quatre niveaux, 384 cellules signées et seize zéros séparés.
+Aucun FITS ou chemin d’image inspecté, pixel, modèle, paquet numérique, nouvel ajustement, gradient ou covariance calculé.
+Aucune inversion, Hessienne, matrice recalculée, pente ajustée, correction du zéro ou réadmission.
+
+**Contrat de preuve.** Relier chaque valeur citée à un fichier JSON, son SHA et un pointeur de champ.
+Conserver séparément les déclarations historiques « met/not_met/unknown » et les preuves effectivement disponibles.
+Employer les états documenté / non établi / inconnu, avec raison et portée explicites ; aucun état ne certifie une covariance.
+Une valeur et sa source peuvent être documentées sans que la validité scientifique soit établie.
+Ne jamais transformer le drapeau historique « met » ou success=true en preuve de stationnarité ou précision.
+Conserver les paramètres originaux et finaux, les masques natifs et les diagnostics d’arrêt enregistrés.
+Lire les bornes et tolérances dans adapter_records[0].original_options ; aucune nouvelle borne ou tolérance.
+Donner les distances signées aux bornes dans les coordonnées d’optimisation enregistrées.
+Pour les deux largeurs seulement, exp des bornes log enregistrées fournit une conversion d’unité explicite ; conserver aussi les valeurs natives.
+Donner les distances physiques des largeurs et de rho sans seuil de proximité ou nouveau test d’admission.
+Garder distincts proximité numérique, masque actif et validité d’une interprétation intérieure régulière.
+Comparer l’optimalité enregistrée au gtol enregistré, sans nouveau gradient ; un arrêt ftol reste son propre constat.
+Conserver rang et nombre de paramètres enregistrés ; une égalité numérique n’est pas une nouvelle estimation de rang.
+Conserver conditionnement, échelle et matrices historiques sans nouvelle décomposition ou recalcul de covariance.
+Si le critère ou sa justification manque dans les JSON, l’indiquer inconnu ou non établi, sans inventer de seuil.
+La table couvre toutes les directions, côtés, niveaux et zéros ; ne sélectionner aucun cas ou extrême favorable.
+Un audit logiciel complet et intègre ne constitue pas une nouvelle qualification instrumentale ou une cause démontrée.
+
+**Interface.** `analyze SUMMARY --expected-summary-sha HEX --protocol PROTOCOL --expected-protocol-sha HEX --authorization AUTH --expected-authorization-sha HEX --asymmetry ANALYSIS --expected-asymmetry-sha HEX --tracks TRACKS --expected-tracks-sha HEX --output OUT`.
+Sorties audit.json et report.md FR/EN dans un dossier neuf ; code 2 si incomplet ou preuves invalides.
+Sources/tests gelés avant analyse fictive puis réelle ; arrêt au premier incident sans retouche du parcours sélectionné.
+
+- [x] TS2D31-01 — Coordinateur : plan publié, sélection et empreintes historiques.
+- [x] TS2D31-02 — Agent scientifique : seul nouveau lecteur et table de provenance, GPL et commentaires FR/EN.
+- [x] TS2D31-03 — Agent vérification : tests/test_uncertainty_evidence.py, statuts, bornes log/physiques, preuves manquantes et intégrité.
+- [x] TS2D31-04 — Agent documentaire : guide AUDITER-INCERTITUDES-T1 FR/EN, chapitre 100 et schéma décrit.
+- [x] TS2D31-05 — Coordinateur : SemVer alpha.35 / 0.17.0a35, sources publiées, tests propres et analyses surveillées.
+- [x] TS2D31-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
+
+Préserver les 99 chapitres précédents. Budget par analyse : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
+Suivi réel du processus ; gardes Python distinctes d’une isolation du système.
+Copies C: uniquement, sans USB, D:, réseau d’analyse ou fouille générale ; nouveaux détails réels privés.
+Exemples publics synthétiques et statut réel générique seulement ; aucune conformité ou validation externe inventée.
+Manuel DITA et commande gar inchangés ; aucun tag/release, candidat, seuil ou réadmission nouveau.
+Contrôler le quota entre étapes ; arrêt sûr à 50 % restant sans consommation artificielle.
+
+**Bilan S31, 29 décembre 2026.** Plan publié `2726f0a8` ; sources gelées et publiées `89e0eb35` avant analyse sélectionnée.
+Les 90 tests propres passent ; l’audit fictif couvre quatre références, 400 cellules, 48 suivis et seize zéros séparés.
+Les valeurs brutes ont des pointeurs JSON et empreintes ; les dérivés conservent leur formule et leurs sources.
+L’audit réel est terminé ; nouveaux constats, nombres et interprétations restent privés dans `local/s2d31-control/`.
+Les déclarations historiques sont conservées, sans validation nouvelle de covariance ou de stationnarité.
+Les paramètres du fit original sont distingués des diagnostics des nuisances à centre fixé et de leurs bornes enregistrées.
+Aucun FITS inspecté, ancien moteur scientifique exécuté, nouvel ajustement, gradient, covariance, inversion ou Hessienne calculé.
+Les revues internes vérifient les preuves ; elles ne sont pas une validation scientifique externe.
+Le [guide illustré FR/EN](docs/AUDITER-INCERTITUDES-T1.md) et le chapitre 100 accompagnent cette livraison ; 99 chapitres restent intacts.
+
+**Suite.** Examiner les lacunes de provenance identifiées avant toute nouvelle expérience distincte ou réinterprétation des incertitudes.
+Aucune règle d’admission, cause, candidature ou fouille générale n’est déduite de cet audit.
+
 ## T1-S2D-30 — suivre les directions et les paramètres conservés
 
 Mandat du 29 décembre 2026. Publier le plan avant code et les sources avant analyse sélectionnée.

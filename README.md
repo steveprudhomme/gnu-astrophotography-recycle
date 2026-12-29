@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.34](VERSION)**, équivalent Python `0.17.0a34`.
+**Version de développement : [0.17.0-alpha.35](VERSION)**, équivalent Python `0.17.0a35`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -51,11 +51,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a34
+0.17.0a35
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.34`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.35`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -112,6 +112,8 @@ Le [lecteur compatible natif](docs/ASYMETRIE-NATIVE-T1.md) a terminé les analys
 Les nouvelles valeurs réelles restent privées ; les décisions historiques sont conservées.
 Le [suivi des directions et paramètres](docs/SUIVRE-DIRECTIONS-T1.md) est terminé sur les JSON fictifs et réels, sans nouvel ajustement.
 Les nouvelles comparaisons réelles restent privées ; les répétitions ne deviennent pas des observations indépendantes.
+L’[audit des preuves d’incertitude](docs/AUDITER-INCERTITUDES-T1.md) est terminé sur les JSON fictifs et réels.
+Il distingue les déclarations historiques et les preuves disponibles ; une valeur documentée ne certifie aucune covariance.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
 ## Choisir une ressource

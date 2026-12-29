@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Preuves et incertitudes / Evidence and uncertainty</title>
+<desc id="desc">Schéma conceptuel, aucune covariance certifiée. Une valeur est liée à un fichier JSON, son empreinte et un pointeur de champ. Documenté, non établi et inconnu gardent raison et portée ; les déclarations historiques restent séparées. Les distances signées aux bornes sont décrites dans leurs coordonnées ; exp convertit seulement les bornes des largeurs logarithmiques. Les diagnostics d’arrêt et gtol sont lus, sans gradient nouveau. Les matrices anciennes restent conservées sans inversion ou réestimation. / Conceptual diagram, no certified covariance. A value links to a JSON file, hash and field pointer. Documented, not established and unknown retain reason and scope; historical declarations stay separate. Signed bound distances use their coordinates; exp converts only log-width bounds. Stopping diagnostics and gtol are read without a new gradient. Historical matrices stay retained without inversion or re-estimation.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Relier une valeur à sa preuve</text>
+<text x="34" y="80" font-size="26">Link a value to its evidence</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. Source / Source</text>
+<text x="54" y="184">Fichier JSON + SHA + pointeur de champ</text>
+<text x="54" y="216">JSON file + SHA + field pointer</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. États / States</text>
+<text x="54" y="344">documented / not_established / unknown</text>
+<text x="54" y="376">Raison et portée / Reason and scope</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Bornes / Bounds</text>
+<text x="54" y="504">Distances signées / Signed distances</text>
+<text x="54" y="536">Log-largeurs → exp / Log-widths → exp</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Arrêts / Stops</text>
+<text x="54" y="664">Optimalité et gtol stockés / Stored optimality and gtol</text>
+<text x="54" y="696">success ≠ stationnarité / success ≠ stationarity</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Portée / Scope</text>
+<text x="54" y="824">Matrice conservée / Retained matrix</text>
+<text x="54" y="856">covariance_validated = false</text>
+<text x="34" y="936" font-size="23" font-weight="bold">400 cellules / 4 références / 48 suivis : contrat</text>
+<text x="34" y="974">Aucun nouvel ajustement / No new fit</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>
