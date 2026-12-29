@@ -5,6 +5,49 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-30 — follow retained directions and parameters
+
+Mandate of 29 December 2026. Publish the plan before code and sources before selected analysis.
+Add `examples/trace_recorded_directions.py` using standard-library JSON only.
+Preserve S27/S28/S29 sources, errors, results, thresholds and historical decisions.
+Read the same S27 summaries, S24 protocols and authorizations with retained S29 analyses.
+Validate schemas, hashes, lineage, cells, pairs and zeros before comparisons.
+No historical module execution, FITS inspection, pixels, model, numerical package, gradient, covariance or new fit.
+
+**Fixed contract.** Follow twelve positive nominal grid directions for each role and group across four levels.
+The nominal identifier is positive displacement divided by the exact S24 factor; do not merge collinear directions.
+Retain 48 four-level tracks: 192 pairs and 384 nonzero cells, with sixteen separate zeros.
+Associate exact + and − sides; select no direction or extreme after reading.
+Retain S29 O/E/D and conditional ratios, checked with the same formulas, without fitting slopes or new gradients.
+Keep final sigma_x/sigma_y/rho shapes, four coefficients and their own initial values.
+Coefficients remain historical model parameters; do not turn them into calibrated photometry.
+Keep exact native int/float bound indicators, stop diagnostics, optimality and recorded counts.
+Describe signed differences between sides, from the own reference and across levels of one track.
+Define no jump threshold, score, branch change or causal classification.
+Retain repeated-position occurrences and exact comparisons of recorded values per problem and displacement.
+A repeat difference is a retained observation, not a rejection gate or new independent observation.
+Keep raw zeros: no subtraction, correction or cost recentering.
+Missing fields or impossible divisions retain reasons; invent no zero or replacement data.
+Parameter comparison may guide a hypothesis; it proves no cause or instrumental precision.
+
+**Interface.** `analyze SUMMARY --expected-summary-sha HEX --protocol PROTOCOL --expected-protocol-sha HEX --authorization AUTH --expected-authorization-sha HEX --asymmetry ANALYSIS --expected-asymmetry-sha HEX --output OUT`.
+Write JSON and FR/EN Markdown reports in a fresh directory; code 2 for incomplete analysis or invalid evidence.
+Analyze the existing fictional data before real data, with sources/tests frozen; stop on first incident without workflow edits.
+
+- [ ] TS2D30-01 — Coordinator: published plan, exact selection and historical evidence.
+- [ ] TS2D30-02 — Science agent: new reader only, GPL and FR/EN comments, preserved arithmetic.
+- [ ] TS2D30-03 — Verification agent: tests/test_recorded_directions.py, nominal directions, signs, repeats, parameters and integrity.
+- [ ] TS2D30-04 — Documentation agent: SUIVRE-DIRECTIONS-T1 guide FR/EN, chapter 99 and described diagram.
+- [ ] TS2D30-05 — Coordinator: SemVer alpha.34 / 0.17.0a34, published sources, clean tests and monitored analyses.
+- [ ] TS2D30-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
+
+Preserve the previous 98 chapters. Per analysis: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
+Monitor the actual process; Python guards are not system isolation.
+C: copies only; no USB, D:, analysis network or general search; new real details stay private.
+Publish synthetic examples and generic real status only; invent no conformity or external validation.
+Keep DITA manual and gar unchanged; no tag/release, candidate, readmission or new threshold.
+Check quota between stages; stop safely at 50% remaining without artificial consumption.
+
 ## T1-S2D-29 — native numerical-indicator compatibility
 
 Continue the JSON-asymmetry mandate of 29 December 2026 without new fits or image reading.
