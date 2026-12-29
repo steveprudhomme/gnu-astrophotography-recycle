@@ -5,7 +5,7 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
-## T1-S2D-27 â€” bounded trial on one Seestar copy
+## T1-S2D-27 — bounded trial on one Seestar copy
 
 Mandate of 29 December 2026. Publish the plan before code and sources before selection.
 Preserve S16, S25, S26, their thresholds, grids, errors and results.
@@ -28,12 +28,12 @@ JSON-only summary retains 400 states and reasons even after a stop; code 2 if in
 Existing C: copies only; no USB, D:, analysis network or general archive search.
 New real reports, receipts and media stay private in local/; public examples remain synthetic.
 
-- [ ] TS2D27-01 â€” Coordinator: published plan, historical hashes, JSON selection and budget.
-- [ ] TS2D27-02 â€” Science agent: new executor only, GPL and FR/EN comments; separate authorization contract.
-- [ ] TS2D27-03 â€” Verification agent: tests/test_real_small_displacement_trial.py; guard and receipt review without pixels.
-- [ ] TS2D27-04 â€” Documentation agent: ESSAI-SEESTAR-PETITS-PAS-T1 guide in FR/EN, chapter 96 and described diagram.
-- [ ] TS2D27-05 â€” Coordinator: SemVer alpha.31 / 0.17.0a31, published sources, monitored fictional then real trial.
-- [ ] TS2D27-06 â€” Coordinator: honest outcome, audit, FR/EN documentation, verified PR and GitHub.
+- [ ] TS2D27-01 — Coordinator: published plan, historical hashes, JSON selection and budget.
+- [ ] TS2D27-02 — Science agent: new executor only, GPL and FR/EN comments; separate authorization contract.
+- [ ] TS2D27-03 — Verification agent: tests/test_real_small_displacement_trial.py; guard and receipt review without pixels.
+- [ ] TS2D27-04 — Documentation agent: ESSAI-SEESTAR-PETITS-PAS-T1 guide in FR/EN, chapter 96 and described diagram.
+- [ ] TS2D27-05 — Coordinator: SemVer alpha.31 / 0.17.0a31, published sources, monitored fictional then real trial.
+- [ ] TS2D27-06 — Coordinator: honest outcome, audit, FR/EN documentation, verified PR and GitHub.
 
 Preserve the previous 95 chapters. Keep the DITA manual and gar command unchanged.
 Apply project writing rules without invented conformity or beginner testing.
