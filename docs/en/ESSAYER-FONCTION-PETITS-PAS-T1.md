@@ -5,7 +5,7 @@
 **Purpose.** Check a new offset contract on the retained fictional image without modifying historical functions.
 This guide accompanies `0.17.0-alpha.30`, package equivalent `0.17.0a30`.
 The [S26 plan](../../ROADMAP.en.md#t1-s2d-26--add-a-distinct-function-for-smaller-displacements) fixes the domain and limits before code.
-**Status: documentation preparation; tests and the selected path are pending.** No favorable result is assumed.
+**Status: fictional path complete and reviewed; private-photo trials unauthorized.** No instrumental qualification is inferred.
 
 This path targets beginners from age 10 with support.
 This aim differs from the early-secondary reference; no school level or beginner trial has been verified.
@@ -37,7 +37,7 @@ The diagram describes the contract and budgets, not an application screenshot or
 ## 2. Distinguish the new domain from retained calculations
 
 The contract retains historical numerical operations after domain validation.
-The planned check compares their AST, a structure that represents program instructions.
+The check compares their AST, a structure that represents program instructions.
 Body AST identity does not check the domain; the old and new guards must also be tested directly.
 This check proves neither instrumental precision, a global minimum nor correct covariance.
 A covariance describes linked parameter variations; no new covariance is calculated or inverted.
@@ -208,8 +208,63 @@ The [public journal](../../JOURNAL-CANDIDATS.en.md) keeps its three plausible kn
 This stage adds no candidate and does not yet authorize a private-photo trial or an archive search.
 The command stays experimental outside `gar`; the DITA manual keeps its scope.
 
-## 6. Verified summary
+## 6. Fictional path outcome of 29 December 2026
 
-**Pending.** Tests, the selected trial and its reviews must finish before this summary is completed.
-Budgets describe maxima, not observed counters.
-The S25 blockage stays historical; S26 success would not retroactively correct that outcome.
+**Path complete.** The sixteen fictional phases and their summary finish with code `0`.
+The ledger retains `complete=true` and `execution_complete=true`, with all planned cells computed.
+Internal receipt reviews by two agents are complete without a reported blocker.
+They are not external scientific validation.
+
+**Tests and contract.** The clean copy passes `65` tests.
+Coverage first included `64` cases; a wiring test brought the total to `65` before freezing.
+Wiring is the link between the executor and the function actually called.
+The check confirms AST identity of the S16 numerical body after domain validation.
+The old and new function domains are tested separately; body identity does not replace this check.
+Historical grid `GRID`, its guards, S25 sources and its stop stay retained.
+Success of this new function does not retroactively correct the S25 outcome.
+
+Sources `2d44b1ef4d5f8dc124b2480b9b8e9deadeadb772` are published before the selected path.
+They stay frozen during calculations without edits or retries to obtain success.
+New receipts distinguish the S26 function from the old blocked executor.
+
+| Fictional path result | Count |
+|---|---:|
+| Phases completed with code zero | `16` |
+| Planned and calculated cells: `computed` | `400` |
+| Passed zero gates | `16` |
+| Other calculated cells | `384` |
+| Native decodes of the fictional image | `16` |
+| Blocked / interrupted / unprocessed states | `0 / 0 / 0` |
+| New candidates | `0` |
+
+These numbers describe this fictional image and fixed contract without claiming general performance.
+The four fictional initial references were already accepted, including those with role `reference`.
+This dataset does not reproduce refused real references.
+Repetitions stay identified; they do not become independent observations.
+The `384` nonzero cost changes are positive; no bound is active in this fictional case.
+A positive change indicates a cost above its own reference without proving a global minimum.
+
+**Observed local agreement.** A ratio compares the observed cost change with its local Gauss–Newton prediction.
+This prediction is a mathematical approximation, not a new independent measurement.
+A ratio near `1` indicates agreement between those two values here.
+
+| Fictional level | Smallest / largest nonzero ratio |
+|---|---|
+| `1` | `0.95368049 / 1.01569080` |
+| `2` | `0.98294930 / 1.01131369` |
+| `3` | `0.99253207 / 1.00641030` |
+| `4` | `0.99637515 / 1.00336245` |
+
+On these four fictional references, intervals narrow toward `1` as steps decrease.
+This finding stays descriptive; no threshold, locality limit or physical precision is inferred.
+Optimality values stay above criterion `gtol=1e-8`.
+Optimality describes the local cost slope here; a numerical stop does not prove a zero slope.
+Code zero checks the path and its products without proving instrumental precision or a global minimum.
+No new covariance, best cell, admission or locality limit is selected.
+Historical references, thresholds, methods and refusals stay unchanged.
+
+**Scope.** No real FITS, USB device or catalog is used by this trial.
+The S24 protocol keeps `execution_authorized=false`; S26 receipts keep `real_execution_authorized=false`.
+The three plausible known-satellite associations stay unconfirmed without a new candidate or discovery.
+A private-photo trial still needs its own authorization, contract and separate checks.
+This fictional path does not start an archive search or guarantee finding new objects.

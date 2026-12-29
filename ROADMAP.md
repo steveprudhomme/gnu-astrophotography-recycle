@@ -41,18 +41,30 @@ Le code 0 décrit un registre complet vérifié, pas une précision instrumental
 
 **Attributions et critères.**
 
-- [ ] TS2D26-01 — Coordinateur : plan publié, sélection fictive, empreintes, ressources et preuves historiques.
-- [ ] TS2D26-02 — Agent scientifique : seuls les deux nouveaux fichiers Python, GPL, commentaires et docstrings FR/EN.
-- [ ] TS2D26-03 — Agent vérification : `tests/test_distinct_small_domain.py`, vrai domaine, AST numérique, orchestration et revue des reçus.
-- [ ] TS2D26-04 — Agent documentaire : `docs/ESSAYER-FONCTION-PETITS-PAS-T1.md`, miroir anglais, chapitre 95 FR/EN et SVG décrit.
-- [ ] TS2D26-05 — Coordinateur : SemVer 0.17.0-alpha.30 / 0.17.0a30, tests propres, code publié et parcours fictif surveillé.
-- [ ] TS2D26-06 — Coordinateur : bilans positifs ou négatifs, MD/tutoriel illustré FR/EN, confidentialité, GitHub et PR vérifiés.
+- [x] TS2D26-01 — Coordinateur : plan publié, sélection fictive, empreintes, ressources et preuves historiques.
+- [x] TS2D26-02 — Agent scientifique : seuls les deux nouveaux fichiers Python, GPL, commentaires et docstrings FR/EN.
+- [x] TS2D26-03 — Agent vérification : `tests/test_distinct_small_domain.py`, vrai domaine, AST numérique, orchestration et revue des reçus.
+- [x] TS2D26-04 — Agent documentaire : `docs/ESSAYER-FONCTION-PETITS-PAS-T1.md`, miroir anglais, chapitre 95 FR/EN et SVG décrit.
+- [x] TS2D26-05 — Coordinateur : SemVer 0.17.0-alpha.30 / 0.17.0a30, tests propres, code publié et parcours fictif surveillé.
+- [x] TS2D26-06 — Coordinateur : bilans positifs ou négatifs, MD/tutoriel illustré FR/EN, confidentialité, GitHub et PR vérifiés.
 
 Préserver 94 chapitres. Aucun nouveau candidat, essai réel, catalogue, grande fouille, commande `gar`, tag ou release implicite.
 Copies C: seulement, sans USB ou D: ; nouveaux détails réels privés. Manuel DITA inchangé si CLI installée inchangée.
 Chaque phase : 600 secondes, pic < 4 Gio, RAM libre > 1 Gio, C: libre > 3 Gio ; surveiller le processus réel.
 Attendre chaque fin avant la phase dépendante ; appliquer les normes de rédaction sans conformité ou essai débutant inventé.
 Contrôler le quota entre étapes, arrêt au premier point sûr à 50 % restant sans consommation artificielle.
+
+**Bilan S26, 29 décembre 2026.** Plan publié `4b52a808` ; sources gelées et publiées `2d44b1ef` avant sélection.
+Les 65 tests propres passent ; les seize phases et la synthèse terminent avec le code 0.
+Le registre conserve 400 cellules calculées, dont seize zéros et 384 autres cellules, avec seize décodages fictifs.
+Aucune cellule interrompue, bloquée ou non traitée ; aucun nouvel ajustement initial ou essai réel.
+Le corps numérique conserve son identité AST avec S16 ; la grille et l’arrêt historiques restent intacts.
+Le [guide illustré](docs/ESSAYER-FONCTION-PETITS-PAS-T1.md) et le chapitre 95 accompagnent cette étape.
+Les revues internes contrôlent les reçus ; elles ne constituent pas une validation scientifique indépendante.
+Les preuves restent dans `local/s2d26-control/` ; la surveillance Python ne constitue pas une isolation du système.
+
+**Suite proposée.** Planifier un essai réel borné distinct ; conserver les refus historiques et les seuils.
+Ne pas lancer la fouille générale ni annoncer de nouveau candidat sur la base de cet essai fictif.
 
 ## T1-S2D-25 — préparer l’exécuteur sur une image fictive
 

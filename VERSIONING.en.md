@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-26: `0.17.0-alpha.30` / `0.17.0a30`.** New domain contract, separate primitive and executor. Historical sources, parameters, thresholds and S25 stop preserved. Tests and fictional trial pending; real photos refused. No new `gar` command, covariance, admission, tag or release.
+**S2D-26: `0.17.0-alpha.30` / `0.17.0a30`.** New domain contract, separate primitive and executor. Historical sources, parameters, thresholds and S25 stop preserved. All 65 clean tests pass; 400 fictional cells computed and sixteen decodes monitored. Real photos refused; no instrumental precision qualified. No new `gar` command, covariance, admission, tag or release.
 
 **S2D-25: `0.17.0-alpha.29` / `0.17.0a29`.** Experimental fictional executor blocked by the S16 grid domain. All 44 tests with doubles pass; native workflow interrupted, not validated on 400 computations. Three results, one interruption and all remaining states are retained. No post-selection fix, retry or historical change. Real photos refused; no new candidate, `gar` command, covariance, tag or release.
 

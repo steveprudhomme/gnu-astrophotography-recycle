@@ -42,18 +42,30 @@ Code 0 describes a complete verified ledger, not instrumental precision or disco
 
 **Assignments and completion criteria.**
 
-- [ ] TS2D26-01 — Coordinator: published plan, fictional selection, hashes, resources and historical evidence.
-- [ ] TS2D26-02 — Science agent: only the two new Python files, GPL notice, FR/EN comments and docstrings.
-- [ ] TS2D26-03 — Verification agent: `tests/test_distinct_small_domain.py`, true domain, numerical AST, orchestration and receipt review.
-- [ ] TS2D26-04 — Documentation agent: `docs/ESSAYER-FONCTION-PETITS-PAS-T1.md`, English mirror, FR/EN chapter 95 and described SVG.
-- [ ] TS2D26-05 — Coordinator: SemVer 0.17.0-alpha.30 / 0.17.0a30, clean tests, published code and monitored fictional workflow.
-- [ ] TS2D26-06 — Coordinator: positive or negative outcomes, illustrated FR/EN MD/tutorial, privacy, verified GitHub and PR.
+- [x] TS2D26-01 — Coordinator: published plan, fictional selection, hashes, resources and historical evidence.
+- [x] TS2D26-02 — Science agent: only the two new Python files, GPL notice, FR/EN comments and docstrings.
+- [x] TS2D26-03 — Verification agent: `tests/test_distinct_small_domain.py`, true domain, numerical AST, orchestration and receipt review.
+- [x] TS2D26-04 — Documentation agent: `docs/ESSAYER-FONCTION-PETITS-PAS-T1.md`, English mirror, FR/EN chapter 95 and described SVG.
+- [x] TS2D26-05 — Coordinator: SemVer 0.17.0-alpha.30 / 0.17.0a30, clean tests, published code and monitored fictional workflow.
+- [x] TS2D26-06 — Coordinator: positive or negative outcomes, illustrated FR/EN MD/tutorial, privacy, verified GitHub and PR.
 
 Preserve 94 chapters. No implied new candidate, real trial, catalogue, general search, `gar` command, tag or release.
 Local C: copies only, no USB or D:; new real details private. DITA manual unchanged if installed CLI stays unchanged.
 Each phase: 600 seconds, peak < 4 GiB, free RAM > 1 GiB, free C: > 3 GiB; monitor the actual process.
 Wait for each completion before dependent phases; apply writing standards without invented conformity or beginner tests.
 Check quota between stages, stopping at the first safe point at 50% remaining without artificial consumption.
+
+**S26 outcome, 29 December 2026.** Plan published at `4b52a808`; sources frozen and published at `2d44b1ef` before selection.
+All 65 clean tests pass; sixteen phases and the summary finish with code 0.
+The ledger retains 400 computed cells, including sixteen zeros and 384 other cells, with sixteen fictional decodes.
+No interrupted, blocked or unprocessed cell; no new initial fit or real trial.
+The numerical body retains AST identity with S16; the historical grid and stop remain intact.
+The [illustrated guide](docs/en/ESSAYER-FONCTION-PETITS-PAS-T1.md) and chapter 95 accompany this step.
+Internal reviews check receipts; they are not independent scientific validation.
+Evidence stays in `local/s2d26-control/`; Python monitoring is not system isolation.
+
+**Proposed next step.** Plan a separate bounded real trial; retain historical refusals and thresholds.
+Do not start the general search or announce a new candidate from this fictional trial.
 
 ## T1-S2D-25 — prepare the executor using a fictional image
 

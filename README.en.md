@@ -103,8 +103,8 @@ The [report-reading guide](docs/en/LIRE-BILAN-PILOTE.md) explains these distinct
 Detailed recipes and outcomes remain in the [tutorial](docs/en/TUTORIEL.md), [roadmap](ROADMAP.en.md) and [dated changes](CHANGELOG.en.md).
 The [complete-session guide](docs/en/OBSERVER-SEANCE-COMPLETE.md) prepares T1 work.
 The [hypothesis protocol](docs/en/PREPARER-HYPOTHESES-T1.md) distinguishes mechanisms to examine.
-The [small-step executor check](docs/en/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) remains blocked by the historical grid.
-The complete fictional workflow is not validated; this executor is not ready for real photos.
+The [distinct smaller-displacement function](docs/en/ESSAYER-FONCTION-PETITS-PAS-T1.md) completed its 400 fictional cells and 65 tests.
+The [old executor stop](docs/en/VERIFIER-EXECUTEUR-PETITS-PAS-T1.md) remains preserved; real photos require a separate trial.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
 ## Choose a resource

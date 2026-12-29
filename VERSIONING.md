@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-26 : `0.17.0-alpha.30` / `0.17.0a30`.** Nouveau contrat de domaine, primitive et exécuteur séparés. Sources, paramètres, seuils et arrêt S25 préservés. Tests et essai fictif en attente ; photos réelles refusées. Aucune nouvelle commande `gar`, covariance, admission, tag ou release.
+**S2D-26 : `0.17.0-alpha.30` / `0.17.0a30`.** Nouveau contrat de domaine, primitive et exécuteur séparés. Sources, paramètres, seuils et arrêt S25 préservés. 65 tests propres réussis ; 400 cellules fictives calculées et seize décodages surveillés. Photos réelles refusées ; aucune précision instrumentale qualifiée. Aucune nouvelle commande `gar`, covariance, admission, tag ou release.
 
 **S2D-25 : `0.17.0-alpha.29` / `0.17.0a29`.** Exécuteur fictif expérimental bloqué par le domaine de grille S16. 44 tests avec doubles réussis ; parcours natif interrompu, non validé sur 400 calculs. Trois résultats, une interruption et tous les états restants sont conservés. Aucun correctif après sélection, reprise ou modification historique. Photos réelles refusées ; aucune nouvelle candidature, commande `gar`, covariance, tag ou release.
 

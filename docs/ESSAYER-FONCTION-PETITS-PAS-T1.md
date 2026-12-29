@@ -5,7 +5,7 @@
 **But.** Vérifier un nouveau contrat de décalage sur l’image fictive conservée, sans modifier les anciennes fonctions.
 Ce guide accompagne `0.17.0-alpha.30`, équivalent de paquet `0.17.0a30`.
 Le [plan S26](../ROADMAP.md#t1-s2d-26--ajouter-une-fonction-distincte-pour-les-petits-déplacements) fixe le domaine et les limites avant code.
-**État : préparation documentaire ; tests et parcours sélectionné en attente.** Aucun résultat favorable n’est présumé.
+**État : parcours fictif complet et relu ; essais sur photos privées non autorisés.** Aucune qualification instrumentale n’est déduite.
 
 Le parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but diffère du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -37,7 +37,7 @@ Le schéma décrit le contrat et les plafonds, pas une capture d’application o
 ## 2. Distinguer domaine nouveau et calcul conservé
 
 Le contrat conserve les opérations numériques historiques après la validation du domaine.
-Le contrôle prévu compare leur AST, une structure représentant les instructions du programme.
+Le contrôle compare leur AST, une structure représentant les instructions du programme.
 Une identité AST du corps ne vérifie pas le domaine ; les anciennes et nouvelles gardes doivent aussi être testées réellement.
 Ce contrôle ne prouve ni précision instrumentale, minimum global ou covariance correcte.
 Une covariance décrit les variations liées entre paramètres ; aucune nouvelle covariance n’est calculée ou inversée.
@@ -208,8 +208,63 @@ Le [journal public](../JOURNAL-CANDIDATS.md) garde ses trois associations plausi
 Cette étape n’ajoute aucun candidat et n’autorise pas encore un essai sur photos privées ou une grande fouille.
 La commande reste expérimentale hors `gar` ; le manuel DITA conserve sa portée.
 
-## 6. Bilan vérifié
+## 6. Bilan du parcours fictif du 29 décembre 2026
 
-**En attente.** Les tests, l’essai sélectionné et ses revues doivent terminer avant de compléter ce bilan.
-Les budgets décrivent des plafonds, pas des compteurs observés.
-Le blocage S25 reste historique ; une réussite S26 ne serait pas une correction rétroactive de ce bilan.
+**Parcours complet.** Les seize phases fictives et leur synthèse terminent avec le code `0`.
+Le registre conserve `complete=true` et `execution_complete=true`, avec toutes les cellules prévues calculées.
+Les revues internes des reçus par deux agents sont terminées, sans blocage signalé.
+Elles ne constituent pas une validation scientifique externe.
+
+**Tests et contrat.** La copie propre passe `65` tests.
+La couverture comprenait d’abord `64` cas ; un test de raccordement a porté ce total à `65` avant le gel.
+Un raccordement est le lien entre l’exécuteur et la fonction réellement appelée.
+Le contrôle confirme l’identité AST du corps numérique S16 après la validation du domaine.
+Les domaines des anciennes et nouvelles fonctions sont testés séparément ; une identité du corps ne remplace pas ce contrôle.
+La grille historique `GRID`, ses gardes, les sources S25 et son arrêt restent conservés.
+Le succès de cette nouvelle fonction ne corrige pas rétroactivement le bilan S25.
+
+Les sources `2d44b1ef4d5f8dc124b2480b9b8e9deadeadb772` sont publiées avant le parcours sélectionné.
+Elles restent gelées pendant les calculs, sans retouche ou reprise pour obtenir une réussite.
+Les nouveaux reçus distinguent la fonction S26 de l’ancien exécuteur bloqué.
+
+| Résultat du parcours fictif | Nombre |
+|---|---:|
+| Phases terminées avec le code zéro | `16` |
+| Cellules prévues et calculées : `computed` | `400` |
+| Portes zéro réussies | `16` |
+| Autres cellules calculées | `384` |
+| Décodages natifs de l’image fictive | `16` |
+| États bloqués / interrompus / non traités | `0 / 0 / 0` |
+| Nouveaux candidats | `0` |
+
+Ces nombres décrivent cette image fictive et ce contrat fixé, sans annoncer une performance générale.
+Les quatre références initiales fictives étaient déjà acceptées, y compris celles du rôle `reference`.
+Ce jeu ne reproduit pas les références réelles refusées.
+Les répétitions restent identifiées ; elles ne deviennent pas des observations indépendantes.
+Les `384` changements de coût hors zéro sont positifs ; aucune borne n’est active dans ce cas fictif.
+Un changement positif indique un coût supérieur à celui de sa propre référence, sans prouver un minimum global.
+
+**Accord local observé.** Un rapport compare le changement de coût observé à sa prévision locale Gauss–Newton.
+Cette prévision est une approximation mathématique, pas une nouvelle mesure indépendante.
+Un rapport proche de `1` indique ici un accord entre ces deux valeurs.
+
+| Niveau fictif | Plus petit / plus grand rapport hors zéro |
+|---|---|
+| `1` | `0.95368049 / 1.01569080` |
+| `2` | `0.98294930 / 1.01131369` |
+| `3` | `0.99253207 / 1.00641030` |
+| `4` | `0.99637515 / 1.00336245` |
+
+Sur ces quatre références fictives, les intervalles se resserrent vers `1` lorsque les pas diminuent.
+Ce constat reste descriptif ; aucun seuil, limite de localité ou précision physique n’en est déduit.
+Les mesures d’optimalité restent au-dessus du critère `gtol=1e-8`.
+L’optimalité décrit ici la pente locale du coût ; un arrêt numérique ne prouve pas une pente nulle.
+Un code zéro vérifie le parcours et ses produits, sans prouver une précision instrumentale ou un minimum global.
+Aucune covariance nouvelle, meilleure cellule, admission ou limite de localité n’est choisie.
+Les références, seuils, méthodes et refus historiques restent inchangés.
+
+**Portée.** Aucun FITS réel, support USB ou catalogue n’est utilisé par cet essai.
+Le protocole S24 garde `execution_authorized=false` ; les reçus S26 gardent `real_execution_authorized=false`.
+Les trois associations plausibles de satellites connus restent non confirmées, sans nouveau candidat ou nouvelle découverte.
+Un essai sur photos privées exige encore un mandat, un contrat et des contrôles distincts.
+Ce parcours fictif ne lance pas une fouille des archives et ne garantit pas de trouver de nouveaux objets.
