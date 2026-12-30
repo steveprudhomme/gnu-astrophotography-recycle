@@ -33,6 +33,11 @@ Les fichiers manquants ou hors périmètre restent signalés ; aucun télécharg
 Le lecteur sélectionné ne lance ni Git ni processus secondaire ; il lit les instantanés figés de l’index.
 Les nouveaux rapports et instantanés restent sous local/ ; aucune écriture dans les fichiers d’origine.
 
+**Préparation reproductible.** Le coordinateur ajoute `scripts/prepare-original-source-index.py`.
+Cette commande séparée peut lire Git local pour les seuls chemins déclarés, sans réseau ni source exécutée.
+Elle écrit index.json et les instantanés exacts dans un dossier neuf, avec un journal de périmètre ; les manquants restent signalés.
+La commande d’analyse reste sans Git ni processus secondaire. Les tests couvrent les refus de chemins et la séparation des étapes.
+
 **Interface.** `analyze PROTOCOL --expected-protocol-sha HEX --source-index INDEX --expected-source-index-sha HEX --output OUT`.
 Sorties recovery.json et report.md FR/EN, dossier neuf ; code 2 pour preuve invalide, incohérente ou ambiguë.
 Une information réellement non enregistrée n’est pas une erreur logicielle : la couverture peut être complète avec des lacunes explicitement signalées.

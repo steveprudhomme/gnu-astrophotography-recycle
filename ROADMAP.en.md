@@ -34,6 +34,11 @@ Missing or out-of-scope files remain reported; no downloads or substitution of c
 The selected reader starts neither Git nor child processes; it reads frozen indexed snapshots.
 New reports and snapshots stay under local/; never write original files.
 
+**Reproducible preparation.** The coordinator adds `scripts/prepare-original-source-index.py`.
+This separate command may read local Git for declared paths only, without network or source execution.
+It writes index.json and exact snapshots in a fresh directory with a scope log; missing versions remain reported.
+The analysis command still starts neither Git nor child processes. Tests cover path refusal and stage separation.
+
 **Interface.** `analyze PROTOCOL --expected-protocol-sha HEX --source-index INDEX --expected-source-index-sha HEX --output OUT`.
 Write recovery.json and FR/EN report.md in a fresh directory; code 2 for invalid, inconsistent or ambiguous evidence.
 An actually unrecorded item is not software failure: coverage can be complete with explicit evidence gaps.
