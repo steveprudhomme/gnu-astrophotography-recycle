@@ -10494,7 +10494,7 @@ The journal’s three plausible associations stay unconfirmed; no new candidate 
 **Goal.** Recover original results and historical rules without rerunning calculations or opening an image.
 This guide accompanies `0.17.0-alpha.36`, equivalent to package version `0.17.0a36`.
 The [S32 plan](../../ROADMAP.en.md#t1-s2d-32--recover-original-reports-and-historical-rules) fixes scope before code.
-**Status: checks and selected readings pending.** No favorable result is presumed.
+**Status: fictional reading blocked before the recovery report.** Real reading has not started.
 
 This workflow targets beginners aged 10 and older with support.
 This goal differs from the early-secondary reference; no school level or beginner trial is verified.
@@ -10592,6 +10592,11 @@ Keep at most `600` seconds, peak memory below `4` GiB and more than `1` GiB of f
 Keep more than `3` GiB free on C:; GiB is a size unit.
 At the first incident, retain the reason without editing or retrying the recipe to obtain success.
 
+**Retained stop.** This recipe documents commands from the blocked S32 workflow.
+The selected control returns code `2` before any recovery output.
+Do not retry this version or change historical logs to bypass the stop.
+A separate reader must follow its own published plan and checks.
+
 1. Set the retained fictional protocol and new outputs.
 
 ```powershell
@@ -10670,7 +10675,23 @@ The [public journal](../../JOURNAL-CANDIDATS.md) retains its three plausible, un
 This work creates no candidate and starts no search or new image experiment.
 The command remains experimental outside `gar`; the DITA manual retains its scope.
 
-## 6. Verified outcome
+## 6. Fictional outcome of 30 December 2026
 
-**Pending.** Tests, selected readings and reviews must finish before this outcome is completed.
-Categories describe evidence and limits, not certified instrumental precision.
+**Fictional reading blocked.** The clean copy passes `39` tests; the selected workflow then returns code `2`.
+The retained message is `Rapport original invalide. / Invalid original report.`
+Sources `60d4e2f4525c543e1b09fce473a45d4bcab43fab` are published before reading and remain frozen during it.
+
+The reader expected a format unsuitable for the native fictional receipt `gar-accepted-witness-synthetic-receipt-1`.
+Test fixtures had repeated this incorrect format assumption.
+Passing tests therefore did not cover this difference in the selected native document.
+Refusal occurs before creation of `recovery.json` or `report.md`.
+The `4` references remain sought references without a recovery result from this workflow.
+No new rule classification or execution evidence is obtained.
+
+This stop concerns the software reading contract; it is neither instrumental failure nor invalid data.
+Source, error and evidence are retained without a post-selection fix or retry.
+A separate compatibility step remains to be planned; this guide does not execute it.
+
+**Public real status: reading not started.** No FITS, image path, USB or new fit calculation is used.
+Historical decisions, thresholds and results remain unchanged; no reference is readmitted or qualified.
+New real reports and details stay private.

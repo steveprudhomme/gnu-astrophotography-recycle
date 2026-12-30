@@ -10490,7 +10490,7 @@ Les trois associations plausibles du journal restent non confirmées ; aucun nou
 **But.** Retrouver les résultats originaux et les règles historiques, sans relancer le calcul ou ouvrir une image.
 Ce guide accompagne `0.17.0-alpha.36`, équivalent de paquet `0.17.0a36`.
 Le [plan S32](../ROADMAP.md#t1-s2d-32--retrouver-les-rapports-originaux-et-les-règles-historiques) fixe le périmètre avant code.
-**État : vérifications et lectures sélectionnées en attente.** Aucun résultat favorable n’est présumé.
+**État : lecture fictive bloquée avant le rapport de récupération.** La lecture réelle n’a pas été lancée.
 
 Ce parcours vise une personne débutante dès 10 ans avec accompagnement.
 Ce but diffère du repère du début du secondaire ; aucun niveau scolaire ou essai débutant n’est vérifié.
@@ -10588,6 +10588,11 @@ Garder `600` secondes maximum, un pic inférieur à `4` Gio et plus de `1` Gio d
 Garder plus de `3` Gio libres sur C: ; Gio est une unité de taille.
 Au premier incident, conserver la raison, sans modifier ou relancer la recette pour obtenir une réussite.
 
+**Arrêt conservé.** Cette recette documente les commandes du parcours S32 bloqué.
+Le témoin sélectionné retourne le code `2` avant toute sortie de récupération.
+Ne pas relancer cette version ou modifier les anciens journaux pour contourner cet arrêt.
+Un lecteur distinct devra suivre son propre plan publié et ses vérifications.
+
 1. Fixer le protocole fictif conservé et les nouvelles sorties.
 
 ```powershell
@@ -10666,7 +10671,23 @@ Le [journal public](../JOURNAL-CANDIDATS.md) garde ses trois associations plausi
 Ce travail ne crée aucun candidat et ne lance aucune fouille ou nouvelle expérience d’image.
 La commande reste expérimentale hors `gar` ; le manuel DITA conserve sa portée.
 
-## 6. Bilan vérifié
+## 6. Bilan fictif du 30 décembre 2026
 
-**En attente.** Les tests, lectures sélectionnées et revues doivent terminer avant de compléter ce bilan.
-Les catégories décrivent des preuves et leurs limites, pas une précision instrumentale certifiée.
+**Lecture fictive bloquée.** La copie propre passe `39` tests ; le parcours sélectionné retourne ensuite le code `2`.
+Le message conservé est `Rapport original invalide. / Invalid original report.`
+Les sources `60d4e2f4525c543e1b09fce473a45d4bcab43fab` sont publiées avant la lecture et restent gelées pendant celle-ci.
+
+Le lecteur attendait un format inadapté au reçu fictif natif `gar-accepted-witness-synthetic-receipt-1`.
+Les jeux de test avaient repris cette mauvaise hypothèse de format.
+Les tests réussis ne couvraient donc pas cette différence du document natif sélectionné.
+Le refus intervient avant la création de `recovery.json` ou `report.md`.
+Les `4` références restent des références recherchées, sans résultat de récupération produit par ce parcours.
+Aucune nouvelle classification de règle ou preuve d’exécution n’est obtenue.
+
+Ce blocage concerne le contrat logiciel de lecture ; il ne constitue pas un échec instrumental ou une donnée invalide.
+Le source, l’erreur et les preuves sont conservés, sans correctif ou nouvelle tentative après sélection.
+Une étape distincte de compatibilité reste à planifier ; elle n’est pas exécutée par ce guide.
+
+**Statut réel public : lecture non lancée.** Aucun FITS, chemin d’image, USB ou nouveau calcul d’ajustement n’est utilisé.
+Les décisions, seuils et résultats historiques restent inchangés ; aucune référence n’est réadmise ou qualifiée.
+Les nouveaux rapports et détails réels restent privés.

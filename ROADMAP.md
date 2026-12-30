@@ -43,12 +43,12 @@ Sorties recovery.json et report.md FR/EN, dossier neuf ; code 2 pour preuve inva
 Une information réellement non enregistrée n’est pas une erreur logicielle : la couverture peut être complète avec des lacunes explicitement signalées.
 Tester les JSON synthétiques et les règles statiques avant gel ; lecture fictive puis réelle, arrêt au premier incident sans retouche du parcours.
 
-- [ ] TS2D32-01 — Coordinateur : plan publié, sélection JSON et index explicite des sources historiques.
-- [ ] TS2D32-02 — Agent scientifique : seul lecteur de filiation et de règles, GPL et commentaires FR/EN.
-- [ ] TS2D32-03 — Agent vérification : tests/test_original_fit_evidence.py, identités, catégories, sources exactes, ambiguïtés et intégrité.
-- [ ] TS2D32-04 — Agent documentaire : guide RETROUVER-CALCUL-ORIGINAL-T1 FR/EN, chapitre 101 et schéma décrit.
-- [ ] TS2D32-05 — Coordinateur : SemVer alpha.36 / 0.17.0a36, sources publiées, tests propres et lectures surveillées.
-- [ ] TS2D32-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
+- [x] TS2D32-01 — Coordinateur : plan publié, sélection JSON et index explicite des sources historiques.
+- [x] TS2D32-02 — Agent scientifique : seul lecteur de filiation et de règles, GPL et commentaires FR/EN.
+- [x] TS2D32-03 — Agent vérification : tests/test_original_fit_evidence.py, identités, catégories, sources exactes, ambiguïtés et intégrité.
+- [x] TS2D32-04 — Agent documentaire : guide RETROUVER-CALCUL-ORIGINAL-T1 FR/EN, chapitre 101 et schéma décrit.
+- [x] TS2D32-05 — Coordinateur : SemVer alpha.36 / 0.17.0a36, sources publiées, tests propres et lectures surveillées.
+- [x] TS2D32-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
 
 Préserver les 100 chapitres précédents. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
 Lecture seule des données et sources originales : aucun FITS, chemin d’image inspecté, USB, D:, réseau d’analyse ou fouille générale.
@@ -57,6 +57,14 @@ Nouveaux détails réels privés ; exemples publics synthétiques et statut rée
 Normes de rédaction FR/EN maintenues, aucune conformité ou validation externe inventée.
 Manuel DITA et commande gar inchangés ; aucun tag/release, candidat, règle nouvelle ou réadmission.
 Surveiller le quota ; arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S32, 30 décembre 2026 : bloqué.** Sources publiées et gelées `60d4e2f4` avant sélection ; 39 tests propres réussis.
+Le témoin utilise un schéma de reçu synthétique distinct du rapport réel ; lecteur et fixtures avaient supposé le même schéma.
+Le refus code 2 intervient avant association des cas et lecture des règles ; aucun résultat de récupération produit.
+La préparation séparée des instantanés exacts est conservée ; aucun ajustement, FITS ou lecteur réel lancé.
+Sources, erreur et preuves restent dans `local/s2d32-control/`, sans correctif ou rejeu du lecteur figé.
+Le [guide illustré](docs/RETROUVER-CALCUL-ORIGINAL-T1.md) et le chapitre 101 décrivent cet arrêt ; 100 chapitres restent intacts.
+Une continuation distincte doit reconnaître strictement les deux couples type/schéma natifs, sans changer règles ou seuils.
 
 ## T1-S2D-31 — auditer les preuves des conditions d’incertitude
 

@@ -9,7 +9,9 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 - Ajouter un lecteur de filiation et de sources historiques, sans moteur exécuté.
 - Séparer les enregistrements, les règles statiques et les informations non retrouvées dans le périmètre.
 - Préparer des instantanés exacts depuis les seuls chemins déclarés et Git local, sans substitution de version.
-- Tutoriel illustré FR/EN, chapitre 101 ; tests et lectures en attente.
+- Vérifier 39 tests propres ; conserver un refus fictif avant récupération, dû à une confusion des deux schémas natifs.
+- Aucune récupération sélectionnée ni lecture réelle lancée ; source et erreur préservées.
+- Tutoriel illustré FR/EN, chapitre 101, avec 100 chapitres précédents conservés.
 
 ## 0.17.0-alpha.35 — audit des preuves d’incertitude, 29 décembre 2026
 

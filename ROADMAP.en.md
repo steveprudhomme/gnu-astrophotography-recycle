@@ -44,12 +44,12 @@ Write recovery.json and FR/EN report.md in a fresh directory; code 2 for invalid
 An actually unrecorded item is not software failure: coverage can be complete with explicit evidence gaps.
 Test synthetic JSON and static rules before freezing; fictional then real reading, stop on first incident without workflow edits.
 
-- [ ] TS2D32-01 — Coordinator: published plan, JSON selection and explicit historical source index.
-- [ ] TS2D32-02 — Science agent: lineage and rule reader only, GPL and FR/EN comments.
-- [ ] TS2D32-03 — Verification agent: tests/test_original_fit_evidence.py, identities, categories, exact sources, ambiguity and integrity.
-- [ ] TS2D32-04 — Documentation agent: RETROUVER-CALCUL-ORIGINAL-T1 guide FR/EN, chapter 101 and described diagram.
-- [ ] TS2D32-05 — Coordinator: SemVer alpha.36 / 0.17.0a36, published sources, clean tests and monitored readings.
-- [ ] TS2D32-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
+- [x] TS2D32-01 — Coordinator: published plan, JSON selection and explicit historical source index.
+- [x] TS2D32-02 — Science agent: lineage and rule reader only, GPL and FR/EN comments.
+- [x] TS2D32-03 — Verification agent: tests/test_original_fit_evidence.py, identities, categories, exact sources, ambiguity and integrity.
+- [x] TS2D32-04 — Documentation agent: RETROUVER-CALCUL-ORIGINAL-T1 guide FR/EN, chapter 101 and described diagram.
+- [x] TS2D32-05 — Coordinator: SemVer alpha.36 / 0.17.0a36, published sources, clean tests and monitored readings.
+- [x] TS2D32-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
 
 Preserve the previous 100 chapters. Per reading: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
 Read original data and sources only: no FITS, image-path inspection, USB, D:, analysis network or general search.
@@ -58,6 +58,14 @@ New real details stay private; publish synthetic examples and generic real statu
 Maintain FR/EN writing rules without invented conformity or external validation.
 Keep DITA manual and gar unchanged; no tag/release, candidate, new rule or readmission.
 Monitor quota; stop at the first safe point at 50% remaining without artificial consumption.
+
+**S32 outcome, 30 December 2026: blocked.** Sources published and frozen at `60d4e2f4` before selection; 39 clean tests pass.
+The control uses a synthetic-receipt schema distinct from the real report; reader and fixtures assumed the same schema.
+Code 2 occurs before case matching or rule reading; no recovery result is produced.
+Separate exact-snapshot preparation is preserved; no fit, FITS or real reader run.
+Sources, error and evidence remain in `local/s2d32-control/`, without a frozen-reader fix or retry.
+The [illustrated guide](docs/en/RETROUVER-CALCUL-ORIGINAL-T1.md) and chapter 101 explain the stop; 100 chapters remain intact.
+A separate continuation must recognize both exact native kind/schema pairs without changing rules or thresholds.
 
 ## T1-S2D-31 — audit evidence for uncertainty conditions
 

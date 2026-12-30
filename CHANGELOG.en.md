@@ -9,7 +9,9 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 - Add a lineage and historical-source reader without running an engine.
 - Separate records, static rules and information not found within scope.
 - Prepare exact snapshots from declared paths and local Git only, without version substitution.
-- Illustrated FR/EN tutorial, chapter 101; tests and readings pending.
+- Check 39 clean tests; retain a fictional refusal before recovery caused by confusing the two native schemas.
+- No selected recovery or real reading started; source and error preserved.
+- Illustrated FR/EN tutorial, chapter 101, preserving the previous 100 chapters.
 
 ## 0.17.0-alpha.35 — uncertainty evidence audit, 29 December 2026
 
