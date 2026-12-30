@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.40](VERSION)**, équivalent Python `0.17.0a40`.
+**Version de développement : [0.17.0-alpha.41](VERSION)**, équivalent Python `0.17.0a41`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -51,11 +51,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a40
+0.17.0a41
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.40`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.41`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -132,7 +132,7 @@ Les refus et inconnues restent conservés ; aucune récupération naturelle n’
 | Examiner les mesures et leurs limites | [Robustesse fictive](docs/ROBUSTESSE-MESURE-LIGNE.md) · [Contrôle des mesures publiques](docs/CONTROLE-MESURES-PUBLIEES.md) · [Faisabilité du repère guidé](docs/EXAMINER-REFERENCE-GUIDEE.md) · [Protocole pilote](docs/VALIDATION-PILOTE.md) |
 | Refaire l’étude ciblée autorisée | [Journal des candidats](JOURNAL-CANDIDATS.md) · [Reproduction illustrée](docs/REPRODUIRE-SATELLITES.md) · [Manuscrit et résumés FR/EN](docs/article-satellites/README.md) |
 | Lire les contrats et le code dans les deux langues | [Navigation FR/EN](docs/LIRE-EN-DEUX-LANGUES.md) · [Glossaire](docs/BILINGUISME.md) · [Copies de lecture commentées](docs/code-bilingue/README.md) |
-| Retrouver décisions, versions et références | [Feuille de route](ROADMAP.md) · [Changements et bilans datés](CHANGELOG.md) · [Versionnement](VERSIONING.md) · [Sources](docs/SOURCES.md) |
+| Retrouver décisions, versions et références | [Feuille de route](ROADMAP.md) · [Historique](ROADMAP-HISTORY.md) · [Comprendre les étapes](docs/REVISION-ROADMAP.md) · [Changements et bilans datés](CHANGELOG.md) · [Versionnement](VERSIONING.md) · [Sources](docs/SOURCES.md) |
 
 Les bilans historiques et leurs tests restent dans ces documents ; ils ne sont pas des garanties de performance actuelle.
 L’étude ciblée conserve trois associations plausibles de satellites connus ; la trace faible `S04-01` reste douteuse et non identifiée.

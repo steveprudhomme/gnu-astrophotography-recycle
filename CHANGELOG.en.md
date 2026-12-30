@@ -2,7 +2,17 @@
 
 [French source](CHANGELOG.md).
 
-The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
+The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
+
+## 0.17.0-alpha.41 — review and organize the roadmap, 30 December 2026
+
+- Consult the private Google Drive guide and project scope without modification or redistribution.
+- Replace the long current view with priorities, deliverables, acceptance criteria, owners and dependencies.
+- Reconcile 69 open boxes: 30 completed, 8 superseded and 31 still open, with evidence and limits.
+- Retain plans in `ROADMAP-HISTORY.md` and its English mirror; preserve old anchors from the active view.
+- Add the FR/EN register, illustrated guide and chapter 106; preserve the previous 105 chapters.
+- Check links, parity, source preservation and version; repeat no scientific trial.
+- Retain registration as the next proposed milestone, followed by comet, session and survey; track photometry and exports separately.
 
 ## 0.17.0-alpha.40 — close the diagnosis and test local comet frames, 30 December 2026
 
