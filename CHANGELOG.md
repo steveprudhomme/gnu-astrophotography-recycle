@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.39 — lecture historique compacte, 30 décembre 2026
+
+- Ajouter un lecteur distinct qui conserve les liens compacts plutôt que les corps des documents en attente.
+- Préserver analyse stricte, identités, preuves et règles statiques ; conserver les arrêts précédents.
+- Vérifier 88 tests propres et terminer la récupération fictive : quatre cas exacts et quatorze instantanés.
+- Respecter la cible fictive fixée : 29,64 % du pic d’allocations Python de v3, mesuré par tracemalloc.
+- Terminer la récupération réelle JSON avec reçus finaux des gardes et revues internes séparées ; nouveaux détails réels privés.
+- Conserver les preuves d’exécution manquantes, refus historiques et anciens arrêts ; aucun nouveau candidat ou réadmission scientifique.
+- Ajouter le tutoriel illustré FR/EN, chapitre 104 ; préserver les 103 chapitres précédents.
+
 ## 0.17.0-alpha.38 — identifiants historiques distincts, 30 décembre 2026
 
 - Séparer les clés de mesure des métadonnées de recette dans un lecteur distinct ; préserver S32 et S33.

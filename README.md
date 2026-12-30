@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.38](VERSION)**, équivalent Python `0.17.0a38`.
+**Version de développement : [0.17.0-alpha.39](VERSION)**, équivalent Python `0.17.0a39`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -51,11 +51,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a38
+0.17.0a39
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.38`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.39`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -116,10 +116,9 @@ L’[audit des preuves d’incertitude](docs/AUDITER-INCERTITUDES-T1.md) est ter
 Il distingue les déclarations historiques et les preuves disponibles ; une valeur documentée ne certifie aucune covariance.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
-Le [lecteur S33 des historiques natifs](docs/HISTORIQUES-NATIFS-T1.md) passe 46 tests propres et retrouve quatre cas fictifs.
-Sa récupération réelle reste bloquée au contrôle d’identité ; les résultats historiques restent inchangés.
-Le [lecteur distinct des identifiants](docs/IDENTIFIANTS-HISTORIQUES-T1.md) passe 63 tests propres et termine la lecture fictive.
-La garde mémoire interrompt sa lecture réelle ; aucun rapport réel complet n’est produit.
+Les [lecteurs précédents](docs/IDENTIFIANTS-HISTORIQUES-T1.md) gardent leurs arrêts documentés.
+Le [lecteur compact S35](docs/LECTURE-MEMOIRE-T1.md) termine les récupérations JSON fictive et réelle après 88 tests propres.
+Il conserve les refus et informations manquantes ; cette lecture historique ne produit aucun nouveau candidat.
 
 ## Choisir une ressource
 

@@ -4,6 +4,49 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-35 — lire un document historique à la fois
+
+Mandat du 30 décembre 2026 : récupération moins gourmande en mémoire, sans nouveaux ajustements, FITS ou USB.
+Le journal garde trois associations plausibles de satellites connus et une trace faible non identifiée ; aucune découverte supplémentaire établie.
+Préserver S32, S33 et S34, leurs sources, tests, erreurs et arrêt mémoire.
+Publier le plan avant code et les sources avant toute lecture sélectionnée.
+Ajouter un lecteur v4 distinct, schéma `gar-original-fit-evidence-recovery-v4-1`, mêmes arguments et sélections S24/index S32.
+Remplacer la file de documents complets par une file de descriptions compactes des liens déclarés.
+Examiner un enfant à la fois, extraire ses liens et déclarations de sources, puis libérer son corps JSON.
+Libérer les rapports initiaux après extraction des quatre cas et de leurs descriptions compactes.
+Calculer les SHA en blocs ; lire le JSON sans conserver une copie brute supplémentaire, puis recontrôler son empreinte.
+Le parseur standard conserve un document entier : la mémoire dépend encore du plus grand document, pas seulement d’un petit bloc.
+Ne pas promettre une mémoire constante pour un JSON individuel arbitraire.
+Préserver clés répétées refusées, nombres non finis refusés, types natifs, SHA, chemins autorisés et contrôle final.
+Conserver sélection exacte, clé de mesure distincte de recette, ambiguïtés refusées, preuve par champ et AST des règles sans exécution.
+Conserver l’ordre des liens et déclarations lorsque possible ; toute différence de représentation doit être explicitée, pas confondue avec un résultat scientifique.
+Tester l’équivalence complète sur des données fictives avec v3, hors schéma et SHA du lecteur.
+Mesurer une arborescence fictive ramifiée identique avec tracemalloc : cible de pic v4 au plus 65 % du pic v3.
+Ce test compare des allocations Python, pas la mémoire globale de Windows ; mesurer séparément le vrai processus sélectionné.
+Tester les cycles, liens dupliqués, liens hors périmètre, SHA contradictoires, fichiers manquants et modification pendant lecture.
+Le coordinateur conserve la garde mémoire, les budgets et une distinction claire entre interruption de ressources et échec du lecteur.
+Les journaux peuvent être incomplets si le processus est tué ; ne pas inventer leur reçu final.
+Lire fictif, obtenir une revue interne séparée, puis lire le réel une seule fois après vérification des ressources.
+Arrêter au premier incident de ce parcours ; aucune correction ou reprise de v4 après sélection.
+
+- [x] TS2D35-01 — Coordinateur : plan publié, empreintes historiques et journal inchangés.
+- [x] TS2D35-02 — Agent moteur : `examples/recover_original_fit_evidence_v4.py`, commentaires/docstrings utiles FR/EN et GPL.
+- [x] TS2D35-03 — Agent vérification : `tests/test_original_fit_evidence_v4.py`, équivalence, allocation Python et revue privée.
+- [x] TS2D35-04 — Agent documentaire : guides `LECTURE-MEMOIRE-T1.md` FR/EN, chapitre 104 et schéma décrit.
+- [x] TS2D35-05 — Coordinateur : alpha.39 / 0.17.0a39, source publiée, copie propre, budgets et lectures surveillées.
+- [x] TS2D35-06 — Coordinateur : bilan scientifique prudent, MD FR/EN, GitHub et copies locales vérifiés.
+
+Préserver les 103 chapitres précédents. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
+Une mémoire initialement insuffisante bloque le lancement ; une réserve respectée au départ ne garantit pas toute l’exécution.
+C: uniquement ; JSON et instantanés explicitement déclarés en lecture seule, sans parcours d’archives, FITS, chemins d’image, USB, D: ou réseau d’analyse.
+Aucun moteur historique exécuté, modèle, fit, gradient, Hessienne, inversion, covariance, seuil, score ou candidat nouveau.
+Un lecteur ancien peut servir d’oracle uniquement sur de petites données fictives ; aucun calcul scientifique ancien n’est lancé.
+Nouveaux détails réels privés ; exemples publics fictifs et statut réel général seulement.
+Une règle statique ne prouve pas les options réellement utilisées ; les lacunes et refus restent conservés.
+Règles de rédaction FR/EN maintenues ; aucun tag/release. Arrêt sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S35, 30 décembre 2026 :** sources publiées à `5f205c6` ; 88 tests propres réussis. Récupération fictive et cible d’allocations respectées : 29,64 % du pic Python de v3, sous 65 %. La récupération JSON réelle termine avec reçus finaux des gardes et revues internes séparées ; nouveaux détails réels privés. Les lacunes d’exécution et refus historiques restent inchangés. Aucun nouveau candidat ou validation scientifique. Le chapitre illustré 104 préserve les 103 chapitres précédents. Le parseur conserve encore un document entier ; aucune mémoire constante garantie.
+
 ## T1-S2D-34 — distinguer clé de mesure et identifiant de recette
 
 Suite du mandat de récupération, sans calcul scientifique supplémentaire.
