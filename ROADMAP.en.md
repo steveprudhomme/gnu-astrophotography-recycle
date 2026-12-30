@@ -5,6 +5,66 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-36 — close the two refusals then test the local comet
+
+30 December 2026 mandate: close the diagnosis then test the comet on local FITS copies, without USB or threshold changes.
+Publish the plan before code and sources before selected computations. Deliver both parts rather than an open-ended diagnostic series.
+Preserve all engines, parameters, thresholds, scores, candidates and past trials, including S32–S34 stops and S35 evidence.
+
+### A. Arithmetic closure without a new fit
+
+Use the pinned original report and S35 evidence to follow four exact cases: two refusals and two accepted witnesses.
+Check dimensions, finite values, identity of the centre block with the full recorded covariance block, and recorded symmetry.
+Recover only the error scalar from the recorded centre block, using the analytic largest-eigenvalue formula for a 2×2 matrix.
+Use the lower triangle as the historical routine does, without silent symmetrization or correction.
+Fix accounting tolerances before computation: relative `1e-10`, absolute `1e-12`; these do not change a scientific threshold.
+Compare with the recorded error and explicitly sourced historical rule `error > .5`; preserve each original decision.
+Read historical code as text/AST: the nine-column order, native units and normalization remain static descriptions.
+No new Jacobian, SVD, inverse, covariance, profile or fit; no original computation replay.
+Close with an established/coherent/not-recovered/not-demonstrated receipt. Accounting coherence does not validate covariance, optimality or physical cause.
+Unrecorded runtime options and termination diagnostics remain unknown; no readmission.
+
+### B. Bounded automatic exploratory trial on eight preselected copies
+
+Reuse the eight T1-S1 epochs fixed before their images: indices 0,19,39,58,78,97,117,136 from the historical C: manifest.
+These differ from the eight CP28 frames; do not substitute dates from the old Horizons cache. No catalogue or astronomy network.
+Seal local paths, hashes, identifiers and declared times from existing JSON only before new pixels. No other FITS or archive traversal.
+Allow one native read of each selected frame, integrity checks before/after, and fresh outputs only under `local/`.
+Use existing `gar.archive_processing.process_window_exploratory` without changing its code or constants: point and diffuse profiles, retained streaks, shift-and-stack disabled.
+This mode retains strict registration criteria and enables its existing weak branch. Never present that branch as passed strict control.
+The seven T1-S1 strict refusals are already documented; this trial neither replaces them nor readmits old PRF profiles.
+Fix all parameters before the trial; no lower threshold, new profile, real injection, variant search or best-result selection.
+Give the engine no target name, expected position, region, ephemeris or target header; only pixels, identifiers and declared seconds.
+Save unguided proposals before comparison. This previously viewed development set remains exploratory, not blind validation.
+The historical first-frame region (S2A plan, native radius 160) is used only after the search.
+For a track covering the first frame, compare its native centre to this region. For other tracks, any initial-time extrapolation is predicted rather than measured.
+List distances, overlaps and ambiguities without shrinking that radius after results; region compatibility confirms neither identity nor qualified natural recovery.
+Do not invent eight independent position truths from one region; no qualified angular speed, UTC, astrometry or physical accuracy.
+Produce a raw sheet and GIF for all eight epochs, with aligned views only where the existing model permits, showing strict/weak status.
+Fixed display: per-frame percentiles 5 and 99.5 for visibility, artificial 700 ms cadence; rendering never changes engine input pixels.
+Keep outside-region candidates, possible false positives, unavailable profiles and every ceiling; unavailable never becomes zero detections.
+A registration refusal is a result: show raw views and its reason without forcing motion or retuning thresholds.
+
+### Assignments and completion
+
+- [x] TS2D36-01 — Coordinator: published plan, manifests and historical hashes sealed before pixels.
+- [x] TS2D36-02 — Engine agent: new `examples/close_stellar_diagnosis.py` and `examples/run_local_comet_trial.py`, distinct schemas, FR/EN CLI and GPL.
+- [x] TS2D36-03 — Verification agent: `tests/test_close_stellar_diagnosis.py`, `tests/test_local_comet_trial.py`, fictional sets and separate internal reviews.
+- [x] TS2D36-04 — Documentation agent: paired `CLORE-DIAGNOSTIC-ESSAYER-COMETE.md` guides, chapter 105 and described diagram.
+- [x] TS2D36-05 — Coordinator: alpha.40 / 0.17.0a40, published sources, clean tests, real closure then monitored real trial.
+- [x] TS2D36-06 — Coordinator: finite outcome, accessible private media, bilingual Markdown, PR, GitHub and local copies verified.
+
+Recipes must provide a separate fictional factory, verifiable closure and complete trial, with motion answers kept separate from the engine.
+Fictional checks cover arithmetic and units, inconsistent matrices, unchanged historical threshold, retained refusals, integrity/paths, read-only input, no region leak to engine, partial results and refusal views.
+Fixed checks distinguish proposed recovery, region compatibility and scientific qualification. No new candidate is guaranteed.
+Completion means a closure receipt, trial report, sheet/GIF or explained refusal and resource/integrity evidence; no post-result adjustment.
+Preserve the previous 104 chapters. Accessible FR/EN documentation, fully fictional public illustrations, new real details private.
+Per-launch budget: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB plus 512 MiB provision; eight float64 planes estimated <=256 MiB before pixels.
+C: only, eight named copies read only; no USB, D:, other FITS, analysis network or new real-data publication.
+No tag/release. Check quota between stages and stop safely at 50% remaining without artificial consumption.
+
+**S36 outcome, 30 December 2026:** sources published at `ccb0b3a`; 55 clean tests and fictional workflows pass. The accounting diagnosis is closed, with original refusals and scientific gaps preserved. The real eight-frame trial completes under guards, but point/diffuse searches remain unavailable due to registration control. Raw private media preserve every epoch; this trial does not establish whether those profiles can recover the comet. No qualified natural recovery. Illustrated chapter 105 preserves the previous 104 chapters. Inputs, historical engines and thresholds remain unchanged; no retry or post-result adjustment.
+
 ## T1-S2D-35 — read one historical document at a time
 
 30 December 2026 mandate: recover evidence with less memory, without new fits, FITS or USB.

@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.40 — clore le diagnostic et essayer la comète locale, 30 décembre 2026
+
+- Préparer une clôture comptable finie des quatre cas originaux, sans nouvel ajustement ou estimation de covariance.
+- Préparer un essai local borné de huit poses avec profils exploratoires existants gelés et médias privés.
+- Réussir 55 tests propres et le parcours fictif complet ; retrouver un mobile inventé après gel des prédictions.
+- Clore le diagnostic comptable réel ; conserver les décisions enregistrées et les inconnues scientifiques.
+- Terminer l’essai réel de huit poses avec entrées intactes et ressources surveillées. Les recherches ponctuelle et diffuse restent indisponibles faute de contrôle du recalage.
+- Conserver les médias bruts privés et le résultat partiel ; aucune récupération naturelle qualifiée ou nouveau candidat confirmé.
+- Ajouter le tutoriel illustré FR/EN, chapitre 105 ; préserver les 104 chapitres précédents.
+
 ## 0.17.0-alpha.39 — lecture historique compacte, 30 décembre 2026
 
 - Ajouter un lecteur distinct qui conserve les liens compacts plutôt que les corps des documents en attente.
