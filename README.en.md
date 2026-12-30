@@ -116,9 +116,9 @@ The [uncertainty evidence audit](docs/en/AUDITER-INCERTITUDES-T1.md) is complete
 It separates historical declarations from available evidence; a documented value certifies no covariance.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
-The [earlier readers](docs/en/IDENTIFIANTS-HISTORIQUES-T1.md) keep their documented stops.
-The [S35 compact reader](docs/en/LECTURE-MEMOIRE-T1.md) completes fictional and real JSON recovery after 88 clean tests.
-It preserves refusals and missing information; this historical reading produces no new candidate.
+The [S36 outcome and tutorial](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md) close the accounting diagnosis after 55 clean tests.
+The eight-copy real trial retains raw views, but registration blocks point and diffuse searches.
+Refusals and gaps remain preserved; no natural recovery is qualified.
 
 ## Choose a resource
 

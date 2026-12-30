@@ -46,12 +46,12 @@ Un refus de recalage reste un résultat : montrer les vues brutes et sa raison, 
 
 ### Attribution et fin
 
-- [ ] TS2D36-01 — Coordinateur : plan publié, manifestes et empreintes historiques scellés avant pixels.
-- [ ] TS2D36-02 — Agent moteur : nouveaux `examples/close_stellar_diagnosis.py` et `examples/run_local_comet_trial.py`, schémas distincts, CLI FR/EN et GPL.
-- [ ] TS2D36-03 — Agent vérification : `tests/test_close_stellar_diagnosis.py`, `tests/test_local_comet_trial.py`, jeux fictifs et revues internes séparées.
-- [ ] TS2D36-04 — Agent documentaire : guides `CLORE-DIAGNOSTIC-ESSAYER-COMETE.md` FR/EN, chapitre 105 et schéma décrit.
-- [ ] TS2D36-05 — Coordinateur : alpha.40 / 0.17.0a40, sources publiées, tests propres, clôture réelle puis essai réel sous surveillance.
-- [ ] TS2D36-06 — Coordinateur : bilan fini, médias privés accessibles, MD bilingues, PR, GitHub et copies locales vérifiés.
+- [x] TS2D36-01 — Coordinateur : plan publié, manifestes et empreintes historiques scellés avant pixels.
+- [x] TS2D36-02 — Agent moteur : nouveaux `examples/close_stellar_diagnosis.py` et `examples/run_local_comet_trial.py`, schémas distincts, CLI FR/EN et GPL.
+- [x] TS2D36-03 — Agent vérification : `tests/test_close_stellar_diagnosis.py`, `tests/test_local_comet_trial.py`, jeux fictifs et revues internes séparées.
+- [x] TS2D36-04 — Agent documentaire : guides `CLORE-DIAGNOSTIC-ESSAYER-COMETE.md` FR/EN, chapitre 105 et schéma décrit.
+- [x] TS2D36-05 — Coordinateur : alpha.40 / 0.17.0a40, sources publiées, tests propres, clôture réelle puis essai réel sous surveillance.
+- [x] TS2D36-06 — Coordinateur : bilan fini, médias privés accessibles, MD bilingues, PR, GitHub et copies locales vérifiés.
 
 Les recettes doivent fournir une fabrique fictive séparée, une clôture vérifiable et un essai complet, avec réponses de mouvement séparées du moteur.
 Vérifier sur du fictif : arithmétique et unités, matrices incohérentes, seuil historique inchangé, refus conservés, intégrité/chemins, lecture seule, aucune fuite de région au moteur, sorties partielles et vues des refus.
@@ -61,6 +61,8 @@ Préserver les 104 chapitres existants. Documentation FR/EN accessible, illustra
 Budget par lancement : 600 s, pic <4 Gio, RAM libre >1 Gio, disque C: >3 Gio plus provision 512 Mio ; estimation des huit plans float64 <=256 Mio avant pixels.
 C: uniquement, huit copies nommées en lecture seule ; aucun USB, D:, autre FITS, réseau d’analyse ou publication de nouvelle donnée réelle.
 Aucun tag/release. Contrôler le quota entre étapes et arrêt sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S36, 30 décembre 2026 :** sources publiées à `ccb0b3a` ; 55 tests propres et parcours fictifs réussis. Le diagnostic comptable est clos, avec refus originaux et inconnues scientifiques conservés. L’essai réel de huit poses termine sous garde, mais les recherches ponctuelle et diffuse restent indisponibles faute de contrôle du recalage. Les médias bruts privés gardent toutes les époques ; cet essai ne mesure pas l’aptitude de ces profils à retrouver la comète. Aucune récupération naturelle qualifiée. Le chapitre illustré 105 préserve les 104 chapitres précédents. Entrées, moteurs historiques et seuils inchangés ; aucune relance ou adaptation après résultat.
 
 ## T1-S2D-35 — lire un document historique à la fois
 

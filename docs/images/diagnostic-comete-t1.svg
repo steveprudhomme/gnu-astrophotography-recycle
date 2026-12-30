@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Clore puis essayer / Close then test</title>
+<desc id="desc">Schéma conceptuel entièrement fictif en deux volets. La clôture relit quatre cas et vérifie seulement leur cohérence arithmétique, sans valider leur incertitude. Huit copies locales déjà choisies alimentent une recherche automatique sans région attendue. Les propositions sont sauvées avant comparaison à la région connue. Une compatibilité ne confirme aucune identité. Planche et GIF gardent les huit poses, les statuts strict, faible ou refusé et leurs limites. / Entirely fictional conceptual diagram in two parts. Closure rereads four cases and checks arithmetic consistency only, without validating uncertainty. Eight preselected local copies feed automatic search without an expected region. Proposals are saved before comparison with the known region. Compatibility confirms no identity. Sheet and GIF retain all eight frames, strict, weak or refused status and their limits.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Clore, puis regarder les images</text>
+<text x="34" y="80" font-size="26">Close, then inspect the images</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. Clôture / Closure</text>
+<text x="54" y="184">4 cas conservés / 4 retained cases</text>
+<text x="54" y="216">Cohérence, pas validation / Consistency, not validity</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. Copies locales / Local copies</text>
+<text x="54" y="344">8 poses déjà choisies / 8 preselected frames</text>
+<text x="54" y="376">Pixels natifs, SHA / Native pixels, hashes</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Recherche / Search</text>
+<text x="54" y="504">Points, diffus, traînées / Points, diffuse, streaks</text>
+<text x="54" y="536">Région non fournie / Region not supplied</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Comparaison après / Comparison afterward</text>
+<text x="54" y="664">Propositions sauvegardées / Saved proposals</text>
+<text x="54" y="696">Région compatible ≠ identité / Region match ≠ identity</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Résultat visible / Visible result</text>
+<text x="54" y="824">Planche fixe + GIF / Fixed sheet + GIF</text>
+<text x="54" y="856">Strict, faible ou refusé / Strict, weak or refused</text>
+<text x="34" y="936" font-size="23" font-weight="bold">4 cas puis 8 poses / 4 cases then 8 frames</text>
+<text x="34" y="974" font-size="18">Seuils conservés / Thresholds preserved</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

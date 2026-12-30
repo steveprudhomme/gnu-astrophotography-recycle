@@ -8,7 +8,11 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 - Prepare a finite accounting closure for the four original cases, without new fits or covariance estimation.
 - Prepare a bounded eight-frame local trial with frozen existing exploratory profiles and private media.
-- Verification and selected executions pending; no new candidate or qualified recovery assumed.
+- Pass 55 clean tests and the complete fictional workflow; recover a known synthetic moving source after prediction freeze.
+- Close the real accounting diagnosis; recorded decisions and remaining scientific gaps stay unchanged.
+- Complete the real eight-frame trial with intact inputs and monitored resources. Point/diffuse searches remain unavailable because registration control fails.
+- Preserve raw private media and the partial result; no qualified natural recovery or new confirmed candidate.
+- Add illustrated FR/EN tutorial chapter 105, preserving the previous 104 chapters.
 
 ## 0.17.0-alpha.39 — compact historical reading, 30 December 2026
 

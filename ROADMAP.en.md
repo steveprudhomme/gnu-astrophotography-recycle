@@ -47,12 +47,12 @@ A registration refusal is a result: show raw views and its reason without forcin
 
 ### Assignments and completion
 
-- [ ] TS2D36-01 — Coordinator: published plan, manifests and historical hashes sealed before pixels.
-- [ ] TS2D36-02 — Engine agent: new `examples/close_stellar_diagnosis.py` and `examples/run_local_comet_trial.py`, distinct schemas, FR/EN CLI and GPL.
-- [ ] TS2D36-03 — Verification agent: `tests/test_close_stellar_diagnosis.py`, `tests/test_local_comet_trial.py`, fictional sets and separate internal reviews.
-- [ ] TS2D36-04 — Documentation agent: paired `CLORE-DIAGNOSTIC-ESSAYER-COMETE.md` guides, chapter 105 and described diagram.
-- [ ] TS2D36-05 — Coordinator: alpha.40 / 0.17.0a40, published sources, clean tests, real closure then monitored real trial.
-- [ ] TS2D36-06 — Coordinator: finite outcome, accessible private media, bilingual Markdown, PR, GitHub and local copies verified.
+- [x] TS2D36-01 — Coordinator: published plan, manifests and historical hashes sealed before pixels.
+- [x] TS2D36-02 — Engine agent: new `examples/close_stellar_diagnosis.py` and `examples/run_local_comet_trial.py`, distinct schemas, FR/EN CLI and GPL.
+- [x] TS2D36-03 — Verification agent: `tests/test_close_stellar_diagnosis.py`, `tests/test_local_comet_trial.py`, fictional sets and separate internal reviews.
+- [x] TS2D36-04 — Documentation agent: paired `CLORE-DIAGNOSTIC-ESSAYER-COMETE.md` guides, chapter 105 and described diagram.
+- [x] TS2D36-05 — Coordinator: alpha.40 / 0.17.0a40, published sources, clean tests, real closure then monitored real trial.
+- [x] TS2D36-06 — Coordinator: finite outcome, accessible private media, bilingual Markdown, PR, GitHub and local copies verified.
 
 Recipes must provide a separate fictional factory, verifiable closure and complete trial, with motion answers kept separate from the engine.
 Fictional checks cover arithmetic and units, inconsistent matrices, unchanged historical threshold, retained refusals, integrity/paths, read-only input, no region leak to engine, partial results and refusal views.
@@ -62,6 +62,8 @@ Preserve the previous 104 chapters. Accessible FR/EN documentation, fully fictio
 Per-launch budget: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB plus 512 MiB provision; eight float64 planes estimated <=256 MiB before pixels.
 C: only, eight named copies read only; no USB, D:, other FITS, analysis network or new real-data publication.
 No tag/release. Check quota between stages and stop safely at 50% remaining without artificial consumption.
+
+**S36 outcome, 30 December 2026:** sources published at `ccb0b3a`; 55 clean tests and fictional workflows pass. The accounting diagnosis is closed, with original refusals and scientific gaps preserved. The real eight-frame trial completes under guards, but point/diffuse searches remain unavailable due to registration control. Raw private media preserve every epoch; this trial does not establish whether those profiles can recover the comet. No qualified natural recovery. Illustrated chapter 105 preserves the previous 104 chapters. Inputs, historical engines and thresholds remain unchanged; no retry or post-result adjustment.
 
 ## T1-S2D-35 — read one historical document at a time
 

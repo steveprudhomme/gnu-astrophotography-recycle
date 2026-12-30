@@ -116,9 +116,9 @@ L’[audit des preuves d’incertitude](docs/AUDITER-INCERTITUDES-T1.md) est ter
 Il distingue les déclarations historiques et les preuves disponibles ; une valeur documentée ne certifie aucune covariance.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
-Les [lecteurs précédents](docs/IDENTIFIANTS-HISTORIQUES-T1.md) gardent leurs arrêts documentés.
-Le [lecteur compact S35](docs/LECTURE-MEMOIRE-T1.md) termine les récupérations JSON fictive et réelle après 88 tests propres.
-Il conserve les refus et informations manquantes ; cette lecture historique ne produit aucun nouveau candidat.
+Le [bilan S36 et son tutoriel](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md) closent le diagnostic comptable après 55 tests propres.
+L’essai sur huit copies réelles conserve des vues brutes, mais le recalage bloque les recherches ponctuelle et diffuse.
+Les refus et inconnues restent conservés ; aucune récupération naturelle n’est qualifiée.
 
 ## Choisir une ressource
 
