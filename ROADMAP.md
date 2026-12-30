@@ -4,6 +4,64 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-36 — clore les deux refus puis essayer la comète locale
+
+Mandat du 30 décembre 2026 : clore le diagnostic puis tester la comète sur les copies FITS locales, sans USB, seuils inchangés.
+Publier ce plan avant code et les sources avant les calculs sélectionnés. Une livraison comporte les deux volets, pas une nouvelle série ouverte de diagnostics.
+Préserver tous les moteurs, paramètres, seuils, scores, candidats et anciens essais, dont les arrêts S32–S34 et les preuves S35.
+
+### A. Clôture arithmétique, sans nouvel ajustement
+
+Depuis le rapport original et les preuves S35 épinglés, suivre les quatre cas exacts : deux refus et deux témoins admis.
+Vérifier dimensions, valeurs finies, identité du bloc centre avec le bloc de la covariance complète et symétrie enregistrée.
+Retrouver seulement le scalaire d’erreur depuis le bloc centre déjà enregistré, avec la formule analytique de la plus grande valeur propre 2×2.
+Utiliser le triangle inférieur comme la routine historique, sans symétrisation ou correction silencieuse.
+Tolérances comptables fixées avant calcul : relative `1e-10`, absolue `1e-12` ; elles ne changent aucun seuil scientifique.
+Comparer à l’erreur enregistrée et à la règle historique explicitement sourcée `error > .5` ; conserver chaque décision originale.
+Lire le code historique comme texte/AST : ordre des neuf colonnes, unités natives et normalisation restent des descriptions statiques.
+Aucun nouveau Jacobien, SVD, inversion, covariance, profil ou fit ; aucun calcul original rejoué.
+Clore par une fiche « établi / cohérent / non retrouvé / non démontré ». Une cohérence comptable ne valide ni covariance, optimum ou cause physique.
+Options réellement utilisées et diagnostics d’arrêt non enregistrés restent inconnus ; aucune réadmission.
+
+### B. Essai exploratoire automatique borné, sur huit copies déjà choisies
+
+Reprendre les huit époques T1-S1 fixées avant leurs images : indices 0,19,39,58,78,97,117,136 du manifeste historique C:.
+Ces huit copies diffèrent des huit poses CP28 ; ne pas substituer les dates de l’ancien cache Horizons. Aucun catalogue ou réseau astronomique.
+Sceller chemins locaux, SHA, identifiants et heures déclarées depuis les seuls JSON existants avant nouveaux pixels. Aucun autre FITS ni parcours d’archives.
+Autoriser une lecture native de chaque pose sélectionnée, contrôles d’intégrité avant/après, et sorties nouvelles uniquement dans `local/`.
+Utiliser `gar.archive_processing.process_window_exploratory` existant, sans modifier son code ou ses constantes : profils point et diffus, traînées conservées, shift-and-stack désactivé.
+Ce mode conserve les critères stricts de recalage et permet sa branche faible déjà existante. Ne pas présenter cette branche comme un contrôle strict réussi.
+Les sept refus stricts T1-S1 sont déjà documentés ; le nouvel essai ne les remplace pas et ne réadmet pas les anciens profils PRF.
+Fixer tous les paramètres avant l’essai ; aucune baisse de seuil, nouveau profil, injection réelle, essai de variantes ou choix du meilleur résultat.
+Ne fournir au moteur ni nom, position attendue, région, éphéméride ou en-tête de cible ; seulement pixels, identifiants et secondes déclarées.
+Sauvegarder les propositions non guidées avant rapprochement. Le jeu déjà vu reste exploratoire, pas une validation aveugle.
+La région historique de la première pose (plan S2A, rayon natif 160) sert seulement à une comparaison après recherche.
+Pour un trajet couvrant la première pose, comparer son centre natif à cette région. Pour un autre trajet, toute extrapolation au temps initial est prédite, pas mesurée.
+Lister distances, recouvrements et ambiguïtés sans réduire ce rayon après résultat ; une compatibilité de région ne confirme aucune identité ou récupération naturelle qualifiée.
+Ne pas inventer huit vérités de position indépendantes depuis cette seule région ; aucune vitesse angulaire, UTC, astrométrie ou précision physique qualifiée.
+Produire une planche et un GIF bruts pour les huit époques, et les vues recalées seulement lorsque le modèle existant l’autorise, avec son statut strict/faible.
+Affichage fixé : percentiles 5 et 99.5 par pose pour la lisibilité, cadence artificielle 700 ms ; ces rendus ne modifient pas les pixels fournis au moteur.
+Conserver candidats hors région, faux positifs possibles, profils indisponibles et tous les plafonds ; indisponible ne devient jamais zéro détection.
+Un refus de recalage reste un résultat : montrer les vues brutes et sa raison, sans forcer un mouvement ni réajuster les seuils.
+
+### Attribution et fin
+
+- [ ] TS2D36-01 — Coordinateur : plan publié, manifestes et empreintes historiques scellés avant pixels.
+- [ ] TS2D36-02 — Agent moteur : nouveaux `examples/close_stellar_diagnosis.py` et `examples/run_local_comet_trial.py`, schémas distincts, CLI FR/EN et GPL.
+- [ ] TS2D36-03 — Agent vérification : `tests/test_close_stellar_diagnosis.py`, `tests/test_local_comet_trial.py`, jeux fictifs et revues internes séparées.
+- [ ] TS2D36-04 — Agent documentaire : guides `CLORE-DIAGNOSTIC-ESSAYER-COMETE.md` FR/EN, chapitre 105 et schéma décrit.
+- [ ] TS2D36-05 — Coordinateur : alpha.40 / 0.17.0a40, sources publiées, tests propres, clôture réelle puis essai réel sous surveillance.
+- [ ] TS2D36-06 — Coordinateur : bilan fini, médias privés accessibles, MD bilingues, PR, GitHub et copies locales vérifiés.
+
+Les recettes doivent fournir une fabrique fictive séparée, une clôture vérifiable et un essai complet, avec réponses de mouvement séparées du moteur.
+Vérifier sur du fictif : arithmétique et unités, matrices incohérentes, seuil historique inchangé, refus conservés, intégrité/chemins, lecture seule, aucune fuite de région au moteur, sorties partielles et vues des refus.
+Les contrôles figés distinguent récupération proposée, compatibilité avec une région et qualification scientifique. Aucun nouveau candidat garanti.
+Fin : fiche de clôture, rapport de l’essai, planche/GIF ou refus expliqué et preuves de ressources/intégrité ; aucun nouvel ajustement après résultat.
+Préserver les 104 chapitres existants. Documentation FR/EN accessible, illustrations publiques entièrement fictives, nouveaux détails réels privés.
+Budget par lancement : 600 s, pic <4 Gio, RAM libre >1 Gio, disque C: >3 Gio plus provision 512 Mio ; estimation des huit plans float64 <=256 Mio avant pixels.
+C: uniquement, huit copies nommées en lecture seule ; aucun USB, D:, autre FITS, réseau d’analyse ou publication de nouvelle donnée réelle.
+Aucun tag/release. Contrôler le quota entre étapes et arrêt sûr à 50 % restant, sans consommation artificielle.
+
 ## T1-S2D-35 — lire un document historique à la fois
 
 Mandat du 30 décembre 2026 : récupération moins gourmande en mémoire, sans nouveaux ajustements, FITS ou USB.
