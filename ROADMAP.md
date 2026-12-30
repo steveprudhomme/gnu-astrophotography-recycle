@@ -4,6 +4,55 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-32 — retrouver les rapports originaux et les règles historiques
+
+Mandat du 30 décembre 2026. Publier le plan avant code et les sources avant lecture sélectionnée.
+Ajouter `examples/recover_original_fit_evidence.py`, lecteur JSON et texte Python avec bibliothèque standard uniquement.
+Préserver les rapports, sources, règles, seuils et décisions historiques S27–S31, sans rien exécuter des anciens moteurs.
+Suivre seulement les chemins et empreintes explicitement déclarés par la filiation locale ; aucun parcours des disques ou archives.
+Partir des protocoles S24 et des quatre références conservées, puis de source_manifest.history et des liens JSON déclarés.
+Chercher les dossiers du calcul original complet par identifiants, étiquettes et groupes explicites ; refuser toute correspondance ambiguë.
+Ne pas rapprocher des mesures par proximité numérique ou choisir un résultat favorable.
+Relier les extraits à leur enregistrement complet et vérifier leurs valeurs propres, sans recalcul du fit.
+
+**Contrat de preuve.** Trois catégories : enregistré à l’exécution / défini dans une source historique identifiée / non retrouvé dans le périmètre.
+Chaque constat cite fichier, SHA et pointeur JSON ou lignes de source, avec sa portée et sa raison.
+Rechercher statut, message d’arrêt, succès, optimalité, tolérances, bornes, masque actif, paramètres et compteurs originaux.
+Rechercher la définition exacte de centre_uncertainty_exceeded et les conditions associées dans les sources identifiées par SHA.
+Lire les sources comme texte/AST uniquement : aucun import, exec, eval ou ancien module lancé.
+Un défaut de fonction ou une constante dans le code n’est pas une preuve de l’option réellement utilisée à l’exécution.
+Conserver séparément les règles statiques, les arguments explicites de l’appel s’ils sont documentés et les résultats originaux enregistrés.
+Ne pas reconstruire un seuil à partir des nombres des quatre références.
+Les champs non enregistrés restent non retrouvés ; ne pas les remplacer par les diagnostics des nuisances à centre fixé.
+Un constat non retrouvé décrit seulement le périmètre examiné, pas une absence partout dans les archives.
+Ne pas affirmer de stationnarité, covariance valide ou cause nouvelle sur la seule base d’une règle ou d’un succès enregistré.
+
+**Sources autorisées.** Un index local explicite liste les instantanés de sources historiques, leurs chemins d’origine et leurs SHA.
+Le coordinateur peut extraire les seuls fichiers projet déclarés depuis la copie de travail ou les objets Git locaux, après contrôle du SHA.
+Les fichiers manquants ou hors périmètre restent signalés ; aucun téléchargement ou source actuelle substituée.
+Le lecteur sélectionné ne lance ni Git ni processus secondaire ; il lit les instantanés figés de l’index.
+Les nouveaux rapports et instantanés restent sous local/ ; aucune écriture dans les fichiers d’origine.
+
+**Interface.** `analyze PROTOCOL --expected-protocol-sha HEX --source-index INDEX --expected-source-index-sha HEX --output OUT`.
+Sorties recovery.json et report.md FR/EN, dossier neuf ; code 2 pour preuve invalide, incohérente ou ambiguë.
+Une information réellement non enregistrée n’est pas une erreur logicielle : la couverture peut être complète avec des lacunes explicitement signalées.
+Tester les JSON synthétiques et les règles statiques avant gel ; lecture fictive puis réelle, arrêt au premier incident sans retouche du parcours.
+
+- [ ] TS2D32-01 — Coordinateur : plan publié, sélection JSON et index explicite des sources historiques.
+- [ ] TS2D32-02 — Agent scientifique : seul lecteur de filiation et de règles, GPL et commentaires FR/EN.
+- [ ] TS2D32-03 — Agent vérification : tests/test_original_fit_evidence.py, identités, catégories, sources exactes, ambiguïtés et intégrité.
+- [ ] TS2D32-04 — Agent documentaire : guide RETROUVER-CALCUL-ORIGINAL-T1 FR/EN, chapitre 101 et schéma décrit.
+- [ ] TS2D32-05 — Coordinateur : SemVer alpha.36 / 0.17.0a36, sources publiées, tests propres et lectures surveillées.
+- [ ] TS2D32-06 — Coordinateur : revues, audit, bilan, tutoriel illustré FR/EN et GitHub vérifiés.
+
+Préserver les 100 chapitres précédents. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
+Lecture seule des données et sources originales : aucun FITS, chemin d’image inspecté, USB, D:, réseau d’analyse ou fouille générale.
+Aucun ajustement, modèle, gradient, covariance, matrice, inversion, Hessienne ou seuil recalculé.
+Nouveaux détails réels privés ; exemples publics synthétiques et statut réel générique seulement.
+Normes de rédaction FR/EN maintenues, aucune conformité ou validation externe inventée.
+Manuel DITA et commande gar inchangés ; aucun tag/release, candidat, règle nouvelle ou réadmission.
+Surveiller le quota ; arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
 ## T1-S2D-31 — auditer les preuves des conditions d’incertitude
 
 Mandat du 29 décembre 2026. Publier le plan avant code, puis les sources avant les analyses sélectionnées.
