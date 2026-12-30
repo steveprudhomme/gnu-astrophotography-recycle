@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.38 — identifiants historiques distincts, 30 décembre 2026
+
+- Séparer les clés de mesure des métadonnées de recette dans un lecteur distinct ; préserver S32 et S33.
+- Vérifier 63 tests propres et retrouver quatre cas fictifs avec quatorze sources exactes.
+- Conserver l’interruption réelle par la garde mémoire avant rapport ; aucun correctif ou nouvelle tentative.
+- Ajouter le tutoriel illustré FR/EN, chapitre 103 ; préserver les 102 chapitres précédents.
+- Aucun nouvel ajustement, image ou décision historique ; aucune récupération réelle complète annoncée.
+
 ## 0.17.0-alpha.37 — rapports historiques natifs, 30 décembre 2026
 
 - Ajouter un lecteur distinct pour les deux schémas historiques natifs ; préserver S32 et son arrêt.

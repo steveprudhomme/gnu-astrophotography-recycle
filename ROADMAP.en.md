@@ -5,6 +5,41 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-34 — distinguish measurement key and recipe identifier
+
+Continue the recovery mandate without an additional scientific computation.
+Preserve S32, S33, their sources, tests, errors and results.
+Publish this plan before code, then sources before any selected reading.
+The `profiles` key identifies the measurement; `profile_id` identifies the recipe, not that key.
+Still select the exact epoch, declared key, group and `primary` case.
+Do not use `profile_id` to choose a measurement or infer it from numerical values.
+A present recipe identifier must be a nonempty string; preserve its bytes in the pinned original report.
+Do not invent a missing value; keep this metadata separate from case identity.
+Keep refusals for crossed schemas, invalid hashes, ambiguity and changed extracts.
+Add a separate v3 reader with schema `gar-original-fit-evidence-recovery-v3-1`.
+Make no other change to evidence, JSON links or static rule analysis.
+Reuse unchanged S32 snapshots and indexes, with the same S24 protocols and selections.
+Test a recipe shared by several measurements, present/absent forms, invalid types and every ambiguity.
+Compare evidence and rule-function AST with S33; review only identity changes.
+The 46 S33 tests and results remain historical; new tests keep separate evidence.
+Read fictional data first, obtain an independent review, then read real data. Stop at the first incident without patch or retry of v3.
+
+- [x] TS2D34-01 — Coordinator: published plan and preserved hashes.
+- [x] TS2D34-02 — Engine agent: `examples/recover_original_fit_evidence_v3.py`, GPL and FR/EN comments.
+- [x] TS2D34-03 — Verification agent: `tests/test_original_fit_evidence_v3.py`, evidence and private independent review.
+- [x] TS2D34-04 — Documentation agent: paired `IDENTIFIANTS-HISTORIQUES-T1.md` guides, chapter 103 and described diagram.
+- [x] TS2D34-05 — Coordinator: alpha.38 / 0.17.0a38, published source, clean tests and monitored readings.
+- [x] TS2D34-06 — Coordinator: outcome, bilingual Markdown, GitHub and local copies checked.
+
+Preserve the previous 102 chapters. Per-reading budget: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
+C: only, explicitly linked files read only; no FITS or image path, USB, D: or analysis network.
+No historical engine execution, new model, fit, gradient, Hessian, matrix, covariance, threshold or score.
+New real details private; public examples fictional, with general real status only.
+Static rules remain distinct from execution evidence; no inferred readmission, discovery or scientific validity.
+Keep FR/EN writing rules; no tag/release. Stop safely at 50% remaining without artificial consumption.
+
+**S34 outcome, 30 December 2026:** source published at `b90c5cd`; 63 clean tests and fictional recovery pass. Real reading was interrupted by the unchanged free-memory guard before report production. Interruption preserved without retry; no complete real recovery or scientific validation. Illustrated chapter 103 preserves the previous 102 chapters.
+
 ## T1-S2D-33 — compatibility with both native histories
 
 Continue the mandate of 30 December 2026 without new fits or image access.
