@@ -5,6 +5,47 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-35 — read one historical document at a time
+
+30 December 2026 mandate: recover evidence with less memory, without new fits, FITS or USB.
+The journal keeps three plausible known-satellite associations and one weak unidentified trace; no additional discovery is established.
+Preserve S32, S33 and S34, their sources, tests, errors and memory stop.
+Publish the plan before code and sources before selected reading.
+Add a separate v4 reader with schema `gar-original-fit-evidence-recovery-v4-1`, the same arguments and S24 selections/S32 indexes.
+Replace the queue of full documents with compact descriptions of declared links.
+Inspect one child at a time, collect its links and source declarations, then release its JSON body.
+Release initial reports after extracting the four cases and compact descriptions.
+Hash in blocks; read JSON without retaining an additional raw copy, then recheck its hash.
+The standard parser retains a whole document: memory still depends on the largest document, not just a small block.
+Do not promise constant memory for an arbitrary individual JSON file.
+Keep duplicate-key and nonfinite-number refusal, native types, hashes, allowed paths and final integrity checks.
+Keep exact selection, separate measurement/recipe identifiers, ambiguity refusal, field evidence and nonexecuted rule AST.
+Keep link and declaration order where possible; explain any representation difference without presenting it as a scientific result.
+Test complete equivalence on fictional data against v3, except reader schema and SHA.
+Measure the same branching fictional archive with tracemalloc: target v4 peak at most 65% of v3 peak.
+This test compares Python allocations, not global Windows memory; separately measure the selected process.
+Test cycles, duplicate links, excluded links, conflicting hashes, missing files and changes during reading.
+The coordinator keeps memory guards and budgets, distinguishing resource interruption from reader failure.
+Logs can remain incomplete when the process is killed; never invent their final receipt.
+Read fictional data, obtain a separate internal review, then read real data once after checking resources.
+Stop at the first incident of this reader; no v4 correction or retry after selection.
+
+- [ ] TS2D35-01 — Coordinator: published plan, historical hashes and journal unchanged.
+- [ ] TS2D35-02 — Engine agent: `examples/recover_original_fit_evidence_v4.py`, useful FR/EN comments/docstrings and GPL.
+- [ ] TS2D35-03 — Verification agent: `tests/test_original_fit_evidence_v4.py`, equivalence, Python allocations and private review.
+- [ ] TS2D35-04 — Documentation agent: paired `LECTURE-MEMOIRE-T1.md` guides, chapter 104 and described diagram.
+- [ ] TS2D35-05 — Coordinator: alpha.39 / 0.17.0a39, published source, clean copy, budgets and monitored readings.
+- [ ] TS2D35-06 — Coordinator: cautious scientific outcome, paired Markdown, GitHub and local copies checked.
+
+Preserve the previous 103 chapters. Per-reading budget: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
+Insufficient initial memory blocks launch; meeting the initial reserve cannot guarantee the entire execution.
+C: only; explicitly declared JSON and snapshots read only, with no archive traversal, FITS, image paths, USB, D: or analysis network.
+No historical engine execution, new model, fit, gradient, Hessian, inversion, covariance, threshold, score or candidate.
+An older reader may serve as an oracle only on small fictional data; no old scientific computation is launched.
+New real details private; public examples fictional with general real status only.
+A static rule does not prove runtime options; preserve gaps and refusals.
+Keep FR/EN writing rules; no tag/release. Stop safely at 50% remaining without artificial consumption.
+
 ## T1-S2D-34 — distinguish measurement key and recipe identifier
 
 Continue the recovery mandate without an additional scientific computation.
