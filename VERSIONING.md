@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**R37 : `0.17.0-alpha.41` / `0.17.0a41`.** Réorganisation documentaire selon le guide de projet. Revue des 69 anciennes cases ouvertes : 30 réalisées, 8 remplacées et 31 ouvertes. Vue active, historique relié, registre FR/EN et tutoriel illustré, chapitre 106. Les anciens liens restent accessibles. Aucune modification scientifique, nouvelle commande, analyse FITS, requête astronomique, tag ou release. Les sources applicatives restent identiques, sauf leur métadonnée de version.
+
 **S2D-36 : `0.17.0-alpha.40` / `0.17.0a40`.** Clôture comptable finie et essai local borné de la comète, moteurs et seuils existants préservés. 55 tests propres réussis ; diagnostic comptable clos, décisions conservées. Essai réel achevé avec recherches ponctuelle/diffuse indisponibles faute de contrôle du recalage. Médias bruts et détails réels privés. Aucun mouvement qualifié, nouvelle commande `gar`, tag ou release.
 
 **S2D-35 : `0.17.0-alpha.39` / `0.17.0a39`.** Parcours JSON compact sans modification scientifique. 88 tests propres réussis ; récupérations JSON fictive et réelle terminées avec revues internes. Pic d’allocations Python fictif à 29,64 % de v3. Sources, refus, lacunes et arrêts précédents conservés ; nouveaux détails réels privés. Aucun nouvel ajustement, seuil, commande `gar`, tag ou release.

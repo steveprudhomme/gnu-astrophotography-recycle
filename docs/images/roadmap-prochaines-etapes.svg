@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1300" viewBox="0 0 760 1300" role="img" aria-labelledby="title desc">
+<title id="title">Jalons proposés et dépendances / Proposed milestones and dependencies</title>
+<desc id="desc">Schéma conceptuel sans observation. Le parcours proposé des mobiles suit REG-01, COM-01, SESSION-01, SURVEY-01 et ID-01, dont l’examen peut commencer dès que des candidats existent sans attendre toute l’archive. PHOTO-01 garde une voie distincte pour photométrie et étoiles variables. Ces voies rejoignent EXPORT-01 selon les données, mesures et formats vérifiés correspondant à chaque export. Documentation, accessibilité, code, gouvernance et distribution accompagnent les parcours. Les flèches représentent des conditions proposées, pas des résultats scientifiques ou des autorisations de calcul. / Conceptual diagram without observations. The proposed moving-object path follows REG-01, COM-01, SESSION-01, SURVEY-01 and ID-01, whose review can begin when candidates exist without waiting for the whole archive. PHOTO-01 retains a separate photometry and variable-star path. These paths join EXPORT-01 according to checked data, measurements and formats for each export. Documentation, accessibility, code, governance and distribution accompany the paths. Arrows show proposed conditions, not scientific results or permission to compute.</desc>
+<rect width="760" height="1300" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Lire le plan, garder les preuves</text>
+<text x="34" y="80" font-size="26">Read the plan, retain evidence</text>
+<text x="34" y="130" font-size="24" font-weight="bold">Jalons proposés / Proposed milestones</text>
+<text x="34" y="165" font-size="20">Contrats distincts avant essais / Separate contracts before trials</text>
+<text x="34" y="219" font-size="21" font-weight="bold">Mobiles / Moving objects</text>
+<text x="416" y="400" font-size="21" font-weight="bold">Luminosité / Brightness</text>
+<rect x="34" y="240" width="330" height="90" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="274" font-size="23" font-weight="bold">REG-01</text>
+<text x="54" y="307" font-size="20">Recalage / Registration</text>
+<line x1="199" y1="334" x2="199" y2="356" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="356" x2="192" y2="347" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="356" x2="206" y2="347" stroke="#193e57" stroke-width="3"/>
+<rect x="34" y="360" width="330" height="90" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="394" font-size="23" font-weight="bold">COM-01</text>
+<text x="54" y="427" font-size="20">Comète / Comet</text>
+<line x1="199" y1="454" x2="199" y2="476" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="476" x2="192" y2="467" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="476" x2="206" y2="467" stroke="#193e57" stroke-width="3"/>
+<rect x="34" y="480" width="330" height="90" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="514" font-size="23" font-weight="bold">SESSION-01</text>
+<text x="54" y="547" font-size="20">Séance / Session</text>
+<line x1="199" y1="574" x2="199" y2="596" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="596" x2="192" y2="587" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="596" x2="206" y2="587" stroke="#193e57" stroke-width="3"/>
+<rect x="34" y="600" width="330" height="90" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="634" font-size="23" font-weight="bold">SURVEY-01</text>
+<text x="54" y="667" font-size="20">Archives / Archives</text>
+<line x1="199" y1="694" x2="199" y2="716" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="716" x2="192" y2="707" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="716" x2="206" y2="707" stroke="#193e57" stroke-width="3"/>
+<text x="218" y="708" font-size="15">si candidats / if candidates</text>
+<rect x="34" y="720" width="330" height="90" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="754" font-size="23" font-weight="bold">ID-01</text>
+<text x="54" y="787" font-size="20">Identification</text>
+<rect x="416" y="450" width="310" height="170" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="436" y="488" font-size="23" font-weight="bold">PHOTO-01</text>
+<text x="436" y="532" font-size="20">Photométrie / Photometry</text>
+<text x="436" y="566" font-size="20">Variables / Variable stars</text>
+<line x1="199" y1="814" x2="199" y2="870" stroke="#193e57" stroke-width="3"/>
+<line x1="571" y1="624" x2="571" y2="870" stroke="#193e57" stroke-width="3"/>
+<line x1="199" y1="870" x2="571" y2="870" stroke="#193e57" stroke-width="3"/>
+<line x1="380" y1="870" x2="380" y2="895" stroke="#193e57" stroke-width="3"/>
+<line x1="380" y1="895" x2="373" y2="886" stroke="#193e57" stroke-width="3"/>
+<line x1="380" y1="895" x2="387" y2="886" stroke="#193e57" stroke-width="3"/>
+<rect x="34" y="900" width="692" height="135" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="940" font-size="23" font-weight="bold">EXPORT-01 — Exports locaux / Local exports</text>
+<text x="54" y="975" font-size="21">MPC ADES / AAVSO WebObs / ALCDEF</text>
+<text x="54" y="1009" font-size="21">Après contrôles / After checks</text>
+<text x="34" y="1090" font-size="18">Documentation, accessibilité, code / Documentation, accessibility, code</text>
+<text x="34" y="1122" font-size="18">Gouvernance et distribution / Governance and distribution</text>
+<text x="34" y="1180" font-size="18">Les flèches indiquent des conditions, pas des résultats.</text>
+<text x="34" y="1214" font-size="18">Arrows show conditions, not completed results.</text>
+<text x="34" y="1260" font-size="18">Schéma conceptuel / Conceptual diagram</text>
+</g></svg>

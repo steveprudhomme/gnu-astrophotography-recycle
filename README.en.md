@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.40](VERSION)**, Python equivalent `0.17.0a40`.
+**Development version: [0.17.0-alpha.41](VERSION)**, Python equivalent `0.17.0a41`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -51,11 +51,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 29 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a40
+0.17.0a41
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.40`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.41`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -132,7 +132,7 @@ Refusals and gaps remain preserved; no natural recovery is qualified.
 | Examine measurements and their limits | [Synthetic robustness](docs/en/ROBUSTESSE-MESURE-LIGNE.md) · [Public-measurement check](docs/en/CONTROLE-MESURES-PUBLIEES.md) · [Guided-reference feasibility](docs/en/EXAMINER-REFERENCE-GUIDEE.md) · [Pilot protocol](docs/en/VALIDATION-PILOTE.md) |
 | Repeat the authorized targeted study | [Candidate journal](JOURNAL-CANDIDATS.en.md) · [Illustrated reproduction](docs/en/REPRODUIRE-SATELLITES.md) · [Manuscript and FR/EN abstracts](docs/en/article-satellites/README.md) |
 | Read contracts and code in both languages | [FR/EN navigation](docs/en/LIRE-EN-DEUX-LANGUES.md) · [Glossary](docs/en/BILINGUISME.md) · [Annotated reading copies](docs/en/code-bilingue/README.md) |
-| Find decisions, versions and references | [Roadmap](ROADMAP.en.md) · [Changes and dated reviews](CHANGELOG.en.md) · [Versioning](VERSIONING.en.md) · [Sources](docs/en/SOURCES.md) |
+| Find decisions, versions and references | [Roadmap](ROADMAP.en.md) · [History](ROADMAP-HISTORY.en.md) · [Understand the steps](docs/en/REVISION-ROADMAP.md) · [Changes and dated reviews](CHANGELOG.en.md) · [Versioning](VERSIONING.en.md) · [Sources](docs/en/SOURCES.md) |
 
 Historical reviews and their tests remain in these documents; they are not guarantees of current performance.
 The targeted study preserves three plausible matches with known satellites; the faint streak `S04-01` remains doubtful and unidentified.

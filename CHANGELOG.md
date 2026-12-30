@@ -2,7 +2,17 @@
 
 [English version](CHANGELOG.en.md).
 
-Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
+Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
+
+## 0.17.0-alpha.41 — réviser et organiser la feuille de route, 30 décembre 2026
+
+- Consulter le guide privé Google Drive et le cadrage du projet, sans modification ni redistribution.
+- Remplacer la longue vue courante par des priorités, livrables, critères de fin, responsables et dépendances.
+- Réconcilier les 69 cases ouvertes : 30 réalisées, 8 remplacées et 31 encore ouvertes, avec preuves et limites.
+- Conserver les plans dans `ROADMAP-HISTORY.md` et son miroir anglais ; maintenir les anciennes ancres depuis la vue active.
+- Ajouter le registre FR/EN, le guide illustré et le chapitre 106 ; préserver les 105 chapitres précédents.
+- Contrôler les liens, la parité, la conservation des sources et la version ; aucun essai scientifique rejoué.
+- Garder le recalage comme prochain jalon proposé, puis la comète, la séance et la fouille ; suivre photométrie et exports séparément.
 
 ## 0.17.0-alpha.40 — clore le diagnostic et essayer la comète locale, 30 décembre 2026
 
