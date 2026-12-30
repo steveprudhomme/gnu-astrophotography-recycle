@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.36](VERSION)**, équivalent Python `0.17.0a36`.
+**Version de développement : [0.17.0-alpha.37](VERSION)**, équivalent Python `0.17.0a37`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -51,11 +51,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a36
+0.17.0a37
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.36`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.37`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés
@@ -115,6 +115,9 @@ Les nouvelles comparaisons réelles restent privées ; les répétitions ne devi
 L’[audit des preuves d’incertitude](docs/AUDITER-INCERTITUDES-T1.md) est terminé sur les JSON fictifs et réels.
 Il distingue les déclarations historiques et les preuves disponibles ; une valeur documentée ne certifie aucune covariance.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
+
+Le [lecteur des historiques natifs](docs/HISTORIQUES-NATIFS-T1.md) passe 46 tests propres et retrouve quatre cas fictifs.
+La récupération réelle reste bloquée au contrôle d’identité ; les résultats historiques restent inchangés.
 
 ## Choisir une ressource
 

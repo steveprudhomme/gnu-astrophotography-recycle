@@ -4,6 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.37 — rapports historiques natifs, 30 décembre 2026
+
+- Ajouter un lecteur distinct pour les deux schémas historiques natifs ; préserver S32 et son arrêt.
+- Séparer les règles statiques des preuves d’exécution enregistrées.
+- Vérifier 46 tests propres et retrouver les quatre cas fictifs avec quatorze sources exactes.
+- Conserver l’arrêt réel sur un contrôle d’identité, avant production du rapport ; aucune relance ni correction après sélection.
+- Ajouter le tutoriel illustré FR/EN, chapitre 102 ; conserver les 101 chapitres précédents.
+- Aucun nouvel ajustement ni accès aux images ; règles statiques distinctes des preuves d’exécution.
+
 ## 0.17.0-alpha.36 — rapports originaux et règles historiques, 30 décembre 2026
 
 - Ajouter un lecteur de filiation et de sources historiques, sans moteur exécuté.

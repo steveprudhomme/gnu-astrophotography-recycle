@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Formats historiques distincts / Distinct history formats</title>
+<desc id="desc">Schéma conceptuel des deux formats natifs. Le type synthetic exige son reçu fictif, qui reste un exercice sans preuve historique réelle. Le type private_local_copy exige son rapport original identifié. Les formats croisés sont refusés. Les sources restent des instantanés exacts identifiés par SHA, sans exécution. Résultat enregistré, règle statique et information non retrouvée restent trois catégories distinctes. Un défaut ne prouve pas une option réellement utilisée. / Conceptual diagram of two native formats. The synthetic kind requires its fictional receipt, an exercise without real historical evidence. The private_local_copy kind requires its identified original report. Crossed formats are refused. Sources remain exact SHA-identified snapshots without execution. Recorded result, static rule and information not found remain separate categories. A default does not prove an option actually used.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Deux formats, une lecture stricte</text>
+<text x="34" y="80" font-size="26">Two formats, one strict reader</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. Deux formats / Two formats</text>
+<text x="54" y="184">Reçu fictif / Fictional exercise receipt</text>
+<text x="54" y="216">Rapport réel / Real original report</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. Association / Pairing</text>
+<text x="54" y="344">Type et schéma exacts / Exact kind and schema</text>
+<text x="54" y="376">Formats croisés refusés / Crossed formats refused</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Source figée / Frozen source</text>
+<text x="54" y="504">SHA + instantané exact / Hash + exact snapshot</text>
+<text x="54" y="536">Aucun ancien code lancé / No old code run</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Trois preuves / Three evidence kinds</text>
+<text x="54" y="664">Enregistré / règle / non retrouvé</text>
+<text x="54" y="696">Recorded / rule / not found</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Portée / Scope</text>
+<text x="54" y="824">Défaut du code ≠ option utilisée</text>
+<text x="54" y="856">Code default ≠ option actually used</text>
+<text x="34" y="936" font-size="23" font-weight="bold">4 références conservées / 4 retained references</text>
+<text x="34" y="974">Aucun ancien code lancé / No old code executed</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

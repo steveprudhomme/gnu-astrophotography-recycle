@@ -5,6 +5,39 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-33 — compatibility with both native histories
+
+Continue the mandate of 30 December 2026 without new fits or image access.
+Preserve the S32 reader, tests, error and stop published in PR 78.
+Publish the contract before code and new sources before selected reading.
+Add only `examples/recover_original_fit_evidence_v2.py` and `tests/test_original_fit_evidence_v2.py`.
+Keep the S32 index preparer and exact snapshots unchanged.
+Recognize only synthetic with gar-accepted-witness-synthetic-receipt-1 and private_local_copy with gar-stellar-parity-fits-measurement-1.
+Reject crossed pairs or unknown schemas; retain completeness, SHA, identity and extract-equality checks.
+The synthetic receipt remains a fictional exercise, never proof of real historical execution.
+Retain static rule extraction and the three S32 categories without new thresholds, causes, gradients or scientific validity.
+Statically identified defaults and calls never become proof of execution options.
+Distinct output schema gar-original-fit-evidence-recovery-v2-1; same arguments, recovery.json and report.md.
+Test both native structures, crossed pairs and preserved S32 refusal before freezing.
+Use AST checks to preserve case selection, original evidence and rule-extraction logic.
+Read the same frozen protocols and indexes, fictional then real; stop on this new workflow's first incident without post-selection edits.
+
+- [x] TS2D33-01 — Coordinator: published plan and preserved original hashes.
+- [x] TS2D33-02 — Science agent: new compatible reader only, GPL and FR/EN comments.
+- [x] TS2D33-03 — Verification agent: native tests, AST checks and independent JSON reviews.
+- [x] TS2D33-04 — Documentation agent: HISTORIQUES-NATIFS-T1 guide FR/EN, chapter 102 and described diagram.
+- [x] TS2D33-05 — Coordinator: SemVer alpha.37 / 0.17.0a37, published source, clean tests and monitored readings.
+- [x] TS2D33-06 — Coordinator: outcomes, audits, illustrated FR/EN tutorial and verified GitHub.
+
+Preserve the previous 101 chapters. Per reading: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
+C: copies only; no FITS or image-path inspection, USB, D:, analysis network or archive traversal.
+No historical engine, model, fit, matrix, covariance, inversion, Hessian or gradient execution/recalculation.
+New real details stay private; publish fictional examples and generic real status only.
+Maintain FR/EN writing rules; no tag/release, new rule, readmission or candidate.
+Stop at the first safe point at 50% remaining without artificial consumption.
+
+**S33 outcome, 30 December 2026:** sources published at `d341593`, 46 clean tests pass. Fictional recovery matches four cases and fourteen snapshots. The real reader stops at an identity check before report production. Source and error preserved; no retry, historical readmission or scientific validation. Illustrated chapter 102 preserves the previous 101 chapters.
+
 ## T1-S2D-32 — recover original reports and historical rules
 
 Mandate of 30 December 2026. Publish the plan before code and sources before selected reading.

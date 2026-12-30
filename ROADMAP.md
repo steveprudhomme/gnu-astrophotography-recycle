@@ -4,6 +4,39 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-33 — compatibilité des deux historiques natifs
+
+Continuation du mandat du 30 décembre 2026, sans nouveau fit ou accès image.
+Préserver le lecteur S32, ses tests, son erreur et son arrêt publié PR 78.
+Publier le contrat avant code et les nouvelles sources avant lecture sélectionnée.
+Ajouter `examples/recover_original_fit_evidence_v2.py` et `tests/test_original_fit_evidence_v2.py` uniquement.
+Le préparateur d’index S32 et les instantanés exacts restent inchangés.
+Reconnaître strictement synthetic avec gar-accepted-witness-synthetic-receipt-1 et private_local_copy avec gar-stellar-parity-fits-measurement-1.
+Refuser tout couple croisé ou schéma inconnu ; conserver les contrôles de complétude, SHA, identité et égalité des extraits.
+Le reçu synthétique reste un exercice fictif, jamais une preuve d’exécution historique réelle.
+Conserver l’extraction statique des règles et les trois catégories S32, sans nouveau seuil, cause, gradient ou validité scientifique.
+Les défauts et appels identifiés statiquement ne deviennent pas une preuve des options utilisées à l’exécution.
+Schéma de sortie distinct gar-original-fit-evidence-recovery-v2-1 ; mêmes arguments, recovery.json et report.md.
+Tester les deux structures natives, les combinaisons croisées et le refus S32 conservé avant gel.
+Vérifier par AST que sélection des cas, preuves originales et extraction des règles gardent leur logique.
+Lire les mêmes protocoles et index figés, fictif puis réel ; arrêt au premier incident de ce nouveau parcours, sans retouche après sélection.
+
+- [x] TS2D33-01 — Coordinateur : plan publié et empreintes des originaux préservées.
+- [x] TS2D33-02 — Agent scientifique : seul nouveau lecteur compatible, GPL et commentaires FR/EN.
+- [x] TS2D33-03 — Agent vérification : nouveaux tests natifs, contrôles AST et revues JSON indépendantes.
+- [x] TS2D33-04 — Agent documentaire : guide HISTORIQUES-NATIFS-T1 FR/EN, chapitre 102 et schéma décrit.
+- [x] TS2D33-05 — Coordinateur : SemVer alpha.37 / 0.17.0a37, source publiée, tests propres et lectures surveillées.
+- [x] TS2D33-06 — Coordinateur : bilans, audits, tutoriel illustré FR/EN et GitHub vérifiés.
+
+Préserver les 101 chapitres précédents. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
+Copies C: uniquement ; aucun FITS ou chemin d’image inspecté, USB, D:, réseau d’analyse ou parcours d’archives.
+Aucun ancien moteur, modèle, ajustement, matrice, covariance, inversion, Hessienne ou gradient exécuté/recalculé.
+Nouveaux détails réels privés ; exemples publics fictifs et statut réel général uniquement.
+Normes FR/EN maintenues, aucun tag/release, règle nouvelle, réadmission ou candidature.
+Arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S33, 30 décembre 2026 :** sources publiées à `d341593`, 46 tests propres réussis. La récupération fictive retrouve quatre cas et quatorze instantanés. La lecture réelle s’arrête au contrôle d’identité avant production du rapport. Source et erreur conservées ; aucune relance, réadmission historique ou validation scientifique. Le chapitre illustré 102 préserve les 101 chapitres précédents.
+
 ## T1-S2D-32 — retrouver les rapports originaux et les règles historiques
 
 Mandat du 30 décembre 2026. Publier le plan avant code et les sources avant lecture sélectionnée.

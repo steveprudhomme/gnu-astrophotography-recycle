@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.37 — native historical reports, 30 December 2026
+
+- Add a separate reader for the two native historical schemas; preserve S32 and its stop.
+- Keep historical rules as static evidence, separate from recorded execution.
+- Verify 46 clean tests and recover the four fictional cases with fourteen exact sources.
+- Preserve the real identity-check stop before report production; no retry or correction after selection.
+- Add illustrated FR/EN tutorial chapter 102; preserve the previous 101 chapters.
+- No new fit or image access; static rules remain separate from execution evidence.
+
 ## 0.17.0-alpha.36 — original reports and historical rules, 30 December 2026
 
 - Add a lineage and historical-source reader without running an engine.

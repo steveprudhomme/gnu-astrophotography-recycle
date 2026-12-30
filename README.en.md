@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.36](VERSION)**, Python equivalent `0.17.0a36`.
+**Development version: [0.17.0-alpha.37](VERSION)**, Python equivalent `0.17.0a37`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -51,11 +51,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 29 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a36
+0.17.0a37
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.36`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.37`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points
@@ -115,6 +115,9 @@ New real comparisons stay private; repetitions do not become independent observa
 The [uncertainty evidence audit](docs/en/AUDITER-INCERTITUDES-T1.md) is complete on fictional and real JSON.
 It separates historical declarations from available evidence; a documented value certifies no covariance.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
+
+The [native history reader](docs/en/HISTORIQUES-NATIFS-T1.md) passes 46 clean tests and recovers four fictional cases.
+Real recovery remains blocked by an identity check; historical results stay unchanged.
 
 ## Choose a resource
 
