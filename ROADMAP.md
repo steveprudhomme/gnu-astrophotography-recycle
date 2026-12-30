@@ -4,6 +4,39 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## T1-S2D-34 — distinguer clé de mesure et identifiant de recette
+
+Suite du mandat de récupération, sans calcul scientifique supplémentaire.
+Préserver S32, S33, leurs sources, tests, erreurs et résultats.
+Publier ce plan avant code, puis les sources avant toute lecture sélectionnée.
+La clé de `profiles` désigne la mesure ; `profile_id` désigne la recette, pas cette clé.
+Sélectionner toujours exactement époque, clé déclarée, groupe et cas `primary`.
+Ne pas utiliser `profile_id` pour choisir une mesure, ni l’inférer depuis ses valeurs.
+Un identifiant de recette présent doit être une chaîne non vide ; conserver ses octets dans le rapport original épinglé.
+Ne pas inventer de valeur si ce champ est absent ; séparer cette métadonnée de l’identité du cas.
+Conserver les refus des schémas croisés, SHA invalides, ambiguïtés et extraits différents.
+Ajouter un lecteur v3 distinct, schéma `gar-original-fit-evidence-recovery-v3-1`.
+Aucun autre changement aux preuves, liens JSON ou analyse statique des règles.
+Les instantanés et index S32 restent inchangés ; mêmes protocoles S24 et sélections.
+Tester une recette commune à plusieurs mesures, ses formes présente/absente, les types invalides et toutes les ambiguïtés.
+Comparer l’AST des fonctions de preuves et règles à S33 ; revue des seuls changements d’identité.
+46 tests S33 et leurs résultats restent historiques ; les nouveaux tests ont leurs propres preuves.
+Lire d’abord le fictif, revue indépendante, puis le réel. Arrêt au premier incident sans patch ou reprise de v3.
+
+- [ ] TS2D34-01 — Coordinateur : plan publié et empreintes préservées.
+- [ ] TS2D34-02 — Agent moteur : `examples/recover_original_fit_evidence_v3.py`, GPL et commentaires FR/EN.
+- [ ] TS2D34-03 — Agent vérification : `tests/test_original_fit_evidence_v3.py`, preuves et revue indépendante privée.
+- [ ] TS2D34-04 — Agent documentaire : guides `IDENTIFIANTS-HISTORIQUES-T1.md` FR/EN, chapitre 103 et schéma décrit.
+- [ ] TS2D34-05 — Coordinateur : alpha.38 / 0.17.0a38, source publiée, tests propres et lectures surveillées.
+- [ ] TS2D34-06 — Coordinateur : bilan, MD bilingues, GitHub et copies locales vérifiés.
+
+Préserver les 102 chapitres antérieurs. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
+C: uniquement, fichiers explicitement liés en lecture seule ; aucun FITS ou chemin d’image, USB, D: ou réseau d’analyse.
+Aucun ancien moteur exécuté, nouveau modèle, ajustement, gradient, Hessienne, matrice, covariance, seuil ou score.
+Nouveaux détails réels privés ; exemples publics fictifs et statut réel général uniquement.
+Règles statiques distinctes des preuves d’exécution ; aucune réadmission, découverte ou validité scientifique déduite.
+Normes documentaires FR/EN maintenues ; aucun tag/release. Arrêt sûr à 50 % restant, sans consommation artificielle.
+
 ## T1-S2D-33 — compatibilité des deux historiques natifs
 
 Continuation du mandat du 30 décembre 2026, sans nouveau fit ou accès image.
