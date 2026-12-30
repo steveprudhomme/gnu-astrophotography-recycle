@@ -4,6 +4,12 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.39 — compact historical reading, 30 December 2026
+
+- Add a separate reader that retains compact links instead of queued document bodies.
+- Preserve strict parsing, identity, evidence and static rules; earlier stops remain unchanged.
+- Clean verification, memory comparison and selected readings pending.
+
 ## 0.17.0-alpha.38 — separate historical identifiers, 30 December 2026
 
 - Separate measurement keys from recipe metadata in a distinct reader; preserve S32 and S33.

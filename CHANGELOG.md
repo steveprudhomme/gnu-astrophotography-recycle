@@ -4,6 +4,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.39 — lecture historique compacte, 30 décembre 2026
+
+- Ajouter un lecteur distinct qui conserve les liens compacts plutôt que les corps des documents en attente.
+- Préserver analyse stricte, identités, preuves et règles statiques ; conserver les arrêts précédents.
+- Vérification propre, comparaison mémoire et lectures sélectionnées en attente.
+
 ## 0.17.0-alpha.38 — identifiants historiques distincts, 30 décembre 2026
 
 - Séparer les clés de mesure des métadonnées de recette dans un lecteur distinct ; préserver S32 et S33.
