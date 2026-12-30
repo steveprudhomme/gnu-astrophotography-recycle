@@ -7,7 +7,10 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 ## 0.17.0-alpha.38 — separate historical identifiers, 30 December 2026
 
 - Separate measurement keys from recipe metadata in a distinct reader; preserve S32 and S33.
-- Clean verification and selected readings pending; no new fit, image or historical decision.
+- Verify 63 clean tests and recover four fictional cases with fourteen exact sources.
+- Preserve the real memory-guard interruption before report production; no patch or retry.
+- Add illustrated FR/EN tutorial chapter 103; preserve the previous 102 chapters.
+- No new fit, image or historical decision; no complete real recovery announced.
 
 ## 0.17.0-alpha.37 — native historical reports, 30 December 2026
 

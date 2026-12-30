@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Clé de mesure et recette / Measurement key and recipe</title>
+<desc id="desc">Exemple fictif de deux clés de mesure distinctes partageant une recette. profile_id décrit cette recette, sans choisir une mesure. La sélection garde époque, clé, groupe et primary. Documents et empreintes restent figés, sans exécution. Résultat enregistré, règle statique et information non retrouvée restent distincts. / Fictional example of two distinct measurement keys sharing a recipe. profile_id describes that recipe without selecting a measurement. Selection retains epoch, key, group and primary. Documents and hashes remain frozen without execution. Recorded result, static rule and information not found remain distinct.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Deux mesures, une recette</text>
+<text x="34" y="80" font-size="26">Two measurements, one recipe</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">A. Clés distinctes / Distinct keys</text>
+<text x="54" y="184">mesure-A : première mesure / first measurement</text>
+<text x="54" y="216">mesure-B : autre mesure / other measurement</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">B. Recette / Recipe</text>
+<text x="54" y="344">profile_id : recette-commune / shared recipe</text>
+<text x="54" y="376">Métadonnée, pas sélecteur / Metadata, not selector</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">C. Identité exacte / Exact identity</text>
+<text x="54" y="504">Époque + clé + groupe + primary</text>
+<text x="54" y="536">Epoch + key + group + primary</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">D. Documents figés / Frozen documents</text>
+<text x="54" y="664">Octets et SHA conservés / Retained bytes and hash</text>
+<text x="54" y="696">Aucun ancien code lancé / No old code run</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">E. Trois preuves / Three evidence kinds</text>
+<text x="54" y="824">Enregistré / règle / non retrouvé</text>
+<text x="54" y="856">Recorded / rule / not found</text>
+<text x="34" y="936" font-size="23" font-weight="bold">4 références conservées / 4 retained references</text>
+<text x="34" y="974">Aucun ancien code lancé / No old code executed</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

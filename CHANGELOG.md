@@ -7,7 +7,10 @@ Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique dé
 ## 0.17.0-alpha.38 — identifiants historiques distincts, 30 décembre 2026
 
 - Séparer les clés de mesure des métadonnées de recette dans un lecteur distinct ; préserver S32 et S33.
-- Vérification propre et lectures sélectionnées en attente ; aucun nouveau calcul, image ou décision historique.
+- Vérifier 63 tests propres et retrouver quatre cas fictifs avec quatorze sources exactes.
+- Conserver l’interruption réelle par la garde mémoire avant rapport ; aucun correctif ou nouvelle tentative.
+- Ajouter le tutoriel illustré FR/EN, chapitre 103 ; préserver les 102 chapitres précédents.
+- Aucun nouvel ajustement, image ou décision historique ; aucune récupération réelle complète annoncée.
 
 ## 0.17.0-alpha.37 — rapports historiques natifs, 30 décembre 2026
 

@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-34: `0.17.0-alpha.38` / `0.17.0a38`.** Separate identity namespaces; previous stops preserved. Verification and readings pending. No new fit, threshold, `gar` command, tag or release.
+**S2D-34: `0.17.0-alpha.38` / `0.17.0a38`.** Separate identity namespaces; previous stops preserved. 63 clean tests pass; fictional recovery complete, real reading stopped by the memory guard before report. No retry or complete real recovery. No new fit, threshold, `gar` command, tag or release.
 
 **S2D-33: `0.17.0-alpha.37` / `0.17.0a37`.** Separate native-schema reader; S32 preserved. 46 clean tests pass; fictional recovery complete, real reading blocked by an identity check before report. Source and error preserved without retry. No historical change, new fit, image, `gar` command, tag or release.
 

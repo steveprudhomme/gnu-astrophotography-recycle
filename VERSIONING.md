@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-34 : `0.17.0-alpha.38` / `0.17.0a38`.** Espaces d’identifiants distincts ; arrêts précédents conservés. Vérification et lectures en attente. Aucun nouvel ajustement, seuil, commande `gar`, tag ou release.
+**S2D-34 : `0.17.0-alpha.38` / `0.17.0a38`.** Espaces d’identifiants distincts ; arrêts précédents conservés. 63 tests propres réussis ; récupération fictive complète, lecture réelle interrompue par la garde mémoire avant rapport. Aucune relance ou récupération réelle complète. Aucun nouvel ajustement, seuil, commande `gar`, tag ou release.
 
 **S2D-33 : `0.17.0-alpha.37` / `0.17.0a37`.** Lecteur distinct des schémas natifs ; S32 préservé. 46 tests propres réussis ; récupération fictive complète, lecture réelle bloquée sur une identité avant rapport. Source et erreur conservées, sans relance. Aucun changement historique, nouvel ajustement, image, commande `gar`, tag ou release.
 

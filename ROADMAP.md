@@ -23,12 +23,12 @@ Comparer l’AST des fonctions de preuves et règles à S33 ; revue des seuls ch
 46 tests S33 et leurs résultats restent historiques ; les nouveaux tests ont leurs propres preuves.
 Lire d’abord le fictif, revue indépendante, puis le réel. Arrêt au premier incident sans patch ou reprise de v3.
 
-- [ ] TS2D34-01 — Coordinateur : plan publié et empreintes préservées.
-- [ ] TS2D34-02 — Agent moteur : `examples/recover_original_fit_evidence_v3.py`, GPL et commentaires FR/EN.
-- [ ] TS2D34-03 — Agent vérification : `tests/test_original_fit_evidence_v3.py`, preuves et revue indépendante privée.
-- [ ] TS2D34-04 — Agent documentaire : guides `IDENTIFIANTS-HISTORIQUES-T1.md` FR/EN, chapitre 103 et schéma décrit.
-- [ ] TS2D34-05 — Coordinateur : alpha.38 / 0.17.0a38, source publiée, tests propres et lectures surveillées.
-- [ ] TS2D34-06 — Coordinateur : bilan, MD bilingues, GitHub et copies locales vérifiés.
+- [x] TS2D34-01 — Coordinateur : plan publié et empreintes préservées.
+- [x] TS2D34-02 — Agent moteur : `examples/recover_original_fit_evidence_v3.py`, GPL et commentaires FR/EN.
+- [x] TS2D34-03 — Agent vérification : `tests/test_original_fit_evidence_v3.py`, preuves et revue indépendante privée.
+- [x] TS2D34-04 — Agent documentaire : guides `IDENTIFIANTS-HISTORIQUES-T1.md` FR/EN, chapitre 103 et schéma décrit.
+- [x] TS2D34-05 — Coordinateur : alpha.38 / 0.17.0a38, source publiée, tests propres et lectures surveillées.
+- [x] TS2D34-06 — Coordinateur : bilan, MD bilingues, GitHub et copies locales vérifiés.
 
 Préserver les 102 chapitres antérieurs. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
 C: uniquement, fichiers explicitement liés en lecture seule ; aucun FITS ou chemin d’image, USB, D: ou réseau d’analyse.
@@ -36,6 +36,8 @@ Aucun ancien moteur exécuté, nouveau modèle, ajustement, gradient, Hessienne,
 Nouveaux détails réels privés ; exemples publics fictifs et statut réel général uniquement.
 Règles statiques distinctes des preuves d’exécution ; aucune réadmission, découverte ou validité scientifique déduite.
 Normes documentaires FR/EN maintenues ; aucun tag/release. Arrêt sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S34, 30 décembre 2026 :** source publiée à `b90c5cd` ; 63 tests propres et récupération fictive réussis. La garde de mémoire libre inchangée interrompt la lecture réelle avant rapport. Interruption conservée sans relance ; aucune récupération réelle complète ou validation scientifique. Le chapitre illustré 103 préserve les 102 chapitres précédents.
 
 ## T1-S2D-33 — compatibilité des deux historiques natifs
 

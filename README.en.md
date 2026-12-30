@@ -116,8 +116,10 @@ The [uncertainty evidence audit](docs/en/AUDITER-INCERTITUDES-T1.md) is complete
 It separates historical declarations from available evidence; a documented value certifies no covariance.
 These diagnostics qualify neither a physical cause, instrumental precision nor real admission.
 
-The [native history reader](docs/en/HISTORIQUES-NATIFS-T1.md) passes 46 clean tests and recovers four fictional cases.
-Real recovery remains blocked by an identity check; historical results stay unchanged.
+The [S33 native history reader](docs/en/HISTORIQUES-NATIFS-T1.md) passes 46 clean tests and recovers four fictional cases.
+Its real recovery remains blocked by an identity check; historical results stay unchanged.
+The [separate identifier reader](docs/en/IDENTIFIANTS-HISTORIQUES-T1.md) passes 63 clean tests and completes fictional reading.
+The memory guard interrupts its real reading; no complete real report is produced.
 
 ## Choose a resource
 
