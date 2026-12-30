@@ -5,6 +5,34 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## R37 — revise the roadmap using the project guide
+
+30 December 2026 mandate: organize both roadmaps, reconcile completed tasks and explain the next steps.
+Consulted references: the maintainer’s private “Start an open source project” FR/EN guide and its French PDF on Google Drive.
+Give each milestone an objective, deliverable, acceptance criterion, steps, owner and evidence level.
+The guide provides adaptable templates; its LaTeX form example does not replace the software manual’s DITA pipeline.
+This is documentation work: no FITS, USB, D:, new scientific computation, astronomy request or threshold change.
+
+- [ ] R37-01 — Coordinator: publish this plan before reorganization; retain both starting snapshots and private source references.
+- [ ] R37-02 — Coordinator: replace the long journal with an operational view, objectives, T1 blocker, dependent milestones and verifiable criteria.
+- [ ] R37-03 — Engine/verification agents: reconcile the 69 historically open boxes against outcomes, sources and deliveries; distinguish completed, partial, blocked, superseded, pending and unverified.
+- [ ] R37-04 — Coordinator: archive plans in `ROADMAP-HISTORY.md` and `ROADMAP-HISTORY.en.md`, preserving headings, order, wording and links; permit only documented checkbox corrections, language links and an archive note.
+- [ ] R37-05 — Documentation agent: `docs/REVISION-ROADMAP.md`, EN mirror, chapter 106 and `docs/images/roadmap-prochaines-etapes.svg`; coordinator owns the paired decision register under `docs/roadmap/`.
+- [ ] R37-06 — Coordinator: retain old anchors from the active view, check links/parity, publish SemVer alpha.41 / 0.17.0a41, update Markdown and GitHub.
+
+Checkbox rule: a task delivered with a documented refusal can be complete; a refused scientific qualification does not become successful.
+A superseded task leaves active work with a replacement link, without being claimed complete under its old contract.
+The register must justify each correction with public evidence or state the limit of private evidence, without publishing observations.
+Do not claim fresh validation of every old checkbox: distinguish recovered documentary evidence from a rerun trial.
+Do not compute overall progress from heterogeneous checkboxes.
+Keep the initial scope: inventory, registration/astrometry, moving objects, gallery/identification, photometry/variables and scientific exports requiring qualification.
+Next priority: propose a separate sparse-field registration contract, then demonstrate comet recovery before complete-session and general archive searches.
+Those future milestones remain proposed, not executed or authorized by this review; do not invent commands or success.
+Track bilingual docs, accessibility, governance and distribution without invented global compliance.
+Preserve the first 105 tutorial chapters, data, evidence and scientific sources; only version metadata may change.
+Completion: readable active roadmaps, accessible history, a complete 69-box register, no lost task, resolved links and explained next steps.
+Publish through a PR and verify remote/local copies; no tag/release or modification/redistribution of the Drive guide.
+
 ## T1-S2D-36 — close the two refusals then test the local comet
 
 30 December 2026 mandate: close the diagnosis then test the comet on local FITS copies, without USB or threshold changes.

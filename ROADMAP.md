@@ -4,6 +4,34 @@
 
 Les phases sont ordonnées par dépendances et critères de sortie, sans échéance inventée.
 
+## R37 — réviser la feuille de route selon le guide de projet
+
+Mandat du 30 décembre 2026 : organiser les deux feuilles de route, réconcilier les tâches réalisées et expliquer les prochaines étapes.
+Références consultées : guide privé du mainteneur « Démarrer un projet libre », éditions FR/EN, et son PDF français sur Google Drive.
+Appliquer objectif, livrable, critère de réussite, étapes, responsable et niveau de preuve par jalon.
+Le guide fournit des modèles à adapter ; son exemple de formulaire LaTeX ne remplace pas la chaîne DITA du manuel logiciel.
+Cette mission est documentaire : aucun FITS, USB, D:, nouveau calcul scientifique, requête astronomique ou changement de seuil.
+
+- [ ] R37-01 — Coordinateur : publier ce plan avant la réorganisation ; conserver les deux états de départ et les références privées consultées.
+- [ ] R37-02 — Coordinateur : remplacer le long journal par une vue opérationnelle, objectifs, blocage T1, jalons dépendants et critères vérifiables.
+- [ ] R37-03 — Agents moteur/vérification : rapprocher les 69 cases historiquement ouvertes des bilans, sources et livraisons ; séparer réalisé, partiel, bloqué, remplacé, à faire et à vérifier.
+- [ ] R37-04 — Coordinateur : archiver les plans dans `ROADMAP-HISTORY.md` et `ROADMAP-HISTORY.en.md`, en conservant titres, ordre, textes et liens ; seules corrections de cochage documentées, liens de langue et note d’archive sont admis.
+- [ ] R37-05 — Agent documentaire : `docs/REVISION-ROADMAP.md`, miroir EN, chapitre 106 et schéma `docs/images/roadmap-prochaines-etapes.svg` ; coordinateur pour registre des décisions FR/EN sous `docs/roadmap/`.
+- [ ] R37-06 — Coordinateur : maintenir les anciennes ancres depuis la vue active, contrôler les liens et la parité, publier SemVer alpha.41 / 0.17.0a41, Markdown et GitHub à jour.
+
+Règle de cochage : une tâche livrée avec un refus documenté peut être réalisée ; une qualification scientifique refusée ne devient pas réussie.
+Une tâche remplacée quitte le travail actif, avec son lien de remplacement, sans être présentée comme réalisée sous son ancien contrat.
+Le registre doit justifier chaque correction par une preuve publique ou indiquer la limite de la preuve privée, sans publier d’observations.
+Ne pas annoncer une nouvelle validation de chaque coche ancienne : distinguer la preuve documentaire retrouvée d’un essai rejoué.
+Aucun pourcentage global d’avancement tiré des cases hétérogènes.
+Conserver le périmètre initial : inventaire, recalage/astrométrie, mobiles, galerie/identification, photométrie/variables et exports scientifiques à qualifier.
+Priorité suivante : proposer un contrat distinct de recalage sur champ peu étoilé, puis démontrer la récupération de la comète avant séance complète et fouille générale.
+Ces futurs jalons restent proposés, non exécutés ni autorisés par la présente révision ; ne pas inventer leurs commandes ou leur réussite.
+La documentation bilingue, l’accessibilité, la gouvernance et la distribution restent suivies sans conformité globale inventée.
+Préserver le préfixe des 105 chapitres du tutoriel, les données, les preuves et les sources scientifiques ; seule la métadonnée de version peut évoluer.
+Fin : feuilles courantes lisibles, historique accessible, registre complet des 69 cases, aucune tâche perdue, liens résolus et prochaines étapes expliquées.
+Publier par PR et vérifier le distant et les copies locales ; aucun tag/release, aucun guide Drive redistribué ou modifié.
+
 ## T1-S2D-36 — clore les deux refus puis essayer la comète locale
 
 Mandat du 30 décembre 2026 : clore le diagnostic puis tester la comète sur les copies FITS locales, sans USB, seuils inchangés.
