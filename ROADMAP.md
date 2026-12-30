@@ -29,12 +29,12 @@ Les journaux peuvent être incomplets si le processus est tué ; ne pas inventer
 Lire fictif, obtenir une revue interne séparée, puis lire le réel une seule fois après vérification des ressources.
 Arrêter au premier incident de ce parcours ; aucune correction ou reprise de v4 après sélection.
 
-- [ ] TS2D35-01 — Coordinateur : plan publié, empreintes historiques et journal inchangés.
-- [ ] TS2D35-02 — Agent moteur : `examples/recover_original_fit_evidence_v4.py`, commentaires/docstrings utiles FR/EN et GPL.
-- [ ] TS2D35-03 — Agent vérification : `tests/test_original_fit_evidence_v4.py`, équivalence, allocation Python et revue privée.
-- [ ] TS2D35-04 — Agent documentaire : guides `LECTURE-MEMOIRE-T1.md` FR/EN, chapitre 104 et schéma décrit.
-- [ ] TS2D35-05 — Coordinateur : alpha.39 / 0.17.0a39, source publiée, copie propre, budgets et lectures surveillées.
-- [ ] TS2D35-06 — Coordinateur : bilan scientifique prudent, MD FR/EN, GitHub et copies locales vérifiés.
+- [x] TS2D35-01 — Coordinateur : plan publié, empreintes historiques et journal inchangés.
+- [x] TS2D35-02 — Agent moteur : `examples/recover_original_fit_evidence_v4.py`, commentaires/docstrings utiles FR/EN et GPL.
+- [x] TS2D35-03 — Agent vérification : `tests/test_original_fit_evidence_v4.py`, équivalence, allocation Python et revue privée.
+- [x] TS2D35-04 — Agent documentaire : guides `LECTURE-MEMOIRE-T1.md` FR/EN, chapitre 104 et schéma décrit.
+- [x] TS2D35-05 — Coordinateur : alpha.39 / 0.17.0a39, source publiée, copie propre, budgets et lectures surveillées.
+- [x] TS2D35-06 — Coordinateur : bilan scientifique prudent, MD FR/EN, GitHub et copies locales vérifiés.
 
 Préserver les 103 chapitres précédents. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
 Une mémoire initialement insuffisante bloque le lancement ; une réserve respectée au départ ne garantit pas toute l’exécution.
@@ -44,6 +44,8 @@ Un lecteur ancien peut servir d’oracle uniquement sur de petites données fict
 Nouveaux détails réels privés ; exemples publics fictifs et statut réel général seulement.
 Une règle statique ne prouve pas les options réellement utilisées ; les lacunes et refus restent conservés.
 Règles de rédaction FR/EN maintenues ; aucun tag/release. Arrêt sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S35, 30 décembre 2026 :** sources publiées à `5f205c6` ; 88 tests propres réussis. Récupération fictive et cible d’allocations respectées : 29,64 % du pic Python de v3, sous 65 %. La récupération JSON réelle termine avec reçus finaux des gardes et revues internes séparées ; nouveaux détails réels privés. Les lacunes d’exécution et refus historiques restent inchangés. Aucun nouveau candidat ou validation scientifique. Le chapitre illustré 104 préserve les 103 chapitres précédents. Le parseur conserve encore un document entier ; aucune mémoire constante garantie.
 
 ## T1-S2D-34 — distinguer clé de mesure et identifiant de recette
 

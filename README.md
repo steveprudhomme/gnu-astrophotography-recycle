@@ -116,10 +116,9 @@ L’[audit des preuves d’incertitude](docs/AUDITER-INCERTITUDES-T1.md) est ter
 Il distingue les déclarations historiques et les preuves disponibles ; une valeur documentée ne certifie aucune covariance.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
-Le [lecteur S33 des historiques natifs](docs/HISTORIQUES-NATIFS-T1.md) passe 46 tests propres et retrouve quatre cas fictifs.
-Sa récupération réelle reste bloquée au contrôle d’identité ; les résultats historiques restent inchangés.
-Le [lecteur distinct des identifiants](docs/IDENTIFIANTS-HISTORIQUES-T1.md) passe 63 tests propres et termine la lecture fictive.
-La garde mémoire interrompt sa lecture réelle ; aucun rapport réel complet n’est produit.
+Les [lecteurs précédents](docs/IDENTIFIANTS-HISTORIQUES-T1.md) gardent leurs arrêts documentés.
+Le [lecteur compact S35](docs/LECTURE-MEMOIRE-T1.md) termine les récupérations JSON fictive et réelle après 88 tests propres.
+Il conserve les refus et informations manquantes ; cette lecture historique ne produit aucun nouveau candidat.
 
 ## Choisir une ressource
 

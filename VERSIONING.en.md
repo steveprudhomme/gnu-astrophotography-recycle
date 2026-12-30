@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-35: `0.17.0-alpha.39` / `0.17.0a39`.** Compact JSON traversal without scientific changes. Verification and readings pending; previous sources and stops preserved. No new fit, threshold, `gar` command, tag or release.
+**S2D-35: `0.17.0-alpha.39` / `0.17.0a39`.** Compact JSON traversal without scientific changes. 88 clean tests pass; fictional and real JSON recovery complete with internal reviews. Fictional Python allocation peak is 29.64% of v3. Previous sources, refusals, gaps and stops preserved; new real details private. No new fit, threshold, `gar` command, tag or release.
 
 **S2D-34: `0.17.0-alpha.38` / `0.17.0a38`.** Separate identity namespaces; previous stops preserved. 63 clean tests pass; fictional recovery complete, real reading stopped by the memory guard before report. No retry or complete real recovery. No new fit, threshold, `gar` command, tag or release.
 

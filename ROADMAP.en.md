@@ -30,12 +30,12 @@ Logs can remain incomplete when the process is killed; never invent their final 
 Read fictional data, obtain a separate internal review, then read real data once after checking resources.
 Stop at the first incident of this reader; no v4 correction or retry after selection.
 
-- [ ] TS2D35-01 — Coordinator: published plan, historical hashes and journal unchanged.
-- [ ] TS2D35-02 — Engine agent: `examples/recover_original_fit_evidence_v4.py`, useful FR/EN comments/docstrings and GPL.
-- [ ] TS2D35-03 — Verification agent: `tests/test_original_fit_evidence_v4.py`, equivalence, Python allocations and private review.
-- [ ] TS2D35-04 — Documentation agent: paired `LECTURE-MEMOIRE-T1.md` guides, chapter 104 and described diagram.
-- [ ] TS2D35-05 — Coordinator: alpha.39 / 0.17.0a39, published source, clean copy, budgets and monitored readings.
-- [ ] TS2D35-06 — Coordinator: cautious scientific outcome, paired Markdown, GitHub and local copies checked.
+- [x] TS2D35-01 — Coordinator: published plan, historical hashes and journal unchanged.
+- [x] TS2D35-02 — Engine agent: `examples/recover_original_fit_evidence_v4.py`, useful FR/EN comments/docstrings and GPL.
+- [x] TS2D35-03 — Verification agent: `tests/test_original_fit_evidence_v4.py`, equivalence, Python allocations and private review.
+- [x] TS2D35-04 — Documentation agent: paired `LECTURE-MEMOIRE-T1.md` guides, chapter 104 and described diagram.
+- [x] TS2D35-05 — Coordinator: alpha.39 / 0.17.0a39, published source, clean copy, budgets and monitored readings.
+- [x] TS2D35-06 — Coordinator: cautious scientific outcome, paired Markdown, GitHub and local copies checked.
 
 Preserve the previous 103 chapters. Per-reading budget: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
 Insufficient initial memory blocks launch; meeting the initial reserve cannot guarantee the entire execution.
@@ -45,6 +45,8 @@ An older reader may serve as an oracle only on small fictional data; no old scie
 New real details private; public examples fictional with general real status only.
 A static rule does not prove runtime options; preserve gaps and refusals.
 Keep FR/EN writing rules; no tag/release. Stop safely at 50% remaining without artificial consumption.
+
+**S35 outcome, 30 December 2026:** sources published at `5f205c6`; 88 clean tests pass. Fictional recovery and the fixed allocation target pass: 29.64% of v3 Python peak, below 65%. Real JSON recovery completes with final guard receipts and separate internal reviews; new real details remain private. Runtime gaps and historical refusals remain unchanged. No new candidate or scientific validation. Illustrated chapter 104 preserves the previous 103 chapters. The standard parser still retains one whole document; no constant-memory guarantee.
 
 ## T1-S2D-34 — distinguish measurement key and recipe identifier
 

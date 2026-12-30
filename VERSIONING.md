@@ -1,6 +1,6 @@
 # Versionnage du projet
 
-**S2D-35 : `0.17.0-alpha.39` / `0.17.0a39`.** Parcours JSON compact sans modification scientifique. Vérification et lectures en attente ; sources et arrêts précédents conservés. Aucun nouvel ajustement, seuil, commande `gar`, tag ou release.
+**S2D-35 : `0.17.0-alpha.39` / `0.17.0a39`.** Parcours JSON compact sans modification scientifique. 88 tests propres réussis ; récupérations JSON fictive et réelle terminées avec revues internes. Pic d’allocations Python fictif à 29,64 % de v3. Sources, refus, lacunes et arrêts précédents conservés ; nouveaux détails réels privés. Aucun nouvel ajustement, seuil, commande `gar`, tag ou release.
 
 **S2D-34 : `0.17.0-alpha.38` / `0.17.0a38`.** Espaces d’identifiants distincts ; arrêts précédents conservés. 63 tests propres réussis ; récupération fictive complète, lecture réelle interrompue par la garde mémoire avant rapport. Aucune relance ou récupération réelle complète. Aucun nouvel ajustement, seuil, commande `gar`, tag ou release.
 

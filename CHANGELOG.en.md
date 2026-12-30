@@ -8,7 +8,11 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 - Add a separate reader that retains compact links instead of queued document bodies.
 - Preserve strict parsing, identity, evidence and static rules; earlier stops remain unchanged.
-- Clean verification, memory comparison and selected readings pending.
+- Verify 88 clean tests and complete fictional recovery with four exact cases and fourteen snapshots.
+- Meet the fixed fictional allocation target: 29.64% of the v3 peak, measured with tracemalloc.
+- Complete real JSON recovery with final guard receipts and separate internal reviews; keep new real details private.
+- Preserve missing runtime evidence, historical refusals and all earlier stops; no new candidate or scientific readmission.
+- Add illustrated FR/EN tutorial chapter 104; preserve the previous 103 chapters.
 
 ## 0.17.0-alpha.38 — separate historical identifiers, 30 December 2026
 
