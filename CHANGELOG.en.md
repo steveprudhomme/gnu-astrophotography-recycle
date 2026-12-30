@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.36 — original reports and historical rules, 30 December 2026
+
+- Add a lineage and historical-source reader without running an engine.
+- Separate records, static rules and information not found within scope.
+- Prepare exact snapshots from declared paths and local Git only, without version substitution.
+- Illustrated FR/EN tutorial, chapter 101; tests and readings pending.
+
 ## 0.17.0-alpha.35 — uncertainty evidence audit, 29 December 2026
 
 - Add a separate JSON reader linking declared conditions to recorded evidence.
