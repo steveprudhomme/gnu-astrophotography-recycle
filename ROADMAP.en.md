@@ -5,6 +5,68 @@
 
 The phases follow their dependencies and completion criteria, without invented deadlines.
 
+## T1-S2D-32 — recover original reports and historical rules
+
+Mandate of 30 December 2026. Publish the plan before code and sources before selected reading.
+Add `examples/recover_original_fit_evidence.py`, a standard-library JSON and Python-text reader.
+Preserve S27–S31 reports, sources, rules, thresholds and decisions without running historical engines.
+Follow only explicitly declared local paths and hashes; do not traverse disks or archives.
+Start from S24 protocols and four retained references, then source_manifest.history and declared JSON links.
+Match full original records by explicit identifiers, labels and groups; refuse ambiguous matches.
+Do not match measurements by numerical proximity or select favorable results.
+Link extracts to their full records and check their own values without rerunning fits.
+
+**Evidence contract.** Three categories: execution-recorded / defined in an identified historical source / not found within scope.
+Each finding cites file, SHA and JSON pointer or source lines, with scope and reason.
+Seek original status, stopping message, success, optimality, tolerances, bounds, active mask, parameters and counts.
+Seek the exact centre_uncertainty_exceeded definition and associated conditions in SHA-identified sources.
+Read source text/AST only: no imports, exec, eval or historical module execution.
+A function default or code constant is not proof of the option actually used at execution.
+Keep static rules, explicit call arguments when documented and original recorded results separate.
+Do not reconstruct a threshold from the four reference values.
+Unrecorded fields stay not found; never substitute fixed-centre nuisance diagnostics.
+A not-found finding describes only examined scope, not absence from every archive.
+Infer no stationarity, valid covariance or new cause from a rule or recorded success alone.
+
+**Allowed sources.** An explicit local index lists historical source snapshots, original paths and SHA values.
+The coordinator may extract only declared project files from the worktree or local Git objects after SHA checks.
+Missing or out-of-scope files remain reported; no downloads or substitution of current sources.
+The selected reader starts neither Git nor child processes; it reads frozen indexed snapshots.
+New reports and snapshots stay under local/; never write original files.
+
+**Reproducible preparation.** The coordinator adds `scripts/prepare-original-source-index.py`.
+This separate command may read local Git for declared paths only, without network or source execution.
+It writes index.json and exact snapshots in a fresh directory with a scope log; missing versions remain reported.
+The analysis command still starts neither Git nor child processes. Tests cover path refusal and stage separation.
+
+**Interface.** `analyze PROTOCOL --expected-protocol-sha HEX --source-index INDEX --expected-source-index-sha HEX --output OUT`.
+Write recovery.json and FR/EN report.md in a fresh directory; code 2 for invalid, inconsistent or ambiguous evidence.
+An actually unrecorded item is not software failure: coverage can be complete with explicit evidence gaps.
+Test synthetic JSON and static rules before freezing; fictional then real reading, stop on first incident without workflow edits.
+
+- [x] TS2D32-01 — Coordinator: published plan, JSON selection and explicit historical source index.
+- [x] TS2D32-02 — Science agent: lineage and rule reader only, GPL and FR/EN comments.
+- [x] TS2D32-03 — Verification agent: tests/test_original_fit_evidence.py, identities, categories, exact sources, ambiguity and integrity.
+- [x] TS2D32-04 — Documentation agent: RETROUVER-CALCUL-ORIGINAL-T1 guide FR/EN, chapter 101 and described diagram.
+- [x] TS2D32-05 — Coordinator: SemVer alpha.36 / 0.17.0a36, published sources, clean tests and monitored readings.
+- [x] TS2D32-06 — Coordinator: reviews, audit, outcome, illustrated FR/EN tutorial and verified GitHub.
+
+Preserve the previous 100 chapters. Per reading: 600 s, peak <4 GiB, free RAM >1 GiB, free C: >3 GiB.
+Read original data and sources only: no FITS, image-path inspection, USB, D:, analysis network or general search.
+No fit, model, gradient, covariance, matrix, inversion, Hessian or threshold recalculation.
+New real details stay private; publish synthetic examples and generic real status only.
+Maintain FR/EN writing rules without invented conformity or external validation.
+Keep DITA manual and gar unchanged; no tag/release, candidate, new rule or readmission.
+Monitor quota; stop at the first safe point at 50% remaining without artificial consumption.
+
+**S32 outcome, 30 December 2026: blocked.** Sources published and frozen at `60d4e2f4` before selection; 39 clean tests pass.
+The control uses a synthetic-receipt schema distinct from the real report; reader and fixtures assumed the same schema.
+Code 2 occurs before case matching or rule reading; no recovery result is produced.
+Separate exact-snapshot preparation is preserved; no fit, FITS or real reader run.
+Sources, error and evidence remain in `local/s2d32-control/`, without a frozen-reader fix or retry.
+The [illustrated guide](docs/en/RETROUVER-CALCUL-ORIGINAL-T1.md) and chapter 101 explain the stop; 100 chapters remain intact.
+A separate continuation must recognize both exact native kind/schema pairs without changing rules or thresholds.
+
 ## T1-S2D-31 — audit evidence for uncertainty conditions
 
 Mandate of 29 December 2026. Publish the plan before code, then sources before selected analyses.

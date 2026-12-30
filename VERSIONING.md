@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**S2D-32 : `0.17.0-alpha.36` / `0.17.0a36`.** Recherche distincte des rapports et règles historiques par liens et SHA déclarés. Une règle statique ne prouve pas une option à l’exécution. 39 tests propres passent ; lecteur bloqué sur le schéma fictif natif, réel non lancé ; aucun nouveau fit, FITS, gradient, covariance, seuil, commande `gar`, tag ou release.
+
 **S2D-31 : `0.17.0-alpha.35` / `0.17.0a35`.** Audit de provenance des conditions d’incertitude depuis les JSON. Une preuve documentée ne certifie aucune covariance. 90 tests propres et audits JSON fictif et réel terminés, avec détails réels privés ; aucun nouveau fit, pixel, gradient, seuil, commande `gar`, tag ou release.
 
 **S2D-30 : `0.17.0-alpha.34` / `0.17.0a34`.** Suivi JSON distinct des directions et paramètres, sans fusion des orientations colinéaires ni choix de meilleur résultat. 69 tests propres et suivis JSON fictifs et réels terminés, avec détails réels privés ; aucun nouveau fit, pixel, seuil, covariance, commande `gar`, tag ou release.
