@@ -8,7 +8,10 @@ The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier deta
 
 - Add a separate reader for the two native historical schemas; preserve S32 and its stop.
 - Keep historical rules as static evidence, separate from recorded execution.
-- Selected readings and clean verification pending; no new fit or image access.
+- Verify 46 clean tests and recover the four fictional cases with fourteen exact sources.
+- Preserve the real identity-check stop before report production; no retry or correction after selection.
+- Add illustrated FR/EN tutorial chapter 102; preserve the previous 101 chapters.
+- No new fit or image access; static rules remain separate from execution evidence.
 
 ## 0.17.0-alpha.36 — original reports and historical rules, 30 December 2026
 

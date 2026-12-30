@@ -116,6 +116,9 @@ L’[audit des preuves d’incertitude](docs/AUDITER-INCERTITUDES-T1.md) est ter
 Il distingue les déclarations historiques et les preuves disponibles ; une valeur documentée ne certifie aucune covariance.
 Ces diagnostics ne qualifient ni une cause physique, une précision instrumentale ou une admission réelle.
 
+Le [lecteur des historiques natifs](docs/HISTORIQUES-NATIFS-T1.md) passe 46 tests propres et retrouve quatre cas fictifs.
+La récupération réelle reste bloquée au contrôle d’identité ; les résultats historiques restent inchangés.
+
 ## Choisir une ressource
 
 | Besoin | Où aller |

@@ -21,12 +21,12 @@ Tester les deux structures natives, les combinaisons croisées et le refus S32 c
 Vérifier par AST que sélection des cas, preuves originales et extraction des règles gardent leur logique.
 Lire les mêmes protocoles et index figés, fictif puis réel ; arrêt au premier incident de ce nouveau parcours, sans retouche après sélection.
 
-- [ ] TS2D33-01 — Coordinateur : plan publié et empreintes des originaux préservées.
-- [ ] TS2D33-02 — Agent scientifique : seul nouveau lecteur compatible, GPL et commentaires FR/EN.
-- [ ] TS2D33-03 — Agent vérification : nouveaux tests natifs, contrôles AST et revues JSON indépendantes.
-- [ ] TS2D33-04 — Agent documentaire : guide HISTORIQUES-NATIFS-T1 FR/EN, chapitre 102 et schéma décrit.
-- [ ] TS2D33-05 — Coordinateur : SemVer alpha.37 / 0.17.0a37, source publiée, tests propres et lectures surveillées.
-- [ ] TS2D33-06 — Coordinateur : bilans, audits, tutoriel illustré FR/EN et GitHub vérifiés.
+- [x] TS2D33-01 — Coordinateur : plan publié et empreintes des originaux préservées.
+- [x] TS2D33-02 — Agent scientifique : seul nouveau lecteur compatible, GPL et commentaires FR/EN.
+- [x] TS2D33-03 — Agent vérification : nouveaux tests natifs, contrôles AST et revues JSON indépendantes.
+- [x] TS2D33-04 — Agent documentaire : guide HISTORIQUES-NATIFS-T1 FR/EN, chapitre 102 et schéma décrit.
+- [x] TS2D33-05 — Coordinateur : SemVer alpha.37 / 0.17.0a37, source publiée, tests propres et lectures surveillées.
+- [x] TS2D33-06 — Coordinateur : bilans, audits, tutoriel illustré FR/EN et GitHub vérifiés.
 
 Préserver les 101 chapitres précédents. Budget par lecture : 600 s, pic <4 Gio, RAM libre >1 Gio, C: libre >3 Gio.
 Copies C: uniquement ; aucun FITS ou chemin d’image inspecté, USB, D:, réseau d’analyse ou parcours d’archives.
@@ -34,6 +34,8 @@ Aucun ancien moteur, modèle, ajustement, matrice, covariance, inversion, Hessie
 Nouveaux détails réels privés ; exemples publics fictifs et statut réel général uniquement.
 Normes FR/EN maintenues, aucun tag/release, règle nouvelle, réadmission ou candidature.
 Arrêt au premier point sûr à 50 % restant, sans consommation artificielle.
+
+**Bilan S33, 30 décembre 2026 :** sources publiées à `d341593`, 46 tests propres réussis. La récupération fictive retrouve quatre cas et quatorze instantanés. La lecture réelle s’arrête au contrôle d’identité avant production du rapport. Source et erreur conservées ; aucune relance, réadmission historique ou validation scientifique. Le chapitre illustré 102 préserve les 101 chapitres précédents.
 
 ## T1-S2D-32 — retrouver les rapports originaux et les règles historiques
 

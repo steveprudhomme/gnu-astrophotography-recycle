@@ -1,6 +1,6 @@
 # Project versioning
 
-**S2D-33: `0.17.0-alpha.37` / `0.17.0a37`.** Separate native-schema reader; S32 preserved. Clean verification and selected readings pending. No historical change, new fit, image, `gar` command, tag or release.
+**S2D-33: `0.17.0-alpha.37` / `0.17.0a37`.** Separate native-schema reader; S32 preserved. 46 clean tests pass; fictional recovery complete, real reading blocked by an identity check before report. Source and error preserved without retry. No historical change, new fit, image, `gar` command, tag or release.
 
 **S2D-32: `0.17.0-alpha.36` / `0.17.0a36`.** Separate recovery of historical reports and rules through declared links and SHA values. A static rule does not prove an execution option. All 39 clean tests pass; reader blocked on the native fictional schema, real reading not started; no new fit, FITS, gradient, covariance, threshold, `gar` command, tag or release.
 
