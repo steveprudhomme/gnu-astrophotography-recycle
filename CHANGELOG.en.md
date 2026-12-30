@@ -4,6 +4,12 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP.md](ROADMAP.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.40 — close the diagnosis and test local comet frames, 30 December 2026
+
+- Prepare a finite accounting closure for the four original cases, without new fits or covariance estimation.
+- Prepare a bounded eight-frame local trial with frozen existing exploratory profiles and private media.
+- Verification and selected executions pending; no new candidate or qualified recovery assumed.
+
 ## 0.17.0-alpha.39 — compact historical reading, 30 December 2026
 
 - Add a separate reader that retains compact links instead of queued document bodies.

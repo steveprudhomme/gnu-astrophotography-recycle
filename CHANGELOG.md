@@ -4,6 +4,12 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP.md](ROADMAP.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.40 — clore le diagnostic et essayer la comète locale, 30 décembre 2026
+
+- Préparer une clôture comptable finie des quatre cas originaux, sans nouvel ajustement ou estimation de covariance.
+- Préparer un essai local borné de huit poses avec profils exploratoires existants gelés et médias privés.
+- Vérification et exécutions sélectionnées en attente ; aucun nouveau candidat ou récupération qualifiée présumé.
+
 ## 0.17.0-alpha.39 — lecture historique compacte, 30 décembre 2026
 
 - Ajouter un lecteur distinct qui conserve les liens compacts plutôt que les corps des documents en attente.
