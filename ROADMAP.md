@@ -5,9 +5,56 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.45` / `0.17.0a45`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.46` / `0.17.0a46`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-05 — tracer le soutien avant et après plafond, 1er janvier 2027
+
+Mandat : JSON locaux conservés seulement, sans FITS, USB ou réseau d’analyse. Guide Google Drive relu.
+Objectif : distinguer le manque de compatibilité du soutien perdu lors du plafond, sans nouvel appariement ou modèle.
+Livrables : trace par centre source et référence, votes REG-04 exactement reproduits, synthèse des causes algorithmiques et limites.
+Critère de fin : trace fictive vérifiée puis votes, nombres de candidats et sélection REG-04 reproduits exactement ; ou arrêt explicite en cas d’écart.
+Responsable : coordinateur ; agent documentaire sur les cinq supports attribués.
+
+- [x] REG-05-A — Publier le plan et vérifier le commit distant avant code.
+- [x] REG-05-B — Coordinateur : `src/gar/triangle_budget_trace.py`, compteurs de soutien sans nouvelle décision d’appariement ou ajustement.
+- [x] REG-05-C — Coordinateur : `tests/test_triangle_budget_trace.py`, filtres, compatibilité, orientation, soutien perdu au plafond et absence de nouveau fit.
+- [x] REG-05-D — Coordinateur : `examples/triangle_budget_trace_demo.py`, nouvelle géométrie fictive et traces reproductibles.
+- [x] REG-05-E — Coordinateur : `examples/run_triangle_budget_trace.py`, trois JSON scellés, sources publiées avant calcul réel, garde et rapports privés.
+- [x] REG-05-F — Agent documentaire : `docs/TRACER-BUDGET-TRIANGLES.md`, miroir EN, chapitre 111 des deux tutoriels et `docs/images/tracer-budget-triangles.svg` ; coordinateur pour version et publication.
+
+Conserver exactement les80 premiers centres, filtres historiques `triangles`, écart des trois longueurs≤2 pixels et orientation identique.
+Conserver le même tri écart/indices et les1000 correspondances de triangles retenues au total ; mémoire bornée par la même sélection en flux.
+Compter par centre : triangles bruts possibles, triangles après filtres, voisins compatibles en longueur, voisins de même orientation et soutien retenu.
+Le soutien avant plafond compte toutes les correspondances compatibles de bonne orientation ; le soutien après plafond correspond aux sommes de votes conservés.
+Attribuer une cause descriptive : hors plafond de centres, pas de triangle brut, triangles tous filtrés, longueurs incompatibles, orientation incompatible, tout soutien perdu au plafond ou soutien retenu.
+Conserver aussi les pertes partielles et la classe des votes sauvegardés. Ces catégories décrivent le calcul, pas la présence ou l’identité d’une étoile.
+Recalculer la matrice retenue et exiger égalité exacte avec REG-04, ainsi que compatible_edges_seen,triangles_used,cap_hit ; aucun résultat approché accepté.
+Ne pas tracer de nouvelle comparaison là où REG-04 n’a pas de matrice ; référence et refus d’effectif restent séparés des zéros.
+Garder la référence REG-04, les paires, partitions, modèles, scores, plafond et seuils. Aucun nouveau choix de candidat ou réajustement.
+Ne pas utiliser les matrices de transformation pour fabriquer des positions ou des correspondances manquantes.
+Entrées limitées : `local/reg02-control/real-v2/catalogues/report.json`, `local/reg04-control/real/comparison/report.json` et `local/reg04-control/sealed-inputs.json` pour leur provenance.
+Sceller empreintes avant lecture, vérifier les liens de provenance puis empreintes après ; limite4Mio par JSON, sorties neuves sous `local/` et refus des liens.
+Tester d’abord sur une nouvelle géométrie fictive et des compteurs contrôlés, y compris une perte complète au plafond1000 sans modifier ce plafond.
+Publier les sources avant calcul réel ; durée≤600s, mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio sous garde externe.
+Les données réelles déjà vues restent exploratoires. Aucun pixel, nouveau centre, appariement, fit, trajectoire ou traitement COM-01.
+Les identités et causes physiques restent inconnues ; détails et traces réels privés, illustrations publiques fictives.
+Version `0.17.0-alpha.46` / `0.17.0a46`, sans tag/release ; guide FR/EN, revue, PR et synchronisation locale.
+
+## REG-05 : résultat et prochaine porte
+
+**Trace exacte livrée, sans nouveau modèle.**
+Le plafond supprime tout soutien pour certains centres ; d’autres n’ont aucun candidat compatible de bonne orientation avant plafond.
+Ces catégories décrivent le calcul, sans identifier les centres ni démontrer une cause physique.
+Pour plusieurs comparaisons, les centres soutenus avant plafond ne permettent même pas la borne nécessaire 20+10.
+Répartir autrement le seul budget ne suffirait donc pas à résoudre tous les refus dans les règles actuelles.
+Un soutien non nul ne prouve aucune paire correcte. Les anciens modèles et résultats restent inchangés ; COM-01 non exécuté.
+
+**Suite proposée REG-06, non exécutée :** examiner l’ambiguïté restante et la faisabilité des paires sur les votes conservés.
+Établir les bornes et les contraintes d’unicité avant tout nouvel essai ; ne pas forcer des paires pour atteindre un effectif.
+Conserver plafond, seuils, référence et données historiques. Toute méthode distincte exige son contrat et un témoin réservé avant résultat réel.
+Si les preuves restent insuffisantes, garder le refus au lieu de déclarer le recalage qualifié.
 
 ## REG-04 — votes manquants et triangles compatibles, 1er janvier 2027
 
@@ -52,7 +99,7 @@ L’absence de vote retenu domine les manques ; elle ne prouve ni absence d’é
 Le budget de candidats est atteint dans les comparaisons testées ; les votes peuvent changer sans modifier les paires retenues.
 Aucune méthode n’a été réglée après résultat. COM-01 reste non exécuté, sans FITS ou USB.
 
-**Suite proposée REG-05, non exécutée :** tracer le soutien des centres avant et après le plafond de candidats, sans nouveau modèle.
+**REG-05 autorisé puis livré ci-dessus :** tracer le soutien des centres avant et après le plafond de candidats, sans nouveau modèle.
 Distinguer géométrie incompatible, filtrage des triangles et soutien perdu lors de la sélection des candidats.
 Préserver seuils, plafond et résultats REG-03/04. Toute éventuelle autre répartition du budget exige son contrat avant essai.
 Ne pas combler une paire en lui donnant la position prédite par le modèle.
@@ -238,7 +285,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-04 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-05 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

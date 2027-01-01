@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.45](VERSION)**, Python equivalent `0.17.0a45`.
+**Development version: [0.17.0-alpha.46](VERSION)**, Python equivalent `0.17.0a46`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -27,6 +27,8 @@ The [writing rules](docs/en/REDACTION-ACCESSIBLE.md) guide new pages.
 [Geometric pairing REG-03](docs/en/APPARIER-CATALOGUES.md): one conditional model satisfies six criteria; coverage remains insufficient.
 
 [REG-04 vote audit](docs/en/VOTES-TRIANGLES-COMPATIBLES.md): comparison without pair gains, preserving thresholds and historical results.
+
+[REG-05 support trace](docs/en/TRACER-BUDGET-TRIANGLES.md): votes reproduced exactly; the budget alone does not explain every miss.
 
 ## Start with synthetic data
 
@@ -59,11 +61,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 29 December 2026 from the sources of the displayed version:
 
 ```text
-0.17.0a45
+0.17.0a46
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.45`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.46`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

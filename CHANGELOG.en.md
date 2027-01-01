@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.46 — support before and after the cap, 1 January 2027
+
+- Publish plan and sources before real calculation; preserve cap, thresholds, models and results.
+- Add a separate per-source and per-reference centre trace, from raw triangles to retained support.
+- Require exact REG-04 vote, candidate and cap reproduction; stop on any mismatch.
+- Pass 120 targeted and historical tests, including complete loss at the retained 1000 cap and no new fit.
+- Complete real tracing under guard on three intact JSON inputs, without FITS, new pairs, models or COM-01 processing.
+- Distinguish cap losses from prior incompatibilities; show why the budget alone cannot resolve every refusal.
+- Add the illustrated FR/EN guide and chapter 111; preserve the previous 110 chapters and private real traces.
+
 ## 0.17.0-alpha.45 — votes and compatible triangles, 1 January 2027
 
 - Publish plan and sources before real calculation; preserve engines, thresholds, reference and historical results.

@@ -5,9 +5,56 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.45` / `0.17.0a45`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.46` / `0.17.0a46`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-05 — trace support before and after the cap, 1 January 2027
+
+Mandate: retained local JSON only, no FITS, USB or analysis network. Google Drive guide reread.
+Objective: distinguish missing compatibility from support lost at the cap, without new pairing or models.
+Deliverables: per-source and per-reference centre traces, exactly reproduced REG-04 votes, algorithmic-cause summary and limits.
+Acceptance: checked fictional trace, then exactly reproduced votes, candidate counts and REG-04 selection; otherwise an explicit stop on mismatch.
+Owner: coordinator; documentation agent on five assigned supports.
+
+- [x] REG-05-A — Publish the plan and verify the remote commit before code.
+- [x] REG-05-B — Coordinator: `src/gar/triangle_budget_trace.py`, support counters without new pairing decisions or fitting.
+- [x] REG-05-C — Coordinator: `tests/test_triangle_budget_trace.py`, filters, compatibility, orientation, cap losses and no new fit.
+- [x] REG-05-D — Coordinator: `examples/triangle_budget_trace_demo.py`, new fictional geometry and reproducible traces.
+- [x] REG-05-E — Coordinator: `examples/run_triangle_budget_trace.py`, three sealed JSON inputs, sources published before real calculation, guard and private reports.
+- [x] REG-05-F — Documentation agent: `docs/TRACER-BUDGET-TRIANGLES.md`, EN mirror, chapter111 in both tutorials and `docs/images/tracer-budget-triangles.svg`; coordinator for version and publication.
+
+Preserve exactly the first80 centres, historical `triangles` filters, three-length difference≤2 pixels and matching orientation.
+Preserve the same difference/index ordering and1000 retained triangle correspondences in total; bound memory with the same streaming selection.
+Count per centre: possible raw triangles, filtered triangles, length-compatible neighbours, same-orientation neighbours and retained support.
+Before-cap support counts every compatible correspondence with matching orientation; after-cap support equals saved vote sums.
+Assign descriptive causes: outside centre cap, no raw triangle, all triangles filtered, incompatible lengths, incompatible orientation, all support lost at cap or support retained.
+Also retain partial losses and saved vote classes. Categories describe calculation, not a star’s presence or identity.
+Recompute the retained matrix and require exact equality with REG-04, plus compatible_edges_seen,triangles_used,cap_hit; accept no approximate replay.
+Do not trace a new comparison where REG-04 saved no matrix; reference identity and count refusals remain distinct from zero votes.
+Keep REG-04 reference, pairs, partitions, models, scores, cap and thresholds. No new candidate choice or refitting.
+Never use transform matrices to manufacture positions or missing correspondences.
+Inputs limited to `local/reg02-control/real-v2/catalogues/report.json`, `local/reg04-control/real/comparison/report.json` and `local/reg04-control/sealed-inputs.json` for provenance.
+Seal hashes before reading, verify provenance links and hashes afterward; limit4MiB per JSON, new outputs under `local/` and no links.
+First test new fictional geometry and controlled counters, including complete loss at cap1000 without changing that cap.
+Publish sources before real calculation; runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB under external guard.
+Previously seen real data remains exploratory. No pixel, new centre, pairing, fit, trajectory or COM-01 processing.
+Physical identities and causes remain unknown; real details and traces private, public illustrations fictional.
+Version `0.17.0-alpha.46` / `0.17.0a46`, no tag/release; FR/EN guide, review, PR and local synchronization.
+
+## REG-05: outcome and next gate
+
+**Exact trace delivered, without a new model.**
+The cap removes all support for some centres; others have no compatible same-orientation candidate before the cap.
+These categories describe calculation without identifying centres or establishing a physical cause.
+For several comparisons, centres supported before the cap cannot even reach the necessary 20+10 bound.
+Reallocating only the budget therefore cannot resolve every refusal under current rules.
+Nonzero support proves no correct pair. Previous models and results remain unchanged; COM-01 unexecuted.
+
+**Proposed next step REG-06, not executed:** examine remaining ambiguity and pairing feasibility from saved votes.
+Establish bounds and uniqueness constraints before a new trial; never force pairs to reach a count.
+Preserve cap, thresholds, reference and historical data. Any separate method requires its contract and a reserved control before real outcomes.
+If evidence remains insufficient, retain refusal rather than declare registration qualified.
 
 ## REG-04 — missing votes and compatible triangles, 1 January 2027
 
@@ -52,7 +99,7 @@ Lack of retained votes dominates misses; it proves neither absence of a star nor
 The candidate budget is reached in the tested comparisons; votes can change without changing retained pairs.
 No method was tuned after results. COM-01 remains unexecuted, without FITS or USB.
 
-**Proposed next step REG-05, not executed:** trace centre support before and after the candidate cap, without a new model.
+**REG-05 authorized and delivered above:** trace centre support before and after the candidate cap, without a new model.
 Distinguish incompatible geometry, triangle filtering and support lost during candidate selection.
 Preserve thresholds, cap and REG-03/04 results. Any different budget allocation requires its contract before a trial.
 Never fill a missing pair with a model-predicted position.
@@ -238,7 +285,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-04 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-05 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

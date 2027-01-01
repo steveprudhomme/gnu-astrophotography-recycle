@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-05 : `0.17.0-alpha.46` / `0.17.0a46`.** Trace interne distincte du soutien avant/après plafond, votes REG-04 reproduits exactement. 120 tests passent. Le plafond explique certaines pertes algorithmiques, pas tous les manques. Aucune nouvelle paire, modèle, lecture FITS, commande `gar`, opération COM-01, tag ou release. Guide FR/EN et chapitre 111.
+
 **REG-04 : `0.17.0-alpha.45` / `0.17.0a45`.** Audit exact des votes et profil distinct de triangles compatibles, avec seuils et plafond conservés. 99 tests passent. La comparaison réelle ne gagne ni paire ni modèle ; les anciens résultats restent intacts. Aucun FITS, nouvelle commande `gar`, traitement COM-01, tag ou release. Guide FR/EN et chapitre 110.
 
 **REG-03 : `0.17.0-alpha.44` / `0.17.0a44`.** Composant interne distinct d’appariement géométrique et réserve de dix contrôles. 72 tests passent. Un modèle réel conditionnel satisfait les six critères ; ensemble encore insuffisant. Aucun FITS, changement de seuil, nouvelle commande `gar`, traitement COM-01, tag ou release. Guide FR/EN et chapitre 109.
