@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.47 — ambiguïtés et faisabilité injective, 1er janvier 2027
+
+- Publier plan et sources avant calcul réel ; préserver plafonds, seuils, référence et résultats historiques.
+- Ajouter des certificats de cardinalité et d’unicité, sans les confondre avec des identités physiques.
+- Préparer un profil séparé d’essai conditionnel : contrôles fixes, choix sur apprentissage seul, refus des scores ex æquo ou d’une énumération tronquée.
+- Réussir 145 tests ciblés et historiques, dont un oracle exhaustif sur 512 graphes et l’absence d’influence des contrôles sur le choix.
+- Certifier la capacité des graphes réels conservés ; les conditions de l’essai ne sont pas réunies, aucun nouvel ajustement réel.
+- Conserver les quatre JSON intacts et les détails réels privés ; aucun FITS, USB, nouveau vote ou traitement COM-01.
+- Ajouter le guide illustré FR/EN et le chapitre 112 ; préserver les 111 chapitres précédents.
+
 ## 0.17.0-alpha.46 — soutien avant et après plafond, 1er janvier 2027
 
 - Publier plan et sources avant le calcul réel ; préserver plafond, seuils, modèles et résultats.

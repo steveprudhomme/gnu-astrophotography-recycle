@@ -5,9 +5,62 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.46` / `0.17.0a46`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.47` / `0.17.0a47`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-06 — ambiguïtés, bornes et essai conditionnel, 1er janvier 2027
+
+Mandat : JSON locaux conservés uniquement, sans FITS, USB ou réseau d’analyse ; plafonds et seuils historiques inchangés. Guide Drive relu.
+Objectif : établir la capacité et l’unicité des correspondances, puis essayer une levée d’ambiguïté strictement séparée si ses conditions sont satisfaites.
+Livrables : certificats de cardinalité et d’unicité, ambiguïtés conservées, essai conditionnel ou arrêt, comparaison aux résultats historiques.
+Critère de fin : certificats vérifiés et essai entièrement tracé sans changement après résultats ; aucun succès exigé pour clore.
+Responsable : coordinateur ; agent documentaire pour les cinq supports attribués ci-dessous.
+
+- [x] REG-06-A — Publier le plan et vérifier le commit distant avant code.
+- [x] REG-06-B — Coordinateur : `src/gar/vote_feasibility.py`, graphes de faisabilité, preuves d’unicité et profil séparé de sélection sur apprentissage seul.
+- [x] REG-06-C — Coordinateur : `tests/test_vote_feasibility.py`, oracle exhaustif sur petits graphes, certificats, ambiguïtés, contrôles exclus du choix et refus.
+- [x] REG-06-D — Coordinateur : `examples/vote_feasibility_demo.py`, matrice fictive et positions connues, résultats sauvegardés avant comparaison à la réponse.
+- [x] REG-06-E — Coordinateur : `examples/run_vote_feasibility.py`, quatre JSON scellés, sources publiées avant calcul réel, garde et résultats privés.
+- [x] REG-06-F — Agent documentaire : `docs/AMBIGUITES-ET-FAISABILITE.md`, miroir EN, chapitre 112 des deux tutoriels et `docs/images/ambiguite-faisabilite.svg` ; coordinateur pour version et publication.
+
+Phase A : reproduire les paires strictes REG-04 depuis les votes ; ne modifier ni votes, ni référence ou seuil.
+Étudier deux graphes : tous votes positifs, puis arêtes qui atteignent simultanément un maximum de ligne et de colonne, égalités conservées pour diagnostic.
+Calculer le cardinal maximal injectif, un témoin et une couverture de sommets de même taille ; vérifier chaque arête couverte.
+Retirer chaque arête du témoin pour savoir si elle est essentielle dans tous les appariements maximaux ; conserver un autre témoin si elle ne l’est pas.
+Une unicité de graphe n’est pas une identité stellaire. Les témoins de preuve ne remplacent aucune paire admise par la règle stricte.
+Conserver la borne marginale avant plafond REG-05 : elle n’est pas une garantie de paires, de répartition ou de modèle.
+
+Phase B, profil distinct : seulement si le graphe de maxima autorise au moins30 paires, davantage que la règle stricte, et au moins10 arêtes essentielles.
+Réserver dix arêtes essentielles par la règle spatiale REG-03 avant tout ajustement ; exiger six cellules et quatre quadrants.
+Énumérer les appariements maximaux injectifs, au plus1000 affectations ; si l’énumération est incomplète, arrêter sans sélection.
+Les contrôles doivent être identiques dans toutes les hypothèses. Ils ne produisent aucun score de choix ou de réglage.
+Pour chaque affectation, ajuster seulement les paires d’apprentissage et exiger au moins20 associations dans le rayon natif3 pixels.
+Choisir uniquement le minimum unique de somme des carrés des résidus d’apprentissage, sans retirer de point.
+Considérer les scores flottants égaux avec rtol=atol=1e-12, tolérance comptable, jamais un nouveau seuil d’admission astronomique.
+Après gel du choix, évaluer une seule fois les contrôles avec `fit_controlled` inchangé ; ne pas essayer un autre choix après refus.
+Conserver20 apprentissages,10 contrôles, médiane≤0,75 pixel, p95≤1,5 pixel, six cellules, quatre quadrants et rayon3.
+Les candidats restent les mêmes centres mesurés et les mêmes arêtes de maxima ; aucune position prédite ne fabrique une paire.
+Préserver la limite80 centres, le plafond1000 triangles de REG-04 et tous ses résultats ; aucun nouveau vote de triangles.
+Les contrôles participent à l’attribution géométrique antérieure, pas au fit ou choix de l’hypothèse ; aucune validation d’identité indépendante ou sans biais.
+Tester d’abord des matrices et positions fictives contrôlées : solution vraie/fausse, contrôles perturbés sans effet sur le choix, égalités et troncature refusées.
+Entrées : REG-02 `local/reg02-control/real-v2/catalogues/report.json`, REG-04 `local/reg04-control/real/comparison/report.json`, REG-05 `local/reg05-control/real/trace/trace.json` et `local/reg05-control/sealed-inputs.json` pour provenance.
+Empreintes avant/après, limite4Mio par JSON, sorties neuves privées sans liens ; durée≤600s, mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio sous garde.
+Aucun recalage de pixels, nouveau détecteur, recherche de trajet, catalogue externe ou traitement COM-01 ; données déjà vues, résultat exploratoire.
+Version `0.17.0-alpha.47` / `0.17.0a47`, sans tag/release ; guide FR/EN, revue, PR et synchronisation locale.
+
+## REG-06 : résultat et prochaine porte
+
+**Certificats livrés ; aucun ajustement réel supplémentaire autorisé par les conditions du profil.**
+La capacité injective exacte des graphes positifs conservés atteint déjà le nombre de paires strictes retenues.
+Pour les comparaisons refusées examinées, cette capacité reste sous 20+10 ; résoudre autrement les égalités seules ne suffit pas.
+L’essai conditionnel réel ne se déclenche pas ; les anciens modèles, refus et votes restent intacts.
+Les graphes et témoins sont des preuves numériques, pas des identités stellaires vérifiées. COM-01 reste non exécuté.
+
+**Suite proposée REG-07, non exécutée :** établir la capacité injective exacte du graphe compatible avant le plafond.
+REG-05 ne fournit qu’une borne marginale avant plafond ; elle ne garantit pas l’existence d’un appariement de cette taille.
+Ne pas changer seuils, plafonds ou référence pour ce diagnostic. Ne proposer un autre essai qu’après cette preuve et un contrat distinct.
+Si la capacité reste insuffisante, clore cette piste et préparer des données adaptées plutôt que forcer des paires.
 
 ## REG-05 — tracer le soutien avant et après plafond, 1er janvier 2027
 
@@ -51,7 +104,7 @@ Pour plusieurs comparaisons, les centres soutenus avant plafond ne permettent m�
 Répartir autrement le seul budget ne suffirait donc pas à résoudre tous les refus dans les règles actuelles.
 Un soutien non nul ne prouve aucune paire correcte. Les anciens modèles et résultats restent inchangés ; COM-01 non exécuté.
 
-**Suite proposée REG-06, non exécutée :** examiner l’ambiguïté restante et la faisabilité des paires sur les votes conservés.
+**REG-06 autorisé puis livré ci-dessus :** examiner l’ambiguïté restante et la faisabilité des paires sur les votes conservés.
 Établir les bornes et les contraintes d’unicité avant tout nouvel essai ; ne pas forcer des paires pour atteindre un effectif.
 Conserver plafond, seuils, référence et données historiques. Toute méthode distincte exige son contrat et un témoin réservé avant résultat réel.
 Si les preuves restent insuffisantes, garder le refus au lieu de déclarer le recalage qualifié.
@@ -285,7 +338,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-05 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-06 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

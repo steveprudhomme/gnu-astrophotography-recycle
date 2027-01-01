@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1430" viewBox="0 0 760 1430" role="img" aria-labelledby="title desc">
+<title id="title">Possibilité, unicité et contrôle / Possibility, uniqueness and control</title>
+<desc id="desc">Schéma fictif, sans observation réelle. A et B rejoignent X ou Y ; C rejoint seulement Z. Deux appariements de trois liens existent, sans réutilisation : A–X, B–Y, C–Z et A–Y, B–X, C–Z. Les trois sommets source couvrent toutes les arêtes ; cette couverture et un appariement de taille trois certifient le cardinal maximal trois. C–Z est essentiel. L’unicité d’un lien ne prouve aucune identité physique. Le profil conditionnel exige ensuite cardinal au moins trente, gain sur la règle stricte et dix arêtes essentielles. Dix contrôles essentiels répartis sont fixés avant ajustement. L’énumération doit être complète, dans la limite mille. Le choix unique utilise seulement les erreurs d’apprentissage ; les contrôles sont évalués après gel, sans autre choix après refus. / Fictional diagram without real observations. A and B connect to X or Y; C connects only to Z. Two three-link matchings exist without reuse: A–X, B–Y, C–Z and A–Y, B–X, C–Z. Three source vertices cover every edge; this cover and a size-three matching certify maximum cardinality three. C–Z is essential. Edge uniqueness proves no physical identity. The conditional profile then requires cardinality at least thirty, gain over the strict rule and ten essential edges. Ten distributed essential controls are fixed before fitting. Enumeration must be complete within the thousand limit. The unique choice uses training errors only; controls are evaluated after freezing, without another choice after refusal.</desc>
+<rect width="760" height="1430" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Preuve de graphe ≠ identité physique</text>
+<text x="34" y="80" font-size="26">Graph proof ≠ physical identity</text>
+<rect x="34" y="112" width="692" height="390" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="148" font-size="24" font-weight="bold">Phase A — Exemple fictif / Fictional example</text>
+<text x="96" y="193" font-size="20" font-weight="bold">Source</text>
+<text x="480" y="193" font-size="20" font-weight="bold">Référence / Reference</text>
+<line x1="160" y1="235" x2="555" y2="235" stroke="#193e57" stroke-width="3"/>
+<line x1="160" y1="235" x2="555" y2="315" stroke="#193e57" stroke-width="3"/>
+<line x1="160" y1="315" x2="555" y2="235" stroke="#193e57" stroke-width="3"/>
+<line x1="160" y1="315" x2="555" y2="315" stroke="#193e57" stroke-width="3"/>
+<line x1="160" y1="395" x2="555" y2="395" stroke="#9b3600" stroke-width="6"/>
+<text x="114" y="243" font-size="25" font-weight="bold">A</text>
+<text x="114" y="323" font-size="25" font-weight="bold">B</text>
+<text x="114" y="403" font-size="25" font-weight="bold">C</text>
+<text x="580" y="243" font-size="25" font-weight="bold">X</text>
+<text x="580" y="323" font-size="25" font-weight="bold">Y</text>
+<text x="580" y="403" font-size="25" font-weight="bold">Z</text>
+<text x="54" y="449" font-size="21" font-weight="bold">C–Z essentiel / C–Z essential</text>
+<text x="54" y="482" font-size="20">A/B : deux choix possibles / A/B: two possible choices</text>
+<rect x="34" y="525" width="692" height="170" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="562" font-size="23" font-weight="bold">Certificat fictif / Fictional certificate</text>
+<text x="54" y="600" font-size="20">Appariement 3 et couverture 3 → maximum 3</text>
+<text x="54" y="632" font-size="20">Matching 3 and cover 3 → maximum 3</text>
+<text x="54" y="671" font-size="19">Témoin de graphe, pas étoiles identifiées</text>
+<text x="54" y="720" font-size="19">Graph witness, not identified stars</text>
+<rect x="34" y="751" width="692" height="160" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">Phase B — Porte préalable / Entry gate</text>
+<text x="54" y="824" font-size="20">Cardinal K ≥ 30 ; gain strict / Gain over strict</text>
+<text x="54" y="860" font-size="20">≥ 10 arêtes essentielles / ≥ 10 essential edges</text>
+<text x="54" y="894" font-size="19">Sinon arrêt / Otherwise stop</text>
+<rect x="34" y="938" width="692" height="150" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="975" font-size="23" font-weight="bold">Avant ajustement / Before fitting</text>
+<text x="54" y="1011" font-size="20">10 contrôles fixés / 10 controls fixed</text>
+<text x="54" y="1044" font-size="20">6 cellules + 4 quadrants / 6 cells + 4 quadrants</text>
+<text x="54" y="1075" font-size="19">≤ 1000 affectations ; complet / Complete enumeration</text>
+<rect x="34" y="1116" width="692" height="174" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="1153" font-size="22" font-weight="bold">Choix sur apprentissage seul / Training-only choice</text>
+<text x="54" y="1191" font-size="20">Minimum SSE unique / Unique minimum SSE</text>
+<text x="54" y="1227" font-size="20">Puis évaluer les contrôles / Then evaluate controls</text>
+<text x="54" y="1264" font-size="20">Refus → aucun autre choix / Refusal → no retry</text>
+<text x="34" y="1334" font-size="20">Anciennes règles conservées / Historical rules retained</text>
+<text x="34" y="1370" font-size="20">Aucun FITS, USB ou COM-01 / No FITS, USB or COM-01</text>
+<text x="34" y="1405" font-size="19">Schéma fictif / Fictional diagram</text>
+</g></svg>
