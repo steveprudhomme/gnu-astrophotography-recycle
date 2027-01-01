@@ -8,6 +8,29 @@ The earlier dates below describe the history of other modules.
 
 Official sources consulted on **15 November 2026**. Links labelled `stable`, `latest` and `main` can change; exact versions and hashes will be archived before validated development and distribution.
 
+## Sources for the Seestar S50 trials
+
+### Asteroids and synthetic tracking
+
+- Shao, M., et al. (2014). Finding very small near-Earth asteroids using synthetic tracking. *The Astrophysical Journal, 782*, 1. [DOI](https://doi.org/10.1088/0004-637X/782/1/1).
+- Heinze, A. N., Metchev, S., & Trollo, J. (2015). Digital tracking observations can discover asteroids 10 times fainter than conventional searches. *The Astronomical Journal, 150*, 125. [DOI](https://doi.org/10.1088/0004-6256/150/4/125).
+- Zhai, C., et al. (2024). Near-Earth object observations using synthetic tracking. *Publications of the Astronomical Society of the Pacific, 136*, 034401. [DOI](https://doi.org/10.1088/1538-3873/ad23fc).
+
+### Comets and photometry
+
+- Hsieh, H. H., et al. (2012). Discovery of main-belt comet P/2006 VW139 by Pan-STARRS1. *The Astrophysical Journal Letters, 748*, L15. [DOI](https://doi.org/10.1088/2041-8205/748/1/L15).
+- Pearce, A. (2026). Using the Seestar S50 for comet photometry. *The Comet’s Tale*, 44, p. 28. [Observation report](https://britastro.org/wp-content/uploads/2015/11/tail44.pdf#page=28).
+
+Heinze et al. (2015), listed above, also informs the comet stacking trials.
+
+### Artificial satellites and orbital debris
+
+- Hickson, P. (2018). A fast algorithm for the detection of faint orbital debris tracks in optical images. *Advances in Space Research, 62*(11). [DOI](https://doi.org/10.1016/j.asr.2018.08.039).
+- Smith, J. (2022). Automatic satellite identification in digital images. *Research Notes of the AAS, 6*, 234. [DOI](https://doi.org/10.3847/2515-5172/aca152).
+- Yanagisawa, T., Nakajima, A., Kimura, T., Isobe, T., Futami, H., & Suzuki, M. (2002). Detection of small GEO debris by use of the stacking method. *Transactions of the Japan Society for Aeronautical and Space Sciences, 44*(146), 190–199. [DOI](https://doi.org/10.2322/tjsass.44.190).
+
+[Requirements](DOSSIER-LANCEMENT.md#asteroid-requirements).
+
 ## Licence and identity
 
 - [GPL v3, official plain text](https://www.gnu.org/licenses/gpl-3.0.txt): source of the file `COPYING`, without rewriting.
@@ -200,3 +223,10 @@ References consulted on 18 November 2026:
 Pyproj 3.8.0 and the grid are placed in private test folders. Automatic grid downloads are disabled.
 The synthetic-interval calculation is an original project explanation under explicit assumptions; it is not a published time-certification method.
 The separate pass used in the real assessment shares the references and has already been examined. It is not independent or blind validation of the clock.
+## Comet searches in Seestar S50 sequences
+
+These publications support the [COM-S50 trials in the requirements](DOSSIER-LANCEMENT.md#comet-requirements).
+
+- **Pearce, A. (2026).** Using the Seestar S50 for Comet Photometry. *The Comet’s Tale*, no. 44, starting on p. 28. This British Astronomical Association observing report describes monitoring C/2025 R2 (SWAN) with the S50. It motivates the green-channel comparison for measuring coma flux (COM-S50-03). [Bulletin, p. 28](https://britastro.org/wp-content/uploads/2015/11/tail44.pdf#page=28).
+- **Heinze, A. N., Metchev, S., & Trollo, J. (2015).** Digital Tracking Observations Can Discover Asteroids Ten Times Fainter than Conventional Searches. *The Astronomical Journal*, 150(4), article 125. The authors evaluated stacking at multiple trial velocities on asteroids. COM-S50-02 adapts that method to compare point-source and diffuse detectors on identical stacks. [Article](https://doi.org/10.1088/0004-6256/150/4/125).
+- **Hsieh, H. H., et al. (2012).** Discovery of Main-Belt Comet P/2006 VW139 by Pan-STARRS1. *The Astrophysical Journal Letters*, 748(1), L15. Comparing the object's profile with stellar profiles flagged possible activity. This motivates the candidate shape check in COM-S50-04. [Article](https://doi.org/10.1088/2041-8205/748/1/L15).

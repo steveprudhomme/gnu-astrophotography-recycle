@@ -8,6 +8,29 @@ Les anciennes dates ci-dessous décrivent l’historique des autres modules.
 
 Sources officielles consultées le **15 novembre 2026**. Les liens `stable`, `latest` et `main` peuvent évoluer ; les versions exactes et empreintes seront archivées avant développement validé et distribution.
 
+## Sources des essais Seestar S50
+
+### Astéroïdes et suivi synthétique
+
+- Shao, M., et al. (2014). Finding very small near-Earth asteroids using synthetic tracking. *The Astrophysical Journal, 782*, 1. [DOI](https://doi.org/10.1088/0004-637X/782/1/1).
+- Heinze, A. N., Metchev, S., & Trollo, J. (2015). Digital tracking observations can discover asteroids 10 times fainter than conventional searches. *The Astronomical Journal, 150*, 125. [DOI](https://doi.org/10.1088/0004-6256/150/4/125).
+- Zhai, C., et al. (2024). Near-Earth object observations using synthetic tracking. *Publications of the Astronomical Society of the Pacific, 136*, 034401. [DOI](https://doi.org/10.1088/1538-3873/ad23fc).
+
+### Comètes et photométrie
+
+- Hsieh, H. H., et al. (2012). Discovery of main-belt comet P/2006 VW139 by Pan-STARRS1. *The Astrophysical Journal Letters, 748*, L15. [DOI](https://doi.org/10.1088/2041-8205/748/1/L15).
+- Pearce, A. (2026). Using the Seestar S50 for comet photometry. *The Comet’s Tale*, 44, p. 28. [Compte rendu d’observation](https://britastro.org/wp-content/uploads/2015/11/tail44.pdf#page=28).
+
+Heinze et al. (2015), cité plus haut, sert aussi de référence aux essais d’empilement pour les comètes.
+
+### Satellites artificiels et débris orbitaux
+
+- Hickson, P. (2018). A fast algorithm for the detection of faint orbital debris tracks in optical images. *Advances in Space Research, 62*(11). [DOI](https://doi.org/10.1016/j.asr.2018.08.039).
+- Smith, J. (2022). Automatic satellite identification in digital images. *Research Notes of the AAS, 6*, 234. [DOI](https://doi.org/10.3847/2515-5172/aca152).
+- Yanagisawa, T., Nakajima, A., Kimura, T., Isobe, T., Futami, H., & Suzuki, M. (2002). Detection of small GEO debris by use of the stacking method. *Transactions of the Japan Society for Aeronautical and Space Sciences, 44*(146), 190–199. [DOI](https://doi.org/10.2322/tjsass.44.190).
+
+[Cahier des charges](DOSSIER-LANCEMENT.md#asteroid-requirements).
+
 ## Licence et identité
 
 - [GPL v3, texte brut officiel](https://www.gnu.org/licenses/gpl-3.0.txt) : source du fichier `COPYING`, sans réécriture.
@@ -200,3 +223,10 @@ Références consultées le 18 novembre 2026 :
 Pyproj 3.8.0 et la grille sont placés dans les dossiers privés de l'essai. Les téléchargements automatiques de grilles sont désactivés.
 Le calcul d'intervalles fictifs est une explication originale du projet, sous hypothèses explicites ; ce n'est pas une méthode publiée de certification temporelle.
 Le passage distinct utilisé dans le bilan réel partage les références et a déjà été examiné. Il ne constitue pas une validation indépendante ou aveugle de l'horloge.
+## Recherche de comètes sur les séquences du Seestar S50
+
+Ces publications étayent les [essais COM-S50 du cahier des charges](DOSSIER-LANCEMENT.md#comet-requirements).
+
+- **Pearce, A. (2026).** Using the Seestar S50 for Comet Photometry. *The Comet’s Tale*, no 44, à partir de la p. 28. Ce compte rendu de la British Astronomical Association décrit le suivi de C/2025 R2 (SWAN) avec le S50. Il motive la comparaison du canal vert pour mesurer le flux de la chevelure (COM-S50-03). [Bulletin, p. 28](https://britastro.org/wp-content/uploads/2015/11/tail44.pdf#page=28).
+- **Heinze, A. N., Metchev, S. et Trollo, J. (2015).** Digital Tracking Observations Can Discover Asteroids Ten Times Fainter than Conventional Searches. *The Astronomical Journal*, 150(4), article 125. L’empilement selon plusieurs vitesses a été évalué sur des astéroïdes. COM-S50-02 en reprend le principe pour comparer les détecteurs ponctuel et diffus sur les mêmes images. [Article](https://doi.org/10.1088/0004-6256/150/4/125).
+- **Hsieh, H. H., et coll. (2012).** Discovery of Main-Belt Comet P/2006 VW139 by Pan-STARRS1. *The Astrophysical Journal Letters*, 748(1), L15. La comparaison du profil de l’objet avec celui des étoiles a signalé une activité possible. Elle motive le contrôle de forme de COM-S50-04. [Article](https://doi.org/10.1088/2041-8205/748/1/L15).
