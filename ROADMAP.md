@@ -104,6 +104,43 @@ Repérer celles dont les centres mesurés sont assez nombreux et répartis, puis
 Conserver seuils et refus ; cette documentation seule n’autorise ni analyse générale ou ajustement.
 
 
+<a id="ast-s50"></a>
+
+## Essais prévus de recherche d’astéroïdes avec le Seestar S50
+
+Les essais fictifs peuvent avancer pendant REG-07. Figer le protocole avant d’évaluer le jeu réservé. Les essais réels dépendent du recalage et des autorisations existantes. [Exigences et critères de vérification](docs/DOSSIER-LANCEMENT.md#asteroid-requirements).
+
+- [ ] AST-01 — Consigner le verdict REG-07 et vérifier l’admissibilité des fenêtres réelles.
+- [ ] AST-02 — Tester la couverture de la grille entre les vitesses essayées.
+- [ ] AST-03 — Mesurer la perte de signal lent pour les deux références stellaires.
+- [ ] AST-04 — Vérifier le regroupement des pics, les mesures indépendantes et les limites temporelles.
+- [ ] AST-05 — Établir les courbes de récupération et les fausses alertes pour les quatre configurations.
+- [ ] AST-06 — Vérifier la récupération naturelle à l’aveugle, puis documenter la couverture de T1 si les critères sont atteints.
+
+<a id="com-s50"></a>
+
+## Essais prévus de recherche de comètes avec le Seestar S50
+
+Les essais fictifs peuvent avancer pendant REG-07 et réutilisent AST-02 à AST-05. Le contrôle réel porte sur les huit poses locales sélectionnées selon les autorisations existantes. [Exigences et critères de vérification](docs/DOSSIER-LANCEMENT.md#comet-requirements).
+
+- [ ] COM-S50-01 - Figer les témoins fictifs, les valeurs injectées et le jeu réservé.
+- [ ] COM-S50-02 - Comparer les récupérations ponctuelles et diffuses sur les mêmes empilements à taux de fausses alertes comparable.
+- [ ] COM-S50-03 - Mesurer la fraction de flux conservée selon le rayon, la référence stellaire et le canal.
+- [ ] COM-S50-04 - Vérifier le diagnostic de forme sur témoins ponctuels et diffus avec le même flou de mouvement.
+- [ ] COM-S50-05 - Exécuter le contrôle COM-01 à l’aveugle après admission du recalage. Consigner les recherches indisponibles et les ambiguïtés.
+
+<a id="sat-s50"></a>
+
+## Essais prévus de recherche de satellites artificiels avec le Seestar S50
+
+[Exigences et critères de vérification](docs/DOSSIER-LANCEMENT.md#satellite-requirements). Commencer par les traînées sur une pose. Réserver l’empilement aux fenêtres dont le recalage et la couverture le permettent.
+
+- [ ] SAT-S50-01 — Comparer les trois détecteurs à l’aveugle sur les témoins fictifs, à taux de fausses alertes par pose comparable.
+- [ ] SAT-S50-02 — Vérifier sur pixels natifs les orientations et les extrémités visibles, y compris les traces verticales et tronquées.
+- [ ] SAT-S50-03 — Rejouer les quatre traces historiques, comparer les satellites distincts et mesurer les associations fortuites aux heures témoins.
+- [ ] SAT-S50-04 — Mesurer la couverture de la grille, la perte de flux et le gain de l’empilement sur les séquences admissibles.
+- [ ] SAT-S50-05 — Évaluer la méthode figée sur une séance réservée avec revue indépendante. Consigner couverture, omissions, fausses alertes et ambiguïtés.
+
 ## REG-06 — ambiguïtés, bornes et essai conditionnel, 1er janvier 2027
 
 Mandat : JSON locaux conservés uniquement, sans FITS, USB ou réseau d’analyse ; plafonds et seuils historiques inchangés. Guide Drive relu.

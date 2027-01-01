@@ -104,6 +104,43 @@ Identify windows with enough measured centres and spatial coverage, then prepare
 Retain thresholds and refusals; authorize no broad analysis or fit through this documentation alone.
 
 
+<a id="ast-s50"></a>
+
+## Planned asteroid search trials with the Seestar S50
+
+Synthetic trials can proceed during REG-07. Freeze the protocol before evaluating the held-out set. Real trials depend on registration and existing permissions. [Requirements and acceptance criteria](docs/en/DOSSIER-LANCEMENT.md#asteroid-requirements).
+
+- [ ] AST-01 — Record the REG-07 outcome and check real-window eligibility.
+- [ ] AST-02 — Test velocity coverage between grid points.
+- [ ] AST-03 — Measure slow-source signal loss for both stellar references.
+- [ ] AST-04 — Verify peak grouping, independent measurements and timing limits.
+- [ ] AST-05 — Report recovery curves and false alerts for all four configurations.
+- [ ] AST-06 — Check blind natural recovery, then report T1 coverage if the criteria are met.
+
+<a id="com-s50"></a>
+
+## Planned comet search trials with the Seestar S50
+
+Synthetic trials can proceed during REG-07 and reuse AST-02 to AST-05. The real control uses only the eight selected local frames under the existing permissions. [Requirements and acceptance criteria](docs/en/DOSSIER-LANCEMENT.md#comet-requirements).
+
+- [ ] COM-S50-01 - Freeze synthetic controls, injected values and the held-out set.
+- [ ] COM-S50-02 - Compare point-source and diffuse recovery on identical stacks at comparable false-alert rates.
+- [ ] COM-S50-03 - Measure coma flux retention by radius, stellar reference and channel.
+- [ ] COM-S50-04 - Check the shape diagnostic against point-source and diffuse controls with matched motion blur.
+- [ ] COM-S50-05 - Run the blind COM-01 control only after registration passes. Record unavailable searches and ambiguous results.
+
+<a id="sat-s50"></a>
+
+## Planned artificial satellite search trials with the Seestar S50
+
+[Requirements and verification criteria](docs/en/DOSSIER-LANCEMENT.md#satellite-requirements). Start with single-frame trails. Use stacking on windows where registration and coverage permit it.
+
+- [ ] SAT-S50-01 — Compare the three detectors blind on synthetic controls at comparable false-alert rates per frame.
+- [ ] SAT-S50-02 — Check orientations and visible endpoints on native pixels, including vertical and clipped trails.
+- [ ] SAT-S50-03 — Replay the four historical trails, compare distinct satellites and measure chance associations at control times.
+- [ ] SAT-S50-04 — Measure grid coverage, flux loss and stacking gain on eligible sequences.
+- [ ] SAT-S50-05 — Evaluate the frozen method on a held-out session with independent review. Record coverage, missed trails, false alerts and ambiguities.
+
 ## REG-06 — ambiguity, bounds and conditional trial, 1 January 2027
 
 Mandate: retained local JSON only, no FITS, USB or analysis network; historical caps and thresholds unchanged. Drive guide reread.

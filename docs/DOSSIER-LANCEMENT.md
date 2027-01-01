@@ -4,6 +4,68 @@
 
 Version de cadrage du 15 novembre 2026, actualisée pour l’Alpha 0.10 le 17 novembre. Les deux prompts fournis servent de cahier des charges ; leurs formulations techniques sont examinées comme des propositions à vérifier. Une inspection privée des en-têtes a guidé l’inventaire ; les contrôles stellaires, la préparation temporelle et le prototype de mobiles fictifs livrés ensuite sont décrits ci-dessous, avec leurs limites. Les références sont rassemblées dans [SOURCES.md](SOURCES.md).
 
+<a id="asteroid-requirements"></a>
+
+## Cahier des charges de recherche d’astéroïdes sur séquences Seestar S50
+
+Extension prévue, 1er janvier 2027. Le moteur historique d’empilement décalé sert de référence. Conserver les seuils, les résultats et les autorisations existantes.
+
+**AST-01 — Recalage préalable.** Consigner le verdict REG-07 sur la capacité avant et après plafond. Pour chaque fenêtre réelle, exiger un recalage accepté selon les critères historiques, dont 20 étoiles d’ajustement et 10 de contrôle. Conserver les refus et leurs motifs.
+
+**AST-02 — Grille de vitesses.** Comparer les neuf vecteurs historiques à un profil séparé. Déduire le pas de grille de la durée entre la première et la dernière pose, de la largeur mesurée des étoiles et du flou admissible. Figer la tolérance et le budget avant essai. Tester les vitesses entre deux cases, y compris en diagonale. Rapporter unités, domaine couvert et limites atteintes.
+
+**AST-03 — Perte de signal des mobiles lents.** Injecter les mobiles dans les champs fictifs avant de construire la référence. Comparer la médiane actuelle à une référence issue de poses plus éloignées dans le temps lorsque la cadence le permet. Mesurer la fraction de signal conservée et le taux de récupération selon le déplacement exprimé en largeurs d’étoile.
+
+**AST-04 — Regroupement et mesure.** Regrouper les pics voisins en position et en vitesse selon une règle figée. Conserver les occurrences et leur lien au groupe. Tester un ajustement de source mobile sur les intensités natives. Vérifier la trajectoire sur des groupes de poses disjoints si le signal le permet. Distinguer positions prédites et mesurées. Pour toute position céleste datée, documenter la convention de l’heure FITS, le milieu de pose et les incertitudes temporelle et astrométrique.
+
+**AST-05 — Sensibilité et fausses alertes.** Figer les paramètres, les critères de récupération et un jeu fictif réservé avec et sans mobile. Comparer sur les mêmes séquences le profil historique, la grille seule, la référence seule et les deux changements ensemble. Rapporter effectifs et taux de récupération par éclat et vitesse, fausses alertes par fenêtre, refus et temps de calcul. Comparer les gains à taux de fausses alertes comparable.
+
+**AST-06 — Contrôle naturel et séance T1.** Après validation fictive et recalage accepté, chercher un astéroïde connu et ponctuel à l’aveugle. Garder l’éphéméride à part jusqu’au gel des candidats. Consigner succès ou échec, rang, écarts de position et nombre de candidats concurrents. COM-01 conserve son rôle distinct de contrôle diffus. Après récupération naturelle vérifiable, traiter une séance T1 admissible avec le profil figé. Rapporter fraction fouillée, vitesses couvertes, candidats distincts et chaque exclusion motivée.
+
+Fondements scientifiques — [Shao et al. (2014)](https://doi.org/10.1088/0004-637X/782/1/1), [Heinze et al. (2015)](https://doi.org/10.1088/0004-6256/150/4/125), [Zhai et al. (2024)](https://doi.org/10.1088/1538-3873/ad23fc).
+
+[Feuille de route](../ROADMAP.md#ast-s50).
+
+<a id="comet-requirements"></a>
+
+## Cahier des charges de recherche de comètes sur séquences Seestar S50
+
+Essais prévus, 1er janvier 2027. Le recalage du précédent essai réel a été refusé. Conserver les moteurs, les seuils et les autorisations historiques.
+
+**COM-S50-01 - Témoins et jeu réservé.** Préparer des séquences fictives au format Bayer du S50 avec un champ sans mobile, un mobile ponctuel, une chevelure compacte et une chevelure étendue. Injecter les objets avant la construction de la référence stellaire. Faire varier séparément flux, vitesse et largeur de chevelure. Conserver la vérité terrain à part. Figer les critères, les paramètres et le jeu réservé avant son évaluation.
+
+**COM-S50-02 - Détection après empilement.** Appliquer le profil ponctuel historique et un profil diffus expérimental aux mêmes empilements décalés selon le mouvement. Utiliser les mêmes poses, références et vitesses. Inclure les vitesses intermédiaires d’AST-02. Regrouper les pics selon AST-04. Rapporter les effectifs, le rang, les erreurs de position, les fausses alertes par fenêtre, les refus et la durée. Retenir le profil complémentaire s’il récupère davantage de comètes étendues sur le jeu réservé à taux de fausses alertes comparable. Figer la tolérance de comparaison avant l’essai.
+
+**COM-S50-03 - Flux de la chevelure.** Mesurer le flux dans des ouvertures de rayons croissants avec un fond local extérieur à la chevelure simulée. Comparer le flux mesuré au flux injecté dans chaque ouverture, avec son incertitude. Comparer les deux références d’AST-03, notamment quand le déplacement total est inférieur à la largeur de la chevelure. À poses et trajectoire identiques, comparer aussi le traitement actuel au canal vert extrait après dématriçage documenté. Évaluer chaque canal par rapport au flux injecté correspondant.
+
+**COM-S50-04 - Forme du candidat.** Construire une référence ponctuelle avec des étoiles voisines, non saturées et d’éclat comparable. Modéliser le déplacement du candidat pendant chaque pose et appliquer le même rééchantillonnage. Vérifier le classement sur les témoins ponctuels et diffus. Rapporter « compatible avec une source ponctuelle », « excès diffus mesurable » ou « signal insuffisant ». Conserver les candidats mobiles dans les trois cas.
+
+**COM-S50-05 - Contrôle naturel C/2023 A3.** Rattacher cet essai à COM-01. Après les essais fictifs, consigner le verdict REG-07 et exiger le recalage admis des huit poses locales selon AST-01. En cas de refus, consigner « recherche indisponible ». Sinon, appliquer le profil figé et sauvegarder toutes les candidatures avant de consulter la région attendue. Rapporter rang, concurrents, écarts mesurables, ambiguïtés et limites des heures UTC et de l’éphéméride géocentrique. Réserver tout empilement guidé ultérieur à la caractérisation. Une compatibilité régionale seule laisse l’identité ouverte.
+
+Compte rendu d’observation et articles scientifiques — [Pearce (2026), *Using the Seestar S50 for Comet Photometry*, p. 28](https://britastro.org/wp-content/uploads/2015/11/tail44.pdf#page=28), [Heinze et al. (2015)](https://doi.org/10.1088/0004-6256/150/4/125), [Hsieh et al. (2012)](https://doi.org/10.1088/2041-8205/748/1/L15).
+
+[Feuille de route](../ROADMAP.md#com-s50).
+
+<a id="satellite-requirements"></a>
+
+## Cahier des charges de recherche de satellites artificiels sur séquences Seestar S50
+
+Essais prévus le 1er janvier 2027. Les 16 FITS publics des séries 3 et 4 servent à reproduire les résultats historiques. Les 935 propositions de lignes, les quatre traces revues et les trois associations plausibles correspondent à des étapes différentes. L’évaluation à l’aveugle exige un jeu distinct. Conserver les moteurs et les seuils historiques comme références.
+
+**SAT-S50-01 — Détection sur une pose.** Sur les mêmes FITS fictifs, comparer les composantes connexes, la somme historique le long de droites et un filtre adapté inspiré de Hickson. Inclure des poses sans mobile, des artefacts et des traces faibles, interrompues ou coupées au bord. Varier longueur, éclat et angle, y compris près de la verticale. Figer le jeu réservé, les règles de regroupement, les tolérances et les seuils avant son ouverture. Comparer la récupération par catégorie à taux de fausses alertes par pose comparable. Rapporter effectifs, doublons et temps de calcul.
+
+**SAT-S50-02 — Géométrie de la trace.** Ajuster une droite par sa normale et sa distance au centre sur les pixels natifs. Mesurer les deux extrémités visibles et indiquer pour chacune si le cadre la tronque. Distinguer la portion mesurée du prolongement géométrique. Sur le jeu réservé, mesurer l’erreur aux extrémités en pixels et l’erreur d’orientation en degrés. Une trace présente sur une seule pose reste admissible.
+
+**SAT-S50-03 — Association orbitale.** Geler les mesures avant la comparaison au catalogue historique local. Calculer les passages depuis le site d’observation. Grouper les prévisions par numéro NORAD et conserver chaque jeu d’éléments orbitaux et son âge. Comparer les deux meilleurs satellites distincts, lorsqu’ils existent. Rapporter séparément l’écart transversal, l’écart d’orientation, l’intervalle temporel compatible et les incertitudes de l’horloge et de l’étalonnage céleste. Pour une trace tronquée, ne pas assimiler la durée de visibilité au temps de pose. Tester la stabilité du rang dans les limites justifiées et mesurer les associations fortuites à des heures décalées fixées à l’avance. Rejouer les quatre traces historiques, y compris S04-01, dont l’identité reste ouverte.
+
+**SAT-S50-04 — Empilement selon le mouvement.** Pour chaque fenêtre recalée, convertir la grille de vitesses en secondes d’arc par seconde avec l’échelle du plan traité. Rapporter la cadence et le nombre de poses où la trajectoire reste dans le champ utile. Réutiliser AST-02 et AST-03. Injecter les mobiles fictifs avant de calculer la référence médiane. Mesurer le flux conservé et la récupération sur la grille, entre deux vitesses et juste hors grille. Comparer aux poses individuelles à taux de fausses alertes comparable. Consigner les fenêtres où le recouvrement ou le recalage empêche l’empilement.
+
+**SAT-S50-05 — Séance naturelle réservée.** Après validation fictive, appliquer les profils figés à une séance locale autorisée, distincte des séries 3 et 4. Figer séparément les propositions automatiques et les annotations d’une revue visuelle indépendante avant de les comparer. Rapporter poses admissibles, exclusions motivées, traces retrouvées ou manquées par rapport à la revue et fausses alertes par pose. Consigner les cas indécidables et les identités concurrentes. Conserver les détails réels selon les autorisations existantes.
+
+Fondements scientifiques — [Hickson (2018)](https://doi.org/10.1016/j.asr.2018.08.039), [Smith (2022)](https://doi.org/10.3847/2515-5172/aca152), [Yanagisawa et al. (2002)](https://doi.org/10.2322/tjsass.44.190).
+
+[Feuille de route](../ROADMAP.md#sat-s50).
+
 ## 1. Identité du projet et modèle de README
 
 **Nom confirmé par le fondateur : GNU Astrophotography Recycle.** Le [dépôt public](https://github.com/steveprudhomme/gnu-astrophotography-recycle) utilise `gnu-astrophotography-recycle`. Le module et la commande locale sont `gar` ; aucun paquet PyPI n’est publié et la disponibilité de ce nom sur un registre n’est pas affirmée. Le préfixe GNU appartient au nom choisi ; il ne désigne pas une reconnaissance officielle. La procédure d’admission comme paquet GNU est distincte du choix de licence.
