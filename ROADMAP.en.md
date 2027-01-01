@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.43` / `0.17.0a43`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.44` / `0.17.0a44`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -17,12 +17,12 @@ Deliverables: reference chosen without searching for best results, tentative-pai
 Acceptance: reproducible outcome with six retained gates and explicit limits; a geometric pair remains conditional.
 Owner: coordinator; documentation agent on five assigned supports.
 
-- [ ] REG-03-A — Publish this plan and verify its remote commit before code.
-- [ ] REG-03-B — Coordinator: `src/gar/catalogue_pairing.py`, triangle-invariant pairing and a new fixed ten-control partition.
-- [ ] REG-03-C — Coordinator: `tests/test_catalogue_pairing.py`, reserved fictional recovery, distractors, ambiguities, disjoint groups and refusals.
-- [ ] REG-03-D — Coordinator: `examples/catalogue_pairing_demo.py`, reproducible fictional example and known pairs for comparison after calculation.
-- [ ] REG-03-E — Coordinator: `examples/run_catalogue_pairing.py`, bounded JSON reading of eight sealed REG-02 catalogues; private real outcomes under guard.
-- [ ] REG-03-F — Documentation agent: `docs/APPARIER-CATALOGUES.md`, EN mirror, chapter109 in both tutorials and `docs/images/apparier-catalogues.svg`; coordinator for version and publication.
+- [x] REG-03-A — Publish this plan and verify its remote commit before code.
+- [x] REG-03-B — Coordinator: `src/gar/catalogue_pairing.py`, triangle-invariant pairing and a new fixed ten-control partition.
+- [x] REG-03-C — Coordinator: `tests/test_catalogue_pairing.py`, reserved fictional recovery, distractors, ambiguities, disjoint groups and refusals.
+- [x] REG-03-D — Coordinator: `examples/catalogue_pairing_demo.py`, reproducible fictional example and known pairs for comparison after calculation.
+- [x] REG-03-E — Coordinator: `examples/run_catalogue_pairing.py`, bounded JSON reading of eight sealed REG-02 catalogues; private real outcomes under guard.
+- [x] REG-03-F — Documentation agent: `docs/APPARIER-CATALOGUES.md`, EN mirror, chapter109 in both tutorials and `docs/images/apparier-catalogues.svg`; coordinator for version and publication.
 
 Before calculation: choose the reference with most measured centres among catalogues supporting ten distributed controls and twenty training stars.
 Break ties by epoch order without comparing pairing success. No fallback reference after failure.
@@ -43,6 +43,18 @@ No new detector, threshold change, archive traversal, pixel resampling, track or
 Test first on a new irregular fictional case, with true identities hidden from the matcher; compare after saving predictions.
 Real catalogues are previously seen: exploratory results, never reserved validation. Publish sources before real calculation.
 Version `0.17.0-alpha.44` / `0.17.0a44`, no tag/release; FR/EN guide, review, PR and local synchronization.
+
+## REG-03: outcome and next gate
+
+**Pairing delivered; one conditional model satisfies six gates, overall coverage still insufficient.**
+Geometric identities and groups are recorded before fitting; no control tunes the model.
+Control positions participated in pair assignment; identity independence is not demonstrated.
+Other comparisons remain refused. No new FITS, pixel resampling or COM-01 processing.
+
+**Proposed next step REG-04, not executed:** examine missing and ambiguous correspondences from retained catalogues and votes.
+Prepare a separate trial only if actually measured positions can supply enough pairs under unchanged thresholds.
+Fix any new rule before the trial and check it on a new reserved fictional control; never force pairs.
+Preserve reference choice and REG-03 results. Geometric compatibility confirms no physical identity.
 
 ## REG-02 — separate local stellar selection, 1 January 2027
 
@@ -82,7 +94,7 @@ The local profile increases retained counts on the fixed trial, with intact inpu
 The reference fails the necessary gate; keep COM-01 blocked.
 Measured centres are not confirmed shared stellar identities.
 
-**Proposed next step REG-03, not executed:** define a matching and reference contract using the saved catalogues.
+**REG-03 authorized and delivered above:** define a matching and reference contract using the saved catalogues.
 First assess reference capacity and disjoint training/control groups while retaining the 20+10 minima.
 Do not change the REG-02 partition after its result. Any different rule needs a separate contract and reserved validation.
 Results on previously seen images remain exploratory. No natural-recovery success is established here.
@@ -178,7 +190,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 and REG-02 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01, REG-02 and REG-03 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-03 : `0.17.0-alpha.44` / `0.17.0a44`.** Composant interne distinct d’appariement géométrique et réserve de dix contrôles. 72 tests passent. Un modèle réel conditionnel satisfait les six critères ; ensemble encore insuffisant. Aucun FITS, changement de seuil, nouvelle commande `gar`, traitement COM-01, tag ou release. Guide FR/EN et chapitre 109.
+
 **REG-02 : `0.17.0-alpha.43` / `0.17.0a43`.** Profil interne distinct de sélection stellaire à fond local. Facteur 5 conservé, statistique différente ; moteurs historiques intacts. 72 tests passent. Catalogues réels mesurés, référence insuffisante, aucun appariement ou recalage qualifié. Guide FR/EN et chapitre 108. Pas de nouvelle commande `gar`, tag ou release.
 
 **REG-01 : `0.17.0-alpha.42` / `0.17.0a42`.** Composant interne distinct de recalage par paires déclarées, avec témoins exclus du calcul et six critères historiques conservés. 50 tests fictifs et historiques réussis. Contrôle d’effectif réel depuis JSON : arrêt nécessaire avant ajustement ; COM-01 reste bloqué. Aucun nouveau FITS, changement de seuil, nouvelle commande `gar`, tag ou release.
