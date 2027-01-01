@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.47` / `0.17.0a47`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.48` / `0.17.0a48`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -17,18 +17,18 @@ Deliverables: bounded graph, exact cardinality certificate, before/after compari
 Acceptance: historical votes and counters reproduced, witnesses and covers checked, positive or negative outcome retained.
 Owner: coordinator; documentation agent on the five assigned supports below.
 
-- [ ] REG-07-A — Publish this plan and verify its remote commit before code.
-- [ ] REG-07-B — Coordinator: `src/gar/precap_capacity.py`, diagnostic union of compatible correspondences and before/after certificates.
-- [ ] REG-07-C — Coordinator: `tests/test_precap_capacity.py`, independent oracle, inclusion, collisions, orientation, filters, cap and refusals.
-- [ ] REG-07-D — Coordinator: `examples/precap_capacity_demo.py`, fictional geometry, proofs and verifiable comparison.
-- [ ] REG-07-E — Coordinator: `examples/run_precap_capacity.py` and `tests/test_precap_capacity_runner.py`, six sealed JSON inputs, provenance, new outputs and guard.
-- [ ] REG-07-F — Documentation agent: `docs/CAPACITE-AVANT-PLAFOND.md`, EN mirror, chapter113 in both tutorials and `docs/images/capacite-avant-plafond.svg`.
-- [ ] REG-07-G — Coordinator: private outcomes, public summary without real details, SemVer, Markdown, review, PR and GitHub synchronization.
+- [x] REG-07-A — Publish this plan and verify its remote commit before code.
+- [x] REG-07-B — Coordinator: `src/gar/precap_capacity.py`, diagnostic union of compatible correspondences and before/after certificates.
+- [x] REG-07-C — Coordinator: `tests/test_precap_capacity.py`, independent oracle, inclusion, collisions, orientation, filters, cap and refusals.
+- [x] REG-07-D — Coordinator: `examples/precap_capacity_demo.py`, fictional geometry, proofs and verifiable comparison.
+- [x] REG-07-E — Coordinator: `examples/run_precap_capacity.py` and `tests/test_precap_capacity_runner.py`, six sealed JSON inputs, provenance, new outputs and guard.
+- [x] REG-07-F — Documentation agent: `docs/CAPACITE-AVANT-PLAFOND.md`, EN mirror, chapter 113 in both tutorials and `docs/images/capacite-avant-plafond.svg`.
+- [x] REG-07-G — Coordinator: private outcomes, public summary without real details, SemVer, Markdown, review, PR and GitHub synchronization.
 
-EX-07-1: retain the first80 centres, `triangles` filters, length difference≤2 pixels and matching orientation.
-For each compatible triangle pair, add its three centre edges to a Boolean matrix of at most80×80.
+EX-07-1: retain the first 80 centres, `triangles` filters, length difference≤2 pixels and matching orientation.
+For each compatible triangle pair, add its three centre edges to a Boolean matrix of at most 80 × 80.
 This union is diagnostic: it creates no new operational vote or admitted pairing and raises no cap.
-Replay the historical1000-candidate heap in parallel; require identical votes, candidate counts and cap states from REG-04.
+Replay the historical 1000-candidate heap in parallel; require identical votes, candidate counts and cap states from REG-04.
 Compare each before/after incidence with REG-05 traces and each after-cap capacity with the REG-06 positive certificate.
 Compute maximum injective cardinality using unchanged `matching_certificate`; check witness edges, distinct vertices and equal-size cover.
 Check after graph included in before, after capacity≤before capacity≤REG-05 marginal bound.
@@ -37,16 +37,32 @@ Before capacity<30 closes this path for that comparison and those centres; capac
 Spatial coverage, physical identity and residuals remain unqualified. No proof witness becomes an admitted observation.
 Select no new recipe, training pair, control, model or moving object. COM-01 remains unexecuted.
 First test fictional cases by independent enumeration of small graphs and triangle pairs, including vertex collisions.
-The20/10,0.75/1.5-pixel,six-cell,four-quadrant,3-pixel-radius,80-centre and1000-candidate limits remain unchanged.
-EX-07-3: read six explicitly sealed JSON inputs, each≤4MiB, and check hashes and provenance chains before/after.
+The 20/10,0.75/1.5-pixel,six-cell,four-quadrant,3-pixel-radius,80-centre and 1000-candidate limits remain unchanged.
+EX-07-3: read six explicitly sealed JSON inputs, each≤4 MiB, and check hashes and provenance chains before/after.
 Inputs: REG-02 catalogues, REG-04 report, REG-05 trace and manifest, REG-06 result and manifest, all already local.
 Publish tested sources before real calculation. Keep real graphs, indices, per-frame counts and paths in ignored `local/`.
-Retain guard: runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB; stop explicitly on mismatch or limit.
+Retain guard: runtime≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; stop explicitly on mismatch or limit.
 No new FITS, external catalogue, pixel resampling, fit or USB access; copies and previous results stay intact.
 Planned version `0.17.0-alpha.48` / `0.17.0a48`, no tag/release; FR/EN documentation and fully fictional diagram.
 T-07-1 checks EX-07-1 with an oracle and replay; T-07-2 checks EX-07-2 with certificates and retained absences.
 T-07-3 checks EX-07-3 with pre-calculation refusals, hashes, guard and privacy review. Keep local evidence.
 Internal review, software tests and graph proofs do not constitute independent scientific validation.
+
+## REG-07: outcome and next gate
+
+**Exact capacities certified; the examined refused comparisons remain below 30 before the cap.**
+The cap loses some possibilities, but a different allocation cannot supply 20+10 distinct pairs with these same centres and rules.
+The marginal bound sometimes overestimates capacity: centres share a partner.
+Close this allocation path for the examined refusals. Do not extend this conclusion to every Seestar image or archive.
+The graph associated with the previous conditional model meets the count condition; no new fit or model is admitted.
+193 targeted and historical tests pass. Votes, incidences, sources and six JSON inputs remain intact.
+No FITS, USB or analysis network was used. COM-01 remains unexecuted; no new candidate is announced.
+See the [illustrated REG-07 guide](docs/en/CAPACITE-AVANT-PLAFOND.md) and tutorial chapter 113.
+
+**Proposed next step REG-08, not executed:** review windows already described by local manifests and reports.
+Identify windows with enough measured centres and spatial coverage, then prepare a separate registration contract.
+Retain thresholds and refusals; authorize no broad analysis or fit through this documentation alone.
+
 
 ## REG-06 — ambiguity, bounds and conditional trial, 1 January 2027
 
@@ -96,7 +112,7 @@ For examined refused comparisons, capacity remains below 20+10; resolving ties d
 The real conditional trial does not trigger; historical models, refusals and votes remain intact.
 Graphs and witnesses are numerical proofs, not verified stellar identities. COM-01 remains unexecuted.
 
-**Proposed next step REG-07, not executed:** establish exact injective capacity of the compatible graph before the cap.
+**REG-07 authorized and delivered above:** exact injective capacity before the cap; examined refusals remain insufficient.
 REG-05 supplies only a before-cap marginal bound; it does not guarantee a matching of that size.
 Change no threshold, cap or reference for this diagnosis. Propose another trial only after this proof and a separate contract.
 If capacity stays insufficient, close this path and prepare suitable data rather than force pairs.
@@ -377,7 +393,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-06 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-07 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

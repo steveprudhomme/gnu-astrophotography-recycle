@@ -4,6 +4,17 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.48 — capacité exacte avant plafond, 1er janvier 2027
+
+- Ajouter un diagnostic distinct du graphe avant plafond, sans nouvelle paire admise ou ajustement.
+- Reproduire les votes REG-04 et incidences REG-05 ; retrouver les certificats après plafond REG-06.
+- Vérifier les témoins injectifs et couvertures de même taille, avec inclusion des graphes et bornes cohérentes.
+- Réussir 193 tests ciblés et historiques, dont un oracle exhaustif sur 512 graphes et une comparaison exhaustive des couples de triangles.
+- Clore la piste de répartition pour les comparaisons refusées examinées : leur capacité reste sous 30 avant plafond.
+- Conserver les six JSON et sources historiques intacts ; détails réels privés, aucun FITS, USB ou traitement COM-01.
+- Ajouter guide illustré FR/EN et chapitre 113 ; préserver les 112 chapitres précédents.
+- Conserver commandes publiques, seuils et plafonds ; aucun tag ou release automatique.
+
 ## 0.17.0-alpha.47 — ambiguïtés et faisabilité injective, 1er janvier 2027
 
 - Publier plan et sources avant calcul réel ; préserver plafonds, seuils, référence et résultats historiques.

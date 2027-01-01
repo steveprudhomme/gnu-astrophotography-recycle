@@ -13615,3 +13615,81 @@ COM-01 is not executed and no natural recovery is qualified.
 REG-05 provided only a marginal bound at this stage, not constraints from every link.
 No new trial, cap change or allocation is started before this proof.
 The [current roadmap](../../ROADMAP.en.md) retains this proposal and criteria for the next contract.
+
+
+# 113. Measure capacity before the cap — REG-07
+
+**Purpose.** Determine whether excluded correspondences could increase the number of distinct pairs without changing the cap.
+This step uses only local JSON catalogues and reports.
+It opens no FITS and starts no new fit.
+The [REG-07 guide](CAPACITE-AVANT-PLAFOND.md) provides definitions, contract, commands and troubleshooting.
+
+## 113.1 Understand a small drawing
+
+A compatible link guarantees no identified star.
+An **injective matching** chooses links without reusing a centre on either side.
+Its **exact capacity** is the largest possible number of links.
+A **marginal bound** counts supported centres separately; it can overestimate this number.
+
+![Fictional diagram: three supported centres on each side, but only two links possible without reuse](../images/capacite-avant-plafond.svg)
+
+**Without the image.** After fictional selection, A connects to X and C connects to Y.
+Before selection, B also connects to X and C can also connect to Z.
+A and B share their only partner X.
+Two links remain the maximum despite three supported centres on each side.
+Diagram numbers describe no real data or demonstration output.
+
+## 113.2 Repeat the fictional exercise
+
+**Prerequisites.** A local repository copy, PowerShell and the Python environment from the [installation guide](../../INSTALL.en.md).
+Use the repository root as the working directory.
+The output directory must be new.
+
+1. Run the following demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/precap_capacity_demo.py --output local/reg07-demo
+```
+
+**Expected result.** `local/reg07-demo/result.json` contains only fictional geometries and their certificates.
+Expected exit code is `0` when the exercise completes.
+This code attests to no scientific discovery.
+
+2. Open the saved result.
+
+```powershell
+Get-Content -LiteralPath local/reg07-demo/result.json
+```
+
+**Expected result.** Cases `translated` and `reflected` describe a shift and a reflection as in a mirror, respectively.
+The orientation filter remains active; lengths alone are insufficient.
+
+3. Compare before and after capacities within each case.
+
+**Expected result.** After capacity never exceeds before capacity.
+The **witness** shows a possibility within the graph.
+The **vertex cover** touches every link and has the same size as the witness.
+Together they prove maximum cardinality without admitting a physical pair.
+
+## 113.3 Respect the decision
+
+Before capacity below `30` closes this path for these same centres and compatibility.
+Capacity of at least `30` qualifies neither coverage, identity nor residuals.
+No REG-07 result authorizes a new fit.
+Historical thresholds and caps stay unchanged; COM-01 is not executed.
+
+**Diagnosis complete; the `193` targeted tests pass.**
+Votes, incidences and after-cap capacities are reproduced; before-cap certificates are checked.
+Every examined refused comparison remains below the necessary `30` pairs, even before the cap.
+The cap removes some possibilities, but another allocation is insufficient for these same centres and rules.
+An apparently sufficient marginal bound ignored shared partners.
+This path is closed for the studied comparisons, without a general conclusion about all Seestar photographs.
+No new model is calculated; all six JSON files stay intact and real details stay private.
+
+**Proposed next step, not executed.** Prepare local windows or frames with more distributed and compatible centres.
+A window here is a group of nearby frames chosen for a limited trial.
+A new trial will need its own contract; REG-07 forces no pair and starts no COM-01 processing.
+Real details stay private and comparisons without matrices do not become zero values.
+The [REG-07 roadmap](../../ROADMAP.en.md#reg-07--exact-capacity-before-the-cap-1-january-2027) retains the contract and next gate.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply in both languages.
+No accessibility compliance, independent scientific validation or child trial is announced.

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1330" viewBox="0 0 720 1330" style="max-width:100%;height:auto" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2027 Steve Prud'Homme -->
+<title id="title">Liens possibles et paires distinctes / Possible links and distinct pairs</title>
+<desc id="desc">Schéma de principe entièrement fictif, sans photo ni résultat de démonstration. Après une sélection illustrative, A rejoint X et C rejoint Y : capacité deux. Avant cette sélection, B rejoint aussi X et C rejoint aussi Z. Trois centres sont soutenus de chaque côté, mais A et B partagent leur unique partenaire X : la capacité reste deux. La couverture formée de X et C touche les quatre liens, donc aucun appariement ne dépasse deux. Le témoin A–X et C–Y atteint deux. Les liens supplémentaires sont en pointillés et étiquetés, pas seulement différenciés par leur couleur. Dans REG-07, le plafond réel reste mille et le besoin minimal trente ; le dessin n'est pas une miniature numérique de cet essai. Aucun témoin ne prouve une identité stellaire ou un modèle admissible. / Entirely fictional principle diagram without photographs or demonstration outputs. After illustrative selection, A connects to X and C connects to Y: capacity two. Before selection, B also connects to X and C also connects to Z. Three centres are supported on each side, but A and B share their only partner X: capacity remains two. The cover made of X and C touches all four links, so no matching exceeds two. Witness A–X and C–Y reaches two. Additional links are dashed and labelled, not distinguished only by colour. REG-07's real cap stays one thousand and its minimum count stays thirty; this drawing is not a numerical miniature of the trial. No witness proves stellar identity or an admissible model.</desc>
+<rect width="720" height="1330" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="28" y="42" font-size="27" font-weight="bold">Plus de liens ≠ plus de paires</text>
+<text x="28" y="80" font-size="26">More links ≠ more pairs</text>
+<text x="28" y="119" font-size="19">Schéma fictif / Fictional principle diagram</text>
+<rect x="26" y="148" width="668" height="355" rx="12" fill="#fff" stroke="#193e57" stroke-width="3"/>
+<text x="48" y="187" font-size="24" font-weight="bold">Après sélection / After selection</text>
+<text x="74" y="230" font-size="20">Source</text>
+<text x="414" y="230" font-size="20">Référence / Reference</text>
+<g stroke="#193e57" stroke-width="4">
+<line x1="158" y1="275" x2="550" y2="275"/>
+<line x1="158" y1="407" x2="550" y2="341"/>
+</g>
+<g font-size="25" font-weight="bold">
+<text x="109" y="283">A</text><text x="109" y="349">B</text><text x="109" y="415">C</text>
+<text x="578" y="283">X</text><text x="578" y="349">Y</text><text x="578" y="415">Z</text>
+</g>
+<text x="48" y="467" font-size="22" font-weight="bold">Capacité / Capacity : 2</text>
+<rect x="26" y="530" width="668" height="402" rx="12" fill="#fff" stroke="#193e57" stroke-width="3"/>
+<text x="48" y="571" font-size="24" font-weight="bold">Avant sélection / Before selection</text>
+<text x="74" y="614" font-size="20">Source</text>
+<text x="414" y="614" font-size="20">Référence / Reference</text>
+<g stroke="#193e57" stroke-width="4">
+<line x1="158" y1="659" x2="550" y2="659"/>
+<line x1="158" y1="791" x2="550" y2="725"/>
+</g>
+<g stroke="#8b3600" stroke-width="4" stroke-dasharray="9 7">
+<line x1="158" y1="725" x2="550" y2="659"/>
+<line x1="158" y1="791" x2="550" y2="791"/>
+</g>
+<g font-size="25" font-weight="bold">
+<text x="109" y="667">A</text><text x="109" y="733">B</text><text x="109" y="799">C</text>
+<text x="578" y="667">X</text><text x="578" y="733">Y</text><text x="578" y="799">Z</text>
+</g>
+<text x="48" y="845" font-size="20">Pointillés = liens ajoutés / Dashed = added links</text>
+<text x="48" y="887" font-size="22" font-weight="bold">Capacité / Capacity : 2 ; borne / bound : 3</text>
+<rect x="26" y="960" width="668" height="211" rx="12" fill="#fff" stroke="#193e57" stroke-width="3"/>
+<text x="48" y="1000" font-size="23" font-weight="bold">Certificat / Certificate</text>
+<text x="48" y="1041" font-size="20">Témoin / Witness : A–X, C–Y → 2</text>
+<text x="48" y="1078" font-size="20">Couverture / Cover : X, C → 2</text>
+<text x="48" y="1118" font-size="20">A et B partagent X / A and B share X</text>
+<text x="48" y="1152" font-size="19">Tous les liens sont couverts / Every link is covered</text>
+<text x="28" y="1213" font-size="20">Graphe possible ≠ identité stellaire</text>
+<text x="28" y="1249" font-size="20">Possible graph ≠ stellar identity</text>
+<text x="28" y="1290" font-size="19">REG-07 : aucun ajustement / No fitting</text>
+</g></svg>

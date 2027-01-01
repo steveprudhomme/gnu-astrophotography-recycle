@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.47` / `0.17.0a47`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.48` / `0.17.0a48`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -17,18 +17,18 @@ Livrables : graphe borné, certificat de cardinalité exacte, comparaison avant/
 Critère de fin : votes et compteurs historiques reproduits, témoins et couvertures vérifiés, résultat positif ou négatif conservé.
 Responsable : coordinateur ; agent documentaire sur les cinq supports attribués ci-dessous.
 
-- [ ] REG-07-A — Publier ce plan et vérifier son commit distant avant code.
-- [ ] REG-07-B — Coordinateur : `src/gar/precap_capacity.py`, union diagnostique des correspondances compatibles et certificats avant/après.
-- [ ] REG-07-C — Coordinateur : `tests/test_precap_capacity.py`, oracle indépendant, inclusion, collisions, orientation, filtres, plafond et refus.
-- [ ] REG-07-D — Coordinateur : `examples/precap_capacity_demo.py`, géométrie fictive, preuves et comparaison vérifiable.
-- [ ] REG-07-E — Coordinateur : `examples/run_precap_capacity.py` et `tests/test_precap_capacity_runner.py`, six JSON scellés, provenance, sorties neuves et garde.
-- [ ] REG-07-F — Agent documentaire : `docs/CAPACITE-AVANT-PLAFOND.md`, miroir EN, chapitre 113 des deux tutoriels et `docs/images/capacite-avant-plafond.svg`.
-- [ ] REG-07-G — Coordinateur : résultats privés, bilan public sans détails réels, SemVer, Markdown, revue, PR et synchronisation GitHub.
+- [x] REG-07-A — Publier ce plan et vérifier son commit distant avant code.
+- [x] REG-07-B — Coordinateur : `src/gar/precap_capacity.py`, union diagnostique des correspondances compatibles et certificats avant/après.
+- [x] REG-07-C — Coordinateur : `tests/test_precap_capacity.py`, oracle indépendant, inclusion, collisions, orientation, filtres, plafond et refus.
+- [x] REG-07-D — Coordinateur : `examples/precap_capacity_demo.py`, géométrie fictive, preuves et comparaison vérifiable.
+- [x] REG-07-E — Coordinateur : `examples/run_precap_capacity.py` et `tests/test_precap_capacity_runner.py`, six JSON scellés, provenance, sorties neuves et garde.
+- [x] REG-07-F — Agent documentaire : `docs/CAPACITE-AVANT-PLAFOND.md`, miroir EN, chapitre 113 des deux tutoriels et `docs/images/capacite-avant-plafond.svg`.
+- [x] REG-07-G — Coordinateur : résultats privés, bilan public sans détails réels, SemVer, Markdown, revue, PR et synchronisation GitHub.
 
-EX-07-1 : garder les80 premiers centres, les filtres `triangles`, l’écart des longueurs≤2 pixels et l’orientation identique.
-Pour chaque couple de triangles compatible, ajouter ses trois arêtes de centres dans une matrice booléenne de80×80 au maximum.
+EX-07-1 : garder les 80 premiers centres, les filtres `triangles`, l’écart des longueurs≤2 pixels et l’orientation identique.
+Pour chaque couple de triangles compatible, ajouter ses trois arêtes de centres dans une matrice booléenne de 80 × 80 au maximum.
 Cette union est diagnostique : elle ne produit aucun nouveau vote opérationnel ou appariement admis et ne relève aucun plafond.
-Rejouer en parallèle le tas historique des1000 candidats ; exiger les mêmes votes, nombres de candidats et états de plafond que REG-04.
+Rejouer en parallèle le tas historique des 1000 candidats ; exiger les mêmes votes, nombres de candidats et états de plafond que REG-04.
 Comparer chaque incidence avant/après aux traces REG-05 et chaque capacité après plafond au certificat positif REG-06.
 Calculer le cardinal injectif maximal par `matching_certificate` inchangé ; vérifier arêtes du témoin, unicité des sommets et couverture de même taille.
 Vérifier graphe après inclus dans avant, capacité après≤capacité avant≤borne marginale REG-05.
@@ -37,16 +37,32 @@ Une capacité avant<30 ferme cette piste pour cette comparaison et ces centres ;
 La répartition spatiale, l’identité physique et les résidus restent non qualifiés. Aucun témoin de preuve ne devient une observation admise.
 Ne sélectionner aucune nouvelle recette, paire d’apprentissage, contrôle, modèle ou objet mobile. COM-01 reste non exécuté.
 Tester d’abord les cas fictifs par énumération indépendante sur petits graphes et couples de triangles, y compris des collisions de sommets.
-Les seuils20/10,0,75/1,5 pixel,six cellules,quatre quadrants,rayon3 pixels,80 centres et1000 candidats restent inchangés.
-EX-07-3 : lire six JSON explicitement scellés, chacun≤4Mio, et vérifier leurs empreintes et chaînes de provenance avant/après.
+Les seuils 20/10,0,75/1,5 pixel,six cellules,quatre quadrants,rayon 3 pixels,80 centres et 1000 candidats restent inchangés.
+EX-07-3 : lire six JSON explicitement scellés, chacun≤4 Mio, et vérifier leurs empreintes et chaînes de provenance avant/après.
 Entrées : catalogues REG-02, rapport REG-04, trace et manifeste REG-05, résultat et manifeste REG-06, tous déjà locaux.
 Publier les sources testées avant le calcul réel. Garder les graphes, indices, comptes par pose et chemins réels dans `local/` ignoré.
-Garde conservée : durée≤600s, mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio ; arrêt explicite sur écart ou limite.
+Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; arrêt explicite sur écart ou limite.
 Aucun nouveau FITS, catalogue externe, recalage de pixels, fit ou accès USB ; copies et anciens résultats intacts.
 Version prévue `0.17.0-alpha.48` / `0.17.0a48`, sans tag/release ; documentation FR/EN et schéma entièrement fictif.
 T-07-1 vérifie EX-07-1 par oracle et rejeu ; T-07-2 vérifie EX-07-2 par certificats et absences conservées.
 T-07-3 vérifie EX-07-3 par refus avant calcul, empreintes, garde et revue de confidentialité. Preuves locales conservées.
 La revue interne, les tests logiciels et les preuves de graphe ne constituent pas une validation scientifique indépendante.
+
+## REG-07 : résultat et prochaine porte
+
+**Capacités exactes certifiées ; les comparaisons refusées examinées restent sous 30 avant plafond.**
+Le plafond perd certaines possibilités, mais une autre répartition ne fournirait pas 20+10 paires distinctes avec ces mêmes centres et règles.
+La borne marginale surestime parfois la capacité : des centres se partagent un partenaire.
+Clore cette piste de répartition pour les refus examinés. Ne pas étendre cette conclusion à toutes les photos ou archives Seestar.
+Le graphe associé au modèle conditionnel antérieur satisfait la condition d’effectif ; aucun nouvel ajustement ou modèle n’est admis.
+193 tests ciblés et historiques passent. Votes, incidences, sources et six JSON restent intacts.
+Aucun FITS, USB ou réseau d’analyse utilisé. COM-01 reste non exécuté ; aucune nouvelle candidature annoncée.
+Voir le [guide illustré REG-07](docs/CAPACITE-AVANT-PLAFOND.md) et le chapitre 113 du tutoriel.
+
+**Suite proposée REG-08, non exécutée :** examiner les fenêtres déjà décrites dans les manifestes et rapports locaux.
+Repérer celles dont les centres mesurés sont assez nombreux et répartis, puis préparer un contrat distinct de recalage.
+Conserver seuils et refus ; cette documentation seule n’autorise ni analyse générale ou ajustement.
+
 
 ## REG-06 — ambiguïtés, bornes et essai conditionnel, 1er janvier 2027
 
@@ -96,7 +112,7 @@ Pour les comparaisons refusées examinées, cette capacité reste sous 20+10 ; r
 L’essai conditionnel réel ne se déclenche pas ; les anciens modèles, refus et votes restent intacts.
 Les graphes et témoins sont des preuves numériques, pas des identités stellaires vérifiées. COM-01 reste non exécuté.
 
-**Suite proposée REG-07, non exécutée :** établir la capacité injective exacte du graphe compatible avant le plafond.
+**REG-07 autorisé puis livré ci-dessus :** capacité injective exacte avant plafond ; les refus examinés restent insuffisants.
 REG-05 ne fournit qu’une borne marginale avant plafond ; elle ne garantit pas l’existence d’un appariement de cette taille.
 Ne pas changer seuils, plafonds ou référence pour ce diagnostic. Ne proposer un autre essai qu’après cette preuve et un contrat distinct.
 Si la capacité reste insuffisante, clore cette piste et préparer des données adaptées plutôt que forcer des paires.
@@ -377,7 +393,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-06 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-07 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.
