@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.46 — soutien avant et après plafond, 1er janvier 2027
+
+- Publier plan et sources avant le calcul réel ; préserver plafond, seuils, modèles et résultats.
+- Ajouter une trace distincte par centre source et référence, des triangles bruts jusqu’au soutien retenu.
+- Exiger la reproduction exacte des votes, candidats et plafonnement REG-04 ; arrêter à tout écart.
+- Réussir 120 tests ciblés et historiques, dont une perte complète au plafond conservé de 1000 et l’absence de nouveau fit.
+- Terminer la trace réelle sous garde, sur trois JSON intacts, sans FITS, nouvelle paire, modèle ou traitement COM-01.
+- Distinguer soutien perdu au plafond et incompatibilités préalables ; montrer pourquoi le budget seul ne suffit pas à tous les refus.
+- Ajouter le guide illustré FR/EN et le chapitre 111 ; préserver les 110 chapitres précédents et les traces réelles privées.
+
 ## 0.17.0-alpha.45 — votes et triangles compatibles, 1er janvier 2027
 
 - Publier plan et sources avant le calcul réel ; préserver moteurs, seuils, référence et résultats historiques.

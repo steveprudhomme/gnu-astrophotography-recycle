@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-05: `0.17.0-alpha.46` / `0.17.0a46`.** Separate internal before/after-cap support trace, exactly reproducing REG-04 votes. 120 tests pass. The cap explains some algorithmic losses, not every miss. No new pair, model, FITS read, `gar` command, COM-01 operation, tag or release. FR/EN guide and chapter 111.
+
 **REG-04: `0.17.0-alpha.45` / `0.17.0a45`.** Exact vote audit and separate compatible-triangle profile with thresholds and cap retained. 99 tests pass. Real comparison gains neither pairs nor models; previous results stay intact. No FITS, new `gar` command, COM-01 processing, tag or release. FR/EN guide and chapter 110.
 
 **REG-03: `0.17.0-alpha.44` / `0.17.0a44`.** Separate internal geometric-pairing component with ten reserved controls. 72 tests pass. One conditional real model satisfies six criteria; overall coverage remains insufficient. No FITS, threshold change, new `gar` command, COM-01 processing, tag or release. FR/EN guide and chapter 109.
