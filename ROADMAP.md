@@ -9,6 +9,45 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-07 — capacité exacte avant plafond, 1er janvier 2027
+
+Mandat : rapports et catalogues JSON locaux seulement, sans FITS, USB ou réseau d’analyse. Guide Google Drive relu.
+Objectif : savoir si le graphe compatible avant plafond permet davantage de correspondances distinctes que les votes conservés.
+Livrables : graphe borné, certificat de cardinalité exacte, comparaison avant/après et décision explicite sur cette piste.
+Critère de fin : votes et compteurs historiques reproduits, témoins et couvertures vérifiés, résultat positif ou négatif conservé.
+Responsable : coordinateur ; agent documentaire sur les cinq supports attribués ci-dessous.
+
+- [ ] REG-07-A — Publier ce plan et vérifier son commit distant avant code.
+- [ ] REG-07-B — Coordinateur : `src/gar/precap_capacity.py`, union diagnostique des correspondances compatibles et certificats avant/après.
+- [ ] REG-07-C — Coordinateur : `tests/test_precap_capacity.py`, oracle indépendant, inclusion, collisions, orientation, filtres, plafond et refus.
+- [ ] REG-07-D — Coordinateur : `examples/precap_capacity_demo.py`, géométrie fictive, preuves et comparaison vérifiable.
+- [ ] REG-07-E — Coordinateur : `examples/run_precap_capacity.py` et `tests/test_precap_capacity_runner.py`, six JSON scellés, provenance, sorties neuves et garde.
+- [ ] REG-07-F — Agent documentaire : `docs/CAPACITE-AVANT-PLAFOND.md`, miroir EN, chapitre 113 des deux tutoriels et `docs/images/capacite-avant-plafond.svg`.
+- [ ] REG-07-G — Coordinateur : résultats privés, bilan public sans détails réels, SemVer, Markdown, revue, PR et synchronisation GitHub.
+
+EX-07-1 : garder les80 premiers centres, les filtres `triangles`, l’écart des longueurs≤2 pixels et l’orientation identique.
+Pour chaque couple de triangles compatible, ajouter ses trois arêtes de centres dans une matrice booléenne de80×80 au maximum.
+Cette union est diagnostique : elle ne produit aucun nouveau vote opérationnel ou appariement admis et ne relève aucun plafond.
+Rejouer en parallèle le tas historique des1000 candidats ; exiger les mêmes votes, nombres de candidats et états de plafond que REG-04.
+Comparer chaque incidence avant/après aux traces REG-05 et chaque capacité après plafond au certificat positif REG-06.
+Calculer le cardinal injectif maximal par `matching_certificate` inchangé ; vérifier arêtes du témoin, unicité des sommets et couverture de même taille.
+Vérifier graphe après inclus dans avant, capacité après≤capacité avant≤borne marginale REG-05.
+EX-07-2 : conserver la référence et l’ordre des huit catalogues ; les comparaisons sans matrice restent non examinées.
+Une capacité avant<30 ferme cette piste pour cette comparaison et ces centres ; une capacité≥30 n’autorise aucun ajustement.
+La répartition spatiale, l’identité physique et les résidus restent non qualifiés. Aucun témoin de preuve ne devient une observation admise.
+Ne sélectionner aucune nouvelle recette, paire d’apprentissage, contrôle, modèle ou objet mobile. COM-01 reste non exécuté.
+Tester d’abord les cas fictifs par énumération indépendante sur petits graphes et couples de triangles, y compris des collisions de sommets.
+Les seuils20/10,0,75/1,5 pixel,six cellules,quatre quadrants,rayon3 pixels,80 centres et1000 candidats restent inchangés.
+EX-07-3 : lire six JSON explicitement scellés, chacun≤4Mio, et vérifier leurs empreintes et chaînes de provenance avant/après.
+Entrées : catalogues REG-02, rapport REG-04, trace et manifeste REG-05, résultat et manifeste REG-06, tous déjà locaux.
+Publier les sources testées avant le calcul réel. Garder les graphes, indices, comptes par pose et chemins réels dans `local/` ignoré.
+Garde conservée : durée≤600s, mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio ; arrêt explicite sur écart ou limite.
+Aucun nouveau FITS, catalogue externe, recalage de pixels, fit ou accès USB ; copies et anciens résultats intacts.
+Version prévue `0.17.0-alpha.48` / `0.17.0a48`, sans tag/release ; documentation FR/EN et schéma entièrement fictif.
+T-07-1 vérifie EX-07-1 par oracle et rejeu ; T-07-2 vérifie EX-07-2 par certificats et absences conservées.
+T-07-3 vérifie EX-07-3 par refus avant calcul, empreintes, garde et revue de confidentialité. Preuves locales conservées.
+La revue interne, les tests logiciels et les preuves de graphe ne constituent pas une validation scientifique indépendante.
+
 ## REG-06 — ambiguïtés, bornes et essai conditionnel, 1er janvier 2027
 
 Mandat : JSON locaux conservés uniquement, sans FITS, USB ou réseau d’analyse ; plafonds et seuils historiques inchangés. Guide Drive relu.

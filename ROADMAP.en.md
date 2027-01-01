@@ -9,6 +9,45 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-07 — exact capacity before the cap, 1 January 2027
+
+Mandate: local JSON reports and catalogues only, no FITS, USB or analysis network. Google Drive guide reread.
+Objective: determine whether the compatible graph before the cap permits more distinct correspondences than retained votes.
+Deliverables: bounded graph, exact cardinality certificate, before/after comparison and explicit decision on this path.
+Acceptance: historical votes and counters reproduced, witnesses and covers checked, positive or negative outcome retained.
+Owner: coordinator; documentation agent on the five assigned supports below.
+
+- [ ] REG-07-A — Publish this plan and verify its remote commit before code.
+- [ ] REG-07-B — Coordinator: `src/gar/precap_capacity.py`, diagnostic union of compatible correspondences and before/after certificates.
+- [ ] REG-07-C — Coordinator: `tests/test_precap_capacity.py`, independent oracle, inclusion, collisions, orientation, filters, cap and refusals.
+- [ ] REG-07-D — Coordinator: `examples/precap_capacity_demo.py`, fictional geometry, proofs and verifiable comparison.
+- [ ] REG-07-E — Coordinator: `examples/run_precap_capacity.py` and `tests/test_precap_capacity_runner.py`, six sealed JSON inputs, provenance, new outputs and guard.
+- [ ] REG-07-F — Documentation agent: `docs/CAPACITE-AVANT-PLAFOND.md`, EN mirror, chapter113 in both tutorials and `docs/images/capacite-avant-plafond.svg`.
+- [ ] REG-07-G — Coordinator: private outcomes, public summary without real details, SemVer, Markdown, review, PR and GitHub synchronization.
+
+EX-07-1: retain the first80 centres, `triangles` filters, length difference≤2 pixels and matching orientation.
+For each compatible triangle pair, add its three centre edges to a Boolean matrix of at most80×80.
+This union is diagnostic: it creates no new operational vote or admitted pairing and raises no cap.
+Replay the historical1000-candidate heap in parallel; require identical votes, candidate counts and cap states from REG-04.
+Compare each before/after incidence with REG-05 traces and each after-cap capacity with the REG-06 positive certificate.
+Compute maximum injective cardinality using unchanged `matching_certificate`; check witness edges, distinct vertices and equal-size cover.
+Check after graph included in before, after capacity≤before capacity≤REG-05 marginal bound.
+EX-07-2: retain the reference and order of eight catalogues; comparisons without saved matrices remain unexamined.
+Before capacity<30 closes this path for that comparison and those centres; capacity≥30 permits no fit.
+Spatial coverage, physical identity and residuals remain unqualified. No proof witness becomes an admitted observation.
+Select no new recipe, training pair, control, model or moving object. COM-01 remains unexecuted.
+First test fictional cases by independent enumeration of small graphs and triangle pairs, including vertex collisions.
+The20/10,0.75/1.5-pixel,six-cell,four-quadrant,3-pixel-radius,80-centre and1000-candidate limits remain unchanged.
+EX-07-3: read six explicitly sealed JSON inputs, each≤4MiB, and check hashes and provenance chains before/after.
+Inputs: REG-02 catalogues, REG-04 report, REG-05 trace and manifest, REG-06 result and manifest, all already local.
+Publish tested sources before real calculation. Keep real graphs, indices, per-frame counts and paths in ignored `local/`.
+Retain guard: runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB; stop explicitly on mismatch or limit.
+No new FITS, external catalogue, pixel resampling, fit or USB access; copies and previous results stay intact.
+Planned version `0.17.0-alpha.48` / `0.17.0a48`, no tag/release; FR/EN documentation and fully fictional diagram.
+T-07-1 checks EX-07-1 with an oracle and replay; T-07-2 checks EX-07-2 with certificates and retained absences.
+T-07-3 checks EX-07-3 with pre-calculation refusals, hashes, guard and privacy review. Keep local evidence.
+Internal review, software tests and graph proofs do not constitute independent scientific validation.
+
 ## REG-06 — ambiguity, bounds and conditional trial, 1 January 2027
 
 Mandate: retained local JSON only, no FITS, USB or analysis network; historical caps and thresholds unchanged. Drive guide reread.
