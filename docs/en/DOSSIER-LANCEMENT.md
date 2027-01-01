@@ -4,6 +4,68 @@
 
 Scoping version of November 15, 2026, updated for Alpha 0.10 on November 17. The two supplied prompts serve as requirements; their technical wording is examined as proposals to verify. A private header inspection guided the inventory; the stellar checks, timing preparation and fictional moving-object prototype delivered afterwards are described below, with their limits. References are collected in [SOURCES.md](SOURCES.md).
 
+<a id="asteroid-requirements"></a>
+
+## Asteroid search requirements for Seestar S50 sequences
+
+Planned extension, 1 January 2027. The historical shift-stack engine provides the baseline. Preserve existing thresholds, results and data permissions.
+
+**AST-01 — Registration prerequisite.** Record the REG-07 outcome on capacity before and after the cap. Require each real window to pass historical registration criteria, including 20 fit stars and 10 control stars. Record rejections and reasons.
+
+**AST-02 — Velocity grid.** Compare the nine historical vectors with a separate profile. Derive grid spacing from the first-to-last exposure interval, measured star width and allowed blur. Freeze the tolerance and budget before testing. Test velocities between grid points, including diagonal motion. Report units, coverage and limits reached.
+
+**AST-03 — Slow-object signal loss.** Inject moving sources into synthetic fields before building the reference. Compare the current median with a reference built from frames farther apart in time where cadence permits. Measure retained signal fraction and recovery rate against displacement in units of star width.
+
+**AST-04 — Grouping and measurement.** Group peaks close in position and velocity using a frozen rule. Retain each occurrence and its group link. Test a moving-source fit to native pixel intensities. Check the trajectory in disjoint frame groups when signal permits. Distinguish predictions from measurements. For timed sky positions, document the FITS time convention, mid-exposure time, timing uncertainty and astrometric uncertainty.
+
+**AST-05 — Sensitivity and false alerts.** Freeze parameters, recovery criteria and a held-out synthetic set with and without moving sources. Compare four configurations on identical sequences: historical baseline, grid only, reference only and both changes. Report counts and recovery rates by brightness and velocity, false alerts per window, rejections and runtime. Compare gains at comparable false-alert rates.
+
+**AST-06 — Natural control and session T1.** After synthetic validation and accepted registration, run a blind search for a known point-like asteroid. Withhold the ephemeris until candidates are frozen. Record success or failure, rank, position residuals and number of competing candidates. COM-01 retains its separate role as a diffuse control. After verifiable natural recovery, process one eligible T1 session with the frozen profile. Report fraction searched, velocity coverage, distinct candidates and reasons for each exclusion.
+
+Scientific basis — [Shao et al. (2014)](https://doi.org/10.1088/0004-637X/782/1/1), [Heinze et al. (2015)](https://doi.org/10.1088/0004-6256/150/4/125), [Zhai et al. (2024)](https://doi.org/10.1088/1538-3873/ad23fc).
+
+[Roadmap](../../ROADMAP.en.md#ast-s50).
+
+<a id="comet-requirements"></a>
+
+## Comet search requirements for Seestar S50 sequences
+
+Planned trials, 1 January 2027. The previous real trial lacked accepted registration. Preserve historical engines, thresholds and data permissions.
+
+**COM-S50-01 - Controls and held-out set.** Prepare synthetic S50 Bayer sequences with an empty moving-object control, a moving point source, a compact coma and an extended coma. Inject sources before building the stellar reference. Vary flux, velocity and coma width separately. Store ground truth separately. Freeze criteria, parameters and the held-out set before evaluation.
+
+**COM-S50-02 - Detection after stacking.** Apply the historical point-source profile and an experimental diffuse profile to identical motion-compensated stacks. Use the same frames, references and velocities. Include the off-grid velocities from AST-02. Group peaks according to AST-04. Report counts, rank, position errors, false alerts per window, rejections and runtime. Retain the complementary profile if it recovers more extended comets on the held-out set at a comparable false-alert rate. Freeze the comparison tolerance before the trial.
+
+**COM-S50-03 - Coma flux.** Measure flux in apertures of increasing radius with a local background outside the simulated coma. Compare measured and injected flux in each aperture and report uncertainty. Compare both AST-03 references, including cases where total displacement is smaller than the coma width. On identical frames and tracks, also compare current processing with the green channel extracted after documented demosaicing. Evaluate each channel against its corresponding injected flux.
+
+**COM-S50-04 - Candidate shape.** Build a point-source reference from nearby unsaturated stars of similar brightness. Model the candidate’s motion during each exposure and apply the same resampling. Check classification on point-source and diffuse controls. Report “consistent with a point source”, “measurable diffuse excess” or “insufficient signal”. Retain moving candidates in all three cases.
+
+**COM-S50-05 - Natural control C/2023 A3.** Link this trial to COM-01. After synthetic trials, record the REG-07 outcome and require accepted AST-01 registration for the eight local frames. If registration fails, record “search unavailable”. Otherwise apply the frozen profile and save all candidates before consulting the expected region. Report rank, competitors, measurable offsets, ambiguities and limits of UTC timing and the geocentric ephemeris. Reserve any subsequent guided stack for characterization. Regional agreement alone leaves identity unresolved.
+
+Observational report and scientific articles — [Pearce (2026), *Using the Seestar S50 for Comet Photometry*, p. 28](https://britastro.org/wp-content/uploads/2015/11/tail44.pdf#page=28), [Heinze et al. (2015)](https://doi.org/10.1088/0004-6256/150/4/125), [Hsieh et al. (2012)](https://doi.org/10.1088/2041-8205/748/1/L15).
+
+[Roadmap](../../ROADMAP.en.md#com-s50).
+
+<a id="satellite-requirements"></a>
+
+## Artificial satellite search requirements for Seestar S50 sequences
+
+Trials planned on 1 January 2027. Use the 16 public FITS frames from series 3 and 4 to reproduce the historical results. The 935 line proposals, four reviewed trails and three plausible associations describe different stages. Blind evaluation requires a separate dataset. Keep the historical engines and thresholds as baselines.
+
+**SAT-S50-01 — Single-frame detection.** On the same synthetic FITS frames, compare connected components, the historical line sum and a matched filter based on Hickson. Include frames without moving objects, artifacts and faint, interrupted or edge-clipped trails. Vary length, brightness and angle, including near-vertical trails. Freeze the held-out set, grouping rules, tolerances and thresholds before opening it. Compare recovery by category at comparable false-alert rates per frame. Report counts, duplicates and runtime.
+
+**SAT-S50-02 — Trail geometry.** Fit a line on native pixels using its normal and distance from the centre. Measure both visible endpoints and record whether the frame clips each one. Distinguish the measured segment from the extrapolated line. On the held-out set, measure endpoint error in pixels and orientation error in degrees. A trail seen in only one frame remains eligible.
+
+**SAT-S50-03 — Orbital association.** Freeze measurements before comparison with the local historical catalogue. Compute passes from the observing site. Group predictions by NORAD number and retain each orbital element set and its age. Compare the two highest-ranked distinct satellites when available. Report cross-track offset, orientation difference, compatible time interval, clock uncertainty and astrometric uncertainty separately. For a clipped trail, distinguish time in view from exposure duration. Test rank stability within justified bounds and measure chance associations at preset time offsets. Replay the four historical trails, including S04-01, whose identity remains open.
+
+**SAT-S50-04 — Motion-compensated stacking.** For each registered window, use the processed image scale to convert the velocity grid to arcseconds per second. Report cadence and the number of frames in which the path stays within the usable field. Reuse AST-02 and AST-03. Inject synthetic moving objects before building the median reference. Measure retained flux and recovery on the grid, between velocities and just outside the grid. Compare with single frames at comparable false-alert rates. Record windows where overlap or registration prevents stacking.
+
+**SAT-S50-05 — Held-out observing session.** After synthetic validation, apply the frozen profiles to an authorized local session separate from series 3 and 4. Freeze the automatic proposals and independent visual annotations separately before comparing them. Report eligible frames, reasons for exclusions, recovered and missed trails relative to the review, and false alerts per frame. Record unresolved cases and competing identities. Handle details of real observations under the existing permissions.
+
+Scientific basis — [Hickson (2018)](https://doi.org/10.1016/j.asr.2018.08.039), [Smith (2022)](https://doi.org/10.3847/2515-5172/aca152), [Yanagisawa et al. (2002)](https://doi.org/10.2322/tjsass.44.190).
+
+[Roadmap](../../ROADMAP.en.md#sat-s50).
+
 ## 1. Project identity and README model
 
 **Name confirmed by the founder: GNU Astrophotography Recycle.** The [public repository](https://github.com/steveprudhomme/gnu-astrophotography-recycle) uses `gnu-astrophotography-recycle`. The module and local command are `gar`; no PyPI package is published and availability of this name on a registry is not claimed. The GNU prefix belongs to the chosen name; it does not indicate official recognition. Admission as a GNU package is a separate procedure from choosing a licence.
