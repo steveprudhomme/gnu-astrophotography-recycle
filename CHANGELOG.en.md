@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.44 — reference and geometric pairing, 1 January 2027
+
+- Publish the plan before code and sources before the real JSON trial; preserve historical engines and thresholds.
+- Choose a reference before pairing, without fallback based on results.
+- Pair by triangle votes, retain ambiguities and reserve ten controls before a single fit.
+- Pass 72 targeted and historical tests; recover 59 exact fictional correspondences from 60 known positions.
+- Complete real calculation under guard without FITS; one conditional model satisfies six gates, other comparisons remain refused.
+- Retain identity and selection limits; COM-01 remains unexecuted. Real details and matrices remain private.
+- Add the illustrated FR/EN guide and chapter 109; preserve the previous 108 chapters.
+
 ## 0.17.0-alpha.43 — local-background stellar selection, 1 January 2027
 
 - Publish contract and sources before the real trial; retain historical engines and criteria.

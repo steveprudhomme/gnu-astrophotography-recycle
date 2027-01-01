@@ -5,9 +5,56 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.43` / `0.17.0a43`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.44` / `0.17.0a44`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-03 — référence et paires mesurées, 1er janvier 2027
+
+Mandat : catalogues REG-02 locaux uniquement, sans FITS, USB ou catalogue externe ; seuils historiques inchangés. Guide Drive relu.
+Objectif : établir des correspondances géométriques explicites, puis tester un modèle séparant calcul et contrôle.
+Livrables : référence choisie sans recherche de meilleur résultat, liste des paires tentatives et ambiguïtés, modèle contrôlé ou arrêt expliqué.
+Critère de fin : résultat reproductible avec six portes conservées et limites explicites ; une paire géométrique reste conditionnelle.
+Responsable : coordinateur ; agent documentaire sur les cinq supports attribués.
+
+- [x] REG-03-A — Publier ce plan et vérifier son commit distant avant code.
+- [x] REG-03-B — Coordinateur : `src/gar/catalogue_pairing.py`, appariement par invariants de triangles et nouvelle partition fixe de dix contrôles.
+- [x] REG-03-C — Coordinateur : `tests/test_catalogue_pairing.py`, récupération fictive réservée, distracteurs, ambiguïtés, groupes disjoints et refus.
+- [x] REG-03-D — Coordinateur : `examples/catalogue_pairing_demo.py`, exemple fictif reproductible et paires connues pour vérification après calcul.
+- [x] REG-03-E — Coordinateur : `examples/run_catalogue_pairing.py`, lecture JSON bornée des huit catalogues REG-02 scellés ; résultats réels privés sous garde.
+- [x] REG-03-F — Agent documentaire : `docs/APPARIER-CATALOGUES.md`, miroir EN, chapitre 109 des deux tutoriels et `docs/images/apparier-catalogues.svg` ; coordinateur pour version et publication.
+
+Contrat avant calcul : sélectionner la référence avec le plus de centres mesurés, parmi les catalogues permettant dix contrôles répartis et vingt calculs.
+Départager par ordre d’époque, sans comparer les succès d’appariement. Aucune référence de secours après échec.
+Nouvelle règle distincte : réserver exactement dix paires par répartition cellules3×3/quadrants après attribution géométrique, avant ajustement.
+Ne pas remplacer la partition au quart de REG-02. Ne retirer aucun témoin après examen des résidus.
+Attribuer les paires par votes de triangles : fonctions historiques `triangles`, distances de côtés≤2 pixels, même orientation, maximum1000 triangles compatibles.
+Utiliser au plus les80 premiers centres, ordre de flux déjà enregistré. Trier par distance puis indices, sans réglage sur les images réelles.
+Pour chaque centre source/référence, garder seulement un maximum de votes mutuel et unique ; les égalités restent ambiguës et exclues.
+Les votes utilisent des positions mesurées, jamais des positions fabriquées par un modèle. Aucun ajustement ou résidu ne choisit les paires ou témoins.
+Le groupe de calcul seul produit une rotation/translation via `fit_controlled` ; contrôle ensuite, sans nouvelle variante ou réessai.
+Conserver20 calculs,10 contrôles, médiane≤0,75 pixel, p95≤1,5 pixel, six cellules, quatre quadrants et rayon d’association3 pixels.
+Les correspondances sont géométriques et conditionnelles ; les positions des témoins participent à leur attribution, pas au modèle.
+Ne pas annoncer une vérité stellaire indépendante, une validation absolue ou une estimation sans biais de sélection.
+Une identité de référence reste séparée d’un modèle contrôlé. Toute métrique absente reste inconnue.
+Lire seulement `local/reg02-control/real-v2/catalogues/report.json`, empreinte avant/après ; sceller ses catalogues avant association.
+Mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio et durée≤600s ; garde externe, sorties neuves privées et refus des liens.
+Aucun nouveau détecteur, changement de seuil, parcours d’archives, recalage de pixels, trajet ou traitement COM-01.
+Tester d’abord sur un nouveau cas fictif sans symétrie régulière, avec vrais identifiants cachés à l’apparieur ; comparer après prédictions sauvegardées.
+Les catalogues réels sont déjà vus : résultat exploratoire, jamais validation réservée. Publier les sources avant calcul réel.
+Version `0.17.0-alpha.44` / `0.17.0a44`, sans tag/release ; guide FR/EN, revue, PR et synchronisation locale.
+
+## REG-03 : résultat et prochaine porte
+
+**Appariement livré ; un modèle conditionnel satisfait les six portes, ensemble encore insuffisant.**
+Les identités géométriques et les groupes sont enregistrés avant ajustement ; aucun témoin ne règle le modèle.
+Les positions de contrôle ont participé à l’attribution des paires ; l’indépendance des identités n’est pas démontrée.
+Les autres comparaisons restent refusées. Aucun nouveau FITS, recalage de pixels ou traitement COM-01.
+
+**Suite proposée REG-04, non exécutée :** examiner les correspondances manquantes et ambiguës depuis les catalogues et votes conservés.
+Préparer un essai distinct seulement si des positions réellement mesurées peuvent fournir assez de paires, avec les mêmes seuils.
+Fixer toute nouvelle règle avant l’essai et la vérifier sur un nouveau témoin fictif réservé ; ne pas forcer les paires.
+Conserver le choix de référence et les résultats REG-03. Une compatibilité géométrique ne confirme aucune identité physique.
 
 ## REG-02 — sélection stellaire locale distincte, 1er janvier 2027
 
@@ -47,7 +94,7 @@ Le profil local augmente les effectifs retenus sur l’essai fixé, avec entrée
 La référence ne remplit pas la porte nécessaire ; conserver COM-01 bloqué.
 Les centres mesurés ne sont pas des identités stellaires communes confirmées.
 
-**Suite proposée REG-03, non exécutée :** définir un contrat d’appariement et de référence à partir des catalogues enregistrés.
+**REG-03 autorisé puis livré ci-dessus :** définir un contrat d’appariement et de référence à partir des catalogues enregistrés.
 Évaluer d’abord la capacité d’une référence et des groupes d’apprentissage/contrôle disjoints, en conservant les minima 20+10.
 Ne pas modifier la partition REG-02 après son résultat. Toute autre règle aura un contrat distinct et une validation réservée.
 Un résultat sur des images déjà vues reste exploratoire. Aucun succès de récupération naturelle n’est établi ici.
@@ -143,7 +190,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 et REG-02 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01, REG-02 et REG-03 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

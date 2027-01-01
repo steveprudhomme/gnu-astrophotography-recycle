@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.44 — référence et appariement géométrique, 1er janvier 2027
+
+- Publier le plan avant code et les sources avant l’essai réel JSON ; préserver les moteurs et seuils historiques.
+- Choisir une référence avant appariement, sans solution de secours selon le résultat.
+- Apparier par votes de triangles, conserver les ambiguïtés et réserver dix contrôles avant un seul ajustement.
+- Réussir 72 tests ciblés et historiques ; retrouver 59 correspondances fictives exactes sur 60 positions connues.
+- Terminer le calcul réel sous garde, sans FITS ; un modèle conditionnel satisfait les six portes, les autres comparaisons restent refusées.
+- Conserver les limites d’identité et de sélection ; COM-01 reste non exécuté. Les détails et matrices réels restent privés.
+- Ajouter le guide illustré FR/EN et le chapitre 109 ; préserver les 108 chapitres précédents.
+
 ## 0.17.0-alpha.43 — sélection stellaire à fond local, 1er janvier 2027
 
 - Publier le contrat et les sources avant l’essai réel ; conserver les moteurs et critères historiques.

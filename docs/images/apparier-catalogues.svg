@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1060" viewBox="0 0 760 1060" role="img" aria-labelledby="title desc">
+<title id="title">Appariement géométrique conditionnel / Conditional geometric pairing</title>
+<desc id="desc">Schéma conceptuel sans observation. La référence est choisie avant appariement par effectif et répartition, sans repli selon le résultat. Des triangles de centres mesurés votent pour des paires. Seuls les maxima mutuels uniques sont retenus ; les égalités restent ambiguës. Une nouvelle partition réserve dix contrôles avant le modèle et ne change pas la partition REG-02. L’apprentissage seul ajuste le modèle ; les témoins le contrôlent. Leurs positions ont toutefois participé à l’attribution géométrique. Aucun résultat ne prouve une identité physique indépendante ou une estimation sans biais de sélection. / Conceptual diagram without observations. Count and coverage choose the reference before matching, without result-based fallback. Triangles of measured centres vote for pairs. Only unique mutual maxima are retained; ties stay ambiguous. A new partition reserves ten controls before the model without changing the REG-02 partition. Training alone fits the model; controls check it. Their positions nevertheless participated in geometric assignment. No result proves independent physical identity or an assessment free of selection bias.</desc>
+<rect width="760" height="1060" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Apparier n’identifie pas une étoile</text>
+<text x="34" y="80" font-size="26">Pairing does not identify a star</text>
+<rect x="34" y="113" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="147" font-size="23" font-weight="bold">1. Référence / Reference</text>
+<text x="54" y="184" font-size="21">Plus grand catalogue éligible / Largest eligible catalogue</text>
+<text x="54" y="216" font-size="21">Avant appariement / Before matching</text>
+<line x1="380" y1="249" x2="380" y2="267" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="273" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="307" font-size="23" font-weight="bold">2. Votes de triangles / Triangle votes</text>
+<text x="54" y="344" font-size="21">80 centres ; 1000 triangles (max)</text>
+<text x="54" y="376" font-size="18">Écart des longueurs ≤ 2 pixels / Side length difference ≤ 2 pixels</text>
+<line x1="380" y1="409" x2="380" y2="427" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="433" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="467" font-size="23" font-weight="bold">3. Maxima mutuels / Mutual maxima</text>
+<text x="54" y="504" font-size="21">Uniques dans les deux sens / Unique in both directions</text>
+<text x="54" y="536" font-size="21">Égalités gardées hors paires / Ties kept out of pairs</text>
+<line x1="380" y1="569" x2="380" y2="587" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="593" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="627" font-size="23" font-weight="bold">4. Nouvelle partition / New partition</text>
+<text x="54" y="664" font-size="21">10 témoins ; reste apprentissage</text>
+<text x="54" y="696" font-size="21">10 controls; remaining pairs for training</text>
+<line x1="380" y1="729" x2="380" y2="747" stroke="#193e57" stroke-width="4"/>
+<rect x="34" y="753" width="692" height="132" rx="14" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="787" font-size="23" font-weight="bold">5. Modèle et contrôles / Model and checks</text>
+<text x="54" y="824" font-size="21">Ajuster sur apprentissage, puis contrôler</text>
+<text x="54" y="856" font-size="21">Fit from training, then check</text>
+<text x="34" y="936" font-size="23" font-weight="bold">Les témoins ont participé à l’attribution</text>
+<text x="34" y="974">Controls participated in pair assignment</text>
+<text x="34" y="1023" font-size="18">Schéma conceptuel, sans résultat / Conceptual diagram, no result</text>
+</g></svg>

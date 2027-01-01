@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-03: `0.17.0-alpha.44` / `0.17.0a44`.** Separate internal geometric-pairing component with ten reserved controls. 72 tests pass. One conditional real model satisfies six criteria; overall coverage remains insufficient. No FITS, threshold change, new `gar` command, COM-01 processing, tag or release. FR/EN guide and chapter 109.
+
 **REG-02: `0.17.0-alpha.43` / `0.17.0a43`.** Separate internal local-background stellar-selection profile. Factor 5 retained, different statistic; historical engines intact. 72 tests pass. Real catalogues measured, insufficient reference, no qualified matching or registration. FR/EN guide and chapter 108. No new `gar` command, tag or release.
 
 **REG-01: `0.17.0-alpha.42` / `0.17.0a42`.** Separate internal registration component using declared pairs, with controls excluded from fitting and six historical criteria retained. 50 fictional and historical tests pass. Real JSON count check: necessary stop before fitting; COM-01 remains blocked. No new FITS access, threshold change, new `gar` command, tag or release.
