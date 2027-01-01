@@ -9,6 +9,47 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-10 — rejeu borné du recalage historique, 1er janvier 2027
+
+Mandat : exécuter un seul rejeu de recalage sur les huit copies REG-09, sans USB, nouvelle fenêtre ou recherche de mobiles. Guide Google Drive relu.
+Objectif : mesurer les centres stellaires puis vérifier les sept recalages vers la première pose avec les fonctions historiques inchangées.
+Livrables : contrôles d’entrées, catalogues de détection, sept résultats ou refus, comparaison aux modèles conservés et preuves de ressources.
+Critère de fin : huit poses comptabilisées, chaque essai et refus conservé, comparaison tracée ; aucun succès imposé ou réglage après résultat.
+Responsable : coordinateur ; agent documentaire pour les cinq supports attribués.
+
+- [ ] REG-10-A — Publier ce plan et vérifier son commit distant avant code.
+- [ ] REG-10-B — Coordinateur : `src/gar/registration_replay.py`, détection/recalage historiques, refus explicites et comparaison après gel des résultats.
+- [ ] REG-10-C — Coordinateur : `tests/test_registration_replay.py`, vraie géométrie fictive, référence, seuils, exceptions et absence d’influence du cache.
+- [ ] REG-10-D — Coordinateur : `examples/registration_replay_demo.py`, huit FITS synthétiques étoilés, déplacements connus à part et démonstration native.
+- [ ] REG-10-E — Coordinateur : `examples/run_registration_replay.py`, `tests/test_run_registration_replay.py`, quatre JSON scellés, copies explicites et sorties privées avec progression.
+- [ ] REG-10-F — Agent documentaire : `docs/REJEU-RECALAGE-HISTORIQUE.md`, miroir EN, chapitre 116 des deux tutoriels et `docs/images/rejeu-recalage-historique.svg`.
+- [ ] REG-10-G — Coordinateur : sources testées publiées avant essai réel sous garde, bilan FR/EN, SemVer, revue, PR et synchronisation GitHub.
+
+EX-10-1 : vérifier contrat REG-09, rapport de préparation, manifeste de préparation et rapport historique de la seule fenêtre sélectionnée.
+Conserver leurs empreintes, les huit identités SHA-256:HDU0, chemins, ordre, métadonnées et première référence ; aucune substitution.
+Le contrat REG-09 reste `sealed_not_executed` dans l’historique : le mandat REG-10 autorise ce nouveau rejeu sans modifier l’ancien fichier.
+Lire au plus8 Mio par JSON et32 Mio cumulés ; copies locales régulières sans liens,32 Mio chacune et256 Mio cumulés.
+Vérifier les empreintes des copies avant/après et les cartes d’en-tête attendues avant le premier décodage.
+EX-10-2 : utiliser `_load_images` et son précontrôle de chargement historiques inchangés ; décoder chaque copie une seule fois.
+Ce chargeur ouvre une fois chaque en-tête pour contrôle, puis une fois chaque FITS pour ses pixels ; aucune écriture FITS.
+Vérifier les dimensions natives communes et le budget historique de chargement avant toute allocation de pixels.
+EX-10-3 : appeler `gar.registration.detect` une fois par pose, sans changer paramètres ou ordre de luminosité.
+Conserver centres natifs et statistiques de chaque détection. Une détection refusée bloque les ajustements ; aucune reprise avec un autre profil.
+Si les huit détections réussissent, appeler `gar.archive_processing.fit_registration` une fois pour chacune des sept autres poses.
+La première pose reste une identité de référence, jamais un contrôle réussi. Aucun modèle conservé ne fournit le nouveau calcul.
+Les sept essais sont indépendants et prévus : garder une exception par pose sans essayer une seconde hypothèse de profil ou référence.
+Toute erreur de ressources interrompt la mission ; les états encore non exécutés restent visibles dans la progression.
+Conserver les six critères20/10,0,75/1,5 pixel,six cellules,quatre quadrants, rayon3 pixels,80 centres et1000 hypothèses.
+Ne jamais appeler `process_window`, les détecteurs de mobiles, les catalogues externes, l’interpolation de pixels ou COM-01.
+EX-10-4 : figer les sept nouveaux résultats avant de comparer au rapport historique de cette même fenêtre.
+Rapporter égalité exacte, différences numériques maximales et changements de verdict, sans sélectionner le meilleur résultat ou remplacer l’ancien.
+Une réussite des six critères concerne le recalage relatif stellaire ; elle ne qualifie ni UTC, astrométrie absolue ou objet naturel.
+T-10-1 vérifie EX-10-1/2 par refus avant pixels, empreintes, budget et compte de décodages sur FITS fictifs.
+T-10-2 vérifie EX-10-3/4 par transformations fictives connues, contrôles exclus du fit historique, refus, cache modifié sans effet et compte des appels.
+Garder progression et rapports réels dans `local/` ignoré ; tests et schéma publics entièrement fictifs, documentation et commentaires FR/EN.
+Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; arrêt explicite sans relance automatique.
+Version prévue `0.17.0-alpha.51` / `0.17.0a51`, sans nouvelle commande publique `gar`, tag ou release.
+
 ## REG-09 — vérifier les copies et sceller le rejeu, 1er janvier 2027
 
 Mandat : copies locales uniquement, sans USB, écriture sur les FITS ou réseau d’analyse. Guide Google Drive relu.
