@@ -9,6 +9,35 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-01 — controlled registration contract, 30 December 2026
+
+Authorized mandate: local copies only, no USB; historical engines and thresholds unchanged.
+Google Drive project guide reread: objective, deliverable, acceptance, steps, assignment and limits.
+Objective: prevent registration without sufficient controls from being presented as usable.
+Deliverables: separate module, fictional tests, reproducible example, private JSON assessment of seven S36 models and illustrated FR/EN tutorial.
+Acceptance: controlled model under the six existing criteria, or explicit stop before fitting when a necessary condition fails.
+Passing a necessary condition never qualifies a model by itself.
+
+- [ ] REG-01-A — Coordinator: publish this plan and verify its remote commit before code.
+- [ ] REG-01-B — Coordinator: `src/gar/controlled_registration.py`, independently supplied pairs; unique source and reference identifiers, disjoint groups.
+- [ ] REG-01-C — Coordinator: `tests/test_controlled_registration.py`, fictional recovery, perturbed controls, counts, geometry, invalid input and leakage tests.
+- [ ] REG-01-D — Coordinator: `examples/controlled_registration_demo.py`, deterministic fictional example; new reports only in a fresh directory.
+- [ ] REG-01-E — Coordinator: assess counts from retained S36 model-index JSON, without FITS, new catalogue or new detection.
+- [ ] REG-01-F — Dedicated documentation agent: FR/EN `docs/RECALAGE-CONTROLE.md`, chapter 107 and fictional diagram; coordinator for version, README, CHANGELOG and publication.
+
+Contract fixed before code: rigid rotation/translation fitted only to training pairs declared before calculation.
+Controls select neither model, variant nor parameters. No control is discarded after results.
+Retain `CRITERIA`: 20 training matches, 10 controls, median ≤0.75 pixel, p95 ≤1.5 pixels, six cells and four quadrants.
+Preserve all detectors, brightness thresholds, masks, engines and historical data.
+The new module is neither a detector, automatic matcher nor `gar` command; supplied pairs remain an assumption to verify.
+Before fitting, require unique finite pairs inside both images, non-collinear geometry and spatially distributed controls.
+Pairs derived from the evaluated model do not constitute independent truth.
+Real reading is limited to `local/s2d36-control/comet-real/trial.json`, hashed before and after; no new FITS reading is needed.
+Detection-index count bounds possible matches: fewer than 30 stars excludes any 20+10 partition.
+The report separates a necessary bound, measured model and qualification; reference identity and missing metrics stay distinct.
+Never reconstruct positions from the model to manufacture controls. COM-01 and the archive survey do not run.
+Target version `0.17.0-alpha.42` / `0.17.0a42`; no tag or release. Review, publication through PR and local synchronization.
+
 ## 1. Read this roadmap
 
 A **frame** is an image taken during an exposure.

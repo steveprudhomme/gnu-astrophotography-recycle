@@ -9,6 +9,35 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-01 — contrat de recalage contrôlé, 30 décembre 2026
+
+Mandat autorisé : copies locales uniquement, sans USB ; moteurs et seuils historiques inchangés.
+Guide de projet Google Drive relu : objectif, livrable, acceptation, étapes, attribution et limites.
+Objectif : empêcher qu’un recalage sans témoins suffisants soit présenté comme utilisable.
+Livrables : module distinct, tests fictifs, exemple reproductible, bilan JSON privé des sept modèles S36 et tutoriel illustré FR/EN.
+Critère de fin : modèle contrôlé selon les six critères existants, ou arrêt explicite avant ajustement si une condition nécessaire échoue.
+Une condition nécessaire réussie ne suffit jamais à qualifier un modèle.
+
+- [ ] REG-01-A — Coordinateur : publier ce plan et vérifier son commit distant avant code.
+- [ ] REG-01-B — Coordinateur : `src/gar/controlled_registration.py`, contrat de paires fournies indépendamment ; identifiants source et référence uniques, groupes disjoints.
+- [ ] REG-01-C — Coordinateur : `tests/test_controlled_registration.py`, cas fictifs de récupération, témoins perturbés, effectifs, géométrie, données invalides et absence de fuite.
+- [ ] REG-01-D — Coordinateur : `examples/controlled_registration_demo.py`, exemple fictif déterministe ; nouveaux rapports uniquement dans un dossier neuf.
+- [ ] REG-01-E — Coordinateur : évaluer les effectifs depuis les indices des sept modèles JSON S36 conservés, sans FITS, nouveau catalogue ou nouvelle détection.
+- [ ] REG-01-F — Agent documentaire dédié : guide FR/EN `docs/RECALAGE-CONTROLE.md`, chapitre 107 et schéma fictif ; coordinateur pour version, README, CHANGELOG et publication.
+
+Contrat fixé avant code : ajustement rigide rotation/translation depuis les seules paires d’apprentissage déclarées avant calcul.
+Les témoins ne choisissent ni modèle, ni variante, ni paramètres. Aucun rejet de témoin après résultat.
+Conserver `CRITERIA` : 20 associations d’apprentissage, 10 contrôles, médiane ≤0,75 pixel, p95 ≤1,5 pixel, six cases et quatre quadrants.
+Conserver tous les détecteurs, seuils de luminosité, masques, moteurs et données historiques.
+Le nouveau module n’est ni un détecteur, un apparieur automatique, ni une commande `gar` ; les paires fournies restent une hypothèse à vérifier.
+Avant ajustement, exiger des paires uniques, finies, dans les deux images, non colinéaires et des témoins spatialement répartis.
+Une source de paires issue du modèle évalué ne constitue pas une vérité indépendante.
+Lecture réelle limitée à `local/s2d36-control/comet-real/trial.json`, avec empreinte avant/après ; aucune nouvelle lecture FITS nécessaire.
+Le nombre d’indices détectés borne le nombre de correspondances possibles : moins de 30 étoiles exclut toute partition 20+10.
+Le rapport sépare borne nécessaire, modèle mesuré et qualification ; identité de référence et métriques manquantes restent distinctes.
+Ne pas reconstruire les positions depuis le modèle pour fabriquer des témoins. COM-01 et la fouille ne sont pas lancés.
+Version visée `0.17.0-alpha.42` / `0.17.0a42` ; pas de tag ou release. Revue, publication par PR et synchronisation locale.
+
 ## 1. Lire cette feuille
 
 Une **pose** est une image prise pendant une exposition.
