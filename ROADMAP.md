@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.49` / `0.17.0a49`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.50` / `0.17.0a50`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -17,13 +17,13 @@ Livrables : résolution des identités, empreintes avant/après, comparaison des
 Critère de fin : huit copies conformes et contrat privé vérifié, ou toutes les raisons de blocage conservées ; aucun recalage requis.
 Responsable : coordinateur ; agent documentaire pour les cinq supports attribués ci-dessous.
 
-- [ ] REG-09-A — Publier le plan et vérifier son commit distant avant code.
-- [ ] REG-09-B — Coordinateur : `src/gar/replay_contract.py`, résolution des identités, compatibilité des métadonnées et contrat distinct sans fit.
-- [ ] REG-09-C — Coordinateur : `tests/test_replay_contract.py`, faux manifestes, conflits, références, métadonnées, temps déclarés et arrêts.
-- [ ] REG-09-D — Coordinateur : `examples/replay_contract_demo.py`, huit FITS entièrement fictifs, vérification d’en-têtes sans décodage de pixels.
-- [ ] REG-09-E — Coordinateur : `examples/prepare_local_replay.py`, `tests/test_prepare_local_replay.py`, manifeste scellé, chemins limités et vérification réelle bornée.
-- [ ] REG-09-F — Agent documentaire : `docs/CONTRAT-REJEU-LOCAL.md`, miroir EN, chapitre 115 des deux tutoriels et `docs/images/contrat-rejeu-local.svg`.
-- [ ] REG-09-G — Coordinateur : sources publiées avant vérification réelle, garde, preuves privées, SemVer, revue, PR et synchronisation GitHub.
+- [x] REG-09-A — Publier le plan et vérifier son commit distant avant code.
+- [x] REG-09-B — Coordinateur : `src/gar/replay_contract.py`, résolution des identités, compatibilité des métadonnées et contrat distinct sans fit.
+- [x] REG-09-C — Coordinateur : `tests/test_replay_contract.py`, faux manifestes, conflits, références, métadonnées, temps déclarés et arrêts.
+- [x] REG-09-D — Coordinateur : `examples/replay_contract_demo.py`, huit FITS entièrement fictifs, vérification d’en-têtes sans décodage de pixels.
+- [x] REG-09-E — Coordinateur : `examples/prepare_local_replay.py`, `tests/test_prepare_local_replay.py`, manifeste scellé, chemins limités et vérification réelle bornée.
+- [x] REG-09-F — Agent documentaire : `docs/CONTRAT-REJEU-LOCAL.md`, miroir EN, chapitre 115 des deux tutoriels et `docs/images/contrat-rejeu-local.svg`.
+- [x] REG-09-G — Coordinateur : sources publiées avant vérification réelle, garde, preuves privées, SemVer, revue, PR et synchronisation GitHub.
 
 EX-09-1 : conserver la sélection, l’ordre, la fenêtre et la référence REG-08 ; aucune substitution après résultat.
 Entrées JSON scellées : résultat et manifeste REG-08, checkpoint et rapport de la fenêtre retenue, deux worksets locaux explicitement connus.
@@ -51,6 +51,20 @@ T-09-2 vérifie EX-09-2/3 sur FITS synthétiques : hachages intacts, métadonné
 T-09-3 vérifie EX-09-4 par paramètres/source figés, contrat cohérent, aucun fit et conservation des anciens résultats.
 Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio. Rapports et détails réels privés dans `local/`.
 Version prévue `0.17.0-alpha.50` / `0.17.0a50`, sans nouvelle commande publique `gar`, tag ou release.
+
+## REG-09 : résultat et prochaine porte
+
+**Huit copies locales sélectionnées sont conformes ; le contrat de rejeu est scellé et non exécuté.**
+Les empreintes avant/après concordent, chaque en-tête a été ouvert une fois en lecture seule et les métadonnées correspondent au cache.
+La configuration et l’ordre des heures déclarées satisfont le contrat préparatoire ; une heure lisible ne qualifie pas UTC.
+Aucun pixel décodé, détecteur, fit ou recherche de mobile exécuté. Les matrices et résultats historiques restent intacts.
+307 tests ciblés et historiques passent. La vérification réelle surveillée est terminée sans USB ou réseau d’analyse.
+Chemins, en-têtes, identifiants et contrat réels restent privés ; seules des illustrations fictives sont publiées.
+Voir le [guide illustré REG-09](docs/CONTRAT-REJEU-LOCAL.md) et le chapitre 115 du tutoriel.
+
+**Suite proposée REG-10, non exécutée :** réaliser un seul rejeu borné du recalage sur ces huit copies vérifiées.
+Utiliser le contrat scellé, le détecteur/recalage historiques inchangés et la première pose comme référence ; conserver chaque refus.
+Cette documentation seule n’autorise ni recherche de mobiles, fouille générale ou COM-01.
 
 ## REG-08 — repérer des fenêtres locales documentées, 1er janvier 2027
 
@@ -105,7 +119,7 @@ Conserver chaque refus et un rapport volumineux non lu. L’exhaustivité concer
 250 tests ciblés et historiques passent. Entrées lues et sources historiques intactes ; aucun FITS, USB, fit ou COM-01.
 Voir le [guide illustré REG-08](docs/FENETRES-LOCALES-PREPAREES.md) et le chapitre 114 du tutoriel.
 
-**Suite proposée REG-09, non exécutée :** retrouver les identités des poses sélectionnées dans les manifestes locaux explicites.
+**REG-09 autorisé puis livré ci-dessus :** copies et en-têtes vérifiés, contrat de rejeu scellé sans exécution.
 Vérifier copies exactes, empreintes, HDU et compatibilité d’acquisition ; sceller ensuite un contrat de rejeu borné avant traitement d’image.
 Ne pas transporter un modèle en cache entre fenêtres ou déduire un UTC qualifié des dates déclarées.
 
@@ -530,7 +544,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-08 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-09 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

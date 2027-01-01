@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.49` / `0.17.0a49`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.50` / `0.17.0a50`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -17,13 +17,13 @@ Deliverables: identity resolution, before/after hashes, metadata comparison and 
 Acceptance: eight conforming copies and checked private contract, or retained blocking reasons; no registration required.
 Owner: coordinator; documentation agent for the five assigned supports below.
 
-- [ ] REG-09-A — Publish the plan and verify its remote commit before code.
-- [ ] REG-09-B — Coordinator: `src/gar/replay_contract.py`, identity resolution, metadata compatibility and separate contract without fitting.
-- [ ] REG-09-C — Coordinator: `tests/test_replay_contract.py`, fictional manifests, conflicts, references, metadata, declared times and refusals.
-- [ ] REG-09-D — Coordinator: `examples/replay_contract_demo.py`, eight fully fictional FITS files, header checks without pixel decoding.
-- [ ] REG-09-E — Coordinator: `examples/prepare_local_replay.py`, `tests/test_prepare_local_replay.py`, sealed manifest, restricted paths and bounded real verification.
-- [ ] REG-09-F — Documentation agent: `docs/CONTRAT-REJEU-LOCAL.md`, EN mirror, chapter115 in both tutorials and `docs/images/contrat-rejeu-local.svg`.
-- [ ] REG-09-G — Coordinator: sources published before real verification, guard, private evidence, SemVer, review, PR and GitHub synchronization.
+- [x] REG-09-A — Publish the plan and verify its remote commit before code.
+- [x] REG-09-B — Coordinator: `src/gar/replay_contract.py`, identity resolution, metadata compatibility and separate contract without fitting.
+- [x] REG-09-C — Coordinator: `tests/test_replay_contract.py`, fictional manifests, conflicts, references, metadata, declared times and refusals.
+- [x] REG-09-D — Coordinator: `examples/replay_contract_demo.py`, eight fully fictional FITS files, header checks without pixel decoding.
+- [x] REG-09-E — Coordinator: `examples/prepare_local_replay.py`, `tests/test_prepare_local_replay.py`, sealed manifest, restricted paths and bounded real verification.
+- [x] REG-09-F — Documentation agent: `docs/CONTRAT-REJEU-LOCAL.md`, EN mirror, chapter115 in both tutorials and `docs/images/contrat-rejeu-local.svg`.
+- [x] REG-09-G — Coordinator: sources published before real verification, guard, private evidence, SemVer, review, PR and GitHub synchronization.
 
 EX-09-1: retain REG-08 selection, order, window and reference; no substitution after results.
 Sealed JSON inputs: REG-08 result and manifest, selected checkpoint/window report, two explicitly known local worksets.
@@ -51,6 +51,20 @@ T-09-2 checks EX-09-2/3 on synthetic FITS: intact hashes, changed metadata, trun
 T-09-3 checks EX-09-4 through frozen parameters/sources, consistent contract, no fitting and retained historical outcomes.
 Retain guard: runtime≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB. Real reports and details private under `local/`.
 Planned version `0.17.0-alpha.50` / `0.17.0a50`, no new public `gar` command, tag or release.
+
+## REG-09: outcome and next gate
+
+**Eight selected local copies conform; the replay contract is sealed and unexecuted.**
+Hashes before/after agree, each header was opened once read-only, and metadata match their cache.
+Configuration and declared-time ordering satisfy the preparatory contract; readable times do not qualify UTC.
+No pixels decoded, detector, fit or moving-object search run. Historical matrices and outcomes stay intact.
+307 targeted and historical tests pass. The guarded real verification completed without USB or analysis network access.
+Real paths, headers, frame identifiers and contract remain private; only fictional illustrations are published.
+See the [illustrated REG-09 guide](docs/en/CONTRAT-REJEU-LOCAL.md) and tutorial chapter 115.
+
+**Proposed next step REG-10, not executed:** perform one bounded registration replay on these eight verified copies.
+Use the sealed contract, unchanged historical detector/registration and first-frame reference; retain every refusal.
+Admit no moving-object search, broad survey or COM-01 through this documentation alone.
 
 ## REG-08 — identify documented local windows, 1 January 2027
 
@@ -105,7 +119,7 @@ Retain every refusal and one oversized report as unread. Completeness is relativ
 250 targeted and historical tests pass. Read inputs and historical sources stay intact; no FITS, USB, fit or COM-01.
 See the [illustrated REG-08 guide](docs/en/FENETRES-LOCALES-PREPAREES.md) and tutorial chapter 114.
 
-**Proposed next step REG-09, not executed:** resolve the selected frame identities using explicit local manifests.
+**REG-09 authorized and delivered above:** copies and headers checked, replay contract sealed without execution.
 Check exact copies, hashes, HDUs and acquisition compatibility; then seal a separate bounded replay contract before image processing.
 Do not reuse a cached model from another window or infer qualified UTC from declared dates.
 
@@ -530,7 +544,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-08 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-09 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

@@ -13771,3 +13771,99 @@ Les refus REG-07 restent conservés ; aucun FITS, USB, nouveau modèle ou traite
 Le [suivi REG-08](../ROADMAP.md#reg-08--repérer-des-fenêtres-locales-documentées-1er-janvier-2027) conserve le contrat et la prochaine porte.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
 Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.
+
+
+# 115. Vérifier les copies et sceller le rejeu — REG-09
+
+**But.** Vérifier les huit copies retenues par REG-08 et préparer une recette de recalage reproductible.
+Une **pose** est une image prise pendant une exposition.
+Une **fenêtre** réunit ici huit poses déjà sélectionnées.
+Le [guide REG-09](CONTRAT-REJEU-LOCAL.md) donne les définitions, les règles et le dépannage.
+
+## 115.1 Comprendre les vérifications
+
+Un **manifeste** liste les fichiers autorisés et leurs empreintes attendues.
+Une **empreinte** est un résumé calculé des octets d’un fichier.
+Le **HDU primaire** est la première partie du FITS ; il porte ici le numéro `0`.
+L’**en-tête** conserve les renseignements sur l’acquisition.
+
+![Schéma fictif : huit copies locales, empreintes et en-têtes, compatibilité, puis contrat scellé ou arrêt](images/contrat-rejeu-local.svg)
+
+**Sans image.** Les huit copies entrent dans une vérification d’identité et d’en-têtes.
+Le programme examine la configuration et l’ordre déclaré des poses.
+Un accord prépare une recette ; un désaccord conserve son motif de blocage.
+La recette ne lance aucun calcul sur les pixels.
+Le dessin ne représente aucune photo ou sortie réelle.
+
+REG-09 lit les octets pour les empreintes et ouvre chaque en-tête une fois en lecture seule.
+Il ne décode pas les valeurs des pixels et n’accède pas à `.data`.
+Les anciens chemins source restent des étiquettes ; aucun accès USB n’est utilisé.
+
+## 115.2 Refaire l’exercice fictif
+
+**Prérequis.** Une copie locale du dépôt, PowerShell et l’environnement Python du [guide d’installation](../INSTALL.md).
+Utiliser la racine du dépôt comme dossier de départ.
+Le dossier de sortie doit être neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/replay_contract_demo.py --output local/reg09-demo
+```
+
+**Résultat attendu.** `local/reg09-demo` contient huit FITS entièrement fictifs et les preuves de leur vérification.
+Le code attendu est `0` si le contrat est prêt, ou `2` si la préparation reste bloquée.
+Ce code n’atteste aucune découverte scientifique.
+Les pixels et métriques fictifs sont des entrées déclarées, sans détecteur ou ajustement.
+Les résultats se trouvent sous `prepared/`, séparés des FITS fictifs sous `inputs/copies/`.
+
+2. Ouvrir le résultat sauvegardé.
+
+```powershell
+Get-Content -LiteralPath local/reg09-demo/prepared/result.json
+```
+
+**Résultat attendu.** Les copies conservent leurs empreintes et leurs métadonnées sont comparées aux cartes en cache.
+Un blocage conserve sa raison ; aucune pose n’est remplacée pour poursuivre.
+
+3. Si l’état vaut `ready_for_future_replay`, afficher l’empreinte du contrat.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg09-demo/prepared/contract.json
+```
+
+**Résultat attendu.** Le champ `Hash` correspond à `contract_sha256`, sans tenir compte des majuscules.
+Ne pas remplacer l’empreinte attendue en cas de différence.
+
+4. Comparer les limites du contrat avec le guide.
+
+**Résultat attendu.** Les huit poses, leur ordre, la référence et les paramètres historiques restent figés.
+Aucun détecteur ou ajustement n’a été exécuté.
+
+## 115.3 Respecter la portée du résultat
+
+Une heure déclarée lisible ne qualifie pas l’horloge ou UTC.
+Les temps doivent être croissants, sur une même date déclarée, avec des écarts au plus égaux à `1800` secondes.
+Une copie conforme ne prouve pas une identité stellaire ou un recalage valide.
+
+Un contrat prêt conserve une recette pour une prochaine étape distincte.
+Les six critères et le plafond de `1000` hypothèses restent inchangés.
+Aucune recherche de candidat ou exécution de COM-01 n’a lieu dans REG-09.
+**Préparation terminée ; les `307` tests ciblés et historiques passent.**
+Les huit copies sont retrouvées par empreinte et HDU primaire `0` dans les manifestes locaux.
+Leurs huit en-têtes sont conformes aux cartes conservées et à la configuration attendue.
+L’ordre, la date déclarée et les écarts entre poses satisfont le contrat.
+Les copies et la chaîne JSON restent identiques.
+
+Le résultat vaut `ready_for_future_replay`, sans motif de blocage.
+Le contrat vaut `sealed_not_executed` et son empreinte est vérifiée.
+Aucun pixel n’est décodé, aucun ajustement n’est exécuté et aucune écriture FITS ou lecture USB n’a lieu.
+Les détails réels restent privés ; UTC, matrices et astrométrie restent non qualifiés.
+
+**Suite proposée REG-10, non exécutée.** Rejouer une seule fenêtre bornée depuis le contrat scellé.
+Conserver les fonctions historiques `detect` et `fit_registration`, leurs paramètres et les refus.
+Aucune recherche de mobile ou exécution de COM-01 ne ferait partie de cet essai.
+
+Le [suivi REG-09](../ROADMAP.md#reg-09--vérifier-les-copies-et-sceller-le-rejeu-1er-janvier-2027) conserve le contrat et la prochaine porte.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
+Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.

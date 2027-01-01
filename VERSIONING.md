@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-09 : `0.17.0-alpha.50` / `0.17.0a50`.** Composant distinct de vérification des copies et en-têtes. 307 tests passent ; huit copies conformes, contrat scellé sans rejeu. Aucun décodage de pixels, fit, changement de seuil/plafond ou résultat historique. Guide FR/EN et chapitre 115. Aucun tag ou release.
+
 **REG-08 : `0.17.0-alpha.49` / `0.17.0a49`.** Inventaire JSON borné et sélection préparatoire distincte, sans FITS ou fit. 250 tests passent ; une fenêtre de huit poses est proposée depuis ses preuves enregistrées, copies et métadonnées restant à vérifier. Un rapport volumineux reste non lu. Aucun seuil, plafond, commande `gar`, tag ou release changé. Guide FR/EN et chapitre 114.
 
 **REG-07 : `0.17.0-alpha.48` / `0.17.0a48`.** Diagnostic distinct de capacité exacte avant plafond. 193 tests passent ; les comparaisons refusées examinées restent sous 30 paires possibles, même avant sélection. Aucun nouveau fit ou modèle, seuil, plafond, commande `gar`, tag ou release. Guide FR/EN et chapitre 113.

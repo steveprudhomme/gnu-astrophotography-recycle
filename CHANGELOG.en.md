@@ -4,6 +4,17 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.50 — verified copies and sealed replay contract, 1 January 2027
+
+- Locate eight selected copies through local manifests, retaining aliases and matching hashes.
+- Verify raw bytes and open each FITS header once read-only, without decoding pixels.
+- Compare cached metadata, configuration and declared-time ordering; retain every incompatibility.
+- Seal a reproducible contract for a future bounded historical replay without executing it.
+- Pass 307 targeted and historical tests, then complete guarded real verification; copies and JSON inputs unchanged.
+- Preserve parameters, thresholds, caps and past outcomes; clock and registration remain unqualified.
+- Add FR/EN illustrated guide and chapter 115; preserve the previous 114 chapters.
+- Keep real details private; no USB access, new candidate, COM-01, tag or release.
+
 ## 0.17.0-alpha.49 — prepare a documented local window, 1 January 2027
 
 - Add a bounded JSON-evidence inventory without FITS reads or new fitting.
