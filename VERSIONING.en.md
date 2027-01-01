@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-04: `0.17.0-alpha.45` / `0.17.0a45`.** Exact vote audit and separate compatible-triangle profile with thresholds and cap retained. 99 tests pass. Real comparison gains neither pairs nor models; previous results stay intact. No FITS, new `gar` command, COM-01 processing, tag or release. FR/EN guide and chapter 110.
+
 **REG-03: `0.17.0-alpha.44` / `0.17.0a44`.** Separate internal geometric-pairing component with ten reserved controls. 72 tests pass. One conditional real model satisfies six criteria; overall coverage remains insufficient. No FITS, threshold change, new `gar` command, COM-01 processing, tag or release. FR/EN guide and chapter 109.
 
 **REG-02: `0.17.0-alpha.43` / `0.17.0a43`.** Separate internal local-background stellar-selection profile. Factor 5 retained, different statistic; historical engines intact. 72 tests pass. Real catalogues measured, insufficient reference, no qualified matching or registration. FR/EN guide and chapter 108. No new `gar` command, tag or release.

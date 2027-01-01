@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.44](VERSION)**, équivalent Python `0.17.0a44`.
+**Version de développement : [0.17.0-alpha.45](VERSION)**, équivalent Python `0.17.0a45`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -25,6 +25,8 @@ Les [règles de rédaction](docs/REDACTION-ACCESSIBLE.md) guident les nouvelles 
 [Sélection stellaire locale REG-02](docs/SELECTION-ETOILES-LOCALES.md) : catalogues mesurés, facteur 5 conservé ; référence encore insuffisante pour le recalage.
 
 [Appariement géométrique REG-03](docs/APPARIER-CATALOGUES.md) : un modèle conditionnel satisfait les six critères ; la couverture reste insuffisante.
+
+[Audit des votes REG-04](docs/VOTES-TRIANGLES-COMPATIBLES.md) : comparaison sans gain de paires, avec seuils et résultats historiques conservés.
 
 ## Démarrer avec des données fictives
 
@@ -57,11 +59,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a44
+0.17.0a45
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.44`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.45`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

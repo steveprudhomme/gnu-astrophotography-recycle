@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.44` / `0.17.0a44`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.45` / `0.17.0a45`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -18,12 +18,12 @@ Acceptance: exactly reproduce REG-03 vote decisions, check the reserved fictiona
 Improvement is not required to complete the trial; regressions and unknowns are retained.
 Owner: coordinator; documentation agent on the assigned supports below.
 
-- [ ] REG-04-A — Publish the plan and verify the remote commit before code.
-- [ ] REG-04-B — Coordinator: `src/gar/catalogue_pairing_all.py`, saved-maxima audit and separate compatible-triangle profile.
-- [ ] REG-04-C — Coordinator: `tests/test_catalogue_pairing_all.py`, ambiguities, orientation, deterministic cap, new fictional control and refusals.
-- [ ] REG-04-D — Coordinator: `examples/catalogue_pairing_all_demo.py`, predictions before comparison with known fictional identities.
-- [ ] REG-04-E — Coordinator: `examples/run_catalogue_pairing_all.py`, two sealed JSON inputs, sources published before real calculation, resource guard and new private outcomes.
-- [ ] REG-04-F — Documentation agent: `docs/VOTES-TRIANGLES-COMPATIBLES.md`, EN mirror, chapter110 in both tutorials and `docs/images/votes-triangles-compatibles.svg`; coordinator for version and publication.
+- [x] REG-04-A — Publish the plan and verify the remote commit before code.
+- [x] REG-04-B — Coordinator: `src/gar/catalogue_pairing_all.py`, saved-maxima audit and separate compatible-triangle profile.
+- [x] REG-04-C — Coordinator: `tests/test_catalogue_pairing_all.py`, ambiguities, orientation, deterministic cap, new fictional control and refusals.
+- [x] REG-04-D — Coordinator: `examples/catalogue_pairing_all_demo.py`, predictions before comparison with known fictional identities.
+- [x] REG-04-E — Coordinator: `examples/run_catalogue_pairing_all.py`, two sealed JSON inputs, sources published before real calculation, resource guard and new private outcomes.
+- [x] REG-04-F — Documentation agent: `docs/VOTES-TRIANGLES-COMPATIBLES.md`, EN mirror, chapter110 in both tutorials and `docs/images/votes-triangles-compatibles.svg`; coordinator for version and publication.
 
 Audit: reproduce unique mutual maxima from saved matrices without refitting past models.
 Classify each considered centre: no vote, tied row maximum, tied column maximum, nonreciprocity or retained pair.
@@ -43,6 +43,19 @@ Inputs: `local/reg02-control/real-v2/catalogues/report.json` and `local/reg03-co
 Seal inputs and sources before calculation. No new centre, pixel, track or COM-01 processing; real details and matrices stay private.
 Guard: runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB; new outputs under `local/`, no links.
 Version `0.17.0-alpha.45` / `0.17.0a45`, no tag/release; FR/EN guide, review, PR publication and local synchronization.
+
+## REG-04: outcome and next gate
+
+**Audit delivered; variant yields no pair or model gain on the fixed trial.**
+REG-03 decisions are reproduced exactly. The conditional model, refusals and partitions remain unchanged.
+Lack of retained votes dominates misses; it proves neither absence of a star nor a unique cause.
+The candidate budget is reached in the tested comparisons; votes can change without changing retained pairs.
+No method was tuned after results. COM-01 remains unexecuted, without FITS or USB.
+
+**Proposed next step REG-05, not executed:** trace centre support before and after the candidate cap, without a new model.
+Distinguish incompatible geometry, triangle filtering and support lost during candidate selection.
+Preserve thresholds, cap and REG-03/04 results. Any different budget allocation requires its contract before a trial.
+Never fill a missing pair with a model-predicted position.
 
 ## REG-03 — reference and measured pairs, 1 January 2027
 
@@ -86,7 +99,7 @@ Geometric identities and groups are recorded before fitting; no control tunes th
 Control positions participated in pair assignment; identity independence is not demonstrated.
 Other comparisons remain refused. No new FITS, pixel resampling or COM-01 processing.
 
-**Proposed next step REG-04, not executed:** examine missing and ambiguous correspondences from retained catalogues and votes.
+**REG-04 authorized and delivered above:** examine missing and ambiguous correspondences from retained catalogues and votes.
 Prepare a separate trial only if actually measured positions can supply enough pairs under unchanged thresholds.
 Fix any new rule before the trial and check it on a new reserved fictional control; never force pairs.
 Preserve reference choice and REG-03 results. Geometric compatibility confirms no physical identity.
@@ -225,7 +238,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01, REG-02 and REG-03 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-04 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.
