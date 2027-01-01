@@ -4,6 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.43 — sélection stellaire à fond local, 1er janvier 2027
+
+- Publier le contrat et les sources avant l’essai réel ; conserver les moteurs et critères historiques.
+- Ajouter un profil séparé de fond/bruit local, facteur de détection 5 et filtres historiques conservés ; statistique différente explicitée.
+- Réussir 72 tests fictifs et historiques, dont le refus d’entrées avant pixels ; conserver un témoin fictif faible non récupéré.
+- Terminer l’essai borné sur les huit copies choisies, empreintes intactes, une ouverture FITS par pose et gardes satisfaites.
+- Conserver les catalogues privés et le gain d’effectifs ; référence insuffisante, aucun appariement, recalage ou COM-01.
+- Ajouter le guide illustré FR/EN et le chapitre 108, avec 107 chapitres précédents préservés.
+
 ## 0.17.0-alpha.42 — recalage contrôlé distinct, 1er janvier 2027
 
 - Publier le contrat REG-01 avant code ; préserver moteurs, détecteurs, seuils et anciens résultats.

@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.42` / `0.17.0a42`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.43` / `0.17.0a43`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -17,12 +17,12 @@ Deliverables: measured-centre catalogues, historical comparison, predefined spat
 Acceptance: reproducible positions and an explicit count/coverage gate, or documented refusal. Eligibility proves no real pair identity.
 Owner: coordinator; documentation agent for the five assigned supports below.
 
-- [ ] REG-02-A — Publish this plan and verify the remote commit before code.
-- [ ] REG-02-B — Coordinator: `src/gar/local_star_selection.py`, separate local-background and noise-normalization profile; no historical change.
-- [ ] REG-02-C — Coordinator: `tests/test_local_star_selection.py`, known fictional stars, gradient, masks, saturation, low counts and reproducibility.
-- [ ] REG-02-D — Coordinator: `examples/local_star_selection_demo.py`, reproducible fictional workshop; test before real images.
-- [ ] REG-02-E — Coordinator: `examples/run_local_star_selection.py` ; private manifest of only eight S36 paths, before/after hashes, budgets, private catalogues and per-frame outcomes.
-- [ ] REG-02-F — Documentation agent: `docs/SELECTION-ETOILES-LOCALES.md`, EN mirror, chapter108 in both tutorials and `docs/images/selection-etoiles-locales.svg`; coordinator for version and publication.
+- [x] REG-02-A — Publish this plan and verify the remote commit before code.
+- [x] REG-02-B — Coordinator: `src/gar/local_star_selection.py`, separate local-background and noise-normalization profile; no historical change.
+- [x] REG-02-C — Coordinator: `tests/test_local_star_selection.py`, known fictional stars, gradient, masks, saturation, low counts and reproducibility.
+- [x] REG-02-D — Coordinator: `examples/local_star_selection_demo.py`, reproducible fictional workshop; test before real images.
+- [x] REG-02-E — Coordinator: `examples/run_local_star_selection.py` ; private manifest of only eight S36 paths, before/after hashes, budgets, private catalogues and per-frame outcomes.
+- [x] REG-02-F — Documentation agent: `docs/SELECTION-ETOILES-LOCALES.md`, EN mirror, chapter108 in both tutorials and `docs/images/selection-etoiles-locales.svg`; coordinator for version and publication.
 
 Fixed contract:2×2 block mean, nonfinite or≥65000 pixels masked, DAO FWHM2, separation4 reduced cells, threshold5.
 The historical profile remains a comparison without tuning. The new profile subtracts Background2D and divides by its local noise.
@@ -39,6 +39,18 @@ At most one native plane in memory; total time≤600s, process memory<4GiB, free
 Reject links, paths outside `local/`, existing outputs or inconsistent hashes. No archive or external-media traversal.
 Publish sources before the real trial. New details, pixel positions and real media remain private; public illustrations are fictional.
 Target version `0.17.0-alpha.43` / `0.17.0a43`, no tag/release. Review and publish through PR, then synchronize copies.
+
+## REG-02: outcome and next gate
+
+**Local catalogues delivered; matching and registration unqualified.**
+The local profile increases retained counts on the fixed trial, with intact inputs and satisfied resource guards.
+The reference fails the necessary gate; keep COM-01 blocked.
+Measured centres are not confirmed shared stellar identities.
+
+**Proposed next step REG-03, not executed:** define a matching and reference contract using the saved catalogues.
+First assess reference capacity and disjoint training/control groups while retaining the 20+10 minima.
+Do not change the REG-02 partition after its result. Any different rule needs a separate contract and reserved validation.
+Results on previously seen images remain exploratory. No natural-recovery success is established here.
 
 ## REG-01 — controlled registration contract, 1 January 2027
 
@@ -77,7 +89,7 @@ Count assessment from S36 JSON excludes every partition satisfying the two uncha
 The new component cannot create missing stars. COM-01 remains closed.
 A successful fictional transformation qualifies no real image.
 
-**Proposed next step REG-02, not executed:** prepare an independent stellar selection with actually measured stars before a new registration contract.
+**REG-02 authorized and delivered above:** prepare an independent stellar selection with actually measured stars before a new registration contract.
 Check whether enough spatially distributed pairs can be obtained while preserving historical engines and thresholds.
 A model must not manufacture expected positions for its own controls.
 If the images cannot supply this evidence, retain their unavailable status for this specific contract.
@@ -131,7 +143,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 delivered with a documented real stop; other milestones proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 and REG-02 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

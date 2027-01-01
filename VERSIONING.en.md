@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-02: `0.17.0-alpha.43` / `0.17.0a43`.** Separate internal local-background stellar-selection profile. Factor 5 retained, different statistic; historical engines intact. 72 tests pass. Real catalogues measured, insufficient reference, no qualified matching or registration. FR/EN guide and chapter 108. No new `gar` command, tag or release.
+
 **REG-01: `0.17.0-alpha.42` / `0.17.0a42`.** Separate internal registration component using declared pairs, with controls excluded from fitting and six historical criteria retained. 50 fictional and historical tests pass. Real JSON count check: necessary stop before fitting; COM-01 remains blocked. No new FITS access, threshold change, new `gar` command, tag or release.
 
 **R37: `0.17.0-alpha.41` / `0.17.0a41`.** Documentation reorganization using the project guide. Review of 69 previously open boxes: 30 completed, 8 superseded and 31 open. Active view, linked history, FR/EN register and illustrated tutorial, chapter 106. Old links remain accessible. No scientific change, new command, FITS analysis, astronomy request, tag or release. Application sources remain identical except for version metadata.
