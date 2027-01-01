@@ -5,9 +5,65 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.50` / `0.17.0a50`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.51` / `0.17.0a51`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-10 — bounded historical registration replay, 1 January 2027
+
+Mandate: run one registration replay on eight REG-09 copies, no USB, new window or moving-object search. Google Drive guide reread.
+Objective: measure stellar centres and check seven registrations to the first frame using unchanged historical functions.
+Deliverables: input checks, detection catalogues, seven outcomes or refusals, comparison with saved models and resource evidence.
+Acceptance: eight frames accounted for, every trial and refusal retained, traced comparison; no required success or post-result tuning.
+Owner: coordinator; documentation agent for the five assigned supports.
+
+- [x] REG-10-A — Publish this plan and verify its remote commit before code.
+- [x] REG-10-B — Coordinator: `src/gar/registration_replay.py`, historical detection/registration, explicit refusals and comparison after freezing results.
+- [x] REG-10-C — Coordinator: `tests/test_registration_replay.py`, real fictional geometry, reference, thresholds, exceptions and cache independence.
+- [x] REG-10-D — Coordinator: `examples/registration_replay_demo.py`, eight synthetic stellar FITS, separate known shifts and native demonstration.
+- [x] REG-10-E — Coordinator: `examples/run_registration_replay.py`, `tests/test_run_registration_replay.py`, four sealed JSON inputs, explicit copies and private outputs with progress.
+- [x] REG-10-F — Documentation agent: `docs/REJEU-RECALAGE-HISTORIQUE.md`, EN mirror, chapter116 in both tutorials and `docs/images/rejeu-recalage-historique.svg`.
+- [x] REG-10-G — Coordinator: tested sources published before guarded real trial, FR/EN outcome, SemVer, review, PR and GitHub synchronization.
+
+EX-10-1: check REG-09 contract, preparation report, preparation manifest and historical report for the single selected window.
+Retain hashes, eight SHA-256:HDU0 identities, paths, order, metadata and first reference; no substitution.
+REG-09 contract remains `sealed_not_executed` in history: REG-10 mandate authorizes this new replay without modifying the old file.
+Read at most8 MiB per JSON and32 MiB combined; regular local copies without links,32 MiB each and256 MiB combined.
+Check copy hashes before/after and expected header cards before the first pixel decoding.
+EX-10-2: use unchanged historical `_load_images` and its load preflight; decode each copy once.
+This loader opens each header once for checks, then each FITS once for pixels; no FITS write.
+Check common native dimensions and historical load budget before allocating any pixel arrays.
+EX-10-3: call `gar.registration.detect` once per frame, preserving parameters and brightness order.
+Retain native centres and statistics for every detection. A detection refusal blocks fitting; never retry with another profile.
+If all eight detections succeed, call `gar.archive_processing.fit_registration` once for each of the seven other frames.
+The first frame remains an identity reference, never a successful control. No saved model supplies the new calculation.
+Seven independent trials are predeclared: keep per-frame exceptions without trying a second profile or reference.
+Any resource error interrupts the mission; not-yet-executed states stay visible in progress.
+Retain six gates20/10,0.75/1.5 pixels,six cells,four quadrants,3-pixel radius,80 centres and1000 hypotheses.
+Never call `process_window`, moving-object detectors, external catalogues, pixel interpolation or COM-01.
+EX-10-4: freeze all seven new outcomes before comparing with the saved report from this same window.
+Report exact equality, maximum numerical differences and verdict changes without choosing a better result or replacing history.
+Six-gate success concerns relative stellar registration; it qualifies neither UTC, absolute astrometry nor a natural object.
+T-10-1 checks EX-10-1/2 through pre-pixel refusals, hashes, budgets and decode counts on fictional FITS.
+T-10-2 checks EX-10-3/4 through known fictional transforms, controls excluded from historical fitting, refusals, cache independence and call counts.
+Keep real progress/reports in ignored `local/`; public tests/diagram entirely fictional, documentation and comments FR/EN.
+Retain guard: runtime≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; explicit stop without automatic retry.
+Planned version `0.17.0-alpha.51` / `0.17.0a51`, no new public `gar` command, tag or release.
+
+## REG-10: outcome and next gate
+
+**Real replay completed: all seven relative registrations meet the six historical criteria.**
+Eight fixed local copies were decoded once each; historical detection ran eight times and registration seven times.
+The first frame remains an identity reference, not a control. All saved models are reproduced exactly after results were frozen.
+Copies, JSON inputs, previous contract, parameters, thresholds and caps remain intact.
+388 targeted and historical tests pass; resource monitoring completed without USB or analysis network access.
+No moving-object search, pixel interpolation, external catalogue or COM-01 was run.
+This result qualifies relative stellar registration in this window, not UTC, absolute astrometry or a natural object.
+See the [illustrated REG-10 guide](docs/en/REJEU-RECALAGE-HISTORIQUE.md) and tutorial chapter 116.
+
+**Proposed next step REG-11, not executed:** check the common field and run a bounded passage search on this window.
+Preregister the input models, historical search profiles, masks and gates; retain refusals and every unconfirmed candidate.
+A separate mandate and plan must precede that search; no broad survey or external identification is authorized here.
 
 ## REG-09 — verify copies and seal the replay, 1 January 2027
 
@@ -62,7 +118,7 @@ No pixels decoded, detector, fit or moving-object search run. Historical matrice
 Real paths, headers, frame identifiers and contract remain private; only fictional illustrations are published.
 See the [illustrated REG-09 guide](docs/en/CONTRAT-REJEU-LOCAL.md) and tutorial chapter 115.
 
-**Proposed next step REG-10, not executed:** perform one bounded registration replay on these eight verified copies.
+**REG-10 authorized and delivered above:** bounded registration replay completed; seven relative models meet historical criteria.
 Use the sealed contract, unchanged historical detector/registration and first-frame reference; retain every refusal.
 Admit no moving-object search, broad survey or COM-01 through this documentation alone.
 
@@ -544,7 +600,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-09 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-10 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

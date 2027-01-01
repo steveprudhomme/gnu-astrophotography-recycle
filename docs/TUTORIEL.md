@@ -13867,3 +13867,99 @@ Aucune recherche de mobile ou exécution de COM-01 ne ferait partie de cet essai
 Le [suivi REG-09](../ROADMAP.md#reg-09--vérifier-les-copies-et-sceller-le-rejeu-1er-janvier-2027) conserve le contrat et la prochaine porte.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
 Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.
+
+
+# 116. Rejouer le recalage historique — REG-10
+
+**But.** Recalculer les centres stellaires et sept recalages d’une fenêtre de huit copies vérifiées, sans chercher de mobile.
+Le [guide REG-10](REJEU-RECALAGE-HISTORIQUE.md) donne le contrat, les termes, les limites et le dépannage.
+Les fonctions et seuils historiques restent inchangés.
+
+## 116.1 Comprendre les étapes
+
+Le **recalage** cherche une rotation et un déplacement pour superposer deux images.
+La première pose reste la **référence**, l’image qui fournit le repère commun.
+Elle n’est pas un contrôle réussi.
+
+![Schéma fictif : huit copies fixes, détection, sept recalages, résultats gelés puis comparaison historique](images/rejeu-recalage-historique.svg)
+
+**Sans image.** Le chargeur vérifie les en-têtes et décode chaque copie une fois.
+Le détecteur mesure les centres des huit poses.
+Si une détection échoue, les ajustements restent bloqués.
+Sinon, sept essais indépendants comparent les autres poses à la première.
+Les résultats nouveaux sont figés avant la comparaison aux anciens modèles.
+Ces modèles conservés ne servent pas au nouveau calcul.
+
+Les paires d’**apprentissage** calculent un modèle ; les paires de **contrôle** mesurent ensuite ses erreurs.
+Les six critères conservent `20` apprentissages, `10` contrôles, `0,75` et `1,5` pixel, `6` cellules et `4` quadrants.
+Le guide définit chaque terme et distingue ces critères des autres paramètres conservés.
+
+## 116.2 Refaire l’exercice fictif
+
+**Prérequis.** Une copie locale du dépôt, PowerShell et l’environnement Python du [guide d’installation](../INSTALL.md).
+Utiliser la racine du dépôt comme dossier de départ.
+Le dossier de sortie doit être neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/registration_replay_demo.py --output local/reg10-demo
+```
+
+**Résultat attendu.** Huit FITS entièrement synthétiques servent au vrai détecteur et au recalage historique.
+Aucune photographie de l’utilisateur ne sert à cet exercice.
+Les déplacements vrais restent séparés des résultats calculés.
+
+2. Afficher les états des huit poses.
+
+```powershell
+(Get-Content -LiteralPath local/reg10-demo/run/result.json -Raw | ConvertFrom-Json).replay.frames |
+    Select-Object epoch, detection_status, model_status
+```
+
+**Résultat attendu.** Chaque pose garde ses centres mesurés ou son motif de refus.
+Un échec de détection bloque les ajustements, sans changement de profil.
+
+3. Afficher le résultat complet.
+
+```powershell
+Get-Content -LiteralPath local/reg10-demo/run/result.json
+```
+
+**Résultat attendu.** La première pose reste une référence identité séparée.
+Les essais réussis et refusés restent consignés sans relance automatique.
+
+4. Afficher l’empreinte du résultat figé.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg10-demo/run/replay.json
+```
+
+**Résultat attendu.** Le champ `Hash` correspond à `replay_sha256`, sans tenir compte des majuscules.
+
+5. Lire `comparison.frames` dans le résultat complet affiché.
+
+**Résultat attendu.** Les accords, différences numériques et changements de verdict sont distingués.
+Aucun ancien résultat n’est remplacé.
+
+## 116.3 Limiter la conclusion
+
+Une réussite concerne seulement le recalage relatif des étoiles de cette fenêtre.
+Elle ne qualifie ni UTC, ni l’astrométrie absolue, ni un objet naturel.
+Aucun mobile, catalogue externe, accès USB ou traitement COM-01 n’appartient à cette étape.
+Les copies sont lues, jamais modifiées ; les détails réels restent privés.
+
+**Bilan fictif.** Huit détections et sept ajustements réussissent ; les sept modèles synthétiques sont acceptés.
+**Bilan réel limité.** Huit copies sont décodées une fois chacune ; les huit détections et sept recalages terminent.
+Les sept modèles satisfont les six critères historiques et reproduisent exactement les modèles conservés.
+Les écarts numériques sont nuls ; la première pose reste une référence identité, sans compter comme contrôle réussi.
+Le résultat est figé avant comparaison ; copies, entrées et anciens rapports restent intacts.
+Les limites de ressources sont respectées ; les `388` tests ciblés et historiques passent.
+Cette réussite concerne le recalage relatif, sans nouveau candidat ni qualification UTC ou astrométrique absolue.
+
+**Prochaine porte proposée : REG-11.** Vérifier le champ commun, puis réaliser un essai limité de recherche de passages sur cette fenêtre.
+Le **champ commun** est la zone du ciel présente dans toutes les poses retenues.
+Cet essai exige un nouveau mandat et un plan publié ; aucune recherche supplémentaire n’est exécutée.
+Le [suivi REG-10](../ROADMAP.md#reg-10--rejeu-borné-du-recalage-historique-1er-janvier-2027) conserve les critères et la prochaine porte.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
+Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.

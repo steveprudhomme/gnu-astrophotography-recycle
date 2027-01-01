@@ -4,6 +4,17 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.51 — bounded historical registration replay, 1 January 2027
+
+- Replay historical stellar detection and registration on one window of eight verified copies.
+- Retain eight detections and seven trials, unchanged first reference, no profile retry or replacement of past outcomes.
+- Freeze results before comparison with saved models; retain exact equality, differences and refusals.
+- Pass 388 targeted and historical tests, including a synthetic-transform oracle and decode counts.
+- Complete guarded real replay: seven relative registrations accepted, historical models reproduced exactly, copies and JSON inputs unchanged.
+- Preserve all parameters, thresholds and caps; no moving-object search, interpolation or COM-01 processing.
+- Add FR/EN illustrated guide and chapter 116; preserve the previous 115 chapters.
+- Keep real details private and clock/absolute astrometry unqualified; no USB access, new `gar` command, tag or release.
+
 ## 0.17.0-alpha.50 — verified copies and sealed replay contract, 1 January 2027
 
 - Locate eight selected copies through local manifests, retaining aliases and matching hashes.

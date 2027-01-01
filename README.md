@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.50](VERSION)**, équivalent Python `0.17.0a50`.
+**Version de développement : [0.17.0-alpha.51](VERSION)**, équivalent Python `0.17.0a51`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -38,6 +38,8 @@ Les [règles de rédaction](docs/REDACTION-ACCESSIBLE.md) guident les nouvelles 
 
 [Contrat de rejeu REG-09](docs/CONTRAT-REJEU-LOCAL.md) : huit copies et leurs en-têtes vérifiés ; contrat scellé, recalage non exécuté.
 
+[Rejeu de recalage REG-10](docs/REJEU-RECALAGE-HISTORIQUE.md) : sept recalages relatifs acceptés sur huit copies réelles ; modèles historiques reproduits exactement. Aucune recherche de mobiles.
+
 ## Démarrer avec des données fictives
 
 **Prérequis déclarés.** Python **3.12 ou plus récent**, PowerShell et installation depuis les sources sous **Windows 11**.
@@ -66,14 +68,14 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
+**Extrait de sortie réelle**, commande de version vérifiée le 1er janvier 2027 depuis les sources de la version affichée :
 
 ```text
-0.17.0a50
+0.17.0a51
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.50`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.51`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

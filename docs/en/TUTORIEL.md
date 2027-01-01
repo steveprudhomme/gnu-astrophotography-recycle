@@ -13871,3 +13871,99 @@ No moving-object search or COM-01 processing would be part of that trial.
 The [REG-09 tracking section](../../ROADMAP.en.md#reg-09--verify-copies-and-seal-the-replay-1-january-2027) retains the contract and next gate.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply in both languages.
 No accessibility compliance, independent scientific validation or child trial is claimed.
+
+
+# 116. Replay historical registration — REG-10
+
+**Purpose.** Recompute stellar centres and seven registrations for one window of eight verified copies, without searching for moving objects.
+The [REG-10 guide](REJEU-RECALAGE-HISTORIQUE.md) gives the contract, terms, limits and troubleshooting.
+Historical functions and thresholds stay unchanged.
+
+## 116.1 Understand the steps
+
+**Registration** finds a rotation and shift to superimpose two images.
+The first frame remains the **reference**, the image supplying the common coordinate system.
+It is not a successful control.
+
+![Fictional diagram: eight fixed copies, detection, seven registrations, frozen outcomes then historical comparison](../images/rejeu-recalage-historique.svg)
+
+**Without the image.** The loader checks headers and decodes each copy once.
+The detector measures centres in all eight frames.
+If a detection fails, fitting stays blocked.
+Otherwise, seven independent trials compare other frames with the first.
+New outcomes are frozen before comparison with previous models.
+Saved models do not supply the new calculation.
+
+**Training** pairs calculate a model; **control** pairs then measure its errors.
+Six criteria retain `20` training pairs, `10` controls, `0.75` and `1.5` pixels, `6` cells and `4` quadrants.
+The guide defines each term and distinguishes these criteria from other retained parameters.
+
+## 116.2 Repeat the fictional exercise
+
+**Prerequisites.** A local repository copy, PowerShell and the Python environment in the [installation guide](../../INSTALL.en.md).
+Use the repository root as the starting directory.
+The output directory must be new.
+
+1. Run this demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/registration_replay_demo.py --output local/reg10-demo
+```
+
+**Expected result.** Eight fully synthetic FITS files exercise the actual historical detector and registration.
+No user's photograph is used in this exercise.
+True shifts stay separate from calculated outcomes.
+
+2. Display states of all eight frames.
+
+```powershell
+(Get-Content -LiteralPath local/reg10-demo/run/result.json -Raw | ConvertFrom-Json).replay.frames |
+    Select-Object epoch, detection_status, model_status
+```
+
+**Expected result.** Each frame retains measured centres or a refusal reason.
+A detection failure blocks fitting without changing profile.
+
+3. Display the complete result.
+
+```powershell
+Get-Content -LiteralPath local/reg10-demo/run/result.json
+```
+
+**Expected result.** The first frame remains a separate identity reference.
+Successful and refused trials stay recorded without automatic retry.
+
+4. Display the frozen-result hash.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg10-demo/run/replay.json
+```
+
+**Expected result.** Field `Hash` matches `replay_sha256`, ignoring letter case.
+
+5. Read `comparison.frames` in the displayed complete result.
+
+**Expected result.** Agreements, numerical differences and verdict changes are distinguished.
+No historical result is replaced.
+
+## 116.3 Limit the conclusion
+
+Success concerns only relative stellar registration of this window.
+It qualifies neither UTC, absolute astrometry nor a natural object.
+No moving-object search, external catalogue, USB access or COM-01 processing belongs to this step.
+Copies are read, never modified; real details stay private.
+
+**Fictional outcome.** Eight detections and seven fits succeed; all seven synthetic models are accepted.
+**Bounded real outcome.** Eight copies are each decoded once; eight detections and seven registrations complete.
+All seven models meet the six historical criteria and reproduce the saved models exactly.
+Numerical differences are zero; the first frame stays an identity reference and does not count as a successful control.
+The result is frozen before comparison; copies, inputs and historical reports stay intact.
+Resource limits were respected; all `388` targeted and historical tests pass.
+Success concerns relative registration without any new candidate, UTC qualification or absolute astrometric qualification.
+
+**Proposed next gate: REG-11.** Check the common field, then run a bounded search for passages in this window.
+The **common field** is the sky area present in every selected frame.
+The trial requires a new mandate and a published plan; no additional search has run.
+The [REG-10 tracking](../../ROADMAP.en.md#reg-10--bounded-historical-registration-replay-1-january-2027) retains criteria and the next gate.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
+No accessibility compliance, independent scientific validation or child experience is announced.

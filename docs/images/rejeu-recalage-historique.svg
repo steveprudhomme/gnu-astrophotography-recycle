@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1620" viewBox="0 0 720 1620" style="max-width:100%;height:auto" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2027 Steve Prud'Homme -->
+<title id="title">Rejouer sans remplacer / Replay without replacement</title>
+<desc id="desc">Schéma entièrement fictif, sans photographie ni résultat réel. Huit copies et une première référence fixe sont vérifiées. Le chargeur contrôle les en-têtes puis décode chaque image une fois, soit deux ouvertures FITS par copie. Le détecteur mesure les huit catalogues. Une détection refusée bloque tous les ajustements. Sinon, sept recalages indépendants vers la première pose sont essayés une seule fois. Les nouveaux résultats sont figés avant de les comparer aux anciens modèles, qui ne fournissent pas le nouveau calcul. La référence identité ne compte pas comme contrôle. Les six critères restent vingt apprentissages, dix contrôles, médiane de 0,75 pixel, percentile 95 de 1,5 pixel, six cellules et quatre quadrants. Aucune recherche de mobile, interpolation ou exécution COM-01. Un succès concerne le recalage relatif, pas UTC, l’astrométrie absolue ou une découverte. / Entirely fictional diagram without photographs or real outcomes. Eight copies and one fixed first reference are checked. The loader checks headers then decodes each image once, giving two FITS openings per copy. The detector measures eight catalogues. A refused detection blocks all fits. Otherwise, seven independent registrations to the first frame are attempted once each. New outcomes are frozen before comparison with previous models, which do not supply the new calculation. An identity reference is not a control. Six criteria remain twenty training pairs, ten controls, 0.75-pixel median, 1.5-pixel 95th percentile, six cells and four quadrants. No moving-object search, interpolation or COM-01. Success concerns relative registration, not UTC, absolute astrometry or discovery.</desc>
+<rect width="720" height="1620" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="28" y="42" font-size="27" font-weight="bold">Rejouer sans remplacer</text>
+<text x="28" y="80" font-size="26">Replay without replacement</text>
+<text x="28" y="119" font-size="19">Schéma fictif / Fictional principle diagram</text>
+<g fill="#fff" stroke="#193e57" stroke-width="3">
+<rect x="26" y="148" width="668" height="176" rx="12"/>
+<rect x="26" y="372" width="668" height="185" rx="12"/>
+<rect x="26" y="605" width="668" height="207" rx="12"/>
+<rect x="26" y="860" width="668" height="178" rx="12"/>
+<rect x="26" y="1086" width="668" height="178" rx="12"/>
+</g>
+<g fill="none" stroke="#193e57" stroke-width="4">
+<path d="M360 337v22m-13-12 13 13 13-13"/>
+<path d="M360 570v22m-13-12 13 13 13-13"/>
+<path d="M360 825v22m-13-12 13 13 13-13"/>
+<path d="M360 1051v22m-13-12 13 13 13-13"/>
+</g>
+<text x="48" y="190" font-size="24" font-weight="bold">8 copies fixes / 8 fixed copies</text>
+<text x="48" y="231">Première référence conservée</text>
+<text x="48" y="267">First reference retained</text>
+<text x="48" y="303" font-size="19">En-têtes puis pixels / Headers then pixels</text>
+<text x="48" y="414" font-size="24" font-weight="bold">8 détections / 8 detections</text>
+<text x="48" y="457">Centres mesurés / Measured centres</text>
+<text x="48" y="494">Un refus bloque les ajustements</text>
+<text x="48" y="531">One refusal blocks fitting</text>
+<text x="48" y="647" font-size="24" font-weight="bold">7 recalages / 7 registrations</text>
+<text x="48" y="690">Une fois par pose / Once per frame</text>
+<text x="48" y="727">Référence identité ≠ contrôle</text>
+<text x="48" y="764">Identity reference ≠ control</text>
+<text x="48" y="794" font-size="18">Fonctions historiques / Historical functions</text>
+<text x="48" y="902" font-size="24" font-weight="bold">Résultats gelés / Frozen outcomes</text>
+<text x="48" y="945">Succès et refus conservés</text>
+<text x="48" y="982">Successes and refusals retained</text>
+<text x="48" y="1017" font-size="19">Aucun réglage après / No tuning afterwards</text>
+<text x="48" y="1128" font-size="24" font-weight="bold">Comparer ensuite / Compare next</text>
+<text x="48" y="1171">Comparaison aux modèles conservés</text>
+<text x="48" y="1208">Compare with retained models</text>
+<text x="48" y="1243" font-size="19">Aucun remplacement / No replacement</text>
+<text x="28" y="1312" font-size="22" font-weight="bold">20 + 10 ; 0,75 / 0.75 ; 1,5 / 1.5 px</text>
+<text x="28" y="1353">6 cellules / cells ; 4 quadrants</text>
+<text x="28" y="1400">Recalage relatif ≠ découverte</text>
+<text x="28" y="1437">Relative registration ≠ discovery</text>
+<text x="28" y="1485">UTC et astrométrie non qualifiés</text>
+<text x="28" y="1522">UTC and astrometry unqualified</text>
+<text x="28" y="1565" font-size="19">REG-10 : pas de recherche de mobiles</text>
+<text x="28" y="1600" font-size="19">No moving-object search</text>
+</g></svg>
