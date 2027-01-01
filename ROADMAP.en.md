@@ -9,6 +9,46 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-08 — identify documented local windows, 1 January 2027
+
+Mandate: already local JSON only; no FITS, USB or analysis network. Google Drive guide reread.
+Objective: inventory available evidence and prepare a separate trial on a better documented window, without new image computation.
+Deliverables: per-window and per-frame evidence, retained refusals and unknowns, deterministic preparatory selection or reason for no selection.
+Acceptance: every selected input has its reason, evidence and limits; no new model or candidate is required.
+Owner: coordinator; documentation agent for the five assigned supports.
+
+- [ ] REG-08-A — Publish this plan and verify its remote commit before code.
+- [ ] REG-08-B — Coordinator: `src/gar/window_readiness.py`, inventory separating measured positions, counts and historical metrics bound to their window.
+- [ ] REG-08-C — Coordinator: `tests/test_window_readiness.py`, fictional rich, poor, concentrated, incomplete, identity-reference and exploratory-model cases.
+- [ ] REG-08-D — Coordinator: `examples/window_readiness_demo.py`, checkable fictional example without fitting or images.
+- [ ] REG-08-E — Coordinator: `examples/run_window_readiness.py`, `tests/test_window_readiness_runner.py`, sealed manifest, bounded reads and provenance.
+- [ ] REG-08-F — Documentation agent: `docs/FENETRES-LOCALES-PREPAREES.md`, EN mirror, chapter114 in both tutorials and `docs/images/fenetres-locales-preparees.svg`.
+- [ ] REG-08-G — Coordinator: guarded real JSON calculation after source publication, generic public outcome, SemVer, review, PR and synchronization.
+
+EX-08-1: read existing small checkpoints for local archives v1/v2 and only their explicitly listed window reports.
+Seal paths and hashes before analysis; no recursive discovery, large survey read or FITS-path following.
+Limit to512 reports,8MiB per report and64MiB combined; process one report at a time.
+Keep v1/v2 contexts, sessions, references and profiles separate; deduplicate an identical selection without merging metrics.
+Eight distinct frames are required for preparatory selection; every other window retains its state and reason.
+EX-08-2: reread six saved-model criteria, with native units and exact frame/reference/window binding.
+Retain20 training pairs,10 controls, median≤0.75 pixel, p95≤1.5 pixels, six cells and four quadrants.
+An identity reference is not a successful control; counts alone never turn an exploratory model into a strict one.
+Saved metrics revalidate neither matrices, stars, clock nor absolute astrometry.
+EX-08-3: reread the measured REG-02 catalogue and its manifest; link frames by hash, never assumed proximity.
+With retained positions, count the first80 centres and their distribution without selecting new pairs or an operational reference.
+Without positions, keep distribution unknown; previous models retain only the scope of their saved metrics.
+Never add counts across profiles or frames to reach30.
+EX-08-4: propose one deterministic window whose seven nonidentity models satisfy six recorded gates and strict flags.
+Choose lexically by context then window identifier, without moving-object scores, new residuals or tuning.
+This selection prepares a future contract: copy availability and metadata still require rechecking; no fitting is authorized here.
+If no window has sufficient evidence, retain that absence and describe missing evidence without fabricating a selection.
+REG-07 refusals remain refused; no higher cap, changed threshold, new detector, fit, COM-01 or broad search.
+Retain guard: runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB. Inputs unchanged, real reports private.
+T-08-1 checks EX-08-1/3 through identities, hashes, refusals and reads without following observation paths.
+T-08-2 checks EX-08-2/4 through six-gate boundaries, missing/nonfinite values, flags, context and deterministic selection.
+Keep local evidence in `local/`; public tests and diagram fully fictional, comments and documentation FR/EN.
+Planned version `0.17.0-alpha.49` / `0.17.0a49`, no new public `gar` command, tag or release.
+
 ## REG-07 — exact capacity before the cap, 1 January 2027
 
 Mandate: local JSON reports and catalogues only, no FITS, USB or analysis network. Google Drive guide reread.

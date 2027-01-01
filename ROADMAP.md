@@ -9,6 +9,46 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-08 — repérer des fenêtres locales documentées, 1er janvier 2027
+
+Mandat : JSON déjà locaux seulement ; aucun FITS, USB ou réseau d’analyse. Guide Google Drive relu.
+Objectif : inventorier les preuves disponibles et préparer un essai distinct sur une fenêtre mieux documentée, sans nouveau calcul d’image.
+Livrables : bilan par fenêtre et pose, refus et inconnues conservés, sélection préparatoire déterministe ou absence motivée de sélection.
+Critère de fin : chaque entrée sélectionnée possède sa raison, ses preuves et ses limites ; aucun nouveau modèle ou candidat requis.
+Responsable : coordinateur ; agent documentaire pour les cinq supports attribués.
+
+- [ ] REG-08-A — Publier ce plan et vérifier son commit distant avant code.
+- [ ] REG-08-B — Coordinateur : `src/gar/window_readiness.py`, inventaire séparant positions mesurées, comptages et métriques historiques liées à leur fenêtre.
+- [ ] REG-08-C — Coordinateur : `tests/test_window_readiness.py`, cas fictifs riches, pauvres, concentrés, incomplets, références identité et modèles exploratoires.
+- [ ] REG-08-D — Coordinateur : `examples/window_readiness_demo.py`, exemple fictif vérifiable sans fit ou image.
+- [ ] REG-08-E — Coordinateur : `examples/run_window_readiness.py`, `tests/test_window_readiness_runner.py`, manifeste scellé, lecture bornée et provenance.
+- [ ] REG-08-F — Agent documentaire : `docs/FENETRES-LOCALES-PREPAREES.md`, miroir EN, chapitre 114 des deux tutoriels et `docs/images/fenetres-locales-preparees.svg`.
+- [ ] REG-08-G — Coordinateur : calcul JSON réel sous garde après publication des sources, bilan public générique, SemVer, revue, PR et synchronisation.
+
+EX-08-1 : lire les petits checkpoints existants des archives locales v1/v2 et leurs seuls rapports de fenêtres explicitement listés.
+Sceller ces chemins et empreintes avant analyse ; aucune découverte récursive, lecture des grandes synthèses ou suivi de chemin FITS.
+Limiter à 512 rapports, 8 Mio par rapport et 64 Mio cumulés ; traiter un rapport à la fois.
+Conserver séparément les contextes v1/v2, sessions, références et profils ; dédupliquer une sélection identique sans mélanger ses métriques.
+Huit poses distinctes sont nécessaires pour la sélection préparatoire ; toute autre fenêtre garde son statut et sa raison.
+EX-08-2 : relire les six critères des modèles enregistrés, avec unités natives et association exacte pose/référence/fenêtre.
+Conserver 20 apprentissages, 10 contrôles, médiane≤0,75 pixel, p95≤1,5 pixel, six cellules et quatre quadrants.
+Une référence identité n’est pas un contrôle réussi ; un modèle exploratoire ne devient jamais strict par simple comptage.
+Les métriques enregistrées ne revalident ni matrices, étoiles, horloge ou astrométrie absolue.
+EX-08-3 : relire le catalogue REG-02 déjà mesuré et son manifeste ; relier les poses par empreinte, jamais par proximité supposée.
+Avec les positions conservées, compter les 80 premiers centres et leur répartition sans choisir de nouvelles paires ou référence opérationnelle.
+Sans positions, garder la répartition inconnue ; les anciens modèles conservent seulement la portée de leurs métriques enregistrées.
+Ne pas additionner des comptages provenant de profils ou de poses différentes pour atteindre 30.
+EX-08-4 : proposer une seule fenêtre déterministe dont les sept modèles non identité satisfont les six critères enregistrés et leurs drapeaux stricts.
+Choisir par ordre lexical de contexte puis identifiant de fenêtre, sans score de mobile, nouveau résidu ou réglage.
+Cette sélection prépare un prochain contrat : disponibilité des copies et métadonnées restent à revérifier ; aucun ajustement n’est autorisé ici.
+Si aucune fenêtre ne satisfait ce niveau de preuve, conserver l’absence et décrire les preuves à obtenir, sans fabriquer de sélection.
+Les cas REG-07 refusés restent refusés ; aucun plafond relevé, changement de seuil, nouveau détecteur, fit, COM-01 ou recherche générale.
+Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio. Entrées intactes, rapports réels privés.
+T-08-1 vérifie EX-08-1/3 par identités, empreintes, refus et lecture sans suivi de chemins d’observation.
+T-08-2 vérifie EX-08-2/4 par frontières des six critères, valeurs absentes/non finies, drapeaux, contexte et sélection déterministe.
+Preuves locales dans `local/` ; tests et illustration publics entièrement fictifs, commentaires et documentation FR/EN.
+Version prévue `0.17.0-alpha.49` / `0.17.0a49`, sans nouvelle commande publique `gar`, tag ou release.
+
 ## REG-07 — capacité exacte avant plafond, 1er janvier 2027
 
 Mandat : rapports et catalogues JSON locaux seulement, sans FITS, USB ou réseau d’analyse. Guide Google Drive relu.
