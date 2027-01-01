@@ -13611,3 +13611,81 @@ COM-01 n’est pas exécuté et aucune récupération naturelle n’est qualifi�
 REG-05 ne donnait à cette étape qu’une borne marginale, pas les contraintes de tous les liens.
 Aucun nouvel essai, changement de plafond ou répartition n’est lancé avant cette preuve.
 Le [suivi courant](../ROADMAP.md) conserve cette proposition et les critères du prochain contrat.
+
+
+# 113. Mesurer la capacité avant le plafond — REG-07
+
+**But.** Savoir si les correspondances écartées pourraient augmenter le nombre de paires distinctes, sans changer le plafond.
+Cette étape utilise seulement des catalogues et rapports JSON locaux.
+Elle n’ouvre aucun FITS et ne lance aucun nouvel ajustement.
+Le [guide REG-07](CAPACITE-AVANT-PLAFOND.md) donne les définitions, le contrat, les commandes et le dépannage.
+
+## 113.1 Comprendre avec un petit dessin
+
+Un lien compatible ne garantit pas une étoile identifiée.
+Un **appariement injectif** choisit des liens sans réutiliser un centre de chaque côté.
+Sa **capacité exacte** est le plus grand nombre de liens possible.
+Une **borne marginale** compte séparément les centres soutenus ; elle peut surestimer ce nombre.
+
+![Schéma fictif : trois centres soutenus de chaque côté, mais seulement deux liens sans réutilisation](images/capacite-avant-plafond.svg)
+
+**Sans image.** Après la sélection fictive, A rejoint X et C rejoint Y.
+Avant la sélection, B rejoint aussi X et C peut également rejoindre Z.
+A et B partagent le seul partenaire X.
+Deux liens restent le maximum, malgré trois centres soutenus de chaque côté.
+Les chiffres du schéma ne décrivent aucune donnée réelle ou sortie de démonstration.
+
+## 113.2 Refaire l’exercice fictif
+
+**Prérequis.** Une copie locale du dépôt, PowerShell et l’environnement Python du [guide d’installation](../INSTALL.md).
+Utiliser la racine du dépôt comme dossier de départ.
+Le dossier de sortie doit être neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/precap_capacity_demo.py --output local/reg07-demo
+```
+
+**Résultat attendu.** `local/reg07-demo/result.json` contient uniquement des géométries fictives et leurs certificats.
+Le code de sortie attendu est `0` si l’exercice termine.
+Ce code n’atteste aucune découverte scientifique.
+
+2. Ouvrir le résultat sauvegardé.
+
+```powershell
+Get-Content -LiteralPath local/reg07-demo/result.json
+```
+
+**Résultat attendu.** Les cas `translated` et `reflected` décrivent respectivement un déplacement et une réflexion comme dans un miroir.
+Le filtre d’orientation reste actif ; les longueurs seules ne suffisent pas.
+
+3. Comparer les capacités avant et après dans chaque cas.
+
+**Résultat attendu.** La capacité après ne dépasse jamais celle d’avant.
+Le **témoin** montre une possibilité dans le graphe.
+La **couverture de sommets** touche chaque lien et possède la même taille que le témoin.
+Ces deux éléments prouvent le cardinal maximal, sans admettre une paire physique.
+
+## 113.3 Respecter la décision
+
+Une capacité avant inférieure à `30` ferme cette piste pour ces mêmes centres et cette compatibilité.
+Une capacité d’au moins `30` ne qualifie ni répartition, identité ou résidus.
+Aucun résultat de REG-07 n’autorise un nouvel ajustement.
+Les seuils et plafonds historiques restent inchangés ; COM-01 n’est pas exécuté.
+
+**Diagnostic terminé ; les `193` tests ciblés passent.**
+Les votes, incidences et capacités après plafond sont reproduits ; les certificats avant plafond sont vérifiés.
+Toutes les comparaisons refusées examinées restent sous les `30` paires nécessaires, même avant plafond.
+Le plafond fait perdre certaines possibilités, mais une autre répartition ne suffit pas pour ces mêmes centres et règles.
+Une borne marginale apparemment suffisante ignorait des partenaires partagés.
+Cette piste est close pour les comparaisons étudiées, sans conclusion générale sur toutes les photos Seestar.
+Aucun nouveau modèle n’est calculé ; les six JSON restent intacts et les détails réels restent privés.
+
+**Suite proposée, non exécutée.** Préparer des fenêtres ou poses locales mieux pourvues en centres répartis et compatibles.
+Une fenêtre est ici un groupe de poses proches choisi pour un essai limité.
+Un nouvel essai exigera son propre contrat ; REG-07 ne force aucune paire et ne lance pas COM-01.
+Les détails réels restent privés et les comparaisons sans matrice ne deviennent pas des zéros.
+Le [suivi REG-07](../ROADMAP.md#reg-07--capacité-exacte-avant-plafond-1er-janvier-2027) conserve le contrat et la prochaine porte.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
+Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.

@@ -4,6 +4,17 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.48 — exact capacity before the cap, 1 January 2027
+
+- Add a separate before-cap graph diagnostic without new admitted pairs or fitting.
+- Reproduce REG-04 votes and REG-05 incidences; recover REG-06 after-cap certificates.
+- Check injective witnesses and equal-size covers, graph inclusion and consistent bounds.
+- Pass 193 targeted and historical tests, including an exhaustive 512-graph oracle and exhaustive triangle-pair comparison.
+- Close the allocation path for examined refused comparisons: capacity stays below 30 before the cap.
+- Keep six JSON inputs and historical sources intact; real details private, no FITS, USB or COM-01 processing.
+- Add FR/EN illustrated guide and chapter 113; preserve the previous 112 chapters.
+- Retain public commands, thresholds and caps; no automatic tag or release.
+
 ## 0.17.0-alpha.47 — ambiguity and injective feasibility, 1 January 2027
 
 - Publish plan and sources before real calculation; preserve caps, thresholds, reference and historical results.

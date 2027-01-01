@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-07: `0.17.0-alpha.48` / `0.17.0a48`.** Separate exact-capacity diagnostic before the cap. 193 tests pass; examined refused comparisons stay below 30 possible pairs, even before selection. No new fit or model, threshold, cap, `gar` command, tag or release. FR/EN guide and chapter 113.
+
 **REG-06: `0.17.0-alpha.47` / `0.17.0a47`.** Feasibility certificates and separate conditional profile, tested on fictional data. 145 tests pass. Retained real votes permit no additional pairs; no fitting trial is triggered. No threshold, cap, `gar` command, tag or release changed. FR/EN guide and chapter 112.
 
 **REG-05: `0.17.0-alpha.46` / `0.17.0a46`.** Separate internal before/after-cap support trace, exactly reproducing REG-04 votes. 120 tests pass. The cap explains some algorithmic losses, not every miss. No new pair, model, FITS read, `gar` command, COM-01 operation, tag or release. FR/EN guide and chapter 111.
