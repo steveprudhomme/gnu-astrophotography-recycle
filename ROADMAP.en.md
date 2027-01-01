@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.46` / `0.17.0a46`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.47` / `0.17.0a47`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -17,12 +17,12 @@ Deliverables: cardinality and uniqueness certificates, retained ambiguity, condi
 Acceptance: checked certificates and fully traced trial without post-result changes; success is not required to complete the task.
 Owner: coordinator; documentation agent on five assigned supports below.
 
-- [ ] REG-06-A — Publish the plan and verify its remote commit before code.
-- [ ] REG-06-B — Coordinator: `src/gar/vote_feasibility.py`, feasibility graphs, uniqueness proofs and a separate training-only selection profile.
-- [ ] REG-06-C — Coordinator: `tests/test_vote_feasibility.py`, exhaustive small-graph oracle, certificates, ambiguity, controls excluded from selection and refusals.
-- [ ] REG-06-D — Coordinator: `examples/vote_feasibility_demo.py`, fictional matrix and known positions, results saved before truth comparison.
-- [ ] REG-06-E — Coordinator: `examples/run_vote_feasibility.py`, four sealed JSON inputs, sources published before real calculation, guard and private outcomes.
-- [ ] REG-06-F — Documentation agent: `docs/AMBIGUITES-ET-FAISABILITE.md`, EN mirror, chapter112 in both tutorials and `docs/images/ambiguite-faisabilite.svg`; coordinator for version and publication.
+- [x] REG-06-A — Publish the plan and verify its remote commit before code.
+- [x] REG-06-B — Coordinator: `src/gar/vote_feasibility.py`, feasibility graphs, uniqueness proofs and a separate training-only selection profile.
+- [x] REG-06-C — Coordinator: `tests/test_vote_feasibility.py`, exhaustive small-graph oracle, certificates, ambiguity, controls excluded from selection and refusals.
+- [x] REG-06-D — Coordinator: `examples/vote_feasibility_demo.py`, fictional matrix and known positions, results saved before truth comparison.
+- [x] REG-06-E — Coordinator: `examples/run_vote_feasibility.py`, four sealed JSON inputs, sources published before real calculation, guard and private outcomes.
+- [x] REG-06-F — Documentation agent: `docs/AMBIGUITES-ET-FAISABILITE.md`, EN mirror, chapter112 in both tutorials and `docs/images/ambiguite-faisabilite.svg`; coordinator for version and publication.
 
 Phase A: reproduce strict REG-04 pairs from votes; change no vote, reference or threshold.
 Study two graphs: all positive votes, then edges simultaneously attaining row and column maxima, with ties retained for diagnosis.
@@ -48,6 +48,19 @@ Inputs: REG-02 `local/reg02-control/real-v2/catalogues/report.json`, REG-04 `loc
 Before/after hashes,4MiB limit per JSON, new private outputs without links; runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB under guard.
 No pixel resampling, new detector, track search, external catalogue or COM-01 processing; previously seen data, exploratory outcome.
 Version `0.17.0-alpha.47` / `0.17.0a47`, no tag/release; FR/EN guide, review, PR and local synchronization.
+
+## REG-06: outcome and next gate
+
+**Certificates delivered; profile conditions permit no additional real fit.**
+Exact injective capacity of retained positive graphs already equals the saved strict-pair count.
+For examined refused comparisons, capacity remains below 20+10; resolving ties differently alone is insufficient.
+The real conditional trial does not trigger; historical models, refusals and votes remain intact.
+Graphs and witnesses are numerical proofs, not verified stellar identities. COM-01 remains unexecuted.
+
+**Proposed next step REG-07, not executed:** establish exact injective capacity of the compatible graph before the cap.
+REG-05 supplies only a before-cap marginal bound; it does not guarantee a matching of that size.
+Change no threshold, cap or reference for this diagnosis. Propose another trial only after this proof and a separate contract.
+If capacity stays insufficient, close this path and prepare suitable data rather than force pairs.
 
 ## REG-05 — trace support before and after the cap, 1 January 2027
 
@@ -91,7 +104,7 @@ For several comparisons, centres supported before the cap cannot even reach the 
 Reallocating only the budget therefore cannot resolve every refusal under current rules.
 Nonzero support proves no correct pair. Previous models and results remain unchanged; COM-01 unexecuted.
 
-**Proposed next step REG-06, not executed:** examine remaining ambiguity and pairing feasibility from saved votes.
+**REG-06 authorized and delivered above:** examine remaining ambiguity and pairing feasibility from saved votes.
 Establish bounds and uniqueness constraints before a new trial; never force pairs to reach a count.
 Preserve cap, thresholds, reference and historical data. Any separate method requires its contract and a reserved control before real outcomes.
 If evidence remains insufficient, retain refusal rather than declare registration qualified.
@@ -325,7 +338,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-05 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-06 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

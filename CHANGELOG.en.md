@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.47 — ambiguity and injective feasibility, 1 January 2027
+
+- Publish plan and sources before real calculation; preserve caps, thresholds, reference and historical results.
+- Add cardinality and uniqueness certificates without confusing them with physical identities.
+- Prepare a separate conditional-trial profile: fixed controls, training-only selection, refusal of tied scores or truncated enumeration.
+- Pass 145 targeted and historical tests, including an exhaustive 512-graph oracle and controls excluded from selection.
+- Certify retained real-graph capacity; trial conditions are not met, so no additional real fitting occurs.
+- Keep four JSON inputs intact and real details private; no FITS, USB, new votes or COM-01 processing.
+- Add the illustrated FR/EN guide and chapter 112; preserve the previous 111 chapters.
+
 ## 0.17.0-alpha.46 — support before and after the cap, 1 January 2027
 
 - Publish plan and sources before real calculation; preserve cap, thresholds, models and results.
