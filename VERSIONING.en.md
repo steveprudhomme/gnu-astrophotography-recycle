@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-08: `0.17.0-alpha.49` / `0.17.0a49`.** Bounded JSON inventory and separate preparatory selection, without FITS or fitting. 250 tests pass; one eight-frame window is proposed from saved evidence, with copies and metadata still to check. One oversized report remains unread. No threshold, cap, `gar` command, tag or release changed. FR/EN guide and chapter 114.
+
 **REG-07: `0.17.0-alpha.48` / `0.17.0a48`.** Separate exact-capacity diagnostic before the cap. 193 tests pass; examined refused comparisons stay below 30 possible pairs, even before selection. No new fit or model, threshold, cap, `gar` command, tag or release. FR/EN guide and chapter 113.
 
 **REG-06: `0.17.0-alpha.47` / `0.17.0a47`.** Feasibility certificates and separate conditional profile, tested on fictional data. 145 tests pass. Retained real votes permit no additional pairs; no fitting trial is triggered. No threshold, cap, `gar` command, tag or release changed. FR/EN guide and chapter 112.

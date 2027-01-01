@@ -5,9 +5,66 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.48` / `0.17.0a48`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.49` / `0.17.0a49`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-08 — repérer des fenêtres locales documentées, 1er janvier 2027
+
+Mandat : JSON déjà locaux seulement ; aucun FITS, USB ou réseau d’analyse. Guide Google Drive relu.
+Objectif : inventorier les preuves disponibles et préparer un essai distinct sur une fenêtre mieux documentée, sans nouveau calcul d’image.
+Livrables : bilan par fenêtre et pose, refus et inconnues conservés, sélection préparatoire déterministe ou absence motivée de sélection.
+Critère de fin : chaque entrée sélectionnée possède sa raison, ses preuves et ses limites ; aucun nouveau modèle ou candidat requis.
+Responsable : coordinateur ; agent documentaire pour les cinq supports attribués.
+
+- [x] REG-08-A — Publier ce plan et vérifier son commit distant avant code.
+- [x] REG-08-B — Coordinateur : `src/gar/window_readiness.py`, inventaire séparant positions mesurées, comptages et métriques historiques liées à leur fenêtre.
+- [x] REG-08-C — Coordinateur : `tests/test_window_readiness.py`, cas fictifs riches, pauvres, concentrés, incomplets, références identité et modèles exploratoires.
+- [x] REG-08-D — Coordinateur : `examples/window_readiness_demo.py`, exemple fictif vérifiable sans fit ou image.
+- [x] REG-08-E — Coordinateur : `examples/run_window_readiness.py`, `tests/test_window_readiness_runner.py`, manifeste scellé, lecture bornée et provenance.
+- [x] REG-08-F — Agent documentaire : `docs/FENETRES-LOCALES-PREPAREES.md`, miroir EN, chapitre 114 des deux tutoriels et `docs/images/fenetres-locales-preparees.svg`.
+- [x] REG-08-G — Coordinateur : calcul JSON réel sous garde après publication des sources, bilan public générique, SemVer, revue, PR et synchronisation.
+
+EX-08-1 : lire les petits checkpoints existants des archives locales v1/v2 et leurs seuls rapports de fenêtres explicitement listés.
+Sceller ces chemins et empreintes avant analyse ; aucune découverte récursive, lecture des grandes synthèses ou suivi de chemin FITS.
+Limiter à 512 rapports, 8 Mio par rapport et 64 Mio cumulés ; traiter un rapport à la fois.
+Conserver chaque rapport manquant ou trop volumineux comme non lu, avec sa raison ; ne pas relever les limites.
+Pour la sélection, exiger aussi les indices disjoints d’apprentissage et de contrôle déjà enregistrés.
+Les empreintes REG-02 concernent le HDU primaire ; ne les rattacher qu’aux identités de pose suffixées `:0`.
+Conserver séparément les contextes v1/v2, sessions, références et profils ; dédupliquer une sélection identique sans mélanger ses métriques.
+Huit poses distinctes sont nécessaires pour la sélection préparatoire ; toute autre fenêtre garde son statut et sa raison.
+EX-08-2 : relire les six critères des modèles enregistrés, avec unités natives et association exacte pose/référence/fenêtre.
+Conserver 20 apprentissages, 10 contrôles, médiane≤0,75 pixel, p95≤1,5 pixel, six cellules et quatre quadrants.
+Une référence identité n’est pas un contrôle réussi ; un modèle exploratoire ne devient jamais strict par simple comptage.
+Les métriques enregistrées ne revalident ni matrices, étoiles, horloge ou astrométrie absolue.
+EX-08-3 : relire le catalogue REG-02 déjà mesuré et son manifeste ; relier les poses par empreinte, jamais par proximité supposée.
+Avec les positions conservées, compter les 80 premiers centres et leur répartition sans choisir de nouvelles paires ou référence opérationnelle.
+Sans positions, garder la répartition inconnue ; les anciens modèles conservent seulement la portée de leurs métriques enregistrées.
+Ne pas additionner des comptages provenant de profils ou de poses différentes pour atteindre 30.
+EX-08-4 : proposer une seule fenêtre déterministe dont les sept modèles non identité satisfont les six critères enregistrés et leurs drapeaux stricts.
+Choisir par ordre lexical de contexte puis identifiant de fenêtre, sans score de mobile, nouveau résidu ou réglage.
+Cette sélection prépare un prochain contrat : disponibilité des copies et métadonnées restent à revérifier ; aucun ajustement n’est autorisé ici.
+Si aucune fenêtre ne satisfait ce niveau de preuve, conserver l’absence et décrire les preuves à obtenir, sans fabriquer de sélection.
+Les cas REG-07 refusés restent refusés ; aucun plafond relevé, changement de seuil, nouveau détecteur, fit, COM-01 ou recherche générale.
+Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio. Entrées intactes, rapports réels privés.
+T-08-1 vérifie EX-08-1/3 par identités, empreintes, refus et lecture sans suivi de chemins d’observation.
+T-08-2 vérifie EX-08-2/4 par frontières des six critères, valeurs absentes/non finies, drapeaux, contexte et sélection déterministe.
+Preuves locales dans `local/` ; tests et illustration publics entièrement fictifs, commentaires et documentation FR/EN.
+Version prévue `0.17.0-alpha.49` / `0.17.0a49`, sans nouvelle commande publique `gar`, tag ou release.
+
+## REG-08 : résultat et prochaine porte
+
+**Une fenêtre locale de huit poses est retenue pour préparation depuis ses preuves enregistrées.**
+Ses sept modèles non identité satisfont les six métriques enregistrées, les drapeaux stricts, la référence et les partitions disjointes.
+Il s’agit d’un inventaire de preuves : aucune matrice, identité stellaire, horloge ou nouveau recalage n’est validé.
+La sélection suit l’ordre lexical contexte/fenêtre, sans score de mobile ou mélange de contextes et profils de catalogue.
+Conserver chaque refus et un rapport volumineux non lu. L’exhaustivité concerne les deux checkpoints scellés, pas toute l’archive.
+250 tests ciblés et historiques passent. Entrées lues et sources historiques intactes ; aucun FITS, USB, fit ou COM-01.
+Voir le [guide illustré REG-08](docs/FENETRES-LOCALES-PREPAREES.md) et le chapitre 114 du tutoriel.
+
+**Suite proposée REG-09, non exécutée :** retrouver les identités des poses sélectionnées dans les manifestes locaux explicites.
+Vérifier copies exactes, empreintes, HDU et compatibilité d’acquisition ; sceller ensuite un contrat de rejeu borné avant traitement d’image.
+Ne pas transporter un modèle en cache entre fenêtres ou déduire un UTC qualifié des dates déclarées.
 
 ## REG-07 — capacité exacte avant plafond, 1er janvier 2027
 
@@ -59,7 +116,7 @@ Le graphe associé au modèle conditionnel antérieur satisfait la condition d�
 Aucun FITS, USB ou réseau d’analyse utilisé. COM-01 reste non exécuté ; aucune nouvelle candidature annoncée.
 Voir le [guide illustré REG-07](docs/CAPACITE-AVANT-PLAFOND.md) et le chapitre 113 du tutoriel.
 
-**Suite proposée REG-08, non exécutée :** examiner les fenêtres déjà décrites dans les manifestes et rapports locaux.
+**REG-08 autorisé puis livré ci-dessus :** preuves locales inventoriées et fenêtre préparatoire proposée, sans nouveau recalage.
 Repérer celles dont les centres mesurés sont assez nombreux et répartis, puis préparer un contrat distinct de recalage.
 Conserver seuils et refus ; cette documentation seule n’autorise ni analyse générale ou ajustement.
 
@@ -430,7 +487,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-07 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-08 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

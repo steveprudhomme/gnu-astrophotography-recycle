@@ -13693,3 +13693,85 @@ Real details stay private and comparisons without matrices do not become zero va
 The [REG-07 roadmap](../../ROADMAP.en.md#reg-07--exact-capacity-before-the-cap-1-january-2027) retains the contract and next gate.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply in both languages.
 No accessibility compliance, independent scientific validation or child trial is announced.
+
+
+# 114. Prepare a local window — REG-08
+
+**Purpose.** Identify a documented window to prepare a future trial without opening photographs.
+A **window** here groups eight nearby frames already described in local reports.
+A **frame** is an image taken during an exposure.
+The [REG-08 guide](FENETRES-LOCALES-PREPAREES.md) gives definitions, criteria and troubleshooting.
+
+## 114.1 Distinguish evidence
+
+A count provides a number without positions.
+Positions permit examination of centre distribution without proving correspondences.
+Metrics describe a previous model bound to its window and reference.
+A **metric** is a value describing an outcome, such as a position error.
+None of these elements permits adding profiles or frames to reach the required count.
+
+![Fictional diagram: counts, positions and metrics are three distinct evidence levels before a future contract](../images/fenetres-locales-preparees.svg)
+
+**Without the image.** One box retains centre counts, another their positions and a third the model metrics.
+Selection requires eight frames and seven nonidentity models satisfying the six recorded criteria.
+It prepares a future contract without starting image computation.
+The drawing represents no photograph or real output.
+
+## 114.2 Repeat the fictional exercise
+
+**Prerequisites.** A local repository copy, PowerShell and the Python environment in the [installation guide](../../INSTALL.en.md).
+Use the repository root as the starting directory.
+The output directory must be new.
+
+1. Run this demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/window_readiness_demo.py --output local/reg08-demo
+```
+
+**Expected result.** `local/reg08-demo` contains fictional inputs and their JSON result.
+Expected exit code is `0` when the exercise completes.
+This code certifies no scientific discovery.
+
+2. Open the saved result.
+
+```powershell
+Get-Content -LiteralPath local/reg08-demo/result.json
+```
+
+**Expected result.** `W-rich` retains `prepared_evidence`; `W-concentrated` and `W-incomplete` retain `not_prepared`.
+These names identify fictional inputs, not sky fields.
+Positions and model metrics are declared inputs, not detector or fit outputs.
+No model is calculated and no photograph is opened.
+
+3. Compare reasons for the fictional windows.
+
+**Expected result.** An exploratory model stays exploratory.
+An identity reference stays separate from controls.
+A missing value stays unknown; it does not become zero.
+
+## 114.3 Respect the scope of the result
+
+The six criteria retain 20 training pairs, 10 controls, a maximum median of 0.75 pixel and a maximum percentile 95 of 1.5 pixels.
+Controls must cover six cells and four quadrants.
+The 1000-candidate cap, first 80 centres and 3-pixel radius remain unchanged.
+Centre positions are not yet control-star pairs.
+Historical metrics revalidate neither matrices, stars, clock nor astrometry.
+
+Selection follows lexical context order, then window identifier.
+A preparatory selection still requires copy and metadata checks within a future contract.
+If no window has the necessary evidence, the result retains that absence and its reasons.
+**Preparation complete; the `250` targeted and historical tests pass.**
+One local eight-frame window is proposed from its saved model evidence.
+Seven nonidentity models satisfy recorded criteria, strict flags, reference binding and partition checks.
+No registration, matrix, stellar identity or clock has been revalidated.
+One oversized report stays unread; its contents remain unknown and no limit is raised.
+Read inputs stay unchanged and real details stay private.
+
+**Proposed next step REG-09, not executed.** Locate selected copies through local manifests and hashes.
+Their metadata and bounded replay contract still require verification before image computation.
+REG-07 refusals stay retained; no FITS, USB, new model or COM-01 processing is started.
+
+The [REG-08 roadmap](../../ROADMAP.en.md#reg-08--identify-documented-local-windows-1-january-2027) retains the contract and next gate.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply in both languages.
+No accessibility compliance, independent scientific validation or child trial is announced.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1290" viewBox="0 0 720 1290" style="max-width:100%;height:auto" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2027 Steve Prud'Homme -->
+<title id="title">Trois preuves, un prochain contrat / Three evidence levels, one future contract</title>
+<desc id="desc">Schéma entièrement fictif, sans photographie ou résultat réel. Un comptage seul conserve un nombre mais laisse la répartition inconnue. Des positions mesurées permettent d'examiner la répartition mais ne prouvent aucune paire ou contrôle. Les métriques d'un ancien modèle restent liées à sa fenêtre et à sa référence ; elles ne revalident pas la matrice, l'heure ou l'identité des étoiles. Une sélection préparatoire nécessite huit poses distinctes et sept modèles non identité satisfaisant six critères enregistrés, avec les drapeaux et le contexte attendus. Le choix lexical prépare un contrat futur ; il ne lance aucun calcul d'image, nouveau modèle ou COM-01. / Entirely fictional diagram without photographs or real outcomes. A count alone retains a number but leaves distribution unknown. Measured positions permit examination of distribution but prove no pairing or control. Previous-model metrics remain bound to their window and reference; they do not revalidate matrices, time or stellar identities. Preparatory selection requires eight distinct frames and seven nonidentity models satisfying six recorded criteria, with expected flags and context. Lexical selection prepares a future contract; it starts no image computation, new model or COM-01 processing.</desc>
+<rect width="720" height="1290" fill="#f3f6fa"/>
+<g fill="#17212b" font-family="Arial,sans-serif" font-size="21">
+<text x="28" y="42" font-size="27" font-weight="bold">Quelles preuves avons-nous ?</text>
+<text x="28" y="80" font-size="26">What evidence do we have?</text>
+<text x="28" y="119" font-size="19">Schéma fictif / Fictional principle diagram</text>
+<rect x="26" y="146" width="668" height="200" rx="12" fill="#fff" stroke="#193e57" stroke-width="3"/>
+<text x="48" y="184" font-size="24" font-weight="bold">1. Comptage / Count</text>
+<text x="48" y="225">Un nombre, sans positions</text>
+<text x="48" y="261">A number, without positions</text>
+<text x="48" y="308" font-weight="bold">Répartition inconnue / Distribution unknown</text>
+<rect x="26" y="371" width="668" height="200" rx="12" fill="#fff" stroke="#193e57" stroke-width="3"/>
+<text x="48" y="409" font-size="24" font-weight="bold">2. Positions / Positions</text>
+<text x="48" y="450">Répartition examinable / Distribution available</text>
+<text x="48" y="486">Aucune paire prouvée / No pairing proven</text>
+<text x="48" y="533" font-weight="bold">Centres ≠ contrôles / Centres ≠ controls</text>
+<rect x="26" y="596" width="668" height="220" rx="12" fill="#fff" stroke="#193e57" stroke-width="3"/>
+<text x="48" y="634" font-size="24" font-weight="bold">3. Métriques / Metrics</text>
+<text x="48" y="675">Ancien modèle et sa fenêtre</text>
+<text x="48" y="711">Previous model and its window</text>
+<text x="48" y="750" font-weight="bold">Six critères relus / Six criteria reread</text>
+<text x="48" y="789" font-size="19">Matrice non revalidée / Matrix not revalidated</text>
+<path d="M360 832 L360 866 M345 851 L360 866 L375 851" fill="none" stroke="#193e57" stroke-width="4"/>
+<rect x="26" y="884" width="668" height="260" rx="12" fill="#fff" stroke="#193e57" stroke-width="3"/>
+<text x="48" y="924" font-size="24" font-weight="bold">Préparer / Prepare</text>
+<text x="48" y="966">8 poses distinctes / 8 distinct frames</text>
+<text x="48" y="1004">7 modèles non identité / 7 nonidentity models</text>
+<text x="48" y="1042">Critères + drapeaux + contexte</text>
+<text x="48" y="1080">Criteria + flags + context</text>
+<text x="48" y="1120" font-weight="bold">Contrat futur / Future contract</text>
+<text x="28" y="1191" font-size="21">Aucun calcul d'image / No image computation</text>
+<text x="28" y="1229" font-size="21">Aucun nouveau modèle / No new model</text>
+<text x="28" y="1266" font-size="19">REG-08 : COM-01 non exécuté / Not executed</text>
+</g></svg>

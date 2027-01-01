@@ -5,9 +5,66 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.48` / `0.17.0a48`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.49` / `0.17.0a49`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-08 — identify documented local windows, 1 January 2027
+
+Mandate: already local JSON only; no FITS, USB or analysis network. Google Drive guide reread.
+Objective: inventory available evidence and prepare a separate trial on a better documented window, without new image computation.
+Deliverables: per-window and per-frame evidence, retained refusals and unknowns, deterministic preparatory selection or reason for no selection.
+Acceptance: every selected input has its reason, evidence and limits; no new model or candidate is required.
+Owner: coordinator; documentation agent for the five assigned supports.
+
+- [x] REG-08-A — Publish this plan and verify its remote commit before code.
+- [x] REG-08-B — Coordinator: `src/gar/window_readiness.py`, inventory separating measured positions, counts and historical metrics bound to their window.
+- [x] REG-08-C — Coordinator: `tests/test_window_readiness.py`, fictional rich, poor, concentrated, incomplete, identity-reference and exploratory-model cases.
+- [x] REG-08-D — Coordinator: `examples/window_readiness_demo.py`, checkable fictional example without fitting or images.
+- [x] REG-08-E — Coordinator: `examples/run_window_readiness.py`, `tests/test_window_readiness_runner.py`, sealed manifest, bounded reads and provenance.
+- [x] REG-08-F — Documentation agent: `docs/FENETRES-LOCALES-PREPAREES.md`, EN mirror, chapter 114 in both tutorials and `docs/images/fenetres-locales-preparees.svg`.
+- [x] REG-08-G — Coordinator: guarded real JSON calculation after source publication, generic public outcome, SemVer, review, PR and synchronization.
+
+EX-08-1: read existing small checkpoints for local archives v1/v2 and only their explicitly listed window reports.
+Seal paths and hashes before analysis; no recursive discovery, large survey read or FITS-path following.
+Limit to 512 reports, 8 MiB per report and 64 MiB combined; process one report at a time.
+Retain each missing or oversized report as unread with its reason; never raise limits.
+For selection, also require saved disjoint training and control indices.
+REG-02 hashes concern the primary HDU; link them only to frame identities ending in `:0`.
+Keep v1/v2 contexts, sessions, references and profiles separate; deduplicate an identical selection without merging metrics.
+Eight distinct frames are required for preparatory selection; every other window retains its state and reason.
+EX-08-2: reread six saved-model criteria, with native units and exact frame/reference/window binding.
+Retain 20 training pairs, 10 controls, median≤0.75 pixel, p95≤1.5 pixels, six cells and four quadrants.
+An identity reference is not a successful control; counts alone never turn an exploratory model into a strict one.
+Saved metrics revalidate neither matrices, stars, clock nor absolute astrometry.
+EX-08-3: reread the measured REG-02 catalogue and its manifest; link frames by hash, never assumed proximity.
+With retained positions, count the first 80 centres and their distribution without selecting new pairs or an operational reference.
+Without positions, keep distribution unknown; previous models retain only the scope of their saved metrics.
+Never add counts across profiles or frames to reach 30.
+EX-08-4: propose one deterministic window whose seven nonidentity models satisfy six recorded gates and strict flags.
+Choose lexically by context then window identifier, without moving-object scores, new residuals or tuning.
+This selection prepares a future contract: copy availability and metadata still require rechecking; no fitting is authorized here.
+If no window has sufficient evidence, retain that absence and describe missing evidence without fabricating a selection.
+REG-07 refusals remain refused; no higher cap, changed threshold, new detector, fit, COM-01 or broad search.
+Retain guard: runtime≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB. Inputs unchanged, real reports private.
+T-08-1 checks EX-08-1/3 through identities, hashes, refusals and reads without following observation paths.
+T-08-2 checks EX-08-2/4 through six-gate boundaries, missing/nonfinite values, flags, context and deterministic selection.
+Keep local evidence in `local/`; public tests and diagram fully fictional, comments and documentation FR/EN.
+Planned version `0.17.0-alpha.49` / `0.17.0a49`, no new public `gar` command, tag or release.
+
+## REG-08: outcome and next gate
+
+**A local eight-frame window is selected for preparation from its saved evidence.**
+Its seven nonidentity models satisfy the six recorded gates, strict flags, reference binding and disjoint partitions.
+This is an evidence inventory: no matrix, stellar identity, clock or new registration has been validated.
+Selection follows lexical context/window order, without mobile scores or mixing model contexts and catalogue profiles.
+Retain every refusal and one oversized report as unread. Completeness is relative to the two sealed checkpoints, not the archive.
+250 targeted and historical tests pass. Read inputs and historical sources stay intact; no FITS, USB, fit or COM-01.
+See the [illustrated REG-08 guide](docs/en/FENETRES-LOCALES-PREPAREES.md) and tutorial chapter 114.
+
+**Proposed next step REG-09, not executed:** resolve the selected frame identities using explicit local manifests.
+Check exact copies, hashes, HDUs and acquisition compatibility; then seal a separate bounded replay contract before image processing.
+Do not reuse a cached model from another window or infer qualified UTC from declared dates.
 
 ## REG-07 — exact capacity before the cap, 1 January 2027
 
@@ -59,7 +116,7 @@ The graph associated with the previous conditional model meets the count conditi
 No FITS, USB or analysis network was used. COM-01 remains unexecuted; no new candidate is announced.
 See the [illustrated REG-07 guide](docs/en/CAPACITE-AVANT-PLAFOND.md) and tutorial chapter 113.
 
-**Proposed next step REG-08, not executed:** review windows already described by local manifests and reports.
+**REG-08 authorized and delivered above:** local evidence inventoried; a preparatory window is proposed, without new registration.
 Identify windows with enough measured centres and spatial coverage, then prepare a separate registration contract.
 Retain thresholds and refusals; authorize no broad analysis or fit through this documentation alone.
 
@@ -430,7 +487,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-07 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-08 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

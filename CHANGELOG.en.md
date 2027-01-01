@@ -4,6 +4,17 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.49 — prepare a documented local window, 1 January 2027
+
+- Add a bounded JSON-evidence inventory without FITS reads or new fitting.
+- Distinguish retained positions, counts and old-model metrics bound to their window.
+- Check six frozen gates, strict flags, reference bindings and saved partitions; requalify no observation.
+- Prepare one eight-frame window in lexical order, for a future copy and metadata verification contract.
+- Keep one oversized report unread and retain every refusal; raise no cap or threshold.
+- Pass 250 targeted and historical tests, then complete the guarded real inventory; real evidence and details remain private.
+- Add FR/EN illustrated guide and chapter 114; preserve the previous 113 chapters.
+- Retain public commands and historical outcomes; COM-01 unexecuted, no new candidate, tag or release.
+
 ## 0.17.0-alpha.48 — exact capacity before the cap, 1 January 2027
 
 - Add a separate before-cap graph diagnostic without new admitted pairs or fitting.
