@@ -4,6 +4,17 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.49 — préparer une fenêtre locale documentée, 1er janvier 2027
+
+- Ajouter un inventaire borné des preuves JSON, sans lecture FITS ou nouvel ajustement.
+- Distinguer positions conservées, comptages et métriques d’anciens modèles liés à leur fenêtre.
+- Vérifier six critères gelés, drapeaux stricts, références et partitions enregistrées ; ne requalifier aucune observation.
+- Préparer une fenêtre de huit poses par ordre lexical, pour un prochain contrat de vérification des copies et métadonnées.
+- Garder un rapport volumineux non lu et tous les refus ; aucun plafond ou seuil relevé.
+- Réussir 250 tests ciblés et historiques, puis terminer l’inventaire réel sous garde ; preuves et détails réels privés.
+- Ajouter guide illustré FR/EN et chapitre 114 ; préserver les 113 chapitres précédents.
+- Conserver commandes publiques et résultats historiques ; COM-01 non exécuté, aucune nouvelle candidature, aucun tag ou release.
+
 ## 0.17.0-alpha.48 — capacité exacte avant plafond, 1er janvier 2027
 
 - Ajouter un diagnostic distinct du graphe avant plafond, sans nouvelle paire admise ou ajustement.

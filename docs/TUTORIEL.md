@@ -13689,3 +13689,85 @@ Les détails réels restent privés et les comparaisons sans matrice ne devienne
 Le [suivi REG-07](../ROADMAP.md#reg-07--capacité-exacte-avant-plafond-1er-janvier-2027) conserve le contrat et la prochaine porte.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
 Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.
+
+
+# 114. Préparer une fenêtre locale — REG-08
+
+**But.** Repérer une fenêtre documentée pour préparer un futur essai, sans ouvrir de photographie.
+Une **fenêtre** réunit ici huit poses proches, déjà décrites dans des rapports locaux.
+Une **pose** est une image prise pendant une exposition.
+Le [guide REG-08](FENETRES-LOCALES-PREPAREES.md) donne les définitions, les critères et le dépannage.
+
+## 114.1 Distinguer les preuves
+
+Un comptage donne un nombre, mais aucune position.
+Des positions permettent d’examiner la répartition des centres, sans prouver leurs correspondances.
+Les métriques décrivent un ancien modèle lié à sa fenêtre et à sa référence.
+Une **métrique** est une valeur décrivant un résultat, par exemple une erreur de position.
+Aucun de ces éléments ne permet d’additionner des profils ou des poses pour atteindre le nombre requis.
+
+![Schéma fictif : comptages, positions et métriques sont trois preuves distinctes avant un contrat futur](images/fenetres-locales-preparees.svg)
+
+**Sans image.** Une boîte conserve le nombre de centres, une autre leurs positions et une troisième les métriques du modèle.
+La sélection demande huit poses et sept modèles non identité satisfaisant les six critères enregistrés.
+Elle prépare un contrat futur sans déclencher de calcul sur image.
+Le dessin ne représente aucune photo ou sortie réelle.
+
+## 114.2 Refaire l’exercice fictif
+
+**Prérequis.** Une copie locale du dépôt, PowerShell et l’environnement Python du [guide d’installation](../INSTALL.md).
+Utiliser la racine du dépôt comme dossier de départ.
+Le dossier de sortie doit être neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/window_readiness_demo.py --output local/reg08-demo
+```
+
+**Résultat attendu.** `local/reg08-demo` contient les entrées fictives et leur résultat JSON.
+Le code de sortie attendu est `0` si l’exercice termine.
+Ce code n’atteste aucune découverte scientifique.
+
+2. Ouvrir le résultat sauvegardé.
+
+```powershell
+Get-Content -LiteralPath local/reg08-demo/result.json
+```
+
+**Résultat attendu.** `W-rich` conserve `prepared_evidence` ; `W-concentrated` et `W-incomplete` conservent `not_prepared`.
+Ces noms désignent des entrées fictives, pas des champs célestes.
+Les positions et métriques sont des entrées déclarées, pas des sorties de détecteur ou d’ajustement.
+Aucun modèle n’est calculé et aucune photographie n’est ouverte.
+
+3. Comparer les motifs des fenêtres fictives.
+
+**Résultat attendu.** Un modèle exploratoire reste exploratoire.
+Une référence identité reste séparée des contrôles.
+Une valeur absente reste inconnue ; elle ne devient pas zéro.
+
+## 114.3 Respecter la portée du résultat
+
+Les six critères restent 20 apprentissages, 10 contrôles, une médiane maximale de 0,75 pixel et un percentile 95 maximal de 1,5 pixel.
+Les contrôles doivent couvrir six cellules et quatre quadrants.
+Le plafond de 1000 candidats, les 80 premiers centres et le rayon de 3 pixels restent inchangés.
+Les positions de centres ne sont pas encore des paires d’étoiles de contrôle.
+Les métriques anciennes ne revalident ni matrices, étoiles, horloge ou astrométrie.
+
+Le choix suit l’ordre lexical du contexte, puis de l’identifiant de fenêtre.
+Une sélection préparatoire exige encore la vérification des copies et des métadonnées dans un prochain contrat.
+Si aucune fenêtre ne possède les preuves nécessaires, le résultat conserve l’absence et ses raisons.
+**Préparation terminée ; les `250` tests ciblés et historiques passent.**
+Une fenêtre locale de huit poses est proposée à partir des preuves de ses modèles enregistrés.
+Sept modèles non identité satisfont les critères enregistrés, les drapeaux stricts, la référence et les vérifications de partition.
+Aucun recalage, matrice, identité stellaire ou horloge n’a été revalidé.
+Un rapport trop volumineux reste non lu ; son contenu reste inconnu et aucune limite n’est relevée.
+Les entrées lues restent identiques et les détails réels restent privés.
+
+**Suite proposée REG-09, non exécutée.** Retrouver les copies sélectionnées par les manifestes locaux et leurs empreintes.
+Leurs métadonnées et le contrat de rejeu borné restent à vérifier avant tout calcul d’image.
+Les refus REG-07 restent conservés ; aucun FITS, USB, nouveau modèle ou traitement COM-01 n’est lancé.
+
+Le [suivi REG-08](../ROADMAP.md#reg-08--repérer-des-fenêtres-locales-documentées-1er-janvier-2027) conserve le contrat et la prochaine porte.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
+Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.

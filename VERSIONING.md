@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-08 : `0.17.0-alpha.49` / `0.17.0a49`.** Inventaire JSON borné et sélection préparatoire distincte, sans FITS ou fit. 250 tests passent ; une fenêtre de huit poses est proposée depuis ses preuves enregistrées, copies et métadonnées restant à vérifier. Un rapport volumineux reste non lu. Aucun seuil, plafond, commande `gar`, tag ou release changé. Guide FR/EN et chapitre 114.
+
 **REG-07 : `0.17.0-alpha.48` / `0.17.0a48`.** Diagnostic distinct de capacité exacte avant plafond. 193 tests passent ; les comparaisons refusées examinées restent sous 30 paires possibles, même avant sélection. Aucun nouveau fit ou modèle, seuil, plafond, commande `gar`, tag ou release. Guide FR/EN et chapitre 113.
 
 **REG-06 : `0.17.0-alpha.47` / `0.17.0a47`.** Certificats de faisabilité et profil conditionnel séparé, testé sur données fictives. 145 tests passent. Sur les votes réels conservés, la capacité ne permet aucune paire supplémentaire ; aucun essai d’ajustement déclenché. Aucun seuil, plafond, commande `gar`, tag ou release changé. Guide FR/EN et chapitre 112.
