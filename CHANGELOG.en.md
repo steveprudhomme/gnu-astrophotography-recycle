@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.43 — local-background stellar selection, 1 January 2027
+
+- Publish contract and sources before the real trial; retain historical engines and criteria.
+- Add a separate local-background/noise profile, retaining detection factor 5 and historical filters; explain the different statistic.
+- Pass 72 fictional and historical tests, including refusals before pixels; retain an unrecovered faint fictional control.
+- Complete the bounded trial on eight selected copies, intact hashes, one FITS opening per frame and satisfied guards.
+- Retain private catalogues and increased counts; insufficient reference, no matching, registration or COM-01.
+- Add the illustrated FR/EN guide and chapter 108, preserving the previous 107 chapters.
+
 ## 0.17.0-alpha.42 — separate controlled registration, 1 January 2027
 
 - Publish the REG-01 contract before code; preserve engines, detectors, thresholds and past results.

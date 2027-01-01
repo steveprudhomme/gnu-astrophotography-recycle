@@ -5,9 +5,52 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.42` / `0.17.0a42`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.43` / `0.17.0a43`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-02 — sélection stellaire locale distincte, 1er janvier 2027
+
+Mandat : copies locales seulement, sans USB ; seuils et moteurs historiques inchangés. Guide Google Drive relu.
+Objectif : mesurer davantage d’étoiles admissibles lorsque le fond du ciel varie, avec une méthode séparée fixée avant pixels réels.
+Livrables : catalogues de centres mesurés, comparaison historique, partition spatiale prédéfinie, tests fictifs et tutoriel illustré FR/EN.
+Critère de fin : positions reproductibles et porte d’effectif/répartition explicite, ou refus documenté. L’éligibilité ne prouve aucune paire réelle.
+Responsable : coordinateur ; agent documentaire pour les cinq supports attribués ci-dessous.
+
+- [x] REG-02-A — Publier ce plan et vérifier le commit distant avant code.
+- [x] REG-02-B — Coordinateur : `src/gar/local_star_selection.py`, profil distinct de fond local et normalisation du bruit ; aucune modification historique.
+- [x] REG-02-C — Coordinateur : `tests/test_local_star_selection.py`, étoiles fictives connues, gradient, masques, saturation, faible effectif et reproductibilité.
+- [x] REG-02-D — Coordinateur : `examples/local_star_selection_demo.py`, atelier fictif reproductible ; tester avant images réelles.
+- [x] REG-02-E — Coordinateur : `examples/run_local_star_selection.py` ; manifeste privé des huit chemins S36 uniquement, empreintes avant/après, budgets, catalogues privés et bilan par pose.
+- [x] REG-02-F — Agent documentaire : `docs/SELECTION-ETOILES-LOCALES.md`, miroir EN, chapitre 108 des deux tutoriels et `docs/images/selection-etoiles-locales.svg` ; coordinateur pour version et publication.
+
+Contrat fixé : moyenne de blocs2×2, pixels non finis ou≥65000 masqués, détection DAO FWHM2, séparation4 cases réduites, seuil5.
+Le profil historique reste exécuté comme comparaison, sans réglage. Le nouveau profil soustrait un fond Background2D puis divise par son bruit local.
+Mailles64×64 cases réduites, filtre médian3×3, sigma-clipping3, cinq passes, estimateur médian, exclusion des mailles à plus de10% masquées.
+Toute estimation locale non finie ou de bruit non positif reste masquée ; aucune réparation selon le résultat.
+Garder marge native10, isolement8 et mêmes filtres DAO par défaut ; conversion des centres natifs2×centre+0,5.
+Le facteur 5 ne garantit pas une sensibilité identique : la statistique du bruit change. Ne pas confondre un centre détecté avec une étoile identifiée.
+Partition : trier par flux normalisé puis réserver un quart, au moins un centre, par parcours déterministe des cellules3×3 et des quatre quadrants.
+Les contrôles sont choisis avant tout modèle, indépendamment sur chaque image ; identifiants locaux distincts, pas d’identité commune inventée.
+Porte nécessaire : au moins20 apprentissages,10 contrôles, six cellules et quatre quadrants de contrôle. Conserver les six critères historiques pour tout futur recalage.
+Aucun appariement, ajustement réel, catalogue externe, seuil abaissé, injection réelle, trajet, récupération de comète ou qualification UTC/astrométrique.
+Réutiliser les huit chemins et SHA de `local/s2d36-control/real-comet-plan.json` ; sceller un manifeste avant pixels, sans champ de cible transmis au détecteur.
+Au plus un plan natif en mémoire ; durée totale≤600s, mémoire processus<4Gio, RAM libre>1Gio, disque libre>3Gio, provision512Mio.
+Refuser les liens, les chemins hors `local/`, les sorties existantes ou les empreintes incohérentes. Aucun parcours d’archives ou support externe.
+Publier les sources avant l’essai réel. Nouveaux détails, coordonnées de pixels et médias réels restent privés ; illustrations publiques fictives.
+Version visée `0.17.0-alpha.43` / `0.17.0a43`, sans tag/release. Réviser et publier par PR, puis synchroniser les copies.
+
+## REG-02 : résultat et prochaine porte
+
+**Catalogues locaux livrés ; appariement et recalage non qualifiés.**
+Le profil local augmente les effectifs retenus sur l’essai fixé, avec entrées intactes et gardes de ressources satisfaites.
+La référence ne remplit pas la porte nécessaire ; conserver COM-01 bloqué.
+Les centres mesurés ne sont pas des identités stellaires communes confirmées.
+
+**Suite proposée REG-03, non exécutée :** définir un contrat d’appariement et de référence à partir des catalogues enregistrés.
+Évaluer d’abord la capacité d’une référence et des groupes d’apprentissage/contrôle disjoints, en conservant les minima 20+10.
+Ne pas modifier la partition REG-02 après son résultat. Toute autre règle aura un contrat distinct et une validation réservée.
+Un résultat sur des images déjà vues reste exploratoire. Aucun succès de récupération naturelle n’est établi ici.
 
 ## REG-01 — contrat de recalage contrôlé, 1er janvier 2027
 
@@ -46,7 +89,7 @@ Le contrôle d’effectif depuis les JSON S36 exclut toute partition satisfaisan
 Le nouveau composant ne peut pas créer les étoiles manquantes. COM-01 reste fermé.
 Une transformation fictive réussie ne qualifie aucune image réelle.
 
-**Suite proposée REG-02, non exécutée :** préparer une sélection stellaire indépendante avec des étoiles effectivement mesurées, avant un nouveau contrat de recalage.
+**REG-02 autorisé puis livré ci-dessus :** préparer une sélection stellaire indépendante avec des étoiles effectivement mesurées, avant un nouveau contrat de recalage.
 Vérifier la possibilité d’obtenir assez de paires réparties, en gardant les seuils et moteurs historiques intacts.
 Aucun modèle ne doit fabriquer les positions attendues de ses propres témoins.
 Si les images ne fournissent pas ces preuves, conserver leur état inexploitable pour ce contrat précis.
@@ -100,7 +143,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 livré avec arrêt réel documenté ; autres jalons proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 et REG-02 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.
