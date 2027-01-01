@@ -21,7 +21,7 @@ Responsable : coordinateur ; agent documentaire pour les cinq supports attribué
 - [ ] REG-02-B — Coordinateur : `src/gar/local_star_selection.py`, profil distinct de fond local et normalisation du bruit ; aucune modification historique.
 - [ ] REG-02-C — Coordinateur : `tests/test_local_star_selection.py`, étoiles fictives connues, gradient, masques, saturation, faible effectif et reproductibilité.
 - [ ] REG-02-D — Coordinateur : `examples/local_star_selection_demo.py`, atelier fictif reproductible ; tester avant images réelles.
-- [ ] REG-02-E — Coordinateur : manifeste privé des huit chemins S36 uniquement, empreintes avant/après, budgets, catalogues privés et bilan par pose.
+- [ ] REG-02-E — Coordinateur : `examples/run_local_star_selection.py` ; manifeste privé des huit chemins S36 uniquement, empreintes avant/après, budgets, catalogues privés et bilan par pose.
 - [ ] REG-02-F — Agent documentaire : `docs/SELECTION-ETOILES-LOCALES.md`, miroir EN, chapitre 108 des deux tutoriels et `docs/images/selection-etoiles-locales.svg` ; coordinateur pour version et publication.
 
 Contrat fixé : moyenne de blocs2×2, pixels non finis ou≥65000 masqués, détection DAO FWHM2, séparation4 cases réduites, seuil5.

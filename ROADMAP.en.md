@@ -21,7 +21,7 @@ Owner: coordinator; documentation agent for the five assigned supports below.
 - [ ] REG-02-B — Coordinator: `src/gar/local_star_selection.py`, separate local-background and noise-normalization profile; no historical change.
 - [ ] REG-02-C — Coordinator: `tests/test_local_star_selection.py`, known fictional stars, gradient, masks, saturation, low counts and reproducibility.
 - [ ] REG-02-D — Coordinator: `examples/local_star_selection_demo.py`, reproducible fictional workshop; test before real images.
-- [ ] REG-02-E — Coordinator: private manifest of only eight S36 paths, before/after hashes, budgets, private catalogues and per-frame outcomes.
+- [ ] REG-02-E — Coordinator: `examples/run_local_star_selection.py` ; private manifest of only eight S36 paths, before/after hashes, budgets, private catalogues and per-frame outcomes.
 - [ ] REG-02-F — Documentation agent: `docs/SELECTION-ETOILES-LOCALES.md`, EN mirror, chapter108 in both tutorials and `docs/images/selection-etoiles-locales.svg`; coordinator for version and publication.
 
 Fixed contract:2×2 block mean, nonfinite or≥65000 pixels masked, DAO FWHM2, separation4 reduced cells, threshold5.
