@@ -89,6 +89,6 @@ def test_saved_model_count_states():
     assert possible['status']=='not_excluded_by_counts_only' and not possible['model_qualified']
 
 
-@pytest.mark.parametrize('model',[None, {'training_indices':[0],'control_indices':[0]}, {'training_indices':[True],'control_indices':[]}, {'training_indices':[-1],'control_indices':[]}])
+@pytest.mark.parametrize('model',[None, {'training_indices':[0],'control_indices':[0]}, {'training_indices':[True],'control_indices':[]}, {'training_indices':[-1],'control_indices':[]}, {'training_indices':[0,2],'control_indices':[]}])
 def test_malformed_saved_models_rejected(model):
     with pytest.raises(ValueError):assess_saved_indices(model)

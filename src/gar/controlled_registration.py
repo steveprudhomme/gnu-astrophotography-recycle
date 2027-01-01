@@ -25,7 +25,11 @@ def count_bound(training_count, control_count):
 
 
 def assess_saved_indices(model):
-    """FR : Lire les effectifs enregistrés sans réajuster. EN: Read saved counts without refitting."""
+    """FR : Borne sur une partition enregistrée complète, pas sur tout le ciel.
+    EN: Bound a complete recorded partition, not every star in the sky. The
+    producer's provenance must establish completeness; this cannot be inferred
+    from an arbitrary pair of index lists alone.
+    """
     if not isinstance(model, dict):
         raise ValueError('Modèle JSON requis. / JSON model required.')
     if model.get('reference_identity') is True:
@@ -39,9 +43,12 @@ def assess_saved_indices(model):
     combined = groups[0] + groups[1]
     if len(set(combined)) != len(combined):
         raise ValueError('Indices partagés ou répétés. / Shared or repeated indices.')
+    if set(combined) != set(range(len(combined))):
+        raise ValueError('Partition incomplète. / Incomplete partition.')
     bound = count_bound(*map(len, groups))
     return dict(status='not_excluded_by_counts_only' if bound['any_partition_possible']
-                else 'blocked_any_partition', bound=bound, model_qualified=False)
+                else 'blocked_any_partition', bound=bound, model_qualified=False,
+                conditional_on_complete_recorded_partition=True)
 
 
 def _group(rows, shape):
