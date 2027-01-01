@@ -5,9 +5,51 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.41` / `0.17.0a41`. Projet expérimental. Mise à jour : 30 décembre 2026.**
+**Version : `0.17.0-alpha.42` / `0.17.0a42`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-01 — contrat de recalage contrôlé, 1er janvier 2027
+
+Date rectifiée : le titre du plan initial indiquait le 30 décembre par erreur ; le commit reste inchangé.
+Mandat autorisé : copies locales uniquement, sans USB ; moteurs et seuils historiques inchangés.
+Guide de projet Google Drive relu : objectif, livrable, acceptation, étapes, attribution et limites.
+Objectif : empêcher qu’un recalage sans témoins suffisants soit présenté comme utilisable.
+Livrables : module distinct, tests fictifs, exemple reproductible, bilan JSON privé des sept modèles S36 et tutoriel illustré FR/EN.
+Critère de fin : modèle contrôlé selon les six critères existants, ou arrêt explicite avant ajustement si une condition nécessaire échoue.
+Une condition nécessaire réussie ne suffit jamais à qualifier un modèle.
+
+- [x] REG-01-A — Coordinateur : publier ce plan et vérifier son commit distant avant code.
+- [x] REG-01-B — Coordinateur : `src/gar/controlled_registration.py`, contrat de paires fournies indépendamment ; identifiants source et référence uniques, groupes disjoints.
+- [x] REG-01-C — Coordinateur : `tests/test_controlled_registration.py`, cas fictifs de récupération, témoins perturbés, effectifs, géométrie, données invalides et absence de fuite.
+- [x] REG-01-D — Coordinateur : `examples/controlled_registration_demo.py`, exemple fictif déterministe ; nouveaux rapports uniquement dans un dossier neuf.
+- [x] REG-01-E — Coordinateur : évaluer les effectifs depuis les indices des sept modèles JSON S36 conservés, sans FITS, nouveau catalogue ou nouvelle détection.
+- [x] REG-01-F — Agent documentaire dédié : guide FR/EN `docs/RECALAGE-CONTROLE.md`, chapitre 107 et schéma fictif ; coordinateur pour version, README, CHANGELOG et publication.
+
+Contrat fixé avant code : ajustement rigide rotation/translation depuis les seules paires d’apprentissage déclarées avant calcul.
+Les témoins ne choisissent ni modèle, ni variante, ni paramètres. Aucun rejet de témoin après résultat.
+Conserver `CRITERIA` : 20 associations d’apprentissage, 10 contrôles, médiane ≤0,75 pixel, p95 ≤1,5 pixel, six cases et quatre quadrants.
+Conserver tous les détecteurs, seuils de luminosité, masques, moteurs et données historiques.
+Le nouveau module n’est ni un détecteur, un apparieur automatique, ni une commande `gar` ; les paires fournies restent une hypothèse à vérifier.
+Avant ajustement, exiger des paires uniques, finies, dans les deux images, non colinéaires et des témoins spatialement répartis.
+Une source de paires issue du modèle évalué ne constitue pas une vérité indépendante.
+Lecture réelle limitée à `local/s2d36-control/comet-real/trial.json`, avec empreinte avant/après ; aucune nouvelle lecture FITS nécessaire.
+Le nombre d’indices détectés borne le nombre de correspondances possibles : moins de 30 étoiles exclut toute partition 20+10.
+Le rapport sépare borne nécessaire, modèle mesuré et qualification ; identité de référence et métriques manquantes restent distinctes.
+Ne pas reconstruire les positions depuis le modèle pour fabriquer des témoins. COM-01 et la fouille ne sont pas lancés.
+Version visée `0.17.0-alpha.42` / `0.17.0a42` ; pas de tag ou release. Revue, publication par PR et synchronisation locale.
+
+## REG-01 : résultat et condition de reprise
+
+**État : composant livré ; contrôle réel bloqué avant ajustement.**
+Le contrôle d’effectif depuis les JSON S36 exclut toute partition satisfaisant les deux minima inchangés.
+Le nouveau composant ne peut pas créer les étoiles manquantes. COM-01 reste fermé.
+Une transformation fictive réussie ne qualifie aucune image réelle.
+
+**Suite proposée REG-02, non exécutée :** préparer une sélection stellaire indépendante avec des étoiles effectivement mesurées, avant un nouveau contrat de recalage.
+Vérifier la possibilité d’obtenir assez de paires réparties, en gardant les seuils et moteurs historiques intacts.
+Aucun modèle ne doit fabriquer les positions attendues de ses propres témoins.
+Si les images ne fournissent pas ces preuves, conserver leur état inexploitable pour ce contrat précis.
 
 ## 1. Lire cette feuille
 
@@ -58,7 +100,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État commun : proposé, non exécuté.** Cette révision documentaire n’autorise pas ces nouveaux calculs.
+**État : REG-01 livré avec arrêt réel documenté ; autres jalons proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.
@@ -70,6 +112,7 @@ Le travail utilisera les copies locales ; aucun accès USB n’est prévu.
 - **Critère de fin :** contrôles réservés suffisants selon une règle fixée avant l’essai, ou arrêt documenté.
 - **Étapes :** examiner les preuves conservées ; définir les contrôles ; vérifier un cas fictif ; réaliser seulement l’essai autorisé.
 - **Responsable :** coordinateur ; attributions d’agents à fixer dans le prochain plan.
+- **État :** fonction et essai fictif livrés ; effectifs réels insuffisants, COM-01 bloqué.
 - **Dépendances :** S36 clos. Les critères historiques restent intacts ; aucun contrôle absent ne devient une réussite.
 
 ### COM-01 — Retrouver la comète sans guider la recherche

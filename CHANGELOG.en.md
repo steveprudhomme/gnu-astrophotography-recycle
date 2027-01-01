@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.42 — separate controlled registration, 1 January 2027
+
+- Publish the REG-01 contract before code; preserve engines, detectors, thresholds and past results.
+- Add registration of declared pairs with disjoint identities, controls excluded from fitting and errors retained without control rejection.
+- Check 50 fictional and historical tests; recover the known transformation and refuse perturbed controls.
+- Check the count bound in retained real JSON; stop before fitting without FITS or new detection.
+- Keep COM-01 blocked; another partition alone cannot satisfy the historical minima.
+- Add the illustrated FR/EN guide and chapter 107; preserve the previous 106 chapters.
+
 ## 0.17.0-alpha.41 — review and organize the roadmap, 30 December 2026
 
 - Consult the private Google Drive guide and project scope without modification or redistribution.

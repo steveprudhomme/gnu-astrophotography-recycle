@@ -4,6 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.42 — recalage contrôlé distinct, 1er janvier 2027
+
+- Publier le contrat REG-01 avant code ; préserver moteurs, détecteurs, seuils et anciens résultats.
+- Ajouter le recalage de paires déclarées avec identifiants disjoints, contrôles exclus du calcul et erreurs conservées sans rejet de témoin.
+- Vérifier 50 tests fictifs et historiques ; retrouver la transformation connue et refuser des contrôles perturbés.
+- Vérifier la borne d’effectif dans les JSON réels conservés ; arrêter avant ajustement, sans FITS ou nouvelle détection.
+- Garder COM-01 bloqué ; une nouvelle répartition seule ne satisfait pas les minima historiques.
+- Ajouter le guide illustré FR/EN et le chapitre 107 ; préserver les 106 chapitres précédents.
+
 ## 0.17.0-alpha.41 — réviser et organiser la feuille de route, 30 décembre 2026
 
 - Consulter le guide privé Google Drive et le cadrage du projet, sans modification ni redistribution.

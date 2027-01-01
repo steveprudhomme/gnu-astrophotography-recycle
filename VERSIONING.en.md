@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-01: `0.17.0-alpha.42` / `0.17.0a42`.** Separate internal registration component using declared pairs, with controls excluded from fitting and six historical criteria retained. 50 fictional and historical tests pass. Real JSON count check: necessary stop before fitting; COM-01 remains blocked. No new FITS access, threshold change, new `gar` command, tag or release.
+
 **R37: `0.17.0-alpha.41` / `0.17.0a41`.** Documentation reorganization using the project guide. Review of 69 previously open boxes: 30 completed, 8 superseded and 31 open. Active view, linked history, FR/EN register and illustrated tutorial, chapter 106. Old links remain accessible. No scientific change, new command, FITS analysis, astronomy request, tag or release. Application sources remain identical except for version metadata.
 
 **S2D-36: `0.17.0-alpha.40` / `0.17.0a40`.** Finite accounting closure and bounded local comet trial, with existing engines and thresholds preserved. 55 clean tests pass; accounting diagnosis closed with decisions preserved. The real trial completes with point/diffuse searches unavailable due to registration control. Raw media and real details private. No qualified movement, new `gar` command, tag or release.
