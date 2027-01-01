@@ -28,6 +28,9 @@ Responsable : coordinateur ; agent documentaire pour les cinq supports attribué
 EX-08-1 : lire les petits checkpoints existants des archives locales v1/v2 et leurs seuls rapports de fenêtres explicitement listés.
 Sceller ces chemins et empreintes avant analyse ; aucune découverte récursive, lecture des grandes synthèses ou suivi de chemin FITS.
 Limiter à 512 rapports, 8 Mio par rapport et 64 Mio cumulés ; traiter un rapport à la fois.
+Conserver chaque rapport manquant ou trop volumineux comme non lu, avec sa raison ; ne pas relever les limites.
+Pour la sélection, exiger aussi les indices disjoints d’apprentissage et de contrôle déjà enregistrés.
+Les empreintes REG-02 concernent le HDU primaire ; ne les rattacher qu’aux identités de pose suffixées `:0`.
 Conserver séparément les contextes v1/v2, sessions, références et profils ; dédupliquer une sélection identique sans mélanger ses métriques.
 Huit poses distinctes sont nécessaires pour la sélection préparatoire ; toute autre fenêtre garde son statut et sa raison.
 EX-08-2 : relire les six critères des modèles enregistrés, avec unités natives et association exacte pose/référence/fenêtre.

@@ -27,7 +27,10 @@ Owner: coordinator; documentation agent for the five assigned supports.
 
 EX-08-1: read existing small checkpoints for local archives v1/v2 and only their explicitly listed window reports.
 Seal paths and hashes before analysis; no recursive discovery, large survey read or FITS-path following.
-Limit to512 reports,8MiB per report and64MiB combined; process one report at a time.
+Limit to 512 reports, 8 MiB per report and 64 MiB combined; process one report at a time.
+Retain each missing or oversized report as unread with its reason; never raise limits.
+For selection, also require saved disjoint training and control indices.
+REG-02 hashes concern the primary HDU; link them only to frame identities ending in `:0`.
 Keep v1/v2 contexts, sessions, references and profiles separate; deduplicate an identical selection without merging metrics.
 Eight distinct frames are required for preparatory selection; every other window retains its state and reason.
 EX-08-2: reread six saved-model criteria, with native units and exact frame/reference/window binding.
