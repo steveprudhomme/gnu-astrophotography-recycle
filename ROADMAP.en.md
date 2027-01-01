@@ -9,6 +9,46 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-06 — ambiguity, bounds and conditional trial, 1 January 2027
+
+Mandate: retained local JSON only, no FITS, USB or analysis network; historical caps and thresholds unchanged. Drive guide reread.
+Objective: establish correspondence capacity and uniqueness, then attempt a strictly separate ambiguity trial only if its conditions hold.
+Deliverables: cardinality and uniqueness certificates, retained ambiguity, conditional trial or stop, comparison with historical results.
+Acceptance: checked certificates and fully traced trial without post-result changes; success is not required to complete the task.
+Owner: coordinator; documentation agent on five assigned supports below.
+
+- [ ] REG-06-A — Publish the plan and verify its remote commit before code.
+- [ ] REG-06-B — Coordinator: `src/gar/vote_feasibility.py`, feasibility graphs, uniqueness proofs and a separate training-only selection profile.
+- [ ] REG-06-C — Coordinator: `tests/test_vote_feasibility.py`, exhaustive small-graph oracle, certificates, ambiguity, controls excluded from selection and refusals.
+- [ ] REG-06-D — Coordinator: `examples/vote_feasibility_demo.py`, fictional matrix and known positions, results saved before truth comparison.
+- [ ] REG-06-E — Coordinator: `examples/run_vote_feasibility.py`, four sealed JSON inputs, sources published before real calculation, guard and private outcomes.
+- [ ] REG-06-F — Documentation agent: `docs/AMBIGUITES-ET-FAISABILITE.md`, EN mirror, chapter112 in both tutorials and `docs/images/ambiguite-faisabilite.svg`; coordinator for version and publication.
+
+Phase A: reproduce strict REG-04 pairs from votes; change no vote, reference or threshold.
+Study two graphs: all positive votes, then edges simultaneously attaining row and column maxima, with ties retained for diagnosis.
+Compute maximum injective cardinality, a witness and an equal-size vertex cover; verify that every edge is covered.
+Remove each witness edge to determine whether it is essential in every maximum matching; retain an alternative witness otherwise.
+Graph uniqueness is not stellar identity. Proof witnesses replace no pair admitted by the strict rule.
+Retain the REG-05 before-cap marginal bound: it guarantees neither pairs, spatial coverage nor a model.
+
+Phase B, separate profile: only if the maxima graph permits at least30 pairs, more than the strict rule, and at least10 essential edges.
+Reserve ten essential edges using the REG-03 spatial rule before any fit; require six cells and four quadrants.
+Enumerate maximum injective matchings, at most1000 assignments; if enumeration is incomplete, stop without selection.
+Controls must be identical across hypotheses. They produce no selection or tuning score.
+For each assignment, fit only training pairs and require at least20 associations within the native3-pixel radius.
+Select only a unique minimum training residual sum of squares, without discarding any point.
+Treat floating scores as equal with rtol=atol=1e-12, an accounting tolerance, never a new astronomical admission threshold.
+After freezing selection, evaluate controls once with unchanged `fit_controlled`; never try a different choice after refusal.
+Retain20 training pairs,10 controls, median≤0.75 pixel, p95≤1.5 pixels, six cells, four quadrants and radius3.
+Candidates remain the same measured centres and maxima edges; no predicted position manufactures a pair.
+Preserve the80-centre limit, REG-04's1000-triangle cap and all its results; no new triangle voting.
+Controls participate in prior geometric assignment, not fitting or hypothesis choice; no independent or unbiased identity validation.
+First test controlled fictional matrices and positions: true/false solution, perturbed controls with no effect on selection, score ties and truncation refusals.
+Inputs: REG-02 `local/reg02-control/real-v2/catalogues/report.json`, REG-04 `local/reg04-control/real/comparison/report.json`, REG-05 `local/reg05-control/real/trace/trace.json` and `local/reg05-control/sealed-inputs.json` for provenance.
+Before/after hashes,4MiB limit per JSON, new private outputs without links; runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB under guard.
+No pixel resampling, new detector, track search, external catalogue or COM-01 processing; previously seen data, exploratory outcome.
+Version `0.17.0-alpha.47` / `0.17.0a47`, no tag/release; FR/EN guide, review, PR and local synchronization.
+
 ## REG-05 — trace support before and after the cap, 1 January 2027
 
 Mandate: retained local JSON only, no FITS, USB or analysis network. Google Drive guide reread.
