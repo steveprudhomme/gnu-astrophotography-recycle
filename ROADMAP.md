@@ -9,6 +9,37 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-02 — sélection stellaire locale distincte, 1er janvier 2027
+
+Mandat : copies locales seulement, sans USB ; seuils et moteurs historiques inchangés. Guide Google Drive relu.
+Objectif : mesurer davantage d’étoiles admissibles lorsque le fond du ciel varie, avec une méthode séparée fixée avant pixels réels.
+Livrables : catalogues de centres mesurés, comparaison historique, partition spatiale prédéfinie, tests fictifs et tutoriel illustré FR/EN.
+Critère de fin : positions reproductibles et porte d’effectif/répartition explicite, ou refus documenté. L’éligibilité ne prouve aucune paire réelle.
+Responsable : coordinateur ; agent documentaire pour les cinq supports attribués ci-dessous.
+
+- [ ] REG-02-A — Publier ce plan et vérifier le commit distant avant code.
+- [ ] REG-02-B — Coordinateur : `src/gar/local_star_selection.py`, profil distinct de fond local et normalisation du bruit ; aucune modification historique.
+- [ ] REG-02-C — Coordinateur : `tests/test_local_star_selection.py`, étoiles fictives connues, gradient, masques, saturation, faible effectif et reproductibilité.
+- [ ] REG-02-D — Coordinateur : `examples/local_star_selection_demo.py`, atelier fictif reproductible ; tester avant images réelles.
+- [ ] REG-02-E — Coordinateur : manifeste privé des huit chemins S36 uniquement, empreintes avant/après, budgets, catalogues privés et bilan par pose.
+- [ ] REG-02-F — Agent documentaire : `docs/SELECTION-ETOILES-LOCALES.md`, miroir EN, chapitre 108 des deux tutoriels et `docs/images/selection-etoiles-locales.svg` ; coordinateur pour version et publication.
+
+Contrat fixé : moyenne de blocs2×2, pixels non finis ou≥65000 masqués, détection DAO FWHM2, séparation4 cases réduites, seuil5.
+Le profil historique reste exécuté comme comparaison, sans réglage. Le nouveau profil soustrait un fond Background2D puis divise par son bruit local.
+Mailles64×64 cases réduites, filtre médian3×3, sigma-clipping3, cinq passes, estimateur médian, exclusion des mailles à plus de10% masquées.
+Toute estimation locale non finie ou de bruit non positif reste masquée ; aucune réparation selon le résultat.
+Garder marge native10, isolement8 et mêmes filtres DAO par défaut ; conversion des centres natifs2×centre+0,5.
+Le facteur5 ne garantit pas une sensibilité identique : le statisticien du bruit change. Ne pas confondre un centre détecté avec une étoile identifiée.
+Partition : trier par flux normalisé puis réserver un quart, au moins un centre, par parcours déterministe des cellules3×3 et des quatre quadrants.
+Les contrôles sont choisis avant tout modèle, indépendamment sur chaque image ; identifiants locaux distincts, pas d’identité commune inventée.
+Porte nécessaire : au moins20 apprentissages,10 contrôles, six cellules et quatre quadrants de contrôle. Conserver les six critères historiques pour tout futur recalage.
+Aucun appariement, ajustement réel, catalogue externe, seuil abaissé, injection réelle, trajet, récupération de comète ou qualification UTC/astrométrique.
+Réutiliser les huit chemins et SHA de `local/s2d36-control/real-comet-plan.json` ; sceller un manifeste avant pixels, sans champ de cible transmis au détecteur.
+Au plus un plan natif en mémoire ; durée totale≤600s, mémoire processus<4Gio, RAM libre>1Gio, disque libre>3Gio, provision512Mio.
+Refuser les liens, les chemins hors `local/`, les sorties existantes ou les empreintes incohérentes. Aucun parcours d’archives ou support externe.
+Publier les sources avant l’essai réel. Nouveaux détails, coordonnées de pixels et médias réels restent privés ; illustrations publiques fictives.
+Version visée `0.17.0-alpha.43` / `0.17.0a43`, sans tag/release. Réviser et publier par PR, puis synchroniser les copies.
+
 ## REG-01 — contrat de recalage contrôlé, 1er janvier 2027
 
 Date rectifiée : le titre du plan initial indiquait le 30 décembre par erreur ; le commit reste inchangé.

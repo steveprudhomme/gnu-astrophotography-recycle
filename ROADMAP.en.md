@@ -9,6 +9,37 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-02 — separate local stellar selection, 1 January 2027
+
+Mandate: local copies only, no USB; historical thresholds and engines unchanged. Google Drive guide reread.
+Objective: measure more eligible stars under a varying sky background, using a separate method fixed before real pixels.
+Deliverables: measured-centre catalogues, historical comparison, predefined spatial partition, fictional tests and illustrated FR/EN tutorial.
+Acceptance: reproducible positions and an explicit count/coverage gate, or documented refusal. Eligibility proves no real pair identity.
+Owner: coordinator; documentation agent for the five assigned supports below.
+
+- [ ] REG-02-A — Publish this plan and verify the remote commit before code.
+- [ ] REG-02-B — Coordinator: `src/gar/local_star_selection.py`, separate local-background and noise-normalization profile; no historical change.
+- [ ] REG-02-C — Coordinator: `tests/test_local_star_selection.py`, known fictional stars, gradient, masks, saturation, low counts and reproducibility.
+- [ ] REG-02-D — Coordinator: `examples/local_star_selection_demo.py`, reproducible fictional workshop; test before real images.
+- [ ] REG-02-E — Coordinator: private manifest of only eight S36 paths, before/after hashes, budgets, private catalogues and per-frame outcomes.
+- [ ] REG-02-F — Documentation agent: `docs/SELECTION-ETOILES-LOCALES.md`, EN mirror, chapter108 in both tutorials and `docs/images/selection-etoiles-locales.svg`; coordinator for version and publication.
+
+Fixed contract:2×2 block mean, nonfinite or≥65000 pixels masked, DAO FWHM2, separation4 reduced cells, threshold5.
+The historical profile remains a comparison without tuning. The new profile subtracts Background2D and divides by its local noise.
+Tiles64×64 reduced cells,3×3 median filter, sigma clipping3, five iterations, median estimator, exclusion above10% masked pixels per tile.
+Nonfinite background or nonpositive noise remains masked; no repair based on results.
+Retain native margin10, isolation8 and the same default DAO shape filters; native centres are2×centre+0.5.
+Factor5 does not guarantee identical sensitivity: the noise statistic changes. A detected centre is not an identified star.
+Partition: sort by normalized flux, then reserve one quarter, at least one centre, through a deterministic3×3-cell and four-quadrant traversal.
+Controls are chosen before any model, independently per image; distinct local IDs, no invented shared identity.
+Necessary gate: at least20 training stars,10 controls, six control cells and four quadrants. Preserve all six historical criteria for future registration.
+No matching, real fit, external catalogue, lower threshold, real injection, track, comet recovery or UTC/astrometric qualification.
+Reuse only the eight paths and SHA from `local/s2d36-control/real-comet-plan.json`; seal a manifest before pixels, with no target field sent to the detector.
+At most one native plane in memory; total time≤600s, process memory<4GiB, free RAM>1GiB, free disk>3GiB,512MiB output provision.
+Reject links, paths outside `local/`, existing outputs or inconsistent hashes. No archive or external-media traversal.
+Publish sources before the real trial. New details, pixel positions and real media remain private; public illustrations are fictional.
+Target version `0.17.0-alpha.43` / `0.17.0a43`, no tag/release. Review and publish through PR, then synchronize copies.
+
 ## REG-01 — controlled registration contract, 1 January 2027
 
 Date corrected: the initial plan heading mistakenly stated 30 December; its commit remains unchanged.
