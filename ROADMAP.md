@@ -9,6 +9,49 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-09 — vérifier les copies et sceller le rejeu, 1er janvier 2027
+
+Mandat : copies locales uniquement, sans USB, écriture sur les FITS ou réseau d’analyse. Guide Google Drive relu.
+Objectif : retrouver les huit copies REG-08 par empreinte, vérifier leurs en-têtes et préparer un contrat reproductible de recalage.
+Livrables : résolution des identités, empreintes avant/après, comparaison des métadonnées et contrat scellé ou arrêt motivé.
+Critère de fin : huit copies conformes et contrat privé vérifié, ou toutes les raisons de blocage conservées ; aucun recalage requis.
+Responsable : coordinateur ; agent documentaire pour les cinq supports attribués ci-dessous.
+
+- [ ] REG-09-A — Publier le plan et vérifier son commit distant avant code.
+- [ ] REG-09-B — Coordinateur : `src/gar/replay_contract.py`, résolution des identités, compatibilité des métadonnées et contrat distinct sans fit.
+- [ ] REG-09-C — Coordinateur : `tests/test_replay_contract.py`, faux manifestes, conflits, références, métadonnées, temps déclarés et arrêts.
+- [ ] REG-09-D — Coordinateur : `examples/replay_contract_demo.py`, huit FITS entièrement fictifs, vérification d’en-têtes sans décodage de pixels.
+- [ ] REG-09-E — Coordinateur : `examples/prepare_local_replay.py`, `tests/test_prepare_local_replay.py`, manifeste scellé, chemins limités et vérification réelle bornée.
+- [ ] REG-09-F — Agent documentaire : `docs/CONTRAT-REJEU-LOCAL.md`, miroir EN, chapitre 115 des deux tutoriels et `docs/images/contrat-rejeu-local.svg`.
+- [ ] REG-09-G — Coordinateur : sources publiées avant vérification réelle, garde, preuves privées, SemVer, revue, PR et synchronisation GitHub.
+
+EX-09-1 : conserver la sélection, l’ordre, la fenêtre et la référence REG-08 ; aucune substitution après résultat.
+Entrées JSON scellées : résultat et manifeste REG-08, checkpoint et rapport de la fenêtre retenue, deux worksets locaux explicitement connus.
+Lire seulement ces JSON, chacun≤8 Mio et total≤32 Mio ; ne pas reparcourir l’archive ou charger la grande synthèse.
+Rattacher chaque identité SHA-256:HDU aux entrées workset dont les trois empreintes sont égales ; HDU primaire0 seulement pour ce contrat.
+Les chemins source externes restent des étiquettes ; ne jamais les résoudre, sonder ou ouvrir.
+Conserver les alias locaux de même empreinte ; choisir selon l’ordre des worksets scellés, puis le chemin local lexical.
+Les huit chemins de copies retenus sont explicites dans le manifeste avant vérification ; aucun chemin FITS découvert à l’exécution.
+EX-09-2 : valider des fichiers réguliers sans lien sous `local/`, au plus32 Mio chacun et256 Mio cumulés.
+Calculer leurs empreintes avant et après ; ouvrir chaque FITS une seule fois en lecture seule pour son en-tête, jamais `.data`.
+Vérifier le HDU primaire2D, BITPIX standard, dimensions positives et données physiquement non tronquées, sans lire les valeurs des pixels.
+Comparer aux cartes en cache les champs structurels, l’instrument, la cible, le filtre, Bayer, exposition, mode et temps déclarés.
+Conserver la configuration historique de séance : dimensions, OBJECT, INSTRUME, FILTER, BAYERPAT, EXPTIME, EQMODE et TIMESYS identiques.
+Comparer aussi GAIN, BSCALE/BZERO et la date déclarée comme contrôles de compatibilité explicités, sans modifier les moteurs.
+EX-09-3 : les huit DATE-OBS doivent être lisibles, strictement croissantes, même date déclarée et écarts≤1800 secondes.
+Une heure lisible ou TIMESYS déclaré ne qualifie pas UTC ; conserver cette limite dans le contrat et tous les résultats.
+Un champ requis manquant, une empreinte différente, un ordre incohérent ou une incompatibilité bloque le contrat ; ne pas changer la sélection.
+EX-09-4 : sceller un futur rejeu d’une seule fenêtre, référence à la première pose, huit images maximum, détection et recalage historiques.
+Reprendre les paramètres, critères et empreintes exacts des sources : 80 centres de triangles, tolérance2 pixels,1000 hypothèses,rayon3 pixels.
+Conserver les six critères20/10,0,75/1,5 pixel,six cellules,quatre quadrants et les autres paramètres historiques sans remplacement de résultat.
+Le contrat n’exécute aucun détecteur, fit, transformation de pixels, recherche de mobile, identification externe ou COM-01.
+Le rejeu effectif exige une prochaine étape distincte ; un contrat prêt n’est pas une validation du recalage ou une découverte.
+T-09-1 vérifie EX-09-1 par empreintes, alias, ordre et refus des chemins externes avant inspection.
+T-09-2 vérifie EX-09-2/3 sur FITS synthétiques : hachages intacts, métadonnées modifiées, troncature, ordre et accès `.data` interdit.
+T-09-3 vérifie EX-09-4 par paramètres/source figés, contrat cohérent, aucun fit et conservation des anciens résultats.
+Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio. Rapports et détails réels privés dans `local/`.
+Version prévue `0.17.0-alpha.50` / `0.17.0a50`, sans nouvelle commande publique `gar`, tag ou release.
+
 ## REG-08 — repérer des fenêtres locales documentées, 1er janvier 2027
 
 Mandat : JSON déjà locaux seulement ; aucun FITS, USB ou réseau d’analyse. Guide Google Drive relu.
