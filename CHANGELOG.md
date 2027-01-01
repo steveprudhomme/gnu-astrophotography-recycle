@@ -4,6 +4,17 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.51 — rejeu borné du recalage historique, 1er janvier 2027
+
+- Rejouer les fonctions historiques de détection stellaire et de recalage sur une seule fenêtre de huit copies vérifiées.
+- Conserver huit détections et sept essais, première référence inchangée, sans réessai de profil ou remplacement des anciens résultats.
+- Figer les résultats avant comparaison aux modèles conservés ; garder égalité exacte, différences et refus.
+- Réussir 388 tests ciblés et historiques, dont un oracle de transformations synthétiques et le comptage des décodages.
+- Terminer le rejeu réel sous garde : sept recalages relatifs acceptés, modèles historiques reproduits exactement, copies et JSON intacts.
+- Préserver tous les paramètres, seuils et plafonds ; aucune recherche de mobiles, interpolation ou opération COM-01.
+- Ajouter guide illustré FR/EN et chapitre 116 ; préserver les 115 chapitres précédents.
+- Garder détails réels privés et horloge/astrométrie absolue non qualifiées ; aucun accès USB, nouvelle commande `gar`, tag ou release.
+
 ## 0.17.0-alpha.50 — copies vérifiées et contrat de rejeu scellé, 1er janvier 2027
 
 - Retrouver les huit copies sélectionnées depuis les manifestes locaux, avec alias et empreintes concordantes.

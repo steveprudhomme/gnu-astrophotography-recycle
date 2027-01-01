@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-10: `0.17.0-alpha.51` / `0.17.0a51`.** Separate historical-registration runner, without engine changes. 388 tests pass; eight detections and seven real registrations accepted by six criteria, models identical to historical cache. Private progress/new reports, past results retained. No threshold/cap change, moving-object search, COM-01, tag or release. FR/EN guide and chapter 116.
+
 **REG-09: `0.17.0-alpha.50` / `0.17.0a50`.** Separate copy/header verifier. 307 tests pass; eight copies conform, contract sealed without replay. No pixel decoding, fitting, threshold/cap or historical-result change. FR/EN guide and chapter 115. No tag or release.
 
 **REG-08: `0.17.0-alpha.49` / `0.17.0a49`.** Bounded JSON inventory and separate preparatory selection, without FITS or fitting. 250 tests pass; one eight-frame window is proposed from saved evidence, with copies and metadata still to check. One oversized report remains unread. No threshold, cap, `gar` command, tag or release changed. FR/EN guide and chapter 114.

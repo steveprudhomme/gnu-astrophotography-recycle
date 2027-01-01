@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-10 : `0.17.0-alpha.51` / `0.17.0a51`.** Exécuteur distinct du recalage historique, sans modification des moteurs. 388 tests passent ; huit détections et sept recalages réels acceptés selon les six critères, modèles identiques au cache historique. Progression et nouveaux rapports privés, anciens résultats conservés. Seuils et plafonds inchangés ; aucune recherche de mobiles, opération COM-01, tag ou release. Guide FR/EN et chapitre 116.
+
 **REG-09 : `0.17.0-alpha.50` / `0.17.0a50`.** Composant distinct de vérification des copies et en-têtes. 307 tests passent ; huit copies conformes, contrat scellé sans rejeu. Aucun décodage de pixels, fit, changement de seuil/plafond ou résultat historique. Guide FR/EN et chapitre 115. Aucun tag ou release.
 
 **REG-08 : `0.17.0-alpha.49` / `0.17.0a49`.** Inventaire JSON borné et sélection préparatoire distincte, sans FITS ou fit. 250 tests passent ; une fenêtre de huit poses est proposée depuis ses preuves enregistrées, copies et métadonnées restant à vérifier. Un rapport volumineux reste non lu. Aucun seuil, plafond, commande `gar`, tag ou release changé. Guide FR/EN et chapitre 114.
