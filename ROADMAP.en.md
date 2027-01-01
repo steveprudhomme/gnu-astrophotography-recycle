@@ -9,6 +9,41 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-04 — missing votes and compatible triangles, 1 January 2027
+
+Mandate: local REG-02 and REG-03 JSON only, no FITS, USB or analysis network. Google Drive guide reread.
+Objective: explain missing pairs, then compare a separate voting rule without forcing identities.
+Deliverables: saved-vote audit, variant fixed before calculation, complete per-frame comparison, conditional model or documented refusal.
+Acceptance: exactly reproduce REG-03 vote decisions, check the reserved fictional control, then retain all real outcomes.
+Improvement is not required to complete the trial; regressions and unknowns are retained.
+Owner: coordinator; documentation agent on the assigned supports below.
+
+- [ ] REG-04-A — Publish the plan and verify the remote commit before code.
+- [ ] REG-04-B — Coordinator: `src/gar/catalogue_pairing_all.py`, saved-maxima audit and separate compatible-triangle profile.
+- [ ] REG-04-C — Coordinator: `tests/test_catalogue_pairing_all.py`, ambiguities, orientation, deterministic cap, new fictional control and refusals.
+- [ ] REG-04-D — Coordinator: `examples/catalogue_pairing_all_demo.py`, predictions before comparison with known fictional identities.
+- [ ] REG-04-E — Coordinator: `examples/run_catalogue_pairing_all.py`, two sealed JSON inputs, sources published before real calculation, resource guard and new private outcomes.
+- [ ] REG-04-F — Documentation agent: `docs/VOTES-TRIANGLES-COMPATIBLES.md`, EN mirror, chapter110 in both tutorials and `docs/images/votes-triangles-compatibles.svg`; coordinator for version and publication.
+
+Audit: reproduce unique mutual maxima from saved matrices without refitting past models.
+Classify each considered centre: no vote, tied row maximum, tied column maximum, nonreciprocity or retained pair.
+Separate a missing matrix from zero votes; distinguish reference identity, insufficient counts and centres beyond the80-centre cap.
+Variant: historical `triangles`, all neighbours whose Euclidean three-side-length difference≤2 pixels and orientation agrees.
+Retain at most1000 triangle correspondences in total, ordered by difference then source/reference indices; do not increase this cap.
+Bound memory with a streaming selection of the best1000 candidates rather than a full Cartesian list.
+Keep the first80 centres, the same unique mutual maxima and tie refusal. No other filter or threshold changes.
+Keep the REG-03 reference and the same measured centres. Never choose a reference by success.
+Use the same ten-control spatial rule before a single fit, without residual-based selection.
+Retain20 training pairs,10 controls, median≤0.75 pixel, p95≤1.5 pixels, six cells, four quadrants and radius3 pixels.
+Groups may differ because proposed pairs differ; separately preserve every REG-03 partition and matrix.
+Control positions participate in geometric assignment, not fitting; independent identity or unbiased assessment is not established.
+First test a new irregular fictional geometry with distractors and truth withheld from the matcher.
+Compare real catalogues only after passing tests; these previously seen images are not reserved validation.
+Inputs: `local/reg02-control/real-v2/catalogues/report.json` and `local/reg03-control/real/pairing/report.json`, hashed before/after, limit4MiB per JSON.
+Seal inputs and sources before calculation. No new centre, pixel, track or COM-01 processing; real details and matrices stay private.
+Guard: runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB; new outputs under `local/`, no links.
+Version `0.17.0-alpha.45` / `0.17.0a45`, no tag/release; FR/EN guide, review, PR publication and local synchronization.
+
 ## REG-03 — reference and measured pairs, 1 January 2027
 
 Mandate: local REG-02 catalogues only, no FITS, USB or external catalogue; historical thresholds unchanged. Drive guide reread.
