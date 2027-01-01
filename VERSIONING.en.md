@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-09: `0.17.0-alpha.50` / `0.17.0a50`.** Separate copy/header verifier. 307 tests pass; eight copies conform, contract sealed without replay. No pixel decoding, fitting, threshold/cap or historical-result change. FR/EN guide and chapter 115. No tag or release.
+
 **REG-08: `0.17.0-alpha.49` / `0.17.0a49`.** Bounded JSON inventory and separate preparatory selection, without FITS or fitting. 250 tests pass; one eight-frame window is proposed from saved evidence, with copies and metadata still to check. One oversized report remains unread. No threshold, cap, `gar` command, tag or release changed. FR/EN guide and chapter 114.
 
 **REG-07: `0.17.0-alpha.48` / `0.17.0a48`.** Separate exact-capacity diagnostic before the cap. 193 tests pass; examined refused comparisons stay below 30 possible pairs, even before selection. No new fit or model, threshold, cap, `gar` command, tag or release. FR/EN guide and chapter 113.

@@ -4,6 +4,17 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.50 — copies vérifiées et contrat de rejeu scellé, 1er janvier 2027
+
+- Retrouver les huit copies sélectionnées depuis les manifestes locaux, avec alias et empreintes concordantes.
+- Vérifier leurs octets et ouvrir une seule fois chaque en-tête FITS en lecture seule, sans décoder les pixels.
+- Comparer les métadonnées en cache, la configuration et l’ordre des heures déclarées ; conserver toute incompatibilité.
+- Sceller un contrat reproductible pour un futur rejeu historique borné, sans l’exécuter.
+- Réussir 307 tests ciblés et historiques, puis terminer la vérification réelle sous garde ; copies et JSON intacts.
+- Préserver paramètres, seuils, plafonds et anciens résultats ; horloge et recalage restent non qualifiés.
+- Ajouter guide illustré FR/EN et chapitre 115 ; préserver les 114 chapitres précédents.
+- Garder les détails réels privés ; aucun accès USB, nouvelle candidature, COM-01, tag ou release.
+
 ## 0.17.0-alpha.49 — préparer une fenêtre locale documentée, 1er janvier 2027
 
 - Ajouter un inventaire borné des preuves JSON, sans lecture FITS ou nouvel ajustement.

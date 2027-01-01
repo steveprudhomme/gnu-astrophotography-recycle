@@ -13775,3 +13775,99 @@ REG-07 refusals stay retained; no FITS, USB, new model or COM-01 processing is s
 The [REG-08 roadmap](../../ROADMAP.en.md#reg-08--identify-documented-local-windows-1-january-2027) retains the contract and next gate.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply in both languages.
 No accessibility compliance, independent scientific validation or child trial is announced.
+
+
+# 115. Verify copies and seal the replay — REG-09
+
+**Purpose.** Verify the eight copies retained by REG-08 and prepare a reproducible registration recipe.
+A **frame** is an image taken during an exposure.
+A **window** here groups eight frames already selected.
+The [REG-09 guide](CONTRAT-REJEU-LOCAL.md) gives definitions, rules and troubleshooting.
+
+## 115.1 Understand the checks
+
+A **manifest** lists authorized files and their expected hashes.
+A **hash** is a summary calculated from a file’s bytes.
+The **primary HDU** is the first FITS part; it here has number `0`.
+The **header** retains information about acquisition.
+
+![Fictional diagram: eight local copies, hashes and headers, compatibility, then a sealed contract or a stop](../images/contrat-rejeu-local.svg)
+
+**Without the image.** Eight copies enter identity and header verification.
+The program checks configuration and declared frame order.
+Agreement prepares a recipe; disagreement retains its blocking reason.
+The recipe starts no pixel computation.
+The drawing represents no photograph or real output.
+
+REG-09 reads bytes for hashes and opens each header once, read-only.
+It decodes no pixel values and does not access `.data`.
+Previous source paths remain labels; no USB access is used.
+
+## 115.2 Repeat the fictional exercise
+
+**Prerequisites.** A local repository copy, PowerShell and the Python environment from the [installation guide](../../INSTALL.en.md).
+Use the repository root as the starting directory.
+The output directory must be new.
+
+1. Run the following demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/replay_contract_demo.py --output local/reg09-demo
+```
+
+**Expected result.** `local/reg09-demo` contains eight entirely fictional FITS files and their verification evidence.
+Expected exit code is `0` if the contract is ready, or `2` if preparation remains blocked.
+This code attests no scientific discovery.
+Toy pixels and metrics are declared inputs, without a detector or fit.
+Outputs are under `prepared/`, separate from fictional FITS under `inputs/copies/`.
+
+2. Open the saved result.
+
+```powershell
+Get-Content -LiteralPath local/reg09-demo/prepared/result.json
+```
+
+**Expected result.** Copies retain their hashes and metadata are compared with cached cards.
+A blockage retains its reason; no frame is replaced to continue.
+
+3. If the state is `ready_for_future_replay`, display the contract hash.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg09-demo/prepared/contract.json
+```
+
+**Expected result.** The `Hash` field matches `contract_sha256`, ignoring letter case.
+Do not replace the expected hash if it differs.
+
+4. Compare contract limits with the guide.
+
+**Expected result.** Eight frames, their order, reference and historical parameters remain fixed.
+No detector or fit has run.
+
+## 115.3 Respect result scope
+
+A readable declared time qualifies neither the clock nor UTC.
+Times must increase on the same declared date, with gaps at most `1800` seconds.
+A conforming copy proves neither stellar identity nor valid registration.
+
+A ready contract retains a recipe for a separate next step.
+The six gates and `1000`-hypothesis cap stay unchanged.
+No candidate search or COM-01 processing occurs in REG-09.
+**Preparation complete; all `307` targeted and historical tests pass.**
+Eight copies are located by hash and primary HDU `0` in local manifests.
+Their eight headers conform to retained cards and expected configuration.
+Order, declared date and gaps between frames satisfy the contract.
+Copies and the JSON chain stay unchanged.
+
+The result is `ready_for_future_replay`, without a blocking reason.
+The contract is `sealed_not_executed` and its hash is checked.
+No pixel is decoded, no fit runs and no FITS write or USB read occurs.
+Real details remain private; UTC, matrices and astrometry remain unqualified.
+
+**Proposed next step REG-10, not executed.** Replay one bounded window from the sealed contract.
+Retain historical functions `detect` and `fit_registration`, their parameters and refusals.
+No moving-object search or COM-01 processing would be part of that trial.
+
+The [REG-09 tracking section](../../ROADMAP.en.md#reg-09--verify-copies-and-seal-the-replay-1-january-2027) retains the contract and next gate.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply in both languages.
+No accessibility compliance, independent scientific validation or child trial is claimed.
