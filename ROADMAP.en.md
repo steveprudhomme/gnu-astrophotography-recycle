@@ -9,6 +9,41 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-03 — reference and measured pairs, 1 January 2027
+
+Mandate: local REG-02 catalogues only, no FITS, USB or external catalogue; historical thresholds unchanged. Drive guide reread.
+Objective: establish explicit geometric correspondences, then test a model separating fitting and controls.
+Deliverables: reference chosen without searching for best results, tentative-pair and ambiguity lists, controlled model or explained stop.
+Acceptance: reproducible outcome with six retained gates and explicit limits; a geometric pair remains conditional.
+Owner: coordinator; documentation agent on five assigned supports.
+
+- [ ] REG-03-A — Publish this plan and verify its remote commit before code.
+- [ ] REG-03-B — Coordinator: `src/gar/catalogue_pairing.py`, triangle-invariant pairing and a new fixed ten-control partition.
+- [ ] REG-03-C — Coordinator: `tests/test_catalogue_pairing.py`, reserved fictional recovery, distractors, ambiguities, disjoint groups and refusals.
+- [ ] REG-03-D — Coordinator: `examples/catalogue_pairing_demo.py`, reproducible fictional example and known pairs for comparison after calculation.
+- [ ] REG-03-E — Coordinator: `examples/run_catalogue_pairing.py`, bounded JSON reading of eight sealed REG-02 catalogues; private real outcomes under guard.
+- [ ] REG-03-F — Documentation agent: `docs/APPARIER-CATALOGUES.md`, EN mirror, chapter109 in both tutorials and `docs/images/apparier-catalogues.svg`; coordinator for version and publication.
+
+Before calculation: choose the reference with most measured centres among catalogues supporting ten distributed controls and twenty training stars.
+Break ties by epoch order without comparing pairing success. No fallback reference after failure.
+New separate rule: reserve exactly ten pairs by3×3-cell/quadrant traversal after geometric assignment, before fitting.
+Do not replace the REG-02 quarter partition. Never remove controls after examining residuals.
+Assign pairs using triangle votes: historical `triangles`, side-distance≤2 pixels, same orientation, maximum1000 compatible triangles.
+Use at most the first80 centres in recorded flux order. Sort by distance then indices without tuning on real images.
+For each source/reference centre, retain only a mutual unique maximum vote; tied maxima remain ambiguous and excluded.
+Votes use measured positions, never model-manufactured positions. No fit or residual selects pairs or controls.
+Only training pairs produce a rigid transform through `fit_controlled`; then check controls without variants or retries.
+Retain20 training pairs,10 controls, median≤0.75 pixel, p95≤1.5 pixels, six cells, four quadrants and association radius3 pixels.
+Correspondences are geometric and conditional; control positions participate in assignment, not in fitting.
+Claim neither independent stellar truth, absolute validation nor an assessment free of selection bias.
+Separate reference identity from controlled models. Missing metrics remain unknown.
+Read only `local/reg02-control/real-v2/catalogues/report.json`, hashed before/after; seal its catalogues before pairing.
+Memory<4GiB, free RAM>1GiB, free disk>3GiB and runtime≤600s; external guard, new private outputs and no links.
+No new detector, threshold change, archive traversal, pixel resampling, track or COM-01 processing.
+Test first on a new irregular fictional case, with true identities hidden from the matcher; compare after saving predictions.
+Real catalogues are previously seen: exploratory results, never reserved validation. Publish sources before real calculation.
+Version `0.17.0-alpha.44` / `0.17.0a44`, no tag/release; FR/EN guide, review, PR and local synchronization.
+
 ## REG-02 — separate local stellar selection, 1 January 2027
 
 Mandate: local copies only, no USB; historical thresholds and engines unchanged. Google Drive guide reread.

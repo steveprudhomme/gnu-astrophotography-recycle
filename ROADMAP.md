@@ -9,6 +9,41 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-03 — référence et paires mesurées, 1er janvier 2027
+
+Mandat : catalogues REG-02 locaux uniquement, sans FITS, USB ou catalogue externe ; seuils historiques inchangés. Guide Drive relu.
+Objectif : établir des correspondances géométriques explicites, puis tester un modèle séparant calcul et contrôle.
+Livrables : référence choisie sans recherche de meilleur résultat, liste des paires tentatives et ambiguïtés, modèle contrôlé ou arrêt expliqué.
+Critère de fin : résultat reproductible avec six portes conservées et limites explicites ; une paire géométrique reste conditionnelle.
+Responsable : coordinateur ; agent documentaire sur les cinq supports attribués.
+
+- [ ] REG-03-A — Publier ce plan et vérifier son commit distant avant code.
+- [ ] REG-03-B — Coordinateur : `src/gar/catalogue_pairing.py`, appariement par invariants de triangles et nouvelle partition fixe de dix contrôles.
+- [ ] REG-03-C — Coordinateur : `tests/test_catalogue_pairing.py`, récupération fictive réservée, distracteurs, ambiguïtés, groupes disjoints et refus.
+- [ ] REG-03-D — Coordinateur : `examples/catalogue_pairing_demo.py`, exemple fictif reproductible et paires connues pour vérification après calcul.
+- [ ] REG-03-E — Coordinateur : `examples/run_catalogue_pairing.py`, lecture JSON bornée des huit catalogues REG-02 scellés ; résultats réels privés sous garde.
+- [ ] REG-03-F — Agent documentaire : `docs/APPARIER-CATALOGUES.md`, miroir EN, chapitre 109 des deux tutoriels et `docs/images/apparier-catalogues.svg` ; coordinateur pour version et publication.
+
+Contrat avant calcul : sélectionner la référence avec le plus de centres mesurés, parmi les catalogues permettant dix contrôles répartis et vingt calculs.
+Départager par ordre d’époque, sans comparer les succès d’appariement. Aucune référence de secours après échec.
+Nouvelle règle distincte : réserver exactement dix paires par répartition cellules3×3/quadrants après attribution géométrique, avant ajustement.
+Ne pas remplacer la partition au quart de REG-02. Ne retirer aucun témoin après examen des résidus.
+Attribuer les paires par votes de triangles : fonctions historiques `triangles`, distances de côtés≤2 pixels, même orientation, maximum1000 triangles compatibles.
+Utiliser au plus les80 premiers centres, ordre de flux déjà enregistré. Trier par distance puis indices, sans réglage sur les images réelles.
+Pour chaque centre source/référence, garder seulement un maximum de votes mutuel et unique ; les égalités restent ambiguës et exclues.
+Les votes utilisent des positions mesurées, jamais des positions fabriquées par un modèle. Aucun ajustement ou résidu ne choisit les paires ou témoins.
+Le groupe de calcul seul produit une rotation/translation via `fit_controlled` ; contrôle ensuite, sans nouvelle variante ou réessai.
+Conserver20 calculs,10 contrôles, médiane≤0,75 pixel, p95≤1,5 pixel, six cellules, quatre quadrants et rayon d’association3 pixels.
+Les correspondances sont géométriques et conditionnelles ; les positions des témoins participent à leur attribution, pas au modèle.
+Ne pas annoncer une vérité stellaire indépendante, une validation absolue ou une estimation sans biais de sélection.
+Une identité de référence reste séparée d’un modèle contrôlé. Toute métrique absente reste inconnue.
+Lire seulement `local/reg02-control/real-v2/catalogues/report.json`, empreinte avant/après ; sceller ses catalogues avant association.
+Mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio et durée≤600s ; garde externe, sorties neuves privées et refus des liens.
+Aucun nouveau détecteur, changement de seuil, parcours d’archives, recalage de pixels, trajet ou traitement COM-01.
+Tester d’abord sur un nouveau cas fictif sans symétrie régulière, avec vrais identifiants cachés à l’apparieur ; comparer après prédictions sauvegardées.
+Les catalogues réels sont déjà vus : résultat exploratoire, jamais validation réservée. Publier les sources avant calcul réel.
+Version `0.17.0-alpha.44` / `0.17.0a44`, sans tag/release ; guide FR/EN, revue, PR et synchronisation locale.
+
 ## REG-02 — sélection stellaire locale distincte, 1er janvier 2027
 
 Mandat : copies locales seulement, sans USB ; seuils et moteurs historiques inchangés. Guide Google Drive relu.
