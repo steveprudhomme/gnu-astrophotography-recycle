@@ -5,12 +5,13 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.41` / `0.17.0a41`. Experimental project. Updated: 30 December 2026.**
+**Version: `0.17.0-alpha.42` / `0.17.0a42`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
-## REG-01 — controlled registration contract, 30 December 2026
+## REG-01 — controlled registration contract, 1 January 2027
 
+Date corrected: the initial plan heading mistakenly stated 30 December; its commit remains unchanged.
 Authorized mandate: local copies only, no USB; historical engines and thresholds unchanged.
 Google Drive project guide reread: objective, deliverable, acceptance, steps, assignment and limits.
 Objective: prevent registration without sufficient controls from being presented as usable.
@@ -18,12 +19,12 @@ Deliverables: separate module, fictional tests, reproducible example, private JS
 Acceptance: controlled model under the six existing criteria, or explicit stop before fitting when a necessary condition fails.
 Passing a necessary condition never qualifies a model by itself.
 
-- [ ] REG-01-A — Coordinator: publish this plan and verify its remote commit before code.
-- [ ] REG-01-B — Coordinator: `src/gar/controlled_registration.py`, independently supplied pairs; unique source and reference identifiers, disjoint groups.
-- [ ] REG-01-C — Coordinator: `tests/test_controlled_registration.py`, fictional recovery, perturbed controls, counts, geometry, invalid input and leakage tests.
-- [ ] REG-01-D — Coordinator: `examples/controlled_registration_demo.py`, deterministic fictional example; new reports only in a fresh directory.
-- [ ] REG-01-E — Coordinator: assess counts from retained S36 model-index JSON, without FITS, new catalogue or new detection.
-- [ ] REG-01-F — Dedicated documentation agent: FR/EN `docs/RECALAGE-CONTROLE.md`, chapter 107 and fictional diagram; coordinator for version, README, CHANGELOG and publication.
+- [x] REG-01-A — Coordinator: publish this plan and verify its remote commit before code.
+- [x] REG-01-B — Coordinator: `src/gar/controlled_registration.py`, independently supplied pairs; unique source and reference identifiers, disjoint groups.
+- [x] REG-01-C — Coordinator: `tests/test_controlled_registration.py`, fictional recovery, perturbed controls, counts, geometry, invalid input and leakage tests.
+- [x] REG-01-D — Coordinator: `examples/controlled_registration_demo.py`, deterministic fictional example; new reports only in a fresh directory.
+- [x] REG-01-E — Coordinator: assess counts from retained S36 model-index JSON, without FITS, new catalogue or new detection.
+- [x] REG-01-F — Dedicated documentation agent: FR/EN `docs/RECALAGE-CONTROLE.md`, chapter 107 and fictional diagram; coordinator for version, README, CHANGELOG and publication.
 
 Contract fixed before code: rigid rotation/translation fitted only to training pairs declared before calculation.
 Controls select neither model, variant nor parameters. No control is discarded after results.
@@ -37,6 +38,18 @@ Detection-index count bounds possible matches: fewer than 30 stars excludes any 
 The report separates a necessary bound, measured model and qualification; reference identity and missing metrics stay distinct.
 Never reconstruct positions from the model to manufacture controls. COM-01 and the archive survey do not run.
 Target version `0.17.0-alpha.42` / `0.17.0a42`; no tag or release. Review, publication through PR and local synchronization.
+
+## REG-01: outcome and resumption condition
+
+**Status: component delivered; real control blocked before fitting.**
+Count assessment from S36 JSON excludes every partition satisfying the two unchanged minima.
+The new component cannot create missing stars. COM-01 remains closed.
+A successful fictional transformation qualifies no real image.
+
+**Proposed next step REG-02, not executed:** prepare an independent stellar selection with actually measured stars before a new registration contract.
+Check whether enough spatially distributed pairs can be obtained while preserving historical engines and thresholds.
+A model must not manufacture expected positions for its own controls.
+If the images cannot supply this evidence, retain their unavailable status for this specific contract.
 
 ## 1. Read this roadmap
 
@@ -87,7 +100,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Common status: proposed, not executed.** This documentation review does not authorize these new calculations.
+**Status: REG-01 delivered with a documented real stop; other milestones proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.
@@ -99,6 +112,7 @@ Work will use local copies; no USB access is planned.
 - **Acceptance criterion:** enough reserved controls under a rule fixed before the trial, or a documented stop.
 - **Steps:** examine retained evidence; define controls; check a fictional case; perform only the authorized trial.
 - **Owner:** coordinator; agent assignments to be fixed in the next plan.
+- **Status:** function and fictional trial delivered; real counts insufficient, COM-01 blocked.
 - **Dependencies:** S36 closed. Historical criteria remain intact; a missing control cannot become success.
 
 ### COM-01 — Recover the comet without guiding the search

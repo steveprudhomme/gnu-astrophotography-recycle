@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.41](VERSION)**, équivalent Python `0.17.0a41`.
+**Version de développement : [0.17.0-alpha.42](VERSION)**, équivalent Python `0.17.0a42`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -19,6 +19,8 @@ Le format **FITS** conserve les pixels et leurs renseignements d’acquisition.
 Pour commencer avec accompagnement dès 10 ans, suivre le [parcours illustré](docs/DEMARRER-DE-ZERO.md).
 Cet objectif ne constitue ni niveau scolaire vérifié, essai enfant ou certification d’accessibilité.
 Les [règles de rédaction](docs/REDACTION-ACCESSIBLE.md) guident les nouvelles pages.
+
+[Recalage contrôlé REG-01](docs/RECALAGE-CONTROLE.md) : composant distinct livré, essai réel arrêté faute de témoins suffisants.
 
 ## Démarrer avec des données fictives
 
@@ -51,11 +53,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 29 décembre 2026 depuis les sources de la version affichée :
 
 ```text
-0.17.0a41
+0.17.0a42
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.41`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.42`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

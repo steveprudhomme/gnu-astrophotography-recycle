@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-01 : `0.17.0-alpha.42` / `0.17.0a42`.** Composant interne distinct de recalage par paires déclarées, avec témoins exclus du calcul et six critères historiques conservés. 50 tests fictifs et historiques réussis. Contrôle d’effectif réel depuis JSON : arrêt nécessaire avant ajustement ; COM-01 reste bloqué. Aucun nouveau FITS, changement de seuil, nouvelle commande `gar`, tag ou release.
+
 **R37 : `0.17.0-alpha.41` / `0.17.0a41`.** Réorganisation documentaire selon le guide de projet. Revue des 69 anciennes cases ouvertes : 30 réalisées, 8 remplacées et 31 ouvertes. Vue active, historique relié, registre FR/EN et tutoriel illustré, chapitre 106. Les anciens liens restent accessibles. Aucune modification scientifique, nouvelle commande, analyse FITS, requête astronomique, tag ou release. Les sources applicatives restent identiques, sauf leur métadonnée de version.
 
 **S2D-36 : `0.17.0-alpha.40` / `0.17.0a40`.** Clôture comptable finie et essai local borné de la comète, moteurs et seuils existants préservés. 55 tests propres réussis ; diagnostic comptable clos, décisions conservées. Essai réel achevé avec recherches ponctuelle/diffuse indisponibles faute de contrôle du recalage. Médias bruts et détails réels privés. Aucun mouvement qualifié, nouvelle commande `gar`, tag ou release.

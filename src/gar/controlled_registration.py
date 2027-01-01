@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Steve Prud'Homme
+# Copyright (C) 2027 Steve Prud'Homme
 """FR : Recalage de paires déclarées, avec témoins exclus du calcul.
 
 EN: Register declared pairs with controls excluded from fitting. This internal

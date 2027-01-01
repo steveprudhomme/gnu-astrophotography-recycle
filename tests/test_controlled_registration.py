@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Steve Prud'Homme
+# Copyright (C) 2027 Steve Prud'Homme
 """FR : Contrôles fictifs indépendants du calcul. EN: Fictional controls excluded from fitting."""
 from copy import deepcopy
 import importlib.util
