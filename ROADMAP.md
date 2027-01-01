@@ -5,9 +5,57 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.44` / `0.17.0a44`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.45` / `0.17.0a45`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-04 — votes manquants et triangles compatibles, 1er janvier 2027
+
+Mandat : JSON locaux REG-02 et REG-03 seulement, sans FITS, USB ou réseau d’analyse. Guide Google Drive relu.
+Objectif : expliquer les paires manquantes puis comparer une règle distincte de vote, sans forcer des identités.
+Livrables : audit des votes sauvegardés, variante fixée avant calcul, comparaison complète par pose, modèle conditionnel ou refus documenté.
+Critère de fin : rejouer exactement les décisions de votes REG-03, vérifier le témoin fictif réservé, puis conserver tous les résultats réels.
+Une amélioration n’est pas exigée pour déclarer l’essai terminé ; les régressions et incertitudes sont conservées.
+Responsable : coordinateur ; agent documentaire sur les supports attribués ci-dessous.
+
+- [x] REG-04-A — Publier le plan et vérifier le commit distant avant code.
+- [x] REG-04-B — Coordinateur : `src/gar/catalogue_pairing_all.py`, audit des maxima sauvegardés et profil distinct de triangles compatibles.
+- [x] REG-04-C — Coordinateur : `tests/test_catalogue_pairing_all.py`, ambiguïtés, orientation, plafond déterministe, nouveau témoin fictif et refus.
+- [x] REG-04-D — Coordinateur : `examples/catalogue_pairing_all_demo.py`, prédictions avant comparaison aux identités fictives connues.
+- [x] REG-04-E — Coordinateur : `examples/run_catalogue_pairing_all.py`, deux JSON scellés, sources publiées avant calcul réel, garde de ressources et nouveaux résultats privés.
+- [x] REG-04-F — Agent documentaire : `docs/VOTES-TRIANGLES-COMPATIBLES.md`, miroir EN, chapitre 110 des deux tutoriels et `docs/images/votes-triangles-compatibles.svg` ; coordinateur pour version et publication.
+
+Audit : reproduire les maxima mutuels uniques à partir des matrices sauvegardées, sans réajustement des anciens modèles.
+Classer chaque centre considéré : aucun vote, maximum de ligne ex æquo, maximum de colonne ex æquo, non-réciprocité ou paire retenue.
+Une absence de matrice reste séparée d’un vote nul ; distinguer référence, effectif insuffisant et centres hors plafond80.
+Variante : fonctions historiques `triangles`, tous voisins dont l’écart euclidien des trois longueurs≤2 pixels et l’orientation correspond.
+Conserver au plus1000 correspondances de triangles au total, triées par écart puis indices source/référence ; ne pas augmenter ce plafond.
+Limiter la mémoire par une sélection des1000 meilleurs candidats au fil du calcul, sans liste cartésienne complète.
+Garder les80 premiers centres, les mêmes maxima mutuels uniques et le refus des égalités. Aucun autre filtre ou seuil n’est changé.
+Garder la référence choisie dans REG-03 et les mêmes centres mesurés. Aucun choix de référence selon le succès.
+Nouvelle partition par les mêmes dix contrôles spatiaux avant un seul ajustement, sans sélection selon les résidus.
+Conserver20 calculs,10 contrôles, médiane≤0,75 pixel, p95≤1,5 pixel, six cellules, quatre quadrants et rayon3 pixels.
+Les groupes peuvent différer parce que les paires proposées diffèrent ; préserver séparément toutes les partitions et matrices REG-03.
+Les positions de contrôle participent à l’attribution géométrique, pas au fit ; aucune identité indépendante ou estimation sans biais n’est démontrée.
+Tester d’abord une nouvelle géométrie fictive irrégulière, avec distracteurs et vérités non transmises à l’apparieur.
+Comparer les catalogues réels seulement après succès des tests ; ces images déjà vues ne constituent pas une validation réservée.
+Entrées : `local/reg02-control/real-v2/catalogues/report.json` et `local/reg03-control/real/pairing/report.json`, empreintes avant/après et limites4Mio par JSON.
+Sceller entrées et sources avant calcul. Aucun nouveau centre, pixel, trajet ou traitement COM-01 ; détails et matrices réels privés.
+Garde : durée≤600s, mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio ; sorties neuves sous `local/`, aucun lien.
+Version `0.17.0-alpha.45` / `0.17.0a45`, sans tag/release ; guide FR/EN, revue, publication par PR et synchronisation locale.
+
+## REG-04 : résultat et prochaine porte
+
+**Audit livré ; variante sans gain de paires ou de modèle sur l’essai fixé.**
+Les décisions REG-03 sont reproduites exactement. Le modèle conditionnel, les refus et les partitions restent inchangés.
+L’absence de vote retenu domine les manques ; elle ne prouve ni absence d’étoile ni cause unique.
+Le budget de candidats est atteint dans les comparaisons testées ; les votes peuvent changer sans modifier les paires retenues.
+Aucune méthode n’a été réglée après résultat. COM-01 reste non exécuté, sans FITS ou USB.
+
+**Suite proposée REG-05, non exécutée :** tracer le soutien des centres avant et après le plafond de candidats, sans nouveau modèle.
+Distinguer géométrie incompatible, filtrage des triangles et soutien perdu lors de la sélection des candidats.
+Préserver seuils, plafond et résultats REG-03/04. Toute éventuelle autre répartition du budget exige son contrat avant essai.
+Ne pas combler une paire en lui donnant la position prédite par le modèle.
 
 ## REG-03 — référence et paires mesurées, 1er janvier 2027
 
@@ -51,7 +99,7 @@ Les identités géométriques et les groupes sont enregistrés avant ajustement 
 Les positions de contrôle ont participé à l’attribution des paires ; l’indépendance des identités n’est pas démontrée.
 Les autres comparaisons restent refusées. Aucun nouveau FITS, recalage de pixels ou traitement COM-01.
 
-**Suite proposée REG-04, non exécutée :** examiner les correspondances manquantes et ambiguës depuis les catalogues et votes conservés.
+**REG-04 autorisé puis livré ci-dessus :** examiner les correspondances manquantes et ambiguës depuis les catalogues et votes conservés.
 Préparer un essai distinct seulement si des positions réellement mesurées peuvent fournir assez de paires, avec les mêmes seuils.
 Fixer toute nouvelle règle avant l’essai et la vérifier sur un nouveau témoin fictif réservé ; ne pas forcer les paires.
 Conserver le choix de référence et les résultats REG-03. Une compatibilité géométrique ne confirme aucune identité physique.
@@ -190,7 +238,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01, REG-02 et REG-03 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-04 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

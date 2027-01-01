@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1240" viewBox="0 0 760 1240" role="img" aria-labelledby="title desc">
+<title id="title">Votes fictifs et variante compatible / Fictional votes and compatible variant</title>
+<desc id="desc">Schéma entièrement fictif. Une ligne représente un centre source et une colonne un centre de référence. S0 ne reçoit aucun vote. S1 a deux maxima égaux dans sa ligne. S2 et S3 partagent le maximum de la colonne A. S4 choisit B, mais B préfère S5. S5 avec B et S6 avec C sont des choix mutuels uniques. Ce ne sont pas des identités physiques observées. REG-03 est audité sans refaire son ajustement. La variante REG-04 examine tous les voisins compatibles comme candidats, mais conserve au plus mille correspondances de triangles au total par comparaison, avec la même référence et les mêmes portes. Gains et régressions restent conservés ; les témoins participent à l’attribution, pas au fit. / Entirely fictional diagram. A row represents a source centre and a column a reference centre. S0 receives no vote. S1 has two equal row maxima. S2 and S3 share column A’s maximum. S4 chooses B, but B prefers S5. S5 with B and S6 with C are unique mutual choices. These are not observed physical identities. REG-03 is audited without refitting. The REG-04 variant examines every compatible neighbor as a candidate but retains at most one thousand triangle correspondences per comparison, with the same reference and gates. Gains and regressions remain retained; controls participate in assignment, not fitting.</desc>
+<rect width="760" height="1240" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="34" y="43" font-size="28" font-weight="bold">Lire les votes, garder les limites</text>
+<text x="34" y="80" font-size="26">Read votes, retain the limits</text>
+<text x="34" y="128" font-size="23" font-weight="bold">Matrice fictive / Fictional matrix</text>
+<text x="48" y="164" font-size="18">Source</text>
+<text x="124" y="164" font-size="20" font-weight="bold">A</text>
+<text x="194" y="164" font-size="20" font-weight="bold">B</text>
+<text x="264" y="164" font-size="20" font-weight="bold">C</text>
+<text x="334" y="164" font-size="20" font-weight="bold">D</text>
+<rect x="34" y="180" width="340" height="364" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<line x1="94" y1="180" x2="94" y2="544" stroke="#193e57" stroke-width="2"/>
+<line x1="164" y1="180" x2="164" y2="544" stroke="#193e57" stroke-width="2"/>
+<line x1="234" y1="180" x2="234" y2="544" stroke="#193e57" stroke-width="2"/>
+<line x1="304" y1="180" x2="304" y2="544" stroke="#193e57" stroke-width="2"/>
+<line x1="34" y1="232" x2="374" y2="232" stroke="#193e57" stroke-width="2"/>
+<line x1="34" y1="284" x2="374" y2="284" stroke="#193e57" stroke-width="2"/>
+<line x1="34" y1="336" x2="374" y2="336" stroke="#193e57" stroke-width="2"/>
+<line x1="34" y1="388" x2="374" y2="388" stroke="#193e57" stroke-width="2"/>
+<line x1="34" y1="440" x2="374" y2="440" stroke="#193e57" stroke-width="2"/>
+<line x1="34" y1="492" x2="374" y2="492" stroke="#193e57" stroke-width="2"/>
+<text x="50" y="211" font-size="20" font-weight="bold">S0</text>
+<text x="124" y="211" font-size="20">0</text>
+<text x="194" y="211" font-size="20">0</text>
+<text x="264" y="211" font-size="20">0</text>
+<text x="334" y="211" font-size="20">0</text>
+<text x="400" y="211" font-size="18" font-weight="bold">Aucun vote</text>
+<text x="400" y="233" font-size="17">No vote</text>
+<text x="50" y="263" font-size="20" font-weight="bold">S1</text>
+<text x="124" y="263" font-size="20" font-weight="bold">5</text>
+<text x="194" y="263" font-size="20" font-weight="bold">5</text>
+<text x="264" y="263" font-size="20">0</text>
+<text x="334" y="263" font-size="20">0</text>
+<text x="400" y="263" font-size="18" font-weight="bold">Égalité de ligne</text>
+<text x="400" y="285" font-size="17">Row tie</text>
+<text x="50" y="315" font-size="20" font-weight="bold">S2</text>
+<text x="124" y="315" font-size="20" font-weight="bold">8</text>
+<text x="194" y="315" font-size="20">0</text>
+<text x="264" y="315" font-size="20">0</text>
+<text x="334" y="315" font-size="20">0</text>
+<text x="400" y="315" font-size="18" font-weight="bold">Égalité de colonne</text>
+<text x="400" y="337" font-size="17">Column tie</text>
+<text x="50" y="367" font-size="20" font-weight="bold">S3</text>
+<text x="124" y="367" font-size="20" font-weight="bold">8</text>
+<text x="194" y="367" font-size="20">0</text>
+<text x="264" y="367" font-size="20">0</text>
+<text x="334" y="367" font-size="20">0</text>
+<text x="400" y="367" font-size="18" font-weight="bold">Égalité de colonne</text>
+<text x="400" y="389" font-size="17">Column tie</text>
+<text x="50" y="419" font-size="20" font-weight="bold">S4</text>
+<text x="124" y="419" font-size="20">0</text>
+<text x="194" y="419" font-size="20" font-weight="bold">6</text>
+<text x="264" y="419" font-size="20">0</text>
+<text x="334" y="419" font-size="20">0</text>
+<text x="400" y="419" font-size="18" font-weight="bold">Non-réciprocité</text>
+<text x="400" y="441" font-size="17">Nonreciprocity</text>
+<text x="50" y="471" font-size="20" font-weight="bold">S5</text>
+<text x="124" y="471" font-size="20">0</text>
+<text x="194" y="471" font-size="20" font-weight="bold">9</text>
+<text x="264" y="471" font-size="20">0</text>
+<text x="334" y="471" font-size="20">0</text>
+<text x="400" y="471" font-size="18" font-weight="bold">Paire avec B</text>
+<text x="400" y="493" font-size="17">Pair with B</text>
+<text x="50" y="523" font-size="20" font-weight="bold">S6</text>
+<text x="124" y="523" font-size="20">0</text>
+<text x="194" y="523" font-size="20">0</text>
+<text x="264" y="523" font-size="20" font-weight="bold">7</text>
+<text x="334" y="523" font-size="20">0</text>
+<text x="400" y="523" font-size="18" font-weight="bold">Paire avec C</text>
+<text x="400" y="545" font-size="17">Pair with C</text>
+<text x="34" y="592" font-size="18">Nombres = votes, pas étoiles / Numbers = votes, not stars</text>
+<rect x="34" y="650" width="692" height="110" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="687" font-size="23" font-weight="bold">REG-03 : audit exact / Exact audit</text>
+<text x="54" y="729" font-size="21">Un plus proche voisin / One nearest neighbour</text>
+<line x1="380" y1="764" x2="380" y2="804" stroke="#193e57" stroke-width="2"/>
+<line x1="380" y1="804" x2="373" y2="795" stroke="#193e57" stroke-width="2"/>
+<line x1="380" y1="804" x2="387" y2="795" stroke="#193e57" stroke-width="2"/>
+<rect x="34" y="810" width="692" height="140" rx="12" fill="white" stroke="#193e57" stroke-width="3"/>
+<text x="54" y="849" font-size="23" font-weight="bold">REG-04 : tous compatibles candidats</text>
+<text x="54" y="889" font-size="21">All compatible neighbours become candidates</text>
+<text x="54" y="927" font-size="21">1000 au total / 1000 in total (max)</text>
+<text x="34" y="986" font-size="18">Écart des trois longueurs ≤ 2 pixels, orientation identique</text>
+<text x="34" y="1016" font-size="18">Three-length distance ≤ 2 pixels, same orientation</text>
+<text x="34" y="1070" font-size="20">Même référence et portes / Same reference and gates</text>
+<text x="34" y="1110" font-size="20">Gains et régressions gardés / Gains and regressions retained</text>
+<text x="34" y="1150" font-size="18">Témoins dans attribution, hors ajustement</text>
+<text x="34" y="1180" font-size="18">Controls in assignment, outside fitting</text>
+<text x="34" y="1218" font-size="18">Schéma conceptuel / Conceptual diagram</text>
+</g></svg>

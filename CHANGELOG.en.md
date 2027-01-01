@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.45 — votes and compatible triangles, 1 January 2027
+
+- Publish plan and sources before real calculation; preserve engines, thresholds, reference and historical results.
+- Reproduce REG-03 maxima from saved matrices; distinguish no vote, ties, nonreciprocity and missing matrices.
+- Add a separate all-compatible-neighbour variant with the same total 1000-candidate cap and numerical gates.
+- Pass 99 targeted and historical tests; retain 58 exact fictional pairs with both methods.
+- Complete real JSON comparison under guard without pair or model gains or losses; retain every refusal.
+- Document the reached cap and conditional-control limits; no new FITS, track or COM-01 processing.
+- Add the illustrated FR/EN guide and chapter 110; preserve the previous 109 chapters and private real details.
+
 ## 0.17.0-alpha.44 — reference and geometric pairing, 1 January 2027
 
 - Publish the plan before code and sources before the real JSON trial; preserve historical engines and thresholds.

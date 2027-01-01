@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-04 : `0.17.0-alpha.45` / `0.17.0a45`.** Audit exact des votes et profil distinct de triangles compatibles, avec seuils et plafond conservés. 99 tests passent. La comparaison réelle ne gagne ni paire ni modèle ; les anciens résultats restent intacts. Aucun FITS, nouvelle commande `gar`, traitement COM-01, tag ou release. Guide FR/EN et chapitre 110.
+
 **REG-03 : `0.17.0-alpha.44` / `0.17.0a44`.** Composant interne distinct d’appariement géométrique et réserve de dix contrôles. 72 tests passent. Un modèle réel conditionnel satisfait les six critères ; ensemble encore insuffisant. Aucun FITS, changement de seuil, nouvelle commande `gar`, traitement COM-01, tag ou release. Guide FR/EN et chapitre 109.
 
 **REG-02 : `0.17.0-alpha.43` / `0.17.0a43`.** Profil interne distinct de sélection stellaire à fond local. Facteur 5 conservé, statistique différente ; moteurs historiques intacts. 72 tests passent. Catalogues réels mesurés, référence insuffisante, aucun appariement ou recalage qualifié. Guide FR/EN et chapitre 108. Pas de nouvelle commande `gar`, tag ou release.
