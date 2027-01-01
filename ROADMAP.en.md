@@ -9,6 +9,39 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-05 — trace support before and after the cap, 1 January 2027
+
+Mandate: retained local JSON only, no FITS, USB or analysis network. Google Drive guide reread.
+Objective: distinguish missing compatibility from support lost at the cap, without new pairing or models.
+Deliverables: per-source and per-reference centre traces, exactly reproduced REG-04 votes, algorithmic-cause summary and limits.
+Acceptance: checked fictional trace, then exactly reproduced votes, candidate counts and REG-04 selection; otherwise an explicit stop on mismatch.
+Owner: coordinator; documentation agent on five assigned supports.
+
+- [ ] REG-05-A — Publish the plan and verify the remote commit before code.
+- [ ] REG-05-B — Coordinator: `src/gar/triangle_budget_trace.py`, support counters without new pairing decisions or fitting.
+- [ ] REG-05-C — Coordinator: `tests/test_triangle_budget_trace.py`, filters, compatibility, orientation, cap losses and no new fit.
+- [ ] REG-05-D — Coordinator: `examples/triangle_budget_trace_demo.py`, new fictional geometry and reproducible traces.
+- [ ] REG-05-E — Coordinator: `examples/run_triangle_budget_trace.py`, three sealed JSON inputs, sources published before real calculation, guard and private reports.
+- [ ] REG-05-F — Documentation agent: `docs/TRACER-BUDGET-TRIANGLES.md`, EN mirror, chapter111 in both tutorials and `docs/images/tracer-budget-triangles.svg`; coordinator for version and publication.
+
+Preserve exactly the first80 centres, historical `triangles` filters, three-length difference≤2 pixels and matching orientation.
+Preserve the same difference/index ordering and1000 retained triangle correspondences in total; bound memory with the same streaming selection.
+Count per centre: possible raw triangles, filtered triangles, length-compatible neighbours, same-orientation neighbours and retained support.
+Before-cap support counts every compatible correspondence with matching orientation; after-cap support equals saved vote sums.
+Assign descriptive causes: outside centre cap, no raw triangle, all triangles filtered, incompatible lengths, incompatible orientation, all support lost at cap or support retained.
+Also retain partial losses and saved vote classes. Categories describe calculation, not a star’s presence or identity.
+Recompute the retained matrix and require exact equality with REG-04, plus compatible_edges_seen,triangles_used,cap_hit; accept no approximate replay.
+Do not trace a new comparison where REG-04 saved no matrix; reference identity and count refusals remain distinct from zero votes.
+Keep REG-04 reference, pairs, partitions, models, scores, cap and thresholds. No new candidate choice or refitting.
+Never use transform matrices to manufacture positions or missing correspondences.
+Inputs limited to `local/reg02-control/real-v2/catalogues/report.json`, `local/reg04-control/real/comparison/report.json` and `local/reg04-control/sealed-inputs.json` for provenance.
+Seal hashes before reading, verify provenance links and hashes afterward; limit4MiB per JSON, new outputs under `local/` and no links.
+First test new fictional geometry and controlled counters, including complete loss at cap1000 without changing that cap.
+Publish sources before real calculation; runtime≤600s, memory<4GiB, free RAM>1GiB, free disk>3GiB under external guard.
+Previously seen real data remains exploratory. No pixel, new centre, pairing, fit, trajectory or COM-01 processing.
+Physical identities and causes remain unknown; real details and traces private, public illustrations fictional.
+Version `0.17.0-alpha.46` / `0.17.0a46`, no tag/release; FR/EN guide, review, PR and local synchronization.
+
 ## REG-04 — missing votes and compatible triangles, 1 January 2027
 
 Mandate: local REG-02 and REG-03 JSON only, no FITS, USB or analysis network. Google Drive guide reread.

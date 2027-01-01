@@ -9,6 +9,39 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-05 — tracer le soutien avant et après plafond, 1er janvier 2027
+
+Mandat : JSON locaux conservés seulement, sans FITS, USB ou réseau d’analyse. Guide Google Drive relu.
+Objectif : distinguer le manque de compatibilité du soutien perdu lors du plafond, sans nouvel appariement ou modèle.
+Livrables : trace par centre source et référence, votes REG-04 exactement reproduits, synthèse des causes algorithmiques et limites.
+Critère de fin : trace fictive vérifiée puis votes, nombres de candidats et sélection REG-04 reproduits exactement ; ou arrêt explicite en cas d’écart.
+Responsable : coordinateur ; agent documentaire sur les cinq supports attribués.
+
+- [ ] REG-05-A — Publier le plan et vérifier le commit distant avant code.
+- [ ] REG-05-B — Coordinateur : `src/gar/triangle_budget_trace.py`, compteurs de soutien sans nouvelle décision d’appariement ou ajustement.
+- [ ] REG-05-C — Coordinateur : `tests/test_triangle_budget_trace.py`, filtres, compatibilité, orientation, soutien perdu au plafond et absence de nouveau fit.
+- [ ] REG-05-D — Coordinateur : `examples/triangle_budget_trace_demo.py`, nouvelle géométrie fictive et traces reproductibles.
+- [ ] REG-05-E — Coordinateur : `examples/run_triangle_budget_trace.py`, trois JSON scellés, sources publiées avant calcul réel, garde et rapports privés.
+- [ ] REG-05-F — Agent documentaire : `docs/TRACER-BUDGET-TRIANGLES.md`, miroir EN, chapitre 111 des deux tutoriels et `docs/images/tracer-budget-triangles.svg` ; coordinateur pour version et publication.
+
+Conserver exactement les80 premiers centres, filtres historiques `triangles`, écart des trois longueurs≤2 pixels et orientation identique.
+Conserver le même tri écart/indices et les1000 correspondances de triangles retenues au total ; mémoire bornée par la même sélection en flux.
+Compter par centre : triangles bruts possibles, triangles après filtres, voisins compatibles en longueur, voisins de même orientation et soutien retenu.
+Le soutien avant plafond compte toutes les correspondances compatibles de bonne orientation ; le soutien après plafond correspond aux sommes de votes conservés.
+Attribuer une cause descriptive : hors plafond de centres, pas de triangle brut, triangles tous filtrés, longueurs incompatibles, orientation incompatible, tout soutien perdu au plafond ou soutien retenu.
+Conserver aussi les pertes partielles et la classe des votes sauvegardés. Ces catégories décrivent le calcul, pas la présence ou l’identité d’une étoile.
+Recalculer la matrice retenue et exiger égalité exacte avec REG-04, ainsi que compatible_edges_seen,triangles_used,cap_hit ; aucun résultat approché accepté.
+Ne pas tracer de nouvelle comparaison là où REG-04 n’a pas de matrice ; référence et refus d’effectif restent séparés des zéros.
+Garder la référence REG-04, les paires, partitions, modèles, scores, plafond et seuils. Aucun nouveau choix de candidat ou réajustement.
+Ne pas utiliser les matrices de transformation pour fabriquer des positions ou des correspondances manquantes.
+Entrées limitées : `local/reg02-control/real-v2/catalogues/report.json`, `local/reg04-control/real/comparison/report.json` et `local/reg04-control/sealed-inputs.json` pour leur provenance.
+Sceller empreintes avant lecture, vérifier les liens de provenance puis empreintes après ; limite4Mio par JSON, sorties neuves sous `local/` et refus des liens.
+Tester d’abord sur une nouvelle géométrie fictive et des compteurs contrôlés, y compris une perte complète au plafond1000 sans modifier ce plafond.
+Publier les sources avant calcul réel ; durée≤600s, mémoire<4Gio, RAM libre>1Gio, disque libre>3Gio sous garde externe.
+Les données réelles déjà vues restent exploratoires. Aucun pixel, nouveau centre, appariement, fit, trajectoire ou traitement COM-01.
+Les identités et causes physiques restent inconnues ; détails et traces réels privés, illustrations publiques fictives.
+Version `0.17.0-alpha.46` / `0.17.0a46`, sans tag/release ; guide FR/EN, revue, PR et synchronisation locale.
+
 ## REG-04 — votes manquants et triangles compatibles, 1er janvier 2027
 
 Mandat : JSON locaux REG-02 et REG-03 seulement, sans FITS, USB ou réseau d’analyse. Guide Google Drive relu.
