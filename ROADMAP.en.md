@@ -20,6 +20,9 @@ Objective: measure detections and registration with two widths, without choosing
 - [ ] REG-18-D — Coordinator: `tests/test_stellar_experiment.py`, historical parity, truth, refusals and resource guard.
 - [ ] REG-18-E — Documentation agent: `docs/ESSAI-STELLAIRE-FICTIF.md`, English mirror, FR/EN chapter 124 and `docs/images/essai-stellaire-fictif.svg`.
 - [ ] REG-18-F — Coordinator: publish tested sources before the reserved set, outcome, SemVer, PR and GitHub.
+- [ ] REG-18-G — Operational correction after review: monitor the actual Python process on Windows, rather than its launcher.
+  Preserve the first sixteen trials and their incomplete memory evidence; no reserved replay or scientific tuning.
+  Check the correction with image-free fictional processes before publication; this check does not repair earlier memory measurements.
 
 EX-18-1: validate the existing REG-17 JSON and its three sources before generation; do not change that contract.
 New files replace no engine; only FWHM changes from 2 to 3 reduced pixels.

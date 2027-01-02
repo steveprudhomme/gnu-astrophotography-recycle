@@ -20,6 +20,9 @@ Objectif : mesurer les détections et recalages avec deux largeurs, sans choisir
 - [ ] REG-18-D — Coordinateur : `tests/test_stellar_experiment.py`, parité historique, vérité, refus et garde de ressources.
 - [ ] REG-18-E — Agent documentaire : `docs/ESSAI-STELLAIRE-FICTIF.md`, miroir EN, chapitre 124 FR/EN et figure `docs/images/essai-stellaire-fictif.svg`.
 - [ ] REG-18-F — Coordinateur : sources testées publiées avant réserve, bilan, SemVer, PR et GitHub.
+- [ ] REG-18-G — Correctif opérationnel après revue : surveiller le vrai processus Python sous Windows, pas son lanceur.
+  Conserver les seize premiers essais et leur preuve mémoire incomplète ; aucun rejeu de réserve ni réglage scientifique.
+  Vérifier le correctif sur des processus fictifs sans image avant publication ; cette vérification ne répare pas les anciennes mesures mémoire.
 
 EX-18-1 : valider le JSON REG-17 existant et ses trois sources avant génération ; ne pas modifier ce contrat.
 Les nouveaux fichiers ne remplacent aucun moteur ; seule la FWHM passe de 2 à 3 pixels réduits.
