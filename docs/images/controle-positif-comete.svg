@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1420" viewBox="0 0 720 1420" role="img" aria-labelledby="title desc">
+<title id="title">Controle positif avant recuperation / Positive control before recovery</title>
+<desc id="desc">Schéma fictif : preuves liees, contrôles historiques, valeurs inconnues et admissibilite. Un blocage ne signifie pas comete manquee. Fictional linked evidence, historical gates, unknowns and eligibility. A block does not mean a missed comet.</desc>
+<rect width="720" height="1420" fill="#f3f6fa"/>
+<g fill="#142c40" font-family="Arial, sans-serif">
+<text x="28" y="42" font-size="28" font-weight="bold">Vérifier avant de chercher</text>
+<text x="28" y="80" font-size="26">Check before searching</text>
+<text x="28" y="118" font-size="20">Schéma fictif / Fictional diagram</text>
+<rect x="26" y="150" width="668" height="168" rx="12" fill="white" stroke="#1b425b" stroke-width="3"/>
+<text x="48" y="188" font-size="24" font-weight="bold">Preuves conservées / Retained evidence</text>
+<text x="48" y="233" font-size="22">Quatre JSON liés / Four linked JSON inputs</text>
+<text x="48" y="273" font-size="22">Copies locales, empreintes / Local copies, hashes</text>
+<text x="344" y="352" font-size="36">↓</text>
+<rect x="26" y="365" width="668" height="168" rx="12" fill="white" stroke="#1b425b" stroke-width="3"/>
+<text x="48" y="403" font-size="24" font-weight="bold">Règles historiques / Historical rules</text>
+<text x="48" y="448" font-size="22">Sept modèles contrôlés / Seven models checked</text>
+<text x="48" y="488" font-size="22">Référence identité != contrôle / Identity != control</text>
+<text x="344" y="567" font-size="36">↓</text>
+<rect x="26" y="580" width="668" height="168" rx="12" fill="white" stroke="#1b425b" stroke-width="3"/>
+<text x="48" y="618" font-size="24" font-weight="bold">Valeur inconnue / Unknown value</text>
+<text x="48" y="663" font-size="22">Aucun contrôle != écart nul</text>
+<text x="48" y="703" font-size="22">No controls != zero residual</text>
+<text x="344" y="782" font-size="36">↓</text>
+<rect x="26" y="795" width="668" height="168" rx="12" fill="white" stroke="#1b425b" stroke-width="3"/>
+<text x="48" y="833" font-size="24" font-weight="bold">Admissible ou bloqué / Eligible or blocked</text>
+<text x="48" y="878" font-size="22">Ne pas relancer un calcul refusé</text>
+<text x="48" y="918" font-size="22">Do not rerun a refuséd calculation</text>
+<text x="344" y="997" font-size="36">↓</text>
+<rect x="26" y="1010" width="668" height="168" rx="12" fill="white" stroke="#1b425b" stroke-width="3"/>
+<text x="48" y="1048" font-size="24" font-weight="bold">Récupération distincte / Separate recovery</text>
+<text x="48" y="1093" font-size="22">Admissible != comète retrouvée</text>
+<text x="48" y="1133" font-size="22">Eligible != comet recovered</text>
+<text x="28" y="1265" font-size="23" font-weight="bold">Seuils et plafonds inchangés</text>
+<text x="28" y="1305" font-size="22">Thresholds and caps unchanged</text>
+<text x="28" y="1350" font-size="22">Blocage != objet manqué / Block != missed object</text>
+</g></svg>

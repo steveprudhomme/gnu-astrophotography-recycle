@@ -5,9 +5,49 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.54` / `0.17.0a54`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.55` / `0.17.0a55`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-14 — admissibilité du contrôle positif naturel, 1er janvier 2027
+
+Mandat : qualifier la fenêtre locale de comète déjà sélectionnée, sans USB, catalogue ou changement de paramètres.
+Objectif : décider si un contrôle de récupération est réalisable, sans confondre recherche bloquée et objet manqué.
+Critère de fin : huit copies et preuves liées contrôlées ; admissions, refus et inconnues conservés ; aucune récupération imposée.
+
+- [x] REG-14-A — Publier ce plan et vérifier le commit distant avant code.
+- [x] REG-14-B — Coordinateur : `src/gar/comet_readiness.py`, admissibilité depuis les métriques historiques, sans fit ou détection.
+- [x] REG-14-C — Coordinateur : `examples/comet_readiness_demo.py`, `examples/run_comet_readiness.py`, manifeste scellé et copie en lecture seule.
+- [x] REG-14-D — Coordinateur : `tests/test_comet_readiness.py`, cas fictifs admis, refusés, incomplets et liens de provenance.
+- [x] REG-14-E — Agent documentaire : `docs/CONTROLE-POSITIF-COMETE.md`, miroir EN, chapitre 120 FR/EN et `docs/images/controle-positif-comete.svg`.
+- [x] REG-14-F — Coordinateur : sources testées publiées avant vérification réelle, bilan, SemVer, PR et GitHub.
+
+EX-14-1 : sceller le plan historique S36, le résultat aveugle, le rapport de blocage et le résultat technique ; chacun≤8 Mio, total≤32 Mio.
+Vérifier leurs empreintes et les sources historiques ; conserver les huit identités, ordre, temps déclarés et chemins explicitement sélectionnés.
+EX-14-2 : vérifier les huit copies locales en flux,32 Mio chacune et256 Mio cumulés, empreintes avant/après ; aucun décodage de pixels requis.
+EX-14-3 : relire les sept modèles avec les six critères historiques inchangés, référence identité distincte d'un contrôle.
+Les métriques absentes restent inconnues ; zéro contrôle ne devient jamais un résidu nul.
+Une admission stricte complète est nécessaire pour proposer l'essai distinct ; un refus bloque la qualification du contrôle positif.
+Ne pas relancer un calcul déjà refusé, remplacer les modèles, baisser les seuils ou fournir une région cible à un moteur.
+T-14-1 : cas fictifs des six critères, valeurs nulles, identité, incohérences et conservation des entrées.
+T-14-2 : vérification réelle bornée de JSON et empreintes ; aucun FITS décodé, détecteur, fit ou requête externe.
+Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; aucun réessai automatique.
+Rapports et détails réels privés ; exercice et figure publics fictifs, tutoriel accessible FR/EN selon le guide Google Drive relu.
+Version prévue `0.17.0-alpha.55` / `0.17.0a55`, sans nouvelle commande `gar`, tag ou release.
+
+## REG-14 : résultat et prochaine porte
+
+**La fenêtre conservée reste non admissible au contrôle positif avec les critères historiques.**
+Les preuves liées et les empreintes des huit copies locales ont été vérifiées, sans décoder de pixel.
+Les recalages enregistrés ne satisfont pas les contrôles stricts ; les métriques absentes restent inconnues.
+Il ne s'agit pas d'une comète recherchée puis manquée : l'essai de récupération n'a pas été exécuté.
+Les seuils, plafonds, modèles et résultats historiques restent intacts. Aucun détecteur, fit, USB ou catalogue.
+85 tests ciblés et historiques passent. Les détails réels restent privés.
+Voir le [guide illustré REG-14](docs/CONTROLE-POSITIF-COMETE.md) et le chapitre 120 du tutoriel.
+
+**Suite proposée REG-15, non exécutée :** présélectionner une fenêtre locale de comète plus rapprochée dans le temps depuis le manifeste existant.
+Fixer la sélection avant tout nouveau calcul, puis examiner si sa géométrie stellaire permet un essai distinct.
+Conserver les critères historiques ; aucune nouvelle requête externe, lecture USB ou récupération implicite.
 
 ## REG-13 — revue des propositions différées par lots, 1er janvier 2027
 
@@ -65,9 +105,7 @@ Le texte exact a été rétabli, sans changer partition ou paramètres ; la trac
 Les observations et médias réels restent privés. Aucun USB, catalogue, nouvelle fenêtre, shift-and-stack ou COM-01.
 Voir le [guide illustré REG-13](docs/REVUE-PROPOSITIONS-DIFFEREES.md) et le chapitre 119 du tutoriel.
 
-**Suite proposée REG-14, non exécutée :** préparer un contrôle positif naturel sur la fenêtre locale de comète déjà documentée.
-Vérifier son admissibilité, les preuves disponibles et les paramètres figés avant tout essai de récupération distinct.
-Aucune nouvelle requête externe, lecture USB ou fouille générale n'est autorisée par cette proposition.
+**REG-14 livré ci-dessus :** contrôle préparatoire bloqué, sans essai de récupération ou comète manquée.
 
 ## REG-12 — revue visuelle bornée des propositions, 1er janvier 2027
 
@@ -779,7 +817,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-13 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-14 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

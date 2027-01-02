@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.55 — admissibilité du contrôle comète, 1er janvier 2027
+
+- Vérifier les preuves et empreintes de la fenêtre locale conservée sans décoder les pixels.
+- Conserver le refus des préconditions : aucune comète recherchée puis manquée, aucune récupération qualifiée.
+- Préserver modèles, sources, paramètres, seuils et plafonds ; aucun détecteur, fit, USB ou catalogue.
+- Réussir 85 tests ciblés et historiques ; ajouter guide illustré FR/EN et chapitre 120, anciens chapitres préservés. Aucun tag ou release.
+
 ## 0.17.0-alpha.54 — revue des propositions différées, 1er janvier 2027
 
 - Ajouter partition exhaustive, lots disjoints d’au plus douze fiches et atlas à résolution réduite.

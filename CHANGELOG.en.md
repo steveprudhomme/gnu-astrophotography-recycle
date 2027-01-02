@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.55 — comet-control eligibility, 1 January 2027
+
+- Check evidence and hashes for the retained local window without decoding pixels.
+- Retain prerequisite refusal: no searched-and-missed comet and no qualified recovery.
+- Preserve models, sources, parameters, thresholds and caps; no detector, fit, USB or catalogue.
+- Pass 85 targeted and historical tests; add illustrated FR/EN guide and chapter 120, previous chapters preserved. No tag or release.
+
 ## 0.17.0-alpha.54 — deferred proposal review, 1 January 2027
 
 - Add exhaustive partition, disjoint batches of at most twelve cards and reduced-resolution atlases.

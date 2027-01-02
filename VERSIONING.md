@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**REG-14 : `0.17.0-alpha.55` / `0.17.0a55`.** Admissibilité du contrôle naturel vérifiée ; fenêtre conservée bloquée, sans récupération exécutée. 85 tests passent, copies et paramètres préservés, aucun décodage. Guide FR/EN et chapitre 120 ; aucun tag ou release.
+
+
 **REG-13 : `0.17.0-alpha.54` / `0.17.0a54`.** Lots disjoints plafonnés, revue des propositions différées sur atlas réduits, sans nouvelle détection ou mesure. 574 tests passent ; paramètres, sources et copies préservés. Guide FR/EN et chapitre 119. Aucun tag ou release.
 
 

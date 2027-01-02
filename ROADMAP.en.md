@@ -5,9 +5,49 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.54` / `0.17.0a54`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.55` / `0.17.0a55`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-14 — natural positive-control eligibility, 1 January 2027
+
+Mandate: qualify the selected local comet window, without USB, catalogue queries or parameter changes.
+Objective: decide whether a recovery control is feasible, without confusing blocked search and missed object.
+Acceptance: eight copies and linked evidence checked; admissions, refusals and unknowns retained; no required recovery.
+
+- [x] REG-14-A — Publish this plan and verify the remote commit before coding.
+- [x] REG-14-B — Coordinator: `src/gar/comet_readiness.py`, eligibility from historical metrics, without fitting or detection.
+- [x] REG-14-C — Coordinator: `examples/comet_readiness_demo.py`, `examples/run_comet_readiness.py`, sealed manifest and read-only copies.
+- [x] REG-14-D — Coordinator: `tests/test_comet_readiness.py`, admitted, refused, incomplete synthetic cases and provenance links.
+- [x] REG-14-E — Documentation agent: `docs/CONTROLE-POSITIF-COMETE.md`, English mirror, FR/EN chapter 120 and `docs/images/controle-positif-comete.svg`.
+- [x] REG-14-F — Coordinator: tested sources published before real verification, outcome, SemVer, PR and GitHub.
+
+EX-14-1: seal historical S36 plan, blind result, obstruction report and technical result; each≤8 MiB, total≤32 MiB.
+Check hashes and historical sources; preserve eight identities, order, declared times and explicitly selected paths.
+EX-14-2: stream-check eight local copies,32 MiB each and256 MiB combined, before/after hashes; no pixel decoding required.
+EX-14-3: reread seven models against six unchanged historical gates; identity reference is not a control.
+Missing metrics remain unknown; zero controls never become zero residual.
+Complete strict admission is required to propose a separate trial; refusal blocks positive-control qualification.
+Do not rerun a refused calculation, replace models, lower thresholds or supply a target region to an engine.
+T-14-1: synthetic gate, null-value, identity and inconsistency cases, preserving inputs.
+T-14-2: bounded real JSON/hash verification; no decoded FITS, detector, fit or external query.
+Unchanged guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; no automatic retry.
+Real reports and details private; fictional public exercise/figure and accessible FR/EN tutorial follow the reread Google Drive guide.
+Planned version `0.17.0-alpha.55` / `0.17.0a55`; no new `gar` command, tag or release.
+
+## REG-14: outcome and next gate
+
+**The retained window remains ineligible for a positive control under historical gates.**
+Linked evidence and hashes of eight local copies were checked without decoding pixels.
+Saved registration models fail strict controls; missing metrics remain unknown.
+This is not a searched-and-missed comet: no recovery trial was executed.
+Thresholds, caps, models and historical outcomes stay intact. No detector, fit, USB or catalogue.
+85 targeted and historical tests pass. Real details stay private.
+See the [illustrated REG-14 guide](docs/en/CONTROLE-POSITIF-COMETE.md) and tutorial chapter 120.
+
+**Proposed REG-15, not executed:** preselect a more closely spaced local comet window from the existing manifest.
+Fix selection before new computation, then examine whether its stellar geometry permits a separate trial.
+Retain historical gates; no new external query, USB read or implicit recovery.
 
 ## REG-13 — deferred proposal review in batches, 1 January 2027
 
@@ -65,9 +105,7 @@ Exact text was restored without changing partition or parameters; the refusal tr
 Real observations and media stay private. No USB, catalogue, new window, shift-and-stack or COM-01.
 See the [illustrated REG-13 guide](docs/en/REVUE-PROPOSITIONS-DIFFEREES.md) and tutorial chapter 119.
 
-**Proposed REG-14, not executed:** prepare a natural positive control on the already documented local comet window.
-Check eligibility, available evidence and frozen parameters before a separate recovery trial.
-This proposal authorizes no new external query, USB read or general survey.
+**REG-14 delivered above:** prerequisite check blocked, without recovery trial or missed-comet claim.
 
 ## REG-12 — bounded visual proposal review, 1 January 2027
 
@@ -779,7 +817,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-13 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-14 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.
