@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**REG-20 : `0.17.0-alpha.62` / `0.17.0a62`.** Audit des rapports conservés, 31 tests réussis, aucune fenêtre admissible établie. 38 contextes / 37 sélections ; 148/166 identités représentées, 18 hors couverture. Effectifs, critères et inconnues séparés. Chapitre 127 FR/EN ; aucune image, aucun rejeu/tag/release.
+
+
 **REG-19 : `0.17.0-alpha.61` / `0.17.0a61`.** Diagnostic de deux copies locales scellées ; parité exacte aux caches, 27 tests et seuils fixes. Seulement 28 propositions avant filtrage dans le cas refusé ; pas de forte inflation globale du bruit à neuf tuiles. Vues réelles privées, chapitre 126 FR/EN ; aucun tag/release.
 
 

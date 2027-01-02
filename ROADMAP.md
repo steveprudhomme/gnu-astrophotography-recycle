@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.61` / `0.17.0a61`. Projet expérimental. Mise à jour : 2 janvier 2027.**
+**Version : `0.17.0-alpha.62` / `0.17.0a62`. Projet expérimental. Mise à jour : 2 janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -14,12 +14,12 @@ Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scien
 Mandat limité : chercher une fenêtre de comète admissible dans les seules preuves déjà enregistrées.
 Cette reprise explicite couvre cet audit et sa publication ; aucun FITS, USB, détecteur, recalage ou rejeu.
 
-- [ ] REG-20-A — Publier ce plan et vérifier le commit distant avant code ; sceller la liste des JSON retenus.
-- [ ] REG-20-B — Coordinateur : `src/gar/comet_report_audit.py`, couverture du manifeste, effectifs et six critères conservés par contexte.
-- [ ] REG-20-C — Coordinateur : `examples/comet_report_audit_demo.py`, `examples/run_comet_report_audit.py`, cas fictifs et lecture bornée sous garde.
-- [ ] REG-20-D — Coordinateur : `tests/test_comet_report_audit.py`, refus, inconnues, doublons, partitions et contexte des modèles.
-- [ ] REG-20-E — Agent documentaire : `docs/FENETRES-COMETES-RAPPORTS.md`, miroir EN, chapitre 127 FR/EN et `docs/images/fenetres-cometes-rapports.svg`.
-- [ ] REG-20-F — Coordinateur : sources testées publiées avant audit réel, bilan, SemVer, revue, PR et GitHub.
+- [x] REG-20-A — Publier ce plan et vérifier le commit distant avant code ; sceller la liste des JSON retenus.
+- [x] REG-20-B — Coordinateur : `src/gar/comet_report_audit.py`, couverture du manifeste, effectifs et six critères conservés par contexte.
+- [x] REG-20-C — Coordinateur : `examples/comet_report_audit_demo.py`, `examples/run_comet_report_audit.py`, cas fictifs et lecture bornée sous garde.
+- [x] REG-20-D — Coordinateur : `tests/test_comet_report_audit.py`, refus, inconnues, doublons, partitions et contexte des modèles.
+- [x] REG-20-E — Agent documentaire : `docs/FENETRES-COMETES-RAPPORTS.md`, miroir EN, chapitre 127 FR/EN et `docs/images/fenetres-cometes-rapports.svg`.
+- [x] REG-20-F — Coordinateur : sources testées publiées avant audit réel, bilan, SemVer, revue, PR et GitHub.
 
 EX-20-1 : partir du manifeste local de 166 identités et de l'index des rapports achevés, sans lire le rapport consolidé de 442 Mo.
 Retenir les 36 rapports indexés dont toutes les identités appartiennent au manifeste ; ajouter les contextes historiques REG-14 et REG-15.
@@ -38,6 +38,26 @@ Garde inchangée : durée ≤ 600 s, mémoire résidente < 4 Gio, RAM libre > 1 
 Critère de fin : inventaire expliqué, même sans fenêtre admissible ; aucune validation naturelle ou absence d'objet déduite.
 Guide Google Drive relu ; tutoriel illustré FR/EN et commentaires utiles bilingues ; version prévue `0.17.0-alpha.62` / `0.17.0a62`.
 Rapports réels privés, figures publiques fictives ; moteurs, seuils, plafonds, anciens résultats et verrou de réserve inchangés.
+
+## REG-20 : résultat et prochaine porte
+
+**Aucune fenêtre admissible n'est établie dans les rapports retenus.**
+L'audit examine 38 contextes, représentant 37 sélections ordonnées distinctes ; un doublon reste conservé par contexte.
+36 contextes sont bloqués et deux demeurent inconnus ; aucune sélection de préparation n'est proposée.
+Les rapports représentent 148 des 166 identités du manifeste ; 18 restent hors des fenêtres représentées dans ce périmètre.
+140 identités ont une partition source cohérente enregistrée ; sept possèdent aussi un effectif source mesuré dans le même contexte.
+Les effectifs inférés des partitions connues vont de 5 à 36 ; les contrôles appariés enregistrés vont de 0 à 8.
+Ces valeurs ne sont pas de nouvelles mesures ; références, occurrences répétées et inconnues restent distinguées.
+41 JSON totalisant 3 884 323 octets ont été lus ; trois rapports hors manifeste et un rapport volumineux restent exclus.
+La conclusion ne couvre ni toutes les archives, ni les données non mesurées, ni le contenu du rapport exclu.
+31 tests passent ; garde réelle terminée en 1,336 s, pointe observée de 116,99 Mio, mesure finale et groupe vidé.
+Aucun FITS, détecteur, ajustement, accès USB ou rejeu ; moteurs, seuils, plafonds, sources et rapports historiques intacts.
+Voir le [guide illustré REG-20](docs/FENETRES-COMETES-RAPPORTS.md) et le chapitre 127 FR/EN.
+
+**Suite proposée REG-21, non exécutée :** préparer l'examen documentaire des 18 identités non représentées.
+Chercher dans les métadonnées et journaux locaux pourquoi leurs rapports manquent, puis fixer un éventuel lot futur.
+Ne pas traiter les images, relancer une fenêtre bloquée ou promettre davantage d'étoiles pendant cette préparation.
+Toute autre méthode ou tout autre contrôle positif naturel demande une décision distincte.
 
 ## REG-19 — diagnostic de deux copies locales, 2 janvier 2027
 

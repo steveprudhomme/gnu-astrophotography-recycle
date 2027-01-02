@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.62 — audit des rapports de comète, 2 janvier 2027
+
+### Ajouté
+
+- Auditer 41 JSON scellés sans FITS ou rejeu, avec critères historiques et contextes des modèles conservés.
+- Classer 38 contextes / 37 sélections ordonnées : 36 bloqués, deux inconnus, aucun admissible dans ce périmètre.
+- Rendre la couverture 148/166 et 18 identités hors couverture ; distinguer effectifs inférés, mesures et contrôles appariés.
+- Réussir 31 tests ciblés et un audit surveillé des seuls rapports ; garder exclusions, inconnues et anciens résultats.
+- Ajouter guide illustré FR/EN et chapitre 127. Aucun détecteur, fit, USB, tag ou release.
+
 ## 0.17.0-alpha.61 — diagnostic de deux copies, 2 janvier 2027
 
 ### Ajouté

@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-20: `0.17.0-alpha.62` / `0.17.0a62`.** Saved-report audit, 31 passing tests, no established eligible window. 38 contexts / 37 selections; 148/166 identities represented, 18 outside coverage. Counts, gates and unknowns stay separate. FR/EN chapter 127; no image, replay, tag or release.
+
+
 **REG-19: `0.17.0-alpha.61` / `0.17.0a61`.** Two sealed local-copy diagnostics; exact cached parity, 27 passing tests and fixed thresholds. Only 28 proposals precede filtering in the refused case; no strong global noise inflation at the nine-tile scale. Real views private, FR/EN chapter 126; no tag/release.
 
 
