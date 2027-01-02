@@ -13967,3 +13967,108 @@ The trial requires a new mandate and a published plan; no additional search has 
 The [REG-10 tracking](../../ROADMAP.en.md#reg-10--bounded-historical-registration-replay-1-january-2027) retains criteria and the next gate.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
 No accessibility compliance, independent scientific validation or child experience is announced.
+
+
+# 117. Search for passages in eight frames — REG-11
+
+**Purpose.** Search for passage proposals in the local window whose relative registration was checked by REG-10.
+The [REG-11 guide](RECHERCHE-PASSAGES-BORNEE.md) gives terms, parameters, limits and troubleshooting.
+A **proposal** remains a signal to review, not an identified object or discovery.
+
+## 117.1 Understand the path
+
+**Frozen models** are the rotations and shifts retained after REG-10.
+They supply the common coordinate system without a new stellar fit.
+The eight copies and their order stay unchanged.
+
+![Fictional diagram: eight copies and frozen models, common field, three historical profiles, retained results and refusals](../images/recherche-passages-bornee.svg)
+
+**Without the image.** The program checks copies and decodes each one once.
+The `2 × 2` block average keeps invalid blocks masked.
+The **common field** is the geometric intersection of images, with a margin of `16` native pixels.
+The `point` and `diffuse` profiles link centres in this area.
+The `streak` profile searches for segments within each frame.
+Proposals, completed searches without proposals and refusals stay separate.
+
+A **native pixel** belongs to the original coordinate system; a reduced pixel combines a `2 × 2` block.
+A distance of `1.5` reduced pixels equals `3` native pixels.
+Reduced centre `(x, y)` corresponds to native centre `(2*x + 0.5, 2*y + 0.5)`.
+Centres are mapped analytically; pixels are not interpolated.
+A mapped position does not constitute a new independent measurement.
+
+## 117.2 Repeat the fictional exercise
+
+**Prerequisites.** A local repository copy, PowerShell and the Python environment in the [installation guide](../../INSTALL.en.md).
+Use the repository root as the starting directory.
+The output directory must be new.
+
+1. Run this demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/passage_search_demo.py --output local/reg11-passage-demo
+```
+
+**Expected result.** Eight fully synthetic frames exercise the historical search functions.
+No user's photograph is used in the exercise.
+The known answer stays separate; `truth.json` is written after prediction.
+
+2. Display a result summary.
+
+```powershell
+$result = Get-Content -LiteralPath local/reg11-passage-demo/search/result.json -Raw | ConvertFrom-Json
+$result.search | Select-Object status, proposal_count, search_complete, stellar_detector_calls, registration_fit_calls
+```
+
+**Expected result.** The summary displays `complete`, `1`, `True`, `0` and `0` for this verified fictional exercise.
+The complete result also keeps common coverage and each profile state.
+An incomplete search does not become a complete negative result.
+
+3. Display the frozen-result hash.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg11-passage-demo/search/search.json
+```
+
+**Expected result.** Field `Hash` matches `search_sha256` in the complete result, ignoring letter case.
+File `search/progress.json` keeps recorded steps.
+
+## 117.3 Understand outcomes and limits
+
+Thresholds stay at five times noise according to each profile's historical statistics.
+Caps remain `500` positions per frame and `100000` hypotheses.
+Association needs at least three frames and a seed pair spanning half the total duration.
+A **seed pair** supplies the first path tried.
+Other speeds, distances, filters and rules remain those in the guide.
+
+A reached cap means an incomplete search, not absence of objects.
+An empty common field blocks multi-frame profiles; individual `streak` outcomes remain separate.
+A trail can come from a satellite, an aircraft or an artifact.
+An **artifact** is a signal caused by the image or processing.
+
+**Fictional exercise executed.** All three profiles complete; one `point` proposal matches the known point in all eight frames.
+The `diffuse` and `streak` profiles propose nothing in this exercise.
+The maximum departure from the known answer stays below `0.14` native pixel.
+The artificial point is placed away from stars; this favourable scene does not measure real sensitivity.
+
+**Bounded real trial completed.** All three historical searches completed; unconfirmed proposals remain in private reports.
+They are not presented as identified objects or discoveries.
+The proposals reproduce those already recorded for this window; no new distinct signal is established.
+JSON verification checked common coverage, coordinates and residuals without another FITS read.
+Copies and JSON inputs remain intact, without new stellar detection or registration fitting.
+Thresholds, engines and caps stay unchanged; all `489` targeted and historical tests pass.
+A synthetic recovery checks one software case; it does not alone qualify real photographs.
+Real reports and observation details stay private under `local/`.
+Copies are read, never modified; no USB or external catalogue is used.
+
+UTC means Coordinated Universal Time; it remains unqualified.
+**Absolute astrometry** links positions to celestial coordinates; it also remains unqualified.
+No shift-and-stack, physical identification or COM-01 execution belongs to this step.
+A proposal needs review before any scientific conclusion.
+
+**Proposed REG-12, not executed.** Examine frozen proposals, their previous records and possible artifacts in a bounded visual review.
+Do not rerun the detector, change thresholds or identify objects.
+This next step needs its own mandate and published plan.
+
+The [REG-11 tracking section](../../ROADMAP.en.md#reg-11--bounded-passage-search-1-january-2027) retains requirements, tests and the next gate.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
+No general compliance, independent scientific validation or child experience is claimed.

@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.52 — recherche bornée de passages, 1er janvier 2027
+
+- Ajouter une recherche distincte sur les huit copies vérifiées avec les modèles REG-10 figés, sans nouveau recalage.
+- Conserver champ commun, masques, trois profils historiques et tous les seuils/plafonds ; aucun shift-and-stack ou catalogue.
+- Terminer les trois recherches réelles ; retrouver les propositions déjà enregistrées, sans nouveau signal distinct établi.
+- Préserver copies, entrées, moteurs et anciens résultats ; garder les détails et propositions réels privés.
+- Réussir 489 tests ciblés et historiques, avec oracle fictif mobile, comptage des décodages et comparaison au pipeline historique.
+- Ajouter guide illustré FR/EN et chapitre 117 ; conserver les 116 chapitres précédents.
+- Conserver les refus et la progression ; UTC, astrométrie absolue et identification restent non qualifiés. Aucun USB, COM-01, tag ou release.
+
 ## 0.17.0-alpha.51 — rejeu borné du recalage historique, 1er janvier 2027
 
 - Rejouer les fonctions historiques de détection stellaire et de recalage sur une seule fenêtre de huit copies vérifiées.

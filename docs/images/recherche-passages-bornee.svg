@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1560" viewBox="0 0 720 1560" style="max-width:100%;height:auto" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2027 Steve Prud'Homme -->
+<title id="title">Chercher sans régler après / Search without tuning afterwards</title>
+<desc id="desc">Schéma fictif, sans photographie ou résultat réel. Huit copies locales et les modèles figés REG-10 sont vérifiés, sans nouveau recalage stellaire. La moyenne de blocs deux par deux conserve le masque des pixels non finis ou saturés. Les transformations inverses définissent l'intersection géométrique avec une marge de seize pixels natifs. Les profils point et diffuse associent des centres dans cette zone. Le profil streak cherche des segments dans chaque pose. Résultats complets, propositions non confirmées et refus sont conservés séparément. Un plafond atteint laisse la recherche incomplète et ne signifie pas absence d'objet. Aucune addition décalée, identification externe, qualification UTC ou astrométrique absolue. / Fictional diagram without photographs or real outcomes. Eight local copies and frozen REG-10 models are checked, without new stellar registration. Two-by-two block averages retain nonfinite and saturated-pixel masking. Inverse transforms define geometric overlap with a sixteen-native-pixel margin. Point and diffuse profiles associate centres within that area. Streak searches for segments in each frame. Completed outcomes, unconfirmed proposals and refusals are retained separately. A reached cap means incomplete search, not absence of objects. No shift-and-stack, external identification, UTC qualification or absolute astrometric qualification.</desc>
+<rect width="720" height="1560" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="28" y="42" font-size="27" font-weight="bold">Chercher sans régler après</text>
+<text x="28" y="81" font-size="26">Search without tuning afterwards</text>
+<text x="28" y="122" font-size="19">Schéma fictif / Fictional principle diagram</text>
+<g fill="#fff" stroke="#193e57" stroke-width="3">
+<rect x="26" y="152" width="668" height="176" rx="12"/>
+<rect x="26" y="376" width="668" height="176" rx="12"/>
+<rect x="26" y="600" width="668" height="224" rx="12"/>
+<rect x="26" y="872" width="668" height="216" rx="12"/>
+<rect x="26" y="1136" width="668" height="176" rx="12"/>
+</g>
+<g fill="none" stroke="#193e57" stroke-width="4">
+<path d="M360 341v22m-13-12 13 13 13-13"/>
+<path d="M360 565v22m-13-12 13 13 13-13"/>
+<path d="M360 837v22m-13-12 13 13 13-13"/>
+<path d="M360 1101v22m-13-12 13 13 13-13"/>
+</g>
+<text x="48" y="193" font-size="24" font-weight="bold">8 copies et modèles figés REG-10</text>
+<text x="48" y="233">8 copies and frozen REG-10 models</text>
+<text x="48" y="274">Aucun recalage stellaire nouveau</text>
+<text x="48" y="310">No new stellar registration</text>
+<text x="48" y="417" font-size="24" font-weight="bold">Moyenne 2 × 2 / 2 × 2 averaging</text>
+<text x="48" y="459">Blocs invalides masqués</text>
+<text x="48" y="495">Invalid blocks masked</text>
+<text x="48" y="532" font-size="19">Pixels natifs conservés / Native pixels preserved</text>
+<text x="48" y="642" font-size="24" font-weight="bold">Champ commun / Common field</text>
+<text x="48" y="684">Intersection des champs inverses</text>
+<text x="48" y="720">Intersection of inverse fields</text>
+<text x="48" y="758">Marge : 16 pixels natifs</text>
+<text x="48" y="795">Margin: 16 native pixels</text>
+<text x="48" y="914" font-size="24" font-weight="bold">Trois profils historiques / Three profiles</text>
+<text x="48" y="957">point + diffuse : centres dans la zone</text>
+<text x="48" y="993">point + diffuse: centres within overlap</text>
+<text x="48" y="1031">streak : segments par pose</text>
+<text x="48" y="1067">streak: segments in each frame</text>
+<text x="48" y="1178" font-size="24" font-weight="bold">Résultats et refus / Outcomes and refusals</text>
+<text x="48" y="1219">Propositions non confirmées conservées</text>
+<text x="48" y="1255">Unconfirmed proposals retained</text>
+<text x="48" y="1292" font-size="19">Plafond atteint ≠ absence / Reached cap ≠ absence</text>
+<text x="28" y="1360" font-size="22" font-weight="bold">Seuils et plafonds inchangés</text>
+<text x="28" y="1398">Thresholds and caps unchanged</text>
+<text x="28" y="1442">Proposition ≠ identification ou découverte</text>
+<text x="28" y="1480">Proposal ≠ identification or discovery</text>
+<text x="28" y="1524" font-size="19">UTC et astrométrie non qualifiés / Unqualified</text>
+</g></svg>

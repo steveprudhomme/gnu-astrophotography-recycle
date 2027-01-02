@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.51` / `0.17.0a51`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.52` / `0.17.0a52`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -17,13 +17,13 @@ Deliverables: geometric coverage, catalogues, unconfirmed proposals, explicit re
 Acceptance: every frame and profile has a retained outcome or refusal; no required candidate or success.
 Owner: coordinator for science, review and publication; documentation agent for the five assigned supports.
 
-- [ ] REG-11-A — Publish this plan and verify its remote commit before coding.
-- [ ] REG-11-B — Coordinator: `src/gar/passage_search.py`, common coverage and search with frozen models, without new registration.
-- [ ] REG-11-C — Coordinator: `tests/test_passage_search.py`, known geometry, synthetic mover, no fit, refusals and historical parameters.
-- [ ] REG-11-D — Coordinator: `examples/passage_search_demo.py`, eight synthetic frames and known answers kept outside prediction.
-- [ ] REG-11-E — Coordinator: `examples/run_passage_search.py`, `tests/test_run_passage_search.py`, sealed inputs, historical loader and before/after checks.
-- [ ] REG-11-F — Documentation agent: `docs/RECHERCHE-PASSAGES-BORNEE.md`, English mirror, chapter 117 in both tutorials and `docs/images/recherche-passages-bornee.svg`.
-- [ ] REG-11-G — Coordinator: publish tested sources, run one guarded real trial, document outcomes and limits, SemVer, PR and GitHub.
+- [x] REG-11-A — Publish this plan and verify its remote commit before coding.
+- [x] REG-11-B — Coordinator: `src/gar/passage_search.py`, common coverage and search with frozen models, without new registration.
+- [x] REG-11-C — Coordinator: `tests/test_passage_search.py`, known geometry, synthetic mover, no fit, refusals and historical parameters.
+- [x] REG-11-D — Coordinator: `examples/passage_search_demo.py`, eight synthetic frames and known answers kept outside prediction.
+- [x] REG-11-E — Coordinator: `examples/run_passage_search.py`, `tests/test_run_passage_search.py`, sealed inputs, historical loader and before/after checks.
+- [x] REG-11-F — Documentation agent: `docs/RECHERCHE-PASSAGES-BORNEE.md`, English mirror, chapter 117 in both tutorials and `docs/images/recherche-passages-bornee.svg`.
+- [x] REG-11-G — Coordinator: publish tested sources, run one guarded real trial, document outcomes and limits, SemVer, PR and GitHub.
 
 EX-11-1: seal the REG-10 result, its frozen replay, its manifest and the linked REG-09 contract; each≤8 MiB, total≤32 MiB.
 Check their SHA-256 links, eight ordered identities, first reference and seven historical admissions.
@@ -50,6 +50,26 @@ Unchanged guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB
 Publish tested sources before the real run; real details, manifests and reports stay in ignored `local/`.
 Google Drive guide reread; apply requirement/test traceability and accessible FR/EN writing without claiming general compliance.
 Planned version `0.17.0-alpha.52` / `0.17.0a52`; no new `gar` command, tag or release.
+
+## REG-11: outcome and next gate
+
+**All three historical searches complete on the eight verified local copies.**
+The point, diffuse and streak profiles retain their outcomes, domains and limitations.
+Proposals reproduce those already recorded for this window; no new distinct signal is established.
+They are proposals to review, not distinct physical objects, identifications or discoveries.
+Eight decodes are retained; no new stellar detection, registration fit, profile, threshold or cap was used.
+Copies, frozen models and JSON inputs remain intact; real evidence and details stay private.
+489 targeted and historical tests pass, including historical-pipeline compatibility on synthetic images.
+Coordinates, residuals and old records were also compared from frozen JSON, without reopening FITS.
+One launch was refused before the program and FITS because the guard received a relative output path.
+The absolute launch path was corrected; scientific computation ran once, without parameter changes.
+No USB, analysis network, catalogue, resampling, shift-and-stack or COM-01; UTC and absolute astrometry remain unqualified.
+See the [illustrated REG-11 guide](docs/en/RECHERCHE-PASSAGES-BORNEE.md) and tutorial chapter 117.
+
+**Proposed REG-12, not executed:** examine frozen proposals and historical signals through a bounded visual review.
+Distinguish misleading associations, artifacts, overlaps and possible passages, while retaining unknowns and refusals.
+Fix review scope and criteria before reading images; no tuning, new general computation or confirmed object is required.
+A separate mandate and plan must precede review; no external identification is authorized here.
 
 ## REG-10 — bounded historical registration replay, 1 January 2027
 
@@ -103,9 +123,9 @@ No moving-object search, pixel interpolation, external catalogue or COM-01 was r
 This result qualifies relative stellar registration in this window, not UTC, absolute astrometry or a natural object.
 See the [illustrated REG-10 guide](docs/en/REJEU-RECALAGE-HISTORIQUE.md) and tutorial chapter 116.
 
-**Proposed next step REG-11, not executed:** check the common field and run a bounded passage search on this window.
-Preregister the input models, historical search profiles, masks and gates; retain refusals and every unconfirmed candidate.
-A separate mandate and plan must precede that search; no broad survey or external identification is authorized here.
+**REG-11 authorized and delivered above:** three searches completed; proposals reproduce previously recorded signals.
+The published plan fixes input models, historical profiles, masks and gates; refusals and unconfirmed proposals are retained.
+The delivery covers no broad survey or external identification.
 
 ## REG-09 — verify copies and seal the replay, 1 January 2027
 
@@ -642,7 +662,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-10 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-11 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.
