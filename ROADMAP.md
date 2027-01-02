@@ -9,6 +9,32 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-14 — admissibilité du contrôle positif naturel, 1er janvier 2027
+
+Mandat : qualifier la fenêtre locale de comète déjà sélectionnée, sans USB, catalogue ou changement de paramètres.
+Objectif : décider si un contrôle de récupération est réalisable, sans confondre recherche bloquée et objet manqué.
+Critère de fin : huit copies et preuves liées contrôlées ; admissions, refus et inconnues conservés ; aucune récupération imposée.
+
+- [ ] REG-14-A — Publier ce plan et vérifier le commit distant avant code.
+- [ ] REG-14-B — Coordinateur : `src/gar/comet_readiness.py`, admissibilité depuis les métriques historiques, sans fit ou détection.
+- [ ] REG-14-C — Coordinateur : `examples/comet_readiness_demo.py`, `examples/run_comet_readiness.py`, manifeste scellé et copie en lecture seule.
+- [ ] REG-14-D — Coordinateur : `tests/test_comet_readiness.py`, cas fictifs admis, refusés, incomplets et liens de provenance.
+- [ ] REG-14-E — Agent documentaire : `docs/CONTROLE-POSITIF-COMETE.md`, miroir EN, chapitre 120 FR/EN et `docs/images/controle-positif-comete.svg`.
+- [ ] REG-14-F — Coordinateur : sources testées publiées avant vérification réelle, bilan, SemVer, PR et GitHub.
+
+EX-14-1 : sceller le plan historique S36, le résultat aveugle, le rapport de blocage et le résultat technique ; chacun≤8 Mio, total≤32 Mio.
+Vérifier leurs empreintes et les sources historiques ; conserver les huit identités, ordre, temps déclarés et chemins explicitement sélectionnés.
+EX-14-2 : vérifier les huit copies locales en flux,32 Mio chacune et256 Mio cumulés, empreintes avant/après ; aucun décodage de pixels requis.
+EX-14-3 : relire les sept modèles avec les six critères historiques inchangés, référence identité distincte d'un contrôle.
+Les métriques absentes restent inconnues ; zéro contrôle ne devient jamais un résidu nul.
+Une admission stricte complète est nécessaire pour proposer l'essai distinct ; un refus bloque la qualification du contrôle positif.
+Ne pas relancer un calcul déjà refusé, remplacer les modèles, baisser les seuils ou fournir une région cible à un moteur.
+T-14-1 : cas fictifs des six critères, valeurs nulles, identité, incohérences et conservation des entrées.
+T-14-2 : vérification réelle bornée de JSON et empreintes ; aucun FITS décodé, détecteur, fit ou requête externe.
+Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; aucun réessai automatique.
+Rapports et détails réels privés ; exercice et figure publics fictifs, tutoriel accessible FR/EN selon le guide Google Drive relu.
+Version prévue `0.17.0-alpha.55` / `0.17.0a55`, sans nouvelle commande `gar`, tag ou release.
+
 ## REG-13 — revue des propositions différées par lots, 1er janvier 2027
 
 Mandat : poursuivre la revue REG-12 sur les mêmes huit copies locales, sans détecteur, fit, nouvelle association ou USB.
