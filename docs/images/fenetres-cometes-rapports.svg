@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1200" viewBox="0 0 720 1200" role="img" aria-labelledby="title desc">
+<title id="title">Rapports avant pixels / Reports before pixels</title>
+<desc id="desc">Schéma conceptuel fictif : manifeste et rapports locaux, huit poses et sept modèles par contexte, effectifs distincts et six critères conservés, puis préparation possible, blocage ou inconnue. Aucune image ouverte. Fictional conceptual diagram: local manifest and reports, eight frames and seven models per context, distinct counts and six preserved gates, then possible preparation, block or unknown. No image opened.</desc>
+<rect width="720" height="1200" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#102a43">
+<text x="34" y="48" font-size="29" font-weight="bold">REG-20 · Rapports avant pixels</text>
+<text x="34" y="84" font-size="25">Reports before pixels · Conceptual</text>
+<rect x="30" y="110" width="660" height="150" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="150" font-size="25" font-weight="bold">1 · Manifeste + rapports locaux</text>
+<text x="50" y="188" font-size="24">Manifest + local reports</text>
+<text x="50" y="226" font-size="22">Identités et empreintes / Identities and hashes</text>
+<path d="M360 266v28m-9-9 9 9 9-9" fill="none" stroke="#385c78" stroke-width="3"/>
+<rect x="30" y="300" width="660" height="150" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="340" font-size="25" font-weight="bold">2 · Un contexte reste un contexte</text>
+<text x="50" y="378" font-size="24">Keep each window and reference together</text>
+<text x="50" y="416" font-size="22">8 poses + 7 modèles / 8 frames + 7 models</text>
+<path d="M360 456v28m-9-9 9 9 9-9" fill="none" stroke="#385c78" stroke-width="3"/>
+<rect x="30" y="490" width="660" height="190" rx="14" fill="#fff4df" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="530" font-size="25" font-weight="bold">3 · Effectif ≠ contrôle apparié</text>
+<text x="50" y="568" font-size="24">Count ≠ matched control</text>
+<text x="50" y="606" font-size="22">40 centres nécessaires / 40 centres necessary</text>
+<text x="50" y="644" font-size="22">Six critères conservés / Six preserved gates</text>
+<path d="M360 686v28m-9-9 9 9 9-9" fill="none" stroke="#385c78" stroke-width="3"/>
+<rect x="30" y="720" width="660" height="190" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="760" font-size="25" font-weight="bold">4 · Conserver chaque issue</text>
+<text x="50" y="798" font-size="24">Retain every outcome</text>
+<text x="50" y="836" font-size="22">Préparer / Bloqué / Inconnu</text>
+<text x="50" y="874" font-size="22">Prepare / Blocked / Unknown</text>
+<path d="M360 916v28m-9-9 9 9 9-9" fill="none" stroke="#385c78" stroke-width="3"/>
+<rect x="30" y="950" width="660" height="192" rx="14" fill="#fff4df" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="990" font-size="25" font-weight="bold">5 · Aucun nouvel essai sur image</text>
+<text x="50" y="1028" font-size="24">No new image trial</text>
+<text x="50" y="1066" font-size="22">Exclusions et inconnues restent visibles</text>
+<text x="50" y="1104" font-size="22">Keep exclusions and unknowns visible</text>
+<text x="34" y="1180" font-size="20">Schéma fictif, pas une observation / Fictional, not an observation</text>
+</g></svg>

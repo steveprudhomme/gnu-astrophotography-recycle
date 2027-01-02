@@ -14918,3 +14918,72 @@ The guard checked the actual process, final reading and cleanup; both real views
 No new registration, moving-object tracking or reserved replay runs.
 **Proposed next step.** Review already measured local reports to prepare an eligible window, without promising success.
 The [REG-19 plan](../../ROADMAP.en.md#reg-19--two-local-copy-diagnostics-2-january-2027) fixes requirements and checks.
+
+## 127. Find a comet window in saved reports
+
+The [REG-20 guide](FENETRES-COMETES-RAPPORTS.md) gives the full path and its limits.
+The [writing rules](REDACTION-ACCESSIBLE.md) accompany both languages.
+
+**Goal.** Review already saved evidence, without opening images or repeating their processing.
+A window here contains eight frames; a frame is an image taken during one exposure.
+A JSON report saves named values and their context.
+A hash checks that its bytes remain identical.
+
+![Fictional conceptual diagram: distinct reports and contexts, then count and six-gate checks before any preparation](../images/fenetres-cometes-rapports.svg)
+
+**Read without the image.** The manifest defines the identities examined.
+Reports stay bound to their windows and references.
+Counts, reserved capacity and matched controls are not interchangeable evidence.
+Preserved gates lead to possible preparation, a block or an unknown.
+None of these states starts a new pixel trial.
+
+**Prerequisites.** Follow [local installation](../../INSTALL.en.md), then open PowerShell at the repository root.
+The following exercise is entirely fictional; no personal report is needed.
+
+1. Check that the folder is new.
+
+```powershell
+Test-Path local/reg20-demo
+```
+
+   Expected result: `False` before the first run.
+2. Run the fictional audit.
+
+```powershell
+.venv/Scripts/python.exe -B examples/comet_report_audit_demo.py --output local/reg20-demo
+```
+
+   Expected result: `audit.json` in the created folder.
+3. Read the output report.
+
+```powershell
+Get-Content local/reg20-demo/audit.json
+```
+
+   Expected result: evidence and classification reasons for fictional windows.
+
+The quarter rule needs forty source centres to reserve ten controls.
+This necessary count does not guarantee matches, their errors or their spread.
+Reference identity is not a successful independent control.
+A missing metric remains unknown; it does not become zero.
+Models from different windows are not merged.
+FITS paths inside JSON remain labels; no image file or header is opened.
+The guard retains historical limits and reads stay bounded.
+Exclusions and coverage remain explicit in the checked outcome.
+**Demonstration checked.** The fictional 39-centre case is blocked; the 40-centre case permits separate preparation.
+A third context remains unknown because one model is missing.
+All three contexts use the same eight identities; their models are not merged.
+Counts are declared in the exercise, without pixel measurements.
+31 targeted tests pass; no natural-recovery result is claimed.
+**Real outcome checked.** The audit examines 38 contexts and 37 distinct ordered selections; one additional context remains retained.
+It establishes zero eligible preparations, 36 blocks and two unknowns within the selected reports.
+Of 166 manifest identities, 148 are represented; 18 remain outside these windows.
+140 identities have a consistent source partition; seven have a measured source count in the same context.
+Known inferred counts range from 5 to 36; saved matched controls range from 0 to 8.
+These counts are not new pixel measurements or counts of unique astronomical objects.
+The 41 JSON files total 3,884,323 bytes; exclusions remain three outside-manifest reports and one unexamined oversized report.
+The guard checks the actual process, final reading and cleanup; no image, detection or fitting runs.
+No selection is proposed; this outcome does not establish the absence of objects outside coverage.
+**Proposed next step.** Prepare a documentary review of the 18 unrepresented identities, without running another batch.
+
+The [REG-20 plan](../../ROADMAP.en.md#reg-20--readiness-from-local-reports-2-january-2027) fixes requirements and checks.

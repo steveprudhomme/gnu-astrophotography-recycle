@@ -14914,3 +14914,72 @@ La garde a vérifié le vrai processus, la mesure finale et le nettoyage ; les d
 Aucun nouveau recalage, suivi de mobile ou rejeu réservé n’est exécuté.
 **Suite proposée.** Examiner les rapports locaux déjà mesurés pour préparer une fenêtre admissible, sans promettre sa réussite.
 Le [plan REG-19](../ROADMAP.md#reg-19--diagnostic-de-deux-copies-locales-2-janvier-2027) fixe les exigences et les essais.
+
+## 127. Chercher une fenêtre de comète dans les rapports
+
+Le [guide REG-20](FENETRES-COMETES-RAPPORTS.md) explique le parcours complet et ses limites.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) accompagnent les deux langues.
+
+**But.** Examiner les preuves déjà enregistrées, sans ouvrir les images ou relancer leur traitement.
+Une fenêtre contient ici huit poses ; une pose est une image prise pendant une exposition.
+Un rapport JSON conserve des valeurs nommées et leur contexte.
+Une empreinte permet de vérifier que ses octets restent identiques.
+
+![Schéma conceptuel fictif : rapports et contextes distincts, puis contrôle des effectifs et des six critères avant toute préparation](images/fenetres-cometes-rapports.svg)
+
+**Lire sans image.** Le manifeste définit les identités examinées.
+Les rapports restent liés à leurs fenêtres et références.
+Comptages, capacité de réserve et contrôles appariés ne sont pas des preuves interchangeables.
+Les critères conservés donnent une préparation possible, un blocage ou une inconnue.
+Aucun de ces états ne déclenche un nouvel essai sur les pixels.
+
+**Prérequis.** Suivre [l’installation locale](../INSTALL.md), puis ouvrir PowerShell à la racine du dépôt.
+L’exercice suivant est entièrement fictif ; aucun rapport personnel n’est nécessaire.
+
+1. Vérifie que le dossier est neuf.
+
+```powershell
+Test-Path local/reg20-demo
+```
+
+   Résultat attendu : `False` avant la première exécution.
+2. Lance l’audit fictif.
+
+```powershell
+.venv/Scripts/python.exe -B examples/comet_report_audit_demo.py --output local/reg20-demo
+```
+
+   Résultat attendu : `audit.json` dans le dossier créé.
+3. Lis le rapport produit.
+
+```powershell
+Get-Content local/reg20-demo/audit.json
+```
+
+   Résultat attendu : les preuves et raisons de classement des fenêtres fictives.
+
+La règle du quart demande quarante centres source pour réserver dix contrôles.
+Cet effectif nécessaire ne garantit pas les correspondances, leurs erreurs ou leur répartition.
+La référence identité ne constitue pas un contrôle indépendant réussi.
+Une métrique manquante reste inconnue ; elle ne devient pas zéro.
+Les modèles de fenêtres différentes ne sont pas fusionnés.
+Les chemins FITS contenus dans les JSON restent des étiquettes ; aucun fichier image ou en-tête n’est ouvert.
+La garde conserve les limites historiques et les lectures sont bornées.
+Les exclusions et la couverture restent explicites dans le bilan vérifié.
+**Démonstration vérifiée.** Le cas fictif à 39 centres est bloqué ; celui à 40 permet une préparation séparée.
+Un troisième contexte reste inconnu, car un modèle manque.
+Les trois contextes utilisent les mêmes huit identités ; leurs modèles ne sont pas fusionnés.
+Les effectifs sont déclarés dans l’exercice, sans mesure de pixels.
+31 tests ciblés passent ; aucun résultat de récupération naturelle n’est annoncé.
+**Bilan réel vérifié.** L’audit examine 38 contextes et 37 sélections ordonnées distinctes ; un contexte supplémentaire reste conservé.
+Il établit zéro préparation admissible, 36 blocages et deux inconnues dans les rapports retenus.
+Sur les 166 identités du manifeste, 148 sont représentées ; 18 restent hors de ces fenêtres.
+140 identités ont une partition source cohérente ; sept ont un effectif source mesuré dans le même contexte.
+Les effectifs inférés connus vont de 5 à 36 ; les contrôles appariés enregistrés vont de 0 à 8.
+Ces comptages ne sont pas de nouvelles mesures des pixels ou des décomptes d’objets uniques.
+Les 41 JSON totalisent 3 884 323 octets ; les exclusions restent trois rapports hors manifeste et un volumineux non examiné.
+La garde vérifie le vrai processus, la mesure finale et le nettoyage ; aucune image, détection ou recalage n’est exécuté.
+Aucune sélection n’est proposée ; ce résultat ne démontre pas l’absence d’objet dans les données hors couverture.
+**Suite proposée.** Préparer l’examen documentaire des 18 identités non représentées, sans exécuter un nouveau lot.
+
+Le [plan REG-20](../ROADMAP.md#reg-20--admissibilité-depuis-les-rapports-locaux-2-janvier-2027) fixe les exigences et les vérifications.

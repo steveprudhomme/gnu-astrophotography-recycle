@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.62 — comet report audit, 2 January 2027
+
+### Added
+
+- Audit 41 sealed JSON inputs without FITS or replay, preserving historical gates and model contexts.
+- Classify 38 contexts / 37 ordered selections: 36 blocked, two unknown, none eligible in this scope.
+- Report 148/166 represented identities and 18 outside coverage; distinguish inferred counts from measured counts and matched controls.
+- Pass 31 targeted tests and a guarded report-only audit; retain exclusions, missing evidence and historical outcomes.
+- Add illustrated FR/EN guide and chapter 127. No detector, fitting, USB, tag or release.
+
 ## 0.17.0-alpha.61 — two-copy diagnostic, 2 January 2027
 
 ### Added
