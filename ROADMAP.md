@@ -9,6 +9,48 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-12 — revue visuelle bornée des propositions, 1er janvier 2027
+
+Mandat : examiner les propositions figées REG-11 sur les huit copies locales, sans détecteur, fit, USB ou catalogue externe.
+Objectif : fournir les preuves visuelles et les limites utiles pour distinguer passages possibles, associations trompeuses et artefacts.
+Livrables : registre complet, partage de détections, voisinage descriptif dans la première pose, sélection fixée et fiches privées.
+Critère de fin : chaque proposition conserve son état ; chaque fiche sélectionnée est examinée ou garde un refus motivé.
+Aucun objet confirmé, nouveau signal ou rejet automatique n'est requis. Le coordinateur effectue la revue interne, pas une validation indépendante.
+
+- [ ] REG-12-A — Publier ce plan et vérifier le commit distant avant code.
+- [ ] REG-12-B — Coordinateur : `src/gar/proposal_review.py`, registre JSON, sélection déterministe et planches/GIF d'affichage sans nouvelle mesure.
+- [ ] REG-12-C — Coordinateur : `tests/test_proposal_review.py`, cas fictifs de mouvement, source fixe, partage, poses absentes et intégrité.
+- [ ] REG-12-D — Coordinateur : `examples/proposal_review_demo.py`, démonstration entièrement fictive avec positions fournies, sans détection ou fit.
+- [ ] REG-12-E — Coordinateur : `examples/run_proposal_review.py`, `tests/test_run_proposal_review.py`, quatre JSON scellés, huit copies explicites et contrôles d'intégrité.
+- [ ] REG-12-F — Agent documentaire : `docs/REVUE-VISUELLE-PROPOSITIONS.md`, miroir EN, chapitre 118 des deux tutoriels et `docs/images/revue-visuelle-propositions.svg`.
+- [ ] REG-12-G — Coordinateur : publier les sources testées, produire la galerie réelle sous garde, examiner les fiches, bilan FR/EN, SemVer, PR et GitHub.
+
+EX-12-1 : sceller résultat REG-11, recherche figée, manifeste REG-11 et contrat REG-09 lié ; chacun≤8 Mio, total≤32 Mio.
+Vérifier empreintes, sélection, ordre, huit identités, modèles et paramètres historiques ; ne pas remplacer les résultats antérieurs.
+Conserver sources précédentes et paramètres ; ouvrir uniquement les huit copies explicites en lecture seule,32 Mio chacune et256 Mio cumulés.
+Charger ces huit images une fois chacune avec le chargeur historique ; vérifier leurs empreintes avant/après et conserver les preuves privées.
+EX-12-2 : conserver toutes les propositions, leurs positions et leur statut non confirmé ; aucun ajustement ou nouvelle association temporelle.
+Décrire les détections partagées par identité exacte profil/pose/indice, sans les fusionner ou en déduire des objets physiques.
+Pour les propositions multiposes, décrire la détection du même profil la plus proche dans la première pose, en pixels communs natifs.
+Ce voisinage descriptif n'ajoute aucun seuil et ne prouve ni étoile fixe, ni identité, ni faux positif.
+EX-12-3 : fixer avant lecture des pixels au plus12 fiches, plafond de médias historique conservé.
+Prioriser les traînées par identifiant ; compléter par nombre de poses décroissant, résidu croissant et identifiant lexical.
+Conserver toutes les autres propositions comme revue visuelle différée ; le classement n'est ni une probabilité, ni une admission scientifique.
+Chaque fiche représente les huit poses, même sans détection ; marquer séparément détection conservée, position absente et contexte.
+Afficher pixels natifs sans annotation, copie annotée et vue recalée ; interpolation et contraste servent uniquement à l'affichage.
+Utiliser les fonctions historiques d'échantillonnage et des bornes communes ; contraste fixé depuis la première vignette exploitable.
+Un GIF utilise une cadence artificielle, jamais une vitesse physique. Une traînée seule reste non identifiée.
+EX-12-4 : examiner les douze fiches au maximum et consigner observations, médias consultés, inconnues et conclusion prudente dans `local/`.
+Conserver les propositions sources intactes. Aucune observation visuelle ne change les seuils ou ne devient une identification.
+Les tests et illustrations publics sont fictifs ; images, coordonnées, heures, rapports et conclusions détaillées réels restent privés.
+T-12-1 vérifie EX-12-1 par liens d'empreintes, refus avant pixels, absence de détecteur/fit et conservation des sources.
+T-12-2 vérifie EX-12-2/3 par oracles fictifs, sélection indépendante de l'ordre, partage exact, huit panneaux et GIF avec poses sans détection.
+T-12-3 vérifie EX-12-3/4 par rendu réel des médias fictifs, intégrité, contrôles d'affichage et distinction entre registre et revue visuelle.
+Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; aucun réessai automatique.
+Sources testées publiées avant lecture réelle ; aucun nouveau détecteur, fit, profil, seuil, plafond, catalogue, shift-and-stack ou COM-01.
+Guide Google Drive relu ; exigences et essais reliés, rédaction accessible FR/EN, aucun essai débutant ou conformité globale inventé.
+Version prévue `0.17.0-alpha.53` / `0.17.0a53`, sans nouvelle commande `gar`, tag ou release.
+
 ## REG-11 — recherche bornée de passages, 1er janvier 2027
 
 Mandat : utiliser les huit copies locales et les modèles figés REG-10 ; aucun USB, catalogue externe ou nouvelle fenêtre.
