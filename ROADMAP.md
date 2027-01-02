@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.58` / `0.17.0a58`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.59` / `0.17.0a59`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -14,11 +14,11 @@ Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scien
 Mandat : appliquer le protocole REG-17 sur ses scènes fictives, sans FITS réel, USB ou catalogue.
 Objectif : mesurer les détections et recalages avec deux largeurs, sans choisir une variante après lecture de la réserve.
 
-- [ ] REG-18-A — Publier ce plan et vérifier son commit distant avant code.
-- [ ] REG-18-B — Coordinateur : `src/gar/stellar_experiment.py`, génération déterministe, extracteur distinct et appariement univoque à la vérité.
+- [x] REG-18-A — Publier ce plan et vérifier son commit distant avant code.
+- [x] REG-18-B — Coordinateur : `src/gar/stellar_experiment.py`, génération déterministe, extracteur distinct et appariement univoque à la vérité.
 - [ ] REG-18-C — Coordinateur : `examples/stellar_experiment_demo.py`, exécution séquentielle bornée, progression et rapports locaux neufs.
 - [ ] REG-18-D — Coordinateur : `tests/test_stellar_experiment.py`, parité historique, vérité, refus et garde de ressources.
-- [ ] REG-18-E — Agent documentaire : `docs/ESSAI-STELLAIRE-FICTIF.md`, miroir EN, chapitre 124 FR/EN et figure `docs/images/essai-stellaire-fictif.svg`.
+- [x] REG-18-E — Agent documentaire : `docs/ESSAI-STELLAIRE-FICTIF.md`, miroir EN, chapitre 124 FR/EN et figure `docs/images/essai-stellaire-fictif.svg`.
 - [ ] REG-18-F — Coordinateur : sources testées publiées avant réserve, bilan, SemVer, PR et GitHub.
 - [ ] REG-18-G — Correctif opérationnel après revue : surveiller le vrai processus Python sous Windows, pas son lanceur.
   Conserver les seize premiers essais et leur preuve mémoire incomplète ; aucun rejeu de réserve ni réglage scientifique.
@@ -41,6 +41,22 @@ Critère de fin : tableau complet ou refus expliqué pour chaque essai ; aucun s
 Le compteur de quota est contrôlé entre étapes ; sauvegarder et publier au premier point sûr à 50 % restant.
 Guide Google Drive relu ; tutoriel illustré FR/EN et commentaires utiles bilingues ; version prévue `0.17.0-alpha.59` / `0.17.0a59`.
 Aucun tag/release, nouvel essai réel ou changement du protocole réservé autorisé ici.
+
+## REG-18 : point de sauvegarde, garde mémoire à corriger
+
+Les huit comparaisons de conception et huit de réserve sont exécutées avec le code publié `48991e3`.
+Les deux largeurs retrouvent toutes les positions fictives des trois champs : 512, 512 et 256 par ensemble.
+Chaque largeur admet sept recalages par champ de 64 étoiles ; le champ de 32 reste refusé.
+La largeur 3 ajoute une détection sans vérité dans le champ large réservé ; aucun gain d'effectif n'est établi.
+95 tests ciblés et historiques passent ; ces tests ne valident pas la surveillance réelle du processus.
+**Preuve mémoire incomplète :** Windows lance un autre processus Python ; la garde suivait seulement le lanceur.
+Les premières mesures d'environ 4 Mio ne décrivent donc pas la mémoire du calcul.
+Les rapports originaux, la réserve et son verrou restent conservés ; aucun rejeu ni réglage après réserve.
+Les nouveaux lancements publics sont suspendus ; le correctif REG-18-G est planifié, pas implémenté.
+Le compteur a atteint 50 % restant : point d'arrêt prévu par AGENTS ; publication sur branche, sans fusion dans main.
+Voir le [guide illustré FR/EN](docs/ESSAI-STELLAIRE-FICTIF.md) et le chapitre 124.
+**Suite :** corriger et vérifier le suivi du vrai processus sans images, avant toute décision de nouvel essai.
+Aucun FITS réel, USB, catalogue, mobile naturel qualifié, tag ou release.
 
 ## REG-17 — protocole distinct d'extraction stellaire, 1er janvier 2027
 

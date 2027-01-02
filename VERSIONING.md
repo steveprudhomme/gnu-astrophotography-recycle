@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**Sauvegarde REG-18 : `0.17.0-alpha.59` / `0.17.0a59`.** Résultats fictifs conservés, 95 tests ; preuve mémoire incomplète. Nouveaux essais suspendus avant correction de la garde. Aucune fusion, aucun tag/release.
+
+
 **REG-17 : `0.17.0-alpha.58` / `0.17.0a58`.** Protocole distinct d'extraction stellaire scellé, sans détecteur exécuté ni gain scientifique revendiqué. Largeur seule variable future ; seuils et plafonds historiques conservés. 76 tests passent. Guide illustré FR/EN et chapitre 123 ; aucun tag/release.
 
 

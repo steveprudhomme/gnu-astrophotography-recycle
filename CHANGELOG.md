@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.59 — sauvegarde REG-18, 1er janvier 2027
+
+- Conserver seize comparaisons fictives et 95 tests réussis ; moteur historique et protocole intacts.
+- Signaler aucun gain d'effectif et une détection sans vérité dans le champ large réservé à largeur 3.
+- Consigner la preuve mémoire incomplète : le lanceur Windows était surveillé, au lieu du processus de calcul.
+- Suspendre les nouveaux essais publics avant correction ; conserver réserve et verrou, sans rejeu ni réglage.
+- Ajouter guide illustré FR/EN et chapitre 124. Arrêt de quota ; aucune fusion, aucun tag/release.
+
 ## 0.17.0-alpha.58 — protocole stellaire, 1er janvier 2027
 
 - Sceller une expérience fictive future : largeur de modèle 2 contre 3 pixels réduits, autres paramètres historiques identiques.

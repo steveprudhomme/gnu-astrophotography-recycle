@@ -14689,3 +14689,85 @@ Earlier measurements and decisions stay intact.
 **Proposed REG-18, not executed here.** Implement the separate candidate and start with synthetic design scenes.
 Then retain reserved results without tuning; no real trial is authorized in this step.
 The [REG-17 plan](../../ROADMAP.en.md#reg-17--separate-stellar-extraction-protocol-1-january-2027) retains requirements.
+
+
+## 124. Compare two widths on fictional images
+
+**Goal.** Compare two models on identical invented images.
+This chapter accompanies `0.17.0-alpha.59`, Python equivalent `0.17.0a59`.
+The [REG-18 guide](ESSAI-STELLAIRE-FICTIF.md) gives parameters, results and refusals.
+The coordinator reread the private Google Drive guide; the [writing rules](REDACTION-ACCESSIBLE.md) still apply.
+The path targets beginners aged 10 and above with support; no child trial is claimed.
+
+### Understand the trial
+
+Imagine two magnifiers looking at identical invented bright points.
+One uses a model two reduced pixels wide; the other uses three reduced pixels.
+**FWHM** measures this width at half the model’s maximum.
+A reduced pixel here represents the mean of a two-by-two square of native pixels.
+Historical thresholds, filters and caps stay identical.
+The same noise multiplier does not guarantee the same false-alarm probability with a different kernel.
+
+![Fictional conceptual diagram: identical pixels, two widths and separate truth; design before reserve](../images/essai-stellaire-fictif.svg)
+
+**Read without the image.** Four scenes contain 64, 64, 32 and zero invented sources.
+Each version uses eight images of 512 × 512 pixels.
+The design version precedes a reserved version created with different seeds.
+A **seed** makes the same random draws reproducible.
+**Fictional truth** keeps known positions; it guides neither detection nor registration.
+Comparison to this truth is one-to-one: each source and detection can be used only once.
+Its descriptive radius stays three native pixels; it does not change admission gates.
+
+### Read historical commands
+
+**Prerequisites.** Use PowerShell at the repository root with its Python environment installed.
+The [installation guide](../../INSTALL.en.md) explains preparation.
+The REG-17 protocol must already exist at `local/reg17-protocol-demo/protocol.json`.
+Choose new output directories; retain earlier results.
+
+1. Locate the design command already executed.
+   Do not rerun it: execution is suspended before memory-monitoring repair.
+
+```powershell
+.venv/Scripts/python.exe -B examples/stellar_experiment_demo.py --protocol local/reg17-protocol-demo/protocol.json --cohort design --output local/reg18-design
+```
+
+   Observed historical result: a `local/reg18-design/result.json` report, with completed trials or their refusals.
+2. Open the report as text.
+
+```powershell
+Get-Content local/reg18-design/result.json
+```
+
+   Expected result: explicit states; a refusal remains a result to retain.
+
+### Preserve the reserve and understand the limits
+
+Before the reserve, the coordinator checks design results and publishes tested code.
+Do not use the reserve to choose a width or change thresholds.
+
+1. Locate the reserved command already executed.
+   Do not rerun it: the reserved run and its lock are retained.
+
+```powershell
+.venv/Scripts/python.exe -B examples/stellar_experiment_demo.py --protocol local/reg17-protocol-demo/protocol.json --cohort reserved --design-report local/reg18-design/result.json --output local/reg18-reserved
+```
+
+   Observed historical result: a `local/reg18-reserved/result.json` report, without new tuning or automatic retries.
+
+Each trial keeps at most 600 seconds and process memory below 4 GiB.
+Free RAM must exceed 1 GiB; free disk space must exceed 3 GiB.
+Processing keeps at most eight frames, one calculation at a time and every refusal.
+The guide’s verified outcome distinguishes executed, stopped and unexecuted trials.
+All sixteen scene/width pairs finished; 95 targeted and historical tests pass before the monitoring correction.
+No count gain is demonstrated; width 3 retains one unmatched detection in the broad-source reserved set.
+Memory evidence is incomplete: Windows measured the Python launcher instead of the calculation process.
+The memory cap for these trials is therefore not validated; REG-18-G remains planned, without an implemented correction.
+New public launches are blocked, without creating output or performing a calculation.
+The stop follows the safe point at 50% remaining quota, without claiming complete delivery or merge.
+Next, correct and check monitoring without images, then seek a scientific decision before any further trial.
+An eventual fictional success establishes neither comet recovery nor an improvement on Seestar photos.
+No real FITS, USB or catalogue is used in this path.
+Translations move the entire star field; no independent moving object is added.
+This benchmark checks extraction and registration, not natural moving-object recovery.
+The [REG-18 plan](../../ROADMAP.en.md#reg-18--fictional-stellar-comparison-1-january-2027) keeps the requirements.

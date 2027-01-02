@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.58` / `0.17.0a58`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.59` / `0.17.0a59`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -14,11 +14,11 @@ Historical engines and thresholds remain preserved. The R37 review started no ne
 Mandate: apply the REG-17 protocol to its fictional scenes, without real FITS, USB or catalogues.
 Objective: measure detections and registration with two widths, without choosing a variant after inspecting the reserved set.
 
-- [ ] REG-18-A — Publish this plan and verify its remote commit before coding.
-- [ ] REG-18-B — Coordinator: `src/gar/stellar_experiment.py`, deterministic generation, separate extractor and one-to-one truth matching.
+- [x] REG-18-A — Publish this plan and verify its remote commit before coding.
+- [x] REG-18-B — Coordinator: `src/gar/stellar_experiment.py`, deterministic generation, separate extractor and one-to-one truth matching.
 - [ ] REG-18-C — Coordinator: `examples/stellar_experiment_demo.py`, bounded sequential execution, progress and new local reports.
 - [ ] REG-18-D — Coordinator: `tests/test_stellar_experiment.py`, historical parity, truth, refusals and resource guard.
-- [ ] REG-18-E — Documentation agent: `docs/ESSAI-STELLAIRE-FICTIF.md`, English mirror, FR/EN chapter 124 and `docs/images/essai-stellaire-fictif.svg`.
+- [x] REG-18-E — Documentation agent: `docs/ESSAI-STELLAIRE-FICTIF.md`, English mirror, FR/EN chapter 124 and `docs/images/essai-stellaire-fictif.svg`.
 - [ ] REG-18-F — Coordinator: publish tested sources before the reserved set, outcome, SemVer, PR and GitHub.
 - [ ] REG-18-G — Operational correction after review: monitor the actual Python process on Windows, rather than its launcher.
   Preserve the first sixteen trials and their incomplete memory evidence; no reserved replay or scientific tuning.
@@ -41,6 +41,22 @@ Acceptance: a complete table or explained refusal for every trial; no required s
 Check the quota counter between stages; save and publish at the first safe point with 50% remaining.
 Google Drive guide reread; illustrated FR/EN tutorial and useful bilingual comments; planned `0.17.0-alpha.59` / `0.17.0a59`.
 No tag/release, new real trial or reserved-protocol change is authorized here.
+
+## REG-18: checkpoint, memory guard correction pending
+
+Eight design and eight reserved comparisons ran with published code `48991e3`.
+Both widths recover all fictional positions in the three fields: 512, 512 and 256 per cohort.
+Each width admits seven registrations per 64-star field; the 32-star field stays refused.
+Width 3 adds one unmatched detection in the reserved broad field; no count gain is established.
+95 targeted and historical tests pass; these tests do not validate actual process monitoring.
+**Incomplete memory evidence:** Windows launches another Python process; the guard monitored only the launcher.
+The initial readings near 4 MiB therefore do not describe computation memory.
+Original reports, the reserved set and its lock are preserved; no reserved replay or tuning.
+New public runs are suspended; correction REG-18-G is planned, not implemented.
+The counter reached 50% remaining: the AGENTS stop point; published on a branch, without merging into main.
+See the [illustrated FR/EN guide](docs/en/ESSAI-STELLAIRE-FICTIF.md) and chapter 124.
+**Next:** correct and check actual-process monitoring without images, before any new trial decision.
+No real FITS, USB, catalogue, qualified natural object, tag or release.
 
 ## REG-17 — separate stellar-extraction protocol, 1 January 2027
 

@@ -200,4 +200,8 @@ if __name__ == '__main__':
                        lambda state: save(output/'progress.json', state))
         save(output/'trial.json', result)
         raise SystemExit(0)
-    raise SystemExit(run(args))
+    # FR : Pause de sécurité : le premier contrôle suivait le lanceur Windows.
+    # EN: Safety pause: the first guard followed the Windows launcher. Preserve
+    # its evidence; do not start another cohort until actual-worker monitoring
+    # is implemented and checked. Internal workers are not a supported CLI.
+    parser.error('Essais suspendus : garde mémoire à corriger. / Trials suspended: memory guard correction pending.')
