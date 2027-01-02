@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**REG-19 : `0.17.0-alpha.61` / `0.17.0a61`.** Diagnostic de deux copies locales scellées ; parité exacte aux caches, 27 tests et seuils fixes. Seulement 28 propositions avant filtrage dans le cas refusé ; pas de forte inflation globale du bruit à neuf tuiles. Vues réelles privées, chapitre 126 FR/EN ; aucun tag/release.
+
+
 **REG-18-G : `0.17.0-alpha.60` / `0.17.0a60`.** Corriger la surveillance du vrai processus Windows ; 16 tests sans images et démonstration de processus réussie. Seuils, plafonds et sources scientifiques conservés. Ancienne preuve mémoire toujours incomplète ; essais scientifiques bloqués. Chapitre 125 FR/EN, aucun tag/release.
 
 

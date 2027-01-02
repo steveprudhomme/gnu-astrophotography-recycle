@@ -14848,3 +14848,69 @@ Les nouveaux essais scientifiques restent suspendus ; aucun rejeu de réserve n�
 Aucune image, FITS réel, détection, recalage, USB ou catalogue n’intervient dans cette démonstration.
 Ce contrôle ne démontre aucune récupération naturelle, découverte ou amélioration sur les photos Seestar.
 Le [plan REG-18-G](../ROADMAP.md#reg-18-g--surveillance-du-vrai-processus-1er-janvier-2027) conserve les exigences.
+
+## 126. Comprendre le manque d’étoiles sur deux copies locales
+
+**But.** Comprendre les pertes de centres sans changer le détecteur ou les critères de contrôle.
+Le [guide REG-19](MANQUE-ETOILES-CONTROLE.md) donne la procédure et les limites.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent communes aux deux langues.
+
+Un maximum proposé n’est pas une étoile confirmée.
+Il a déjà passé la recherche au seuil ; les sources sous ce seuil ne figurent pas dans la liste.
+Un centre retenu passe les règles du détecteur ; une source de contrôle est ensuite gardée à part.
+Réserver dix contrôles par quart exige au moins quarante centres source, sans garantir le recalage.
+REG-19 suit les pertes entre ces étapes ; il ne baisse aucun seuil.
+
+![Schéma fictif : deux copies fixées, filtres historiques et grille descriptive du fond](images/manque-etoiles-controle.svg)
+
+**Description.** Les deux copies sont choisies avant les pixels, dans l’ordre des rapports enregistrés.
+La trace suit les maxima, les filtres de forme, la marge et l’isolation.
+Une grille fixe de neuf tuiles décrit le fond ; elle ne modifie pas la détection.
+Les filtres, champs et dates diffèrent ; ces différences empêchent une conclusion causale simple.
+La figure n’est pas une photo et ne contient aucune position réelle.
+
+### 126.1. Préparer l’exemple fictif
+
+Le [guide d’installation](../INSTALL.md) explique l’environnement Python.
+Ouvre PowerShell à la racine du dépôt.
+
+1. Vérifie que le dossier de sortie est neuf.
+
+```powershell
+Test-Path local/reg19-demo
+```
+
+   Résultat attendu : `False` pour une première exécution.
+2. Lance la démonstration fictive.
+
+```powershell
+.venv/Scripts/python.exe -B examples/star_shortage_demo.py --output local/reg19-demo
+```
+
+   Résultat attendu : les fichiers de diagnostic dans ce nouveau dossier.
+3. Lis le bilan produit.
+
+```powershell
+Get-Content local/reg19-demo/diagnostic.json
+```
+
+   Résultat attendu : un bilan fictif, sans observation personnelle.
+
+### 126.2. Distinguer les preuves
+
+Les nouvelles traces réelles doivent reproduire les centres et statistiques déjà enregistrés.
+Les vues réelles annotées restent privées ; les figures publiques sont fictives.
+Le diagnostic se limite aux deux copies sélectionnées, sans USB, recalage, catalogue ou rejeu de réserve.
+Il conserve les seuils et plafonds historiques avec la garde du vrai processus Windows.
+**Bilan vérifié.** La démonstration fictive donne huit propositions et huit centres retenus ; son `parity_verified` vaut `null`, sans cache fourni.
+Les deux traces réelles reproduisent les centres et statistiques historiques ; 27 tests ciblés passent.
+La copie A propose 28 maxima, puis conserve 26 centres après deux rejets de forme.
+La copie B propose 365 maxima et conserve 273 centres après les filtres.
+Sur A, la marge et l’isolation ne retirent aucun centre ; même 28 propositions restent sous les quarante centres nécessaires.
+Le rapport bruit global/local vaut environ 1,001 sur A et 1,035 sur B, avec la grille fixe 3 × 3.
+La grille ne montre pas de forte inflation globale sur A à cette échelle ; une cause physique précise reste inconnue.
+Le filtre, le champ et la date diffèrent entre les copies : cette comparaison ne supprime pas ces différences.
+La garde a vérifié le vrai processus, la mesure finale et le nettoyage ; les deux vues réelles restent privées.
+Aucun nouveau recalage, suivi de mobile ou rejeu réservé n’est exécuté.
+**Suite proposée.** Examiner les rapports locaux déjà mesurés pour préparer une fenêtre admissible, sans promettre sa réussite.
+Le [plan REG-19](../ROADMAP.md#reg-19--diagnostic-de-deux-copies-locales-2-janvier-2027) fixe les exigences et les essais.

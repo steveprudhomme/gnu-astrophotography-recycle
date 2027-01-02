@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-19: `0.17.0-alpha.61` / `0.17.0a61`.** Two sealed local-copy diagnostics; exact cached parity, 27 passing tests and fixed thresholds. Only 28 proposals precede filtering in the refused case; no strong global noise inflation at the nine-tile scale. Real views private, FR/EN chapter 126; no tag/release.
+
+
 **REG-18-G: `0.17.0-alpha.60` / `0.17.0a60`.** Correct Windows actual-process monitoring; 16 image-free tests and a successful process demonstration. Thresholds, caps and scientific sources preserved. Historical memory evidence remains incomplete; scientific runs remain blocked. FR/EN chapter 125, no tag/release.
 
 

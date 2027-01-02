@@ -14852,3 +14852,69 @@ New scientific trials remain suspended; no reserved replay is authorized here.
 No image, real FITS, detection, registration, USB or catalogue is used in this demonstration.
 This check establishes no natural recovery, discovery or improvement on Seestar photos.
 The [REG-18-G plan](../../ROADMAP.en.md#reg-18-g--actual-process-monitoring-1-january-2027) retains requirements.
+
+## 126. Understand missing stars on two local copies
+
+**Goal.** Understand lost centres without changing the detector or control criteria.
+The [REG-19 guide](MANQUE-ETOILES-CONTROLE.md) gives the procedure and limits.
+The [writing rules](REDACTION-ACCESSIBLE.md) remain common to both languages.
+
+A proposed peak is not a confirmed star.
+It has already passed threshold search; sources below that threshold do not appear in the list.
+A retained centre passes detector rules; a control source is then held aside.
+Reserving ten controls by quarters requires at least forty source centres, without guaranteeing registration.
+REG-19 follows losses between these stages; it lowers no threshold.
+
+![Fictional diagram: two fixed copies, historical filters and descriptive background grid](../images/manque-etoiles-controle.svg)
+
+**Description.** Both copies are selected before pixels, in saved report order.
+The trace follows peaks, shape filters, margin and isolation.
+A fixed nine-tile grid describes background; it does not change detection.
+Filters, fields and dates differ; those differences prevent a simple causal conclusion.
+The figure is not a photo and contains no real position.
+
+### 126.1. Prepare the fictional example
+
+The [installation guide](../../INSTALL.en.md) explains the Python environment.
+Open PowerShell from the repository root.
+
+1. Check that the output folder is new.
+
+```powershell
+Test-Path local/reg19-demo
+```
+
+   Expected result: `False` for a first run.
+2. Run the fictional demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/star_shortage_demo.py --output local/reg19-demo
+```
+
+   Expected result: diagnostic files in this new folder.
+3. Read the generated outcome.
+
+```powershell
+Get-Content local/reg19-demo/diagnostic.json
+```
+
+   Expected result: a fictional outcome, without a personal observation.
+
+### 126.2. Distinguish evidence
+
+New real traces must reproduce previously saved centres and statistics.
+Annotated real views stay private; public figures are fictional.
+The diagnostic uses only the two selected copies, without USB, registration, catalogues or reserved replay.
+It keeps historical thresholds and caps with the actual-process Windows guard.
+**Verified outcome.** The fictional demonstration gives eight proposals and eight retained centres; its `parity_verified` is `null`, without supplied cache.
+Both real traces reproduce historical centres and statistics; 27 targeted tests pass.
+Copy A proposes 28 peaks, then retains 26 centres after two shape rejections.
+Copy B proposes 365 peaks and retains 273 centres after filters.
+On A, margin and isolation remove no centre; even 28 proposals stay below the forty centres needed.
+The global/local noise ratio is about 1.001 on A and 1.035 on B, with the fixed 3 × 3 grid.
+The grid shows no large global inflation on A at this scale; a precise physical cause remains unknown.
+Filter, field and date differ between copies: this comparison does not remove those differences.
+The guard checked the actual process, final reading and cleanup; both real views stay private.
+No new registration, moving-object tracking or reserved replay runs.
+**Proposed next step.** Review already measured local reports to prepare an eligible window, without promising success.
+The [REG-19 plan](../../ROADMAP.en.md#reg-19--two-local-copy-diagnostics-2-january-2027) fixes requirements and checks.

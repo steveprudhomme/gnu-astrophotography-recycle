@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1130" viewBox="0 0 720 1130" role="img" aria-labelledby="title desc">
+<title id="title">Du maximum au contrôle / From peak to control</title>
+<desc id="desc">Schéma conceptuel fictif. Deux copies fixées avant pixels ; maxima proposés, filtres historiques, centres retenus ; grille descriptive trois par trois sans retour vers la détection ; différences de filtres, champs et dates empêchant une conclusion causale. Fictional conceptual diagram. Two copies fixed before pixels; proposed peaks, historical filters, retained centres; descriptive three-by-three grid without detector feedback; different filters, fields and dates prevent a causal conclusion.</desc>
+<rect width="720" height="1130" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#102a43">
+<text x="34" y="49" font-size="30" font-weight="bold">REG-19 · Comprendre les pertes</text>
+<text x="34" y="85" font-size="25">Understand losses · Conceptual diagram</text>
+<rect x="30" y="114" width="660" height="132" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="154" font-size="26" font-weight="bold">1 · Deux copies fixées</text>
+<text x="50" y="192" font-size="24">Two copies fixed before pixels</text>
+<text x="50" y="226" font-size="23">Choix enregistré / Recorded selection</text>
+<path d="M360 254v30m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="300" width="660" height="180" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="340" font-size="26" font-weight="bold">2 · Maxima puis filtres</text>
+<text x="50" y="378" font-size="24">Peaks then historical filters</text>
+<text x="50" y="416" font-size="23">Forme · marge · isolation</text>
+<text x="50" y="452" font-size="23">Shape · margin · isolation</text>
+<path d="M360 488v30m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="534" width="660" height="168" rx="14" fill="#fff4df" stroke="#806020" stroke-width="2"/>
+<text x="50" y="574" font-size="26" font-weight="bold">3 · Centres retenus</text>
+<text x="50" y="612" font-size="24">Retained centres</text>
+<text x="50" y="650" font-size="23">Une partie pour contrôler le recalage</text>
+<text x="50" y="684" font-size="23">Some held aside to check registration</text>
+<rect x="30" y="732" width="660" height="180" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="772" font-size="26" font-weight="bold">Grille descriptive / Descriptive grid</text>
+<path d="M52 800h105v84H52zM87 800v84M122 800v84M52 828h105M52 856h105" fill="none" stroke="#385c78" stroke-width="2"/>
+<text x="184" y="825" font-size="23">Neuf tuiles / Nine tiles</text>
+<text x="184" y="862" font-size="22">Aucun réglage / No adjustment</text>
+<text x="34" y="967" font-size="24">Filtres, champs et dates différents</text>
+<text x="34" y="1004" font-size="23">Different filters, fields and dates</text>
+<text x="34" y="1050" font-size="23">Comparer ne prouve pas la cause</text>
+<text x="34" y="1087" font-size="23">Comparison does not prove the cause</text>
+</g></svg>

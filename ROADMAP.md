@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.60` / `0.17.0a60`. Projet expérimental. Mise à jour : 2 janvier 2027.**
+**Version : `0.17.0-alpha.61` / `0.17.0a61`. Projet expérimental. Mise à jour : 2 janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -14,12 +14,12 @@ Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scien
 Mandat limité : comprendre le manque de centres de contrôle, avec deux copies locales fixées avant pixels.
 La reprise explicite couvre ce diagnostic et sa publication ; aucune grande fouille ou nouvelle réserve.
 
-- [ ] REG-19-A — Publier ce plan et vérifier son commit distant avant code ; sceller la sélection locale avant pixels.
-- [ ] REG-19-B — Coordinateur : `src/gar/star_shortage.py`, trace du détecteur inchangé, comptages des rejets et grille descriptive du fond.
-- [ ] REG-19-C — Coordinateur : `examples/star_shortage_demo.py`, `examples/run_star_shortage.py`, exemple fictif et exécution réelle limitée.
-- [ ] REG-19-D — Coordinateur : `tests/test_star_shortage.py`, parité, refus, comptages, masque, grille et conservation des données.
-- [ ] REG-19-E — Agent documentaire : `docs/MANQUE-ETOILES-CONTROLE.md`, miroir EN, chapitre 126 FR/EN et `docs/images/manque-etoiles-controle.svg`.
-- [ ] REG-19-F — Coordinateur : sources testées publiées avant pixels, deux diagnostics privés, revue visuelle, bilan, SemVer, PR et GitHub.
+- [x] REG-19-A — Publier ce plan et vérifier son commit distant avant code ; sceller la sélection locale avant pixels.
+- [x] REG-19-B — Coordinateur : `src/gar/star_shortage.py`, trace du détecteur inchangé, comptages des rejets et grille descriptive du fond.
+- [x] REG-19-C — Coordinateur : `examples/star_shortage_demo.py`, `examples/run_star_shortage.py`, exemple fictif et exécution réelle limitée.
+- [x] REG-19-D — Coordinateur : `tests/test_star_shortage.py`, parité, refus, comptages, masque, grille et conservation des données.
+- [x] REG-19-E — Agent documentaire : `docs/MANQUE-ETOILES-CONTROLE.md`, miroir EN, chapitre 126 FR/EN et `docs/images/manque-etoiles-controle.svg`.
+- [x] REG-19-F — Coordinateur : sources testées publiées avant pixels, deux diagnostics privés, revue visuelle, bilan, SemVer, PR et GitHub.
 
 EX-19-1 : choisir le premier non-référent refusé du rejeu REG-15 et le premier non-référent accepté du rejeu REG-10.
 L'ordre est celui des rapports existants ; aucun choix selon les nouveaux résultats ou nouvelles lectures de pixels.
@@ -40,6 +40,28 @@ Garde conservée : durée ≤ 600 s, mémoire résidente < 4 Gio, RAM libre > 1 
 Critère de fin : deux diagnostics fidèles aux centres conservés, ou refus expliqué ; hypothèses et limites explicites, sans succès imposé.
 Guide Google Drive relu ; tutoriel illustré FR/EN, commentaires utiles bilingues, version prévue `0.17.0-alpha.61` / `0.17.0a61`.
 Sans USB, catalogue, rejeu de réserve ou publication de nouveaux médias réels ; anciens rapports et verrou inchangés.
+
+## REG-19 : résultat et prochaine porte
+
+**Les deux traces reproduisent exactement les centres et statistiques conservés.**
+La pose refusée fournit 28 maxima proposés, puis 26 centres : un rejet de netteté et un de rondeur.
+La marge et l'isolation ne retirent aucun centre supplémentaire ; aucun pixel n'est masqué dans cette pose.
+Même accepter les 28 propositions ne suffirait pas aux 40 centres nécessaires pour réserver dix contrôles.
+Ces maxima ont déjà passé le seuil, la séparation et le bord du détecteur ; ils ne recensent pas toutes les étoiles réelles.
+La pose acceptée fournit 365 propositions et 273 centres ; les rejets sont conservés par étape.
+Le bruit global/local médian vaut environ 1,001 dans le cas refusé et 1,035 dans le cas accepté.
+À l'échelle fixée des neuf tuiles, le cas refusé ne montre pas de forte inflation globale du bruit.
+Cette observation n'exclut pas toute difficulté locale et n'établit pas la densité réelle du champ ou la sensibilité aux sources faibles.
+Filtres, champs et dates différents empêchent une attribution causale entre les deux poses.
+27 tests passent ; le diagnostic réel surveillé termine en 1,643 s, avec pointe observée de 164,41 Mio et groupe vidé.
+Deux FITS locaux lus, deux appels diagnostiques, aucun ajustement, recherche de mobile, rejeu de réserve ou accès USB.
+Moteurs, seuils, plafonds, copies et anciens rapports intacts ; vues annotées réelles inspectées et gardées privées.
+Voir le [guide illustré REG-19](docs/MANQUE-ETOILES-CONTROLE.md) et le chapitre 126 FR/EN.
+
+**Suite proposée REG-20, non exécutée :** chercher dans les rapports locaux déjà mesurés une fenêtre de comète capable de réserver les contrôles.
+Vérifier effectifs et autres critères avant de proposer un essai ; quarante centres ne garantissent pas l'admission.
+Si aucune fenêtre n'est admissible, consigner cette limite et décider d'un autre contrôle positif naturel ou d'une méthode distincte.
+Aucun réglage de seuil, nouvelle image, nouveau détecteur ou traitement général n'est autorisé par cette proposition.
 
 ## REG-18-G — surveillance du vrai processus, 1er janvier 2027
 
