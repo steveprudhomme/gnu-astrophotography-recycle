@@ -9,6 +9,32 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-17 — separate stellar-extraction protocol, 1 January 2027
+
+Mandate: prepare and seal a synthetic experiment, without running a new detector or reading real FITS.
+Objective: compare a different model width, without promising more stars or changing thresholds/caps.
+
+- [ ] REG-17-A — Publish this plan and verify its remote commit before coding.
+- [ ] REG-17-B — Coordinator: `src/gar/stellar_protocol.py`, variable/invariant contract; `tests/test_stellar_protocol.py`, permitted-change checks.
+- [ ] REG-17-C — Coordinator: `examples/stellar_protocol_demo.py`, new local JSON protocol with pinned sources.
+- [ ] REG-17-D — Documentation agent: `docs/PROTOCOLE-EXTRACTION-STELLAIRE.md`, English mirror, FR/EN chapter 123, `docs/images/protocole-extraction-stellaire.svg`.
+- [ ] REG-17-E — Coordinator: tests, frozen protocol, outcome, SemVer, PR and GitHub; no reserved or real trial here.
+
+EX-17-1: preserve the historical engine; separate DAOStarFinder candidate with FWHM3 instead of2 reduced pixels.
+Only this width may vary; keep5×noise,2×2averaging,saturation65000,native margin10,native isolation8,reduced separation4.
+Retain shape filters, noise estimate, flux ordering, masks and historical registration parameters.
+Filter statistics depend on width; the same noise multiplier does not imply the same false-alarm probability.
+EX-17-2: fix four future fictional scenes: rich64sources, broad64sources, sparse32sources and noise only0.
+Each uses eight512×512frames and distinct design/reserved seeds; no image is generated or consulted here.
+Fix future measures: recovery and false matches with one-to-one matching to separate truth, centroid errors, counts, reserves and six gates.
+Descriptive truth-match radius is3 native pixels, matching the historical radius; this is not a new admission rule.
+Retain negatives, noise-only backgrounds and refusals; no tuning after reserved scenes.
+EX-17-3: seal sources, parameters, scenes, units and budgets in a new local JSON; reject changes beyond the declared width.
+Unchanged guard per future trial: duration≤600 s,memory<4 GiB,free RAM>1 GiB,free disk>3 GiB; eight frames maximum, no parallel computation.
+T-17-1 checks invariants, prohibited variants, distinct seeds, pinned sources and no detector/fit calls.
+Acceptance: reproducible validated protocol, not demonstrated scientific improvement.
+Google Drive guide reread; illustrated FR/EN documentation, planned `0.17.0-alpha.58` / `0.17.0a58`, no tag/release.
+
 ## REG-16 — saved control capacity, 1 January 2027
 
 Mandate: local JSON only, no FITS, USB, detector, fit or new moving-object temporal association.

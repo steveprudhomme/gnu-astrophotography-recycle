@@ -9,6 +9,32 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-17 — protocole distinct d'extraction stellaire, 1er janvier 2027
+
+Mandat : préparer et sceller une expérience fictive, sans exécuter un nouveau détecteur ou lire les FITS réels.
+Objectif : comparer une largeur de modèle différente, sans promettre plus d'étoiles et sans changer de seuil ou plafond.
+
+- [ ] REG-17-A — Publier ce plan et vérifier son commit distant avant code.
+- [ ] REG-17-B — Coordinateur : `src/gar/stellar_protocol.py`, contrat des variables et invariants ; `tests/test_stellar_protocol.py`, vérification des changements permis.
+- [ ] REG-17-C — Coordinateur : `examples/stellar_protocol_demo.py`, publication locale d'un protocole JSON neuf avec sources épinglées.
+- [ ] REG-17-D — Agent documentaire : `docs/PROTOCOLE-EXTRACTION-STELLAIRE.md`, miroir EN, chapitre 123 FR/EN, `docs/images/protocole-extraction-stellaire.svg`.
+- [ ] REG-17-E — Coordinateur : tests, protocole figé, bilan, SemVer, PR et GitHub ; aucun essai réservé ou réel ici.
+
+EX-17-1 : conserver le moteur historique ; candidat distinct DAOStarFinder avec largeur FWHM3 au lieu de2 pixels réduits.
+Seule cette largeur peut varier ; garder seuil5×bruit, moyenne2×2, saturation65000, marge10 native, isolation8 native et séparation4 réduite.
+Conserver les filtres de forme, estimation du bruit, ordre par flux, masques et paramètres de recalage historiques.
+La statistique du filtre dépend de sa largeur ; même multiplicateur de bruit ne signifie pas même probabilité de fausse alarme.
+EX-17-2 : fixer quatre scènes fictives futures : champ riche64sources, sources larges64, champ pauvre32, bruit seul0.
+Chaque scène utilise huit poses512×512 et deux graines distinctes de conception/réserve ; aucune image générée ou consultée ici.
+Fixer les mesures futures : récupérations et faux rapprochements par appariement univoque à la vérité séparée, erreurs de centres, comptages, réserve et six critères.
+Le rayon descriptif de comparaison à la vérité est3 pixels natifs, identique au rayon historique ; ce n'est pas une nouvelle règle d'admission.
+Conserver tous les résultats négatifs, les fonds bruit seul et les refus ; aucun réglage après les scènes réservées.
+EX-17-3 : sceller les sources, paramètres, scènes, unités et budgets dans un JSON local neuf ; refuser une modification hors largeur déclarée.
+Garde inchangée par essai futur : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; huit poses maximum, aucun parallélisme de calcul.
+T-17-1 vérifie les invariants, variantes interdites, graines distinctes, sources épinglées et absence d'appel au détecteur/fit.
+Critère de fin : protocole reconstructible et validé, pas une amélioration scientifique démontrée.
+Guide Google Drive relu ; documentation illustrée FR/EN, version prévue `0.17.0-alpha.58` / `0.17.0a58`, sans tag/release.
+
 ## REG-16 — capacité des contrôles enregistrés, 1er janvier 2027
 
 Mandat : JSON locaux uniquement, sans FITS, USB, détecteur, fit ou nouveau rapprochement temporel de mobiles.
