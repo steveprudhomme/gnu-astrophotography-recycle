@@ -95,3 +95,23 @@ def test_interruption_retains_partition_and_progress_without_final_success(tmp_p
     with pytest.raises(MemoryError):runner.run(manifest,runner.io.digest(manifest),'B001',out)
     assert (out/'batch-plan.json').is_file() and not (out/'result.json').exists()
     assert json.loads((out/'progress.json').read_text())['generated_cards'][0]['status']=='declared_interruption'
+
+
+def test_exact_embedded_manifest_preserves_crlf_bytes(tmp_path,monkeypatch):
+    """FR : Conserver les fins de ligne dans l'enveloppe de provenance.
+    EN: Preserve provenance line endings. A text-mode staging read must not
+    normalize the previous manifest before embedding its authenticated bytes.
+    """
+    import hashlib
+    manifest,out=prepare(tmp_path,monkeypatch)
+    plan=json.loads(manifest.read_text())
+    raw=plan['previous_manifest_json'].replace('\n','\r\n')
+    plan['previous_manifest_json']=raw
+    p=Path(plan['review_result_path'])
+    old=json.loads(p.read_text())
+    old['manifest_sha256']=hashlib.sha256(raw.encode('utf-8')).hexdigest()
+    runner.save(p,old)
+    plan['review_result_sha256']=runner.io.digest(p)
+    runner.save(manifest,plan)
+    result=runner.run(manifest,runner.io.digest(manifest),'B002',out)
+    assert result['copies_unchanged'] and result['all_selected_media_generated']
