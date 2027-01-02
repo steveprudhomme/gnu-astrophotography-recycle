@@ -9,6 +9,31 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-16 — capacité des contrôles enregistrés, 1er janvier 2027
+
+Mandat : JSON locaux uniquement, sans FITS, USB, détecteur, fit ou nouveau rapprochement temporel de mobiles.
+Objectif : expliquer les limites de capacité, distinguer réserve, correspondances et couverture, sans changer de seuil.
+Critère de fin : chaque pose possède un diagnostic ou une inconnue ; aucune réadmission ou récupération exigée.
+
+- [ ] REG-16-A — Publier ce plan et vérifier le commit distant avant code.
+- [ ] REG-16-B — Coordinateur : `src/gar/control_capacity.py`, audit des partitions et correspondances sous modèles figés.
+- [ ] REG-16-C — Coordinateur : `examples/control_capacity_demo.py`, `examples/run_control_capacity.py`, exemples fictifs et entrées JSON scellées.
+- [ ] REG-16-D — Coordinateur : `tests/test_control_capacity.py`, bornes, partitions, inconnues et absence de fit.
+- [ ] REG-16-E — Agent documentaire : `docs/CAPACITE-CONTROLES.md`, miroir EN, chapitre 122 FR/EN, `docs/images/capacite-controles.svg`.
+- [ ] REG-16-F — Coordinateur : sources testées publiées avant audit réel, bilan, SemVer, PR et GitHub.
+
+EX-16-1 : sceller résultat REG-15, rejeu figé et manifeste ; chacun≤8 Mio, total≤32 Mio. Vérifier leurs liens et les sources.
+Ne pas suivre les chemins FITS présents dans ces documents ; conserver sélection, centres, modèles et anciens résultats.
+EX-16-2 : vérifier indices valides, disjoints et exhaustifs ; comparer réserve enregistrée à `max(1,N//4)` sans refaire la partition.
+Calculer le plafond de contrôles et d'ajustements ; quarante centres source sont nécessaires pour réserver dix contrôles avec cette règle.
+Cette nécessité n'est ni un nouveau seuil, ni une garantie d'admission, de couverture ou de récupération.
+EX-16-3 : recomptabiliser les correspondances sous chaque matrice figée avec `mutual`, sans `solve` ou `rigid_fit`.
+Vérifier les comptages enregistrés et le recouvrement éventuel des indices de référence entre groupes, sans nouvelle association de mobiles.
+Un nombre de références ne prouve pas seul une borne globale disjointe : les groupes sont rapprochés séparément.
+T-16-1 : cas fictifs autour de39/40 centres, partitions incohérentes, référence réutilisée, valeurs absentes et fonctions de fit interdites.
+Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; aucun réessai automatique.
+Rapports réels privés, tutoriel fictif illustré FR/EN selon le guide Google Drive relu ; version prévue `0.17.0-alpha.57` / `0.17.0a57`, sans tag/release.
+
 ## REG-15 — fenêtre de comète rapprochée, 1er janvier 2027
 
 Mandat : sélectionner huit poses locales rapprochées, puis essayer leur recalage historique, sans USB ou catalogue.

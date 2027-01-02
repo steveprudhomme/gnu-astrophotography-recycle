@@ -9,6 +9,31 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-16 — saved control capacity, 1 January 2027
+
+Mandate: local JSON only, no FITS, USB, detector, fit or new moving-object temporal association.
+Objective: explain capacity limits and distinguish reserved stars, matches and coverage without changing gates.
+Acceptance: each frame has a diagnosis or unknown; no readmission or recovery required.
+
+- [ ] REG-16-A — Publish this plan and verify the remote commit before coding.
+- [ ] REG-16-B — Coordinator: `src/gar/control_capacity.py`, partition and match audit under frozen models.
+- [ ] REG-16-C — Coordinator: `examples/control_capacity_demo.py`, `examples/run_control_capacity.py`, synthetic examples and sealed JSON inputs.
+- [ ] REG-16-D — Coordinator: `tests/test_control_capacity.py`, bounds, partitions, unknowns and no fitting.
+- [ ] REG-16-E — Documentation agent: `docs/CAPACITE-CONTROLES.md`, English mirror, FR/EN chapter 122, `docs/images/capacite-controles.svg`.
+- [ ] REG-16-F — Coordinator: publish tested sources before real audit, outcome, SemVer, PR and GitHub.
+
+EX-16-1: seal REG-15 result, frozen replay and manifest; each≤8 MiB, total≤32 MiB. Check bindings and sources.
+Never follow FITS paths in these documents; preserve selection, centres, models and old results.
+EX-16-2: check valid, disjoint, exhaustive indices; compare saved reserve with `max(1,N//4)` without repartitioning.
+Compute control and training ceilings; forty source centres are necessary to reserve ten controls under this rule.
+This necessity is neither a new gate nor a guarantee of admission, coverage or recovery.
+EX-16-3: recount matches under each frozen matrix with `mutual`, without `solve` or `rigid_fit`.
+Check saved counts and possible reference-index overlap between groups, without new moving-object association.
+Reference count alone does not prove a global disjoint bound: groups are matched separately.
+T-16-1: synthetic cases around39/40 centres, inconsistent partitions, reused references, missing values and prohibited fitting functions.
+Retained guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; no automatic retry.
+Private real reports, fictional illustrated FR/EN tutorial following reread Google Drive guide; planned `0.17.0-alpha.57` / `0.17.0a57`, no tag/release.
+
 ## REG-15 — closely spaced comet window, 1 January 2027
 
 Mandate: select eight closely spaced local frames, then try historical registration, without USB or catalogue.
