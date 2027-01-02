@@ -9,6 +9,36 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-20 — admissibilité depuis les rapports locaux, 2 janvier 2027
+
+Mandat limité : chercher une fenêtre de comète admissible dans les seules preuves déjà enregistrées.
+Cette reprise explicite couvre cet audit et sa publication ; aucun FITS, USB, détecteur, recalage ou rejeu.
+
+- [ ] REG-20-A — Publier ce plan et vérifier le commit distant avant code ; sceller la liste des JSON retenus.
+- [ ] REG-20-B — Coordinateur : `src/gar/comet_report_audit.py`, couverture du manifeste, effectifs et six critères conservés par contexte.
+- [ ] REG-20-C — Coordinateur : `examples/comet_report_audit_demo.py`, `examples/run_comet_report_audit.py`, cas fictifs et lecture bornée sous garde.
+- [ ] REG-20-D — Coordinateur : `tests/test_comet_report_audit.py`, refus, inconnues, doublons, partitions et contexte des modèles.
+- [ ] REG-20-E — Agent documentaire : `docs/FENETRES-COMETES-RAPPORTS.md`, miroir EN, chapitre 127 FR/EN et `docs/images/fenetres-cometes-rapports.svg`.
+- [ ] REG-20-F — Coordinateur : sources testées publiées avant audit réel, bilan, SemVer, revue, PR et GitHub.
+
+EX-20-1 : partir du manifeste local de 166 identités et de l'index des rapports achevés, sans lire le rapport consolidé de 442 Mo.
+Retenir les 36 rapports indexés dont toutes les identités appartiennent au manifeste ; ajouter les contextes historiques REG-14 et REG-15.
+Sceller chemins JSON explicites, empreintes et exclusions ; les autres rapports et les données non mesurées restent hors conclusion.
+Lire au plus 8 Mio par JSON et 32 Mio cumulés, séquentiellement ; ne jamais suivre les chemins FITS présents dans les documents.
+EX-20-2 : réutiliser la lecture historique des six critères, des indicateurs stricts et du rattachement à la référence.
+Vérifier les partitions enregistrées sans les recréer ; distinguer effectif inféré des indices, effectif mesuré et contrôles réellement appariés.
+Quarante centres source sont nécessaires pour dix contrôles avec la règle du quart ; ils ne garantissent ni appariement ni couverture.
+Une référence d'identité n'est pas une validation indépendante ; un résultat exploratoire ne vaut pas admission stricte.
+Ne jamais transporter un modèle, ses métriques ou ses contrôles vers une autre fenêtre ; conserver les doublons avec leur contexte.
+EX-20-3 : relire les métadonnées mises en cache pour compatibilité, ordre et écarts temporels déclarés, sans qualifier UTC ou présence physique de comète.
+Rendre chaque fenêtre admissible à une préparation séparée, bloquée ou inconnue, avec ses raisons et les données absentes.
+Rendre la couverture des 166 identités, les fenêtres uniques et le premier contexte admissible par ordre lexical, s'il existe.
+T-20-1 : tester 39/40 centres, six critères, valeurs manquantes, partition invalide, contexte erroné et référence non indépendante.
+Garde inchangée : durée ≤ 600 s, mémoire résidente < 4 Gio, RAM libre > 1 Gio, disque libre > 3 Gio ; aucun calcul parallèle.
+Critère de fin : inventaire expliqué, même sans fenêtre admissible ; aucune validation naturelle ou absence d'objet déduite.
+Guide Google Drive relu ; tutoriel illustré FR/EN et commentaires utiles bilingues ; version prévue `0.17.0-alpha.62` / `0.17.0a62`.
+Rapports réels privés, figures publiques fictives ; moteurs, seuils, plafonds, anciens résultats et verrou de réserve inchangés.
+
 ## REG-19 — diagnostic de deux copies locales, 2 janvier 2027
 
 Mandat limité : comprendre le manque de centres de contrôle, avec deux copies locales fixées avant pixels.

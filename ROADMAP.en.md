@@ -9,6 +9,36 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-20 — readiness from local reports, 2 January 2027
+
+Bounded mandate: find an eligible comet window using saved evidence only.
+This explicit resumption covers audit and publication; no FITS, USB, detector, fitting or replay.
+
+- [ ] REG-20-A — Publish this plan and verify its remote commit before coding; seal the selected JSON list.
+- [ ] REG-20-B — Coordinator: `src/gar/comet_report_audit.py`, manifest coverage, counts and six preserved gates per context.
+- [ ] REG-20-C — Coordinator: `examples/comet_report_audit_demo.py`, `examples/run_comet_report_audit.py`, fictional cases and bounded guarded reading.
+- [ ] REG-20-D — Coordinator: `tests/test_comet_report_audit.py`, refusals, unknowns, duplicates, partitions and model context.
+- [ ] REG-20-E — Documentation agent: `docs/FENETRES-COMETES-RAPPORTS.md`, English mirror, FR/EN chapter 127 and `docs/images/fenetres-cometes-rapports.svg`.
+- [ ] REG-20-F — Coordinator: publish tested sources before real audit, outcome, SemVer, review, PR and GitHub.
+
+EX-20-1: start from the local 166-identity manifest and completed-report index, without reading the 442 MB consolidated report.
+Select the 36 indexed reports whose identities all belong to the manifest; add historical REG-14 and REG-15 contexts.
+Seal explicit JSON paths, hashes and exclusions; other reports and unmeasured data remain outside the conclusion.
+Read at most 8 MiB per JSON and 32 MiB in total, sequentially; never follow FITS paths inside documents.
+EX-20-2: reuse historical checks for six gates, strict flags and reference binding.
+Check saved partitions without recreating them; distinguish index-inferred counts, measured counts and actually matched controls.
+Forty source centres are necessary for ten controls under the quarter rule; they guarantee neither matching nor coverage.
+Reference identity is not independent validation; exploratory output is not strict admission.
+Never transfer a model, metrics or controls to another window; retain duplicates in their original contexts.
+EX-20-3: read cached metadata for compatibility, ordering and declared time gaps, without qualifying UTC or physical comet presence.
+Classify every window as eligible for separate preparation, blocked or unknown, with reasons and missing evidence.
+Report coverage of the 166 identities, unique windows and the first eligible lexical context, if any.
+T-20-1: test 39/40 centres, six gates, missing values, invalid partitions, wrong context and non-independent reference.
+Keep the guard: duration ≤ 600 s, resident memory < 4 GiB, free RAM > 1 GiB, free disk > 3 GiB; no parallel computation.
+Acceptance: explained inventory even without an eligible window; no natural validation or inferred absence of objects.
+Google Drive guide reread; illustrated FR/EN tutorial and useful bilingual comments; planned `0.17.0-alpha.62` / `0.17.0a62`.
+Real reports private, public figures fictional; engines, thresholds, caps, old outcomes and reserved lock preserved.
+
 ## REG-19 — two local-copy diagnostics, 2 January 2027
 
 Bounded mandate: explain missing control centres with two local copies fixed before pixels.
