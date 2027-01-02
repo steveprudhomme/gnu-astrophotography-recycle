@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-17: `0.17.0-alpha.58` / `0.17.0a58`.** Separate stellar-extraction protocol sealed, without running a detector or claiming scientific gain. Width is the sole future variable; historical thresholds and caps preserved. 76 tests pass. Illustrated FR/EN guide and chapter 123; no tag/release.
+
+
 **REG-16: `0.17.0-alpha.57` / `0.17.0a57`.** JSON partition and match audit under frozen models; insufficient capacity confirmed without changing gates. 88 tests pass. FR/EN guide and chapter 122; no FITS, fitting, tag or release.
 
 

@@ -14607,3 +14607,81 @@ Le mandat et le plan de REG-17 doivent précéder son exécution.
 
 Le [suivi REG-16](../ROADMAP.md#reg-16--capacité-des-contrôles-enregistrés-1er-janvier-2027) conserve exigences et résultats.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
+
+
+## 123. Préparer un protocole sans lancer le détecteur
+
+**But.** Comprendre ce qui sera comparé avant de fabriquer les images d’essai.
+Ce chapitre accompagne `0.17.0-alpha.58`, équivalent Python `0.17.0a58`.
+Le [guide REG-17](PROTOCOLE-EXTRACTION-STELLAIRE.md) donne les paramètres et le dépannage.
+Le coordinateur a relu le guide privé Google Drive ; les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables.
+Le parcours vise les débutants dès 10 ans avec accompagnement ; aucun essai enfant n’est annoncé.
+
+### Comprendre l’idée
+
+Imagine une loupe qui recherche les petits points lumineux.
+Nous préparons une comparaison avec une loupe un peu plus large.
+La **FWHM** décrit la largeur du modèle à la moitié de son maximum.
+Elle sera de trois pixels réduits au lieu de deux ; le seuil restera cinq fois le bruit.
+Le bruit est la variation du fond qui peut ressembler à un faible signal.
+Changer le noyau de calcul peut changer les fausses alarmes, même avec ce multiplicateur identique.
+
+![Schéma conceptuel fictif : seule la largeur change dans le futur essai ; REG-17 écrit seulement le protocole](images/protocole-extraction-stellaire.svg)
+
+**Lire sans image.** Les moteurs, filtres, seuils, plafonds et six critères historiques restent conservés.
+Quatre scènes futures contiendront respectivement 64, 64, 32 et zéro source, dans huit images de 512 × 512 pixels.
+Chaque scène aura des graines de conception et de réserve distinctes.
+Une graine permet de recréer les mêmes nombres aléatoires.
+Aucune image de ces scènes n’est générée ou consultée ici.
+
+### Refaire la préparation
+
+**Prérequis.** Utiliser la copie locale du dépôt et son environnement Python installé, dans PowerShell.
+Le [guide d’installation](../INSTALL.md) explique la préparation de cet environnement.
+
+1. Ouvre le dossier du dépôt dans PowerShell.
+   Résultat attendu : les dossiers `examples` et `src` sont visibles.
+2. Vérifie que le dossier de sortie n’existe pas.
+
+```powershell
+Test-Path local/reg17-protocol-demo
+```
+
+   Résultat attendu : `False` pour cette première construction.
+3. Lance la construction du protocole.
+
+```powershell
+.venv/Scripts/python.exe -B examples/stellar_protocol_demo.py --output local/reg17-protocol-demo
+```
+
+   Résultat attendu : un fichier `protocol.json` dans ce dossier neuf.
+4. Ouvre le fichier produit comme texte.
+
+```powershell
+Get-Content local/reg17-protocol-demo/protocol.json
+```
+
+   Résultat attendu : les paramètres, scènes, mesures, budgets et sources épinglées du protocole.
+
+Une source épinglée possède une empreinte qui permet de détecter un changement de fichier.
+Si le dossier existe déjà, choisis un autre dossier neuf.
+Ne remplace pas un protocole conservé pour contourner un refus.
+
+### Comprendre le résultat
+
+Le programme valide et écrit un protocole ; il ne détecte aucune étoile et n’ajuste aucun modèle.
+Il écrit aussi `validation.json`, avec l’état `valid_prepared_protocol` et trois empreintes source vérifiées.
+Les indicateurs d’expérience, de réserve consultée, d’images réelles et de récupération qualifiée valent tous `false`.
+Les 76 tests ciblés et historiques passent ; ils ne mesurent pas la performance du candidat futur.
+Le protocole prévoit une comparaison univoque à la vérité fictive, dans un rayon descriptif de trois pixels natifs.
+Univoque signifie qu’une source vraie et une détection ne peuvent servir qu’une fois.
+Ce rayon historique n’est pas une nouvelle règle d’admission.
+Les essais futurs devront conserver les erreurs, les fausses alarmes, les effectifs et les six critères.
+Ils garderont les budgets historiques et les refus, sans ajustement après les scènes réservées.
+
+**Bilan.** REG-17 prépare l’expérience ; il ne démontre aucun gain et ne récupère aucune comète.
+Aucun FITS, USB, catalogue ou nouvel objet n’est utilisé.
+Les anciennes mesures et décisions restent intactes.
+**Suite proposée REG-18, non exécutée ici.** Implémenter le candidat distinct et commencer par les scènes fictives de conception.
+Conserver ensuite les résultats réservés sans réglage ; aucun essai réel n’est autorisé dans cette étape.
+Le [plan REG-17](../ROADMAP.md#reg-17--protocole-distinct-dextraction-stellaire-1er-janvier-2027) conserve les exigences.
