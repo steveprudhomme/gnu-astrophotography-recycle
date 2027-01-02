@@ -14354,3 +14354,83 @@ No comet recovery is claimed; this preparation needs its mandate and plan.
 The [REG-13 tracking section](../../ROADMAP.en.md#reg-13--deferred-proposal-review-in-batches-1-january-2027) links requirements, tests and outcomes.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
 No general compliance, independent validation or child experience is claimed.
+
+
+## 120. Check the comet positive control — REG-14
+
+**Goal.** Distinguish a feasible positive control from a blocked search before drawing a conclusion about the comet.
+A **frame** is an image recorded during an exposure.
+A **positive control** checks whether a method recovers a known signal under its intended conditions.
+This step accompanies `0.17.0-alpha.55`, Python equivalent `0.17.0a55`.
+The [REG-14 guide](CONTROLE-POSITIF-COMETE.md) details gates and refusals.
+
+![Fictional diagram: linked evidence, checked copies, historical gates, eligibility separate from recovery](../images/controle-positif-comete.svg)
+
+**Read without the image.** Evidence and copies are checked without decoding pixels.
+Registration models are reread against their historical gates.
+A missing value remains unknown; missing controls do not mean zero residual.
+The identity reference is not an independent control.
+A blocked search does not prove a missed comet.
+
+### Repeat the fictional exercise
+
+**Prerequisites.** Use the repository root and the [installation guide’s environment](../../INSTALL.en.md).
+Exercise metrics are supplied; no real FITS, detector or fitting is used.
+
+1. Run this demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/comet_readiness_demo.py | ConvertFrom-Json | Set-Variable -Name reg14Exemple
+```
+
+**Expected result.** Variable `reg14Exemple` contains two fictional cases; `synthetic_only` is `True`.
+
+2. Display the eligible fictional case.
+
+```powershell
+$reg14Exemple.ready | Format-List status, eligible_for_separate_trial, recovery_trial_executed
+```
+
+**Expected result.** `status` is `ready_for_separate_trial`, eligibility is `True`, and trial execution is `False`.
+
+3. Display the blocked fictional case and its unknown median.
+
+```powershell
+$reg14Exemple.blocked | Format-List status, eligible_for_separate_trial, comet_missed
+$reg14Exemple.blocked.frames[1].evidence.gates.median_max_pixels | Format-List status, observed
+```
+
+**Expected result.** `status` is `blocked_prerequisites` and eligibility is `False`; `comet_missed` remains empty (`null`).
+The median retains state `unknown` and its value remains empty (`null`), rather than zero.
+
+### Understand the scope
+
+**Fictional exercise executed.** The eligible and blocked cases give the expected states.
+Both retain `recovery_trial_executed=false`, `comet_missed=null` and `natural_recovery_qualified=false`.
+Metrics are supplied for the exercise, without images or fitting.
+
+**Real verification completed, positive control blocked.** Local copies and evidence match sealed inputs.
+Retained models do not satisfy strict registration prerequisites.
+Missing controls and their undefined residuals remain explicitly retained.
+Dependent profiles are therefore not evaluated as an executed recovery trial.
+This result does not mean that the comet was missed.
+
+Before/after hashes agree; copies and JSON inputs remain intact.
+No FITS is opened for decoding; no new detection or fitting is run.
+Exit code `2` here retains the expected refusal; the guard reports no limit overrun.
+It means neither a scientific error relabelled as success nor absence of a comet.
+Code `0` describes complete eligibility with intact copies, not recovery.
+An invalid input causes failure with code `1`.
+Thresholds and caps remain unchanged, without USB access or external catalogue.
+All `85` targeted tests pass; they check software and provenance, not astronomical recovery.
+
+Detailed conclusions and real paths stay private.
+No new candidate, qualified natural motion or successful positive control is claimed.
+
+**Proposed REG-15, not executed.** Examine a local comet window with closer times, using the existing manifest.
+Fix selection before the trial, without new thresholds or catalogue.
+This step needs its mandate and plan before execution.
+
+The [REG-14 tracking section](../../ROADMAP.en.md#reg-14--natural-positive-control-eligibility-1-january-2027) links requirements, tests and outcomes.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
+No general compliance, independent validation or child experience is claimed.

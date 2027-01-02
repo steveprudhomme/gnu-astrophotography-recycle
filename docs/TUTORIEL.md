@@ -14350,3 +14350,83 @@ La comète n’est pas déclarée récupérée ; cette préparation demande son 
 Le [suivi REG-13](../ROADMAP.md#reg-13--revue-des-propositions-différées-par-lots-1er-janvier-2027) relie exigences, essais et résultats.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
 Aucune conformité générale, validation indépendante ou expérience enfant n’est annoncée.
+
+
+## 120. Vérifier le contrôle positif sur la comète — REG-14
+
+**But.** Distinguer un contrôle positif possible d’une recherche bloquée avant de conclure sur la comète.
+Une **pose** est une image prise pendant une exposition.
+Un **contrôle positif** vérifie si une méthode retrouve un signal connu dans les conditions prévues.
+Cette étape accompagne `0.17.0-alpha.55`, équivalent Python `0.17.0a55`.
+Le [guide REG-14](CONTROLE-POSITIF-COMETE.md) détaille les critères et les refus.
+
+![Schéma fictif : preuves liées, copies vérifiées, critères historiques et admissibilité distincte de la récupération](images/controle-positif-comete.svg)
+
+**Lire sans image.** Les preuves et copies sont vérifiées sans décoder les pixels.
+Les modèles de recalage sont relus avec leurs critères historiques.
+Une valeur absente reste inconnue ; l’absence de contrôle ne signifie pas un écart nul.
+La référence identité n’est pas un contrôle indépendant.
+Un blocage ne prouve pas une comète manquée.
+
+### Refaire l’exercice fictif
+
+**Prérequis.** Utiliser la racine du dépôt et l’environnement du [guide d’installation](../INSTALL.md).
+Les métriques de cet exercice sont fournies ; aucun FITS réel, détecteur ou ajustement n’est utilisé.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/comet_readiness_demo.py | ConvertFrom-Json | Set-Variable -Name reg14Exemple
+```
+
+**Résultat attendu.** La variable `reg14Exemple` contient deux cas fictifs ; `synthetic_only` vaut `True`.
+
+2. Afficher le cas fictif admissible.
+
+```powershell
+$reg14Exemple.ready | Format-List status, eligible_for_separate_trial, recovery_trial_executed
+```
+
+**Résultat attendu.** `status` vaut `ready_for_separate_trial`, l’admissibilité vaut `True` et l’essai exécuté vaut `False`.
+
+3. Afficher le cas fictif bloqué et sa médiane inconnue.
+
+```powershell
+$reg14Exemple.blocked | Format-List status, eligible_for_separate_trial, comet_missed
+$reg14Exemple.blocked.frames[1].evidence.gates.median_max_pixels | Format-List status, observed
+```
+
+**Résultat attendu.** `status` vaut `blocked_prerequisites` et l’admissibilité vaut `False` ; `comet_missed` reste vide (`null`).
+La médiane conserve l’état `unknown` et sa valeur reste vide (`null`), plutôt que zéro.
+
+### Comprendre la portée
+
+**Exercice fictif exécuté.** Le cas admissible et le cas bloqué donnent les états attendus.
+Ils conservent tous deux `recovery_trial_executed=false`, `comet_missed=null` et `natural_recovery_qualified=false`.
+Les métriques sont fournies pour l’exercice, sans image ou ajustement.
+
+**Vérification réelle terminée, contrôle positif bloqué.** Les copies et les preuves locales correspondent aux entrées scellées.
+Les modèles conservés ne satisfont pas les préconditions strictes du recalage.
+Les contrôles absents et leurs écarts non définis restent explicitement conservés.
+Les profils dépendants ne sont donc pas évalués comme un essai de récupération exécuté.
+Ce résultat ne signifie pas que la comète a été manquée.
+
+Les empreintes avant et après concordent ; les copies et les JSON restent intacts.
+Aucun FITS n’est ouvert pour décodage ; aucune nouvelle détection ou aucun ajustement n’est lancé.
+Le code de sortie `2` conserve ici le refus attendu ; la garde ne signale aucun dépassement.
+Il ne signifie ni erreur scientifique transformée en réussite, ni absence de comète.
+Le code `0` décrit une admissibilité complète avec copies intactes, pas une récupération.
+Une entrée invalide provoque un échec de code `1`.
+Les seuils et plafonds restent inchangés, sans accès USB ou catalogue externe.
+Les `85` tests ciblés passent ; ils vérifient le logiciel et la provenance, pas une récupération astronomique.
+
+Les conclusions détaillées et les chemins réels restent privés.
+Aucun nouveau candidat, mouvement naturel qualifié ou contrôle positif réussi n’est annoncé.
+
+**Suite proposée REG-15, non exécutée.** Examiner une fenêtre locale de comète plus rapprochée, depuis le manifeste existant.
+Fixer la sélection avant l’essai, sans nouveaux seuils ou catalogue.
+Cette étape demande son mandat et son plan avant exécution.
+
+Le [suivi REG-14](../ROADMAP.md#reg-14--admissibilité-du-contrôle-positif-naturel-1er-janvier-2027) relie exigences, essais et résultats.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
+Aucune conformité générale, validation indépendante ou expérience enfant n’est annoncée.

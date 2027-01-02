@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.54](VERSION)**, équivalent Python `0.17.0a54`.
+**Version de développement : [0.17.0-alpha.55](VERSION)**, équivalent Python `0.17.0a55`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -46,6 +46,8 @@ Les [règles de rédaction](docs/REDACTION-ACCESSIBLE.md) guident les nouvelles 
 
 [Revue par lots REG-13](docs/REVUE-PROPOSITIONS-DIFFEREES.md) : propositions différées examinées sur atlas réduits ; aucun mobile naturel distinct établi.
 
+[Contrôle positif REG-14](docs/CONTROLE-POSITIF-COMETE.md) : préconditions vérifiées, fenêtre conservée bloquée ; aucune récupération de comète évaluée.
+
 ## Démarrer avec des données fictives
 
 **Prérequis déclarés.** Python **3.12 ou plus récent**, PowerShell et installation depuis les sources sous **Windows 11**.
@@ -77,11 +79,11 @@ Vérifier la version :
 **Extrait de sortie réelle**, commande de version vérifiée le 1er janvier 2027 depuis les sources de la version affichée :
 
 ```text
-0.17.0a54
+0.17.0a55
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.54`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.55`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-14: `0.17.0-alpha.55` / `0.17.0a55`.** Natural-control prerequisites checked; retained window blocked, no recovery executed. 85 tests pass, copies and parameters preserved, no decoding. FR/EN guide and chapter 120; no tag or release.
+
+
 **REG-13: `0.17.0-alpha.54` / `0.17.0a54`.** Disjoint capped batches, deferred proposals reviewed on reduced atlases, without new detection or measurement. 574 tests pass; parameters, sources and copies preserved. FR/EN guide and chapter 119. No tag or release.
 
 
