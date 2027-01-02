@@ -5,9 +5,69 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.53` / `0.17.0a53`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.54` / `0.17.0a54`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-13 — revue des propositions différées par lots, 1er janvier 2027
+
+Mandat : poursuivre la revue REG-12 sur les mêmes huit copies locales, sans détecteur, fit, nouvelle association ou USB.
+Objectif : examiner les propositions encore différées, en distinguant génération, inspection, inconnues et identification non établie.
+Livrables : partition complète scellée, lots d'au plus12 fiches, planches/GIF, atlas et observations privées liées aux médias.
+Critère de fin : chaque proposition différée possède une observation de revue ou un refus conservé, avec résolution et portée explicites.
+Le mandat couvre tous les lots successifs ; aucun accord supplémentaire n'est demandé entre les lots courants autorisés.
+
+- [x] REG-13-A — Publier ce plan et vérifier le commit distant avant code.
+- [x] REG-13-B — Coordinateur : `src/gar/review_batches.py`, validation de l'historique de revue, partition stable, adaptation d'affichage et atlas.
+- [x] REG-13-C — Coordinateur : `tests/test_review_batches.py`, partition exhaustive, absence de doublon, historique incomplet, plafonds et provenance des vues.
+- [x] REG-13-D — Coordinateur : `examples/review_batches_demo.py`, historique déclaré entièrement fictif et plusieurs lots sans détecteur ou fit.
+- [x] REG-13-E — Coordinateur : `examples/run_review_batch.py`, `tests/test_run_review_batch.py`, quatre JSON bornés et un lot explicite par exécution surveillée.
+- [x] REG-13-F — Agent documentaire : `docs/REVUE-PROPOSITIONS-DIFFEREES.md`, miroir EN, chapitre119 des deux tutoriels et `docs/images/revue-propositions-differees.svg`.
+- [x] REG-13-G — Coordinateur : publier les sources testées, exécuter les lots, examiner les atlas, conserver les notes, bilan FR/EN, SemVer, PR et GitHub.
+
+EX-13-1 : sceller quatre JSON : recherche REG-11 figée, résultat REG-12, observations REG-12 et contrat de copies ; chacun≤8 Mio, total≤32 Mio.
+Le nouveau manifeste conserve le texte exact du manifeste REG-12 pour vérifier sa liaison d'empreinte sans cinquième fichier externe.
+Vérifier les sources précédentes, les modèles, paramètres, identités, copies et observations réellement liées aux fiches REG-12.
+Un historique de revue incomplet ou sans provenance bloque la partition ; ne pas transformer une fiche générée en fiche inspectée.
+EX-13-2 : garder le classement historique traînées/identifiant, puis nombre de poses décroissant, résidu croissant et identifiant lexical.
+Exclure seulement les propositions dont les observations REG-12 sont liées au registre et aux empreintes des planches conservées.
+Sceller avant pixels toute la partition des autres propositions, par lots disjoints d'au plus12 ; aucune sélection adaptée aux nouvelles images.
+Conserver registre complet et liens entre propositions ; ne pas confondre partage exact d'une détection et identité physique.
+EX-13-3 : conserver le moteur de galerie REG-12 intact ; chaque lot lui fournit seulement son sous-ensemble déclaré d'affichage.
+Charger les huit copies une fois par lot avec le chargeur historique ; hachages avant/après,32 Mio par copie,256 Mio cumulés par chargement.
+Produire les huit poses de chaque fiche, même sans position conservée, avec cadrage fixe, contraste commun et cadence GIF artificielle700ms.
+Produire des atlas de quatre fiches maximum montrant les huit vues natives sans annotation et recalées marquées, à résolution réduite.
+Les atlas sont des vues dérivées d'affichage ; les planches détaillées restent disponibles et aucune position ou mesure n'est recalculée.
+EX-13-4 : examiner tous les atlas et noter les observations par proposition, avec fichier consulté et empreinte.
+Ouvrir une planche détaillée si utile ; conserver toute ambiguïté sans conclusion d'absence, rejet automatique ou identification.
+Nommer explicitement la résolution consultée ; une revue d'atlas n'est pas une inspection native pleine résolution ou une validation indépendante.
+Conserver chaque lot interrompu ou refusé ; aucun réessai automatique. Vérifier le quota entre les lots et garder un point de reprise si nécessaire.
+T-13-1 vérifie EX-13-1/2 par historique fictif, empreintes liées, refus avant pixels et partition exhaustive indépendante de l'ordre des propositions.
+T-13-2 vérifie EX-13-3 par huit décodages par lot, aucun détecteur/fit, limite12, toutes les poses et atlas liés aux planches.
+T-13-3 vérifie EX-13-4 par progression conservée, états génération/inspection séparés et commandes fictives réellement exécutées.
+Garde inchangée pour chaque lot : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; lots successifs, aucun calcul parallèle.
+Sources testées publiées avant lecture réelle ; détails et médias réels privés dans `local/`, tests et illustrations publics fictifs.
+Aucun changement de moteur, modèle, seuil, plafond ou ancien résultat ; aucun catalogue, nouvelle fenêtre, shift-and-stack ou COM-01.
+Guide Google Drive relu ; exigences/essais reliés, tutoriel illustré FR/EN accessible, sans conformité générale ou essai débutant inventé.
+Version prévue `0.17.0-alpha.54` / `0.17.0a54`, sans nouvelle commande `gar`, tag ou release.
+
+## REG-13 : résultat et prochaine porte
+
+**Toutes les propositions précédemment différées ont une observation liée à leur atlas.**
+La partition scellée a été traitée en lots successifs d'au plus douze fiches, sans nouveau détecteur ou fit.
+Les huit poses de chaque fiche sont conservées ; les atlas consultés restent des vues à résolution réduite.
+Aucun mobile naturel distinct n'est établi à cette résolution. Les ambiguïtés restent conservées, sans rejet automatique.
+Cette revue interne par Codex n'est ni une inspection humaine, ni une inspection native pleine résolution ou une validation indépendante.
+Les copies, modèles, JSON, sources, paramètres, seuils et plafonds restent intacts.
+574 tests ciblés et historiques passent ; un avertissement attendu concerne un FITS fictif volontairement tronqué.
+Un premier lancement a été refusé avant pixels : le manifeste antérieur incorporé avait ses fins de ligne normalisées.
+Le texte exact a été rétabli, sans changer partition ou paramètres ; la trace du refus est conservée.
+Les observations et médias réels restent privés. Aucun USB, catalogue, nouvelle fenêtre, shift-and-stack ou COM-01.
+Voir le [guide illustré REG-13](docs/REVUE-PROPOSITIONS-DIFFEREES.md) et le chapitre 119 du tutoriel.
+
+**Suite proposée REG-14, non exécutée :** préparer un contrôle positif naturel sur la fenêtre locale de comète déjà documentée.
+Vérifier son admissibilité, les preuves disponibles et les paramètres figés avant tout essai de récupération distinct.
+Aucune nouvelle requête externe, lecture USB ou fouille générale n'est autorisée par cette proposition.
 
 ## REG-12 — revue visuelle bornée des propositions, 1er janvier 2027
 
@@ -66,10 +126,7 @@ Les observations privées sont séparées du registre figé ; aucun résultat so
 Aucun USB, catalogue, nouvelle détection, fit, identification, shift-and-stack ou COM-01.
 Les médias et conclusions détaillées réels restent privés ; le [guide illustré REG-12](docs/REVUE-VISUELLE-PROPOSITIONS.md) et le chapitre 118 utilisent un exercice fictif.
 
-**Suite proposée REG-13, non exécutée :** étendre la revue visuelle aux propositions différées, par lots d'au plus 12 fiches.
-Fixer les membres de chaque lot avant lecture des pixels et conserver les observations, inconnues et refus.
-Ne pas relancer les détecteurs, modifier les seuils ou confondre revue et identification.
-Un mandat et un plan distincts doivent précéder ces lots ; aucune nouvelle fenêtre ou identification externe n'est autorisée ici.
+**REG-13 livré ci-dessus :** revue des propositions différées terminée au niveau des atlas ; aucune identification établie.
 
 ## REG-11 — recherche bornée de passages, 1er janvier 2027
 
@@ -722,7 +779,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-12 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-13 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

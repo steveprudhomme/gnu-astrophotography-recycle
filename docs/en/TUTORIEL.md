@@ -14211,3 +14211,146 @@ Retain unknowns. This extension needs its own mandate and published plan.
 The [REG-12 tracking section](../../ROADMAP.en.md#reg-12--bounded-visual-proposal-review-1-january-2027) links requirements, tests and outcomes.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
 No general compliance, independent scientific validation or child experience is claimed.
+
+
+## 119. Continue review in batches without a new search — REG-13
+
+The [REG-13 guide](REVUE-PROPOSITIONS-DIFFEREES.md) explains continuation and retained files.
+A **proposal** is a signal to examine; it is not an identified object or discovery.
+A **frame** is an image taken during an exposure.
+A **batch** contains at most twelve cards here.
+
+### 119.1. Understand continuation
+
+REG-12 retains the complete registry and observations from its sample.
+REG-13 prepares proposals whose review remains deferred.
+A generated card alone cannot establish that its images were inspected.
+The program checks previous observations, their registry and hashes of consulted sheets.
+A **hash** summarizes file bytes to check that they stay unchanged.
+Without sufficient provenance, continuation stays blocked.
+
+A **partition** divides remaining work without repetition.
+Batches are fixed before pixels are read, using retained historical ranking.
+Each batch contains at most twelve cards; every card keeps all eight epochs.
+One mandate and published plan cover this extension and its successive batches.
+Historical thresholds, engines and results stay unchanged; no detector or fitter is rerun.
+
+![Fictional continuation diagram: history, capped batches, eight epochs, atlases and linked observations](../images/revue-propositions-differees.svg)
+
+**Read without the image.** Check history, fix every batch, then generate their views successively.
+Atlases group at most four cards, with all eight epochs for each.
+Notes distinguish generated media, consulted media and unknowns.
+The diagram shows no real photograph or conclusion.
+
+### 119.2. Repeat the fictional exercise
+
+**Prerequisites.** Use the repository root, PowerShell and the environment from the [installation guide](../../INSTALL.en.md).
+If output exists, choose another new directory.
+
+1. Run the following demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/review_batches_demo.py --output local/reg13-review-demo
+```
+
+**Expected result.** The exercise declares `29` proposals and simulates `12` previously inspected cards.
+The remaining `17` form two batches of `12` and `5` cards.
+This history contains fictional hashes, not evidence of previous real inspection.
+Copies of one proposal do not represent that many objects or recoveries.
+
+2. Display the summary.
+
+```powershell
+$summary = Get-Content -LiteralPath local/reg13-review-demo/summary.json -Raw | ConvertFrom-Json
+$summary.partition | Select-Object source_proposal_count, remaining_count | Format-List
+$summary.batches | Select-Object batch_id, generated, status, copies_unchanged | Format-Table
+```
+
+**Expected result.** Both batches show `complete`, their card counts and unchanged copies.
+Each batch decodes the same eight images once; the exercise totals sixteen working decodes.
+
+3. Display the partition hash.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg13-review-demo/B001/batch-plan.json
+```
+
+**Expected result.** `Hash` matches `partition_sha256` in `B001/result.json`, ignoring letter case.
+`summary.json` keeps the complete partition; `B001/batch-plan.json` retains its copy frozen before pixels.
+Files `B001/result.json` and `B002/result.json` retain each batch.
+Their schema is `gar-review-batch-run-1`.
+`gallery.gallery.generated_count` counts generated cards; `gallery.atlases` links their atlases.
+Sheets and GIFs are in `B001/gallery/`, then the next batch's directory.
+Names `card-01.png` and `atlas-01.png` restart in each batch.
+`coordinator_visual_review_performed=false` and `human_review_performed=false` remain generator states, not later observations.
+Review notes stay separate.
+
+### 119.3. Read without inventing motion
+
+An **atlas** shows reduced views from several cards.
+Detailed sheets remain available.
+An epoch without a retained position remains visible as context.
+This means neither no detection in the catalogue nor no object in the image.
+
+Unmarked native and marked aligned views help compare signal and marker.
+A moving marker does not prove that the luminous source moves.
+Crop and contrast stay shared; interpolation serves display only.
+GIF playback uses an artificial cadence of `700` milliseconds per epoch.
+It shows no real physical speed.
+
+1. Open every atlas in the batch.
+
+**Expected result.** All eight epochs remain visible for every proposal.
+
+2. If a detail stays ambiguous, open its detailed sheet.
+
+**Expected result.** The reader distinguishes the reduced view from the consulted sheet.
+
+3. Record the media, hash and unknowns.
+
+**Expected result.** The note stays separate from proposals and changes no source measurement.
+
+Atlas inspection is not full native-resolution reading.
+It proves neither absence of faint movers nor astronomical identity.
+The Codex coordinator provides internal review, not human inspection or independent validation.
+
+### 119.4. Keep limits visible
+
+Each batch retains caps: twelve cards, eight copies, four external JSON inputs and historical read budgets.
+Monitoring remains limited to `600` seconds and less than `4` GiB of memory per batch.
+It requires more than `1` GiB of free RAM and more than `3` GiB of free disk.
+Batches run successively; interruption retains its trace without automatic retry.
+Real images and detailed notes stay private under `local/`; no USB or external catalogue is used.
+
+**Fictional exercise executed.** Both batches generate cards and atlases with unchanged copies.
+Simulated history is not evidence of previous real inspection.
+One atlas and one sheet were opened; GIF structures keep eight frames at `700` milliseconds.
+
+**Real batch review completed.** Every deferred proposal in the selected window was examined through atlases.
+The partition is covered once, without repeating the previously inspected REG-12 sample.
+Review concerns reduced views; detailed sheets remain available, without all being declared opened.
+At the consulted resolution, no distinct natural mover is established.
+Contexts show persistent compact or neighbouring sources, noise and contrast variation.
+Linear structures remain unidentified; no new object or distinct candidate is claimed.
+Absence of faint movers is not demonstrated.
+
+Private Codex coordinator notes are linked to atlases and remain separate from source proposals.
+They constitute neither human inspection nor independent validation.
+Copies, JSON inputs, models, source decisions, thresholds and caps remain intact.
+No new detector, fit, USB access or analysis network.
+One launch was refused before FITS access because of embedded-manifest line endings.
+Exact bytes were preserved without changing partition or parameters; the trace remains available.
+All `574` tests pass; one expected warning concerns a deliberately truncated fictional FITS.
+
+UTC and absolute astrometry remain unqualified.
+No identification, new search or COM-01 operation is claimed.
+
+**Proposed REG-14, not executed.** Prepare a natural positive control on the local known-comet window.
+A **positive control** checks whether the method recovers a known signal under its planned conditions.
+Check eligibility from authorized local evidence, then fix parameters before the trial.
+No new catalogue query, USB read or general survey is planned.
+No comet recovery is claimed; this preparation needs its mandate and plan.
+
+The [REG-13 tracking section](../../ROADMAP.en.md#reg-13--deferred-proposal-review-in-batches-1-january-2027) links requirements, tests and outcomes.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
+No general compliance, independent validation or child experience is claimed.

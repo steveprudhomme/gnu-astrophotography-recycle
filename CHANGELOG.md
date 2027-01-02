@@ -4,6 +4,14 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.54 — revue des propositions différées, 1er janvier 2027
+
+- Ajouter partition exhaustive, lots disjoints d’au plus douze fiches et atlas à résolution réduite.
+- Consigner les observations de toutes les propositions différées ; conserver ambiguïtés et médias privés, sans mobile naturel distinct établi.
+- Préserver moteurs, seuils, plafonds, modèles, copies et résultats historiques ; aucun détecteur, fit, USB, catalogue ou COM-01.
+- Réussir 574 tests ciblés et historiques ; documenter le contrôle des fins de ligne du manifeste incorporé.
+- Ajouter guide illustré FR/EN et chapitre 119 ; préserver les 118 chapitres antérieurs. Aucun tag ou release.
+
 ## 0.17.0-alpha.53 — revue visuelle bornée, 1er janvier 2027
 
 - Ajouter un registre distinct et une sélection fixée avant pixels, avec partage exact des détections et voisinage descriptif sans nouveau seuil.
