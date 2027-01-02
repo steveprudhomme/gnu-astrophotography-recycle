@@ -9,6 +9,31 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-15 — closely spaced comet window, 1 January 2027
+
+Mandate: select eight closely spaced local frames, then try historical registration, without USB or catalogue.
+Acceptance: selection frozen before pixels, eight detections and seven registrations or refusals retained; no required success.
+
+- [ ] REG-15-A — Publish this plan and verify the remote commit before coding.
+- [ ] REG-15-B — Coordinator: `src/gar/close_comet_window.py`, deterministic cached-header selection, without reading external source paths.
+- [ ] REG-15-C — Coordinator: `examples/run_close_comet_window.py`, `examples/close_comet_window_demo.py`, sealed input and separate replay.
+- [ ] REG-15-D — Coordinator: `tests/test_close_comet_window.py`, ordering, metadata, refusals, integrity and synthetic pipeline.
+- [ ] REG-15-E — Documentation agent: `docs/POSES-COMETE-RAPPROCHEES.md`, English mirror, FR/EN chapter 121 and `docs/images/poses-comete-rapprochees.svg`.
+- [ ] REG-15-F — Coordinator: publish tested sources before guarded real trial, outcome, SemVer, PR and GitHub.
+
+EX-15-1: read only the known local comet workset, at most8 MiB; ignore external source paths.
+Order entries by DATE-OBS then hash; keep first eight distinct frames without reading pixels or scores.
+Require primary2D headers, common even dimensions and same instrument/target/filter/Bayer/exposure/gain/time-mode configuration.
+Declared times must increase, share one date and gaps≤1800 seconds; readable time does not qualify UTC.
+EX-15-2: seal explicit paths/hashes before images; copies32 MiB maximum each,256 MiB combined.
+Load eight copies once through the historical loader; before/after hashes and unchanged workset source.
+EX-15-3: use `gar.registration_replay.replay`, unchanged historical detector/fit, fixed first reference, no retry or supplied model.
+Retain six gates20/10,0.75/1.5pixel,sixcells,fourquadrants and all historical parameters/caps.
+No moving-object search, target region, injection, weak registration, catalogue or COM-01; admission is not comet recovery.
+T-15-1: order-independent synthetic selection, inconsistencies and pre-pixel refusals; T-15-2: actual functions on entirely synthetic FITS.
+Unchanged guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; private real reports, no automatic retry.
+Google Drive guide reread; illustrated FR/EN tutorial, planned `0.17.0-alpha.56` / `0.17.0a56`, no tag/release.
+
 ## REG-14 — natural positive-control eligibility, 1 January 2027
 
 Mandate: qualify the selected local comet window, without USB, catalogue queries or parameter changes.

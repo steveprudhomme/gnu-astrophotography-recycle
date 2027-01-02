@@ -9,6 +9,31 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-15 — fenêtre de comète rapprochée, 1er janvier 2027
+
+Mandat : sélectionner huit poses locales rapprochées, puis essayer leur recalage historique, sans USB ou catalogue.
+Critère de fin : sélection figée avant pixels, huit détections et sept recalages ou refus conservés ; aucun succès imposé.
+
+- [ ] REG-15-A — Publier ce plan et vérifier le commit distant avant code.
+- [ ] REG-15-B — Coordinateur : `src/gar/close_comet_window.py`, sélection déterministe depuis les cartes du manifeste, sans lire ses chemins externes.
+- [ ] REG-15-C — Coordinateur : `examples/run_close_comet_window.py`, `examples/close_comet_window_demo.py`, entrée scellée et rejeu distinct.
+- [ ] REG-15-D — Coordinateur : `tests/test_close_comet_window.py`, ordre, métadonnées, refus, intégrité et parcours synthétique.
+- [ ] REG-15-E — Agent documentaire : `docs/POSES-COMETE-RAPPROCHEES.md`, miroir EN, chapitre 121 FR/EN et `docs/images/poses-comete-rapprochees.svg`.
+- [ ] REG-15-F — Coordinateur : sources testées publiées avant essai réel, garde, bilan, SemVer, PR et GitHub.
+
+EX-15-1 : lire le seul workset local de comète déjà connu, au plus8 Mio ; ignorer les chemins source externes.
+Classer les entrées par DATE-OBS puis empreinte ; retenir les huit premières poses distinctes, sans consulter leurs pixels ou scores.
+Exiger cartes primaires2D, dimensions communes paires, même configuration instrument/cible/filtre/Bayer/exposition/gain/mode temporel.
+Les heures déclarées doivent être croissantes, même date et écarts≤1800 secondes ; une heure lisible ne qualifie pas UTC.
+EX-15-2 : sceller chemins explicites et empreintes avant images ; copies32 Mio maximum chacune,256 Mio cumulés.
+Charger les huit copies une fois via le chargeur historique ; hachages avant/après et source du manifeste inchangés.
+EX-15-3 : utiliser `gar.registration_replay.replay`, détecteur et fit historiques inchangés, première référence fixe, aucun réessai ou modèle fourni.
+Conserver les six critères20/10,0,75/1,5 pixel,six cellules,quatre quadrants et tous les paramètres/plafonds historiques.
+Aucune recherche de mobiles, région cible, injection, recalage faible, catalogue ou COM-01 ; une admission n'est pas une récupération de comète.
+T-15-1 : sélection synthétique indépendante de l'ordre, incohérences et refus avant pixels ; T-15-2 : parcours réel des fonctions sur FITS entièrement fictifs.
+Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; rapports réels privés, sans relance automatique.
+Guide Google Drive relu ; tutoriel illustré FR/EN, version prévue `0.17.0-alpha.56` / `0.17.0a56`, sans tag/release.
+
 ## REG-14 — admissibilité du contrôle positif naturel, 1er janvier 2027
 
 Mandat : qualifier la fenêtre locale de comète déjà sélectionnée, sans USB, catalogue ou changement de paramètres.
