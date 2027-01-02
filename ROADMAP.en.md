@@ -9,6 +9,48 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-13 — deferred proposal review in batches, 1 January 2027
+
+Mandate: continue REG-12 review on the same eight local copies, without detection, fitting, new association or USB.
+Objective: examine deferred proposals while distinguishing generation, inspection, unknowns and unestablished identity.
+Deliverables: sealed complete partition, batches of at most12 cards, sheets/GIFs, atlases and private observations linked to media.
+Acceptance: every deferred proposal has a review observation or retained refusal, with explicit resolution and scope.
+This mandate covers all successive batches; no additional approval is requested between routine authorized batches.
+
+- [ ] REG-13-A — Publish this plan and verify its remote commit before coding.
+- [ ] REG-13-B — Coordinator: `src/gar/review_batches.py`, review-history validation, stable partition, display adaptation and atlases.
+- [ ] REG-13-C — Coordinator: `tests/test_review_batches.py`, exhaustive partition, no duplicates, incomplete history, caps and view provenance.
+- [ ] REG-13-D — Coordinator: `examples/review_batches_demo.py`, entirely fictional declared history and multiple batches without detection or fitting.
+- [ ] REG-13-E — Coordinator: `examples/run_review_batch.py`, `tests/test_run_review_batch.py`, four bounded JSON inputs and one explicit batch per monitored run.
+- [ ] REG-13-F — Documentation agent: `docs/REVUE-PROPOSITIONS-DIFFEREES.md`, English mirror, chapter119 in both tutorials and `docs/images/revue-propositions-differees.svg`.
+- [ ] REG-13-G — Coordinator: publish tested sources, run batches, inspect atlases, retain notes, FR/EN outcome, SemVer, PR and GitHub.
+
+EX-13-1: seal four JSON inputs: frozen REG-11 search, REG-12 result, REG-12 observations and copy contract; each≤8 MiB, total≤32 MiB.
+The new manifest retains the exact REG-12 manifest text to check its hash binding without a fifth external file.
+Check previous sources, models, parameters, identities, copies and observations actually bound to REG-12 cards.
+Incomplete review history or missing provenance blocks partitioning; never convert generated cards into inspected cards.
+EX-13-2: retain historical streak/identifier priority, then descending frame support, increasing residual and lexical identifier.
+Exclude only proposals with REG-12 observations bound to the registry and retained sheet hashes.
+Seal the entire remaining partition before pixels, in disjoint batches of at most12; no image-dependent selection.
+Retain complete registry and proposal links; exact shared detections do not imply physical identity.
+EX-13-3: preserve the REG-12 gallery engine; each batch supplies only its declared display subset.
+Load eight copies once per batch using the historical loader; before/after hashes,32 MiB per copy,256 MiB combined per loading.
+Show all eight epochs per card, even without retained positions, with fixed crop, shared contrast and artificial700ms GIF cadence.
+Generate atlases of at most four cards showing all eight unmarked native and marked aligned views at reduced resolution.
+Atlases are derived display views; detailed sheets remain available and no position or measurement is recomputed.
+EX-13-4: inspect every atlas and record observations per proposal with viewed filename and hash.
+Open a detailed sheet where useful; retain ambiguity without an absence claim, automatic rejection or identification.
+Explicitly name viewed resolution; atlas review is not full native-resolution inspection or independent validation.
+Retain interrupted/refused batches; no automatic retry. Check quota between batches and retain a resume point where needed.
+T-13-1 checks EX-13-1/2 with fictional history, bound hashes, pre-pixel refusals and exhaustive partition independent of proposal order.
+T-13-2 checks EX-13-3 with eight decodes per batch, no detector/fit, cap12, all epochs and atlases linked to sheets.
+T-13-3 checks EX-13-4 with retained progress, separate generation/inspection states and actually executed fictional commands.
+Unchanged guard per batch: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; successive batches, no parallel calculation.
+Publish tested sources before real reads; real details/media remain private in `local/`, public tests/illustrations are fictional.
+No change to engines, models, thresholds, caps or old results; no catalogue, new window, shift-and-stack or COM-01.
+Google Drive guide reread; linked requirements/tests and accessible illustrated FR/EN tutorial, without invented general compliance or beginner trials.
+Planned version `0.17.0-alpha.54` / `0.17.0a54`; no new `gar` command, tag or release.
+
 ## REG-12 — bounded visual proposal review, 1 January 2027
 
 Mandate: review frozen REG-11 proposals on eight local copies, without a detector, fit, USB or external catalogue.
