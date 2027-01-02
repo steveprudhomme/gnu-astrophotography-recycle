@@ -9,6 +9,36 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-18 — fictional stellar comparison, 1 January 2027
+
+Mandate: apply the REG-17 protocol to its fictional scenes, without real FITS, USB or catalogues.
+Objective: measure detections and registration with two widths, without choosing a variant after inspecting the reserved set.
+
+- [ ] REG-18-A — Publish this plan and verify its remote commit before coding.
+- [ ] REG-18-B — Coordinator: `src/gar/stellar_experiment.py`, deterministic generation, separate extractor and one-to-one truth matching.
+- [ ] REG-18-C — Coordinator: `examples/stellar_experiment_demo.py`, bounded sequential execution, progress and new local reports.
+- [ ] REG-18-D — Coordinator: `tests/test_stellar_experiment.py`, historical parity, truth, refusals and resource guard.
+- [ ] REG-18-E — Documentation agent: `docs/ESSAI-STELLAIRE-FICTIF.md`, English mirror, FR/EN chapter 124 and `docs/images/essai-stellaire-fictif.svg`.
+- [ ] REG-18-F — Coordinator: publish tested sources before the reserved set, outcome, SemVer, PR and GitHub.
+
+EX-18-1: validate the existing REG-17 JSON and its three sources before generation; do not change that contract.
+New files replace no engine; only FWHM changes from 2 to 3 reduced pixels.
+Keep all historical thresholds, filters, masks, margins, isolation rules, parameters and caps.
+Check FWHM 2 parity against `registration.detect`, including refusals and centre ordering.
+EX-18-2: generate the four scenes, eight frames each, using REG-17 seeds and recipe.
+Both widths use identical pixels; separate truth guides neither extraction nor registration.
+Measure maximum-cardinality one-to-one matching, then minimum squared cost, within the descriptive radius of 3 native pixels.
+Keep recoveries, unmatched detections, centroid errors, counts, capacity and six gates; retain every refusal.
+EX-18-3: run the four design scenes first; publish and pin tested code before opening the reserved set.
+Then run the reserved set once, without tuning, opportunistic selection, threshold changes or automatic retries.
+Each scene/width pair keeps the 600 s limit, memory < 4 GiB, free RAM > 1 GiB and free disk > 3 GiB.
+Keep eight frames maximum per trial and one calculation at a time; record each stop and its reason.
+T-18-1: check parity, seeds, determinism, no FITS access, ambiguous matching and guards before reserved scenes.
+Acceptance: a complete table or explained refusal for every trial; no required success or claimed natural recovery.
+Check the quota counter between stages; save and publish at the first safe point with 50% remaining.
+Google Drive guide reread; illustrated FR/EN tutorial and useful bilingual comments; planned `0.17.0-alpha.59` / `0.17.0a59`.
+No tag/release, new real trial or reserved-protocol change is authorized here.
+
 ## REG-17 — separate stellar-extraction protocol, 1 January 2027
 
 Mandate: prepare and seal a synthetic experiment, without running a new detector or reading real FITS.
