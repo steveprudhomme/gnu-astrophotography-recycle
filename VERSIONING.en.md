@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-16: `0.17.0-alpha.57` / `0.17.0a57`.** JSON partition and match audit under frozen models; insufficient capacity confirmed without changing gates. 88 tests pass. FR/EN guide and chapter 122; no FITS, fitting, tag or release.
+
+
 **REG-15: `0.17.0-alpha.56` / `0.17.0a56`.** Separate time selection and replay, unchanged gates. Closely spaced window tried, insufficient controls and refusals retained, no recovery. 115 tests pass. FR/EN guide and chapter 121, no tag/release.
 
 

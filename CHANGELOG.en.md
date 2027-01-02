@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.57 — control capacity, 1 January 2027
+
+- Check saved partitions, quotas and matches under frozen matrices, without reading FITS or fitting models.
+- Confirm insufficient reserve; distinguish necessary forty-centre capacity, matches, coverage and admission.
+- Preserve unknowns and historical decisions; illustrate possible reference reuse between groups.
+- Pass 88 targeted and historical tests; add illustrated FR/EN guide and chapter 122, previous chapters preserved. No tag/release.
+
 ## 0.17.0-alpha.56 — closely spaced comet frames, 1 January 2027
 
 - Select the earliest eight distinct frames by declared time without consulting pixels or scores.

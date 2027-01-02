@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.57 — capacité des contrôles, 1er janvier 2027
+
+- Vérifier partitions enregistrées, quotas et correspondances sous matrices figées, sans lire les FITS ou ajuster les modèles.
+- Confirmer la réserve insuffisante ; distinguer nécessité de quarante centres, correspondances, couverture et admission.
+- Conserver les inconnues et les décisions historiques ; illustrer la réutilisation possible de références entre groupes.
+- Réussir 88 tests ciblés et historiques ; ajouter guide illustré FR/EN et chapitre 122, anciens chapitres conservés. Aucun tag/release.
+
 ## 0.17.0-alpha.56 — poses de comète rapprochées, 1er janvier 2027
 
 - Sélectionner les huit premières poses distinctes par heure déclarée, sans consulter les pixels ou scores.
