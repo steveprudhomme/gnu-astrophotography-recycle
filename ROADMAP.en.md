@@ -9,6 +9,38 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-19 — two local-copy diagnostics, 2 January 2027
+
+Bounded mandate: explain missing control centres with two local copies fixed before pixels.
+This explicit resumption covers diagnostics and publication; no large survey or new reserved set.
+
+- [ ] REG-19-A — Publish this plan and verify its remote commit before coding; seal local selection before pixels.
+- [ ] REG-19-B — Coordinator: `src/gar/star_shortage.py`, unchanged-detector trace, rejection counts and descriptive background grid.
+- [ ] REG-19-C — Coordinator: `examples/star_shortage_demo.py`, `examples/run_star_shortage.py`, fictional example and bounded real execution.
+- [ ] REG-19-D — Coordinator: `tests/test_star_shortage.py`, parity, refusals, counts, mask, grid and data preservation.
+- [ ] REG-19-E — Documentation agent: `docs/MANQUE-ETOILES-CONTROLE.md`, English mirror, FR/EN chapter 126 and `docs/images/manque-etoiles-controle.svg`.
+- [ ] REG-19-F — Coordinator: publish tested sources before pixels, two private diagnostics, visual review, outcome, SemVer, PR and GitHub.
+
+EX-19-1: choose the first refused non-reference in REG-15 replay and the first accepted non-reference in REG-10 replay.
+Use saved report order; no selection from new outcomes or new pixel reads.
+Frames share 10 s duration, gain 80 and geometry; different filters, fields and dates remain confounders.
+Seal explicit local paths, hashes, historical centres/statistics and manifest links; do not browse source media.
+EX-19-2: read only these two FITS sequentially in the REG-18-G monitored group.
+Run one trace per frame of unchanged historical code; check centres and statistics against saved values.
+Do not repeat registration, moving-object search, injection, FWHM comparison, session, design or reserved processing.
+Keep 5 × noise, FWHM 2 reduced, 2 × 2 mean and all filters, masks, margins, isolation rules and caps.
+Pin the Photutils version and internal sources used; reject incompatible traces or missing parity.
+EX-19-3: count proposed peaks, finite values, centroid bounds, sharpness, roundness measures, margin and isolation.
+Retain individual reasons; a proposed peak is not a confirmed star.
+Measure median and dispersion on nine 3 × 3 tiles, using the same statistical clipping parameters.
+Describe background variation and global/local noise ratio; feed none of these results into detection.
+Keep one private real annotated view per frame; public figures and tests remain fictional.
+T-19-1: check traces on fictional cases, inclusive bounds, masking, ordering and absence of fitting.
+Keep the guard: duration ≤ 600 s, resident memory < 4 GiB, free RAM > 1 GiB, free disk > 3 GiB; two frames, no parallel computation.
+Acceptance: two diagnostics faithful to saved centres, or explained refusal; explicit hypotheses and limits, no required success.
+Google Drive guide reread; illustrated FR/EN tutorial, useful bilingual comments, planned `0.17.0-alpha.61` / `0.17.0a61`.
+No USB, catalogue, reserved replay or new real-media publication; old reports and lock unchanged.
+
 ## REG-18-G — actual-process monitoring, 1 January 2027
 
 New bounded mandate after the quota checkpoint: repair monitoring, without images or design/reserved replay.

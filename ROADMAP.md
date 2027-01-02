@@ -9,6 +9,38 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-19 — diagnostic de deux copies locales, 2 janvier 2027
+
+Mandat limité : comprendre le manque de centres de contrôle, avec deux copies locales fixées avant pixels.
+La reprise explicite couvre ce diagnostic et sa publication ; aucune grande fouille ou nouvelle réserve.
+
+- [ ] REG-19-A — Publier ce plan et vérifier son commit distant avant code ; sceller la sélection locale avant pixels.
+- [ ] REG-19-B — Coordinateur : `src/gar/star_shortage.py`, trace du détecteur inchangé, comptages des rejets et grille descriptive du fond.
+- [ ] REG-19-C — Coordinateur : `examples/star_shortage_demo.py`, `examples/run_star_shortage.py`, exemple fictif et exécution réelle limitée.
+- [ ] REG-19-D — Coordinateur : `tests/test_star_shortage.py`, parité, refus, comptages, masque, grille et conservation des données.
+- [ ] REG-19-E — Agent documentaire : `docs/MANQUE-ETOILES-CONTROLE.md`, miroir EN, chapitre 126 FR/EN et `docs/images/manque-etoiles-controle.svg`.
+- [ ] REG-19-F — Coordinateur : sources testées publiées avant pixels, deux diagnostics privés, revue visuelle, bilan, SemVer, PR et GitHub.
+
+EX-19-1 : choisir le premier non-référent refusé du rejeu REG-15 et le premier non-référent accepté du rejeu REG-10.
+L'ordre est celui des rapports existants ; aucun choix selon les nouveaux résultats ou nouvelles lectures de pixels.
+Les poses ont même durée de 10 s, gain 80 et géométrie ; filtres, champs et dates différents restent des facteurs confondants.
+Sceller leurs chemins locaux explicites, empreintes, centres/statistiques historiques et liens aux manifestes ; ne pas parcourir les supports.
+EX-19-2 : lire seulement ces deux FITS, séquentiellement, dans le groupe surveillé REG-18-G.
+Exécuter une trace par pose du code historique inchangé ; vérifier centres et statistiques contre les valeurs enregistrées.
+Ne pas refaire de recalage, recherche de mobiles, injection, comparaison FWHM, séance, conception ou réserve.
+Conserver 5 × bruit, FWHM 2 réduite, moyenne 2 × 2, tous filtres, masques, marges, isolation et plafonds.
+Épingler la version et les sources internes Photutils utilisées ; refuser une trace incompatible ou une parité manquante.
+EX-19-3 : compter maxima proposés, valeurs finies, bornes de centres, netteté, rondeurs, marge et isolation.
+Conserver les motifs individuels ; un maximum proposé n'est pas une étoile confirmée.
+Mesurer médiane et dispersion par neuf tuiles 3 × 3, avec les mêmes paramètres de rejet statistique.
+Décrire les variations du fond et le rapport bruit global/local ; ne réinjecter aucun de ces résultats dans la détection.
+Conserver une vue annotée réelle privée par pose ; les figures et tests publics restent fictifs.
+T-19-1 : vérifier la trace sur cas fictifs, les bornes inclusives, le masquage, l'ordre et l'absence d'ajustement.
+Garde conservée : durée ≤ 600 s, mémoire résidente < 4 Gio, RAM libre > 1 Gio, disque libre > 3 Gio ; deux poses, aucun calcul parallèle.
+Critère de fin : deux diagnostics fidèles aux centres conservés, ou refus expliqué ; hypothèses et limites explicites, sans succès imposé.
+Guide Google Drive relu ; tutoriel illustré FR/EN, commentaires utiles bilingues, version prévue `0.17.0-alpha.61` / `0.17.0a61`.
+Sans USB, catalogue, rejeu de réserve ou publication de nouveaux médias réels ; anciens rapports et verrou inchangés.
+
 ## REG-18-G — surveillance du vrai processus, 1er janvier 2027
 
 Nouveau mandat limité après le point de quota : réparer la surveillance, sans image ni rejeu de conception/réserve.
