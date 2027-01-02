@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1560" viewBox="0 0 720 1560" style="max-width:100%;height:auto" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; Copyright (C) 2027 Steve Prud'Homme -->
+<title id="title">Regarder sans redétecter / Review without redetecting</title>
+<desc id="desc">Schéma fictif, sans photographie ou conclusion réelle. Les propositions figées restent dans un registre complet. Les détections partagées et voisins de première pose sont descriptifs, sans nouveau seuil ou identité physique. Un échantillon fixé avant pixels contient au plus douze fiches : traînées d'abord, puis nombre de poses, résidu et identifiant. Chaque fiche représente les huit poses, même sans position conservée dans la proposition. Les vues native sans annotation, native marquée et recalée servent uniquement à l'affichage. Cadrage et contraste restent communs. Le GIF utilise une cadence artificielle. La revue interne note observations et inconnues ; les autres fiches restent différées. Aucun détecteur, fit, catalogue ou qualification UTC/astrométrique. / Fictional diagram without photographs or real conclusions. Frozen proposals remain in a complete registry. Shared detections and first-frame neighbours are descriptive, without a new gate or physical identity. A sample fixed before pixels contains at most twelve cards: streaks first, then frame support, residual and identifier. Every card represents all eight frames, including those without a retained proposal position. Unmarked native, marked native and registered views are display only. Crop and contrast remain shared. GIF playback uses an artificial cadence. Internal review records observations and unknowns; other cards stay deferred. No detector, fit, catalogue, UTC or astrometric qualification.</desc>
+<rect width="720" height="1560" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#17212b" font-size="21">
+<text x="28" y="42" font-size="27" font-weight="bold">Regarder sans redétecter</text>
+<text x="28" y="81" font-size="26">Review without redetecting</text>
+<text x="28" y="122" font-size="19">Schéma fictif / Fictional principle diagram</text>
+<g fill="#fff" stroke="#193e57" stroke-width="3">
+<rect x="26" y="152" width="668" height="176" rx="12"/>
+<rect x="26" y="376" width="668" height="176" rx="12"/>
+<rect x="26" y="600" width="668" height="224" rx="12"/>
+<rect x="26" y="872" width="668" height="216" rx="12"/>
+<rect x="26" y="1136" width="668" height="176" rx="12"/>
+</g>
+<g fill="none" stroke="#193e57" stroke-width="4">
+<path d="M360 341v22m-13-12 13 13 13-13"/>
+<path d="M360 565v22m-13-12 13 13 13-13"/>
+<path d="M360 837v22m-13-12 13 13 13-13"/>
+<path d="M360 1101v22m-13-12 13 13 13-13"/>
+</g>
+<text x="48" y="193" font-size="24" font-weight="bold">Registre complet / Complete registry</text>
+<text x="48" y="233">Propositions et positions conservées</text>
+<text x="48" y="269">Proposals and positions retained</text>
+<text x="48" y="309" font-size="19">Partages et voisins : descriptions, pas identités</text>
+<text x="48" y="417" font-size="24" font-weight="bold">Au plus 12 fiches / At most 12 cards</text>
+<text x="48" y="459">Sélection fixée avant les pixels</text>
+<text x="48" y="495">Selection fixed before pixels</text>
+<text x="48" y="532" font-size="19">Les autres restent différées / Others stay deferred</text>
+<text x="48" y="642" font-size="24" font-weight="bold">8 poses par fiche / 8 frames per card</text>
+<text x="48" y="684">Position conservée ou contexte sans position</text>
+<text x="48" y="720">Retained position or context without a position</text>
+<text x="48" y="758">Garder les poses sans position conservée</text>
+<text x="48" y="795">Keep epochs without retained positions</text>
+<text x="48" y="914" font-size="24" font-weight="bold">Trois vues / Three display views</text>
+<text x="48" y="957">Native sans cercle + marquée + recalée</text>
+<text x="48" y="993">Unmarked native + marked + registered</text>
+<text x="48" y="1031">Cadrage fixe, contraste commun</text>
+<text x="48" y="1067">Fixed crop, shared contrast</text>
+<text x="48" y="1178" font-size="24" font-weight="bold">Revue prudente / Cautious review</text>
+<text x="48" y="1219">Observations et inconnues conservées</text>
+<text x="48" y="1255">Observations and unknowns retained</text>
+<text x="48" y="1292" font-size="19">GIF : cadence artificielle / Artificial cadence</text>
+<text x="28" y="1360" font-size="22" font-weight="bold">Seuils et plafonds inchangés</text>
+<text x="28" y="1398">Thresholds and caps unchanged</text>
+<text x="28" y="1442">Image affichée ≠ nouvelle mesure</text>
+<text x="28" y="1480">Displayed image ≠ new measurement</text>
+<text x="28" y="1524" font-size="19">Proposition ≠ identification / Not an identification</text>
+</g></svg>

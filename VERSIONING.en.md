@@ -1,5 +1,7 @@
 # Project versioning
 
+**REG-12: `0.17.0-alpha.53` / `0.17.0a53`.** Separate registry and visual review, without new detection or measurement. Sample inspected, other proposals deferred; unidentified trace, no distinct natural mover established. 547 tests pass. Eight-epoch cards and artificial cadence, sources and caps preserved. FR/EN guide and chapter 118; no tag or release.
+
 **REG-11: `0.17.0-alpha.52` / `0.17.0a52`.** Separate bounded search with frozen REG-10 models and no new registration fit. Three historical profiles complete on real copies; previously recorded proposals reproduced, no new distinct signal established. 489 tests pass. Sources, thresholds, caps and copies preserved. FR/EN guide and chapter 117; no tag or release.
 
 **REG-10: `0.17.0-alpha.51` / `0.17.0a51`.** Separate historical-registration runner, without engine changes. 388 tests pass; eight detections and seven real registrations accepted by six criteria, models identical to historical cache. Private progress/new reports, past results retained. No threshold/cap change, moving-object search, COM-01, tag or release. FR/EN guide and chapter 116.

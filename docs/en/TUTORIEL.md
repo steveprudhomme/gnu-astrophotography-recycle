@@ -14072,3 +14072,142 @@ This next step needs its own mandate and published plan.
 The [REG-11 tracking section](../../ROADMAP.en.md#reg-11--bounded-passage-search-1-january-2027) retains requirements, tests and the next gate.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
 No general compliance, independent scientific validation or child experience is claimed.
+
+
+# 118. Review proposals without rerunning the search — REG-12
+
+**Goal.** Read frozen REG-11 proposals and inspect a limited visual sample.
+The [REG-12 guide](REVUE-VISUELLE-PROPOSITIONS.md) gives terms, rules, limits and troubleshooting.
+A **proposal** is a signal to review, not an identified object or discovery.
+
+## 118.1 Understand registry and review
+
+The **registry** retains all proposals and their positions.
+A **card** presents useful images for one proposal.
+A complete registry does not mean that every card has been inspected.
+Visual selection is fixed before reading pixels, with at most `12` cards.
+Other proposals remain in the registry with visual review deferred.
+
+![Fictional diagram: complete registry, selection of at most twelve cards, eight frames per card and cautious review](../images/revue-visuelle-propositions.svg)
+
+**Without the image.** Proposals and models stay frozen.
+The program describes shared detections, then selects cards using a retained rule.
+Streaks come first; frame support, residual and identifier follow.
+A **residual** is the departure from the previously calculated path.
+Each card shows all eight frames, including those without a retained proposal position.
+It retains unmarked native, marked native and registered views.
+
+Shared detections use exact profile/frame/index identity.
+They do not automatically become the same physical object.
+The first-frame neighbour describes the same profile, without a new distance gate.
+It proves neither a fixed star, identity nor false positive.
+
+## 118.2 Repeat the fictional exercise
+
+**Prerequisites.** A local repository copy, PowerShell and the Python environment from the [installation guide](../../INSTALL.en.md).
+Use the repository root as the starting directory.
+The output directory must be new.
+
+1. Run this demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/proposal_review_demo.py --output local/reg12-review-demo
+```
+
+**Expected result.** Images and positions are entirely fictional.
+The program calls no detector and recalculates no model.
+
+2. Display a result summary.
+
+```powershell
+$result = Get-Content -LiteralPath local/reg12-review-demo/review/result.json -Raw | ConvertFrom-Json
+$result | Select-Object status, decoded_frames, detector_calls, registration_fit_calls | Format-List
+$result.registry | Select-Object proposal_count, selected_proposal_ids, deferred_count | Format-List
+$result.gallery | Select-Object generated_count | Format-List
+```
+
+**Expected result.** The program displays `complete`, eight decodes, zero detector calls and zero fits.
+The registry contains `3` proposals, selected in order `P0003`, `P0002`, `P0001`; none is deferred in this exercise.
+The gallery contains `3` generated cards.
+These positions are supplied by the example; they are not detector outputs.
+
+3. Display the frozen registry hash.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg12-review-demo/review/review.json
+```
+
+**Expected result.** The `Hash` field matches `registry_sha256` in the complete result, ignoring letter case.
+The registry is frozen before reading pixels.
+The `review/progress.json` file keeps recorded stages.
+
+## 118.3 Read images without inventing a measurement
+
+A **frame** is an image taken during one exposure.
+A frame without a recorded position remains visible as context; it receives no invented detection.
+A **crop** is the region displayed around a proposal.
+It remains shared across frames; each image is not recentered on the proposed point.
+**Contrast** makes intensities easier to read and stays shared across views.
+
+**Interpolation** calculates values to draw a view.
+It changes neither the FITS file nor the source position.
+Circles locate positions; their radius is not an uncertainty.
+The unmarked native view avoids hiding a signal beneath a circle.
+
+1. Open the static sheet before the GIF.
+
+**Expected result.** All eight frames and contexts without retained positions are visible.
+
+2. Compare the unmarked view with the marked view.
+
+**Expected result.** The circle is not the only evidence consulted.
+
+3. Record observations and unknowns.
+
+**Expected result.** The note names viewed media and leaves source positions intact.
+
+GIF playback uses an artificial cadence of `700` milliseconds per frame.
+This cadence represents neither the real frame interval nor a physical speed.
+Apparent motion must be reread on the static sheet.
+A trail may come from a satellite, aircraft or artifact.
+An **artifact** is a signal produced by the image or processing.
+
+## 118.4 Keep limits and outcomes
+
+Historical thresholds, engines and caps remain unchanged.
+Review calls no detector, new fit or temporal search.
+The eight copies are read, never modified; no USB or external catalogue is used.
+Real reports, images and detailed conclusions stay private under `local/`.
+A reached cap retains a refusal; it does not establish that objects are absent.
+
+**Fictional exercise executed.** Three cards were generated and their sheets inspected.
+The supplied trail appears only in the fourth frame; all other frames remain visible as context.
+A bright source stays fixed while its supplied markers drift.
+The synthetic moving point remains visible in frames three and six, without a retained proposal position.
+All three GIFs contain eight frames at `700` milliseconds each; files were checked.
+These supplied positions do not demonstrate detector recovery.
+
+**Bounded real review completed.** The selected sample's static sheets were inspected by the Codex coordinator.
+An isolated linear trace remains unidentified.
+Reviewed point associations remain ambiguous near compact or neighbouring sources.
+No distinct natural mover is established; other proposals remain visually deferred.
+Copies, inputs, models and source proposals remain intact, without new detection or fitting.
+All `547` software tests pass; one expected warning concerns a truncated fictional FITS file.
+Private visual notes remain separate from the frozen registry.
+Internal Codex inspection is neither human inspection nor independent scientific validation.
+The generator retains `human_review_performed=false`.
+GIF structure and cadence are checked; no complete animated playback is claimed.
+
+A produced card is not an inspected card.
+A visual observation does not alone confirm identity.
+UTC means Coordinated Universal Time; it remains unqualified.
+**Absolute astrometry** links positions to celestial coordinates; it also remains unqualified.
+No new search, external identification or COM-01 execution belongs to this step.
+
+**Proposed REG-13, not executed.** Extend visual review to deferred proposals in successive batches of at most twelve cards.
+Fix each batch's membership before reading, without rerunning detectors or changing thresholds and caps.
+Retain unknowns. This extension needs its own mandate and published plan.
+
+The [REG-12 tracking section](../../ROADMAP.en.md#reg-12--bounded-visual-proposal-review-1-january-2027) links requirements, tests and outcomes.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
+No general compliance, independent scientific validation or child experience is claimed.

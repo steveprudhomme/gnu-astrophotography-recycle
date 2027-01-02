@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.52` / `0.17.0a52`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.53` / `0.17.0a53`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -17,23 +17,23 @@ Livrables : registre complet, partage de détections, voisinage descriptif dans 
 Critère de fin : chaque proposition conserve son état ; chaque fiche sélectionnée est examinée ou garde un refus motivé.
 Aucun objet confirmé, nouveau signal ou rejet automatique n'est requis. Le coordinateur effectue la revue interne, pas une validation indépendante.
 
-- [ ] REG-12-A — Publier ce plan et vérifier le commit distant avant code.
-- [ ] REG-12-B — Coordinateur : `src/gar/proposal_review.py`, registre JSON, sélection déterministe et planches/GIF d'affichage sans nouvelle mesure.
-- [ ] REG-12-C — Coordinateur : `tests/test_proposal_review.py`, cas fictifs de mouvement, source fixe, partage, poses absentes et intégrité.
-- [ ] REG-12-D — Coordinateur : `examples/proposal_review_demo.py`, démonstration entièrement fictive avec positions fournies, sans détection ou fit.
-- [ ] REG-12-E — Coordinateur : `examples/run_proposal_review.py`, `tests/test_run_proposal_review.py`, quatre JSON scellés, huit copies explicites et contrôles d'intégrité.
-- [ ] REG-12-F — Agent documentaire : `docs/REVUE-VISUELLE-PROPOSITIONS.md`, miroir EN, chapitre 118 des deux tutoriels et `docs/images/revue-visuelle-propositions.svg`.
-- [ ] REG-12-G — Coordinateur : publier les sources testées, produire la galerie réelle sous garde, examiner les fiches, bilan FR/EN, SemVer, PR et GitHub.
+- [x] REG-12-A — Publier ce plan et vérifier le commit distant avant code.
+- [x] REG-12-B — Coordinateur : `src/gar/proposal_review.py`, registre JSON, sélection déterministe et planches/GIF d'affichage sans nouvelle mesure.
+- [x] REG-12-C — Coordinateur : `tests/test_proposal_review.py`, cas fictifs de mouvement, source fixe, partage, poses absentes et intégrité.
+- [x] REG-12-D — Coordinateur : `examples/proposal_review_demo.py`, démonstration entièrement fictive avec positions fournies, sans détection ou fit.
+- [x] REG-12-E — Coordinateur : `examples/run_proposal_review.py`, `tests/test_run_proposal_review.py`, quatre JSON scellés, huit copies explicites et contrôles d'intégrité.
+- [x] REG-12-F — Agent documentaire : `docs/REVUE-VISUELLE-PROPOSITIONS.md`, miroir EN, chapitre 118 des deux tutoriels et `docs/images/revue-visuelle-propositions.svg`.
+- [x] REG-12-G — Coordinateur : publier les sources testées, produire la galerie réelle sous garde, examiner les fiches, bilan FR/EN, SemVer, PR et GitHub.
 
 EX-12-1 : sceller résultat REG-11, recherche figée, manifeste REG-11 et contrat REG-09 lié ; chacun≤8 Mio, total≤32 Mio.
 Vérifier empreintes, sélection, ordre, huit identités, modèles et paramètres historiques ; ne pas remplacer les résultats antérieurs.
-Conserver sources précédentes et paramètres ; ouvrir uniquement les huit copies explicites en lecture seule,32 Mio chacune et256 Mio cumulés.
+Conserver sources précédentes et paramètres ; ouvrir uniquement les huit copies explicites en lecture seule, 32 Mio chacune et 256 Mio cumulés.
 Charger ces huit images une fois chacune avec le chargeur historique ; vérifier leurs empreintes avant/après et conserver les preuves privées.
 EX-12-2 : conserver toutes les propositions, leurs positions et leur statut non confirmé ; aucun ajustement ou nouvelle association temporelle.
 Décrire les détections partagées par identité exacte profil/pose/indice, sans les fusionner ou en déduire des objets physiques.
 Pour les propositions multiposes, décrire la détection du même profil la plus proche dans la première pose, en pixels communs natifs.
 Ce voisinage descriptif n'ajoute aucun seuil et ne prouve ni étoile fixe, ni identité, ni faux positif.
-EX-12-3 : fixer avant lecture des pixels au plus12 fiches, plafond de médias historique conservé.
+EX-12-3 : fixer avant lecture des pixels au plus 12 fiches, plafond de médias historique conservé.
 Prioriser les traînées par identifiant ; compléter par nombre de poses décroissant, résidu croissant et identifiant lexical.
 Conserver toutes les autres propositions comme revue visuelle différée ; le classement n'est ni une probabilité, ni une admission scientifique.
 Chaque fiche représente les huit poses, même sans détection ; marquer séparément détection conservée, position absente et contexte.
@@ -50,6 +50,26 @@ Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre
 Sources testées publiées avant lecture réelle ; aucun nouveau détecteur, fit, profil, seuil, plafond, catalogue, shift-and-stack ou COM-01.
 Guide Google Drive relu ; exigences et essais reliés, rédaction accessible FR/EN, aucun essai débutant ou conformité globale inventé.
 Version prévue `0.17.0-alpha.53` / `0.17.0a53`, sans nouvelle commande `gar`, tag ou release.
+
+## REG-12 : résultat et prochaine porte
+
+**Le registre est conservé et l'échantillon sélectionné a été examiné visuellement.**
+Les huit copies ont été décodées une fois chacune, sans détecteur, nouvelle association temporelle ou ajustement.
+Chaque fiche sélectionnée montre huit poses, y compris le contexte sans position conservée, en planche fixe et GIF.
+Une traînée linéaire est visible dans une seule pose ; son origine reste non identifiée.
+Les associations de points échantillonnées restent ambiguës près de sources compactes ou voisines ; aucun mobile naturel distinct n'est établi.
+Les autres propositions restent marquées comme revue visuelle différée, sans conclusion sur leur contenu.
+Le coordinateur a examiné les planches PNG ; les GIF ont été contrôlés pour leurs huit images et leur cadence artificielle.
+Cette revue interne par l'assistant n'est ni une revue humaine ni une validation scientifique indépendante.
+Les observations privées sont séparées du registre figé ; aucun résultat source n'est rejeté ou remplacé.
+547 tests ciblés et historiques passent. Copies, JSON, modèles, moteurs, paramètres, seuils et plafonds restent intacts.
+Aucun USB, catalogue, nouvelle détection, fit, identification, shift-and-stack ou COM-01.
+Les médias et conclusions détaillées réels restent privés ; le [guide illustré REG-12](docs/REVUE-VISUELLE-PROPOSITIONS.md) et le chapitre 118 utilisent un exercice fictif.
+
+**Suite proposée REG-13, non exécutée :** étendre la revue visuelle aux propositions différées, par lots d'au plus 12 fiches.
+Fixer les membres de chaque lot avant lecture des pixels et conserver les observations, inconnues et refus.
+Ne pas relancer les détecteurs, modifier les seuils ou confondre revue et identification.
+Un mandat et un plan distincts doivent précéder ces lots ; aucune nouvelle fenêtre ou identification externe n'est autorisée ici.
 
 ## REG-11 — recherche bornée de passages, 1er janvier 2027
 
@@ -108,10 +128,8 @@ Le chemin de lancement absolu a été corrigé ; le calcul scientifique a été 
 Aucun USB, réseau d'analyse, catalogue, rééchantillonnage, shift-and-stack ou COM-01 ; UTC et astrométrie absolue restent non qualifiés.
 Voir le [guide illustré REG-11](docs/RECHERCHE-PASSAGES-BORNEE.md) et le chapitre 117 du tutoriel.
 
-**Suite proposée REG-12, non exécutée :** examiner les propositions figées et les signaux historiques dans une revue visuelle bornée.
-Distinguer associations trompeuses, artefacts, recouvrements et passages possibles, en conservant les inconnues et les refus.
-Fixer le périmètre et les critères de revue avant lecture des images ; aucun réglage, nouveau calcul général ou objet confirmé requis.
-Un mandat et un plan distincts doivent précéder cette revue ; aucune identification externe n'est autorisée ici.
+**REG-12 autorisé puis livré ci-dessus :** registre conservé, échantillon visuel examiné ; observations et propositions non confirmées restent privées.
+Le plan fixe l'échantillon avant les images. La livraison ne couvre ni toutes les propositions, ni une identification externe.
 
 ## REG-10 — rejeu borné du recalage historique, 1er janvier 2027
 
@@ -704,7 +722,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-11 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-12 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

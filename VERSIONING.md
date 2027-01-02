@@ -1,5 +1,7 @@
 # Versionnage du projet
 
+**REG-12 : `0.17.0-alpha.53` / `0.17.0a53`.** Registre et revue visuelle distincts, sans nouvelle détection ou mesure. Échantillon examiné, autres propositions différées ; traînée non identifiée, aucun mobile naturel distinct établi. 547 tests passent. Fiches avec huit poses et cadence artificielle, sources et plafonds préservés. Guide FR/EN et chapitre 118 ; aucun tag ou release.
+
 **REG-11 : `0.17.0-alpha.52` / `0.17.0a52`.** Recherche bornée distincte avec modèles REG-10 figés, sans nouveau fit. Trois profils historiques terminés sur copies réelles ; propositions déjà enregistrées reproduites, aucun nouveau signal distinct établi. 489 tests réussis. Sources, seuils, plafonds et copies préservés. Guide FR/EN et chapitre 117 ; aucun tag ou release.
 
 **REG-10 : `0.17.0-alpha.51` / `0.17.0a51`.** Exécuteur distinct du recalage historique, sans modification des moteurs. 388 tests passent ; huit détections et sept recalages réels acceptés selon les six critères, modèles identiques au cache historique. Progression et nouveaux rapports privés, anciens résultats conservés. Seuils et plafonds inchangés ; aucune recherche de mobiles, opération COM-01, tag ou release. Guide FR/EN et chapitre 116.

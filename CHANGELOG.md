@@ -4,6 +4,15 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.53 — revue visuelle bornée, 1er janvier 2027
+
+- Ajouter un registre distinct et une sélection fixée avant pixels, avec partage exact des détections et voisinage descriptif sans nouveau seuil.
+- Produire au plus 12 fiches avec huit poses chacune, positions absentes explicites, vues sans annotation/annotées/recalées et GIF à cadence artificielle.
+- Examiner l’échantillon réel en interne ; conserver traînée non identifiée, associations ambiguës et autres propositions différées, sans mobile naturel établi.
+- Garder observations et médias réels privés ; préserver copies, moteurs, modèles, paramètres, seuils, plafonds et résultats historiques.
+- Réussir 547 tests ciblés et historiques ; aucun détecteur, fit, catalogue, USB, nouvelle mesure ou COM-01.
+- Ajouter guide illustré FR/EN et chapitre 118 ; conserver les 117 chapitres précédents. Aucun tag ou release.
+
 ## 0.17.0-alpha.52 — recherche bornée de passages, 1er janvier 2027
 
 - Ajouter une recherche distincte sur les huit copies vérifiées avec les modèles REG-10 figés, sans nouveau recalage.
