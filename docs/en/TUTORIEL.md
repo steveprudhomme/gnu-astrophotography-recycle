@@ -14689,3 +14689,166 @@ Earlier measurements and decisions stay intact.
 **Proposed REG-18, not executed here.** Implement the separate candidate and start with synthetic design scenes.
 Then retain reserved results without tuning; no real trial is authorized in this step.
 The [REG-17 plan](../../ROADMAP.en.md#reg-17--separate-stellar-extraction-protocol-1-january-2027) retains requirements.
+
+
+## 124. Compare two widths on fictional images
+
+**Goal.** Compare two models on identical invented images.
+This chapter accompanies `0.17.0-alpha.59`, Python equivalent `0.17.0a59`.
+The [REG-18 guide](ESSAI-STELLAIRE-FICTIF.md) gives parameters, results and refusals.
+The coordinator reread the private Google Drive guide; the [writing rules](REDACTION-ACCESSIBLE.md) still apply.
+The path targets beginners aged 10 and above with support; no child trial is claimed.
+
+### Understand the trial
+
+Imagine two magnifiers looking at identical invented bright points.
+One uses a model two reduced pixels wide; the other uses three reduced pixels.
+**FWHM** measures this width at half the model’s maximum.
+A reduced pixel here represents the mean of a two-by-two square of native pixels.
+Historical thresholds, filters and caps stay identical.
+The same noise multiplier does not guarantee the same false-alarm probability with a different kernel.
+
+![Fictional conceptual diagram: identical pixels, two widths and separate truth; design before reserve](../images/essai-stellaire-fictif.svg)
+
+**Read without the image.** Four scenes contain 64, 64, 32 and zero invented sources.
+Each version uses eight images of 512 × 512 pixels.
+The design version precedes a reserved version created with different seeds.
+A **seed** makes the same random draws reproducible.
+**Fictional truth** keeps known positions; it guides neither detection nor registration.
+Comparison to this truth is one-to-one: each source and detection can be used only once.
+Its descriptive radius stays three native pixels; it does not change admission gates.
+
+### Read historical commands
+
+**Prerequisites.** Use PowerShell at the repository root with its Python environment installed.
+The [installation guide](../../INSTALL.en.md) explains preparation.
+The REG-17 protocol must already exist at `local/reg17-protocol-demo/protocol.json`.
+Choose new output directories; retain earlier results.
+
+1. Locate the design command already executed.
+   Do not rerun it: execution is suspended before memory-monitoring repair.
+
+```powershell
+.venv/Scripts/python.exe -B examples/stellar_experiment_demo.py --protocol local/reg17-protocol-demo/protocol.json --cohort design --output local/reg18-design
+```
+
+   Observed historical result: a `local/reg18-design/result.json` report, with completed trials or their refusals.
+2. Open the report as text.
+
+```powershell
+Get-Content local/reg18-design/result.json
+```
+
+   Expected result: explicit states; a refusal remains a result to retain.
+
+### Preserve the reserve and understand the limits
+
+Before the reserve, the coordinator checks design results and publishes tested code.
+Do not use the reserve to choose a width or change thresholds.
+
+1. Locate the reserved command already executed.
+   Do not rerun it: the reserved run and its lock are retained.
+
+```powershell
+.venv/Scripts/python.exe -B examples/stellar_experiment_demo.py --protocol local/reg17-protocol-demo/protocol.json --cohort reserved --design-report local/reg18-design/result.json --output local/reg18-reserved
+```
+
+   Observed historical result: a `local/reg18-reserved/result.json` report, without new tuning or automatic retries.
+
+Each trial keeps at most 600 seconds and process memory below 4 GiB.
+Free RAM must exceed 1 GiB; free disk space must exceed 3 GiB.
+Processing keeps at most eight frames, one calculation at a time and every refusal.
+The guide’s verified outcome distinguishes executed, stopped and unexecuted trials.
+All sixteen scene/width pairs finished; 95 targeted and historical tests pass before the monitoring correction.
+No count gain is demonstrated; width 3 retains one unmatched detection in the broad-source reserved set.
+Memory evidence is incomplete: Windows measured the Python launcher instead of the calculation process.
+The memory cap for these trials is therefore not validated; REG-18-G remains planned, without an implemented correction.
+New public launches are blocked, without creating output or performing a calculation.
+The stop follows the safe point at 50% remaining quota, without claiming complete delivery or merge.
+Next, correct and check monitoring without images, then seek a scientific decision before any further trial.
+An eventual fictional success establishes neither comet recovery nor an improvement on Seestar photos.
+No real FITS, USB or catalogue is used in this path.
+Translations move the entire star field; no independent moving object is added.
+This benchmark checks extraction and registration, not natural moving-object recovery.
+The [REG-18 plan](../../ROADMAP.en.md#reg-18--fictional-stellar-comparison-1-january-2027) keeps the requirements.
+
+
+## 125. Monitor the actual process without images
+
+**Goal.** Check the program that uses memory, without astronomical calculation.
+This chapter accompanies `0.17.0-alpha.60`, Python equivalent `0.17.0a60`.
+The [REG-18-G guide](SURVEILLANCE-PROCESSUS.md) gives checks, evidence and limits.
+The coordinator reread the private Google Drive guide; the [writing rules](REDACTION-ACCESSIBLE.md) still apply.
+The path targets beginners aged 10 and above with support; no child trial is claimed.
+
+### Understand the problem
+
+Imagine someone opening a workshop door, then letting another person work inside.
+Measuring only the first person does not describe work in the workshop.
+On Windows, a **launcher** can start the actual Python program.
+A **process** is a running program; its **PID** is its Windows number.
+The launcher and calculation program have different PIDs here.
+
+![Conceptual diagram: actual PID checked in a Windows group before the task; group stopped on error](../images/surveillance-processus.svg)
+
+**Read without the image.** A Windows group is created before the launcher is effectively started.
+The actual program sends its PID; the guard checks its group membership.
+It allows the task only after this check.
+It measures memory during the task and before process exit.
+A limit or error stops the group and its members.
+This drawing is no photo, screenshot or measurement record.
+
+### Try a fictional task without images
+
+**Prerequisites.** Use Windows and PowerShell at the repository root with its Python environment installed.
+The [installation guide](../../INSTALL.en.md) explains preparation.
+The task reserves only 64 MiB of memory, waits and sends messages.
+One **MiB** is 1,048,576 bytes.
+
+1. Check that the output directory does not exist.
+
+```powershell
+Test-Path local/reg18g-demo
+```
+
+   Expected result: `False` for a first run.
+2. Run the image-free demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/process_guard_demo.py --output local/reg18g-demo
+```
+
+   Expected result: a local report with checks or explained errors.
+3. Open the report as text.
+
+```powershell
+Get-Content local/reg18g-demo/result.json
+```
+
+   Expected result: identities, readings, stops and the state of each case.
+
+### Understand the limits
+
+Caps remain 600 seconds and resident memory strictly below 4 GiB.
+Free RAM must exceed 1 GiB; free disk space must exceed 3 GiB.
+One **GiB** is 1,073,741,824 bytes.
+Readings stay 0.1 second apart; they do not guarantee an instantaneous hard hardware limit.
+The limit case simulates a control value; it does not actually reserve 4 GiB.
+Group termination is real; the report must keep this distinction visible.
+
+**Verified outcome.** The image-free demonstration gives `status: pass` and six true checks.
+The actual PID is identified in all three cases; launcher and program PIDs differ in the observed allocation case.
+Measured memory grows by about 65.58 MiB during the fictional 64 MiB allocation.
+Normal completion, the fictional error and actual termination after a simulated limit are retained.
+Every group is empty after closure; these checks concern only image-free tasks.
+The final reading follows the completion message before exit is permitted.
+Its field `final_reading_after_completion` is `true` for normal completion and the fictional error.
+**16 targeted process tests pass without images**; the earlier 95 tests with images were not rerun.
+The final code’s demonstration is retained at `local/reg18g-verified/result.json`.
+The illustrative procedure path must be new; no repeated scientific trial is involved.
+The correction does not repair earlier REG-18 memory evidence, which remains incomplete.
+Historical results and the reserved lock are retained.
+New scientific trials remain suspended; no reserved replay is authorized here.
+No image, real FITS, detection, registration, USB or catalogue is used in this demonstration.
+This check establishes no natural recovery, discovery or improvement on Seestar photos.
+The [REG-18-G plan](../../ROADMAP.en.md#reg-18-g--actual-process-monitoring-1-january-2027) retains requirements.

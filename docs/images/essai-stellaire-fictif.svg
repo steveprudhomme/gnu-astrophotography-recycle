@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="920" viewBox="0 0 720 920" role="img" aria-labelledby="title desc">
+<title id="title">Essai stellaire fictif / Fictional stellar trial</title>
+<desc id="desc">La recette figée fournit les mêmes pixels aux profils FWHM 2 et 3. La vérité reste séparée. Conception avant réserve, sans réglage. Refus conservés. The fixed recipe gives identical pixels to widths 2 and 3. Truth stays separate. Design precedes reserve, without tuning. Refusals retained.</desc>
+<rect width="720" height="920" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#102a43">
+<text x="36" y="49" font-size="30" font-weight="bold">REG-18 · Images inventées</text>
+<text x="36" y="84" font-size="25">Fictional images · Conceptual diagram</text>
+<rect x="30" y="115" width="660" height="158" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="52" y="153" font-size="26" font-weight="bold">1 · Recette figée / Fixed recipe</text>
+<text x="52" y="192" font-size="24">4 scènes / scenes · 8 poses / frames</text>
+<text x="52" y="229" font-size="24">512 × 512 pixels · 64 / 64 / 32 / 0 sources</text>
+<path d="M360 281v35m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="332" width="660" height="152" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="52" y="371" font-size="26" font-weight="bold">2 · Mêmes pixels / Identical pixels</text>
+<text x="52" y="411" font-size="24">FWHM 2 ↔ FWHM 3 · pixels réduits / reduced</text>
+<text x="52" y="450" font-size="24">Seuil / Threshold · 5 × bruit / noise</text>
+<path d="M360 492v35m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="544" width="660" height="145" rx="14" fill="#fff4df" stroke="#806020" stroke-width="2"/>
+<text x="52" y="582" font-size="26" font-weight="bold">3 · Vérité séparée / Separate truth</text>
+<text x="52" y="622" font-size="24">Univoque / One-to-one · rayon / radius 3 px</text>
+<text x="52" y="660" font-size="24">Aucune aide au détecteur / No detector hint</text>
+<path d="M360 697v35m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="749" width="660" height="143" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="52" y="787" font-size="26" font-weight="bold">4 · Conception → Réserve / Design → Reserve</text>
+<text x="52" y="827" font-size="24">Sans réglage / No tuning · Refus conservés</text>
+<text x="52" y="865" font-size="24">Refusals retained · Aucune photo / No photo</text>
+</g></svg>

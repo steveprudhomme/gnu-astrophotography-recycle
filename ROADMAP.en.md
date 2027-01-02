@@ -5,9 +5,105 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.58` / `0.17.0a58`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.60` / `0.17.0a60`. Experimental project. Updated: 2 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-18-G — actual-process monitoring, 1 January 2027
+
+New bounded mandate after the quota checkpoint: repair monitoring, without images or design/reserved replay.
+The counter is already at 50% remaining; this explicit resumption covers only REG-18-G and publication.
+Google Drive guide reread; preserve earlier results, the reserved lock and scientific engines.
+
+- [x] G-A — Publish this plan and verify the remote commit before coding.
+- [x] G-B — Coordinator: `src/gar/process_guard.py`, Windows group created before startup, actual-process identity and memory readings.
+- [x] G-C — Coordinator: change monitoring only in `examples/stellar_experiment_demo.py`; keep new scientific trials blocked.
+- [x] G-D — Coordinator: `examples/process_guard_demo.py`, `tests/test_process_guard.py`, image-free checks and full-group termination.
+- [x] G-E — Documentation agent: `docs/SURVEILLANCE-PROCESSUS.md`, English mirror, FR/EN chapter 125, `docs/images/surveillance-processus.svg`.
+- [x] G-F — Coordinator: outcome, affected Markdown, version `0.17.0-alpha.60` / `0.17.0a60`, review and PR 103 update.
+
+EX-G-1: create a Windows process group that stops members on close before resuming the suspended launcher.
+Identify Python through a launch-bound handshake; check group membership before any task.
+Keep monitoring until a final reading, including for short tasks; reject missing or doubtful identity.
+EX-G-2: keep exactly 600 s, resident memory < 4 GiB, free RAM > 1 GiB and free disk > 3 GiB.
+Keep the 0.1 s interval; distinguish sampled measurements from a hard hardware limit, which is not guaranteed.
+Stop the entire group on a limit, probe error or exception; verify that no process remains.
+EX-G-3: test a fictional 64 MiB allocation, normal completion, an error and real termination after a simulated over-limit reading.
+Simulations retain production limits; do not allocate 4 GiB to trigger refusal.
+T-G-1 checks identity, observed memory growth, cleanup, refusals and historical source/report preservation.
+Acceptance: correction and image-free evidence; no retroactive memory validation of the sixteen REG-18 trials.
+Do not generate/read images, call a detector/fitter, replay the reserve, remove its lock or access USB.
+Scientific launches remain suspended after delivery; no implicit new scientific authorization.
+
+## REG-18-G: outcome, 2 January 2027
+
+**Actual-process monitoring is corrected and checked without images.**
+The suspended launcher enters a Windows job before startup; all descendants remain contained.
+A launch-bound handshake checks the actual process PID and its job membership before the task.
+A second reading follows task completion before exit permission; very short allocations remain checked.
+Permissions are published atomically; an error, doubtful identity or limit stops the whole job.
+16 image-free tests pass; the final demonstration passes all six checks, with empty groups after cleanup.
+The real 64 MiB allocation produces an observed rise of 65.58 MiB; the process and libraries also have a cost.
+A 4 GiB reading is simulated to check real termination; no 4 GiB allocation or changed cap.
+Limits stay at 600 s, resident memory < 4 GiB, free RAM > 1 GiB and free disk > 3 GiB.
+Readings remain sampled: this mechanism does not guarantee a hard hardware cap.
+Scientific sources, three REG-17 sources, both REG-18 results and the reserved lock are preserved; no detector, fit, image or USB.
+See the [illustrated REG-18-G guide](docs/en/SURVEILLANCE-PROCESSUS.md) and FR/EN chapter 125.
+
+**Retained limit:** memory for the sixteen earlier REG-18 trials stays unqualified; no replay occurred.
+The initial comparison still shows no count gain and retains the unmatched width-3 detection.
+REG-18-C stays open for this incomplete historical evidence; the monitoring repair cannot reconstruct it.
+**Next:** review the saved outcome and choose a testable hypothesis before authorizing another scientific trial.
+Scientific launches remain blocked; this delivery grants no such authority.
+
+## REG-18 — fictional stellar comparison, 1 January 2027
+
+Mandate: apply the REG-17 protocol to its fictional scenes, without real FITS, USB or catalogues.
+Objective: measure detections and registration with two widths, without choosing a variant after inspecting the reserved set.
+
+- [x] REG-18-A — Publish this plan and verify its remote commit before coding.
+- [x] REG-18-B — Coordinator: `src/gar/stellar_experiment.py`, deterministic generation, separate extractor and one-to-one truth matching.
+- [ ] REG-18-C — Coordinator: `examples/stellar_experiment_demo.py`, bounded sequential execution, progress and new local reports.
+- [x] REG-18-D — Coordinator: `tests/test_stellar_experiment.py`, historical parity, truth, refusals and resource guard.
+- [x] REG-18-E — Documentation agent: `docs/ESSAI-STELLAIRE-FICTIF.md`, English mirror, FR/EN chapter 124 and `docs/images/essai-stellaire-fictif.svg`.
+- [x] REG-18-F — Coordinator: publish tested sources before the reserved set, outcome, SemVer, PR and GitHub.
+- [x] REG-18-G — Operational correction after review: monitor the actual Python process on Windows, rather than its launcher.
+  Preserve the first sixteen trials and their incomplete memory evidence; no reserved replay or scientific tuning.
+  Check the correction with image-free fictional processes before publication; this check does not repair earlier memory measurements.
+
+EX-18-1: validate the existing REG-17 JSON and its three sources before generation; do not change that contract.
+New files replace no engine; only FWHM changes from 2 to 3 reduced pixels.
+Keep all historical thresholds, filters, masks, margins, isolation rules, parameters and caps.
+Check FWHM 2 parity against `registration.detect`, including refusals and centre ordering.
+EX-18-2: generate the four scenes, eight frames each, using REG-17 seeds and recipe.
+Both widths use identical pixels; separate truth guides neither extraction nor registration.
+Measure maximum-cardinality one-to-one matching, then minimum squared cost, within the descriptive radius of 3 native pixels.
+Keep recoveries, unmatched detections, centroid errors, counts, capacity and six gates; retain every refusal.
+EX-18-3: run the four design scenes first; publish and pin tested code before opening the reserved set.
+Then run the reserved set once, without tuning, opportunistic selection, threshold changes or automatic retries.
+Each scene/width pair keeps the 600 s limit, memory < 4 GiB, free RAM > 1 GiB and free disk > 3 GiB.
+Keep eight frames maximum per trial and one calculation at a time; record each stop and its reason.
+T-18-1: check parity, seeds, determinism, no FITS access, ambiguous matching and guards before reserved scenes.
+Acceptance: a complete table or explained refusal for every trial; no required success or claimed natural recovery.
+Check the quota counter between stages; save and publish at the first safe point with 50% remaining.
+Google Drive guide reread; illustrated FR/EN tutorial and useful bilingual comments; planned `0.17.0-alpha.59` / `0.17.0a59`.
+No tag/release, new real trial or reserved-protocol change is authorized here.
+
+## REG-18: checkpoint, memory guard correction pending
+
+Eight design and eight reserved comparisons ran with published code `48991e3`.
+Both widths recover all fictional positions in the three fields: 512, 512 and 256 per cohort.
+Each width admits seven registrations per 64-star field; the 32-star field stays refused.
+Width 3 adds one unmatched detection in the reserved broad field; no count gain is established.
+95 targeted and historical tests pass; these tests do not validate actual process monitoring.
+**Incomplete memory evidence:** Windows launches another Python process; the guard monitored only the launcher.
+The initial readings near 4 MiB therefore do not describe computation memory.
+Original reports, the reserved set and its lock are preserved; no reserved replay or tuning.
+Monitoring is repaired by REG-18-G above; new scientific launches remain suspended.
+At alpha.59, the counter had reached 50% remaining; the explicit resumption above is limited to REG-18-G.
+See the [illustrated FR/EN guide](docs/en/ESSAI-STELLAIRE-FICTIF.md) and chapter 124.
+**Next:** choose a hypothesis supported by saved reports before deciding on another trial.
+No real FITS, USB, catalogue, qualified natural object, tag or release.
 
 ## REG-17 — separate stellar-extraction protocol, 1 January 2027
 

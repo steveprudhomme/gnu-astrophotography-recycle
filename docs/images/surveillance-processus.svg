@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1050" viewBox="0 0 720 1050" role="img" aria-labelledby="title desc">
+<title id="title">Vrai processus surveillé / Actual process monitored</title>
+<desc id="desc">Schéma conceptuel sans image astronomique. Groupe Windows avant démarrage ; vrai PID vérifié ; mesures pendant la tâche et avant sortie ; arrêt de tous les membres sur erreur. Conceptual diagram without astronomical images. Windows group before startup; actual PID verified; readings during task and before exit; all members stopped on error.</desc>
+<rect width="720" height="1050" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#102a43">
+<text x="34" y="49" font-size="30" font-weight="bold">REG-18-G · Vrai processus</text>
+<text x="34" y="84" font-size="25">Actual process · Conceptual diagram</text>
+<rect x="30" y="112" width="660" height="150" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="151" font-size="26" font-weight="bold">1 · Groupe avant démarrage</text>
+<text x="50" y="190" font-size="24">Windows group before startup</text>
+<text x="50" y="228" font-size="24">Lanceur suspendu / Suspended launcher</text>
+<path d="M360 270v34m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="320" width="660" height="150" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="359" font-size="26" font-weight="bold">2 · Vrai PID / Actual PID</text>
+<text x="50" y="398" font-size="24">Identité et groupe vérifiés</text>
+<text x="50" y="436" font-size="24">Identity and membership checked</text>
+<path d="M360 478v34m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="528" width="660" height="150" rx="14" fill="#fff4df" stroke="#806020" stroke-width="2"/>
+<text x="50" y="567" font-size="26" font-weight="bold">3 · Tâche puis mesure finale</text>
+<text x="50" y="606" font-size="24">Task then final reading</text>
+<text x="50" y="644" font-size="24">64 Mio fictifs / Fictional 64 MiB</text>
+<path d="M360 686v34m-12-12 12 12 12-12" fill="none" stroke="#385c78" stroke-width="4"/>
+<rect x="30" y="736" width="660" height="150" rx="14" fill="#e8f2fa" stroke="#385c78" stroke-width="2"/>
+<text x="50" y="775" font-size="26" font-weight="bold">4 · Limite ou erreur / Limit or error</text>
+<text x="50" y="814" font-size="24">Arrêt du groupe / Group stopped</text>
+<text x="50" y="852" font-size="24">Aucun membre restant / No member left</text>
+<text x="34" y="939" font-size="24">Plafonds conservés / Caps retained</text>
+<text x="34" y="978" font-size="23">Pas de rejeu / No replay · Pas de photo / No photo</text>
+<text x="34" y="1016" font-size="22">Ancienne preuve incomplète / Old evidence incomplete</text>
+</g></svg>

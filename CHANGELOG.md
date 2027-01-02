@@ -4,6 +4,28 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.60 — surveillance du vrai processus, 2 janvier 2027
+
+### Corrigé
+
+- Surveiller le vrai processus Windows après vérification de son identité, dans un groupe créé avant démarrage.
+- Prendre une mesure finale après la tâche ; arrêter tous les membres sur limite, erreur de mesure ou exception du parent.
+- Conserver les limites historiques et distinguer les pointes réelles des mesures simulées de dépassement.
+
+### Ajouté
+
+- Réussir 16 tests sans images et une démonstration de processus de 64 Mio ; vérifier tâches courtes, erreurs et nettoyage.
+- Ajouter guide illustré FR/EN et chapitre 125. Preuve mémoire REG-18 initiale toujours incomplète ; aucun rejeu ou nouvel essai scientifique autorisé.
+- Garder les lancements scientifiques bloqués. Aucun tag/release.
+
+## 0.17.0-alpha.59 — sauvegarde REG-18, 1er janvier 2027
+
+- Conserver seize comparaisons fictives et 95 tests réussis ; moteur historique et protocole intacts.
+- Signaler aucun gain d'effectif et une détection sans vérité dans le champ large réservé à largeur 3.
+- Consigner la preuve mémoire incomplète : le lanceur Windows était surveillé, au lieu du processus de calcul.
+- Suspendre les nouveaux essais publics avant correction ; conserver réserve et verrou, sans rejeu ni réglage.
+- Ajouter guide illustré FR/EN et chapitre 124. Arrêt de quota ; aucune fusion, aucun tag/release.
+
 ## 0.17.0-alpha.58 — protocole stellaire, 1er janvier 2027
 
 - Sceller une expérience fictive future : largeur de modèle 2 contre 3 pixels réduits, autres paramètres historiques identiques.
