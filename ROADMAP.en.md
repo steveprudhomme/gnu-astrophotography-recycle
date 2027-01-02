@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.56` / `0.17.0a56`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.57` / `0.17.0a57`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -15,12 +15,12 @@ Mandate: local JSON only, no FITS, USB, detector, fit or new moving-object tempo
 Objective: explain capacity limits and distinguish reserved stars, matches and coverage without changing gates.
 Acceptance: each frame has a diagnosis or unknown; no readmission or recovery required.
 
-- [ ] REG-16-A — Publish this plan and verify the remote commit before coding.
-- [ ] REG-16-B — Coordinator: `src/gar/control_capacity.py`, partition and match audit under frozen models.
-- [ ] REG-16-C — Coordinator: `examples/control_capacity_demo.py`, `examples/run_control_capacity.py`, synthetic examples and sealed JSON inputs.
-- [ ] REG-16-D — Coordinator: `tests/test_control_capacity.py`, bounds, partitions, unknowns and no fitting.
-- [ ] REG-16-E — Documentation agent: `docs/CAPACITE-CONTROLES.md`, English mirror, FR/EN chapter 122, `docs/images/capacite-controles.svg`.
-- [ ] REG-16-F — Coordinator: publish tested sources before real audit, outcome, SemVer, PR and GitHub.
+- [x] REG-16-A — Publish this plan and verify the remote commit before coding.
+- [x] REG-16-B — Coordinator: `src/gar/control_capacity.py`, partition and match audit under frozen models.
+- [x] REG-16-C — Coordinator: `examples/control_capacity_demo.py`, `examples/run_control_capacity.py`, synthetic examples and sealed JSON inputs.
+- [x] REG-16-D — Coordinator: `tests/test_control_capacity.py`, bounds, partitions, unknowns and no fitting.
+- [x] REG-16-E — Documentation agent: `docs/CAPACITE-CONTROLES.md`, English mirror, FR/EN chapter 122, `docs/images/capacite-controles.svg`.
+- [x] REG-16-F — Coordinator: publish tested sources before real audit, outcome, SemVer, PR and GitHub.
 
 EX-16-1: seal REG-15 result, frozen replay and manifest; each≤8 MiB, total≤32 MiB. Check bindings and sources.
 Never follow FITS paths in these documents; preserve selection, centres, models and old results.
@@ -33,6 +33,23 @@ Reference count alone does not prove a global disjoint bound: groups are matched
 T-16-1: synthetic cases around39/40 centres, inconsistent partitions, reused references, missing values and prohibited fitting functions.
 Retained guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; no automatic retry.
 Private real reports, fictional illustrated FR/EN tutorial following reread Google Drive guide; planned `0.17.0-alpha.57` / `0.17.0a57`, no tag/release.
+
+## REG-16: outcome and next gate
+
+**Partition and count audit completed; reserved capacity remains insufficient.**
+Source partitions are valid, disjoint and exhaustive; their sizes follow the historical rule.
+Matches recounted under frozen matrices reproduce saved counts, without any fitting.
+Reserving ten controls by integer quarters requires at least forty source centres; this necessity does not guarantee admission.
+Counts before final filters also remain insufficient on this window; removing only those filters cannot solve the shortage.
+The engine matches groups separately: reference indices can be reused, as shown in the fictional exercise.
+No reference overlap is observed in examined real groups; this does not establish a general disjointness rule.
+88 targeted and historical tests pass. JSON inputs, sources, models, decisions, thresholds and caps remain intact.
+No FITS, USB, detector, fit, catalogue or moving-object search; no qualified natural recovery.
+See the [illustrated REG-16 guide](docs/en/CAPACITE-CONTROLES.md) and chapter 122; real details private.
+
+**Proposed REG-17, not executed:** prepare a separate richer stellar-extraction experiment while retaining the historical engine.
+Keep five times noise and all six admission gates; fix parameters before reserved synthetic validation.
+Do not promise more stars or start a real trial without that protocol; no new window or external query here.
 
 ## REG-15 — closely spaced comet window, 1 January 2027
 
@@ -70,9 +87,7 @@ Copies, JSON inputs, engines, previous models, thresholds and caps stay intact; 
 115 targeted and historical tests pass. Exit 2 retains scientific refusal, without a resource stop.
 Real details stay private; see the [illustrated REG-15 guide](docs/en/POSES-COMETE-RAPPROCHEES.md) and chapter 121.
 
-**Proposed REG-16, not executed:** audit control capacity from saved centres and partitions before any further fitting.
-Preserve gates; document options for a sufficiently populated stellar catalogue without blind retries.
-This proposal authorizes no threshold change, new selection or recovery.
+**REG-16 delivered above:** capacity audited from JSON, insufficient reserve confirmed, no new fitting.
 
 ## REG-14 — natural positive-control eligibility, 1 January 2027
 
@@ -880,7 +895,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-15 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-16 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

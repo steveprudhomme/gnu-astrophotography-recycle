@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1510" viewBox="0 0 720 1510" role="img" aria-labelledby="title desc">
+<title id="title">Comprendre la réserve / Understand the reserve</title>
+<desc id="desc">Schéma fictif : relire les centres et indices, calculer la réserve historique, distinguer capacité et correspondances, vérifier sous le modèle figé puis conserver les inconnues. Quarante centres sont nécessaires pour dix contrôles mais ne garantissent pas une admission. Fictional diagram: reread centres and indices, calculate historical reserve, distinguish capacity and matches, check the frozen model and retain unknowns. Forty centres are necessary for ten controls but do not guarantee admission.</desc>
+<rect width="720" height="1510" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="28" y="42" font-size="28" font-weight="bold">Comprendre la réserve</text><text x="28" y="80" font-size="27">Understand the reserve</text><text x="28" y="118" font-size="20">Schéma fictif / Fictional diagram</text></g>
+<rect x="26" y="150" width="668" height="185" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f">
+<text x="48" y="189" font-size="23" font-weight="bold">Centres conservés / Saved centres</text>
+<text x="48" y="221" font-size="20">N = nombre de centres source</text>
+<text x="48" y="253" font-size="20">N = source-centre count</text>
+<text x="48" y="285" font-size="20">Indices enregistrés, aucun nouveau partage</text>
+<text x="48" y="317" font-size="20">Saved indices, no new partition</text>
+</g>
+<path d="M360 346v20m-11-11 11 11 11-11" stroke="#214960" fill="none" stroke-width="4"/>
+<rect x="26" y="378" width="668" height="185" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f">
+<text x="48" y="417" font-size="23" font-weight="bold">Réserve du quart / One-quarter reserve</text>
+<text x="48" y="449" font-size="20">max(1, N//4), règle historique</text>
+<text x="48" y="481" font-size="20">max(1, N//4), historical rule</text>
+<text x="48" y="513" font-size="20">39 → 9 ; 40 → 10</text>
+<text x="48" y="545" font-size="20">Exemples fictifs / Fictional examples</text>
+</g>
+<path d="M360 574v20m-11-11 11 11 11-11" stroke="#214960" fill="none" stroke-width="4"/>
+<rect x="26" y="606" width="668" height="185" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f">
+<text x="48" y="645" font-size="23" font-weight="bold">Capacité ≠ correspondances</text>
+<text x="48" y="677" font-size="20">Capacity ≠ matches</text>
+<text x="48" y="709" font-size="20">Dix places ne garantissent pas dix sources liées</text>
+<text x="48" y="741" font-size="20">Ten places do not guarantee ten matches</text>
+<text x="48" y="773" font-size="20">Aucun nouveau seuil / No new gate</text>
+</g>
+<path d="M360 802v20m-11-11 11 11 11-11" stroke="#214960" fill="none" stroke-width="4"/>
+<rect x="26" y="834" width="668" height="185" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f">
+<text x="48" y="873" font-size="23" font-weight="bold">Modèle figé / Frozen model</text>
+<text x="48" y="905" font-size="20">Recompter sous la même matrice</text>
+<text x="48" y="937" font-size="20">Recount under the same matrix</text>
+<text x="48" y="969" font-size="20">Sources disjointes, références parfois réutilisées</text>
+<text x="48" y="1001" font-size="20">Disjoint sources, references may be reused</text>
+</g>
+<path d="M360 1030v20m-11-11 11 11 11-11" stroke="#214960" fill="none" stroke-width="4"/>
+<rect x="26" y="1062" width="668" height="185" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f">
+<text x="48" y="1101" font-size="23" font-weight="bold">Diagnostic / Diagnosis</text>
+<text x="48" y="1133" font-size="20">Réserve, correspondances et couverture</text>
+<text x="48" y="1165" font-size="20">Reserve, matches and coverage</text>
+<text x="48" y="1197" font-size="20">Conserver refus et inconnues</text>
+<text x="48" y="1229" font-size="20">Retain refusals and unknowns</text>
+</g>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="28" y="1350" font-size="23" font-weight="bold">Seuils et plafonds inchangés</text><text x="28" y="1385" font-size="22">Thresholds and caps unchanged</text><text x="28" y="1435" font-size="21">Capacité suffisante ≠ modèle admis</text><text x="28" y="1470" font-size="21">Sufficient capacity ≠ admitted model</text></g></svg>

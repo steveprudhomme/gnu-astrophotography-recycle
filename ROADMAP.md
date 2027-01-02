@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.56` / `0.17.0a56`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.57` / `0.17.0a57`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -15,12 +15,12 @@ Mandat : JSON locaux uniquement, sans FITS, USB, détecteur, fit ou nouveau rapp
 Objectif : expliquer les limites de capacité, distinguer réserve, correspondances et couverture, sans changer de seuil.
 Critère de fin : chaque pose possède un diagnostic ou une inconnue ; aucune réadmission ou récupération exigée.
 
-- [ ] REG-16-A — Publier ce plan et vérifier le commit distant avant code.
-- [ ] REG-16-B — Coordinateur : `src/gar/control_capacity.py`, audit des partitions et correspondances sous modèles figés.
-- [ ] REG-16-C — Coordinateur : `examples/control_capacity_demo.py`, `examples/run_control_capacity.py`, exemples fictifs et entrées JSON scellées.
-- [ ] REG-16-D — Coordinateur : `tests/test_control_capacity.py`, bornes, partitions, inconnues et absence de fit.
-- [ ] REG-16-E — Agent documentaire : `docs/CAPACITE-CONTROLES.md`, miroir EN, chapitre 122 FR/EN, `docs/images/capacite-controles.svg`.
-- [ ] REG-16-F — Coordinateur : sources testées publiées avant audit réel, bilan, SemVer, PR et GitHub.
+- [x] REG-16-A — Publier ce plan et vérifier le commit distant avant code.
+- [x] REG-16-B — Coordinateur : `src/gar/control_capacity.py`, audit des partitions et correspondances sous modèles figés.
+- [x] REG-16-C — Coordinateur : `examples/control_capacity_demo.py`, `examples/run_control_capacity.py`, exemples fictifs et entrées JSON scellées.
+- [x] REG-16-D — Coordinateur : `tests/test_control_capacity.py`, bornes, partitions, inconnues et absence de fit.
+- [x] REG-16-E — Agent documentaire : `docs/CAPACITE-CONTROLES.md`, miroir EN, chapitre 122 FR/EN, `docs/images/capacite-controles.svg`.
+- [x] REG-16-F — Coordinateur : sources testées publiées avant audit réel, bilan, SemVer, PR et GitHub.
 
 EX-16-1 : sceller résultat REG-15, rejeu figé et manifeste ; chacun≤8 Mio, total≤32 Mio. Vérifier leurs liens et les sources.
 Ne pas suivre les chemins FITS présents dans ces documents ; conserver sélection, centres, modèles et anciens résultats.
@@ -33,6 +33,23 @@ Un nombre de références ne prouve pas seul une borne globale disjointe : les g
 T-16-1 : cas fictifs autour de39/40 centres, partitions incohérentes, référence réutilisée, valeurs absentes et fonctions de fit interdites.
 Garde conservée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; aucun réessai automatique.
 Rapports réels privés, tutoriel fictif illustré FR/EN selon le guide Google Drive relu ; version prévue `0.17.0-alpha.57` / `0.17.0a57`, sans tag/release.
+
+## REG-16 : résultat et prochaine porte
+
+**L'audit des partitions et des comptages est terminé ; la capacité réservée reste insuffisante.**
+Les partitions source sont valides, disjointes et exhaustives ; leurs tailles suivent la règle historique.
+Les correspondances recomptées sous les matrices figées reproduisent les nombres enregistrés, sans aucun fit.
+Réserver dix contrôles par quart entier exige au moins quarante centres source ; cette nécessité n'est pas une garantie d'admission.
+Les comptages avant les filtres finaux restent eux aussi insuffisants sur cette fenêtre ; retirer seulement ces filtres ne suffit pas.
+Le moteur rapproche les groupes séparément : un indice de référence peut être réutilisé, comme le montre l'exercice fictif.
+Aucun recouvrement de référence n'est observé dans les groupes réels examinés ; cela n'établit pas une règle générale de disjonction.
+88 tests ciblés et historiques passent. Les JSON, sources, modèles, décisions, seuils et plafonds restent intacts.
+Aucun FITS, USB, détecteur, fit, catalogue ou recherche de mobile ; aucune récupération naturelle qualifiée.
+Voir le [guide illustré REG-16](docs/CAPACITE-CONTROLES.md) et le chapitre 122 ; détails réels privés.
+
+**Suite proposée REG-17, non exécutée :** préparer une expérience distincte d'extraction stellaire plus riche, moteur historique conservé.
+Garder cinq fois le bruit et les six critères d'admission ; fixer les paramètres avant validation fictive réservée.
+Ne pas promettre davantage d'étoiles ou lancer de nouvel essai réel sans ce protocole ; aucune nouvelle fenêtre ou requête externe ici.
 
 ## REG-15 — fenêtre de comète rapprochée, 1er janvier 2027
 
@@ -70,9 +87,7 @@ Copies, JSON, moteurs, modèles antérieurs, seuils et plafonds restent intacts 
 115 tests ciblés et historiques passent. Le code 2 conserve le refus scientifique, sans arrêt de ressources.
 Les détails réels restent privés ; voir le [guide illustré REG-15](docs/POSES-COMETE-RAPPROCHEES.md) et le chapitre 121.
 
-**Suite proposée REG-16, non exécutée :** auditer depuis les centres et partitions enregistrés la capacité des contrôles avant tout autre fit.
-Conserver les critères ; documenter les options pour obtenir un catalogue stellaire suffisant sans réessais aveugles.
-Aucune modification de seuil, nouvelle sélection ou récupération n'est autorisée par cette proposition.
+**REG-16 livré ci-dessus :** capacité auditée depuis les JSON, insuffisance réservée confirmée, aucun nouvel ajustement.
 
 ## REG-14 — admissibilité du contrôle positif naturel, 1er janvier 2027
 
@@ -880,7 +895,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-15 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-16 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

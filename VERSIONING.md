@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**REG-16 : `0.17.0-alpha.57` / `0.17.0a57`.** Audit JSON des partitions et correspondances sous modèles figés ; capacité insuffisante confirmée sans changer de seuil. 88 tests passent. Guide FR/EN et chapitre 122 ; aucun FITS, fit, tag ou release.
+
+
 **REG-15 : `0.17.0-alpha.56` / `0.17.0a56`.** Sélection temporelle et rejeu distincts, sans seuil modifié. Fenêtre rapprochée essayée, contrôles insuffisants et refus conservés, aucune récupération. 115 tests passent. Guide FR/EN et chapitre 121, sans tag ou release.
 
 

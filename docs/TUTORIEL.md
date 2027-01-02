@@ -14522,3 +14522,88 @@ Son mandat et son plan doivent précéder son exécution.
 Le [suivi REG-15](../ROADMAP.md#reg-15--fenêtre-de-comète-rapprochée-1er-janvier-2027) conserve exigences et résultats.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
 Aucune conformité générale, validation indépendante ou expérience enfant n’est annoncée.
+
+
+## 122. Comprendre la capacité des contrôles — REG-16
+
+Le [guide complet REG-16](CAPACITE-CONTROLES.md) explique réserve, correspondances et couverture.
+Le programme relit seulement les JSON et les modèles figés, sans FITS, détection ou fit.
+Une réserve trop petite peut bloquer un critère ; une réserve suffisante ne garantit pas l’admission.
+
+![Schéma fictif : réserve du quart et capacité distincte de réussite](images/capacite-controles.svg)
+
+**Lire sans image.** Avec `39` centres, la réserve vaut `9` ; avec `40`, elle vaut `10`.
+Ces exemples fictifs ne sont pas de nouvelles limites du détecteur.
+
+### Refaire l’exercice fictif
+
+Partir de la racine du dépôt avec l’environnement du [guide d’installation](../INSTALL.md).
+Le dossier de sortie doit être neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/control_capacity_demo.py --output local/reg16-capacity-demo
+```
+
+**Résultat attendu.** Le dossier neuf contient `39.json`, `40.json` et `reused-reference.json`.
+Les centres et modèles sont déclarés pour cet exercice ; ils ne proviennent pas d’observations astronomiques.
+Aucun FITS n’est lu et aucun ajustement n’est effectué.
+
+2. Comparer les deux capacités.
+
+```powershell
+$cases = '39', '40' | ForEach-Object { Get-Content -LiteralPath ('local/reg16-capacity-demo/' + $_ + '.json') -Raw | ConvertFrom-Json }
+$cases | Select-Object status, all_recorded_capacity_bounds_allow_counts, minimum_source_centres_for_ten_reserved_controls
+```
+
+**Résultat attendu.** Les deux états valent `audit_complete` ; les capacités valent `False`, puis `True`.
+Le nombre minimal calculé vaut `40` dans les deux cas.
+Ces états décrivent le comptage, pas une admission ou une récupération.
+
+3. Lire le cas de références réutilisées.
+
+```powershell
+$reuse = Get-Content -LiteralPath local/reg16-capacity-demo/reused-reference.json -Raw | ConvertFrom-Json
+$reuse.frames[1] | Select-Object reference_indices_shared_between_groups, reference_union_count, reference_capacity_alone_is_not_global_bound | Format-List
+```
+
+**Résultat attendu.** La liste des références partagées n’est pas vide ; l’union contient `30` indices.
+`reference_capacity_alone_is_not_global_bound` vaut `True`.
+Ce cas répète volontairement des coordonnées entre groupes source ; il n’imite pas un vrai champ d’étoiles.
+Il illustre seulement le comportement des rapprochements séparés.
+
+Les fichiers utilisent le schéma `gar-control-capacity-1`.
+`frames[0]` décrit la référence identité, sans contrôle indépendant.
+Les autres lignes séparent `reserved_control`, `recomputed_matches`, `recorded_matches` et `counts_verified`.
+`maximum_possible_control_matches` donne la borne permise par la réserve.
+`count_capacity_possible` reste une condition nécessaire, pas une garantie d’admission.
+`new_fit_performed=false`, `new_partition_created=false` et `recovery_trial_executed=false` conservent la portée limitée.
+
+### Bilan et limites
+
+**Audit réel terminé.** La réserve enregistrée correspond à la règle historique, mais reste trop petite pour le critère de contrôle.
+Les comptages recomptés sous les modèles figés correspondent aux valeurs conservées.
+Les partitions source restent disjointes et exhaustives ; aucune position ou décision n’est changée.
+Les `88` tests ciblés et historiques passent.
+L’état `audit_complete` ne signifie pas modèle accepté ; le code `2` conserve ici la capacité insuffisante.
+Aucun FITS, détecteur, fit, USB ou réseau d’analyse n’est utilisé.
+Les statistiques enregistrées ne permettent pas de résoudre ce manque par le seul retrait des filtres finaux.
+La cause physique reste inconnue ; aucune récupération de comète n’est exécutée.
+
+La première référence n’est pas un contrôle indépendant.
+Les partitions source sont disjointes, mais les rapprochements séparés peuvent réutiliser des indices de référence.
+Une inconnue reste inconnue ; aucun résultat source n’est remplacé.
+Les modèles, seuils et plafonds restent inchangés, sans USB ou catalogue externe.
+Aucune récupération naturelle ou validation indépendante n’est annoncée.
+
+**Suite proposée REG-17, non exécutée.** Préparer une expérience séparée d’extraction stellaire, avec le seuil de luminosité de cinq fois le bruit.
+Conserver les six critères d’admission et le moteur historique.
+Fixer les paramètres avant une validation synthétique réservée ; aucune nouvelle expérience réelle n’est lancée ici.
+Obtenir plus de centres fiables ne signifie pas changer leurs étiquettes ou réutiliser les sources d’ajustement comme contrôles.
+Une autre fenêtre locale plus riche demande aussi une sélection fixée avant essai, sans réessai aveugle.
+Aucune option ne promet de fournir davantage d’étoiles.
+Le mandat et le plan de REG-17 doivent précéder son exécution.
+
+Le [suivi REG-16](../ROADMAP.md#reg-16--capacité-des-contrôles-enregistrés-1er-janvier-2027) conserve exigences et résultats.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.

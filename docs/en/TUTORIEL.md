@@ -14526,3 +14526,88 @@ Its mandate and plan must precede execution.
 The [REG-15 tracking section](../../ROADMAP.en.md#reg-15--closely-spaced-comet-window-1-january-2027) retains requirements and outcomes.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
 No general compliance, independent validation or child experience is claimed.
+
+
+## 122. Understand control capacity — REG-16
+
+The [full REG-16 guide](CAPACITE-CONTROLES.md) explains reserve, matches and coverage.
+The program rereads only JSON and frozen models, without FITS, detection or fitting.
+A small reserve can block a gate; sufficient reserve does not guarantee admission.
+
+![Fictional diagram: one-quarter reserve and capacity distinct from success](../images/capacite-controles.svg)
+
+**Read without the image.** With `39` centres, the reserve is `9`; with `40`, it is `10`.
+These fictional examples are not new detector limits.
+
+### Repeat the fictional exercise
+
+Start from the repository root with the environment in the [installation guide](../../INSTALL.en.md).
+The output directory must be new.
+
+1. Run the following demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/control_capacity_demo.py --output local/reg16-capacity-demo
+```
+
+**Expected result.** The new directory contains `39.json`, `40.json` and `reused-reference.json`.
+Centres and models are declared for the exercise; they do not come from astronomical observations.
+No FITS is read and no fit is performed.
+
+2. Compare the two capacities.
+
+```powershell
+$cases = '39', '40' | ForEach-Object { Get-Content -LiteralPath ('local/reg16-capacity-demo/' + $_ + '.json') -Raw | ConvertFrom-Json }
+$cases | Select-Object status, all_recorded_capacity_bounds_allow_counts, minimum_source_centres_for_ten_reserved_controls
+```
+
+**Expected result.** Both statuses are `audit_complete`; capacities are `False`, then `True`.
+The calculated minimum is `40` in both cases.
+These statuses describe counts, not admission or recovery.
+
+3. Read the reused-reference case.
+
+```powershell
+$reuse = Get-Content -LiteralPath local/reg16-capacity-demo/reused-reference.json -Raw | ConvertFrom-Json
+$reuse.frames[1] | Select-Object reference_indices_shared_between_groups, reference_union_count, reference_capacity_alone_is_not_global_bound | Format-List
+```
+
+**Expected result.** The shared-reference list is nonempty; the union contains `30` indices.
+`reference_capacity_alone_is_not_global_bound` is `True`.
+This case deliberately repeats coordinates between source groups; it does not imitate a real stellar field.
+It illustrates only how separate matching behaves.
+
+Files use schema `gar-control-capacity-1`.
+`frames[0]` describes the identity reference, without an independent control.
+Other rows separate `reserved_control`, `recomputed_matches`, `recorded_matches` and `counts_verified`.
+`maximum_possible_control_matches` gives the bound allowed by the reserve.
+`count_capacity_possible` remains necessary, not a guarantee of admission.
+`new_fit_performed=false`, `new_partition_created=false` and `recovery_trial_executed=false` retain the limited scope.
+
+### Outcome and limits
+
+**Real audit completed.** The saved reserve follows the historical rule but remains too small for the control gate.
+Counts recomputed under frozen models match retained values.
+Source partitions remain disjoint and exhaustive; no position or decision is changed.
+All `88` targeted and historical tests pass.
+Status `audit_complete` does not mean model accepted; code `2` retains insufficient capacity here.
+No FITS, detector, fit, USB or analysis network is used.
+Saved statistics do not allow this shortage to be solved only by removing final filters.
+The physical cause stays unknown; no comet recovery is executed.
+
+The first reference is not an independent control.
+Source partitions are disjoint, but separate matching can reuse reference indices.
+An unknown stays unknown; no source result is replaced.
+Models, thresholds and caps stay unchanged, without USB or external catalogue.
+No natural recovery or independent validation is claimed.
+
+**Proposed REG-17, not executed.** Prepare a separate stellar-extraction experiment with the brightness gate at five times noise.
+Retain the six admission gates and historical engine.
+Fix parameters before reserved synthetic validation; no new real experiment runs here.
+Obtaining more reliable centres does not mean changing labels or reusing training sources as controls.
+Another richer local window also needs selection fixed before trial, without blind retries.
+No option promises to provide more stars.
+The REG-17 mandate and plan must precede execution.
+
+The [REG-16 tracking section](../../ROADMAP.en.md#reg-16--saved-control-capacity-1-january-2027) retains requirements and outcomes.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
