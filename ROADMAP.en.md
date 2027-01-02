@@ -9,6 +9,48 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-11 — bounded passage search, 1 January 2027
+
+Mandate: use eight local copies and frozen REG-10 models; no USB, external catalogue or new window.
+Objective: check common coverage, then search for proposals with historical point, diffuse and streak profiles.
+Deliverables: geometric coverage, catalogues, unconfirmed proposals, explicit refusals and private progress.
+Acceptance: every frame and profile has a retained outcome or refusal; no required candidate or success.
+Owner: coordinator for science, review and publication; documentation agent for the five assigned supports.
+
+- [ ] REG-11-A — Publish this plan and verify its remote commit before coding.
+- [ ] REG-11-B — Coordinator: `src/gar/passage_search.py`, common coverage and search with frozen models, without new registration.
+- [ ] REG-11-C — Coordinator: `tests/test_passage_search.py`, known geometry, synthetic mover, no fit, refusals and historical parameters.
+- [ ] REG-11-D — Coordinator: `examples/passage_search_demo.py`, eight synthetic frames and known answers kept outside prediction.
+- [ ] REG-11-E — Coordinator: `examples/run_passage_search.py`, `tests/test_run_passage_search.py`, sealed inputs, historical loader and before/after checks.
+- [ ] REG-11-F — Documentation agent: `docs/RECHERCHE-PASSAGES-BORNEE.md`, English mirror, chapter 117 in both tutorials and `docs/images/recherche-passages-bornee.svg`.
+- [ ] REG-11-G — Coordinator: publish tested sources, run one guarded real trial, document outcomes and limits, SemVer, PR and GitHub.
+
+EX-11-1: seal the REG-10 result, its frozen replay, its manifest and the linked REG-09 contract; each≤8 MiB, total≤32 MiB.
+Check their SHA-256 links, eight ordered identities, first reference and seven historical admissions.
+Frozen models are explicit inputs, never answers used to tune new profiles. No new stellar detection or registration fit.
+Check the thirteen REG-10 sources and additional search sources, without changing engines, thresholds or caps.
+Open only the eight already selected local paths; retain32 MiB per copy and256 MiB combined limits.
+Hash copies before/after; use the historical loader, eight decodes and no writes to copies.
+EX-11-2: use historical2×2 averaging; retain nonfinite/saturated-block masks and native centres2*x+0.5.
+Reuse inverse-field intersection and native16-pixel margin from the historical pipeline, without a new coverage-fraction gate.
+Empty overlap blocks multi-frame profiles; streak keeps its individual native-frame domain and refusals.
+EX-11-3: call `detect_features` and `associate_tracks` with point and diffuse profiles, unchanged `PROFILES` parameters.
+Keep five times noise,500 detections maximum,100000 hypotheses, three frames minimum and half-window seeding span.
+Keep speeds0.0001–0.15 reduced pixel/declared second,1.5 reduced-pixel displacement and all other historical gates.
+Call `detect_streaks` once per frame with unchanged `STREAK_PARAMETERS`; an isolated trail does not identify a satellite.
+No prior stationary-star removal, post-result profile change, pixel interpolation or shift-and-stack activation.
+Keep native centres, common coordinates, reduced/native units, declared times and counters; a mapped position is not a new measurement.
+A cap or refusal means incomplete coverage; never translate it into absence of movers.
+EX-11-4: keep all private proposals, including cross-profile duplicates, without counting them as distinct physical objects.
+No catalogue matching, UTC/absolute-astrometry qualification, discovery claim or COM-01.
+T-11-1 checks EX-11-1 using linked synthetic inputs, hashes, pre-pixel refusals and prohibited registration fits.
+T-11-2 checks EX-11-2 with known transforms, edges and disjoint fields, without changing arrays or models.
+T-11-3 checks EX-11-3/4 through recovery of a known synthetic mover, historical controls, cap refusals and retained negative outcomes.
+Unchanged guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; no automatic retry.
+Publish tested sources before the real run; real details, manifests and reports stay in ignored `local/`.
+Google Drive guide reread; apply requirement/test traceability and accessible FR/EN writing without claiming general compliance.
+Planned version `0.17.0-alpha.52` / `0.17.0a52`; no new `gar` command, tag or release.
+
 ## REG-10 — bounded historical registration replay, 1 January 2027
 
 Mandate: run one registration replay on eight REG-09 copies, no USB, new window or moving-object search. Google Drive guide reread.

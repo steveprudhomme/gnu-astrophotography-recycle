@@ -9,6 +9,48 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-11 — recherche bornée de passages, 1er janvier 2027
+
+Mandat : utiliser les huit copies locales et les modèles figés REG-10 ; aucun USB, catalogue externe ou nouvelle fenêtre.
+Objectif : vérifier le champ commun, puis chercher des propositions avec les profils historiques point, diffuse et streak.
+Livrables : couverture géométrique, catalogues, propositions non confirmées, refus explicites et progression privée.
+Critère de fin : chaque pose et profil possède un résultat ou un refus conservé ; aucun candidat ni succès imposé.
+Responsable : coordinateur pour science, revue et publication ; agent documentaire pour les cinq supports attribués.
+
+- [ ] REG-11-A — Publier ce plan et vérifier son commit distant avant code.
+- [ ] REG-11-B — Coordinateur : `src/gar/passage_search.py`, champ commun et recherche avec modèles figés, sans nouveau recalage.
+- [ ] REG-11-C — Coordinateur : `tests/test_passage_search.py`, géométrie connue, mobile fictif, absence de fit, refus et paramètres historiques.
+- [ ] REG-11-D — Coordinateur : `examples/passage_search_demo.py`, huit poses synthétiques et réponse connue séparée du calcul.
+- [ ] REG-11-E — Coordinateur : `examples/run_passage_search.py`, `tests/test_run_passage_search.py`, entrées scellées, chargement historique et contrôles avant/après.
+- [ ] REG-11-F — Agent documentaire : `docs/RECHERCHE-PASSAGES-BORNEE.md`, miroir EN, chapitre 117 des deux tutoriels et `docs/images/recherche-passages-bornee.svg`.
+- [ ] REG-11-G — Coordinateur : publier les sources testées, exécuter un essai réel sous garde, documenter résultats et limites, SemVer, PR et GitHub.
+
+EX-11-1 : sceller le résultat REG-10, son rejeu figé, son manifeste et le contrat REG-09 lié ; chacun≤8 Mio, total≤32 Mio.
+Vérifier leurs liens SHA-256, l'ordre des huit identités, la première référence et les sept admissions historiques.
+Les modèles figés sont des entrées explicites, jamais des réponses pour régler les nouveaux profils. Aucun nouveau détecteur stellaire ou fit.
+Vérifier les treize sources REG-10 et les sources supplémentaires de recherche, sans modifier moteurs, seuils ou plafonds.
+Ouvrir seulement les huit chemins locaux déjà sélectionnés ; conserver limites32 Mio par copie et256 Mio cumulés.
+Calculer les empreintes avant/après ; utiliser le chargeur historique, huit décodages, sans écriture sur les copies.
+EX-11-2 : réduire par moyenne2×2 historique ; conserver masques des blocs non finis/saturés et centres natifs2*x+0,5.
+Reprendre l'intersection des champs inverses et la marge16 pixels natifs du pipeline historique, sans nouveau seuil de fraction de champ.
+Une intersection vide bloque les profils multiposes ; le profil streak garde son domaine natif individuel et ses refus.
+EX-11-3 : appeler `detect_features` et `associate_tracks` avec les profils point et diffuse, paramètres `PROFILES` inchangés.
+Conserver cinq fois le bruit,500 détections maximum,100000 hypothèses, trois poses minimum et demi-fenêtre d'amorçage.
+Conserver vitesses0,0001–0,15 pixel réduit/seconde déclarée, déplacement1,5 pixel réduit et autres critères historiques.
+Appeler `detect_streaks` une fois par pose avec `STREAK_PARAMETERS` inchangés ; une traînée seule n'identifie pas un satellite.
+Ne pas supprimer préalablement les étoiles fixes, changer de profil après résultat, interpoler les pixels ou activer shift-and-stack.
+Conserver centres natifs, coordonnées communes, unités réduites/natives, temps déclarés et compteurs ; une position transformée n'est pas une nouvelle mesure.
+Un plafond ou un refus rend la couverture incomplète ; ne jamais le traduire en absence de mobiles.
+EX-11-4 : conserver toutes les propositions privées, y compris doublons entre profils, sans les compter comme objets physiques distincts.
+Ne pas comparer aux catalogues, qualifier UTC/astrométrie absolue, annoncer une découverte ou exécuter COM-01.
+T-11-1 vérifie EX-11-1 par entrées synthétiques liées, empreintes, refus avant pixels et interdiction des fits.
+T-11-2 vérifie EX-11-2 avec transformations connues, bords et champs disjoints, sans modifier les tableaux ou modèles.
+T-11-3 vérifie EX-11-3/4 par récupération d'un mobile synthétique connu, contrôles historiques, refus de plafond et résultats négatifs conservés.
+Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; aucun réessai automatique.
+Sources testées publiées avant le calcul réel ; détails réels, manifestes et rapports dans `local/` ignoré.
+Guide Google Drive relu ; traçabilité exigences/essais et rédaction accessible FR/EN appliquées sans conformité générale annoncée.
+Version prévue `0.17.0-alpha.52` / `0.17.0a52` ; aucune nouvelle commande `gar`, tag ou release.
+
 ## REG-10 — rejeu borné du recalage historique, 1er janvier 2027
 
 Mandat : exécuter un seul rejeu de recalage sur les huit copies REG-09, sans USB, nouvelle fenêtre ou recherche de mobiles. Guide Google Drive relu.
