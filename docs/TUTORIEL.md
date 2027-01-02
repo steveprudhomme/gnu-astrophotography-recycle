@@ -14207,3 +14207,146 @@ Conserver les inconnues. Cette extension demande son mandat et son plan publiés
 Le [suivi REG-12](../ROADMAP.md#reg-12--revue-visuelle-bornée-des-propositions-1er-janvier-2027) relie exigences, essais et résultats.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
 Aucune conformité générale, validation scientifique indépendante ou expérience enfant n’est annoncée.
+
+
+## 119. Poursuivre la revue par lots sans nouvelle recherche — REG-13
+
+Le [guide REG-13](REVUE-PROPOSITIONS-DIFFEREES.md) explique la reprise et les fichiers conservés.
+Une **proposition** est un signal à examiner ; elle n’est pas un objet identifié ou une découverte.
+Une **pose** est une image prise pendant une exposition.
+Un **lot** contient ici douze fiches au maximum.
+
+### 119.1. Comprendre la reprise
+
+REG-12 conserve le registre complet et les observations de son échantillon.
+REG-13 prépare les propositions dont la revue reste différée.
+Une fiche produite ne suffit pas pour déclarer ses images examinées.
+Le programme vérifie les observations antérieures, leur registre et les empreintes des planches consultées.
+Une **empreinte** résume les octets d’un fichier pour vérifier qu’il reste identique.
+Sans provenance suffisante, la reprise reste bloquée.
+
+Une **partition** répartit le travail restant sans répétition.
+Les lots sont fixés avant lecture des pixels, selon le classement historique conservé.
+Chaque lot contient au plus douze fiches ; chaque fiche garde les huit poses.
+Un seul mandat et un plan publié couvrent cette extension et ses lots successifs.
+Les seuils, moteurs et résultats historiques restent inchangés ; aucun détecteur ou ajustement n’est relancé.
+
+![Schéma fictif de la reprise : historique, lots plafonnés, huit poses, atlas et observations liées](images/revue-propositions-differees.svg)
+
+**Lire sans image.** Vérifier l’historique, fixer tous les lots, puis produire leurs vues successivement.
+Les atlas regroupent quatre fiches au maximum, avec les huit poses de chacune.
+Les notes distinguent les médias produits, les médias consultés et les inconnues.
+Le schéma ne montre aucune photographie ou conclusion réelle.
+
+### 119.2. Refaire l’exercice fictif
+
+**Prérequis.** Utiliser la racine du dépôt, PowerShell et l’environnement du [guide d’installation](../INSTALL.md).
+Si la sortie existe déjà, choisir un autre dossier neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/review_batches_demo.py --output local/reg13-review-demo
+```
+
+**Résultat attendu.** L’exercice déclare `29` propositions et simule `12` fiches déjà examinées.
+Les `17` restantes forment deux lots de `12` et `5` fiches.
+Cet historique contient des empreintes fictives, pas des preuves d’ancienne inspection réelle.
+Les copies d’une même proposition ne représentent pas autant d’objets ou de récupérations.
+
+2. Afficher le résumé.
+
+```powershell
+$summary = Get-Content -LiteralPath local/reg13-review-demo/summary.json -Raw | ConvertFrom-Json
+$summary.partition | Select-Object source_proposal_count, remaining_count | Format-List
+$summary.batches | Select-Object batch_id, generated, status, copies_unchanged | Format-Table
+```
+
+**Résultat attendu.** Les deux lots affichent `complete`, leurs nombres de fiches et des copies intactes.
+Chaque lot décode les mêmes huit images une fois ; l’exercice compte seize décodages de travail au total.
+
+3. Afficher l’empreinte de la partition.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg13-review-demo/B001/batch-plan.json
+```
+
+**Résultat attendu.** `Hash` correspond à `partition_sha256` dans `B001/result.json`, sans tenir compte des majuscules.
+`summary.json` garde toute la partition ; `B001/batch-plan.json` conserve sa copie figée avant pixels.
+Les fichiers `B001/result.json` et `B002/result.json` conservent chaque lot.
+Leur schéma est `gar-review-batch-run-1`.
+`gallery.gallery.generated_count` compte les fiches produites ; `gallery.atlases` relie leurs atlas.
+Les planches et GIF sont dans `B001/gallery/`, puis dans le dossier du lot suivant.
+Les noms `card-01.png` et `atlas-01.png` recommencent dans chaque lot.
+`coordinator_visual_review_performed=false` et `human_review_performed=false` restent des états du générateur, pas des observations ultérieures.
+Les notes de revue restent séparées.
+
+### 119.3. Lire sans inventer un mouvement
+
+Un **atlas** montre des vues réduites de plusieurs fiches.
+Les planches détaillées restent disponibles.
+Une pose sans position conservée reste visible comme contexte.
+Cela ne signifie ni absence de détection dans le catalogue, ni absence d’objet dans l’image.
+
+Les vues natives sans annotation et recalées marquées permettent de comparer signal et marqueur.
+Un marqueur qui bouge ne prouve pas que la source lumineuse bouge.
+Cadrage et contraste restent communs ; l’interpolation sert uniquement à l’affichage.
+Le GIF utilise une cadence artificielle de `700` millisecondes par pose.
+Il ne montre pas une vitesse physique réelle.
+
+1. Ouvrir chaque atlas du lot.
+
+**Résultat attendu.** Les huit poses de chaque proposition sont visibles.
+
+2. Si un détail reste ambigu, ouvrir sa planche détaillée.
+
+**Résultat attendu.** Le lecteur distingue la vue réduite de la planche consultée.
+
+3. Consigner le média, son empreinte et les inconnues.
+
+**Résultat attendu.** La note reste séparée des propositions et ne modifie aucune mesure source.
+
+Une inspection d’atlas n’est pas une lecture native pleine résolution.
+Elle ne prouve pas l’absence de mobile faible ou une identité astronomique.
+Le coordinateur Codex fournit une revue interne, pas une inspection humaine ou une validation indépendante.
+
+### 119.4. Garder les limites visibles
+
+Chaque lot conserve les plafonds : douze fiches, huit copies, quatre JSON externes et les budgets de lecture historiques.
+La surveillance reste limitée à `600` secondes et moins de `4` Gio de mémoire par lot.
+Elle exige plus de `1` Gio de RAM libre et plus de `3` Gio de disque libre.
+Les lots sont successifs ; une interruption garde sa trace, sans relance automatique.
+Les images réelles et leurs notes détaillées restent privées sous `local/` ; aucun USB ou catalogue externe n’est utilisé.
+
+**Exercice fictif exécuté.** Les deux lots produisent leurs fiches et atlas avec copies intactes.
+L’historique simulé n’est pas la preuve d’une inspection antérieure réelle.
+Un atlas et une planche ont été ouverts ; les structures des GIF gardent huit poses à `700` millisecondes.
+
+**Revue réelle par lots terminée.** Toutes les propositions différées de la fenêtre retenue ont été parcourues dans les atlas.
+La partition est couverte une fois, sans reprendre l’échantillon REG-12 déjà examiné.
+La revue concerne des vues réduites ; les planches détaillées restent disponibles, sans toutes être déclarées ouvertes.
+À la résolution consultée, aucun mobile naturel distinct n’est établi.
+Les contextes montrent sources compactes ou voisines persistantes, bruit et variations de contraste.
+Des structures linéaires restent non identifiées ; aucun nouvel objet ou candidat distinct n’est annoncé.
+Une absence de mobile faible n’est pas démontrée.
+
+Les notes privées du coordinateur Codex sont liées aux atlas et restent séparées des propositions sources.
+Elles ne constituent ni une inspection humaine ni une validation indépendante.
+Copies, JSON, modèles, décisions sources, seuils et plafonds restent intacts.
+Aucun nouveau détecteur, ajustement, accès USB ou réseau d’analyse.
+Un lancement a été refusé avant les FITS à cause des retours de ligne du manifeste intégré.
+Leurs octets exacts ont été conservés, sans changer la partition ou les paramètres ; la trace reste disponible.
+Les `574` tests passent ; un avertissement attendu concerne un FITS fictif volontairement tronqué.
+
+UTC et astrométrie absolue restent non qualifiés.
+Aucune identification, nouvelle recherche ou opération COM-01 n’est annoncée.
+
+**Suite proposée REG-14, non exécutée.** Préparer un contrôle positif naturel sur la fenêtre locale de comète connue.
+Un **contrôle positif** vérifie si la méthode retrouve un signal connu dans ses conditions prévues.
+Vérifier l’admissibilité depuis les preuves locales autorisées, puis fixer les paramètres avant l’essai.
+Aucune nouvelle requête de catalogue, lecture USB ou fouille générale n’est prévue.
+La comète n’est pas déclarée récupérée ; cette préparation demande son mandat et son plan.
+
+Le [suivi REG-13](../ROADMAP.md#reg-13--revue-des-propositions-différées-par-lots-1er-janvier-2027) relie exigences, essais et résultats.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
+Aucune conformité générale, validation indépendante ou expérience enfant n’est annoncée.

@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.53` / `0.17.0a53`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.54` / `0.17.0a54`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -17,13 +17,13 @@ Deliverables: sealed complete partition, batches of at most12 cards, sheets/GIFs
 Acceptance: every deferred proposal has a review observation or retained refusal, with explicit resolution and scope.
 This mandate covers all successive batches; no additional approval is requested between routine authorized batches.
 
-- [ ] REG-13-A — Publish this plan and verify its remote commit before coding.
-- [ ] REG-13-B — Coordinator: `src/gar/review_batches.py`, review-history validation, stable partition, display adaptation and atlases.
-- [ ] REG-13-C — Coordinator: `tests/test_review_batches.py`, exhaustive partition, no duplicates, incomplete history, caps and view provenance.
-- [ ] REG-13-D — Coordinator: `examples/review_batches_demo.py`, entirely fictional declared history and multiple batches without detection or fitting.
-- [ ] REG-13-E — Coordinator: `examples/run_review_batch.py`, `tests/test_run_review_batch.py`, four bounded JSON inputs and one explicit batch per monitored run.
-- [ ] REG-13-F — Documentation agent: `docs/REVUE-PROPOSITIONS-DIFFEREES.md`, English mirror, chapter119 in both tutorials and `docs/images/revue-propositions-differees.svg`.
-- [ ] REG-13-G — Coordinator: publish tested sources, run batches, inspect atlases, retain notes, FR/EN outcome, SemVer, PR and GitHub.
+- [x] REG-13-A — Publish this plan and verify its remote commit before coding.
+- [x] REG-13-B — Coordinator: `src/gar/review_batches.py`, review-history validation, stable partition, display adaptation and atlases.
+- [x] REG-13-C — Coordinator: `tests/test_review_batches.py`, exhaustive partition, no duplicates, incomplete history, caps and view provenance.
+- [x] REG-13-D — Coordinator: `examples/review_batches_demo.py`, entirely fictional declared history and multiple batches without detection or fitting.
+- [x] REG-13-E — Coordinator: `examples/run_review_batch.py`, `tests/test_run_review_batch.py`, four bounded JSON inputs and one explicit batch per monitored run.
+- [x] REG-13-F — Documentation agent: `docs/REVUE-PROPOSITIONS-DIFFEREES.md`, English mirror, chapter119 in both tutorials and `docs/images/revue-propositions-differees.svg`.
+- [x] REG-13-G — Coordinator: publish tested sources, run batches, inspect atlases, retain notes, FR/EN outcome, SemVer, PR and GitHub.
 
 EX-13-1: seal four JSON inputs: frozen REG-11 search, REG-12 result, REG-12 observations and copy contract; each≤8 MiB, total≤32 MiB.
 The new manifest retains the exact REG-12 manifest text to check its hash binding without a fifth external file.
@@ -50,6 +50,24 @@ Publish tested sources before real reads; real details/media remain private in `
 No change to engines, models, thresholds, caps or old results; no catalogue, new window, shift-and-stack or COM-01.
 Google Drive guide reread; linked requirements/tests and accessible illustrated FR/EN tutorial, without invented general compliance or beginner trials.
 Planned version `0.17.0-alpha.54` / `0.17.0a54`; no new `gar` command, tag or release.
+
+## REG-13: outcome and next gate
+
+**All previously deferred proposals now have an observation linked to their atlas.**
+The sealed partition was processed in successive batches of at most twelve cards, without new detection or fitting.
+All eight epochs remain in each card; inspected atlases are reduced-resolution views.
+No distinct natural mover is established at this resolution. Ambiguities remain retained, without automatic rejection.
+This internal Codex review is neither human inspection, full native-resolution inspection nor independent validation.
+Copies, models, JSON inputs, sources, parameters, thresholds and caps remain intact.
+574 targeted and historical tests pass; one expected warning concerns a deliberately truncated fictional FITS.
+An initial launch was refused before pixels: the embedded prior manifest had normalized line endings.
+Exact text was restored without changing partition or parameters; the refusal trace remains retained.
+Real observations and media stay private. No USB, catalogue, new window, shift-and-stack or COM-01.
+See the [illustrated REG-13 guide](docs/en/REVUE-PROPOSITIONS-DIFFEREES.md) and tutorial chapter 119.
+
+**Proposed REG-14, not executed:** prepare a natural positive control on the already documented local comet window.
+Check eligibility, available evidence and frozen parameters before a separate recovery trial.
+This proposal authorizes no new external query, USB read or general survey.
 
 ## REG-12 — bounded visual proposal review, 1 January 2027
 
@@ -108,10 +126,7 @@ Private observations are separate from the frozen registry; no source result is 
 No USB, catalogue, new detection, fit, identification, shift-and-stack or COM-01.
 Real media and detailed conclusions stay private; the [illustrated REG-12 guide](docs/en/REVUE-VISUELLE-PROPOSITIONS.md) and chapter 118 use a fictional exercise.
 
-**Proposed REG-13, not executed:** extend visual review to deferred proposals, in batches of at most 12 cards.
-Fix each batch's membership before reading pixels and retain observations, unknowns and refusals.
-Do not rerun detectors, change thresholds or confuse review with identification.
-A separate mandate and plan must precede these batches; no new window or external identification is authorized here.
+**REG-13 delivered above:** deferred proposals reviewed at atlas level; no identification established.
 
 ## REG-11 — bounded passage search, 1 January 2027
 
@@ -764,7 +779,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-12 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-13 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

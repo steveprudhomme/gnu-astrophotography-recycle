@@ -4,6 +4,14 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.54 — deferred proposal review, 1 January 2027
+
+- Add exhaustive partition, disjoint batches of at most twelve cards and reduced-resolution atlases.
+- Record observations for all deferred proposals; retain ambiguities and private media, without an established distinct natural mover.
+- Preserve engines, thresholds, caps, models, copies and historical results; no detector, fit, USB, catalogue or COM-01.
+- Pass 574 targeted and historical tests; document exact embedded-manifest line-ending checks.
+- Add illustrated FR/EN guide and chapter 119; preserve all 118 previous chapters. No tag or release.
+
 ## 0.17.0-alpha.53 — bounded visual review, 1 January 2027
 
 - Add a separate registry and pre-pixel selection, with exact shared-detection records and descriptive neighbours without a new gate.

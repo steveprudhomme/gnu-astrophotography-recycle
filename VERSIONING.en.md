@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-13: `0.17.0-alpha.54` / `0.17.0a54`.** Disjoint capped batches, deferred proposals reviewed on reduced atlases, without new detection or measurement. 574 tests pass; parameters, sources and copies preserved. FR/EN guide and chapter 119. No tag or release.
+
+
 **REG-12: `0.17.0-alpha.53` / `0.17.0a53`.** Separate registry and visual review, without new detection or measurement. Sample inspected, other proposals deferred; unidentified trace, no distinct natural mover established. 547 tests pass. Eight-epoch cards and artificial cadence, sources and caps preserved. FR/EN guide and chapter 118; no tag or release.
 
 **REG-11: `0.17.0-alpha.52` / `0.17.0a52`.** Separate bounded search with frozen REG-10 models and no new registration fit. Three historical profiles complete on real copies; previously recorded proposals reproduced, no new distinct signal established. 489 tests pass. Sources, thresholds, caps and copies preserved. FR/EN guide and chapter 117; no tag or release.
