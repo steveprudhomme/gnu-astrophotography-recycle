@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.51](VERSION)**, Python equivalent `0.17.0a51`.
+**Development version: [0.17.0-alpha.52](VERSION)**, Python equivalent `0.17.0a52`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -39,6 +39,8 @@ The [writing rules](docs/en/REDACTION-ACCESSIBLE.md) guide new pages.
 [REG-09 replay contract](docs/en/CONTRAT-REJEU-LOCAL.md): eight copies and their headers checked; contract sealed, registration not executed.
 
 [REG-10 registration replay](docs/en/REJEU-RECALAGE-HISTORIQUE.md): seven relative registrations accepted on eight real copies; historical models reproduced exactly. No moving-object search.
+
+[REG-11 passage search](docs/en/RECHERCHE-PASSAGES-BORNEE.md): three historical profiles executed; previously recorded proposals reproduced, no new distinct signal established.
 
 ## Start with synthetic data
 
@@ -71,11 +73,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 1 January 2027 from the sources of the displayed version:
 
 ```text
-0.17.0a51
+0.17.0a52
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.51`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.52`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

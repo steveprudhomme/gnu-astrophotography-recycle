@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.52 — bounded passage search, 1 January 2027
+
+- Add a separate search on eight verified copies using frozen REG-10 models, without a new registration fit.
+- Retain common coverage, masks, three historical profiles and all thresholds/caps; no shift-and-stack or catalogue.
+- Complete all three real searches; reproduce previously recorded proposals, with no new distinct signal established.
+- Preserve copies, inputs, engines and old results; keep real details and proposals private.
+- Pass 489 targeted and historical tests, including a synthetic mover oracle, decode counts and historical-pipeline comparison.
+- Add illustrated FR/EN guide and chapter 117; preserve all 116 previous chapters.
+- Retain refusals and progress; UTC, absolute astrometry and identity remain unqualified. No USB, COM-01, tag or release.
+
 ## 0.17.0-alpha.51 — bounded historical registration replay, 1 January 2027
 
 - Replay historical stellar detection and registration on one window of eight verified copies.

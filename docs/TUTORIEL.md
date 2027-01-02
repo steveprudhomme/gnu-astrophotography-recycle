@@ -13963,3 +13963,108 @@ Cet essai exige un nouveau mandat et un plan publié ; aucune recherche supplém
 Le [suivi REG-10](../ROADMAP.md#reg-10--rejeu-borné-du-recalage-historique-1er-janvier-2027) conserve les critères et la prochaine porte.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent dans les deux langues.
 Aucune conformité d’accessibilité, validation scientifique indépendante ou expérience enfant n’est annoncée.
+
+
+# 117. Chercher des passages dans huit poses — REG-11
+
+**But.** Chercher des propositions de passage dans la fenêtre locale dont REG-10 a vérifié le recalage relatif.
+Le [guide REG-11](RECHERCHE-PASSAGES-BORNEE.md) donne les termes, paramètres, limites et pistes de dépannage.
+Une **proposition** reste un signal à examiner, pas un objet identifié ou une découverte.
+
+## 117.1 Comprendre le parcours
+
+Les **modèles figés** sont les rotations et déplacements conservés après REG-10.
+Ils fournissent le repère commun sans nouvel ajustement stellaire.
+Les huit copies et leur ordre restent inchangés.
+
+![Schéma fictif : huit copies et modèles figés, champ commun, trois profils historiques, résultats et refus conservés](images/recherche-passages-bornee.svg)
+
+**Sans image.** Le programme vérifie les copies et décode chacune une fois.
+La moyenne de blocs `2 × 2` conserve les blocs invalides masqués.
+Le **champ commun** est l’intersection géométrique des images, avec une marge de `16` pixels natifs.
+Les profils `point` et `diffuse` relient des centres dans cette zone.
+Le profil `streak` cherche des segments dans chaque pose.
+Les propositions, les recherches terminées sans proposition et les refus restent séparés.
+
+Un **pixel natif** appartient au repère d’origine ; un pixel réduit réunit un bloc `2 × 2`.
+Une distance de `1,5` pixel réduit vaut `3` pixels natifs.
+Le centre réduit `(x, y)` correspond au centre natif `(2*x + 0.5, 2*y + 0.5)`.
+Les centres sont transformés analytiquement ; les pixels ne sont pas interpolés.
+Une position transformée ne constitue pas une nouvelle mesure indépendante.
+
+## 117.2 Refaire l’exercice fictif
+
+**Prérequis.** Une copie locale du dépôt, PowerShell et l’environnement Python du [guide d’installation](../INSTALL.md).
+Utiliser la racine du dépôt comme dossier de départ.
+Le dossier de sortie doit être neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/passage_search_demo.py --output local/reg11-passage-demo
+```
+
+**Résultat attendu.** Huit poses entièrement synthétiques servent aux fonctions historiques de recherche.
+Aucune photographie de l’utilisateur ne sert à l’exercice.
+La réponse connue reste séparée ; `truth.json` est écrit après la prédiction.
+
+2. Afficher un résumé du résultat.
+
+```powershell
+$result = Get-Content -LiteralPath local/reg11-passage-demo/search/result.json -Raw | ConvertFrom-Json
+$result.search | Select-Object status, proposal_count, search_complete, stellar_detector_calls, registration_fit_calls
+```
+
+**Résultat attendu.** Le résumé affiche `complete`, `1`, `True`, `0` et `0` pour cet exercice fictif vérifié.
+Le résultat complet garde aussi le champ commun et les états de chaque profil.
+Une recherche incomplète ne devient pas un résultat négatif complet.
+
+3. Afficher l’empreinte du résultat figé.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg11-passage-demo/search/search.json
+```
+
+**Résultat attendu.** Le champ `Hash` correspond à `search_sha256` dans le résultat complet, sans tenir compte des majuscules.
+Le fichier `search/progress.json` conserve les étapes enregistrées.
+
+## 117.3 Comprendre les résultats et limites
+
+Les seuils restent à cinq fois le bruit selon les statistiques historiques de chaque profil.
+Les plafonds restent `500` positions par pose et `100000` hypothèses.
+L’association exige au moins trois poses et une paire d’amorçage couvrant la moitié de la durée totale.
+Une **paire d’amorçage** fournit le premier trajet essayé.
+Les autres vitesses, distances, filtres et règles restent ceux du guide.
+
+Un plafond atteint signifie une recherche incomplète, pas une absence d’objet.
+Un champ commun vide bloque les profils multiposes ; les résultats individuels `streak` restent distincts.
+Une traînée peut venir d’un satellite, d’un avion ou d’un artefact.
+Un **artefact** est un signal produit par l’image ou le traitement.
+
+**Bilan fictif exécuté.** Les trois profils terminent ; une proposition `point` correspond au point connu dans les huit poses.
+Les profils `diffuse` et `streak` ne proposent rien dans cet exercice.
+L’écart maximal à la réponse connue reste inférieur à `0,14` pixel natif.
+Le point artificiel est placé loin des étoiles ; cette scène favorable ne mesure pas la sensibilité réelle.
+
+**Bilan réel limité terminé.** Les trois recherches historiques ont terminé ; des propositions non confirmées restent dans les rapports privés.
+Elles ne sont pas présentées comme des objets identifiés ou des découvertes.
+Les propositions reproduisent celles déjà enregistrées pour cette fenêtre ; aucun nouveau signal distinct n’est établi.
+La vérification des JSON a contrôlé le champ commun, les coordonnées et les résidus, sans nouvelle lecture des FITS.
+Les copies et les entrées JSON restent intactes, sans nouveau détecteur stellaire ou ajustement de recalage.
+Seuils, moteurs et plafonds restent inchangés ; les `489` tests ciblés et historiques passent.
+Une récupération synthétique vérifie un cas logiciel ; elle ne qualifie pas seule les photographies réelles.
+Les rapports et renseignements d’observation réels restent privés sous `local/`.
+Les copies sont lues, jamais modifiées ; aucun USB ou catalogue externe n’est utilisé.
+
+UTC désigne le temps universel coordonné ; il reste non qualifié.
+L’**astrométrie absolue** relie des positions aux coordonnées célestes ; elle reste aussi non qualifiée.
+Aucune addition décalée, identification physique ou exécution COM-01 n’appartient à cette étape.
+Une proposition nécessite une revue avant toute conclusion scientifique.
+
+**Suite proposée REG-12, non exécutée.** Examiner les propositions figées, leurs traces antérieures et les artefacts possibles dans une revue visuelle bornée.
+Ne pas relancer le détecteur, changer les seuils ou identifier les objets.
+Cette suite demande son propre mandat et plan publié.
+
+Le [suivi REG-11](../ROADMAP.md#reg-11--recherche-bornée-de-passages-1er-janvier-2027) conserve exigences, essais et prochaine porte.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
+Aucune conformité générale, validation scientifique indépendante ou expérience enfant n’est annoncée.

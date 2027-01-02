@@ -5,9 +5,71 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.51` / `0.17.0a51`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.52` / `0.17.0a52`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-11 — recherche bornée de passages, 1er janvier 2027
+
+Mandat : utiliser les huit copies locales et les modèles figés REG-10 ; aucun USB, catalogue externe ou nouvelle fenêtre.
+Objectif : vérifier le champ commun, puis chercher des propositions avec les profils historiques point, diffuse et streak.
+Livrables : couverture géométrique, catalogues, propositions non confirmées, refus explicites et progression privée.
+Critère de fin : chaque pose et profil possède un résultat ou un refus conservé ; aucun candidat ni succès imposé.
+Responsable : coordinateur pour science, revue et publication ; agent documentaire pour les cinq supports attribués.
+
+- [x] REG-11-A — Publier ce plan et vérifier son commit distant avant code.
+- [x] REG-11-B — Coordinateur : `src/gar/passage_search.py`, champ commun et recherche avec modèles figés, sans nouveau recalage.
+- [x] REG-11-C — Coordinateur : `tests/test_passage_search.py`, géométrie connue, mobile fictif, absence de fit, refus et paramètres historiques.
+- [x] REG-11-D — Coordinateur : `examples/passage_search_demo.py`, huit poses synthétiques et réponse connue séparée du calcul.
+- [x] REG-11-E — Coordinateur : `examples/run_passage_search.py`, `tests/test_run_passage_search.py`, entrées scellées, chargement historique et contrôles avant/après.
+- [x] REG-11-F — Agent documentaire : `docs/RECHERCHE-PASSAGES-BORNEE.md`, miroir EN, chapitre 117 des deux tutoriels et `docs/images/recherche-passages-bornee.svg`.
+- [x] REG-11-G — Coordinateur : publier les sources testées, exécuter un essai réel sous garde, documenter résultats et limites, SemVer, PR et GitHub.
+
+EX-11-1 : sceller le résultat REG-10, son rejeu figé, son manifeste et le contrat REG-09 lié ; chacun≤8 Mio, total≤32 Mio.
+Vérifier leurs liens SHA-256, l'ordre des huit identités, la première référence et les sept admissions historiques.
+Les modèles figés sont des entrées explicites, jamais des réponses pour régler les nouveaux profils. Aucun nouveau détecteur stellaire ou fit.
+Vérifier les treize sources REG-10 et les sources supplémentaires de recherche, sans modifier moteurs, seuils ou plafonds.
+Ouvrir seulement les huit chemins locaux déjà sélectionnés ; conserver limites32 Mio par copie et256 Mio cumulés.
+Calculer les empreintes avant/après ; utiliser le chargeur historique, huit décodages, sans écriture sur les copies.
+EX-11-2 : réduire par moyenne2×2 historique ; conserver masques des blocs non finis/saturés et centres natifs2*x+0,5.
+Reprendre l'intersection des champs inverses et la marge16 pixels natifs du pipeline historique, sans nouveau seuil de fraction de champ.
+Une intersection vide bloque les profils multiposes ; le profil streak garde son domaine natif individuel et ses refus.
+EX-11-3 : appeler `detect_features` et `associate_tracks` avec les profils point et diffuse, paramètres `PROFILES` inchangés.
+Conserver cinq fois le bruit,500 détections maximum,100000 hypothèses, trois poses minimum et demi-fenêtre d'amorçage.
+Conserver vitesses0,0001–0,15 pixel réduit/seconde déclarée, déplacement1,5 pixel réduit et autres critères historiques.
+Appeler `detect_streaks` une fois par pose avec `STREAK_PARAMETERS` inchangés ; une traînée seule n'identifie pas un satellite.
+Ne pas supprimer préalablement les étoiles fixes, changer de profil après résultat, interpoler les pixels ou activer shift-and-stack.
+Conserver centres natifs, coordonnées communes, unités réduites/natives, temps déclarés et compteurs ; une position transformée n'est pas une nouvelle mesure.
+Un plafond ou un refus rend la couverture incomplète ; ne jamais le traduire en absence de mobiles.
+EX-11-4 : conserver toutes les propositions privées, y compris doublons entre profils, sans les compter comme objets physiques distincts.
+Ne pas comparer aux catalogues, qualifier UTC/astrométrie absolue, annoncer une découverte ou exécuter COM-01.
+T-11-1 vérifie EX-11-1 par entrées synthétiques liées, empreintes, refus avant pixels et interdiction des fits.
+T-11-2 vérifie EX-11-2 avec transformations connues, bords et champs disjoints, sans modifier les tableaux ou modèles.
+T-11-3 vérifie EX-11-3/4 par récupération d'un mobile synthétique connu, contrôles historiques, refus de plafond et résultats négatifs conservés.
+Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; aucun réessai automatique.
+Sources testées publiées avant le calcul réel ; détails réels, manifestes et rapports dans `local/` ignoré.
+Guide Google Drive relu ; traçabilité exigences/essais et rédaction accessible FR/EN appliquées sans conformité générale annoncée.
+Version prévue `0.17.0-alpha.52` / `0.17.0a52` ; aucune nouvelle commande `gar`, tag ou release.
+
+## REG-11 : résultat et prochaine porte
+
+**Les trois recherches historiques se terminent sur les huit copies locales vérifiées.**
+Les profils point, diffuse et streak conservent leurs résultats, domaines et limites.
+Les propositions reproduisent celles déjà enregistrées pour cette fenêtre ; aucun nouveau signal distinct n'est établi.
+Ce sont des propositions à examiner, pas des objets physiques distincts, des identifications ou des découvertes.
+Huit décodages sont conservés ; aucun nouveau détecteur stellaire, fit, profil, seuil ou plafond n'a été utilisé.
+Copies, modèles figés et entrées JSON restent intacts ; les preuves et détails réels restent privés.
+489 tests ciblés et historiques passent, dont un contrôle de compatibilité avec le pipeline historique sur images fictives.
+Les coordonnées, résidus et anciens enregistrements ont aussi été comparés depuis les JSON figés, sans rouvrir les FITS.
+Un lancement a été refusé avant le programme et les FITS, à cause d'un chemin de sortie relatif dans la garde.
+Le chemin de lancement absolu a été corrigé ; le calcul scientifique a été exécuté une fois, sans adaptation des paramètres.
+Aucun USB, réseau d'analyse, catalogue, rééchantillonnage, shift-and-stack ou COM-01 ; UTC et astrométrie absolue restent non qualifiés.
+Voir le [guide illustré REG-11](docs/RECHERCHE-PASSAGES-BORNEE.md) et le chapitre 117 du tutoriel.
+
+**Suite proposée REG-12, non exécutée :** examiner les propositions figées et les signaux historiques dans une revue visuelle bornée.
+Distinguer associations trompeuses, artefacts, recouvrements et passages possibles, en conservant les inconnues et les refus.
+Fixer le périmètre et les critères de revue avant lecture des images ; aucun réglage, nouveau calcul général ou objet confirmé requis.
+Un mandat et un plan distincts doivent précéder cette revue ; aucune identification externe n'est autorisée ici.
 
 ## REG-10 — rejeu borné du recalage historique, 1er janvier 2027
 
@@ -61,9 +123,9 @@ Aucune recherche de mobiles, interpolation de pixels, consultation de catalogue 
 Ce résultat qualifie le recalage stellaire relatif de cette fenêtre, pas UTC, l’astrométrie absolue ou un objet naturel.
 Voir le [guide illustré REG-10](docs/REJEU-RECALAGE-HISTORIQUE.md) et le chapitre 116 du tutoriel.
 
-**Suite proposée REG-11, non exécutée :** vérifier le champ commun et réaliser une recherche bornée de passages sur cette fenêtre.
-Fixer avant calcul modèles d’entrée, profils de recherche historiques, masques et critères ; conserver refus et candidatures non confirmées.
-Un mandat et un plan distincts doivent précéder cette recherche ; aucune fouille générale ou identification externe n’est autorisée ici.
+**REG-11 autorisé puis livré ci-dessus :** trois recherches terminées ; les propositions reproduisent les signaux déjà enregistrés.
+Le plan publié fixe modèles d’entrée, profils historiques, masques et critères ; les refus et propositions non confirmées sont conservés.
+La livraison ne couvre aucune fouille générale ou identification externe.
 
 ## REG-09 — vérifier les copies et sceller le rejeu, 1er janvier 2027
 
@@ -600,7 +662,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-10 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-11 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.
