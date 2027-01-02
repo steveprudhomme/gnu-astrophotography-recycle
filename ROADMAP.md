@@ -9,6 +9,32 @@ Le périmètre initial comprend aussi la photométrie, les étoiles variables et
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
+## REG-18-G — surveillance du vrai processus, 1er janvier 2027
+
+Nouveau mandat limité après le point de quota : réparer la surveillance, sans image ni rejeu de conception/réserve.
+Le compteur est déjà à 50 % restant ; cette reprise explicite couvre seulement REG-18-G et sa publication.
+Guide Google Drive relu ; préserver les anciens résultats, le verrou réservé et les moteurs scientifiques.
+
+- [ ] G-A — Publier ce plan et vérifier le commit distant avant code.
+- [ ] G-B — Coordinateur : `src/gar/process_guard.py`, groupe Windows créé avant démarrage, identité du vrai processus et mesures mémoire.
+- [ ] G-C — Coordinateur : adapter uniquement la surveillance dans `examples/stellar_experiment_demo.py` ; nouveaux essais scientifiques toujours bloqués.
+- [ ] G-D — Coordinateur : `examples/process_guard_demo.py`, `tests/test_process_guard.py`, essais sans images et arrêt de tout le groupe.
+- [ ] G-E — Agent documentaire : `docs/SURVEILLANCE-PROCESSUS.md`, miroir EN, chapitre 125 FR/EN, `docs/images/surveillance-processus.svg`.
+- [ ] G-F — Coordinateur : bilan, MD concernés, version `0.17.0-alpha.60` / `0.17.0a60`, revue et mise à jour de la PR 103.
+
+EX-G-1 : créer un groupe de processus Windows avec fermeture entraînant l'arrêt des membres, avant de libérer le lanceur suspendu.
+Identifier le processus Python par échange lié au lancement ; vérifier son appartenance au groupe avant toute tâche.
+Maintenir la surveillance jusqu'à une mesure finale, y compris pour une tâche courte ; refuser identité absente ou douteuse.
+EX-G-2 : conserver exactement 600 s, mémoire résidente < 4 Gio, RAM libre > 1 Gio et disque libre > 3 Gio.
+Conserver l'intervalle de 0,1 s ; distinguer mesures échantillonnées et limite matérielle stricte, qui n'est pas garantie.
+Arrêter tout le groupe sur dépassement, erreur de mesure ou exception ; vérifier l'absence de processus restant.
+EX-G-3 : tester une allocation fictive de 64 Mio, une fin normale, une erreur et un arrêt réel sur mesure de dépassement simulée.
+Les simulations conservent les limites de production ; ne pas allouer 4 Gio pour provoquer le refus.
+T-G-1 vérifie identité, hausse de mémoire observée, fermeture, refus et conservation des sources/rapports historiques.
+Critère de fin : correctif et preuves sans images ; aucune validation rétroactive de la mémoire des seize essais REG-18.
+Ne pas générer/lire d'image, appeler détecteur/fit, relancer la réserve, retirer son verrou ou accéder à l'USB.
+Les lancements scientifiques restent suspendus après cette livraison ; aucune nouvelle autorisation scientifique implicite.
+
 ## REG-18 — comparaison stellaire fictive, 1er janvier 2027
 
 Mandat : appliquer le protocole REG-17 sur ses scènes fictives, sans FITS réel, USB ou catalogue.

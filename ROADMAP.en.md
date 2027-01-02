@@ -9,6 +9,32 @@ The initial scope also includes photometry, variable stars and scientific export
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
+## REG-18-G — actual-process monitoring, 1 January 2027
+
+New bounded mandate after the quota checkpoint: repair monitoring, without images or design/reserved replay.
+The counter is already at 50% remaining; this explicit resumption covers only REG-18-G and publication.
+Google Drive guide reread; preserve earlier results, the reserved lock and scientific engines.
+
+- [ ] G-A — Publish this plan and verify the remote commit before coding.
+- [ ] G-B — Coordinator: `src/gar/process_guard.py`, Windows group created before startup, actual-process identity and memory readings.
+- [ ] G-C — Coordinator: change monitoring only in `examples/stellar_experiment_demo.py`; keep new scientific trials blocked.
+- [ ] G-D — Coordinator: `examples/process_guard_demo.py`, `tests/test_process_guard.py`, image-free checks and full-group termination.
+- [ ] G-E — Documentation agent: `docs/SURVEILLANCE-PROCESSUS.md`, English mirror, FR/EN chapter 125, `docs/images/surveillance-processus.svg`.
+- [ ] G-F — Coordinator: outcome, affected Markdown, version `0.17.0-alpha.60` / `0.17.0a60`, review and PR 103 update.
+
+EX-G-1: create a Windows process group that stops members on close before resuming the suspended launcher.
+Identify Python through a launch-bound handshake; check group membership before any task.
+Keep monitoring until a final reading, including for short tasks; reject missing or doubtful identity.
+EX-G-2: keep exactly 600 s, resident memory < 4 GiB, free RAM > 1 GiB and free disk > 3 GiB.
+Keep the 0.1 s interval; distinguish sampled measurements from a hard hardware limit, which is not guaranteed.
+Stop the entire group on a limit, probe error or exception; verify that no process remains.
+EX-G-3: test a fictional 64 MiB allocation, normal completion, an error and real termination after a simulated over-limit reading.
+Simulations retain production limits; do not allocate 4 GiB to trigger refusal.
+T-G-1 checks identity, observed memory growth, cleanup, refusals and historical source/report preservation.
+Acceptance: correction and image-free evidence; no retroactive memory validation of the sixteen REG-18 trials.
+Do not generate/read images, call a detector/fitter, replay the reserve, remove its lock or access USB.
+Scientific launches remain suspended after delivery; no implicit new scientific authorization.
+
 ## REG-18 — fictional stellar comparison, 1 January 2027
 
 Mandate: apply the REG-17 protocol to its fictional scenes, without real FITS, USB or catalogues.
