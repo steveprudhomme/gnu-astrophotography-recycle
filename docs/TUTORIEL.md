@@ -14068,3 +14068,142 @@ Cette suite demande son propre mandat et plan publié.
 Le [suivi REG-11](../ROADMAP.md#reg-11--recherche-bornée-de-passages-1er-janvier-2027) conserve exigences, essais et prochaine porte.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
 Aucune conformité générale, validation scientifique indépendante ou expérience enfant n’est annoncée.
+
+
+# 118. Examiner les propositions sans relancer la recherche — REG-12
+
+**But.** Lire les propositions figées REG-11 et examiner un échantillon visuel limité.
+Le [guide REG-12](REVUE-VISUELLE-PROPOSITIONS.md) donne les termes, règles, limites et pistes de dépannage.
+Une **proposition** est un signal à examiner, pas un objet identifié ou une découverte.
+
+## 118.1 Comprendre la différence entre registre et revue
+
+Le **registre** conserve toutes les propositions et leurs positions.
+Une **fiche** présente les images utiles pour une proposition.
+Un registre complet ne signifie pas que toutes les fiches ont été examinées.
+La sélection visuelle est fixée avant lecture des pixels, avec `12` fiches au maximum.
+Les autres propositions restent dans le registre, avec une revue visuelle différée.
+
+![Schéma fictif : registre complet, sélection de douze fiches au maximum, huit poses par fiche et revue prudente](images/revue-visuelle-propositions.svg)
+
+**Sans image.** Les propositions et modèles restent figés.
+Le programme décrit les détections partagées, puis sélectionne les fiches selon une règle conservée.
+Les traînées passent d’abord ; viennent ensuite le nombre de poses, le résidu et l’identifiant.
+Un **résidu** est l’écart au trajet déjà calculé.
+Chaque fiche montre les huit poses, même sans position conservée pour cette proposition.
+Elle conserve les vues native sans annotation, native marquée et recalée.
+
+Les détections partagées utilisent l’identité exacte profil/pose/indice.
+Elles ne deviennent pas automatiquement un même objet physique.
+Le voisin de première pose est une description du même profil, sans nouveau seuil de distance.
+Il ne prouve ni étoile fixe, ni identité, ni faux positif.
+
+## 118.2 Refaire l’exercice fictif
+
+**Prérequis.** Une copie locale du dépôt, PowerShell et l’environnement Python du [guide d’installation](../INSTALL.md).
+Utiliser la racine du dépôt comme dossier de départ.
+Le dossier de sortie doit être neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/proposal_review_demo.py --output local/reg12-review-demo
+```
+
+**Résultat attendu.** Les images et positions sont entièrement fictives.
+Le programme ne lance aucun détecteur et ne recalcule aucun modèle.
+
+2. Afficher un résumé du résultat.
+
+```powershell
+$result = Get-Content -LiteralPath local/reg12-review-demo/review/result.json -Raw | ConvertFrom-Json
+$result | Select-Object status, decoded_frames, detector_calls, registration_fit_calls | Format-List
+$result.registry | Select-Object proposal_count, selected_proposal_ids, deferred_count | Format-List
+$result.gallery | Select-Object generated_count | Format-List
+```
+
+**Résultat attendu.** Le programme affiche `complete`, huit décodages, zéro détecteur et zéro ajustement.
+Le registre contient `3` propositions, sélectionnées dans l’ordre `P0003`, `P0002`, `P0001` ; aucune n’est différée dans cet exercice.
+La galerie contient `3` fiches produites.
+Ces positions sont fournies par l’exemple ; elles ne sont pas des sorties de détecteur.
+
+3. Afficher l’empreinte du registre figé.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg12-review-demo/review/review.json
+```
+
+**Résultat attendu.** Le champ `Hash` correspond à `registry_sha256` dans le résultat complet, sans tenir compte des majuscules.
+Le registre est figé avant lecture des pixels.
+Le fichier `review/progress.json` garde les étapes enregistrées.
+
+## 118.3 Lire les images sans inventer une mesure
+
+Une **pose** est une image prise pendant une exposition.
+Une pose sans position enregistrée reste visible comme contexte ; elle ne reçoit pas de détection inventée.
+Le **cadrage** est la région affichée autour de la proposition.
+Il reste commun aux poses ; chaque image n’est pas recentrée sur le point proposé.
+Le **contraste** rend les intensités plus lisibles et reste commun aux vues.
+
+L’**interpolation** calcule des valeurs pour dessiner une vue.
+Elle ne change ni le fichier FITS, ni la position source.
+Les cercles servent à retrouver les positions ; leur rayon n’est pas une incertitude.
+La vue native sans annotation évite de cacher le signal sous un cercle.
+
+1. Ouvrir la planche fixe avant le GIF.
+
+**Résultat attendu.** Les huit poses et les contextes sans position conservée sont visibles.
+
+2. Comparer la vue sans annotation à la vue marquée.
+
+**Résultat attendu.** Le cercle ne constitue pas la seule preuve consultée.
+
+3. Consigner les observations et les inconnues.
+
+**Résultat attendu.** La note nomme les médias consultés et laisse les positions sources intactes.
+
+Le GIF utilise une cadence artificielle de `700` millisecondes par pose.
+Cette cadence ne représente pas l’intervalle réel ou une vitesse physique.
+Un mouvement apparent doit être relu sur la planche fixe.
+Une traînée peut venir d’un satellite, d’un avion ou d’un artefact.
+Un **artefact** est un signal produit par l’image ou le traitement.
+
+## 118.4 Garder les limites et le bilan
+
+Les seuils, moteurs et plafonds historiques restent inchangés.
+La revue ne lance aucun détecteur, nouvel ajustement ou recherche temporelle.
+Les huit copies sont lues, jamais modifiées ; aucun USB ou catalogue externe n’est utilisé.
+Les rapports, images et conclusions détaillées réels restent privés sous `local/`.
+Un plafond atteint conserve un refus ; il ne permet pas d’annoncer une absence d’objet.
+
+**Exercice fictif exécuté.** Les trois fiches ont été produites et les planches examinées.
+La traînée fournie n’apparaît que dans la quatrième pose ; toutes les autres restent visibles comme contexte.
+Une source brillante reste fixe tandis que ses marqueurs fournis dérivent.
+Le point synthétique mobile reste visible dans les poses trois et six, sans position conservée dans la proposition.
+Les trois GIF contiennent huit poses à `700` millisecondes chacune ; les fichiers ont été contrôlés.
+Ces positions fournies ne démontrent pas une récupération par détecteur.
+
+**Revue réelle limitée terminée.** Les planches de l’échantillon sélectionné ont été examinées par le coordinateur Codex.
+Une trace linéaire isolée reste non identifiée.
+Les associations ponctuelles examinées restent ambiguës près de sources compactes ou voisines.
+Aucun mobile naturel distinct n’est établi ; les autres propositions restent en revue visuelle différée.
+Les copies, entrées, modèles et propositions sources restent intacts, sans nouveau détecteur ou ajustement.
+Les `547` tests logiciels passent ; un avertissement attendu concerne un FITS fictif tronqué.
+Les notes visuelles privées sont séparées du registre figé.
+Cette inspection interne par Codex n’est ni une inspection humaine, ni une validation scientifique indépendante.
+Le générateur conserve `human_review_performed=false`.
+Les GIF sont contrôlés pour leur structure et cadence ; aucune lecture animée complète n’est revendiquée.
+
+Une fiche produite n’est pas une fiche examinée.
+Une observation visuelle ne confirme pas seule une identité.
+UTC désigne le temps universel coordonné ; il reste non qualifié.
+L’**astrométrie absolue** relie des positions aux coordonnées célestes ; elle reste aussi non qualifiée.
+Aucune nouvelle recherche, identification externe ou exécution COM-01 n’appartient à cette étape.
+
+**Suite proposée REG-13, non exécutée.** Étendre la revue visuelle aux propositions différées, par lots successifs de douze fiches au maximum.
+Fixer les membres de chaque lot avant lecture, sans relancer les détecteurs ou changer les seuils et plafonds.
+Conserver les inconnues. Cette extension demande son mandat et son plan publiés.
+
+Le [suivi REG-12](../ROADMAP.md#reg-12--revue-visuelle-bornée-des-propositions-1er-janvier-2027) relie exigences, essais et résultats.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
+Aucune conformité générale, validation scientifique indépendante ou expérience enfant n’est annoncée.

@@ -5,9 +5,71 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.52` / `0.17.0a52`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.53` / `0.17.0a53`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-12 — bounded visual proposal review, 1 January 2027
+
+Mandate: review frozen REG-11 proposals on eight local copies, without a detector, fit, USB or external catalogue.
+Objective: provide visual evidence and limits to distinguish possible passages, misleading associations and artifacts.
+Deliverables: complete registry, shared-detection records, descriptive first-frame neighbours, fixed selection and private cards.
+Acceptance: every proposal retains a status; each selected card is examined or has a reasoned refusal.
+No confirmed object, new signal or automatic rejection is required. Coordinator review is internal, not independent validation.
+
+- [x] REG-12-A — Publish this plan and verify the remote commit before coding.
+- [x] REG-12-B — Coordinator: `src/gar/proposal_review.py`, JSON registry, deterministic selection and display-only sheets/GIFs without new measurements.
+- [x] REG-12-C — Coordinator: `tests/test_proposal_review.py`, synthetic motion, fixed source, sharing, missing poses and integrity.
+- [x] REG-12-D — Coordinator: `examples/proposal_review_demo.py`, entirely synthetic demonstration with supplied positions, without detection or fitting.
+- [x] REG-12-E — Coordinator: `examples/run_proposal_review.py`, `tests/test_run_proposal_review.py`, four sealed JSON inputs, eight explicit copies and integrity checks.
+- [x] REG-12-F — Documentation agent: `docs/REVUE-VISUELLE-PROPOSITIONS.md`, English mirror, chapter 118 in both tutorials and `docs/images/revue-visuelle-propositions.svg`.
+- [x] REG-12-G — Coordinator: publish tested sources, generate a guarded real gallery, inspect cards, FR/EN outcome, SemVer, PR and GitHub.
+
+EX-12-1: seal the REG-11 result, frozen search, REG-11 manifest and linked REG-09 contract; each≤8 MiB, total≤32 MiB.
+Check hashes, selection, order, eight identities, models and historical parameters; do not replace previous results.
+Preserve previous sources and parameters; open only eight explicit read-only copies, 32 MiB each and 256 MiB combined.
+Load these eight images once each using the historical loader; hash before/after and retain private evidence.
+EX-12-2: retain all proposals, positions and unconfirmed status; no fit or new temporal association.
+Describe shared detections using exact profile/frame/index identity, without merging proposals or inferring physical objects.
+For multi-frame proposals, describe the nearest same-profile detection in the first frame, in common native pixels.
+This descriptive neighbour adds no gate and proves neither a fixed star, identity nor false positive.
+EX-12-3: before reading pixels, fix at most 12 cards, preserving the historical media cap.
+Prioritize streaks by identifier; fill remaining slots by descending frame support, increasing residual and lexical identifier.
+Keep other proposals as visually deferred; ranking is neither probability nor scientific admission.
+Each card represents all eight frames, even without detection; distinguish retained detections, absent positions and context.
+Show unmarked native pixels, a marked copy and a registered view; interpolation and contrast serve display only.
+Use historical sampling functions and shared bounds; fix contrast from the first usable crop.
+GIF playback has an artificial cadence, never a physical speed. An isolated trail stays unidentified.
+EX-12-4: inspect at most twelve cards and record observations, viewed media, unknowns and cautious conclusions in `local/`.
+Keep source proposals intact. No visual observation changes thresholds or becomes an identification.
+Public tests and illustrations are fictional; real images, coordinates, times, reports and detailed conclusions remain private.
+T-12-1 checks EX-12-1 with hash links, pre-pixel refusals, no detector/fit and source preservation.
+T-12-2 checks EX-12-2/3 with synthetic oracles, order-independent selection, exact sharing, eight panels and GIFs including missing detections.
+T-12-3 checks EX-12-3/4 through actual synthetic-media rendering, integrity, display checks and registry/visual-review distinction.
+Unchanged guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; no automatic retry.
+Publish tested sources before real reads; no new detector, fit, profile, threshold, cap, catalogue, shift-and-stack or COM-01.
+Google Drive guide reread; linked requirements/tests and accessible FR/EN writing, with no invented beginner trial or general compliance.
+Planned version `0.17.0-alpha.53` / `0.17.0a53`; no new `gar` command, tag or release.
+
+## REG-12: outcome and next gate
+
+**The registry is retained and the selected sample has been visually inspected.**
+The eight copies were decoded once each, without detection, new temporal association or fitting.
+Each selected card shows eight epochs, including context without retained positions, as a static sheet and GIF.
+A linear trace is visible in one frame; its origin remains unidentified.
+Sampled point associations remain ambiguous near compact or neighbouring sources; no distinct natural mover is established.
+Other proposals remain marked as visually deferred, without a conclusion about their contents.
+The coordinator inspected PNG sheets; GIFs were checked for eight frames and artificial playback cadence.
+This internal assistant review is neither human review nor independent scientific validation.
+Private observations are separate from the frozen registry; no source result is rejected or replaced.
+547 targeted and historical tests pass. Copies, JSON inputs, models, engines, parameters, thresholds and caps remain intact.
+No USB, catalogue, new detection, fit, identification, shift-and-stack or COM-01.
+Real media and detailed conclusions stay private; the [illustrated REG-12 guide](docs/en/REVUE-VISUELLE-PROPOSITIONS.md) and chapter 118 use a fictional exercise.
+
+**Proposed REG-13, not executed:** extend visual review to deferred proposals, in batches of at most 12 cards.
+Fix each batch's membership before reading pixels and retain observations, unknowns and refusals.
+Do not rerun detectors, change thresholds or confuse review with identification.
+A separate mandate and plan must precede these batches; no new window or external identification is authorized here.
 
 ## REG-11 — bounded passage search, 1 January 2027
 
@@ -66,10 +128,8 @@ The absolute launch path was corrected; scientific computation ran once, without
 No USB, analysis network, catalogue, resampling, shift-and-stack or COM-01; UTC and absolute astrometry remain unqualified.
 See the [illustrated REG-11 guide](docs/en/RECHERCHE-PASSAGES-BORNEE.md) and tutorial chapter 117.
 
-**Proposed REG-12, not executed:** examine frozen proposals and historical signals through a bounded visual review.
-Distinguish misleading associations, artifacts, overlaps and possible passages, while retaining unknowns and refusals.
-Fix review scope and criteria before reading images; no tuning, new general computation or confirmed object is required.
-A separate mandate and plan must precede review; no external identification is authorized here.
+**REG-12 authorized and delivered above:** registry retained and visual sample inspected; observations and unconfirmed proposals stay private.
+The plan fixes the sample before images. The delivery covers neither every proposal nor external identification.
 
 ## REG-10 — bounded historical registration replay, 1 January 2027
 
@@ -662,7 +722,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-11 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-12 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

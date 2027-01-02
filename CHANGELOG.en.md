@@ -4,6 +4,15 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.53 — bounded visual review, 1 January 2027
+
+- Add a separate registry and pre-pixel selection, with exact shared-detection records and descriptive neighbours without a new gate.
+- Generate at most 12 cards with eight epochs each, explicit missing positions, unmarked/marked/aligned views and artificial-cadence GIFs.
+- Internally inspect the real sample; retain an unidentified trace, ambiguous associations and deferred proposals, without an established natural mover.
+- Keep real observations and media private; preserve copies, engines, models, parameters, thresholds, caps and historical results.
+- Pass 547 targeted and historical tests; no detector, fit, catalogue, USB, new measurement or COM-01.
+- Add illustrated FR/EN guide and chapter 118; preserve all 117 previous chapters. No tag or release.
+
 ## 0.17.0-alpha.52 — bounded passage search, 1 January 2027
 
 - Add a separate search on eight verified copies using frozen REG-10 models, without a new registration fit.
