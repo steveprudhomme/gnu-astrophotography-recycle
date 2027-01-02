@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.55](VERSION)**, Python equivalent `0.17.0a55`.
+**Development version: [0.17.0-alpha.56](VERSION)**, Python equivalent `0.17.0a56`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -48,6 +48,8 @@ The [writing rules](docs/en/REDACTION-ACCESSIBLE.md) guide new pages.
 
 [REG-14 positive control](docs/en/CONTROLE-POSITIF-COMETE.md): prerequisites checked, retained window blocked; no comet recovery evaluated.
 
+[Closely spaced frames REG-15](docs/en/POSES-COMETE-RAPPROCHEES.md): new window tried, registrations still refused for insufficient controls; no recovery.
+
 ## Start with synthetic data
 
 **Declared prerequisites.** Python **3.12 or later**, PowerShell, and installation from source on **Windows 11**.
@@ -79,11 +81,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 1 January 2027 from the sources of the displayed version:
 
 ```text
-0.17.0a55
+0.17.0a56
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.55`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.56`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

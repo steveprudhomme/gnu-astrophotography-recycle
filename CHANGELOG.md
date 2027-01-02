@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.56 — poses de comète rapprochées, 1er janvier 2027
+
+- Sélectionner les huit premières poses distinctes par heure déclarée, sans consulter les pixels ou scores.
+- Essayer les fonctions historiques sur cette fenêtre scellée ; conserver les sept refus et les contrôles insuffisants, sans récupération annoncée.
+- Préserver copies, résultats historiques, seuils et plafonds ; aucun USB, catalogue ou nouvelle recherche de mobiles.
+- Réussir 115 tests ciblés et historiques ; ajouter guide illustré FR/EN et chapitre 121, précédents chapitres conservés. Aucun tag ou release.
+
 ## 0.17.0-alpha.55 — admissibilité du contrôle comète, 1er janvier 2027
 
 - Vérifier les preuves et empreintes de la fenêtre locale conservée sans décoder les pixels.

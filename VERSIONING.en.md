@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-15: `0.17.0-alpha.56` / `0.17.0a56`.** Separate time selection and replay, unchanged gates. Closely spaced window tried, insufficient controls and refusals retained, no recovery. 115 tests pass. FR/EN guide and chapter 121, no tag/release.
+
+
 **REG-14: `0.17.0-alpha.55` / `0.17.0a55`.** Natural-control prerequisites checked; retained window blocked, no recovery executed. 85 tests pass, copies and parameters preserved, no decoding. FR/EN guide and chapter 120; no tag or release.
 
 

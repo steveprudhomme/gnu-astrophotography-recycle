@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.55` / `0.17.0a55`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.56` / `0.17.0a56`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
 
@@ -14,12 +14,12 @@ Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scien
 Mandat : sélectionner huit poses locales rapprochées, puis essayer leur recalage historique, sans USB ou catalogue.
 Critère de fin : sélection figée avant pixels, huit détections et sept recalages ou refus conservés ; aucun succès imposé.
 
-- [ ] REG-15-A — Publier ce plan et vérifier le commit distant avant code.
-- [ ] REG-15-B — Coordinateur : `src/gar/close_comet_window.py`, sélection déterministe depuis les cartes du manifeste, sans lire ses chemins externes.
-- [ ] REG-15-C — Coordinateur : `examples/run_close_comet_window.py`, `examples/close_comet_window_demo.py`, entrée scellée et rejeu distinct.
-- [ ] REG-15-D — Coordinateur : `tests/test_close_comet_window.py`, ordre, métadonnées, refus, intégrité et parcours synthétique.
-- [ ] REG-15-E — Agent documentaire : `docs/POSES-COMETE-RAPPROCHEES.md`, miroir EN, chapitre 121 FR/EN et `docs/images/poses-comete-rapprochees.svg`.
-- [ ] REG-15-F — Coordinateur : sources testées publiées avant essai réel, garde, bilan, SemVer, PR et GitHub.
+- [x] REG-15-A — Publier ce plan et vérifier le commit distant avant code.
+- [x] REG-15-B — Coordinateur : `src/gar/close_comet_window.py`, sélection déterministe depuis les cartes du manifeste, sans lire ses chemins externes.
+- [x] REG-15-C — Coordinateur : `examples/run_close_comet_window.py`, `examples/close_comet_window_demo.py`, entrée scellée et rejeu distinct.
+- [x] REG-15-D — Coordinateur : `tests/test_close_comet_window.py`, ordre, métadonnées, refus, intégrité et parcours synthétique.
+- [x] REG-15-E — Agent documentaire : `docs/POSES-COMETE-RAPPROCHEES.md`, miroir EN, chapitre 121 FR/EN et `docs/images/poses-comete-rapprochees.svg`.
+- [x] REG-15-F — Coordinateur : sources testées publiées avant essai réel, garde, bilan, SemVer, PR et GitHub.
 
 EX-15-1 : lire le seul workset local de comète déjà connu, au plus8 Mio ; ignorer les chemins source externes.
 Classer les entrées par DATE-OBS puis empreinte ; retenir les huit premières poses distinctes, sans consulter leurs pixels ou scores.
@@ -33,6 +33,21 @@ Aucune recherche de mobiles, région cible, injection, recalage faible, catalogu
 T-15-1 : sélection synthétique indépendante de l'ordre, incohérences et refus avant pixels ; T-15-2 : parcours réel des fonctions sur FITS entièrement fictifs.
 Garde inchangée : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; rapports réels privés, sans relance automatique.
 Guide Google Drive relu ; tutoriel illustré FR/EN, version prévue `0.17.0-alpha.56` / `0.17.0a56`, sans tag/release.
+
+## REG-15 : résultat et prochaine porte
+
+**La fenêtre rapprochée a été sélectionnée avant pixels puis réellement essayée ; ses recalages restent refusés.**
+Huit détections et sept essais historiques ont été conservés, sans nouvelle recherche de mobiles ou récupération de comète.
+Les erreurs médianes et percentiles 95 satisfont les limites, mais les effectifs et certaines couvertures spatiales restent insuffisants.
+Les groupes de contrôles réservés contiennent moins d'étoiles que le minimum requis ; la correspondance ne peut pas dépasser cette réserve.
+Le nombre de références seul n'est pas une preuve de capacité, car les groupes sont rapprochés séparément par le moteur.
+Copies, JSON, moteurs, modèles antérieurs, seuils et plafonds restent intacts ; aucun USB ou catalogue.
+115 tests ciblés et historiques passent. Le code 2 conserve le refus scientifique, sans arrêt de ressources.
+Les détails réels restent privés ; voir le [guide illustré REG-15](docs/POSES-COMETE-RAPPROCHEES.md) et le chapitre 121.
+
+**Suite proposée REG-16, non exécutée :** auditer depuis les centres et partitions enregistrés la capacité des contrôles avant tout autre fit.
+Conserver les critères ; documenter les options pour obtenir un catalogue stellaire suffisant sans réessais aveugles.
+Aucune modification de seuil, nouvelle sélection ou récupération n'est autorisée par cette proposition.
 
 ## REG-14 — admissibilité du contrôle positif naturel, 1er janvier 2027
 
@@ -70,9 +85,7 @@ Les seuils, plafonds, modèles et résultats historiques restent intacts. Aucun 
 85 tests ciblés et historiques passent. Les détails réels restent privés.
 Voir le [guide illustré REG-14](docs/CONTROLE-POSITIF-COMETE.md) et le chapitre 120 du tutoriel.
 
-**Suite proposée REG-15, non exécutée :** présélectionner une fenêtre locale de comète plus rapprochée dans le temps depuis le manifeste existant.
-Fixer la sélection avant tout nouveau calcul, puis examiner si sa géométrie stellaire permet un essai distinct.
-Conserver les critères historiques ; aucune nouvelle requête externe, lecture USB ou récupération implicite.
+**REG-15 livré ci-dessus :** fenêtre rapprochée essayée avec critères intacts ; recalages refusés, aucune récupération.
 
 ## REG-13 — revue des propositions différées par lots, 1er janvier 2027
 
@@ -842,7 +855,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-14 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-15 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

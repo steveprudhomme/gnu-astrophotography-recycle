@@ -5,7 +5,7 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.55` / `0.17.0a55`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.56` / `0.17.0a56`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
 
@@ -14,12 +14,12 @@ Historical engines and thresholds remain preserved. The R37 review started no ne
 Mandate: select eight closely spaced local frames, then try historical registration, without USB or catalogue.
 Acceptance: selection frozen before pixels, eight detections and seven registrations or refusals retained; no required success.
 
-- [ ] REG-15-A — Publish this plan and verify the remote commit before coding.
-- [ ] REG-15-B — Coordinator: `src/gar/close_comet_window.py`, deterministic cached-header selection, without reading external source paths.
-- [ ] REG-15-C — Coordinator: `examples/run_close_comet_window.py`, `examples/close_comet_window_demo.py`, sealed input and separate replay.
-- [ ] REG-15-D — Coordinator: `tests/test_close_comet_window.py`, ordering, metadata, refusals, integrity and synthetic pipeline.
-- [ ] REG-15-E — Documentation agent: `docs/POSES-COMETE-RAPPROCHEES.md`, English mirror, FR/EN chapter 121 and `docs/images/poses-comete-rapprochees.svg`.
-- [ ] REG-15-F — Coordinator: publish tested sources before guarded real trial, outcome, SemVer, PR and GitHub.
+- [x] REG-15-A — Publish this plan and verify the remote commit before coding.
+- [x] REG-15-B — Coordinator: `src/gar/close_comet_window.py`, deterministic cached-header selection, without reading external source paths.
+- [x] REG-15-C — Coordinator: `examples/run_close_comet_window.py`, `examples/close_comet_window_demo.py`, sealed input and separate replay.
+- [x] REG-15-D — Coordinator: `tests/test_close_comet_window.py`, ordering, metadata, refusals, integrity and synthetic pipeline.
+- [x] REG-15-E — Documentation agent: `docs/POSES-COMETE-RAPPROCHEES.md`, English mirror, FR/EN chapter 121 and `docs/images/poses-comete-rapprochees.svg`.
+- [x] REG-15-F — Coordinator: publish tested sources before guarded real trial, outcome, SemVer, PR and GitHub.
 
 EX-15-1: read only the known local comet workset, at most8 MiB; ignore external source paths.
 Order entries by DATE-OBS then hash; keep first eight distinct frames without reading pixels or scores.
@@ -33,6 +33,21 @@ No moving-object search, target region, injection, weak registration, catalogue 
 T-15-1: order-independent synthetic selection, inconsistencies and pre-pixel refusals; T-15-2: actual functions on entirely synthetic FITS.
 Unchanged guard: duration≤600 s, memory<4 GiB, free RAM>1 GiB, free disk>3 GiB; private real reports, no automatic retry.
 Google Drive guide reread; illustrated FR/EN tutorial, planned `0.17.0-alpha.56` / `0.17.0a56`, no tag/release.
+
+## REG-15: outcome and next gate
+
+**The closely spaced window was selected before pixels and actually tried; registrations remain refused.**
+Eight detections and seven historical trials were retained, without a new moving-object search or comet recovery.
+Median and 95th-percentile errors meet limits, but counts and some spatial coverage remain insufficient.
+Reserved control groups contain fewer stars than required; matched controls cannot exceed that reserve.
+Reference count alone is not a proven capacity bound because the engine matches groups separately.
+Copies, JSON inputs, engines, previous models, thresholds and caps stay intact; no USB or catalogue.
+115 targeted and historical tests pass. Exit 2 retains scientific refusal, without a resource stop.
+Real details stay private; see the [illustrated REG-15 guide](docs/en/POSES-COMETE-RAPPROCHEES.md) and chapter 121.
+
+**Proposed REG-16, not executed:** audit control capacity from saved centres and partitions before any further fitting.
+Preserve gates; document options for a sufficiently populated stellar catalogue without blind retries.
+This proposal authorizes no threshold change, new selection or recovery.
 
 ## REG-14 — natural positive-control eligibility, 1 January 2027
 
@@ -70,9 +85,7 @@ Thresholds, caps, models and historical outcomes stay intact. No detector, fit, 
 85 targeted and historical tests pass. Real details stay private.
 See the [illustrated REG-14 guide](docs/en/CONTROLE-POSITIF-COMETE.md) and tutorial chapter 120.
 
-**Proposed REG-15, not executed:** preselect a more closely spaced local comet window from the existing manifest.
-Fix selection before new computation, then examine whether its stellar geometry permits a separate trial.
-Retain historical gates; no new external query, USB read or implicit recovery.
+**REG-15 delivered above:** closely spaced window tried with unchanged gates; registrations refused, no recovery.
 
 ## REG-13 — deferred proposal review in batches, 1 January 2027
 
@@ -842,7 +855,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-14 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-15 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

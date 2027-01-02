@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.56 — closely spaced comet frames, 1 January 2027
+
+- Select the earliest eight distinct frames by declared time without consulting pixels or scores.
+- Try historical functions on this sealed window; retain seven refusals and insufficient controls, without claiming recovery.
+- Preserve copies, historical results, thresholds and caps; no USB, catalogue or new moving-object search.
+- Pass 115 targeted and historical tests; add illustrated FR/EN guide and chapter 121, earlier chapters preserved. No tag/release.
+
 ## 0.17.0-alpha.55 — comet-control eligibility, 1 January 2027
 
 - Check evidence and hashes for the retained local window without decoding pixels.
