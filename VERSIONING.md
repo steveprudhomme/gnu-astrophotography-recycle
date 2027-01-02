@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**REG-15 : `0.17.0-alpha.56` / `0.17.0a56`.** Sélection temporelle et rejeu distincts, sans seuil modifié. Fenêtre rapprochée essayée, contrôles insuffisants et refus conservés, aucune récupération. 115 tests passent. Guide FR/EN et chapitre 121, sans tag ou release.
+
+
 **REG-14 : `0.17.0-alpha.55` / `0.17.0a55`.** Admissibilité du contrôle naturel vérifiée ; fenêtre conservée bloquée, sans récupération exécutée. 85 tests passent, copies et paramètres préservés, aucun décodage. Guide FR/EN et chapitre 120 ; aucun tag ou release.
 
 

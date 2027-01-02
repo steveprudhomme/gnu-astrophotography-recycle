@@ -14434,3 +14434,95 @@ This step needs its mandate and plan before execution.
 The [REG-14 tracking section](../../ROADMAP.en.md#reg-14--natural-positive-control-eligibility-1-january-2027) links requirements, tests and outcomes.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
 No general compliance, independent validation or child experience is claimed.
+
+
+## 121. Try more closely spaced comet frames — REG-15
+
+[Complete illustrated guide](POSES-COMETE-RAPPROCHEES.md).
+
+**Goal.** Select eight closely spaced local frames before pixels, then check their historical registration.
+A frame is an image; the window is the ordered group of eight frames.
+The manifest retains header cards and local paths.
+The program orders `DATE-OBS`, then hashes; it keeps the first eight distinct frames.
+It does not choose a window by its future scores.
+An incompatibility retains a refusal, without changing selection after the outcome.
+The first frame defines the reference; it is not a successful independent control.
+
+![Fictional diagram: manifest, first eight frames, sealed selection and historical registration](../images/poses-comete-rapprochees.svg)
+
+**Read without the image.** Selection is fixed before pixels.
+Copies are checked, then eight detections and seven historical trials run.
+Every result or refusal is retained; admission does not mean a recovered comet.
+
+**Prerequisites.** Local repository, PowerShell and the [installation guide environment](../../INSTALL.en.md).
+Start at the repository root and choose a new output directory.
+
+1. Run the following demonstration.
+
+```powershell
+.venv/Scripts/python.exe -B examples/close_comet_window_demo.py --output local/reg15-window-demo
+```
+
+**Expected result.** The command completes with exit code `0` and creates a new directory containing entirely synthetic data.
+The stellar field is invented; no personal photograph supplies a background.
+The program selects eight frames from the fictional manifest, then actually runs the historical functions.
+It adds no comet and checks no natural recovery.
+
+2. Display the fictional check results.
+
+```powershell
+$result = Get-Content -LiteralPath local/reg15-window-demo/run/result.json -Raw | ConvertFrom-Json
+$result | Select-Object eligible_for_separate_recovery_trial, copies_unchanged, decoded_frames, comet_recovered, recovery_trial_executed
+$result.replay | Select-Object status, detector_calls, fit_calls, registration_passed
+```
+
+**Expected result.** Fields display `True`, `True`, `8`, `False` and `False`.
+Replay displays `registration_complete`, `8`, `7` and `True`.
+These values describe eligibility for a future trial, eight intact copies and no executed recovery.
+The first reference does not count as an independent control.
+
+3. Display the frozen replay hash.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg15-window-demo/run/replay.json
+```
+
+**Expected result.** `Hash` matches `replay_sha256` in the result, ignoring letter case.
+`run/selection.json` retains selection written before pixels.
+`run/replay.json` retains the frozen replay; `run/progress.json` retains recorded stages.
+The result schema is `gar-close-comet-run-1`.
+Exit code `2` retains registration refusal; invalid input returns code `1`.
+
+**Fictional exercise executed.** Eight stellar detections and seven registration trials complete.
+All seven models satisfy historical gates and copies remain intact.
+This success on a fictional stellar field demonstrates no comet recovery.
+
+Gates remain `20` training matches, `10` controls, median `0.75` and 95th percentile `1.5` native pixels.
+Controls occupy at least six cells and all four quadrants.
+Other historical parameters and caps stay unchanged.
+An unknown departure does not become zero.
+Limits are one window, eight frames, an `8` MiB manifest and `32` MiB per copy, `256` MiB combined.
+The guard remains `600` seconds, memory below `4` GiB, free RAM above `1` GiB and disk above `3` GiB.
+Copies stay intact; no USB, catalogue, target region, injection or moving-object search.
+Real media and details stay private; UTC and absolute astrometry remain unqualified.
+
+**Real trial completed, registration refused.** The closely spaced window was selected and sealed before pixels.
+The historical stellar detector and registration trials were executed.
+Models remain refused: training and control counts, plus their spatial coverage, do not meet the gates.
+Matched controls are present, but their count remains insufficient.
+Acceptable residual departures do not compensate for insufficient counts or coverage.
+Copies and manifest remain intact; no threshold or cap changed.
+Exit code `2` retains this expected refusal; the guard reports no resource stop.
+No moving-object profile, comet search or recovery trial was executed.
+This result does not mean the comet was searched for and missed.
+All `115` targeted and historical tests pass; they check software, not astronomical recovery.
+
+**Proposed REG-16, not executed.** Examine reserved-star counts from retained JSON and historical rules.
+Check whether available control stars can satisfy the unchanged gates.
+Do not confuse source-star partition with reference-star identity.
+This descriptive check adds no threshold and reruns no fit.
+Its mandate and plan must precede execution.
+
+The [REG-15 tracking section](../../ROADMAP.en.md#reg-15--closely-spaced-comet-window-1-january-2027) retains requirements and outcomes.
+The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
+No general compliance, independent validation or child experience is claimed.

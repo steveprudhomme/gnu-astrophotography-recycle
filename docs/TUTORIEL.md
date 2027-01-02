@@ -14430,3 +14430,95 @@ Cette étape demande son mandat et son plan avant exécution.
 Le [suivi REG-14](../ROADMAP.md#reg-14--admissibilité-du-contrôle-positif-naturel-1er-janvier-2027) relie exigences, essais et résultats.
 Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
 Aucune conformité générale, validation indépendante ou expérience enfant n’est annoncée.
+
+
+## 121. Essayer des poses de comète plus rapprochées — REG-15
+
+[Guide complet illustré](POSES-COMETE-RAPPROCHEES.md).
+
+**But.** Sélectionner avant pixels huit poses locales proches dans le temps, puis vérifier leur recalage historique.
+Une pose est une image ; la fenêtre est le groupe ordonné de huit poses.
+Le manifeste conserve les cartes d’en-tête et les chemins locaux.
+Le programme classe `DATE-OBS`, puis les empreintes ; il garde les huit premières poses distinctes.
+Il ne choisit pas la fenêtre selon ses scores futurs.
+Une incompatibilité conserve un refus, sans changement de sélection après résultat.
+La première pose définit la référence ; elle n’est pas un contrôle indépendant réussi.
+
+![Schéma fictif : manifeste, huit premières poses, sélection scellée et recalage historique](images/poses-comete-rapprochees.svg)
+
+**Lire sans image.** La sélection est fixée avant les pixels.
+Les copies sont vérifiées, puis huit détections et sept essais historiques sont exécutés.
+Chaque résultat ou refus est conservé ; admission ne signifie pas comète retrouvée.
+
+**Prérequis.** Dépôt local, PowerShell et environnement du [guide d’installation](../INSTALL.md).
+Partir de la racine du dépôt et choisir un dossier de sortie neuf.
+
+1. Lancer la démonstration suivante.
+
+```powershell
+.venv/Scripts/python.exe -B examples/close_comet_window_demo.py --output local/reg15-window-demo
+```
+
+**Résultat attendu.** La commande termine avec le code `0` et crée un nouveau dossier de données entièrement synthétiques.
+Le champ étoilé est inventé ; aucune photo personnelle ne sert de fond.
+Le programme choisit ses huit poses depuis le manifeste fictif, puis exécute réellement les fonctions historiques.
+Il n’ajoute aucune comète et ne vérifie aucune récupération naturelle.
+
+2. Afficher les résultats du contrôle fictif.
+
+```powershell
+$result = Get-Content -LiteralPath local/reg15-window-demo/run/result.json -Raw | ConvertFrom-Json
+$result | Select-Object eligible_for_separate_recovery_trial, copies_unchanged, decoded_frames, comet_recovered, recovery_trial_executed
+$result.replay | Select-Object status, detector_calls, fit_calls, registration_passed
+```
+
+**Résultat attendu.** Les champs affichent `True`, `True`, `8`, `False` et `False`.
+Le rejeu affiche `registration_complete`, `8`, `7` et `True`.
+Ces valeurs décrivent une admissibilité au futur essai, huit copies intactes et aucune récupération exécutée.
+La première référence ne compte pas comme un contrôle indépendant.
+
+3. Afficher l’empreinte du rejeu figé.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath local/reg15-window-demo/run/replay.json
+```
+
+**Résultat attendu.** Le champ `Hash` correspond à `replay_sha256` dans le résultat, sans tenir compte des majuscules.
+`run/selection.json` conserve la sélection écrite avant pixels.
+`run/replay.json` conserve le rejeu figé et `run/progress.json` ses étapes enregistrées.
+Le schéma du résultat est `gar-close-comet-run-1`.
+Le code `2` conserve un refus de recalage ; une entrée invalide rend le code `1`.
+
+**Exercice fictif exécuté.** Les huit détections stellaires et les sept essais de recalage se terminent.
+Les sept modèles satisfont les critères historiques et les copies restent intactes.
+Cette réussite sur un champ étoilé fictif ne démontre aucune récupération de comète.
+
+Les critères restent `20` ajustements, `10` contrôles, médiane `0,75` et percentile 95 `1,5` pixel natif.
+Les contrôles occupent au moins six cellules et les quatre quadrants.
+Les autres paramètres et plafonds historiques restent inchangés.
+Un écart inconnu ne devient pas nul.
+La limite est une fenêtre, huit poses, manifeste `8` Mio et copies `32` Mio chacune, `256` Mio cumulés.
+La garde reste `600` secondes, mémoire inférieure à `4` Gio, RAM libre supérieure à `1` Gio et disque supérieur à `3` Gio.
+Les copies restent intactes ; aucun USB, catalogue, région cible, injection ou recherche de mobile.
+Les médias et détails réels restent privés ; UTC et astrométrie absolue ne sont pas qualifiés.
+
+**Essai réel terminé, recalage refusé.** La fenêtre rapprochée a été sélectionnée et scellée avant pixels.
+Le détecteur stellaire et les essais de recalage historiques ont été exécutés.
+Les modèles restent refusés : les effectifs d’ajustement et de contrôle ainsi que leur répartition ne satisfont pas les critères.
+Des contrôles sont retrouvés, mais leur effectif reste insuffisant.
+Des écarts résiduels admissibles ne compensent pas un effectif ou une couverture insuffisants.
+Les copies et le manifeste restent intacts ; aucun seuil ou plafond n’a changé.
+Le code `2` conserve ce refus attendu ; la garde ne signale aucun dépassement.
+Aucun profil de mobile, recherche de comète ou essai de récupération n’a été exécuté.
+Ce résultat ne signifie pas que la comète a été cherchée puis manquée.
+Les `115` tests ciblés et historiques passent ; ils vérifient le logiciel, pas une récupération astronomique.
+
+**Suite proposée REG-16, non exécutée.** Examiner les effectifs réservés depuis les JSON conservés et les règles historiques.
+Vérifier si le nombre d’étoiles de contrôle disponibles permet de satisfaire les critères inchangés.
+Ne pas confondre partition des étoiles source et identité des étoiles de référence.
+Cette vérification descriptive n’ajoute pas de seuil et ne relance aucun ajustement.
+Son mandat et son plan doivent précéder son exécution.
+
+Le [suivi REG-15](../ROADMAP.md#reg-15--fenêtre-de-comète-rapprochée-1er-janvier-2027) conserve exigences et résultats.
+Les [règles de rédaction](REDACTION-ACCESSIBLE.md) s’appliquent aux deux langues.
+Aucune conformité générale, validation indépendante ou expérience enfant n’est annoncée.
