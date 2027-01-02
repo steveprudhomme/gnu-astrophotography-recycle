@@ -5,9 +5,63 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.60` / `0.17.0a60`. Experimental project. Updated: 2 January 2027.**
+**Version: `0.17.0-alpha.61` / `0.17.0a61`. Experimental project. Updated: 2 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-19 — two local-copy diagnostics, 2 January 2027
+
+Bounded mandate: explain missing control centres with two local copies fixed before pixels.
+This explicit resumption covers diagnostics and publication; no large survey or new reserved set.
+
+- [x] REG-19-A — Publish this plan and verify its remote commit before coding; seal local selection before pixels.
+- [x] REG-19-B — Coordinator: `src/gar/star_shortage.py`, unchanged-detector trace, rejection counts and descriptive background grid.
+- [x] REG-19-C — Coordinator: `examples/star_shortage_demo.py`, `examples/run_star_shortage.py`, fictional example and bounded real execution.
+- [x] REG-19-D — Coordinator: `tests/test_star_shortage.py`, parity, refusals, counts, mask, grid and data preservation.
+- [x] REG-19-E — Documentation agent: `docs/MANQUE-ETOILES-CONTROLE.md`, English mirror, FR/EN chapter 126 and `docs/images/manque-etoiles-controle.svg`.
+- [x] REG-19-F — Coordinator: publish tested sources before pixels, two private diagnostics, visual review, outcome, SemVer, PR and GitHub.
+
+EX-19-1: choose the first refused non-reference in REG-15 replay and the first accepted non-reference in REG-10 replay.
+Use saved report order; no selection from new outcomes or new pixel reads.
+Frames share 10 s duration, gain 80 and geometry; different filters, fields and dates remain confounders.
+Seal explicit local paths, hashes, historical centres/statistics and manifest links; do not browse source media.
+EX-19-2: read only these two FITS sequentially in the REG-18-G monitored group.
+Run one trace per frame of unchanged historical code; check centres and statistics against saved values.
+Do not repeat registration, moving-object search, injection, FWHM comparison, session, design or reserved processing.
+Keep 5 × noise, FWHM 2 reduced, 2 × 2 mean and all filters, masks, margins, isolation rules and caps.
+Pin the Photutils version and internal sources used; reject incompatible traces or missing parity.
+EX-19-3: count proposed peaks, finite values, centroid bounds, sharpness, roundness measures, margin and isolation.
+Retain individual reasons; a proposed peak is not a confirmed star.
+Measure median and dispersion on nine 3 × 3 tiles, using the same statistical clipping parameters.
+Describe background variation and global/local noise ratio; feed none of these results into detection.
+Keep one private real annotated view per frame; public figures and tests remain fictional.
+T-19-1: check traces on fictional cases, inclusive bounds, masking, ordering and absence of fitting.
+Keep the guard: duration ≤ 600 s, resident memory < 4 GiB, free RAM > 1 GiB, free disk > 3 GiB; two frames, no parallel computation.
+Acceptance: two diagnostics faithful to saved centres, or explained refusal; explicit hypotheses and limits, no required success.
+Google Drive guide reread; illustrated FR/EN tutorial, useful bilingual comments, planned `0.17.0-alpha.61` / `0.17.0a61`.
+No USB, catalogue, reserved replay or new real-media publication; old reports and lock unchanged.
+
+## REG-19: outcome and next gate
+
+**Both traces exactly reproduce saved centres and statistics.**
+The refused frame yields 28 proposed peaks, then 26 centres: one sharpness and one roundness rejection.
+Margin and isolation remove no additional centres; no pixel is masked in this frame.
+Even accepting all 28 proposals would not reach the 40 centres needed to reserve ten controls.
+These peaks already passed detector threshold, separation and border rules; they do not count all real stars.
+The accepted frame yields 365 proposals and 273 centres; rejections are preserved by stage.
+Global/median-local noise is about 1.001 in the refused case and 1.035 in the accepted case.
+At the fixed nine-tile scale, the refused case shows no strong global noise inflation.
+This observation does not exclude every local problem or establish true field density or faint-source sensitivity.
+Different filters, fields and dates prevent a causal attribution between frames.
+27 tests pass; the monitored real diagnostic completes in 1.643 s, with a 164.41 MiB observed peak and empty job.
+Two local FITS read, two diagnostic calls, no fitting, moving-object search, reserved replay or USB access.
+Engines, thresholds, caps, copies and old reports preserved; real annotated views inspected and kept private.
+See the [illustrated REG-19 guide](docs/en/MANQUE-ETOILES-CONTROLE.md) and FR/EN chapter 126.
+
+**Proposed REG-20, not executed:** search already measured local reports for a comet window able to reserve controls.
+Check counts and other criteria before proposing a trial; forty centres do not guarantee admission.
+If no window is eligible, record that limit and decide on another natural positive control or separate method.
+This proposal authorizes no threshold tuning, new image, new detector or general survey.
 
 ## REG-18-G — actual-process monitoring, 1 January 2027
 

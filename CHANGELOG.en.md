@@ -4,6 +4,16 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.61 — two-copy diagnostic, 2 January 2027
+
+### Added
+
+- Trace unchanged stellar selection on two preselected local copies; exactly reproduce saved centres and statistics.
+- Explain 28 proposed peaks to 26 centres in the refused frame; final margin/isolation filters do not cause its shortage.
+- Describe a fixed nine-tile background grid without feeding it into detection; retain filter/field/date confounders.
+- Pass 27 targeted tests and a monitored two-frame diagnostic; keep real views private and public examples fictional.
+- Add illustrated FR/EN guide and chapter 126. No fit, moving-object search, reserved replay, USB, tag or release.
+
 ## 0.17.0-alpha.60 — actual-process monitoring, 2 January 2027
 
 ### Fixed

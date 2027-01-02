@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.60](VERSION)**, Python equivalent `0.17.0a60`.
+**Development version: [0.17.0-alpha.61](VERSION)**, Python equivalent `0.17.0a61`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -58,6 +58,8 @@ The [writing rules](docs/en/REDACTION-ACCESSIBLE.md) guide new pages.
 
 [REG-18-G monitoring](docs/en/SURVEILLANCE-PROCESSUS.md): actual Windows process checked without images; historical memory evidence still incomplete, scientific trials suspended.
 
+[REG-19 diagnostic](docs/en/MANQUE-ETOILES-CONTROLE.md): two copies compared; control shortage begins before final filters, without threshold tuning.
+
 ## Start with synthetic data
 
 **Declared prerequisites.** Python **3.12 or later**, PowerShell, and installation from source on **Windows 11**.
@@ -89,11 +91,11 @@ Check the version:
 **Excerpt from real output**, version command checked on 2 January 2027 from the sources of the displayed version:
 
 ```text
-0.17.0a60
+0.17.0a61
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.60`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.61`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

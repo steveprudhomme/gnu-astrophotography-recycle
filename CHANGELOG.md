@@ -4,6 +4,16 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.61 — diagnostic de deux copies, 2 janvier 2027
+
+### Ajouté
+
+- Tracer la sélection stellaire inchangée sur deux copies locales choisies avant pixels ; reproduire exactement centres et statistiques conservés.
+- Expliquer 28 maxima proposés puis 26 centres dans la pose refusée ; marge et isolation finales ne causent pas ce manque.
+- Décrire le fond sur neuf tuiles fixes sans le réinjecter dans la détection ; conserver les facteurs confondants de filtre/champ/date.
+- Réussir 27 tests ciblés et un diagnostic surveillé de deux poses ; garder vues réelles privées et exemples publics fictifs.
+- Ajouter guide illustré FR/EN et chapitre 126. Aucun fit, recherche de mobile, rejeu de réserve, USB, tag ou release.
+
 ## 0.17.0-alpha.60 — surveillance du vrai processus, 2 janvier 2027
 
 ### Corrigé
