@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**REG-17 : `0.17.0-alpha.58` / `0.17.0a58`.** Protocole distinct d'extraction stellaire scellé, sans détecteur exécuté ni gain scientifique revendiqué. Largeur seule variable future ; seuils et plafonds historiques conservés. 76 tests passent. Guide illustré FR/EN et chapitre 123 ; aucun tag/release.
+
+
 **REG-16 : `0.17.0-alpha.57` / `0.17.0a57`.** Audit JSON des partitions et correspondances sous modèles figés ; capacité insuffisante confirmée sans changer de seuil. 88 tests passent. Guide FR/EN et chapitre 122 ; aucun FITS, fit, tag ou release.
 
 

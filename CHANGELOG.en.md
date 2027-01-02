@@ -4,6 +4,13 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.58 — stellar protocol, 1 January 2027
+
+- Seal a future fictional experiment: model width 2 versus 3 reduced pixels, all other historical parameters identical.
+- Fix four scenes, recipes, separate seeds, one-to-one measures and budgets; no image generated or detection run here.
+- Pin three sources and dependencies; reject a changed or stale contract without claiming natural recovery.
+- Pass 76 targeted and historical tests; add illustrated FR/EN guide and chapter 123, previous chapters preserved. No tag/release.
+
 ## 0.17.0-alpha.57 — control capacity, 1 January 2027
 
 - Check saved partitions, quotas and matches under frozen matrices, without reading FITS or fitting models.

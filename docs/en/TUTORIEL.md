@@ -14611,3 +14611,81 @@ The REG-17 mandate and plan must precede execution.
 
 The [REG-16 tracking section](../../ROADMAP.en.md#reg-16--saved-control-capacity-1-january-2027) retains requirements and outcomes.
 The [writing rules](REDACTION-ACCESSIBLE.md) apply to both languages.
+
+
+## 123. Prepare a protocol without running the detector
+
+**Goal.** Understand what will be compared before making trial images.
+This chapter accompanies `0.17.0-alpha.58`, Python equivalent `0.17.0a58`.
+The [REG-17 guide](PROTOCOLE-EXTRACTION-STELLAIRE.md) gives parameters and troubleshooting.
+The coordinator reread the private Google Drive guide; the [writing rules](REDACTION-ACCESSIBLE.md) still apply.
+This path targets beginners aged 10 and above with support; no child trial is claimed.
+
+### Understand the idea
+
+Imagine a magnifying glass that searches for small bright points.
+We prepare a comparison with a slightly wider magnifying glass.
+**FWHM** describes model width at half its maximum.
+It will be three reduced pixels instead of two; the threshold will stay five times noise.
+Noise is variation in the background that can resemble a weak signal.
+Changing the calculation kernel can change false alarms, even with this identical multiplier.
+
+![Synthetic conceptual diagram: only width changes in the future trial; REG-17 only writes the protocol](../images/protocole-extraction-stellaire.svg)
+
+**Read without the image.** Historical engines, filters, thresholds, caps and six gates remain preserved.
+Four future scenes will contain 64, 64, 32 and zero sources respectively, in eight 512 × 512 pixel images.
+Each scene will have distinct design and reserved seeds.
+A seed allows the same random numbers to be recreated.
+No image from these scenes is generated or viewed here.
+
+### Repeat the preparation
+
+**Prerequisites.** Use the local repository copy and its installed Python environment, in PowerShell.
+The [installation guide](../../INSTALL.en.md) explains how to prepare this environment.
+
+1. Open the repository folder in PowerShell.
+   Expected result: the `examples` and `src` folders are visible.
+2. Check that the output folder does not exist.
+
+```powershell
+Test-Path local/reg17-protocol-demo
+```
+
+   Expected result: `False` for this first build.
+3. Run the protocol build.
+
+```powershell
+.venv/Scripts/python.exe -B examples/stellar_protocol_demo.py --output local/reg17-protocol-demo
+```
+
+   Expected result: a `protocol.json` file in this fresh folder.
+4. Open the output file as text.
+
+```powershell
+Get-Content local/reg17-protocol-demo/protocol.json
+```
+
+   Expected result: the protocol parameters, scenes, measurements, budgets and pinned sources.
+
+A pinned source has a digest that helps detect a file change.
+If the folder already exists, choose another fresh folder.
+Do not replace a retained protocol to bypass a refusal.
+
+### Understand the result
+
+The program validates and writes a protocol; it detects no stars and fits no model.
+It also writes `validation.json`, with status `valid_prepared_protocol` and three source digests checked.
+The experiment, reserve-viewed, real-image and qualified-recovery flags are all `false`.
+The 76 targeted and historical tests pass; they do not measure future candidate performance.
+The protocol plans one-to-one matching with synthetic truth, within a descriptive radius of three native pixels.
+One-to-one means that a true source and a detection can be used only once.
+This historical radius is not a new admission gate.
+Future trials must retain errors, false alarms, counts and the six gates.
+They will retain historical budgets and refusals, without tuning after reserved scenes.
+
+**Outcome.** REG-17 prepares the experiment; it demonstrates no gain and recovers no comet.
+No FITS, USB, catalogue or new object is used.
+Earlier measurements and decisions stay intact.
+**Proposed REG-18, not executed here.** Implement the separate candidate and start with synthetic design scenes.
+Then retain reserved results without tuning; no real trial is authorized in this step.
+The [REG-17 plan](../../ROADMAP.en.md#reg-17--separate-stellar-extraction-protocol-1-january-2027) retains requirements.

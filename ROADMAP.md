@@ -5,9 +5,52 @@
 GNU Astrophotography Recycle réutilise les archives astronomiques du Seestar S50 pour rechercher des passages suspects et préparer des mesures traçables.
 Le périmètre initial comprend aussi la photométrie, les étoiles variables et les exports scientifiques, encore à qualifier.
 
-**Version : `0.17.0-alpha.57` / `0.17.0a57`. Projet expérimental. Mise à jour : 1er janvier 2027.**
+**Version : `0.17.0-alpha.58` / `0.17.0a58`. Projet expérimental. Mise à jour : 1er janvier 2027.**
 Priorité : obtenir une récupération naturelle vérifiable, puis traiter une séance avant d’étendre la fouille.
 Les moteurs et seuils historiques restent conservés. Aucun nouveau calcul scientifique n’a été lancé pendant la révision R37.
+
+## REG-17 — protocole distinct d'extraction stellaire, 1er janvier 2027
+
+Mandat : préparer et sceller une expérience fictive, sans exécuter un nouveau détecteur ou lire les FITS réels.
+Objectif : comparer une largeur de modèle différente, sans promettre plus d'étoiles et sans changer de seuil ou plafond.
+
+- [x] REG-17-A — Publier ce plan et vérifier son commit distant avant code.
+- [x] REG-17-B — Coordinateur : `src/gar/stellar_protocol.py`, contrat des variables et invariants ; `tests/test_stellar_protocol.py`, vérification des changements permis.
+- [x] REG-17-C — Coordinateur : `examples/stellar_protocol_demo.py`, publication locale d'un protocole JSON neuf avec sources épinglées.
+- [x] REG-17-D — Agent documentaire : `docs/PROTOCOLE-EXTRACTION-STELLAIRE.md`, miroir EN, chapitre 123 FR/EN, `docs/images/protocole-extraction-stellaire.svg`.
+- [x] REG-17-E — Coordinateur : tests, protocole figé, bilan, SemVer, PR et GitHub ; aucun essai réservé ou réel ici.
+
+EX-17-1 : conserver le moteur historique ; candidat distinct DAOStarFinder avec largeur FWHM 3 au lieu de 2 pixels réduits.
+Seule cette largeur peut varier ; garder seuil 5 × bruit, moyenne 2 × 2, saturation 65 000, marge 10 native, isolation 8 native et séparation 4 réduite.
+Conserver les filtres de forme, estimation du bruit, ordre par flux, masques et paramètres de recalage historiques.
+La statistique du filtre dépend de sa largeur ; même multiplicateur de bruit ne signifie pas même probabilité de fausse alarme.
+EX-17-2 : fixer quatre scènes fictives futures : champ riche 64 sources, sources larges 64, champ pauvre 32, bruit seul 0.
+Chaque scène utilise huit poses 512 × 512 et deux graines distinctes de conception/réserve ; aucune image générée ou consultée ici.
+Fixer les mesures futures : récupérations et faux rapprochements par appariement univoque à la vérité séparée, erreurs de centres, comptages, réserve et six critères.
+Le rayon descriptif de comparaison à la vérité est 3 pixels natifs, identique au rayon historique ; ce n'est pas une nouvelle règle d'admission.
+Conserver tous les résultats négatifs, les fonds bruit seul et les refus ; aucun réglage après les scènes réservées.
+EX-17-3 : sceller les sources, paramètres, scènes, unités et budgets dans un JSON local neuf ; refuser une modification hors largeur déclarée.
+Garde inchangée par essai futur : durée≤600 s, mémoire<4 Gio, RAM libre>1 Gio, disque libre>3 Gio ; huit poses maximum, aucun parallélisme de calcul.
+T-17-1 vérifie les invariants, variantes interdites, graines distinctes, sources épinglées et absence d'appel au détecteur/fit.
+Critère de fin : protocole reconstructible et validé, pas une amélioration scientifique démontrée.
+Guide Google Drive relu ; documentation illustrée FR/EN, version prévue `0.17.0-alpha.58` / `0.17.0a58`, sans tag/release.
+
+## REG-17 : résultat et prochaine porte
+
+**Le protocole est scellé et validé ; la comparaison des extracteurs reste à exécuter.**
+Le candidat futur ne pourra changer que la largeur du modèle : trois au lieu de deux pixels réduits.
+Les seuils, les six critères d'admission et les plafonds historiques restent identiques.
+Le même multiplicateur de bruit ne garantit pas la même probabilité de fausse alarme avec un noyau différent.
+Quatre scènes futures sont fixées : champ riche, sources larges, champ pauvre et bruit seul.
+Leurs graines de conception et de réserve, leur recette, les mesures et les budgets sont déclarés avant toute génération.
+Le JSON épingle trois sources et les versions des dépendances ; la validation refuse tout écart au contrat.
+76 tests ciblés et historiques passent. Aucun nouveau détecteur, scène réservée, FITS réel, USB ou catalogue n'est exécuté dans cette préparation.
+Aucun gain de centres fiables, recalage ou récupération naturelle n'est établi.
+Voir le [guide illustré REG-17](docs/PROTOCOLE-EXTRACTION-STELLAIRE.md) et le chapitre 123 du tutoriel.
+
+**Suite proposée REG-18, non exécutée :** implémenter le candidat distinct selon ce protocole et essayer les scènes fictives de conception.
+Conserver ensuite les résultats réservés sans ajustement ; garder les refus et les résultats négatifs.
+Cette suite n'autorise pas encore un nouvel essai sur les images réelles.
 
 ## REG-16 — capacité des contrôles enregistrés, 1er janvier 2027
 
@@ -47,9 +90,7 @@ Aucun recouvrement de référence n'est observé dans les groupes réels examin�
 Aucun FITS, USB, détecteur, fit, catalogue ou recherche de mobile ; aucune récupération naturelle qualifiée.
 Voir le [guide illustré REG-16](docs/CAPACITE-CONTROLES.md) et le chapitre 122 ; détails réels privés.
 
-**Suite proposée REG-17, non exécutée :** préparer une expérience distincte d'extraction stellaire plus riche, moteur historique conservé.
-Garder cinq fois le bruit et les six critères d'admission ; fixer les paramètres avant validation fictive réservée.
-Ne pas promettre davantage d'étoiles ou lancer de nouvel essai réel sans ce protocole ; aucune nouvelle fenêtre ou requête externe ici.
+**REG-17 livré ci-dessus :** protocole fictif scellé, aucune comparaison de détecteurs ou récupération revendiquée.
 
 ## REG-15 — fenêtre de comète rapprochée, 1er janvier 2027
 
@@ -895,7 +936,7 @@ Preuves et limites : [bilan S36](docs/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), [jour
 
 ## 3. Prochains jalons scientifiques proposés
 
-**État : REG-01 à REG-16 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
+**État : REG-01 à REG-17 livrés avec leurs limites ; les autres jalons restent proposés, non exécutés.** REG-01 possède son mandat ci-dessus ; les autres calculs nécessitent leur propre plan.
 Chaque mission commencera par un plan détaillé, committé et publié avant code, avec paramètres et critères fixés avant l’essai.
 Aucune nouvelle commande n’est annoncée ici : les commandes exactes seront définies dans ces contrats.
 Le travail utilisera les copies locales ; aucun accès USB n’est prévu.

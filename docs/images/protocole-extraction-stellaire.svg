@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1370" viewBox="0 0 720 1370" role="img" aria-labelledby="title desc">
+<title id="title">Protocole avant détection / Protocol before detection</title>
+<desc id="desc">Schéma conceptuel fictif. REG-17 fixe seulement une comparaison future : FWHM deux contre trois pixels réduits, seuil cinq fois le bruit et autres règles conservés. Quatre scènes auront des graines de conception et de réserve distinctes. Aucune image générée, aucun détecteur exécuté. Synthetic conceptual diagram. REG-17 only fixes a future comparison: FWHM two versus three reduced pixels, five-times-noise threshold and other rules preserved. Four scenes will have distinct design and reserved seeds. No image generated, no detector executed.</desc>
+<rect width="720" height="1370" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="28" y="44" font-size="28" font-weight="bold">Protocole avant détection</text><text x="28" y="82" font-size="27">Protocol before detection</text><text x="28" y="118" font-size="20">Schéma conceptuel fictif / Synthetic concept diagram</text></g>
+<rect x="26" y="150" width="668" height="190" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="46" y="186" font-size="22" font-weight="bold">1. Une variable / One variable</text>
+<text x="46" y="228" font-size="21">FWHM : 2 → 3 pixels réduits</text>
+<text x="46" y="264" font-size="21">FWHM: 2 → 3 reduced pixels</text>
+<text x="46" y="300" font-size="21">Seuil conservé : 5 × bruit / Threshold: 5 × noise</text>
+</g>
+<path d="M360 343 V364 m-7 -7 7 7 7 -7" fill="none" stroke="#214960" stroke-width="3"/>
+<rect x="26" y="370" width="668" height="190" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="46" y="406" font-size="22" font-weight="bold">2. Règles conservées / Rules preserved</text>
+<text x="46" y="448" font-size="21">Filtres, masques, marges, plafonds</text>
+<text x="46" y="484" font-size="21">Filters, masks, margins, caps</text>
+<text x="46" y="520" font-size="21">Six critères / Six gates</text>
+</g>
+<path d="M360 563 V584 m-7 -7 7 7 7 -7" fill="none" stroke="#214960" stroke-width="3"/>
+<rect x="26" y="590" width="668" height="230" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="46" y="626" font-size="22" font-weight="bold">3. Quatre scènes futures / Four future scenes</text>
+<text x="46" y="668" font-size="21">Riche / Rich: 64 · Large / Broad: 64</text>
+<text x="46" y="704" font-size="21">Pauvre / Sparse: 32 · Bruit / Noise: 0</text>
+<text x="46" y="740" font-size="21">8 images × 512 × 512 pixels natifs / native pixels</text>
+<text x="46" y="776" font-size="21">Graines distinctes / Separate seeds: design + reserve</text>
+</g>
+<path d="M360 823 V844 m-7 -7 7 7 7 -7" fill="none" stroke="#214960" stroke-width="3"/>
+<rect x="26" y="850" width="668" height="190" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="46" y="886" font-size="22" font-weight="bold">4. REG-17 : protocole seulement / protocol only</text>
+<text x="46" y="928" font-size="21">JSON + sources épinglées / pinned sources</text>
+<text x="46" y="964" font-size="21">Aucune image créée / No image created</text>
+<text x="46" y="1000" font-size="21">Aucun détecteur lancé / No detector run</text>
+</g>
+<path d="M360 1043 V1064 m-7 -7 7 7 7 -7" fill="none" stroke="#214960" stroke-width="3"/>
+<rect x="26" y="1070" width="668" height="245" rx="12" fill="white" stroke="#214960" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#10283f"><text x="46" y="1106" font-size="22" font-weight="bold">5. Plus tard / Later</text>
+<text x="46" y="1148" font-size="21">Sources retrouvées et fausses alarmes</text>
+<text x="46" y="1184" font-size="21">Recovered sources and false alarms</text>
+<text x="46" y="1220" font-size="21">Erreurs, effectifs, refus / Errors, counts, refusals</text>
+<text x="46" y="1256" font-size="21">Aucun gain démontré ici / No gain shown here</text>
+</g>
+</svg>

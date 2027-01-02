@@ -5,9 +5,54 @@
 GNU Astrophotography Recycle reuses Seestar S50 astronomical archives to search for suspicious passages and prepare traceable measurements.
 The initial scope also includes photometry, variable stars and scientific exports, which still need qualification.
 
-**Version: `0.17.0-alpha.57` / `0.17.0a57`. Experimental project. Updated: 1 January 2027.**
+**Version: `0.17.0-alpha.58` / `0.17.0a58`. Experimental project. Updated: 1 January 2027.**
 Priority: obtain a verifiable natural recovery, then process a session before extending the survey.
 Historical engines and thresholds remain preserved. The R37 review started no new scientific calculation.
+
+## REG-17 — separate stellar-extraction protocol, 1 January 2027
+
+Mandate: prepare and seal a synthetic experiment, without running a new detector or reading real FITS.
+Objective: compare a different model width, without promising more stars or changing thresholds/caps.
+
+- [x] REG-17-A — Publish this plan and verify its remote commit before coding.
+- [x] REG-17-B — Coordinator: `src/gar/stellar_protocol.py`, variable/invariant contract; `tests/test_stellar_protocol.py`, permitted-change checks.
+- [x] REG-17-C — Coordinator: `examples/stellar_protocol_demo.py`, new local JSON protocol with pinned sources.
+- [x] REG-17-D — Documentation agent: `docs/PROTOCOLE-EXTRACTION-STELLAIRE.md`, English mirror, FR/EN chapter 123, `docs/images/protocole-extraction-stellaire.svg`.
+- [x] REG-17-E — Coordinator: tests, frozen protocol, outcome, SemVer, PR and GitHub; no reserved or real trial here.
+
+EX-17-1: preserve the historical engine; separate DAOStarFinder candidate with FWHM 3 instead of 2 reduced pixels.
+Only this width may vary; keep 5 × noise, 2 × 2 averaging and saturation at 65 000 ADU.
+Keep the margin at 10 native pixels, isolation at 8 native pixels and separation at 4 reduced pixels.
+Retain shape filters, noise estimate, flux ordering, masks and historical registration parameters.
+Filter statistics depend on width; the same noise multiplier does not imply the same false-alarm probability.
+EX-17-2: fix four future fictional scenes: rich 64 sources, broad 64 sources, sparse 32 sources and noise only 0 sources.
+Each uses eight 512 × 512 frames and distinct design/reserved seeds; no image is generated or consulted here.
+Fix future measures: recovery and false matches with one-to-one matching to separate truth, centroid errors, counts, reserves and six gates.
+Descriptive truth-match radius is 3 native pixels, matching the historical radius; this is not a new admission rule.
+Retain negatives, noise-only backgrounds and refusals; no tuning after reserved scenes.
+EX-17-3: seal sources, parameters, scenes, units and budgets in a new local JSON; reject changes beyond the declared width.
+Unchanged guard per future trial: duration ≤ 600 s, memory < 4 GiB, free RAM > 1 GiB, free disk > 3 GiB.
+Keep eight frames maximum, with no parallel computation.
+T-17-1 checks invariants, prohibited variants, distinct seeds, pinned sources and no detector/fit calls.
+Acceptance: reproducible validated protocol, not demonstrated scientific improvement.
+Google Drive guide reread; illustrated FR/EN documentation, planned `0.17.0-alpha.58` / `0.17.0a58`, no tag/release.
+
+## REG-17: outcome and next gate
+
+**The protocol is sealed and validated; extractor comparison remains to be run.**
+The future candidate may change only model width: three instead of two reduced pixels.
+Thresholds, all six admission gates and historical caps remain identical.
+The same noise multiplier does not guarantee the same false-alarm probability with a different kernel.
+Four future scenes are fixed: rich field, broad sources, sparse field and noise only.
+Their design and reserved seeds, recipe, measures and budgets are declared before any generation.
+The JSON pins three sources and dependency versions; validation rejects any contract deviation.
+76 targeted and historical tests pass. No new detector, reserved scene, real FITS, USB or catalogue is run in this preparation.
+No gain in reliable centres, registration or natural recovery is established.
+See the [illustrated REG-17 guide](docs/en/PROTOCOLE-EXTRACTION-STELLAIRE.md) and tutorial chapter 123.
+
+**Proposed REG-18, not executed:** implement the separate candidate under this protocol and try the fictional design scenes.
+Then retain reserved results without adjustment; keep refusals and negative results.
+This next step does not yet authorize another real-image trial.
 
 ## REG-16 — saved control capacity, 1 January 2027
 
@@ -47,9 +92,7 @@ No reference overlap is observed in examined real groups; this does not establis
 No FITS, USB, detector, fit, catalogue or moving-object search; no qualified natural recovery.
 See the [illustrated REG-16 guide](docs/en/CAPACITE-CONTROLES.md) and chapter 122; real details private.
 
-**Proposed REG-17, not executed:** prepare a separate richer stellar-extraction experiment while retaining the historical engine.
-Keep five times noise and all six admission gates; fix parameters before reserved synthetic validation.
-Do not promise more stars or start a real trial without that protocol; no new window or external query here.
+**REG-17 delivered above:** fictional protocol sealed, no detector comparison or recovery claimed.
 
 ## REG-15 — closely spaced comet window, 1 January 2027
 
@@ -895,7 +938,7 @@ Evidence and limits: [S36 outcome](docs/en/CLORE-DIAGNOSTIC-ESSAYER-COMETE.md), 
 
 ## 3. Proposed next scientific milestones
 
-**Status: REG-01 through REG-16 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
+**Status: REG-01 through REG-17 delivered with their limits; other milestones remain proposed, not executed.** REG-01 has its mandate above; other calculations require their own plan.
 Each mission will start with a detailed plan, committed and published before code, with parameters and criteria fixed before the trial.
 No new command is announced here: exact commands will be defined in those contracts.
 Work will use local copies; no USB access is planned.

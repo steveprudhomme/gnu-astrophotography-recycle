@@ -4,6 +4,13 @@
 
 Le journal commence avec l'adoption de [SemVer](VERSIONING.md). L'historique détaillé antérieur reste dans [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md) et les commits ; aucune ancienne release n'est inventée.
 
+## 0.17.0-alpha.58 — protocole stellaire, 1er janvier 2027
+
+- Sceller une expérience fictive future : largeur de modèle 2 contre 3 pixels réduits, autres paramètres historiques identiques.
+- Fixer quatre scènes, recettes, graines séparées, mesures univoques et budgets ; aucune image générée ou détection exécutée ici.
+- Épingler trois sources et les dépendances ; refuser un contrat modifié ou périmé sans annoncer de récupération naturelle.
+- Réussir 76 tests ciblés et historiques ; ajouter guide illustré FR/EN et chapitre 123, anciens chapitres préservés. Aucun tag/release.
+
 ## 0.17.0-alpha.57 — capacité des contrôles, 1er janvier 2027
 
 - Vérifier partitions enregistrées, quotas et correspondances sous matrices figées, sans lire les FITS ou ajuster les modèles.
