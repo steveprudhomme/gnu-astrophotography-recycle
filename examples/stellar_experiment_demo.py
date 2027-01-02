@@ -2,20 +2,16 @@
 # Copyright (C) 2027 Steve Prud'Homme
 """FR : Comparaison fictive bornée. EN: Bounded fictional comparison, Windows."""
 import argparse
-import ctypes
-from ctypes import wintypes
 import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
-import subprocess
 import sys
-import time
 
 from gar.stellar_experiment import guard_reason, trial
 from gar.stellar_protocol import validate_protocol
 from gar.workset import no_links
+from gar.process_guard import probe, run_guarded
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,45 +31,6 @@ def save(path, value):
     temporary.replace(path)
 
 
-def probe(pid, output):
-    """FR : Lire RAM libre et mémoire résidente sous Windows.
-    EN: Read available physical RAM and resident working set on Windows.
-    Sampling is not a hard allocation cap; record sampling and observed peaks.
-    Fail closed if the platform or memory probe is unavailable.
-    """
-    if os.name != 'nt':
-        raise OSError('Garde Windows requise. / Windows resource guard required.')
-
-    class Memory(ctypes.Structure):
-        _fields_ = [('length', wintypes.DWORD), ('load', wintypes.DWORD)]+[
-            (name, ctypes.c_ulonglong) for name in
-            ('total', 'available', 'page_total', 'page_available', 'virtual_total', 'virtual_available', 'extended')]
-
-    class Process(ctypes.Structure):
-        _fields_ = [('cb', wintypes.DWORD), ('faults', wintypes.DWORD)]+[
-            (name, ctypes.c_size_t) for name in
-            ('peak', 'working', 'peak_paged', 'paged', 'peak_nonpaged', 'nonpaged', 'pagefile', 'peak_pagefile')]
-
-    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
-    psapi = ctypes.WinDLL('psapi', use_last_error=True)
-    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
-    kernel.OpenProcess.restype = wintypes.HANDLE
-    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
-    psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Process), wintypes.DWORD]
-    handle = kernel.OpenProcess(0x410, False, pid)
-    if not handle:
-        raise ctypes.WinError(ctypes.get_last_error())
-    try:
-        state, process = Memory(), Process()
-        state.length, process.cb = ctypes.sizeof(state), ctypes.sizeof(process)
-        if not kernel.GlobalMemoryStatusEx(ctypes.byref(state)) or not psapi.GetProcessMemoryInfo(handle, ctypes.byref(process), process.cb):
-            raise ctypes.WinError(ctypes.get_last_error())
-        return dict(resident=int(process.working), resident_peak=int(process.peak),
-                    free_ram=int(state.available), free_disk=shutil.disk_usage(output).free)
-    finally:
-        kernel.CloseHandle(handle)
-
-
 def run(args):
     """FR : Conception puis réserve scellée ; aucun réessai automatique.
     EN: Run sequential arms in monitored child processes. Identical scene hashes
@@ -90,7 +47,7 @@ def run(args):
     if output.exists():
         raise ValueError('Sortie neuve requise. / New output required.')
     pins = dict(protocol['source_pins'])
-    for name in ('src/gar/stellar_experiment.py', 'examples/stellar_experiment_demo.py'):
+    for name in ('src/gar/stellar_experiment.py', 'examples/stellar_experiment_demo.py', 'src/gar/process_guard.py'):
         pins[name] = hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
 
     def verify():
@@ -135,37 +92,16 @@ def run(args):
                 stopped = entry['reason'] = reason
                 continue
             destination = output/f"{scene['id']}-width-{width}"
-            destination.mkdir()
-            start = time.monotonic()
-            with (destination/'worker.log').open('wb') as log:
-                worker = subprocess.Popen([sys.executable, '-B', str(Path(__file__).absolute()),
-                    '--protocol', str(source), '--cohort', args.cohort, '--output', str(destination),
-                    '--worker', '--scene', str(index), '--width', str(width)], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-                samples, peak = 0, 0
-                try:
-                    while worker.poll() is None:
-                        try:
-                            current = dict(probe(worker.pid, output), seconds=time.monotonic()-start)
-                        except OSError:
-                            if worker.poll() is not None:
-                                break
-                            raise
-                        samples += 1
-                        peak = max(peak, current['resident_peak'])
-                        reason = guard_reason(dict(current, resident=peak), protocol['future_resource_guard'])
-                        if reason:
-                            stopped = reason
-                            worker.kill()
-                            break
-                        time.sleep(.1)
-                except BaseException:
-                    worker.kill()
-                    worker.wait()
-                    raise
-                worker.wait()
-            entry.update(seconds=time.monotonic()-start, peak_resident_bytes=peak, resource_samples=samples)
-            if stopped or worker.returncode != 0:
-                entry.update(status='stopped', reason=stopped or 'worker_error')
+            # FR : L'identité réelle et les deux accords sont gérés avant tâche et sortie.
+            # EN: Actual identity and both handshakes are checked before work and exit.
+            guarded = run_guarded(Path(__file__).absolute(), [
+                '--protocol', str(source), '--cohort', args.cohort, '--output', str(destination),
+                '--worker', '--scene', str(index), '--width', str(width)],
+                destination, protocol['future_resource_guard'])
+            entry.update(seconds=guarded['seconds'], peak_resident_bytes=guarded['peak_resident_bytes'],
+                         resource_samples=guarded['samples'], process_guard=guarded)
+            if guarded['status'] != 'complete' or not guarded['cleanup_verified']:
+                entry.update(status='stopped', reason=guarded['reason'] or guarded['status'])
                 stopped = entry['reason']
             else:
                 entry.update(status='complete', result=json.loads((destination/'trial.json').read_bytes()))
@@ -193,6 +129,8 @@ if __name__ == '__main__':
     parser.add_argument('--width', type=int, choices=[2, 3], help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:
+        if not os.environ.get('_GAR_GUARDED_WORKER'):
+            parser.error('Processus surveillé requis. / Monitored worker required.')
         source, output = local(args.protocol), local(args.output)
         protocol = json.loads(source.read_bytes())
         validate_protocol(protocol, ROOT)
@@ -200,8 +138,6 @@ if __name__ == '__main__':
                        lambda state: save(output/'progress.json', state))
         save(output/'trial.json', result)
         raise SystemExit(0)
-    # FR : Pause de sécurité : le premier contrôle suivait le lanceur Windows.
-    # EN: Safety pause: the first guard followed the Windows launcher. Preserve
-    # its evidence; do not start another cohort until actual-worker monitoring
-    # is implemented and checked. Internal workers are not a supported CLI.
-    parser.error('Essais suspendus : garde mémoire à corriger. / Trials suspended: memory guard correction pending.')
+    # FR : Le correctif opérationnel n'autorise aucun nouvel essai scientifique.
+    # EN: The monitoring repair grants no authority for another scientific trial.
+    parser.error('Nouvel essai scientifique non autorisé. / New scientific trial not authorized.')
