@@ -8,7 +8,7 @@ It preserves originals and distinguishes synthetic trials from real observations
 **Free software, available at no charge — GNU GPL version 3 or later**: [full licence](COPYING), [project notice](LICENSE-NOTICE.en.md).
 The GPL also permits commercial redistribution.
 
-**Development version: [0.17.0-alpha.59](VERSION)**, Python equivalent `0.17.0a59`.
+**Development version: [0.17.0-alpha.60](VERSION)**, Python equivalent `0.17.0a60`.
 The project is experimental: no PyPI package or portable binary is published.
 Scientific milestone T1 remains open; real displacement measurement and real H2 remain unqualified.
 The [roadmap](ROADMAP.en.md) gives the criteria, without a promised fixed schedule.
@@ -54,7 +54,9 @@ The [writing rules](docs/en/REDACTION-ACCESSIBLE.md) guide new pages.
 
 [REG-17 protocol](docs/en/PROTOCOLE-EXTRACTION-STELLAIRE.md): future stellar experiment sealed; no additional detection or recovery demonstrated.
 
-[REG-18 checkpoint](docs/en/ESSAI-STELLAIRE-FICTIF.md): fictional comparison without count gain; new trials suspended pending memory guard correction.
+[REG-18 checkpoint](docs/en/ESSAI-STELLAIRE-FICTIF.md): fictional comparison without count gain; new trials suspended with incomplete historical memory evidence.
+
+[REG-18-G monitoring](docs/en/SURVEILLANCE-PROCESSUS.md): actual Windows process checked without images; historical memory evidence still incomplete, scientific trials suspended.
 
 ## Start with synthetic data
 
@@ -84,14 +86,14 @@ Check the version:
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Excerpt from real output**, version command checked on 1 January 2027 from the sources of the displayed version:
+**Excerpt from real output**, version command checked on 2 January 2027 from the sources of the displayed version:
 
 ```text
-0.17.0a59
+0.17.0a60
 ```
 
 This command returns `0` and reads no frame.
-The package version corresponds to `0.17.0-alpha.59`, without a scientific result.
+The package version corresponds to `0.17.0-alpha.60`, without a scientific result.
 If Python or a dependency is missing, return to the installation guide's steps and troubleshooting.
 
 ## An illustrated example: finding invented points

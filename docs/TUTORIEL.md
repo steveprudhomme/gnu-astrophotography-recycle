@@ -14767,3 +14767,84 @@ Aucun FITS réel, USB ou catalogue n’intervient dans ce parcours.
 Les translations déplacent tout le champ stellaire ; aucun mobile indépendant n’est ajouté.
 Ce banc vérifie l’extraction et le recalage, pas une récupération de mobile naturel.
 Le [plan REG-18](../ROADMAP.md#reg-18--comparaison-stellaire-fictive-1er-janvier-2027) conserve les exigences.
+
+
+## 125. Surveiller le vrai processus sans image
+
+**But.** Vérifier le programme qui utilise la mémoire, sans calcul astronomique.
+Ce chapitre accompagne `0.17.0-alpha.60`, équivalent Python `0.17.0a60`.
+Le [guide REG-18-G](SURVEILLANCE-PROCESSUS.md) donne les contrôles, preuves et limites.
+Le coordinateur a relu le guide privé Google Drive ; les [règles de rédaction](REDACTION-ACCESSIBLE.md) restent applicables.
+Le parcours vise les débutants dès 10 ans avec accompagnement ; aucun essai enfant n’est annoncé.
+
+### Comprendre le problème
+
+Imagine une personne qui ouvre la porte d’un atelier, puis laisse une autre personne y travailler.
+Mesurer seulement la première personne ne décrit pas le travail dans l’atelier.
+Sous Windows, un **lanceur** peut démarrer le vrai programme Python.
+Un **processus** est un programme en cours ; son **PID** est son numéro Windows.
+Le lanceur et le programme de calcul ont ici des PID différents.
+
+![Schéma conceptuel : vrai PID vérifié dans un groupe Windows avant la tâche ; arrêt du groupe sur erreur](images/surveillance-processus.svg)
+
+**Lire sans image.** Un groupe Windows est créé avant le démarrage effectif du lanceur.
+Le vrai programme transmet son PID ; la garde vérifie son appartenance au groupe.
+Elle autorise la tâche seulement après ce contrôle.
+Elle mesure la mémoire pendant la tâche et avant sa sortie.
+Un dépassement ou une erreur arrête le groupe et ses membres.
+Ce dessin n’est ni une photo, une capture d’écran ou un relevé de mesure.
+
+### Essayer une tâche fictive sans image
+
+**Prérequis.** Utiliser Windows et PowerShell à la racine du dépôt avec son environnement Python installé.
+Le [guide d’installation](../INSTALL.md) explique la préparation.
+La tâche réserve seulement 64 Mio de mémoire, attend et transmet des messages.
+Un **Mio** représente 1 048 576 octets.
+
+1. Vérifie que le dossier de sortie n’existe pas.
+
+```powershell
+Test-Path local/reg18g-demo
+```
+
+   Résultat attendu : `False` pour une première exécution.
+2. Lance la démonstration sans image.
+
+```powershell
+.venv/Scripts/python.exe -B examples/process_guard_demo.py --output local/reg18g-demo
+```
+
+   Résultat attendu : un rapport local avec les contrôles ou leurs erreurs expliquées.
+3. Ouvre le rapport comme texte.
+
+```powershell
+Get-Content local/reg18g-demo/result.json
+```
+
+   Résultat attendu : les identités, les mesures, les arrêts et l’état de chaque cas.
+
+### Comprendre les limites
+
+Les plafonds gardent 600 secondes et une mémoire résidente strictement inférieure à 4 Gio.
+La RAM libre doit dépasser 1 Gio ; le disque libre doit dépasser 3 Gio.
+Un **Gio** représente 1 073 741 824 octets.
+Les lectures restent espacées de 0,1 seconde ; elles ne garantissent pas une limite matérielle instantanée.
+Le cas de dépassement simule une valeur de contrôle ; il ne réserve pas réellement 4 Gio.
+L’arrêt du groupe est réel ; cette distinction doit rester visible dans le rapport.
+
+**Bilan vérifié.** La démonstration sans image donne `status: pass` et six contrôles vrais.
+Le vrai PID est identifié dans les trois cas ; lanceur et programme ont des PID distincts dans l’allocation observée.
+La mémoire mesurée augmente d’environ 65,58 Mio pendant l’allocation fictive de 64 Mio.
+La fin normale, l’erreur fictive et l’arrêt réel après limite simulée sont conservés.
+Chaque groupe est vide après fermeture ; ces contrôles concernent seulement des tâches sans image.
+La mesure finale suit le message de fin avant l’autorisation de sortie.
+Son champ `final_reading_after_completion` vaut `true` pour la fin normale et l’erreur fictive.
+**16 tests ciblés de processus passent sans image** ; les 95 anciens tests avec images n’ont pas été relancés.
+La démonstration du code final reste dans `local/reg18g-verified/result.json`.
+Le chemin illustratif de la procédure doit être neuf ; aucun essai scientifique n’est répété.
+La correction ne répare pas l’ancienne preuve mémoire REG-18, qui reste incomplète.
+Les résultats historiques et le verrou réservé restent conservés.
+Les nouveaux essais scientifiques restent suspendus ; aucun rejeu de réserve n’est autorisé ici.
+Aucune image, FITS réel, détection, recalage, USB ou catalogue n’intervient dans cette démonstration.
+Ce contrôle ne démontre aucune récupération naturelle, découverte ou amélioration sur les photos Seestar.
+Le [plan REG-18-G](../ROADMAP.md#reg-18-g--surveillance-du-vrai-processus-1er-janvier-2027) conserve les exigences.

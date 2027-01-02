@@ -3,10 +3,11 @@
 [Version française](../ESSAI-STELLAIRE-FICTIF.md).
 
 **Goal.** Compare two model widths without changing the historical engine, its thresholds or its caps.
-This guide accompanies `0.17.0-alpha.59`, Python equivalent `0.17.0a59`.
-**Checkpoint: execution suspended before memory-monitoring repair.**
+This guide accompanies `0.17.0-alpha.60`, Python equivalent `0.17.0a60`.
+**REG-18-G: monitoring corrected and checked without images; scientific trials remain suspended.**
+See the [monitoring checks](SURVEILLANCE-PROCESSUS.md), with 16 image-free tests.
 New public launches are blocked, without creating output or performing a calculation.
-Displayed message: `Essais suspendus : garde mémoire à corriger. / Trials suspended: memory guard correction pending.`
+Displayed message: `Nouvel essai scientifique non autorisé. / New scientific trial not authorized.`
 The verified outcome appears in section 6; a described procedure does not mean it was executed.
 The [REG-18 plan](../../ROADMAP.en.md#reg-18--fictional-stellar-comparison-1-january-2027) links EX-18 requirements to T-18 checks.
 The coordinator reread the private Google Drive guide; its contents are not redistributed.
@@ -175,8 +176,8 @@ No gain in recovered counts is demonstrated in this benchmark, in either design 
 The recorded low values, about 4 MiB, therefore do not measure calculation memory.
 A **MiB** represents 1,048,576 bytes.
 Numerical results still come from pinned code; the memory cap for these sixteen trials is not validated.
-The REG-18-G correction is planned and published, but not implemented.
-The stop follows the safe point at 50% remaining quota; no complete delivery or merge is claimed.
+REG-18-G repairs monitoring in alpha.60, without requalifying or replaying these sixteen trials.
+The alpha.59 checkpoint marked the quota stop; REG-18-G resumes only the monitoring repair.
 No new launch or reserved rerun is authorized at this checkpoint.
 Initial reports and the reserved lock are retained; a report bound to different sources must be refused.
 
@@ -185,6 +186,6 @@ An eventual fictional gain does not establish an improvement on real photos.
 No natural moving object or moving candidate is added to these scenes.
 No result is a new discovery, an astrometric qualification or a confirmed natural recovery.
 Beginner trials, independent scientific review and overall accessibility compliance remain separate.
-**Next step.** Implement REG-18-G and check monitoring with processes that use no images.
+**Next step.** Choose a testable hypothesis from saved outcomes before any new scientific trial.
 A scientific decision must then precede any further trial; no new benchmark or tuning is authorized here.
 The [tutorial’s chapter 124](TUTORIEL.md#124-compare-two-widths-on-fictional-images) repeats the short path.

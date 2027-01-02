@@ -1,5 +1,8 @@
 # Project versioning
 
+**REG-18-G: `0.17.0-alpha.60` / `0.17.0a60`.** Correct Windows actual-process monitoring; 16 image-free tests and a successful process demonstration. Thresholds, caps and scientific sources preserved. Historical memory evidence remains incomplete; scientific runs remain blocked. FR/EN chapter 125, no tag/release.
+
+
 **REG-18 checkpoint: `0.17.0-alpha.59` / `0.17.0a59`.** Fictional results preserved, 95 tests; memory evidence incomplete. New runs suspended pending actual-worker guard correction. No merge, tag or release.
 
 

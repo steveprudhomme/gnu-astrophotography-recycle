@@ -3,10 +3,11 @@
 [English version](en/ESSAI-STELLAIRE-FICTIF.md).
 
 **But.** Comparer deux largeurs de modèle sans changer le moteur historique, ses seuils ou ses plafonds.
-Ce guide accompagne `0.17.0-alpha.59`, équivalent Python `0.17.0a59`.
-**Point de reprise : exécution suspendue avant réparation de la surveillance mémoire.**
+Ce guide accompagne `0.17.0-alpha.60`, équivalent Python `0.17.0a60`.
+**REG-18-G : garde corrigée et vérifiée sans images ; essais scientifiques toujours suspendus.**
+Voir la [vérification de surveillance](SURVEILLANCE-PROCESSUS.md), avec 16 tests sans images.
 Les nouveaux lancements publics sont bloqués, sans création de sortie ni calcul.
-Message affiché : `Essais suspendus : garde mémoire à corriger. / Trials suspended: memory guard correction pending.`
+Message affiché : `Nouvel essai scientifique non autorisé. / New scientific trial not authorized.`
 Le bilan vérifié figure à la section 6 ; une procédure décrite ne signifie pas qu’elle a été exécutée.
 Le [plan REG-18](../ROADMAP.md#reg-18--comparaison-stellaire-fictive-1er-janvier-2027) relie les exigences EX-18 aux essais T-18.
 Le coordinateur a relu le guide privé Google Drive ; son contenu n’est pas redistribué.
@@ -175,8 +176,8 @@ Aucun gain d’effectif retrouvé n’est démontré dans ce banc, en conception
 Les faibles valeurs enregistrées, environ 4 Mio, ne mesurent donc pas la mémoire du calcul.
 Un **Mio** représente 1 048 576 octets.
 Les résultats numériques proviennent toujours du code épinglé ; le plafond mémoire de ces seize essais n’est pas validé.
-Le correctif REG-18-G est planifié et publié, mais il n’est pas implémenté.
-L’arrêt respecte le point sûr à 50 % de quota restant ; aucune livraison complète ou fusion n’est annoncée.
+REG-18-G corrige la surveillance dans alpha.60, sans requalifier ni rejouer ces seize essais.
+Le point alpha.59 correspondait à l’arrêt de quota ; REG-18-G reprend uniquement la correction opérationnelle.
 Aucun nouveau lancement ou rejeu réservé n’est autorisé dans ce point de reprise.
 Les rapports initiaux et le verrou réservé restent conservés ; un rapport lié à d’autres sources doit être refusé.
 
@@ -185,6 +186,6 @@ Un gain fictif éventuel ne démontre pas une amélioration sur les photos réel
 Aucun mobile naturel ou candidat mobile n’est ajouté dans ces scènes.
 Aucun résultat ne constitue une nouvelle découverte, une qualification astrométrique ou une récupération naturelle confirmée.
 L’essai débutant, la revue scientifique indépendante et la conformité globale d’accessibilité restent distincts.
-**Prochaine étape.** Implémenter REG-18-G et vérifier la surveillance sur des processus sans images.
+**Prochaine étape.** Choisir une hypothèse vérifiable à partir du bilan conservé, avant tout nouvel essai scientifique.
 Une décision scientifique doit ensuite précéder tout autre essai ; aucun nouveau banc ou réglage n’est autorisé ici.
 Le [chapitre 124 du tutoriel](TUTORIEL.md#124-comparer-deux-largeurs-sur-des-images-fictives) reprend le parcours court.

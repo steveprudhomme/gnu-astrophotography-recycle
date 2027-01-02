@@ -8,7 +8,7 @@ Il préserve les originaux et distingue les essais fictifs des observations rée
 **Logiciel libre et gratuit — GNU GPL version 3 ou ultérieure** : [licence intégrale](COPYING), [avis du projet](LICENSE-NOTICE.md).
 La GPL permet aussi la redistribution commerciale.
 
-**Version de développement : [0.17.0-alpha.59](VERSION)**, équivalent Python `0.17.0a59`.
+**Version de développement : [0.17.0-alpha.60](VERSION)**, équivalent Python `0.17.0a60`.
 Le projet est expérimental : aucun paquet PyPI ou binaire portable n’est publié.
 Le jalon scientifique T1 reste ouvert ; la mesure réelle du déplacement et H2 réel restent à qualifier.
 La [feuille de route](ROADMAP.md) donne les critères, sans cadence fixe promise.
@@ -54,7 +54,9 @@ Les [règles de rédaction](docs/REDACTION-ACCESSIBLE.md) guident les nouvelles 
 
 [Protocole REG-17](docs/PROTOCOLE-EXTRACTION-STELLAIRE.md) : expérience stellaire future scellée ; aucune détection ou récupération supplémentaire démontrée.
 
-[Sauvegarde REG-18](docs/ESSAI-STELLAIRE-FICTIF.md) : comparaison fictive sans gain d’effectif ; nouveaux essais suspendus, garde mémoire à corriger.
+[Sauvegarde REG-18](docs/ESSAI-STELLAIRE-FICTIF.md) : comparaison fictive sans gain d’effectif ; nouveaux essais suspendus, ancienne preuve mémoire incomplète.
+
+[Surveillance REG-18-G](docs/SURVEILLANCE-PROCESSUS.md) : vrai processus Windows vérifié sans images ; anciennes preuves mémoire toujours incomplètes, essais scientifiques suspendus.
 
 ## Démarrer avec des données fictives
 
@@ -84,14 +86,14 @@ Vérifier la version :
 .\.venv\Scripts\gar.exe --version
 ```
 
-**Extrait de sortie réelle**, commande de version vérifiée le 1er janvier 2027 depuis les sources de la version affichée :
+**Extrait de sortie réelle**, commande de version vérifiée le 2 janvier 2027 depuis les sources de la version affichée :
 
 ```text
-0.17.0a59
+0.17.0a60
 ```
 
 Cette commande rend `0` et ne lit aucune pose.
-La version du paquet correspond à `0.17.0-alpha.59`, sans résultat scientifique.
+La version du paquet correspond à `0.17.0-alpha.60`, sans résultat scientifique.
 Si Python ou une dépendance manque, reprendre les étapes et le dépannage du guide d’installation.
 
 ## Un exemple illustré : chercher des points inventés

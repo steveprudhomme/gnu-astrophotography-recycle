@@ -1,5 +1,8 @@
 # Versionnage du projet
 
+**REG-18-G : `0.17.0-alpha.60` / `0.17.0a60`.** Corriger la surveillance du vrai processus Windows ; 16 tests sans images et démonstration de processus réussie. Seuils, plafonds et sources scientifiques conservés. Ancienne preuve mémoire toujours incomplète ; essais scientifiques bloqués. Chapitre 125 FR/EN, aucun tag/release.
+
+
 **Sauvegarde REG-18 : `0.17.0-alpha.59` / `0.17.0a59`.** Résultats fictifs conservés, 95 tests ; preuve mémoire incomplète. Nouveaux essais suspendus avant correction de la garde. Aucune fusion, aucun tag/release.
 
 

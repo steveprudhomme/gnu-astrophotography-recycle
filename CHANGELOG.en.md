@@ -4,6 +4,20 @@
 
 The journal starts with the adoption of [SemVer](VERSIONING.en.md). Earlier detailed history remains in [ROADMAP-HISTORY.en.md](ROADMAP-HISTORY.en.md) and commits; no earlier release is invented.
 
+## 0.17.0-alpha.60 — actual-process monitoring, 2 January 2027
+
+### Fixed
+
+- Monitor the actual Windows worker after verified identity, within a group created before startup.
+- Take a final reading after completion; stop all members on limits, probe errors or parent exceptions.
+- Preserve historical resource values and distinguish actual peaks from simulated over-limit test readings.
+
+### Added
+
+- Pass 16 image-free tests and a 64 MiB process demonstration; check short tasks, errors and cleanup.
+- Add illustrated FR/EN guide and chapter 125. Earlier REG-18 memory evidence stays incomplete; no scientific replay or new authorization.
+- Keep scientific launches blocked. No tag/release.
+
 ## 0.17.0-alpha.59 — REG-18 checkpoint, 1 January 2027
 
 - Preserve sixteen fictional scene/width comparisons and 95 passing tests; historical engine and protocol unchanged.
